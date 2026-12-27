@@ -128,7 +128,7 @@ export function GerenciarTarefaElisaoDialog({ tarefa, empresaId, onOpenChange }:
                       onClick={() => alternar(indice)}
                     >
                       <CheckCircle2
-                        className={`h-4 w-4 ${item.done ? 'text-emerald-600' : 'text-muted-foreground/40'}`}
+                        className={`h-4 w-4 ${item.done ? 'text-emerald-600' : 'text-muted-foreground/80'}`}
                       />
                     </Button>
                     <span

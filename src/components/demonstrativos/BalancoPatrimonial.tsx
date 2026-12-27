@@ -44,7 +44,7 @@ export const BalancoPatrimonial = ({
         conta.nivel === 1 ? 'bg-card/[0.01]' : ''
       )}
     >
-      <td className="p-6 text-[11px] font-mono text-muted-foreground/40 group-hover:text-primary transition-colors">
+      <td className="p-6 text-[11px] font-mono text-muted-foreground/80 group-hover:text-primary transition-colors">
         {conta.codigo}
       </td>
       <td
@@ -69,7 +69,7 @@ export const BalancoPatrimonial = ({
               className="h-full rounded-full bg-primary"
             />
           </div>
-          <span className="text-xs font-black tabular-nums text-muted-foreground/60 w-10">
+          <span className="text-xs font-black tabular-nums text-muted-foreground/80 w-10">
             {total > 0 ? ((conta.valor / total) * 100).toFixed(1) : 0}%
           </span>
         </div>
@@ -123,12 +123,12 @@ export const BalancoPatrimonial = ({
                 <div className="p-3 rounded-2xl bg-primary shadow-lg shadow-primary/20 text-primary-foreground">
                   <Wallet className="h-6 w-6" />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
-                  Asset Management
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
+                  Bens e direitos
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest">
+                <span className="text-xs font-bold text-muted-foreground/80 uppercase tracking-widest">
                   Ativo Total
                 </span>
                 <div className="text-4xl font-black tracking-tight group-hover:text-primary transition-colors">
@@ -136,7 +136,7 @@ export const BalancoPatrimonial = ({
                 </div>
               </div>
               <div className="mt-10 space-y-4">
-                <div className="flex justify-between text-[10px] font-black text-muted-foreground/60 uppercase tracking-widest">
+                <div className="flex justify-between text-[10px] font-black text-muted-foreground/80 uppercase tracking-widest">
                   <span>Liquidez Corrente</span>
                   <span className="text-primary">
                     {balanco.totalAtivo > 0
@@ -186,7 +186,7 @@ export const BalancoPatrimonial = ({
                     <h3 className="text-2xl font-black text-success tracking-tight mb-2 uppercase italic">
                       Equilíbrio Pleno
                     </h3>
-                    <p className="text-xs font-medium text-muted-foreground/70 px-4 leading-relaxed">
+                    <p className="text-xs font-medium text-muted-foreground/80 px-4 leading-relaxed">
                       Conformidade técnica absoluta detectada entre Ativo e Passivo.
                     </p>
                   </>
@@ -204,7 +204,7 @@ export const BalancoPatrimonial = ({
                       {balanco.totalAtivo - balanco.totalPassivo >= 0 ? '+' : ''}
                       {formatCurrency(balanco.totalAtivo - balanco.totalPassivo)}
                     </div>
-                    <p className="text-[10px] font-bold text-muted-foreground/60 mt-6 px-6 leading-tight uppercase tracking-widest">
+                    <p className="text-[10px] font-bold text-muted-foreground/80 mt-6 px-6 leading-tight uppercase tracking-widest">
                       {origem === 'competencia'
                         ? 'Inconsistência nas Partidas Dobradas'
                         : 'Variação Sujeita a Estimativa'}
@@ -227,12 +227,12 @@ export const BalancoPatrimonial = ({
                 <div className="p-3 rounded-2xl bg-purple-600 shadow-lg shadow-purple-500/20 text-white">
                   <Scale className="h-6 w-6" />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
-                  Capital & Equity
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
+                  Capital próprio
                 </span>
               </div>
               <div className="space-y-1">
-                <span className="text-xs font-bold text-muted-foreground/60 uppercase tracking-widest">
+                <span className="text-xs font-bold text-muted-foreground/80 uppercase tracking-widest">
                   Passivo + PL
                 </span>
                 <div className="text-4xl font-black tracking-tight group-hover:text-purple-400 transition-colors">
@@ -240,7 +240,7 @@ export const BalancoPatrimonial = ({
                 </div>
               </div>
               <div className="mt-10 space-y-4">
-                <div className="flex justify-between text-[10px] font-black text-muted-foreground/60 uppercase tracking-widest">
+                <div className="flex justify-between text-[10px] font-black text-muted-foreground/80 uppercase tracking-widest">
                   <span>Solvência (Equity)</span>
                   <span className="text-purple-400">
                     {balanco.totalPassivo > 0
@@ -300,16 +300,16 @@ export const BalancoPatrimonial = ({
                   <table className="w-full border-collapse">
                     <thead>
                       <tr className="bg-card/[0.02] border-b border-line">
-                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           Cód.
                         </th>
-                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           Descrição
                         </th>
-                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           Valor
                         </th>
-                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           %
                         </th>
                       </tr>
@@ -354,16 +354,16 @@ export const BalancoPatrimonial = ({
                   <table className="w-full border-collapse">
                     <thead>
                       <tr className="bg-card/[0.02] border-b border-line">
-                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           Cód.
                         </th>
-                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           Descrição
                         </th>
-                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           Valor
                         </th>
-                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                        <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                           %
                         </th>
                       </tr>

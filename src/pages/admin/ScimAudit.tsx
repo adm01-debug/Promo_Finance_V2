@@ -215,7 +215,7 @@ export default function ScimAudit() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3">
           <Select value={empresaId} onValueChange={setEmpresaId}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Empresa">
               <SelectValue placeholder="Empresa" />
             </SelectTrigger>
             <SelectContent>
@@ -233,7 +233,7 @@ export default function ScimAudit() {
             onChange={(e) => setUserIdFilter(e.target.value)}
           />
           <Select value={resource} onValueChange={setResource}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Recurso">
               <SelectValue placeholder="Recurso" />
             </SelectTrigger>
             <SelectContent>
@@ -245,7 +245,7 @@ export default function ScimAudit() {
             </SelectContent>
           </Select>
           <Select value={operation} onValueChange={setOperation}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Operação">
               <SelectValue placeholder="Operação" />
             </SelectTrigger>
             <SelectContent>
@@ -257,7 +257,7 @@ export default function ScimAudit() {
             </SelectContent>
           </Select>
           <Select value={statusBucket} onValueChange={(v) => setStatusBucket(v as StatusBucket)}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Status">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>

@@ -11,7 +11,7 @@ export function useAbrirDownload() {
   return (
     url: string | null | undefined,
     info: { tipo: string; label: string; empresa?: string | null; fileName?: string | null },
-    mensagemErro = 'N?o foi poss?vel gerar o link do arquivo'
+    mensagemErro = 'Não foi possível gerar o link do arquivo'
   ): boolean => {
     if (!url) {
       toast.error(mensagemErro);

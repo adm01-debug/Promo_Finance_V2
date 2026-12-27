@@ -67,6 +67,7 @@ export function EstornoDialog({ open, onOpenChange, asaasId, valorOriginal, empr
           <div className="space-y-2">
             <Label>Valor do estorno (R$)</Label>
             <Input
+              aria-label="Valor do estorno (R$)"
               type="number"
               step="0.01"
               min="0.01"
@@ -79,6 +80,7 @@ export function EstornoDialog({ open, onOpenChange, asaasId, valorOriginal, empr
           <div className="space-y-2">
             <Label>Motivo</Label>
             <Textarea
+              aria-label="Motivo"
               value={descricao}
               onChange={(e) => setDescricao(e.target.value)}
               placeholder="Motivo do estorno..."

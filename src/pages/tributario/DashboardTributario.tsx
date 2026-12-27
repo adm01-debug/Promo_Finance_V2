@@ -35,7 +35,7 @@ import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { useDashboardTributario } from '@/hooks/useDashboardTributario';
 import { useRelatorioAnual } from '@/hooks/useRelatorioAnual';
 import { useExportarSped } from '@/hooks/useExportarSped';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { EvolucaoCargaChart } from '@/components/tributario/dashboard/EvolucaoCargaChart';
@@ -104,7 +104,7 @@ export default function DashboardTributario() {
         <PageHeader
           title="Dashboard Tributário: Quantum-Sentinel"
           subtitle="Inteligência Neural · Reforma Tributária 2026-2033 · Elisão Preditiva"
-          badge="Fiscal Control"
+          badge="Controle fiscal"
           icon={Scale}
           gradientFrom="from-blue-600"
           gradientVia="via-primary"
@@ -112,7 +112,10 @@ export default function DashboardTributario() {
         >
           <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
             <Select value={empresaId} onValueChange={setEmpresaId}>
-              <SelectTrigger className="w-full sm:w-64 h-10 rounded-xl bg-background/40">
+              <SelectTrigger
+                aria-label="Selecionar empresa"
+                className="w-full sm:w-64 h-10 rounded-xl bg-background/40"
+              >
                 <SelectValue placeholder="Selecionar empresa" />
               </SelectTrigger>
               <SelectContent>
@@ -125,7 +128,10 @@ export default function DashboardTributario() {
             </Select>
 
             <Select value={String(periodo)} onValueChange={(v) => setPeriodo(Number(v) as Periodo)}>
-              <SelectTrigger className="w-full sm:w-32 h-10 rounded-xl bg-background/40">
+              <SelectTrigger
+                aria-label="Período"
+                className="w-full sm:w-32 h-10 rounded-xl bg-background/40"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -152,7 +158,7 @@ export default function DashboardTributario() {
                 empresaId &&
                 exportarSped.mutate({
                   empresaId,
-                  periodo: new Date().toISOString().slice(0, 7),
+                  periodo: todayISOLocal().slice(0, 7),
                   empresaNome: empresaSelecionada?.razao_social ?? undefined,
                 })
               }
@@ -191,7 +197,7 @@ export default function DashboardTributario() {
                     value={String(anoRelatorio)}
                     onValueChange={(v) => setAnoRelatorio(Number(v))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Ano de referência">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -381,7 +387,7 @@ function KpiCard({ icon, label, value, hint, accent }: KpiProps) {
   return (
     <Card className="backdrop-blur-xl bg-background/40 border-line-2 hover-scale transition-all shadow-xl">
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/60">
+        <CardTitle className="text-[10px] uppercase font-black tracking-widest text-muted-foreground/80">
           {label}
         </CardTitle>
         <div className={`h-7 w-7 rounded-lg flex items-center justify-center ${accentMap[accent]}`}>
@@ -390,7 +396,7 @@ function KpiCard({ icon, label, value, hint, accent }: KpiProps) {
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-black tracking-tight">{value}</div>
-        <p className="text-[10px] text-muted-foreground/60 mt-1 truncate font-medium">{hint}</p>
+        <p className="text-[10px] text-muted-foreground/80 mt-1 truncate font-medium">{hint}</p>
       </CardContent>
     </Card>
   );

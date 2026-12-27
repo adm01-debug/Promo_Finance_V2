@@ -35,14 +35,14 @@ export function RecebivelItem({
               'h-10 w-10 rounded-xl flex items-center justify-center transition-colors',
               selecionado
                 ? 'bg-primary text-primary-foreground'
-                : 'bg-card/10 text-muted-foreground/60'
+                : 'bg-card/10 text-muted-foreground/80'
             )}
           >
             <Building2 className="h-5 w-5" />
           </div>
           <div>
             <p className="font-black text-sm tracking-tight">{rec.cliente_nome}</p>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50 flex items-center gap-2">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 flex items-center gap-2">
               <Calendar className="h-3 w-3" />
               {format(parseDateOnly(rec.data_vencimento), 'dd MMM yyyy', { locale: ptBR })}
               <span className="w-1 h-1 rounded-full bg-card/20" />
@@ -92,7 +92,7 @@ export function MelhorOpcaoCard({ melhorOpcao }: { melhorOpcao: SimulacaoResulta
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Immediate Net Value
             </p>
             <p className="text-4xl font-black tracking-tighter text-success shadow-success/20">
@@ -100,7 +100,7 @@ export function MelhorOpcaoCard({ melhorOpcao }: { melhorOpcao: SimulacaoResulta
             </p>
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Baseline Fee (Monthly)
             </p>
             <p className="text-4xl font-black tracking-tighter">
@@ -108,7 +108,7 @@ export function MelhorOpcaoCard({ melhorOpcao }: { melhorOpcao: SimulacaoResulta
             </p>
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Execution Window
             </p>
             <p className="text-4xl font-black tracking-tighter text-primary">

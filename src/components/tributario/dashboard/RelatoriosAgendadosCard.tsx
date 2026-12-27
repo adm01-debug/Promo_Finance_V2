@@ -78,6 +78,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
                 <div>
                   <Label>Ano de referência</Label>
                   <Input
+                    aria-label="Ano de referência"
                     type="number"
                     value={ano}
                     onChange={(e) => setAno(Number(e.target.value))}
@@ -89,7 +90,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
                     value={frequencia}
                     onValueChange={(v) => setFrequencia(v as typeof frequencia)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Frequência">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -103,6 +104,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
               <div>
                 <Label>Dia do envio (1–28)</Label>
                 <Input
+                  aria-label="Dia do envio (1–28)"
                   type="number"
                   min={1}
                   max={28}
@@ -113,6 +115,7 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
               <div>
                 <Label>Destinatários (vírgula ou linha)</Label>
                 <Input
+                  aria-label="Destinatários (vírgula ou linha)"
                   placeholder="contador@empresa.com, financeiro@empresa.com"
                   value={destinatarios}
                   onChange={(e) => setDestinatarios(e.target.value)}
@@ -167,7 +170,11 @@ export function RelatoriosAgendadosCard({ empresaId }: Props) {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Switch checked={a.ativo} onCheckedChange={(v) => toggle({ id: a.id, ativo: v })} />
+                <Switch
+                  aria-label="Agendamento ativo"
+                  checked={a.ativo}
+                  onCheckedChange={(v) => toggle({ id: a.id, ativo: v })}
+                />
                 <Button
                   aria-label="Excluir agendamento"
                   size="icon"

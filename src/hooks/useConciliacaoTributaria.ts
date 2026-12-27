@@ -12,6 +12,7 @@ import {
   type CreditoParaConciliacao,
   type OperacaoParaConciliacao,
 } from '@/lib/conciliacao-tributaria';
+import { parseDateOnly } from '@/lib/formatters';
 
 export interface DiferencaConciliacao {
   id: string;
@@ -38,7 +39,6 @@ export interface ResumoConciliacao {
   valorTotalDivergencias: number;
   percentualAcuracia: number;
 }
-
 
 /**
  * `auditoria_tributaria.empresa_id` e NOT NULL: quando a tela nao tem empresa
@@ -151,7 +151,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       // Filtrar NFs do período
       const nfsDoPerido =
         notasFiscais?.filter((nf) => {
-          const dataNf = new Date(nf.data_emissao ?? '');
+          const dataNf = parseDateOnly(nf.data_emissao ?? '');
           return dataNf.getFullYear() === ano && dataNf.getMonth() + 1 === mes;
         }) || [];
 
@@ -229,9 +229,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       data: { user },
     } = await supabase.auth.getUser();
 
-    const empresaAuditoria = await resolverEmpresaIdAuditoria(
-      empresaValida ? empresaId! : null
-    );
+    const empresaAuditoria = await resolverEmpresaIdAuditoria(empresaValida ? empresaId! : null);
     if (!empresaAuditoria) {
       toast.error('Nenhuma empresa encontrada para registrar a justificativa');
       return;

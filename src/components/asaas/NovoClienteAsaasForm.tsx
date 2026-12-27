@@ -33,6 +33,7 @@ export function NovoClienteAsaasForm({
       <div className="space-y-2">
         <Label>Nome *</Label>
         <Input
+          aria-label="Nome"
           value={nomeCliente}
           onChange={(e) => setNomeCliente(e.target.value)}
           placeholder="Nome completo ou razão social"
@@ -41,6 +42,7 @@ export function NovoClienteAsaasForm({
       <div className="space-y-2">
         <Label>CPF/CNPJ *</Label>
         <Input
+          aria-label="CPF/CNPJ"
           value={cpfCnpj}
           onChange={(e) => setCpfCnpj(e.target.value)}
           placeholder="000.000.000-00"
@@ -50,6 +52,7 @@ export function NovoClienteAsaasForm({
         <div className="space-y-2">
           <Label>Email</Label>
           <Input
+            aria-label="Email"
             type="email"
             value={emailCliente}
             onChange={(e) => setEmailCliente(e.target.value)}
@@ -59,6 +62,7 @@ export function NovoClienteAsaasForm({
         <div className="space-y-2">
           <Label>Telefone</Label>
           <Input
+            aria-label="Telefone"
             value={telefoneCliente}
             onChange={(e) => setTelefoneCliente(e.target.value)}
             placeholder="(11) 99999-0000"

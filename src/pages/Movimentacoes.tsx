@@ -45,6 +45,7 @@ import { formatCurrency } from '@/lib/formatters';
 import { format, parseISO, startOfMonth, endOfMonth } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
+import { QueryBoundary, QueryErrorState } from '@/components/ui/query-boundary';
 
 // Acima disso, virtualizamos: renderizar centenas de <TableRow> de uma vez
 // degrada o DOM (E-024). Abaixo, a tabela simples já é barata o bastante.
@@ -155,10 +156,11 @@ export default function Movimentacoes() {
   const [startDate, setStartDate] = useState(format(startOfMonth(new Date()), 'yyyy-MM-dd'));
   const [endDate, setEndDate] = useState(format(endOfMonth(new Date()), 'yyyy-MM-dd'));
 
-  const { data: movimentacoesResult, isLoading } = useMovimentacoes(undefined, {
+  const movimentacoesQuery = useMovimentacoes(undefined, {
     startDate,
     endDate,
   });
+  const { data: movimentacoesResult, isLoading } = movimentacoesQuery;
   const movimentacoes = movimentacoesResult?.items;
   const truncated = movimentacoesResult?.truncated ?? false;
 
@@ -205,7 +207,7 @@ export default function Movimentacoes() {
   // cliente fica errado em empresas com mais movimentações que o cap.
   // Cast manual: RPC nova, ainda não presente no types.ts gerado (mesmo
   // padrão de src/hooks/usePixTemplates.ts e useWebAuthn.ts).
-  const { data: totais } = useQuery({
+  const totaisQuery = useQuery({
     queryKey: ['movimentacoes-totais', startDate, endDate, tipoFilter, search],
     queryFn: async () => {
       const rpc = supabase.rpc as unknown as (
@@ -225,6 +227,8 @@ export default function Movimentacoes() {
       return data?.[0] ?? { total_entradas: 0, total_saidas: 0 };
     },
   });
+
+  const totais = totaisQuery.data;
 
   const totalEntradas = totais?.total_entradas ?? 0;
   const totalSaidas = totais?.total_saidas ?? 0;
@@ -259,51 +263,59 @@ export default function Movimentacoes() {
       )}
 
       {/* KPIs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
-                <TrendingUp className="h-5 w-5 text-success" />
+      <QueryBoundary
+        queries={totaisQuery}
+        renderWhileLoading
+        errorTitle="Não foi possível carregar os totais do período"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
+                  <TrendingUp className="h-5 w-5 text-success" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Total Entradas</p>
+                  <p className="text-2xl font-bold text-success">{formatCurrency(totalEntradas)}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Total Entradas</p>
-                <p className="text-2xl font-bold text-success">{formatCurrency(totalEntradas)}</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
+                  <TrendingDown className="h-5 w-5 text-destructive" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Total Saídas</p>
+                  <p className="text-2xl font-bold text-destructive">
+                    {formatCurrency(totalSaidas)}
+                  </p>
+                </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
-                <TrendingDown className="h-5 w-5 text-destructive" />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <DollarSign className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">Saldo Período</p>
+                  <p
+                    className={`text-2xl font-bold ${saldo >= 0 ? 'text-success' : 'text-destructive'}`}
+                  >
+                    {formatCurrency(saldo)}
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Total Saídas</p>
-                <p className="text-2xl font-bold text-destructive">{formatCurrency(totalSaidas)}</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Saldo Período</p>
-                <p
-                  className={`text-2xl font-bold ${saldo >= 0 ? 'text-success' : 'text-destructive'}`}
-                >
-                  {formatCurrency(saldo)}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+            </CardContent>
+          </Card>
+        </div>
+      </QueryBoundary>
 
       {/* Filtros */}
       <Card>
@@ -321,7 +333,7 @@ export default function Movimentacoes() {
               </div>
             </div>
             <Select value={tipoFilter} onValueChange={setTipoFilter}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger aria-label="Tipo" className="w-[150px]">
                 <SelectValue placeholder="Tipo" />
               </SelectTrigger>
               <SelectContent>
@@ -332,6 +344,7 @@ export default function Movimentacoes() {
             </Select>
             <div className="flex items-center gap-2">
               <Input
+                aria-label="Data inicial"
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
@@ -339,6 +352,7 @@ export default function Movimentacoes() {
               />
               <span className="text-muted-foreground">até</span>
               <Input
+                aria-label="Data final"
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
@@ -354,11 +368,16 @@ export default function Movimentacoes() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
-            Movimentações ({filtered.length})
+            Movimentações{movimentacoesQuery.error ? '' : ` (${filtered.length})`}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {isLoading ? (
+          {movimentacoesQuery.error ? (
+            <QueryErrorState
+              queries={movimentacoesQuery}
+              title="Não foi possível carregar as movimentações"
+            />
+          ) : isLoading ? (
             <div className="space-y-3">
               {Array.from({ length: 8 }).map((_, i) => (
                 <Skeleton key={i} className="h-12 w-full" />

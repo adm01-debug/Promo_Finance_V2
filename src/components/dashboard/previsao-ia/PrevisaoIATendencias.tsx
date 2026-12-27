@@ -54,14 +54,14 @@ function TendenciaCard({
     <motion.div variants={itemVariants}>
       <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden group">
         <CardHeader className="pb-3 border-b border-line">
-          <CardTitle className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <CardTitle className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
             {icon}
             {title}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Direção
             </span>
             <div className={`flex items-center gap-2 ${colorFn(data?.tendencia, inverted)}`}>
@@ -70,13 +70,13 @@ function TendenciaCard({
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Variação Neural (3m)
             </span>
             <span className="font-black text-lg tracking-tighter">{data?.variacao_percentual}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Próximo Ciclo
             </span>
             <span className="font-black text-lg tracking-tighter">
@@ -84,7 +84,7 @@ function TendenciaCard({
             </span>
           </div>
           <div className="pt-4 border-t border-line">
-            <p className="text-[10px] font-medium text-muted-foreground/70 leading-relaxed italic">
+            <p className="text-[10px] font-medium text-muted-foreground/80 leading-relaxed italic">
               {data?.observacao}
             </p>
           </div>
@@ -101,9 +101,9 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
         <motion.div variants={itemVariants}>
           <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden">
             <CardHeader className="pb-4 border-b border-line">
-              <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+              <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                 <BarChart3 className="h-4 w-4 text-primary" />
-                Evolution Matrix: Historical Projection
+                Evolução: histórico e projeção
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
@@ -227,14 +227,14 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
         <motion.div variants={itemVariants}>
           <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden group">
             <CardHeader className="pb-3 border-b border-line">
-              <CardTitle className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+              <CardTitle className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                 <PieChart className="h-4 w-4 text-blue-500" />
-                Net Margin: Profit Matrix
+                Margem líquida
               </CardTitle>
             </CardHeader>
             <CardContent className="p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                   Margem Atual
                 </span>
                 <span className="font-black text-3xl tracking-tighter text-blue-500">
@@ -242,7 +242,7 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                   Fluxo de Tendência
                 </span>
                 <div
@@ -255,7 +255,7 @@ export function PrevisaoIATendencias({ tendencias, getTendenciaIcon, getTendenci
                 </div>
               </div>
               <div className="pt-4 border-t border-line">
-                <p className="text-[10px] font-medium text-muted-foreground/70 leading-relaxed italic">
+                <p className="text-[10px] font-medium text-muted-foreground/80 leading-relaxed italic">
                   {tendencias.margem_liquida?.previsao}
                 </p>
               </div>

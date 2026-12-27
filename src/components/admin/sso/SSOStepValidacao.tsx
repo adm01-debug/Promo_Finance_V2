@@ -92,7 +92,12 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
               <div>
                 <Label className="text-xs">Callback / Redirect URI (cole no IdP)</Label>
                 <div className="flex gap-2 mt-1">
-                  <Input readOnly value={metadata.callback_url} className="font-mono text-xs" />
+                  <Input
+                    aria-label="Callback / Redirect URI (cole no IdP)"
+                    readOnly
+                    value={metadata.callback_url}
+                    className="font-mono text-xs"
+                  />
                   <Button
                     aria-label="Copiar Callback URL"
                     size="icon"
@@ -108,7 +113,12 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
               <div>
                 <Label className="text-xs">ACS URL (Assertion Consumer Service)</Label>
                 <div className="flex gap-2 mt-1">
-                  <Input readOnly value={metadata.acs_url} className="font-mono text-xs" />
+                  <Input
+                    aria-label="ACS URL (Assertion Consumer Service)"
+                    readOnly
+                    value={metadata.acs_url}
+                    className="font-mono text-xs"
+                  />
                   <Button
                     aria-label="Copiar ACS URL"
                     size="icon"
@@ -124,7 +134,12 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
               <div>
                 <Label className="text-xs">Entity ID</Label>
                 <div className="flex gap-2 mt-1">
-                  <Input readOnly value={metadata.entity_id} className="font-mono text-xs" />
+                  <Input
+                    aria-label="Entity ID"
+                    readOnly
+                    value={metadata.entity_id}
+                    className="font-mono text-xs"
+                  />
                   <Button
                     aria-label="Copiar Entity ID"
                     size="icon"
@@ -158,6 +173,7 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
                   </Button>
                 </div>
                 <Textarea
+                  aria-label="Metadados XML"
                   readOnly
                   value={metadata.metadata_xml}
                   rows={6}
@@ -184,6 +200,7 @@ export function SSOStepValidacao({ form, setForm, consistency, applyAutofix }: P
           </p>
         </div>
         <Switch
+          aria-label="Ativar provedor agora"
           checked={!!form.ativo}
           onCheckedChange={(v) => setForm((p) => ({ ...p, ativo: v }))}
         />

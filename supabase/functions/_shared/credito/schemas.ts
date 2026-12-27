@@ -4,8 +4,10 @@
  * as funções continuam validando com `validatePayload` de lá.
  */
 import { z } from '../zod.ts';
+import { DEPRECACAO_V1_CALLBACKS, defineContract } from '../versioned-contract.ts';
 
 const uuid = z.string().uuid();
+const modoFiscal = z.enum(['remessa_e_venda_apos_entrega', 'venda_na_saida']);
 
 const CreditoClienteSchema = z
   .object({
@@ -31,10 +33,55 @@ export const CreditoSolicitacaoSchema = z
         vendedor_email: z.string().max(200).optional().nullable(),
         origem: z.string().max(40).optional().nullable(),
         solicitado_em: z.string().optional().nullable(),
+        // Ausente = o Finance trata como cliente novo e cobra o sinal.
+        cliente_novo: z.boolean().optional().nullable(),
+        // O que o vendedor sugeriu; quem define é o Financeiro.
+        modo_fiscal_sugerido: modoFiscal.optional().nullable(),
+        margem: z
+          .object({
+            multiplo_custo: z.number().nonnegative().max(99999).optional().nullable(),
+            abaixo_de_2x: z.boolean(),
+          })
+          .optional()
+          .nullable(),
+        aprovacao_comercial: z
+          .object({
+            motivo: z.string().min(1).max(2000),
+            aprovado_por: z.string().max(200).optional().nullable(),
+            aprovado_em: z.string().max(40).optional().nullable(),
+          })
+          .optional()
+          .nullable(),
       })
       .passthrough(),
   })
   .strict();
+
+/** v2: `valor_total` só em número — texto não numérico virava pedido sem valor. */
+export const CreditoSolicitacaoV2Schema = CreditoSolicitacaoSchema.extend({
+  payload: CreditoSolicitacaoSchema.shape.payload.extend({
+    valor_total: z.number().optional().nullable(),
+  }),
+}).strict();
+
+/** Mesma conversão que a função fazia na v1: texto não numérico vira `null`. */
+export function upgradeSolicitacaoV1(s: z.infer<typeof CreditoSolicitacaoSchema>): unknown {
+  const { valor_total: valor } = s.payload;
+  if (typeof valor !== 'string') return s;
+  const numero = Number(valor);
+  return {
+    ...s,
+    payload: { ...s.payload, valor_total: Number.isFinite(numero) ? numero : null },
+  };
+}
+
+export const contratoSolicitacao = defineContract({
+  functionName: 'credito-solicitacao',
+  versions: { v1: CreditoSolicitacaoSchema, v2: CreditoSolicitacaoV2Schema },
+  current: 'v2',
+  upgrade: { v1: upgradeSolicitacaoV1 },
+  deprecatedSince: { v1: DEPRECACAO_V1_CALLBACKS },
+});
 
 export const CreditoAnaliseSchema = z.discriminatedUnion('action', [
   z
@@ -52,6 +99,22 @@ export const CreditoAnaliseSchema = z.discriminatedUnion('action', [
       limite_aprovado: z.number().nonnegative().optional().nullable(),
       parcelas_max: z.number().int().positive().max(60).optional().nullable(),
       parecer: z.string().max(2000).optional().nullable(),
+      // Obrigatórios conforme a decisão: ver `pendenciaDaDecisao`.
+      sinal_percentual: z.number().positive().max(100).multipleOf(0.01).optional().nullable(),
+      modo_fiscal: modoFiscal.optional().nullable(),
+      modo_fiscal_alinhado: z.boolean().optional(),
+      motivo_recusa: z.enum(['credito', 'margem', 'outro']).optional().nullable(),
+      // Só quando o pedido vem sem vendedor: ver `conflitoComVendedor`.
+      declaro_nao_ser_vendedor: z.boolean().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal('alterar_modo_fiscal'),
+      analise_id: uuid,
+      modo_fiscal: modoFiscal,
+      motivo: z.string().trim().min(1).max(2000),
+      declaro_nao_ser_vendedor: z.boolean().optional(),
     })
     .strict(),
   z

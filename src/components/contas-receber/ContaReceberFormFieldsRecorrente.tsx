@@ -37,6 +37,7 @@ export function ContaReceberFormFieldsRecorrente({
       <div className="space-y-3">
         <div className="flex items-center gap-3">
           <Switch
+            aria-label="Conta recorrente"
             checked={isRecorrente}
             onCheckedChange={(v) => {
               form.setValue('recorrente', v);
@@ -54,7 +55,7 @@ export function ContaReceberFormFieldsRecorrente({
               name="frequencia_recorrencia"
               render={({ field }) => (
                 <Select onValueChange={field.onChange} value={field.value || 'mensal'}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Frequência" className="w-full">
                     <SelectValue placeholder="Frequência" />
                   </SelectTrigger>
                   <SelectContent>
@@ -73,6 +74,7 @@ export function ContaReceberFormFieldsRecorrente({
       <div className="space-y-3">
         <div className="flex items-center gap-3">
           <Switch
+            aria-label="Conta parcelada"
             checked={isParcelado}
             onCheckedChange={(v) => {
               form.setValue('parcelado', v);

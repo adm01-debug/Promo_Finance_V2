@@ -51,6 +51,7 @@ interface Props {
   bancoIcon: LucideIcon;
   bancoColor: string;
   onDelete: (conta: ContaBancaria) => void;
+  onEdit: (conta: ContaBancaria) => void;
 }
 
 export function ContaBancariaCard({
@@ -60,6 +61,7 @@ export function ContaBancariaCard({
   bancoIcon: BancoIcon,
   bancoColor,
   onDelete,
+  onEdit,
 }: Props) {
   const [showMapping, setShowMapping] = useState(false);
   const [mapping, setMapping] = useState<MapeamentoExtrato>(() =>
@@ -117,7 +119,7 @@ export function ContaBancariaCard({
                   <RefreshCw className="h-4 w-4 mr-2" />
                   Sincronizar
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={() => onEdit(conta)}>
                   <Edit className="h-4 w-4 mr-2" />
                   Editar
                 </DropdownMenuItem>
@@ -181,6 +183,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Data</Label>
                 <Input
+                  aria-label="Coluna Data"
                   value={mapping.data}
                   onChange={(e) => setMapping({ ...mapping, data: e.target.value })}
                 />
@@ -188,6 +191,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Descrição</Label>
                 <Input
+                  aria-label="Coluna Descrição"
                   value={mapping.descricao}
                   onChange={(e) => setMapping({ ...mapping, descricao: e.target.value })}
                 />
@@ -195,6 +199,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Valor</Label>
                 <Input
+                  aria-label="Coluna Valor"
                   value={mapping.valor}
                   onChange={(e) => setMapping({ ...mapping, valor: e.target.value })}
                 />
@@ -202,6 +207,7 @@ export function ContaBancariaCard({
               <div className="space-y-2">
                 <Label>Coluna Tipo (D/C)</Label>
                 <Input
+                  aria-label="Coluna Tipo (D/C)"
                   value={mapping.tipo}
                   onChange={(e) => setMapping({ ...mapping, tipo: e.target.value })}
                 />

@@ -1,4 +1,4 @@
-import { todayISOLocal } from '@/lib/formatters';
+import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -162,7 +162,9 @@ export function BlingFinanceiroPanelFinanceiro({
                     return (
                       <TableRow key={c.id}>
                         <TableCell>
-                          {c.vencimento ? new Date(c.vencimento).toLocaleDateString('pt-BR') : '-'}
+                          {c.vencimento
+                            ? parseDateOnly(c.vencimento).toLocaleDateString('pt-BR')
+                            : '-'}
                         </TableCell>
                         <TableCell>{c.contato?.nome || '-'}</TableCell>
                         <TableCell>{c.historico || c.numeroDocumento || '-'}</TableCell>

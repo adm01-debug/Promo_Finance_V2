@@ -7,7 +7,9 @@
 //  - resolver:  marca/desmarca uma rejeição como corrigida na origem.
 //
 // Autenticação: JWT validado em código (verify_jwt = false é o padrão do
-// deploy). Escrita exige papel admin ou manager, checado no servidor.
+import { RequestSchema } from './schema.ts';
+
+// deploy). Escrita exige papel admin ou financeiro, checado no servidor.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { z } from '../_shared/zod.ts';
 import { VALIDATION_ERROR_CODE, normalizeValidationFields } from '../_shared/contract-response.ts';
@@ -18,40 +20,6 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('overlay-rejeicoes-auditoria');
-
-const RejeicaoSchema = z.object({
-  catalogo: z.enum([
-    'icms',
-    'iss',
-    'ncm',
-    'monofasico',
-    'mva_st',
-    'interestaduais',
-    'faixas_simples',
-  ]),
-  identificador: z.string().min(1).max(120),
-  descricao: z.string().max(300).nullable().optional(),
-  campo: z.string().min(1).max(80),
-  motivo: z.string().min(1).max(80),
-  valorRecebido: z.string().max(300).nullable().optional(),
-  severidade: z.enum(['critico', 'atencao']).default('critico'),
-});
-
-const BodySchema = z.discriminatedUnion('acao', [
-  z.object({
-    acao: z.literal('registrar'),
-    // A tabela exige empresa_id (NOT NULL) e a RLS isola por empresa.
-    empresaId: z.string().uuid(),
-    referencia: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    rejeicoes: z.array(RejeicaoSchema).max(1000),
-  }),
-  z.object({
-    acao: z.literal('resolver'),
-    id: z.string().uuid(),
-    resolvido: z.boolean(),
-    observacao: z.string().max(500).nullable().optional(),
-  }),
-]);
 
 function json(payload: unknown, status = 200, headers: Record<string, string> = corsHeaders) {
   return new Response(JSON.stringify(payload), {
@@ -83,17 +51,17 @@ Deno.serve(
       if (userError || !userData?.user) return res({ error: 'unauthorized' }, 401);
       const userId = userData.user.id;
 
-      // 2) Autorização: escrita restrita a admin/manager (checagem server-side).
-      const [{ data: isAdmin }, { data: isManager }] = await Promise.all([
+      // 2) Autorização: os mesmos papéis da RLS da tabela (admin/financeiro).
+      const [{ data: isAdmin }, { data: isFinanceiro }] = await Promise.all([
         admin.rpc('has_role', { _user_id: userId, _role: 'admin' }),
-        admin.rpc('has_role', { _user_id: userId, _role: 'manager' }),
+        admin.rpc('has_role', { _user_id: userId, _role: 'financeiro' }),
       ]);
-      if (!isAdmin && !isManager) return res({ error: 'forbidden' }, 403);
+      if (!isAdmin && !isFinanceiro) return res({ error: 'forbidden' }, 403);
 
       // 3) Validação de entrada.
-      let body: z.infer<typeof BodySchema>;
+      let body: z.infer<typeof RequestSchema>;
       try {
-        const parsed = BodySchema.safeParse(await req.json());
+        const parsed = RequestSchema.safeParse(await req.json());
         if (!parsed.success) {
           return res(
             {
@@ -117,7 +85,7 @@ Deno.serve(
       }
 
       if (body.acao === 'resolver') {
-        // Manager só resolve rejeição de empresa a que está vinculado (mesma
+        // Financeiro só resolve rejeição de empresa a que está vinculado (mesma
         // regra da RLS: admin global, demais por empresa_acessivel).
         if (!isAdmin) {
           const { data: alvo, error: alvoError } = await admin
@@ -189,6 +157,9 @@ Deno.serve(
               valor_recebido: r.valorRecebido ?? null,
               descricao: r.descricao ?? null,
               severidade: r.severidade,
+              // Voltou a ocorrer: deixa de estar corrigida.
+              resolvido_em: null,
+              resolvido_por: null,
             })
             .eq('id', atual.id);
           if (!error) atualizados += 1;
@@ -196,6 +167,8 @@ Deno.serve(
         }
         novos.push({
           empresa_id: empresaId,
+          // NOT NULL sem default na tabela; o código da rejeição é o próprio motivo.
+          codigo_rejeicao: r.motivo,
           catalogo: r.catalogo,
           identificador: r.identificador,
           descricao: r.descricao ?? null,

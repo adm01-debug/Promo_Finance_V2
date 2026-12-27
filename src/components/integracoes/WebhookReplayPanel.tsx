@@ -331,8 +331,8 @@ function FilaFalhasWebhook() {
           </div>
         ) : linhas.length === 0 ? (
           <div className="rounded-xl border border-dashed p-8 text-center">
-            <Inbox className="mx-auto mb-2 h-8 w-8 text-muted-foreground/30" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/50">
+            <Inbox className="mx-auto mb-2 h-8 w-8 text-muted-foreground/80" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">
               Nenhum webhook em falha
             </p>
           </div>
@@ -390,7 +390,7 @@ function FilaFalhasWebhook() {
                         {l.error_message}
                       </p>
                     )}
-                    <p className="text-[10px] text-muted-foreground/70">
+                    <p className="text-[10px] text-muted-foreground/80">
                       tentativas {l.attempts ?? 0}
                       {l.max_attempts ? `/${l.max_attempts}` : ''} · último erro{' '}
                       {dataCurta(l.last_error_at)}

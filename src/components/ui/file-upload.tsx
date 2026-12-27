@@ -302,6 +302,7 @@ export function FileUpload({
                   )}
                   {fileInfo.status === 'pending' && (
                     <button
+                      aria-label="Remover arquivo"
                       onClick={() => removeFile(fileInfo.id)}
                       className="p-1 text-muted-foreground hover:text-foreground"
                     >
@@ -360,6 +361,7 @@ export function SimpleFileInput({
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <span className="truncate max-w-[200px]">{value.name}</span>
           <button
+            aria-label="Remover arquivo"
             type="button"
             onClick={() => {
               onChange?.(null);

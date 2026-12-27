@@ -112,7 +112,7 @@ export function DashboardMetricasTributarias() {
             </div>
             <div className="flex items-center gap-4">
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger className="w-48">
+                <SelectTrigger aria-label="Selecione empresa" className="w-48">
                   <SelectValue placeholder="Selecione empresa" />
                 </SelectTrigger>
                 <SelectContent>
@@ -127,7 +127,7 @@ export function DashboardMetricasTributarias() {
                 value={String(periodoMeses)}
                 onValueChange={(v) => setPeriodoMeses(Number(v))}
               >
-                <SelectTrigger className="w-32">
+                <SelectTrigger aria-label="Período" className="w-32">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

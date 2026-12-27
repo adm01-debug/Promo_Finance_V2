@@ -60,7 +60,7 @@ export function ClientesFiltersPanel({
         badge="Filtros"
       >
         <Select value={statusFilter} onValueChange={onStatusChange}>
-          <SelectTrigger className="w-[130px] h-9">
+          <SelectTrigger aria-label="Status" className="w-[130px] h-9">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -71,7 +71,7 @@ export function ClientesFiltersPanel({
         </Select>
 
         <Select value={estadoFilter} onValueChange={onEstadoChange}>
-          <SelectTrigger className="w-[130px] h-9">
+          <SelectTrigger aria-label="Estado" className="w-[130px] h-9">
             <SelectValue placeholder="Estado" />
           </SelectTrigger>
           <SelectContent>
@@ -85,7 +85,7 @@ export function ClientesFiltersPanel({
         </Select>
 
         <Select value={scoreFilter} onValueChange={onScoreChange}>
-          <SelectTrigger className="w-[140px] h-9">
+          <SelectTrigger aria-label="Score" className="w-[140px] h-9">
             <SelectValue placeholder="Score" />
           </SelectTrigger>
           <SelectContent>

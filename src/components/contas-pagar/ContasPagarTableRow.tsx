@@ -95,8 +95,8 @@ export const ContasPagarTableRow = memo(
                 {conta.fornecedor_nome}
               </p>
               <div className="flex items-center gap-2 mt-0.5">
-                <TipoIcon className="h-3 w-3 text-muted-foreground/40" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 capitalize">
+                <TipoIcon className="h-3 w-3 text-muted-foreground/80" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80 capitalize">
                   {rotuloTipoCobranca(conta.tipo_cobranca)}
                 </span>
               </div>
@@ -167,7 +167,7 @@ export const ContasPagarTableRow = memo(
               {conta.numero_documento && (
                 <Badge
                   variant="outline"
-                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-line bg-card/5 text-muted-foreground/60 tracking-wider"
+                  className="text-[9px] font-black uppercase px-1.5 py-0 rounded-md border-line bg-card/5 text-muted-foreground/80 tracking-wider"
                 >
                   REF: {conta.numero_documento}
                 </Badge>
@@ -199,7 +199,7 @@ export const ContasPagarTableRow = memo(
                 'h-10 w-10 rounded-xl flex items-center justify-center border transition-all duration-500 shadow-sm',
                 overdueDays > 0 && conta.status !== 'pago'
                   ? 'bg-destructive/10 border-destructive/20 text-destructive'
-                  : 'bg-card/5 border-line-2 text-muted-foreground/40'
+                  : 'bg-card/5 border-line-2 text-muted-foreground/80'
               )}
             >
               <Calendar className="h-5 w-5" />
@@ -213,7 +213,7 @@ export const ContasPagarTableRow = memo(
                   Payment Critical
                 </p>
               ) : overdueDays < 0 && conta.status !== 'pago' ? (
-                <p className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest mt-0.5">
+                <p className="text-[10px] font-black text-muted-foreground/80 uppercase tracking-widest mt-0.5">
                   {getRelativeTime(conta.data_vencimento)}
                 </p>
               ) : null}
@@ -225,7 +225,7 @@ export const ContasPagarTableRow = memo(
           {conta.centro_custo_nome || conta.centros_custo?.nome ? (
             <Badge
               variant="outline"
-              className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 border-line bg-card/5 px-2 py-0.5"
+              className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/80 border-line bg-card/5 px-2 py-0.5"
             >
               {conta.centro_custo_nome || conta.centros_custo?.nome}
             </Badge>

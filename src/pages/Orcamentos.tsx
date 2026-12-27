@@ -119,6 +119,7 @@ const Orcamentos = () => {
         >
           <div className="flex items-center gap-3">
             <Input
+              aria-label="Mês"
               type="month"
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}

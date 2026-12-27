@@ -37,7 +37,7 @@ export default function SimuladorAntecipacaoPage() {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-[0.2em] animate-fade-in">
               <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Liquidity Optimization
+              Otimização de liquidez
             </div>
             <h1 className="text-5xl font-black tracking-tighter md:text-6xl lg:text-7xl">
               Simulador de{' '}
@@ -45,7 +45,7 @@ export default function SimuladorAntecipacaoPage() {
                 Antecipação
               </span>
             </h1>
-            <p className="text-xl text-muted-foreground/70 max-w-2xl leading-relaxed font-medium italic">
+            <p className="text-xl text-muted-foreground/80 max-w-2xl leading-relaxed font-medium italic">
               Injete capital estratégico no seu fluxo de caixa através da antecipação inteligente de
               ativos.
             </p>

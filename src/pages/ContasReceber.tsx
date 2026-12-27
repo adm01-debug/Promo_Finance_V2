@@ -43,6 +43,8 @@ export default function ContasReceber() {
     isDeleting,
     isLoading,
     isUpdating,
+    listaQuery,
+    kpisQuery,
     filterType,
     viewMode,
     detailDrawerOpen,
@@ -131,6 +133,11 @@ export default function ContasReceber() {
       icon: <CheckCircle2 className="h-4 w-4" />,
       variant: 'default' as const,
       onClick: handleBulkMarkAsReceived,
+      confirm: {
+        title: `Dar baixa em ${selectedCount} conta(s) a receber`,
+        description: `Esta ação marca ${selectedCount} conta(s) selecionada(s) como recebida(s) e não pode ser desfeita automaticamente.`,
+        confirmLabel: 'Marcar como recebido',
+      },
     },
     {
       id: 'cancel',
@@ -182,7 +189,7 @@ export default function ContasReceber() {
 
       <div className="w-px h-8 bg-card/10 mx-2" />
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <ExportMenu
           data={sortedContas}
           columns={contasReceberColumns}
@@ -218,7 +225,7 @@ export default function ContasReceber() {
           <Settings className="h-5 w-5" />
         </Button>
         <Button size="lg" className="premium-button" onClick={() => setFormOpen(true)}>
-          <Plus className="h-5 w-5" /> Novo Comando
+          <Plus className="h-5 w-5" /> Novo Registro
         </Button>
       </div>
     </>
@@ -266,6 +273,8 @@ export default function ContasReceber() {
         handleViewConta={handleViewConta}
         isLoading={isLoading}
         isUpdating={isUpdating}
+        listaQuery={listaQuery}
+        kpisQuery={kpisQuery}
         pageSize={pageSize}
         currentPage={currentPage}
         totalPages={totalPages}

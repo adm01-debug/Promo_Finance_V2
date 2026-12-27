@@ -91,7 +91,7 @@ export function SubscriptionRow({
               htmlFor={`push-${filter.id}`}
               className={cn(
                 'text-[11px] font-normal cursor-pointer',
-                pushSupported ? 'text-muted-foreground' : 'text-muted-foreground/40'
+                pushSupported ? 'text-muted-foreground' : 'text-muted-foreground/80'
               )}
             >
               Push
@@ -126,7 +126,7 @@ export function SubscriptionRow({
         </p>
       )}
       {active && !realtimeOn && (
-        <p className="text-[10px] text-muted-foreground/70 mt-2 italic">
+        <p className="text-[10px] text-muted-foreground/80 mt-2 italic">
           Preferência salva. Tempo real será aplicado quando este módulo ganhar suporte.
         </p>
       )}

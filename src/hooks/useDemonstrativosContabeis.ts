@@ -18,6 +18,7 @@ import type {
   DRELinha,
 } from '@/lib/contabilidade/demonstrativos-competencia';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
+import { parseDateOnly } from '@/lib/formatters';
 
 // ----------- Hook principal -----------
 export function useDemonstrativosContabeis(params: {
@@ -29,11 +30,16 @@ export function useDemonstrativosContabeis(params: {
   const { empresaId, ano, mes, fonte } = params;
 
   // Caixa (legado): usa contas a pagar/receber + bancárias
-  const { data: contasReceberAgregado } = useContasReceber();
+  const contasReceberQuery = useContasReceber();
+  const { data: contasReceberAgregado } = contasReceberQuery;
   const contasReceber = contasReceberAgregado?.rows ?? [];
-  const { data: contasPagarAgregado } = useContasPagar();
+  const contasPagarQuery = useContasPagar();
+  const { data: contasPagarAgregado } = contasPagarQuery;
   const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasBancarias } = useContasBancarias();
+  const contasBancariasQuery = useContasBancarias();
+  const { data: contasBancarias } = contasBancariasQuery;
+  const erroCaixa =
+    contasReceberQuery.error ?? contasPagarQuery.error ?? contasBancariasQuery.error ?? null;
 
   // Competência: lê partidas contábeis no período + acumulado até o fim do período
   const inicio = `${ano}-${String(mes + 1).padStart(2, '0')}-01`;
@@ -67,7 +73,7 @@ export function useDemonstrativosContabeis(params: {
     staleTime: 5 * 60 * 1000,
   });
 
-  return useMemo<DemonstrativosResult>(() => {
+  const resultado = useMemo<DemonstrativosResult>(() => {
     if (fonte === 'competencia') {
       const all = partidasQuery.data || [];
       const periodo = all.filter(
@@ -94,13 +100,13 @@ export function useDemonstrativosContabeis(params: {
     const dataInicio = new Date(ano, mes, 1);
     const dataFim = new Date(ano, mes + 1, 0);
     const recebimentos = (contasReceber || []).filter((cr) => {
-      const data = new Date(cr.data_vencimento ?? '');
+      const data = parseDateOnly(cr.data_vencimento ?? '');
       const dentro = data >= dataInicio && data <= dataFim;
       const empOk = empresaId === 'todas' || cr.empresa_id === empresaId;
       return dentro && empOk && cr.status === 'pago';
     });
     const pagamentos = (contasPagar || []).filter((cp) => {
-      const data = new Date(cp.data_vencimento ?? '');
+      const data = parseDateOnly(cp.data_vencimento ?? '');
       const dentro = data >= dataInicio && data <= dataFim;
       const empOk = empresaId === 'todas' || cp.empresa_id === empresaId;
       return dentro && empOk && cp.status === 'pago';
@@ -297,9 +303,10 @@ export function useDemonstrativosContabeis(params: {
       cobertura: { totalLancamentos: 0, totalPartidas: 0 },
       origem: 'caixa',
       isLoading: false,
-      error: null,
+      error: erroCaixa,
     };
   }, [
+    erroCaixa,
     fonte,
     partidasQuery.data,
     partidasQuery.isLoading,
@@ -313,4 +320,13 @@ export function useDemonstrativosContabeis(params: {
     inicio,
     fim,
   ]);
+
+  const consultas =
+    fonte === 'competencia'
+      ? [partidasQuery]
+      : [contasReceberQuery, contasPagarQuery, contasBancariasQuery];
+  return {
+    ...resultado,
+    refetch: () => consultas.filter((q) => q.error).forEach((q) => void q.refetch()),
+  };
 }

@@ -78,10 +78,10 @@ export function DrawerTimelineTab({
                 <div className="absolute left-6 top-1 h-2 w-2 rounded-full bg-card/20 border border-background z-10" />
                 <div className="text-sm">
                   <div className="flex items-center gap-2">
-                    <p className="font-bold text-muted-foreground/60 text-[10px] uppercase tracking-widest">
+                    <p className="font-bold text-muted-foreground/80 text-[10px] uppercase tracking-widest">
                       {operacaoLabels[item.operacao] || item.operacao}
                     </p>
-                    <span className="text-[10px] text-muted-foreground/40">
+                    <span className="text-[10px] text-muted-foreground/80">
                       • {formatDateTime(item.created_at)}
                     </span>
                   </div>
@@ -131,7 +131,7 @@ export function DrawerTimelineTab({
                   >
                     {config.label}
                   </p>
-                  <span className="text-[10px] text-muted-foreground/40">
+                  <span className="text-[10px] text-muted-foreground/80">
                     • {formatDateTime(item.timestamp)}
                   </span>
                 </div>

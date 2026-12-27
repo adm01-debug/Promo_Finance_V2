@@ -99,9 +99,18 @@ export default defineConfig(({ mode }) => {
     build: {
       rolldownOptions: {
         output: {
-          manualChunks(id) {
-            const chunks: Record<string, string[]> = {
-              'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          // Prioridade decrescente: recharts por último, senão ele leva junto o React
+          // e as dependências comuns, e a biblioteca de gráficos volta a carregar no login.
+          codeSplitting: {
+            groups: Object.entries({
+              'react-vendor': [
+                'react',
+                'react-dom',
+                'react-router-dom',
+                'clsx',
+                'use-sync-external-store',
+                '@oxc-project+runtime',
+              ],
               'query-vendor': ['@tanstack/react-query'],
               'ui-vendor': [
                 '@radix-ui/react-dialog',
@@ -111,19 +120,20 @@ export default defineConfig(({ mode }) => {
                 '@radix-ui/react-popover',
                 '@radix-ui/react-tooltip',
               ],
-              'chart-vendor': ['recharts'],
               'supabase-vendor': ['@supabase/supabase-js'],
               'date-vendor': ['date-fns'],
               'animation-vendor': ['framer-motion'],
               'form-vendor': ['react-hook-form', 'zod', '@hookform/resolvers'],
               'confetti-vendor': ['canvas-confetti'],
-            };
-
-            for (const [chunk, packages] of Object.entries(chunks)) {
-              if (packages.some((pkg) => id.includes(`/node_modules/${pkg}/`))) {
-                return chunk;
-              }
-            }
+              'chart-vendor': ['recharts'],
+            }).map(([name, packages], indice) => ({
+              name,
+              priority: 100 - indice,
+              test: (id: string) =>
+                packages.some(
+                  (pkg) => id.includes(`/node_modules/${pkg}/`) || id.startsWith(`\0${pkg}@`)
+                ),
+            })),
           },
         },
       },

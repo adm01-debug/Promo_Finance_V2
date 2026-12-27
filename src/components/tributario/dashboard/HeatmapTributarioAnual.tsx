@@ -61,6 +61,7 @@ export function HeatmapTributarioAnual({ empresaId }: Props) {
           </CardTitle>
           <div className="flex items-center gap-2">
             <select
+              aria-label="Ano"
               value={ano}
               onChange={(e) => setAno(Number(e.target.value))}
               className="h-8 rounded-md border border-input bg-background px-2 text-sm"

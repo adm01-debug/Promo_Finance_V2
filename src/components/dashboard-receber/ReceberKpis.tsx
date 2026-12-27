@@ -163,8 +163,8 @@ export function ReceberInadimplenciaBar({ kpis }: ReceberKpisProps) {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground/60">
-                  Risk Intelligence
+                <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground/80">
+                  Análise de risco
                 </span>
                 <Badge
                   variant="outline"
@@ -193,8 +193,8 @@ export function ReceberInadimplenciaBar({ kpis }: ReceberKpisProps) {
                 {formatCurrency(kpis.vencido)} vencido de {formatCurrency(kpis.totalReceber)} total
                 a receber
               </p>
-              <p className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-tighter">
-                Real-time Audit Log Active
+              <p className="text-[10px] font-black text-muted-foreground/80 uppercase tracking-tighter">
+                Registro de auditoria ativo
               </p>
             </div>
           </CardContent>

@@ -30,7 +30,7 @@
   --t0: rgb(var(--t0-rgb));
   --t1-rgb: 154 161 178;
   --t1: rgb(var(--t1-rgb));
-  --t2-rgb: 95 102 120;
+  --t2-rgb: 124 132 152;
   --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
@@ -98,7 +98,7 @@
   --t0: rgb(var(--t0-rgb));
   --t1-rgb: 90 97 115;
   --t1: rgb(var(--t1-rgb));
-  --t2-rgb: 144 151 168;
+  --t2-rgb: 100 107 125;
   --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
@@ -154,7 +154,7 @@
   --t0: rgb(var(--t0-rgb));
   --t1-rgb: 154 161 178;
   --t1: rgb(var(--t1-rgb));
-  --t2-rgb: 95 102 120;
+  --t2-rgb: 124 132 152;
   --t2: rgb(var(--t2-rgb));
 
   /* Acentos */
@@ -204,7 +204,8 @@
   --card-foreground: 230 33% 96%;
   --popover: 227 27% 6%;
   --popover-foreground: 230 33% 96%;
-  --primary: 252 100% 68%;
+  --primary: 252 100% 67%;
+  --primary-text: 252 100% 78%;
   --primary-foreground: 0 0% 100%;
   --secondary: 229 23% 9%;
   --secondary-foreground: 230 33% 96%;
@@ -246,6 +247,7 @@
   --popover: 0 0% 100%;
   --popover-foreground: 225 21% 11%;
   --primary: 250 99% 65%;
+  --primary-text: 250 70% 45%;
   --primary-foreground: 0 0% 100%;
   --secondary: 230 30% 96%;
   --secondary-foreground: 225 21% 11%;

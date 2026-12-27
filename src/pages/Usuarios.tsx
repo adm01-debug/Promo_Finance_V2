@@ -327,7 +327,7 @@ export default function Usuarios() {
                               }
                               disabled={userItem.id === user?.id}
                             >
-                              <SelectTrigger className="w-40 ml-auto">
+                              <SelectTrigger aria-label="Selecionar" className="w-40 ml-auto">
                                 <SelectValue placeholder="Selecionar..." />
                               </SelectTrigger>
                               <SelectContent>

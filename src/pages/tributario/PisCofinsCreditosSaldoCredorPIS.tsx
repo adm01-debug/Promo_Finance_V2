@@ -29,6 +29,7 @@ export function PisCofinsCreditosSaldoCredorPIS({
       <div className="space-y-2">
         <Label>Saldo credor PIS</Label>
         <Input
+          aria-label="Saldo credor PIS"
           inputMode="decimal"
           value={String(saldoPis)}
           onChange={(e) => setSaldoPis(num(e.target.value))}
@@ -37,6 +38,7 @@ export function PisCofinsCreditosSaldoCredorPIS({
       <div className="space-y-2">
         <Label>Saldo credor COFINS</Label>
         <Input
+          aria-label="Saldo credor COFINS"
           inputMode="decimal"
           value={String(saldoCofins)}
           onChange={(e) => setSaldoCofins(num(e.target.value))}
@@ -45,6 +47,7 @@ export function PisCofinsCreditosSaldoCredorPIS({
       <div className="space-y-2">
         <Label>Retenções PIS</Label>
         <Input
+          aria-label="Retenções PIS"
           inputMode="decimal"
           value={String(retPis)}
           onChange={(e) => setRetPis(num(e.target.value))}
@@ -53,6 +56,7 @@ export function PisCofinsCreditosSaldoCredorPIS({
       <div className="space-y-2">
         <Label>Retenções COFINS</Label>
         <Input
+          aria-label="Retenções COFINS"
           inputMode="decimal"
           value={String(retCofins)}
           onChange={(e) => setRetCofins(num(e.target.value))}

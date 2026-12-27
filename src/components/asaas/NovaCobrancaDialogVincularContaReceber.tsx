@@ -22,8 +22,7 @@ interface NovaCobrancaDialogVincularContaReceberProps {
   contaReceberId: string;
   handleSelectPendencia: (id: string) => void;
   pendencias:
-    | { id: string; descricao: string; valor: number; data_vencimento: string }[]
-    | undefined;
+    { id: string; descricao: string; valor: number; data_vencimento: string }[] | undefined;
   customers: import('@/hooks/useAsaas.types').AsaasCustomer[];
   setTab: import('react').Dispatch<import('react').SetStateAction<'cliente' | 'cobranca'>>;
   customerId: string;
@@ -160,7 +159,7 @@ export function NovaCobrancaDialogVincularContaReceber({
         <div className="space-y-2">
           <Label>Vincular Conta a Receber</Label>
           <Select value={contaReceberId} onValueChange={handleSelectPendencia}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Vincular Conta a Receber">
               <SelectValue placeholder="Opcional" />
             </SelectTrigger>
             <SelectContent>
@@ -184,7 +183,7 @@ export function NovaCobrancaDialogVincularContaReceber({
             </div>
           ) : (
             <Select value={customerId} onValueChange={setCustomerId}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Cliente ASAAS">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -204,6 +203,7 @@ export function NovaCobrancaDialogVincularContaReceber({
         <div className="space-y-2">
           <Label>Valor (R$) *</Label>
           <Input
+            aria-label="Valor (R$)"
             type="number"
             step="0.01"
             min="0.01"
@@ -215,6 +215,7 @@ export function NovaCobrancaDialogVincularContaReceber({
         <div className="space-y-2">
           <Label>Vencimento *</Label>
           <Input
+            aria-label="Vencimento"
             type="date"
             value={vencimento}
             onChange={(e) => setVencimento(e.target.value)}
@@ -224,7 +225,7 @@ export function NovaCobrancaDialogVincularContaReceber({
         <div className="space-y-2">
           <Label>Parcelas</Label>
           <Select value={parcelas} onValueChange={setParcelas}>
-            <SelectTrigger>
+            <SelectTrigger aria-label="Parcelas">
               <SelectValue placeholder="À vista" />
             </SelectTrigger>
             <SelectContent>
@@ -267,6 +268,7 @@ export function NovaCobrancaDialogVincularContaReceber({
       <div className="space-y-2">
         <Label>Descrição</Label>
         <Textarea
+          aria-label="Descrição"
           value={descricao}
           onChange={(e) => setDescricao(e.target.value)}
           placeholder="Descrição da cobrança..."

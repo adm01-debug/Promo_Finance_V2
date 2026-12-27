@@ -398,7 +398,7 @@ export function ContaReceberDetailDrawer({
                 ) : (
                   <div className="text-center py-10 px-4 rounded-2xl border border-dashed border-line bg-black/10">
                     <Banknote className="h-8 w-8 text-foreground/5 mx-auto mb-3" />
-                    <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/30">
+                    <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/80">
                       Nenhum boleto gerado
                     </p>
                   </div>

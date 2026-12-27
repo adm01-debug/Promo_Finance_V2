@@ -15,6 +15,7 @@ import { WebAuthnManager } from '@/components/auth/WebAuthnManager';
 import { SsoProfileSyncBanner } from '@/components/profile/SsoProfileSyncBanner';
 import { VerificacaoEmailCard } from '@/components/profile/VerificacaoEmailCard';
 import { logger } from '@/lib/logger';
+import { erroSenhaForte } from '@/lib/senha-regras';
 import { invokeEdge } from '@/lib/edge-function-error';
 
 export default function MeuPerfil() {
@@ -82,8 +83,9 @@ export default function MeuPerfil() {
   };
 
   const handleChangePassword = async () => {
-    if (newPassword.length < 6) {
-      toast.error('Senha deve ter pelo menos 6 caracteres');
+    const erroSenha = erroSenhaForte(newPassword);
+    if (erroSenha) {
+      toast.error(erroSenha);
       return;
     }
     setChangingPassword(true);
@@ -195,7 +197,7 @@ export default function MeuPerfil() {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Mínimo 6 caracteres"
+              placeholder="8 caracteres, com maiúscula, número e símbolo"
             />
           </div>
           <Button

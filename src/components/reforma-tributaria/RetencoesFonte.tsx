@@ -134,7 +134,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Empresa</Label>
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger className="w-64">
+                <SelectTrigger aria-label="Empresa" className="w-64">
                   <SelectValue placeholder="Selecione a empresa" />
                 </SelectTrigger>
                 <SelectContent>
@@ -149,6 +149,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Competência</Label>
               <Input
+                aria-label="Competência"
                 type="month"
                 value={competencia}
                 onChange={(e) => setCompetencia(e.target.value)}
@@ -161,7 +162,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                 value={tipoFiltro}
                 onValueChange={(v) => setTipoFiltro(v as TipoRetencao | 'todos')}
               >
-                <SelectTrigger className="w-40">
+                <SelectTrigger aria-label="Tipo" className="w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -196,7 +197,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                           setNovaRetencao((prev) => ({ ...prev, tipo_retencao: v as TipoRetencao }))
                         }
                       >
-                        <SelectTrigger>
+                        <SelectTrigger aria-label="Tipo de Retenção">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -219,7 +220,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                           }))
                         }
                       >
-                        <SelectTrigger>
+                        <SelectTrigger aria-label="Tipo de Operação">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -232,6 +233,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                   <div className="space-y-2">
                     <Label>Participante</Label>
                     <Input
+                      aria-label="Participante"
                       value={novaRetencao.nome_participante}
                       onChange={(e) =>
                         setNovaRetencao((prev) => ({ ...prev, nome_participante: e.target.value }))
@@ -242,6 +244,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                   <div className="space-y-2">
                     <Label>CNPJ/CPF</Label>
                     <Input
+                      aria-label="CNPJ/CPF"
                       value={novaRetencao.cnpj_participante}
                       onChange={(e) =>
                         setNovaRetencao((prev) => ({ ...prev, cnpj_participante: e.target.value }))
@@ -253,6 +256,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                     <div className="space-y-2">
                       <Label>Valor Base</Label>
                       <Input
+                        aria-label="Valor Base"
                         type="number"
                         value={novaRetencao.valor_base}
                         onChange={(e) =>
@@ -268,6 +272,7 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                     <div className="space-y-2">
                       <Label>Data Fato Gerador</Label>
                       <Input
+                        aria-label="Data Fato Gerador"
                         type="date"
                         value={novaRetencao.data_fato_gerador}
                         onChange={(e) =>

@@ -59,6 +59,7 @@ export function SegundaViaDialog({ open, onOpenChange, asaasId, empresaId }: Pro
           <div className="space-y-2">
             <Label>Nova data de vencimento *</Label>
             <Input
+              aria-label="Nova data de vencimento"
               type="date"
               value={novaData}
               onChange={(e) => setNovaData(e.target.value)}

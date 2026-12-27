@@ -37,17 +37,17 @@ function renderStatus() {
   return render(
     <MemoryRouter initialEntries={['/status']}>
       <TooltipProvider>
-      <Routes>
-        <Route path="/auth" element={<div>tela de login</div>} />
-        <Route
-          path="/status"
-          element={
-            <ProtectedRoute requiredRoles={['admin']}>
-              <DestinoStatus />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
+        <Routes>
+          <Route path="/auth" element={<div>tela de login</div>} />
+          <Route
+            path="/status"
+            element={
+              <ProtectedRoute requiredRoles={['admin']}>
+                <DestinoStatus />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
       </TooltipProvider>
     </MemoryRouter>
   );

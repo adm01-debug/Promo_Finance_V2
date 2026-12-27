@@ -44,6 +44,7 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { parseDateOnly } from '@/lib/formatters';
 
 const PRIORIDADE_CONFIG = {
   critica: { color: 'text-destructive bg-destructive/10', icon: AlertOctagon, label: 'Crítica' },
@@ -97,7 +98,7 @@ export function PlanosAcaoPanel() {
               </div>
               <div>
                 <CardTitle className="text-2xl font-black tracking-tight">Planos de Ação</CardTitle>
-                <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/50">
+                <CardDescription className="text-xs font-bold uppercase tracking-widest text-muted-foreground/80">
                   Gestão de iniciativas estratégicas
                 </CardDescription>
               </div>
@@ -186,7 +187,7 @@ export function PlanosAcaoPanel() {
                           {plano.status === 'concluido' ? (
                             <CheckCircle2 className="h-6 w-6 text-success" />
                           ) : (
-                            <Circle className="h-6 w-6 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+                            <Circle className="h-6 w-6 text-muted-foreground/80 group-hover:text-primary transition-colors" />
                           )}
                         </Button>
 
@@ -211,20 +212,22 @@ export function PlanosAcaoPanel() {
                             </div>
                           </div>
 
-                          <p className="text-sm text-muted-foreground/70 mb-4 line-clamp-1">
+                          <p className="text-sm text-muted-foreground/80 mb-4 line-clamp-1">
                             {plano.descricao}
                           </p>
 
                           <div className="flex items-center gap-6 flex-wrap">
                             {plano.prazo && (
-                              <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/50">
+                              <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/80">
                                 <Calendar className="h-3.5 w-3.5" />
-                                {format(new Date(plano.prazo), "dd 'de' MMM", { locale: ptBR })}
+                                {format(parseDateOnly(plano.prazo), "dd 'de' MMM", {
+                                  locale: ptBR,
+                                })}
                               </div>
                             )}
 
                             {plano.responsavel && (
-                              <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/50">
+                              <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground/80">
                                 <User className="h-3.5 w-3.5" />
                                 {plano.responsavel}
                               </div>

@@ -273,6 +273,7 @@ export function CronJobsPanel() {
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Switch
+                                aria-label="Tarefa agendada ativa"
                                 checked={job.active}
                                 onCheckedChange={(checked) =>
                                   toggleJobMutation.mutate({ jobId: job.jobid, active: checked })

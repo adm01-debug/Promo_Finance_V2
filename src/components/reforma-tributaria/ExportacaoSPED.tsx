@@ -103,8 +103,6 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
     setProgresso(10);
 
     try {
-      // Simular processamento
-      await new Promise((r) => setTimeout(r, 500));
       setProgresso(30);
 
       const dadosEmpresa = {
@@ -160,8 +158,8 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
       downloadArquivoSPED(conteudo, nomeArquivo);
       setProgresso(100);
 
-      toast.success('Arquivo SPED gerado com sucesso', {
-        description: nomeArquivo,
+      toast.info('Arquivo SPED incompleto gerado para conferência', {
+        description: `${nomeArquivo} — não transmita como EFD oficial`,
       });
       // O gerador de EFD-Contribuições ainda emite só os blocos de abertura e
       // fechamento (sem C170/M200): avisar evita o arquivo ser transmitido ao
@@ -196,7 +194,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Empresa</Label>
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Empresa">
                   <SelectValue placeholder="Selecione a empresa" />
                 </SelectTrigger>
                 <SelectContent>
@@ -212,6 +210,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Competência</Label>
               <Input
+                aria-label="Competência"
                 type="month"
                 value={competencia}
                 onChange={(e) => setCompetencia(e.target.value)}
@@ -221,7 +220,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2">
               <Label>Tipo de Arquivo</Label>
               <Select value={tipoArquivo} onValueChange={(v) => setTipoArquivo(v as TipoArquivo)}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo de Arquivo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

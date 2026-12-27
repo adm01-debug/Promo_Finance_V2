@@ -45,7 +45,11 @@ export function Alert({
         <div className="text-sm">{children}</div>
       </div>
       {onClose && (
-        <button onClick={onClose} className="absolute top-3 right-3 p-1 hover:opacity-70">
+        <button
+          aria-label="Fechar"
+          onClick={onClose}
+          className="absolute top-3 right-3 p-1 hover:opacity-70"
+        >
           <X className="h-4 w-4" />
         </button>
       )}

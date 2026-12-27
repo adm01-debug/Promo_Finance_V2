@@ -32,6 +32,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
           <div className="relative group">
             <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary" />
             <select
+              aria-label="Empresa"
               className="w-full pl-10 h-14 bg-card/5 border-line rounded-2xl font-medium appearance-none text-sm"
               value={filters.empresa_id}
               onChange={(e) => setFilters((prev) => ({ ...prev, empresa_id: e.target.value }))}
@@ -86,6 +87,7 @@ export function FiltersBar({ filters, setFilters, onReset, onRefetch, empresas }
               Limpar
             </Button>
             <Button
+              aria-label="Atualizar"
               variant="outline"
               className="h-14 w-14 rounded-2xl bg-primary/10 text-primary border-primary/20"
               onClick={onRefetch}

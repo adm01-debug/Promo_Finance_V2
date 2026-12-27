@@ -99,7 +99,7 @@ export function PerDcompFormDialog({
                   setFormData((prev) => ({ ...prev, tipo_credito_origem: v as TipoCreditoOrigem }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tipo do Crédito">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -118,7 +118,7 @@ export function PerDcompFormDialog({
                 value={formData.tributo_origem}
                 onValueChange={(v) => setFormData((prev) => ({ ...prev, tributo_origem: v }))}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Tributo Origem">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -136,6 +136,7 @@ export function PerDcompFormDialog({
             <div className="space-y-2">
               <Label>Competência Origem</Label>
               <Input
+                aria-label="Competência Origem"
                 type="month"
                 value={formData.competencia_origem}
                 onChange={(e) =>
@@ -146,6 +147,7 @@ export function PerDcompFormDialog({
             <div className="space-y-2">
               <Label>Valor Original do Crédito</Label>
               <Input
+                aria-label="Valor Original do Crédito"
                 type="number"
                 value={formData.valor_original}
                 onChange={(e) =>
@@ -168,7 +170,7 @@ export function PerDcompFormDialog({
                     value={formData.tributo_destino}
                     onValueChange={(v) => setFormData((prev) => ({ ...prev, tributo_destino: v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Tributo Destino">
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -183,6 +185,7 @@ export function PerDcompFormDialog({
                 <div className="space-y-2">
                   <Label>Competência Destino</Label>
                   <Input
+                    aria-label="Competência Destino"
                     type="month"
                     value={formData.competencia_destino}
                     onChange={(e) =>
@@ -197,6 +200,7 @@ export function PerDcompFormDialog({
           <div className="space-y-2">
             <Label>Justificativa</Label>
             <Textarea
+              aria-label="Justificativa"
               value={formData.justificativa}
               onChange={(e) => setFormData((prev) => ({ ...prev, justificativa: e.target.value }))}
               placeholder="Descreva o motivo do pedido..."

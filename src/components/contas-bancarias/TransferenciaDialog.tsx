@@ -101,7 +101,7 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
           <div>
             <Label>Conta de Origem</Label>
             <Select value={contaOrigem} onValueChange={setContaOrigem}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Conta de Origem">
                 <SelectValue placeholder="Selecione a conta de origem" />
               </SelectTrigger>
               <SelectContent>
@@ -131,7 +131,7 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
           <div>
             <Label>Conta de Destino</Label>
             <Select value={contaDestino} onValueChange={setContaDestino}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Conta de Destino">
                 <SelectValue placeholder="Selecione a conta de destino" />
               </SelectTrigger>
               <SelectContent>
@@ -162,6 +162,7 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
             <div className="relative">
               <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
+                aria-label="Valor (R$)"
                 type="number"
                 step="0.01"
                 value={valor}
@@ -180,6 +181,7 @@ export function TransferenciaDialog({ open, onOpenChange }: TransferenciaDialogP
           <div>
             <Label>Descrição (opcional)</Label>
             <Textarea
+              aria-label="Descrição (opcional)"
               value={descricao}
               onChange={(e) => setDescricao(e.target.value)}
               placeholder="Motivo da transferência..."

@@ -3,8 +3,10 @@ import { test } from "node:test";
 
 import {
   avaliarMigrations,
+  lerModelosDoKit,
   migrationsAdicionadasNoPr,
   motivosDdlSilenciado,
+  semCopiaLiteralDoKit,
 } from "./migration-ddl-silenciado.mjs";
 
 test("migration nova com EXCEPTION ... THEN NULL em volta de CREATE INDEX reprova", () => {
@@ -105,4 +107,56 @@ test("avaliarMigrations nomeia arquivo e linha de cada violação", () => {
   assert.equal(violacoes.length, 1);
   assert.equal(violacoes[0].arquivo, "supabase/migrations/b.sql");
   assert.match(violacoes[0].motivo, /DO \$\$ IF/);
+});
+
+const MODELO_KIT = `create table if not exists public.outbox (id uuid primary key);
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'x') then
+    alter table public.outbox add constraint x check (true);
+  end if;
+end $$;
+create index if not exists outbox_idx on public.outbox (id);
+create function public.f() returns void language plpgsql as $f$
+begin
+  begin perform 1; exception when others then null; end;
+end $f$;
+`;
+
+test("cópia literal e inteira de modelo do kit fica fora da regra", () => {
+  assert.ok(motivosDdlSilenciado(MODELO_KIT).length > 0, "o modelo sozinho reprovaria");
+  const migration = `-- cabecalho do sistema\n${MODELO_KIT}\n-- bloco do sistema\nselect 1;\n`;
+  const violacoes = avaliarMigrations(["supabase/migrations/kit.sql"], {
+    ler: () => migration,
+    modelosKit: [MODELO_KIT],
+  });
+  assert.deepEqual(violacoes, []);
+});
+
+test("modelo do kit EDITADO na migration não ganha a isenção", () => {
+  const editado = MODELO_KIT.replace("check (true)", "check (1 = 1)");
+  const violacoes = avaliarMigrations(["supabase/migrations/kit.sql"], {
+    ler: () => editado,
+    modelosKit: [MODELO_KIT],
+  });
+  assert.ok(violacoes.length > 0);
+});
+
+test("o que o sistema escreve em volta da cópia do kit continua sob a regra", () => {
+  const migration = `${MODELO_KIT}
+DO $t$
+BEGIN
+  CREATE INDEX IF NOT EXISTS idx_x ON public.contas_pagar (empresa_id);
+EXCEPTION WHEN undefined_column THEN NULL;
+END $t$;`;
+  const violacoes = avaliarMigrations(["supabase/migrations/kit.sql"], {
+    ler: () => migration,
+    modelosKit: [MODELO_KIT],
+  });
+  assert.equal(violacoes.length, 1);
+  assert.match(violacoes[0].motivo, /EXCEPTION/);
+});
+
+test("sem modelos do kit, nada muda no texto avaliado", () => {
+  assert.equal(semCopiaLiteralDoKit("select 1;", []), "select 1;");
+  assert.deepEqual(lerModelosDoKit({ dir: "pasta/que/nao/existe" }), []);
 });

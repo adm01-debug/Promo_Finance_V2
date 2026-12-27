@@ -260,6 +260,7 @@ export function SugestaoMatchCard({
                         </div>
                         <div className="flex items-center gap-1">
                           <Button
+                            aria-label="Ver detalhes"
                             size="sm"
                             variant="ghost"
                             className="h-7 text-xs"

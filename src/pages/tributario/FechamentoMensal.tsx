@@ -20,7 +20,7 @@ export default function FechamentoMensalPage() {
         <PageHeader
           title="Fechamento Mensal Tributário"
           subtitle="Assistente inteligente para conferência, conciliação e encerramento do período fiscal."
-          badge="Fiscal Compliance"
+          badge="Conformidade fiscal"
           icon={FileCheck}
           gradientFrom="from-emerald-600"
           gradientVia="via-primary"

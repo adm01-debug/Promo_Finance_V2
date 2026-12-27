@@ -85,7 +85,7 @@ export function ExpertHistoryPanel({
                 />
               </div>
               <Select value={dateFilter} onValueChange={onDateFilterChange}>
-                <SelectTrigger className="w-[140px] h-9">
+                <SelectTrigger aria-label="Período" className="w-[140px] h-9">
                   <Calendar className="h-4 w-4 mr-2" />
                   <SelectValue placeholder="Período" />
                 </SelectTrigger>

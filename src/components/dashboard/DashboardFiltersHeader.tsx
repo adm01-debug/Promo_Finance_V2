@@ -69,7 +69,7 @@ export function DashboardFiltersHeader({
     <motion.div variants={itemVariants} className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2">
-          <div className="flex items-center gap-2.5 text-muted-foreground/60 mb-2">
+          <div className="flex items-center gap-2.5 text-muted-foreground/80 mb-2">
             <Calendar className="h-4 w-4 text-primary/60" />
             <span className="text-[10px] font-black uppercase tracking-[0.2em]">{dateStr}</span>
           </div>

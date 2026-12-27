@@ -8,13 +8,16 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Building2, AlertCircle, Lightbulb } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export function FluxoInterEmpresas() {
-  const { data: empresas = [], isLoading: le } = useEmpresas();
-  const { data: contas = [], isLoading: lc } = useContasBancarias();
+  const empresasQuery = useEmpresas();
+  const { data: empresas = [], isLoading: le } = empresasQuery;
+  const contasQuery = useContasBancarias();
+  const { data: contas = [], isLoading: lc } = contasQuery;
 
   // Fetch transferências inter-empresas
-  const { data: transferencias = [], isLoading: lt } = useQuery({
+  const transferenciasQuery = useQuery({
     queryKey: ['transferencias', 'intercompany'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -26,6 +29,7 @@ export function FluxoInterEmpresas() {
       return data || [];
     },
   });
+  const { data: transferencias = [], isLoading: lt } = transferenciasQuery;
 
   const isLoading = le || lc || lt;
 
@@ -66,6 +70,16 @@ export function FluxoInterEmpresas() {
     return { saldoEmpresa, sugestoes };
   }, [empresas, contas]);
 
+  const consultas = [empresasQuery, contasQuery, transferenciasQuery];
+  if (consultas.some((q) => q.error)) {
+    return (
+      <QueryErrorState
+        queries={consultas}
+        title="Não foi possível carregar o fluxo entre empresas"
+      />
+    );
+  }
+
   if (isLoading) {
     return <Skeleton className="h-96 rounded-xl" />;
   }
@@ -102,7 +116,7 @@ export function FluxoInterEmpresas() {
                 </div>
                 {idx < analise.saldoEmpresa.length - 1 && (
                   <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10">
-                    <ArrowRight className="h-5 w-5 text-muted-foreground/30" />
+                    <ArrowRight className="h-5 w-5 text-muted-foreground/80" />
                   </div>
                 )}
               </div>

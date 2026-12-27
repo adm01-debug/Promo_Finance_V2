@@ -300,6 +300,7 @@ export function MFASettings() {
                       </div>
                       {!session.is_current && (
                         <Button
+                          aria-label="Encerrar sessão"
                           variant="ghost"
                           size="sm"
                           className="text-destructive hover:text-destructive"

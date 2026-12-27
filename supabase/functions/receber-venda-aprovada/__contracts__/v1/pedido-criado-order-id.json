@@ -1,0 +1,33 @@
+{
+  "descricao": "Grafias do sales_outbox do Champions (order_id, total).",
+  "headers": {},
+  "v1": {
+    "event": "pedido.criado",
+    "correlation_key": "sales-1",
+    "payload": {
+      "order_id": "ord-77",
+      "order_number": "PED-77",
+      "cliente_nome": "Cliente Exemplo SA",
+      "total": 980,
+      "vencimento": "2027-03-01"
+    }
+  },
+  "v2": {
+    "event": "pedido.criado",
+    "correlation_key": "sales-1",
+    "payload": {
+      "order_id": "ord-77",
+      "order_number": "PED-77",
+      "cliente_nome": "Cliente Exemplo SA",
+      "total": 980,
+      "vencimento": "2027-03-01",
+      "os_id": "ord-77"
+    }
+  },
+  "retornos": {
+    "contas_receber": {
+      "id": "cr-2"
+    }
+  },
+  "efeitos": ["POST contas_receber"]
+}

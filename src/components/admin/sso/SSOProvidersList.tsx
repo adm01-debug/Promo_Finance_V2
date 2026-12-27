@@ -117,6 +117,7 @@ export function SSOProvidersList({ onEdit, onCreate }: Props) {
                       </div>
                     </div>
                     <Switch
+                      aria-label="Provedor ativo"
                       checked={p.ativo}
                       onCheckedChange={(v) => toggle.mutate({ id: p.id, ativo: v })}
                     />
@@ -164,7 +165,7 @@ export function SSOProvidersList({ onEdit, onCreate }: Props) {
                     </Button>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button variant="outline" size="sm">
+                        <Button aria-label="Excluir provedor" variant="outline" size="sm">
                           <Trash2 className="h-3 w-3 text-destructive" />
                         </Button>
                       </AlertDialogTrigger>

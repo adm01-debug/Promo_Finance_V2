@@ -30,7 +30,7 @@ function renderRota() {
   return render(
     <MemoryRouter initialEntries={['/dashboard']}>
       <ProtectedRoute>
-        <p>conte?do liberado</p>
+        <p>conteúdo liberado</p>
       </ProtectedRoute>
     </MemoryRouter>
   );
@@ -57,35 +57,44 @@ function cenario(overrides: Record<string, unknown>) {
 
 beforeEach(() => vi.clearAllMocks());
 
-describe('ProtectedRoute + n?vel de garantia', () => {
-  it('libera quem n?o tem fator MFA (aal1 para aal1)', () => {
+describe('ProtectedRoute + nível de garantia', () => {
+  it('libera quem não tem fator MFA (aal1 para aal1)', () => {
     cenario({ atual: 'aal1', proximo: 'aal1', desafioPendente: false });
     renderRota();
 
-    expect(screen.getByText('conte?do liberado')).toBeInTheDocument();
-    expect(screen.queryByText('Verifica??o em duas etapas')).not.toBeInTheDocument();
+    expect(screen.getByText('conteúdo liberado')).toBeInTheDocument();
+    expect(screen.queryByText('Verificação em duas etapas')).not.toBeInTheDocument();
   });
 
-  it('bloqueia a rota e pede o c?digo quando h? fator e a sess?o ? aal1', () => {
+  it('bloqueia a rota e pede o código quando h? fator e a sessão ? aal1', () => {
     cenario({ atual: 'aal1', proximo: 'aal2', desafioPendente: true });
     renderRota();
 
-    expect(screen.getByText('Verifica??o em duas etapas')).toBeInTheDocument();
-    expect(screen.queryByText('conte?do liberado')).not.toBeInTheDocument();
+    expect(screen.getByText('Verificação em duas etapas')).toBeInTheDocument();
+    expect(screen.queryByText('conteúdo liberado')).not.toBeInTheDocument();
   });
 
-  it('libera depois que a sess?o vira aal2', () => {
+  it('libera depois que a sessão vira aal2', () => {
     cenario({ atual: 'aal2', proximo: 'aal2', desafioPendente: false });
     renderRota();
 
-    expect(screen.getByText('conte?do liberado')).toBeInTheDocument();
+    expect(screen.getByText('conteúdo liberado')).toBeInTheDocument();
   });
 
-  it('n?o decide o acesso enquanto o aal est? sendo lido', () => {
+  it('não decide o acesso enquanto o aal est? sendo lido', () => {
     cenario({ carregando: true, desafioPendente: false });
     renderRota();
 
-    expect(screen.queryByText('conte?do liberado')).not.toBeInTheDocument();
-    expect(screen.queryByText('Verifica??o em duas etapas')).not.toBeInTheDocument();
+    expect(screen.queryByText('conteúdo liberado')).not.toBeInTheDocument();
+    expect(screen.queryByText('Verificação em duas etapas')).not.toBeInTheDocument();
+  });
+
+  it('bloqueia e oferece nova tentativa quando a verificação falha', () => {
+    cenario({ falhou: true });
+    renderRota();
+
+    expect(screen.queryByText('conteúdo liberado')).not.toBeInTheDocument();
+    screen.getByRole('button', { name: 'Tentar novamente' }).click();
+    expect(mocks.nivel.recarregar).toHaveBeenCalledTimes(1);
   });
 });

@@ -94,7 +94,7 @@ export function PerDcompPanel({ empresaId: initialEmpresaId }: Props) {
             <div className="space-y-2 min-w-48">
               <Label>Empresa</Label>
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Empresa">
                   <SelectValue placeholder="Selecione a empresa" />
                 </SelectTrigger>
                 <SelectContent>

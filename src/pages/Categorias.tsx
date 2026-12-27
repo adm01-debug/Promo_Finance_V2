@@ -41,7 +41,7 @@ export default function Categorias() {
         <PageHeader
           title="Categorias Financeiras"
           subtitle="Gerencie a classificação de receitas e despesas do seu negócio."
-          badge="Chart of Accounts"
+          badge="Plano de contas"
           icon={Tag}
           actions={
             <Button

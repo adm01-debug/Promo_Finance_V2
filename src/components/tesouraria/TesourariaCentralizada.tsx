@@ -21,15 +21,20 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { ProjectedCashFlowChart } from './ProjectedCashFlowChart';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const SALDO_MINIMO_ALERTA = 1000;
 
 export function TesourariaCentralizada() {
-  const { data: empresas = [], isLoading: le } = useEmpresas();
-  const { data: contas = [], isLoading: lc } = useContasBancarias();
-  const { data: pagarAgregado } = useContasPagar();
+  const empresasQuery = useEmpresas();
+  const { data: empresas = [], isLoading: le } = empresasQuery;
+  const contasQuery = useContasBancarias();
+  const { data: contas = [], isLoading: lc } = contasQuery;
+  const pagarQuery = useContasPagar();
+  const { data: pagarAgregado } = pagarQuery;
   const pagar = pagarAgregado?.rows ?? [];
-  const { data: receberAgregado } = useContasReceber();
+  const receberQuery = useContasReceber();
+  const { data: receberAgregado } = receberQuery;
   const receber = receberAgregado?.rows ?? [];
 
   const [filtroEmpresa, setFiltroEmpresa] = useState<string>('all');
@@ -88,6 +93,13 @@ export function TesourariaCentralizada() {
   );
   const contasAlerta = contasFiltradas.filter((c) => c.alertaBaixo).length;
 
+  const consultas = [empresasQuery, contasQuery, pagarQuery, receberQuery];
+  if (consultas.some((q) => q.error)) {
+    return (
+      <QueryErrorState queries={consultas} title="Não foi possível carregar as contas bancárias" />
+    );
+  }
+
   if (isLoading) {
     return <Skeleton className="h-96 rounded-xl" />;
   }
@@ -97,7 +109,7 @@ export function TesourariaCentralizada() {
       {/* Filtros */}
       <div className="flex flex-col sm:flex-row gap-3">
         <Select value={filtroEmpresa} onValueChange={setFiltroEmpresa}>
-          <SelectTrigger className="w-full sm:w-[260px]">
+          <SelectTrigger aria-label="Todas as empresas" className="w-full sm:w-[260px]">
             <SelectValue placeholder="Todas as empresas" />
           </SelectTrigger>
           <SelectContent>

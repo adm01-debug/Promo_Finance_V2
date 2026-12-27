@@ -87,7 +87,7 @@ export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
           />
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-full md:w-[180px]">
+          <SelectTrigger aria-label="Status" className="w-full md:w-[180px]">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -100,12 +100,14 @@ export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
         </Select>
         <div className="flex gap-2 w-full md:w-auto">
           <Input
+            aria-label="Data inicial"
             type="date"
             className="flex-1 md:w-[150px]"
             value={dateStart}
             onChange={(e) => setDateStart(e.target.value)}
           />
           <Input
+            aria-label="Data final"
             type="date"
             className="flex-1 md:w-[150px]"
             value={dateEnd}

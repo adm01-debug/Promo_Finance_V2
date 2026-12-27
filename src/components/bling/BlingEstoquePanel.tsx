@@ -210,6 +210,7 @@ export function BlingEstoquePanel() {
             <div>
               <Label>ID do Produto</Label>
               <Input
+                aria-label="ID do Produto"
                 value={lancForm.idProduto}
                 onChange={(e) => setLancForm((p) => ({ ...p, idProduto: e.target.value }))}
                 placeholder="Ex: 12345"
@@ -219,6 +220,7 @@ export function BlingEstoquePanel() {
               <div>
                 <Label>Quantidade</Label>
                 <Input
+                  aria-label="Quantidade"
                   type="number"
                   value={lancForm.quantidade}
                   onChange={(e) => setLancForm((p) => ({ ...p, quantidade: e.target.value }))}
@@ -230,7 +232,7 @@ export function BlingEstoquePanel() {
                   value={lancForm.operacao}
                   onValueChange={(v) => setLancForm((p) => ({ ...p, operacao: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Operação">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -243,6 +245,7 @@ export function BlingEstoquePanel() {
             <div>
               <Label>ID do Depósito (opcional)</Label>
               <Input
+                aria-label="ID do Depósito (opcional)"
                 value={lancForm.idDeposito}
                 onChange={(e) => setLancForm((p) => ({ ...p, idDeposito: e.target.value }))}
               />
@@ -250,6 +253,7 @@ export function BlingEstoquePanel() {
             <div>
               <Label>Observações</Label>
               <Textarea
+                aria-label="Observações"
                 value={lancForm.observacoes}
                 onChange={(e) => setLancForm((p) => ({ ...p, observacoes: e.target.value }))}
                 rows={2}
@@ -295,6 +299,7 @@ export function BlingEstoquePanel() {
             <div>
               <Label>Descrição</Label>
               <Input
+                aria-label="Descrição"
                 value={depForm.descricao}
                 onChange={(e) => setDepForm((p) => ({ ...p, descricao: e.target.value }))}
               />

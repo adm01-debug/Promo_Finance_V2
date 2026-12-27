@@ -128,6 +128,7 @@ export default function Vendedores() {
               <div>
                 <Label>Nome *</Label>
                 <Input
+                  aria-label="Nome"
                   value={form.nome}
                   onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
                 />
@@ -135,6 +136,7 @@ export default function Vendedores() {
               <div>
                 <Label>Email</Label>
                 <Input
+                  aria-label="Email"
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
@@ -143,6 +145,7 @@ export default function Vendedores() {
               <div>
                 <Label>Telefone</Label>
                 <Input
+                  aria-label="Telefone"
                   value={form.telefone}
                   onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
                 />
@@ -150,6 +153,7 @@ export default function Vendedores() {
               <div>
                 <Label>Meta Mensal (R$)</Label>
                 <Input
+                  aria-label="Meta Mensal (R$)"
                   type="number"
                   value={form.meta_mensal}
                   onChange={(e) => setForm((f) => ({ ...f, meta_mensal: e.target.value }))}

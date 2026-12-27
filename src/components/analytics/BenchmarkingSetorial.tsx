@@ -270,7 +270,7 @@ export function BenchmarkingSetorial() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Tooltip>
-                      <TooltipTrigger>
+                      <TooltipTrigger aria-label="Mais informações">
                         <Info className="h-4 w-4 text-muted-foreground" />
                       </TooltipTrigger>
                       <TooltipContent>

@@ -60,6 +60,7 @@ export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
             <div className="space-y-2">
               <Label>Faturamento Anual</Label>
               <Input
+                aria-label="Faturamento Anual"
                 type="number"
                 value={parametros.faturamentoAnual}
                 onChange={(e) =>
@@ -70,6 +71,7 @@ export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
             <div className="space-y-2">
               <Label>Folha de Pagamento</Label>
               <Input
+                aria-label="Folha de Pagamento"
                 type="number"
                 value={parametros.folhaPagamento}
                 onChange={(e) =>
@@ -80,6 +82,7 @@ export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
             <div className="space-y-2">
               <Label>Despesas Operacionais</Label>
               <Input
+                aria-label="Despesas Operacionais"
                 type="number"
                 value={parametros.despesasOperacionais}
                 onChange={(e) =>
@@ -90,6 +93,7 @@ export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
             <div className="space-y-2">
               <Label>Compras com Crédito</Label>
               <Input
+                aria-label="Compras com Crédito"
                 type="number"
                 value={parametros.comprasCredito}
                 onChange={(e) =>
@@ -218,6 +222,7 @@ export function ComparativoRegimesPanel({ empresaId }: Props = {}) {
                             {regime.ativo ? 'Ativo' : 'Inativo'}
                           </Badge>
                           <Switch
+                            aria-label="Regime ativo"
                             checked={regime.ativo ?? false}
                             onCheckedChange={(checked) =>
                               updateRegime.mutate({ id: regime.id, ativo: checked })

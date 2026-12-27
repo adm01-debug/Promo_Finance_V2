@@ -215,7 +215,7 @@ export function IntegrityAlertsPanel() {
                       <div className="truncate" title={r.reason || r.invariant}>
                         {r.reason || r.invariant}
                       </div>
-                      <div className="text-muted-foreground/70 text-[10px] font-mono truncate">
+                      <div className="text-muted-foreground/80 text-[10px] font-mono truncate">
                         {r.invariant}
                       </div>
                       {r.resolved_at && r.resolved_reason ? (

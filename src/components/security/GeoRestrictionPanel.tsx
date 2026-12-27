@@ -306,7 +306,7 @@ export function GeoRestrictionPanel() {
             </DialogHeader>
 
             <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Selecione um país">
                 <SelectValue placeholder="Selecione um país" />
               </SelectTrigger>
               <SelectContent>

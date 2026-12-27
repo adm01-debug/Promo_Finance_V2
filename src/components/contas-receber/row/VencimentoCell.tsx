@@ -28,7 +28,7 @@ export function VencimentoCell({ conta }: { conta: ContaReceberWithRelations }) 
               Em atraso
             </p>
           ) : overdueDays < 0 && conta.status !== 'pago' ? (
-            <p className="text-[10px] font-black text-muted-foreground/40 uppercase tracking-widest mt-0.5">
+            <p className="text-[10px] font-black text-muted-foreground/80 uppercase tracking-widest mt-0.5">
               Vence em: {getRelativeTime(conta.data_vencimento)}
             </p>
           ) : null}
@@ -60,7 +60,7 @@ export function DiasAtrasoCell({ conta }: { conta: ContaReceberWithRelations }) 
                 ? 'Hoje'
                 : `${Math.abs(overdueDays)}d`}
           </span>
-          <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mt-1">
+          <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground/80 mt-1">
             Atraso
           </span>
         </div>

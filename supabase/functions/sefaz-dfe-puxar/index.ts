@@ -18,21 +18,10 @@
 
 // deno-lint-ignore-file no-explicit-any
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from '../_shared/zod.ts';
 import {
   createValidationErrorResponse,
   VALIDATION_ERROR_CODE,
 } from '../_shared/contract-response.ts';
-
-const RequestBodySchema = z
-  .object({
-    empresa_id: z.string().uuid().optional(),
-    // Enviados pelo sefaz-dfe-dispatcher: restringe ao certificado do cursor elegível.
-    cnpj: z.string().optional(),
-    ambiente: z.enum(['producao', 'homologacao']).optional(),
-  })
-  .strict();
-
 import { loadCertificado, makeAdminClient, type CertificadoRow } from '../_shared/sefaz/pfx.ts';
 import { distDFeEndpoint } from '../_shared/sefaz/endpoints.ts';
 import {
@@ -50,6 +39,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
+import { RequestSchema } from './schema.ts';
 
 const MAX_BATCHES_PER_CNPJ = 10;
 
@@ -565,7 +555,7 @@ Deno.serve(
         fields: [{ path: '$', message: 'JSON malformado', code: 'invalid_json' }],
       });
     }
-    const parsedPayload = RequestBodySchema.safeParse(payload);
+    const parsedPayload = RequestSchema.safeParse(payload);
     if (!parsedPayload.success)
       return createValidationErrorResponse(parsedPayload.error, corsHeaders);
     payload = parsedPayload.data;

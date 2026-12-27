@@ -246,25 +246,25 @@ export const ContasPagarList: React.FC<ContasPagarListProps> = ({
                 aria-label="Selecionar todos"
               />
             </th>
-            <th className="w-[300px] p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-left">
+            <th className="w-[300px] p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-left">
               Supplier / Entity
             </th>
-            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-left">
+            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-left">
               Internal Reference
             </th>
-            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-left">
+            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-left">
               Gross Value
             </th>
-            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-left">
+            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-left">
               Maturity Horizon
             </th>
-            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-left">
+            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-left">
               Operational Unit
             </th>
-            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-center">
+            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-center">
               Governance
             </th>
-            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-center">
+            <th className="p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 text-center">
               Ledger Status
             </th>
             <th className="w-20 p-6"></th>

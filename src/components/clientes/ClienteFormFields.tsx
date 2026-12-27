@@ -313,7 +313,11 @@ export function ClienteFormFields({ form }: Props) {
               </p>
             </div>
             <FormControl>
-              <Switch checked={field.value} onCheckedChange={field.onChange} />
+              <Switch
+                aria-label="Cliente ativo"
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
             </FormControl>
           </FormItem>
         )}

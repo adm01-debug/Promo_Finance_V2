@@ -118,7 +118,12 @@ export function NfeVinculoDialog({ nfeId, nfeChave, onClose }: Props) {
                 <label className="text-xs text-muted-foreground">
                   Vencimento (padrão: emissão + 30 dias)
                 </label>
-                <Input type="date" value={venc} onChange={(e) => setVenc(e.target.value)} />
+                <Input
+                  aria-label="Vencimento (padrão: emissão + 30 dias)"
+                  type="date"
+                  value={venc}
+                  onChange={(e) => setVenc(e.target.value)}
+                />
               </div>
               <Button onClick={handleCriar} disabled={criar.isPending}>
                 {criar.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}

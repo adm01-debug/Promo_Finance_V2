@@ -97,7 +97,7 @@ export default function OnboardingTributario() {
   const criarEmpresa = useCriarEmpresa();
 
   const empresaExistente = (empresas || []).find(
-    (e) => (e.cnpj || '').replace(/\D/g, '') === (cnpjData?.cnpj || '')
+    (e) => (e.cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '') === (cnpjData?.cnpj || '')
   );
 
   /** CNAE retornado pelo CNPJá validado contra o catálogo fiscal interno. */
@@ -128,7 +128,7 @@ export default function OnboardingTributario() {
     setCached(result?.cached ? { at: result.cachedAt } : null);
     if (data) {
       const existente = (empresas || []).find(
-        (e) => (e.cnpj || '').replace(/\D/g, '') === data.cnpj
+        (e) => (e.cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '') === data.cnpj
       );
       if (existente) setEmpresaSelecionadaId(existente.id);
     }
@@ -137,7 +137,12 @@ export default function OnboardingTributario() {
   // Rascunho de antes de cnpjData ser salvo: refaz a consulta (cacheada no
   // CNPJá) com o CNPJ já preenchido; ao chegar o dado o passo salvo volta.
   useEffect(() => {
-    if (draft && draft.step >= 2 && !draft.cnpjData && cnpjInput.replace(/\D/g, '').length === 14) {
+    if (
+      draft &&
+      draft.step >= 2 &&
+      !draft.cnpjData &&
+      cnpjInput.toUpperCase().replace(/[^0-9A-Z]/g, '').length === 14
+    ) {
       handleBuscar().catch(() => {
         /* useCnpjaLookup já avisa o erro; o usuário segue no passo 1 */
       });
@@ -246,7 +251,10 @@ export default function OnboardingTributario() {
                     />
                     <Button
                       onClick={handleBuscar}
-                      disabled={lookup.isPending || cnpjInput.replace(/\D/g, '').length !== 14}
+                      disabled={
+                        lookup.isPending ||
+                        cnpjInput.toUpperCase().replace(/[^0-9A-Z]/g, '').length !== 14
+                      }
                     >
                       {lookup.isPending ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -317,7 +325,7 @@ export default function OnboardingTributario() {
                     onValueChange={setEmpresaSelecionadaId}
                     disabled={empresasQuery.isLoading || empresasQuery.isError}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Empresa existente">
                       <SelectValue
                         placeholder={
                           empresasQuery.isLoading

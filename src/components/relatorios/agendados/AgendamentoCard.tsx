@@ -83,7 +83,7 @@ export function AgendamentoCard({
                   </div>
                 )}
                 {relatorio.ultimo_envio && (
-                  <div className="text-xs text-muted-foreground/70">
+                  <div className="text-xs text-muted-foreground/80">
                     Último:{' '}
                     {format(new Date(relatorio.ultimo_envio), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
                   </div>
@@ -105,6 +105,7 @@ export function AgendamentoCard({
                   Executar
                 </Button>
                 <Switch
+                  aria-label="Agendamento ativo"
                   checked={relatorio.ativo}
                   onCheckedChange={(ativo) => onToggle(relatorio.id, ativo)}
                 />

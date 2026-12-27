@@ -1,10 +1,10 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validatePayload, parseJsonBody } from '../_shared/validation.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { buildEcfLinhas, calcularApuracaoEcf } from './layout.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
 /** FIN-11: arquivo de obrigação legal — o link serve para baixar agora, não para circular. */
 const VALIDADE_DOWNLOAD_SEGUNDOS = 10 * 60;
@@ -62,11 +62,7 @@ Deno.serve(
       if (!__json.success) return __json.response;
       const body = __json.data;
       const __contract = validatePayload(
-        z.object({
-          empresa_id: z.string().uuid(),
-          ano_calendario: z.number().int().min(2000).max(2100),
-          mode: z.enum(['validate', 'generate']).optional(),
-        }),
+        RequestSchema,
         (typeof body === 'object' ? body : {}) as unknown,
         'gerar-sped-ecf',
         req

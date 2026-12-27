@@ -3,19 +3,15 @@
 // Agrega dados anuais para Relatório Tributário PDF (P6)
 // ============================================
 import { createLogger } from '../_shared/observability.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { RequestSchema } from './schema.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { exigirInternaOuUsuarioComPapel } from '../_shared/auth-guard.ts';
 import { problem } from '../_shared/http-errors.ts';
-
-const RelatorioAnualBodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  ano: z.number().int().min(2020).max(2100),
-});
-type ReqBody = z.infer<typeof RelatorioAnualBodySchema>;
+type ReqBody = z.infer<typeof RequestSchema>;
 
 Deno.serve(
   withEdgeObservability('gerar-relatorio-anual', async (req) => {
@@ -53,7 +49,7 @@ Deno.serve(
       const chamadaInterna = guard.dados.origem === 'interna';
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(RelatorioAnualBodySchema, rawBody, req);
+      const validation = await validateContract(RequestSchema, rawBody, req);
       if (!validation.success) return validation.response;
       const body: ReqBody = validation.data;
 

@@ -112,7 +112,7 @@ export function CentroPrivacidadeLGPD() {
           <div>
             <label className="text-sm font-medium mb-1 block">Tipo de direito</label>
             <Select value={tipo} onValueChange={(v) => setTipo(v as TipoSolicitacaoLGPD)}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tipo de direito">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -127,6 +127,7 @@ export function CentroPrivacidadeLGPD() {
           <div>
             <label className="text-sm font-medium mb-1 block">Justificativa (opcional)</label>
             <Textarea
+              aria-label="Justificativa (opcional)"
               value={justificativa}
               onChange={(e) => setJustificativa(e.target.value)}
               placeholder="Descreva sua solicitação..."

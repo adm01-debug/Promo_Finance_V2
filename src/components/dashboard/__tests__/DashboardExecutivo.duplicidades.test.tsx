@@ -150,6 +150,8 @@ import { DashboardExecutivo } from '@/components/dashboard/DashboardExecutivo';
 function metricasVazias() {
   return {
     isLoading: false,
+    consultasPrincipais: [],
+    consultasSecundarias: [],
     empresas: [],
     centrosCusto: [],
     contasBancarias: [],

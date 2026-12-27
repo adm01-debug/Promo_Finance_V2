@@ -342,6 +342,7 @@ export function ReprocessDialog({
           <div className="space-y-2">
             <Label>Motivo do Reprocessamento</Label>
             <Input
+              aria-label="Motivo do Reprocessamento"
               placeholder="Ex: Falha na conciliação, atualização pendente..."
               value={reason}
               onChange={(e) => onReasonChange(e.target.value)}

@@ -7,6 +7,7 @@ import { segredosIguais } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
+import { RequestSchema } from './schema.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
@@ -152,22 +153,10 @@ Deno.serve(
         const __json = await parseJsonBody(req, 'n8n-dispatch');
         if (!__json.success) return __json.response;
         const raw = __json.data;
-        const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
         const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-        const Schema = z
-          .object({
-            event_type: z.string().min(1),
-            risk_score: z.number().optional(),
-            entity_id: z.string().optional(),
-            payload: z.record(z.any()),
-          })
-          .passthrough();
-        const parsed = validatePayload(Schema, raw, 'n8n-dispatch');
+        const parsed = validatePayload(RequestSchema, raw, 'n8n-dispatch');
         if (!parsed.success) return parsed.response;
         const body = parsed.data as DispatchRequest;
-        if (!body.event_type || !body.payload) {
-          return problem(req, 'VALIDATION_ERROR', 'event_type e payload são obrigatórios');
-        }
         const risk =
           typeof body.risk_score === 'number' ? Math.max(0, Math.min(100, body.risk_score)) : 0;
 

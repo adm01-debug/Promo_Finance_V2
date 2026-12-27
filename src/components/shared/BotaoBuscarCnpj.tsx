@@ -13,7 +13,7 @@ interface BotaoBuscarCnpjProps {
 
 /**
  * Botão de consulta de CNPJ usado nos cadastros (cliente, fornecedor, onboarding).
- * Desabilitado enquanto o documento não tem 14 dígitos; o hook já avisa erro e rate limit.
+ * Desabilitado enquanto o documento não tem 14 caracteres; o hook já avisa erro e rate limit.
  */
 export function BotaoBuscarCnpj({
   cnpj,
@@ -22,12 +22,12 @@ export function BotaoBuscarCnpj({
   className,
 }: BotaoBuscarCnpjProps) {
   const lookup = useCnpjaLookup();
-  const digitos = (cnpj || '').replace(/\D/g, '');
-  const habilitado = digitos.length === 14;
+  const documento = (cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  const habilitado = documento.length === 14;
 
   const consultar = async () => {
     const resultado = await lookup
-      .mutateAsync({ cnpj: digitos, force: forcarReconsulta })
+      .mutateAsync({ cnpj: documento, force: forcarReconsulta })
       .catch(() => null);
     if (resultado) onResultado(resultado);
   };
@@ -42,7 +42,7 @@ export function BotaoBuscarCnpj({
       title={
         habilitado
           ? 'Busca os dados cadastrais na base da Receita Federal'
-          : 'Informe o CNPJ completo (14 dígitos) para buscar'
+          : 'Informe o CNPJ completo (14 caracteres) para buscar'
       }
       onClick={consultar}
     >

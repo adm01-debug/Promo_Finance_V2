@@ -54,12 +54,13 @@ export function SSOWizardDialogDominiosEmailPermitidos({
         <Label>Domínios de e-mail permitidos</Label>
         <div className="flex gap-2 mt-1">
           <Input
+            aria-label="Domínios de e-mail permitidos"
             value={domainInput}
             onChange={(e) => setDomainInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addDomain())}
             placeholder="empresa.com.br"
           />
-          <Button type="button" onClick={addDomain}>
+          <Button aria-label="Adicionar domínio" type="button" onClick={addDomain}>
             <Plus className="h-4 w-4" />
           </Button>
         </div>
@@ -68,6 +69,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
             <Badge key={d} variant="secondary" className="gap-1">
               @{d}
               <button
+                aria-label="Remover domínio"
                 onClick={() =>
                   setForm((p) => ({
                     ...p,
@@ -86,6 +88,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
         <div>
           <Label className="text-xs">Claim de e-mail</Label>
           <Input
+            aria-label="Claim de e-mail"
             value={form.claim_mapping?.email ?? ''}
             onChange={(e) =>
               setForm((p) => ({
@@ -98,6 +101,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
         <div>
           <Label className="text-xs">Claim de nome</Label>
           <Input
+            aria-label="Claim de nome"
             value={form.claim_mapping?.full_name ?? ''}
             onChange={(e) =>
               setForm((p) => ({
@@ -110,6 +114,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
         <div>
           <Label className="text-xs">Claim de grupos</Label>
           <Input
+            aria-label="Claim de grupos"
             value={form.claim_mapping?.groups ?? ''}
             onChange={(e) =>
               setForm((p) => ({
@@ -154,7 +159,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
                   setRoleMappings((arr) => arr.map((x, j) => (j === i ? { ...x, app_role: v } : x)))
                 }
               >
-                <SelectTrigger className="w-44">
+                <SelectTrigger aria-label="Papel do grupo" className="w-44">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -190,7 +195,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
             value={form.default_role}
             onValueChange={(v: AppRole) => setForm((p) => ({ ...p, default_role: v }))}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="Papel padrão (sem grupo correspondente)">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -213,6 +218,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
             </p>
           </div>
           <Switch
+            aria-label="Criar conta automaticamente no primeiro login"
             checked={!!form.auto_provision_users}
             onCheckedChange={(v) => setForm((p) => ({ ...p, auto_provision_users: v }))}
           />
@@ -225,6 +231,7 @@ export function SSOWizardDialogDominiosEmailPermitidos({
             </p>
           </div>
           <Switch
+            aria-label="Forçar SSO para os domínios permitidos"
             checked={!!form.force_sso_for_domains}
             onCheckedChange={(v) => setForm((p) => ({ ...p, force_sso_for_domains: v }))}
           />

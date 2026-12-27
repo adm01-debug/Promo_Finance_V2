@@ -63,7 +63,7 @@ export const ResponsiveSidebar = forwardRef<HTMLElement, ResponsiveSidebarProps>
                   <span className="font-black text-sm text-foreground tracking-tighter uppercase leading-none font-heading">
                     Promo Finance
                   </span>
-                  <span className="text-caption text-primary/60 mt-0.5">Enterprise</span>
+                  <span className="text-caption text-primary mt-0.5">Empresarial</span>
                 </div>
               </motion.div>
             ) : (

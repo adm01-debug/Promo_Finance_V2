@@ -240,6 +240,7 @@ export function SecuritySettings() {
               </p>
             </div>
             <Switch
+              aria-label="Exigir 2FA para todos os usuários"
               checked={settings?.require_2fa ?? false}
               onCheckedChange={(checked) => updateSettingsMutation.mutate({ require_2fa: checked })}
               disabled={!isAdmin || updateSettingsMutation.isPending}
@@ -257,6 +258,7 @@ export function SecuritySettings() {
               </p>
             </div>
             <Switch
+              aria-label="Restringir acesso por IP"
               checked={settings?.restrict_by_ip ?? false}
               onCheckedChange={(checked) =>
                 updateSettingsMutation.mutate({ restrict_by_ip: checked })

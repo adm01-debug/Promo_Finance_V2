@@ -48,6 +48,10 @@ import { LayoutProtegido, LayoutPublico } from '../layoutRoutes';
 // Pagina lazy que nunca resolve: simula o chunk da rota fria ainda em rede.
 const PaginaFria = lazy(() => new Promise<{ default: () => ReactElement }>(() => {}));
 
+function PaginaQuebrada(): ReactElement {
+  throw new Error('defeito na tela');
+}
+
 let navegar: (to: string) => void = () => {};
 function CapturaNavigate() {
   navegar = useNavigate();
@@ -64,6 +68,7 @@ function renderApp(inicial: string) {
             <Route path="/a" element={<p>pagina A</p>} />
             <Route path="/b" element={<p>pagina B</p>} />
             <Route path="/fria" element={<PaginaFria />} />
+            <Route path="/quebrada" element={<PaginaQuebrada />} />
           </Route>
         </Routes>
       </Suspense>
@@ -93,6 +98,15 @@ describe('LayoutProtegido (E-066)', () => {
     act(() => navegar('/a'));
     expect(screen.getByText('pagina A')).toBeInTheDocument();
     expect(mocks.montagensLayout).toBe(1);
+  });
+
+  it('defeito em uma tela preserva o menu e some ao trocar de rota', () => {
+    const console_ = vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderApp('/quebrada');
+    expect(screen.getByText('sidebar')).toBeInTheDocument();
+    act(() => navegar('/a'));
+    expect(screen.getByText('pagina A')).toBeInTheDocument();
+    console_.mockRestore();
   });
 });
 

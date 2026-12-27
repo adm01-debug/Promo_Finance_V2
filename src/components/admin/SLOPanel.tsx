@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/table';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { todayISOLocal } from '@/lib/formatters';
+import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
 
 function exportCSV(rows: ReturnType<typeof useSLOMetrics>['data']) {
   if (!rows?.length) return;
@@ -104,7 +104,7 @@ export function SLOPanel() {
   }
 
   const chartData = metrics.map((m) => ({
-    data: format(new Date(m.data), 'dd/MM', { locale: ptBR }),
+    data: format(parseDateOnly(m.data), 'dd/MM', { locale: ptBR }),
     'p95 (ms)': m.latencia_p95_ms,
     'erro %': Number(m.taxa_erro_pct),
     'uptime %': Number(m.uptime_pct),
@@ -207,7 +207,7 @@ export function SLOPanel() {
               {[...metrics].reverse().map((m) => (
                 <TableRow key={m.data}>
                   <TableCell className="font-medium">
-                    {format(new Date(m.data), 'dd/MM/yyyy', { locale: ptBR })}
+                    {format(parseDateOnly(m.data), 'dd/MM/yyyy', { locale: ptBR })}
                   </TableCell>
                   <TableCell className="text-right">
                     {m.total_requisicoes.toLocaleString('pt-BR')}

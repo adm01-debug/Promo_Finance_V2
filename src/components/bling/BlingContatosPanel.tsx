@@ -164,7 +164,7 @@ export function BlingContatosPanel() {
             className="max-w-sm"
           />
           <Select value={criterio} onValueChange={setCriterio}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger aria-label="Tipo de contato" className="w-[160px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -304,6 +304,7 @@ export function BlingContatosPanel() {
             <div>
               <Label>Razão Social / Nome</Label>
               <Input
+                aria-label="Razão Social / Nome"
                 value={formData.nome}
                 onChange={(e) => setFormData((p) => ({ ...p, nome: e.target.value }))}
               />
@@ -311,6 +312,7 @@ export function BlingContatosPanel() {
             <div>
               <Label>Nome Fantasia</Label>
               <Input
+                aria-label="Nome Fantasia"
                 value={formData.fantasia}
                 onChange={(e) => setFormData((p) => ({ ...p, fantasia: e.target.value }))}
               />
@@ -322,7 +324,7 @@ export function BlingContatosPanel() {
                   value={formData.tipoPessoa}
                   onValueChange={(v) => setFormData((p) => ({ ...p, tipoPessoa: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Tipo Pessoa">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -335,6 +337,7 @@ export function BlingContatosPanel() {
               <div>
                 <Label>CPF/CNPJ</Label>
                 <Input
+                  aria-label="CPF/CNPJ"
                   value={formData.numeroDocumento}
                   onChange={(e) => setFormData((p) => ({ ...p, numeroDocumento: e.target.value }))}
                 />
@@ -344,6 +347,7 @@ export function BlingContatosPanel() {
               <div>
                 <Label>Email</Label>
                 <Input
+                  aria-label="Email"
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
@@ -352,6 +356,7 @@ export function BlingContatosPanel() {
               <div>
                 <Label>Telefone</Label>
                 <Input
+                  aria-label="Telefone"
                   value={formData.telefone}
                   onChange={(e) => setFormData((p) => ({ ...p, telefone: e.target.value }))}
                 />

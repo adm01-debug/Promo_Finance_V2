@@ -201,7 +201,7 @@ export default function SSOJitEvents() {
               />
             </div>
             <Select value={providerFilter} onValueChange={setProviderFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Provider">
                 <SelectValue placeholder="Provider" />
               </SelectTrigger>
               <SelectContent>
@@ -214,7 +214,7 @@ export default function SSOJitEvents() {
               </SelectContent>
             </Select>
             <Select value={roleFilter} onValueChange={setRoleFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Role">
                 <SelectValue placeholder="Role" />
               </SelectTrigger>
               <SelectContent>
@@ -226,7 +226,7 @@ export default function SSOJitEvents() {
               </SelectContent>
             </Select>
             <Select value={viaFilter} onValueChange={setViaFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Via">
                 <SelectValue placeholder="Via" />
               </SelectTrigger>
               <SelectContent>
@@ -236,7 +236,7 @@ export default function SSOJitEvents() {
               </SelectContent>
             </Select>
             <Select value={originFilter} onValueChange={setOriginFilter}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Origem da role">
                 <SelectValue placeholder="Origem da role" />
               </SelectTrigger>
               <SelectContent>

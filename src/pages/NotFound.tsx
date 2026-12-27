@@ -47,7 +47,7 @@ const NotFound = () => {
           <p className="text-muted-foreground mb-6">
             A página que você está procurando não existe ou foi movida.
             <br />
-            <span className="text-sm font-mono text-muted-foreground/70">{location.pathname}</span>
+            <span className="text-sm font-mono text-muted-foreground/80">{location.pathname}</span>
           </p>
         </motion.div>
 

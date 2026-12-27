@@ -7,7 +7,7 @@ import { invokeEdge, handleEdgeError } from '@/lib/edge-function-error';
 import type { ExtratoOFX } from '@/lib/ofx-parser';
 import type { TablesInsert, Tables, Json } from '@/integrations/supabase/types';
 import { registrarEventoFinanceiroOrThrow } from '@/lib/financeiro/registrarEvento';
-import { toISOLocal } from '@/lib/formatters';
+import { toISOLocal, parseDateOnly } from '@/lib/formatters';
 import { mustSucceed } from '@/lib/supabase-write';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
 import { SESSOES_CONCILIACAO_KEY } from '@/hooks/useSessoesConciliacao';
@@ -89,7 +89,7 @@ export function useConciliacao() {
 
       // Adiciona metadados de conciliação para rastreabilidade
       if (contaReceberId) {
-        let mensagem = `Conciliado manualmente com transação bancária em ${new Date(transacao.data).toLocaleDateString('pt-BR')}`;
+        let mensagem = `Conciliado manualmente com transação bancária em ${parseDateOnly(transacao.data).toLocaleDateString('pt-BR')}`;
         if (regraAplicada) {
           mensagem += ` (${regraAplicada}: R$ ${Math.abs(ajusteCentavos || 0).toFixed(2)})`;
         } else if (ajusteCentavos && ajusteCentavos !== 0) {
@@ -109,7 +109,7 @@ export function useConciliacao() {
       }
 
       if (contaPagarId) {
-        let mensagem = `Conciliado manualmente com transação bancária em ${new Date(transacao.data).toLocaleDateString('pt-BR')}`;
+        let mensagem = `Conciliado manualmente com transação bancária em ${parseDateOnly(transacao.data).toLocaleDateString('pt-BR')}`;
         if (regraAplicada) {
           mensagem += ` (${regraAplicada}: R$ ${Math.abs(ajusteCentavos || 0).toFixed(2)})`;
         }

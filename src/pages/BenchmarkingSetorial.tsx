@@ -244,7 +244,7 @@ export default function BenchmarkingSetorial() {
       {!result && !mutation.isPending && (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-            <Trophy className="h-12 w-12 text-muted-foreground/40 mb-4" />
+            <Trophy className="h-12 w-12 text-muted-foreground/80 mb-4" />
             <h3 className="text-lg font-semibold mb-2">Descubra sua posição no mercado</h3>
             <p className="text-sm text-muted-foreground max-w-md mb-6">
               A IA irá analisar suas métricas financeiras e comparar com benchmarks do setor de

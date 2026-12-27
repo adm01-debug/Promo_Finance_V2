@@ -8,13 +8,17 @@ import { cn } from '@/lib/utils';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
 import type { FluxoCaixaContabilProps, FluxoLinha } from './FluxoCaixaContabil.types';
 import { FluxoCaixaContabilCardsResumo } from './FluxoCaixaContabilCardsResumo';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilProps) => {
-  const { data: contasReceberAgregado } = useContasReceber();
+  const receberQuery = useContasReceber();
+  const { data: contasReceberAgregado } = receberQuery;
   const contasReceber = contasReceberAgregado?.rows ?? [];
-  const { data: contasPagarAgregado } = useContasPagar();
+  const pagarQuery = useContasPagar();
+  const { data: contasPagarAgregado } = pagarQuery;
   const contasPagar = contasPagarAgregado?.rows ?? [];
-  const { data: contasBancarias } = useContasBancarias();
+  const bancariasQuery = useContasBancarias();
+  const { data: contasBancarias } = bancariasQuery;
 
   const fluxo = useMemo(() => {
     const dataInicio = new Date(ano, mes, 1);
@@ -251,7 +255,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
         linha.nivel === 0 ? 'bg-card/[0.02] font-black' : 'font-medium'
       )}
     >
-      <td className="p-6 text-[11px] font-mono text-muted-foreground/40 group-hover:text-primary transition-colors">
+      <td className="p-6 text-[11px] font-mono text-muted-foreground/80 group-hover:text-primary transition-colors">
         {linha.codigo}
       </td>
       <td
@@ -290,6 +294,13 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
     </motion.tr>
   );
 
+  const consultas = [receberQuery, pagarQuery, bancariasQuery];
+  if (consultas.some((q) => q.error)) {
+    return (
+      <QueryErrorState queries={consultas} title="Não foi possível carregar o fluxo de caixa" />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Cards Resumo */}
@@ -318,13 +329,13 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
               <table className="w-full border-collapse">
                 <thead>
                   <tr className="bg-card/[0.02] border-b border-line">
-                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 w-24">
+                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 w-24">
                       Código
                     </th>
-                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                    <th className="text-left p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80">
                       Discriminação das Atividades
                     </th>
-                    <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 w-48">
+                    <th className="text-right p-6 font-black text-[10px] uppercase tracking-[0.2em] text-muted-foreground/80 w-48">
                       Fluxo (R$)
                     </th>
                   </tr>
@@ -356,7 +367,7 @@ export const FluxoCaixaContabil = ({ mes, ano, empresaId }: FluxoCaixaContabilPr
 
                   {/* Variação */}
                   <tr className="bg-card/[0.03] font-black">
-                    <td className="p-6 text-[11px] font-mono text-muted-foreground/40">4</td>
+                    <td className="p-6 text-[11px] font-mono text-muted-foreground/80">4</td>
                     <td className="p-6 text-base uppercase tracking-tight">
                       (=) VARIAÇÃO LÍQUIDA DE CAIXA NO PERÍODO
                     </td>

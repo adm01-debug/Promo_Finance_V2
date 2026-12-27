@@ -48,6 +48,7 @@ export function Progress({
       <div
         className={cn('w-full bg-muted rounded-full overflow-hidden', sizes[size])}
         role="progressbar"
+        aria-label={label ?? 'Progresso'}
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={max}
@@ -115,6 +116,7 @@ export function CircularProgress({
         height={dimension}
         className="transform -rotate-90"
         role="progressbar"
+        aria-label={label ?? 'Progresso'}
         aria-valuenow={value}
         aria-valuemin={0}
         aria-valuemax={max}

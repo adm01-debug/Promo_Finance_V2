@@ -8,29 +8,9 @@ import {
 import { jsonComCors, respostaPreflight } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
-const ESCOPOS_PERMITIDOS = ['read', 'write', 'admin', 'finance', 'tax'] as const;
-
-const CriarChaveSchema = z
-  .object({
-    action: z.literal('create'),
-    empresa_id: z.string().uuid(),
-    name: z.string().trim().min(2).max(120),
-    scopes: z.array(z.enum(ESCOPOS_PERMITIDOS)).min(1).max(ESCOPOS_PERMITIDOS.length),
-    expires_at: z.string().datetime({ offset: true }).optional(),
-  })
-  .strict()
-  .superRefine((payload, ctx) => {
-    if (payload.expires_at && Date.parse(payload.expires_at) <= Date.now()) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['expires_at'],
-        message: 'A expiração deve estar no futuro.',
-      });
-    }
-  });
-
-type CriarChavePayload = z.infer<typeof CriarChaveSchema>;
+type CriarChavePayload = z.infer<typeof RequestSchema>;
 
 interface ResultadoSupabase<T> {
   data: T | null;
@@ -96,7 +76,7 @@ export function createHandler(deps: DependenciasApiKeys): (req: Request) => Prom
     if (!auth.ok) return auth.resposta;
 
     const corpo = await req.json().catch(() => null);
-    const validacao = CriarChaveSchema.safeParse(corpo);
+    const validacao = RequestSchema.safeParse(corpo);
     if (!validacao.success) {
       return problem(
         req,

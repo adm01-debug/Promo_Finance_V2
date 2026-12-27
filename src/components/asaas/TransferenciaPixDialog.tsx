@@ -117,6 +117,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
             <div className="space-y-2">
               <Label>Valor (R$) *</Label>
               <Input
+                aria-label="Valor (R$)"
                 type="number"
                 step="0.01"
                 min="0.01"
@@ -129,7 +130,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
               <div className="col-span-1 space-y-2">
                 <Label>Tipo</Label>
                 <Select value={tipoChave} onValueChange={setTipoChave}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Tipo">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -168,6 +169,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Textarea
+                aria-label="Descrição"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 placeholder="Descrição da transferência..."

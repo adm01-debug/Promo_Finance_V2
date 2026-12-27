@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { todayISOLocal } from '@/lib/formatters';
 
 export interface ConformidadeItem {
   id: string;
@@ -37,7 +38,7 @@ export function useConformidadeFiscal(
   verificar: UseMutationResult<ConformidadeResultado, Error, void>;
 } {
   const qc = useQueryClient();
-  const periodoFinal = periodo ?? new Date().toISOString().slice(0, 7);
+  const periodoFinal = periodo ?? todayISOLocal().slice(0, 7);
   const queryKey = ['conformidade-fiscal', empresaId, periodoFinal];
 
   const query = useQuery<ConformidadeResultado | null>({

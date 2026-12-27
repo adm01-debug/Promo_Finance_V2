@@ -153,7 +153,7 @@ export function CertificadosDigitaisTab() {
                 <div className="space-y-1.5">
                   <Label>Empresa</Label>
                   <Select value={empresaId} onValueChange={setEmpresaId} disabled={loadingEmpresas}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Empresa">
                       <SelectValue placeholder="Selecionar empresa" />
                     </SelectTrigger>
                     <SelectContent>
@@ -170,7 +170,7 @@ export function CertificadosDigitaisTab() {
                   <div className="space-y-1.5">
                     <Label>UF</Label>
                     <Select value={uf} onValueChange={setUf}>
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="UF">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="max-h-72">
@@ -188,7 +188,7 @@ export function CertificadosDigitaisTab() {
                       value={ambiente}
                       onValueChange={(v) => setAmbiente(v as typeof ambiente)}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Ambiente SEFAZ">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -211,6 +211,7 @@ export function CertificadosDigitaisTab() {
                 <div className="space-y-1.5">
                   <Label>Senha do certificado</Label>
                   <Input
+                    aria-label="Senha do certificado"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -308,6 +309,7 @@ export function CertificadosDigitaisTab() {
                         </TableCell>
                         <TableCell className="text-right">
                           <Switch
+                            aria-label="Certificado ativo"
                             checked={c.ativo}
                             disabled={toggle.isPending}
                             onCheckedChange={(v) => toggle.mutate({ id: c.id, ativo: v })}

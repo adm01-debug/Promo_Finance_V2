@@ -59,8 +59,7 @@ vi.mock('@/integrations/supabase/client', () => {
     supabase: {
       from,
       auth: {
-        getUser: () =>
-          Promise.resolve({ data: { user: { id: 'user-9', email: 'a@b.com' } } }),
+        getUser: () => Promise.resolve({ data: { user: { id: 'user-9', email: 'a@b.com' } } }),
       },
     },
   };

@@ -239,6 +239,7 @@ function TreeNodeComponent({ node, level }: { node: TreeNode; level: number }) {
         {(showActions || editable) && (
           <div className="relative flex-shrink-0">
             <button
+              aria-label="Mais ações"
               onClick={(e) => {
                 e.stopPropagation();
                 setShowMenu(!showMenu);

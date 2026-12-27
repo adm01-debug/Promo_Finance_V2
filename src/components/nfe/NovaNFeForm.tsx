@@ -371,7 +371,13 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-muted-foreground">Item {index + 1}</span>
               {itens.length > 1 && (
-                <Button type="button" variant="ghost" size="sm" onClick={() => removeItem(index)}>
+                <Button
+                  aria-label="Remover item"
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => removeItem(index)}
+                >
                   <XCircle className="h-4 w-4 text-destructive" />
                 </Button>
               )}
@@ -380,6 +386,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               <div>
                 <Label>Código</Label>
                 <Input
+                  aria-label="Código"
                   value={item.codigo}
                   onChange={(e) => updateItem(index, 'codigo', e.target.value)}
                   placeholder="SKU"
@@ -388,6 +395,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               <div className="col-span-3">
                 <Label>Descrição</Label>
                 <Input
+                  aria-label="Descrição"
                   value={item.descricao}
                   onChange={(e) => updateItem(index, 'descricao', e.target.value)}
                   placeholder="Descrição do produto"
@@ -397,6 +405,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               <div>
                 <Label>NCM</Label>
                 <Input
+                  aria-label="NCM"
                   value={item.ncm}
                   onChange={(e) => updateItem(index, 'ncm', e.target.value)}
                   placeholder="00000000"
@@ -429,7 +438,12 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               </div>
               <div>
                 <Label>Total</Label>
-                <Input value={formatCurrency(item.valorTotal)} disabled className="bg-muted" />
+                <Input
+                  aria-label="Total"
+                  value={formatCurrency(item.valorTotal)}
+                  disabled
+                  className="bg-muted"
+                />
               </div>
             </div>
 
@@ -441,7 +455,7 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
                   onValueChange={(codigo) => selecionarCclassTrib(index, codigo)}
                   disabled={carregando || opcoes.length === 0}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="cClassTrib (LC 214/2025)">
                     <SelectValue
                       placeholder={carregando ? 'Carregando...' : 'Selecione o codigo'}
                     />
@@ -462,7 +476,13 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
               </div>
               <div>
                 <Label>CST IBS/CBS</Label>
-                <Input value={item.cstIbsCbs ?? ''} disabled className="bg-muted" placeholder="—" />
+                <Input
+                  aria-label="CST IBS/CBS"
+                  value={item.cstIbsCbs ?? ''}
+                  disabled
+                  className="bg-muted"
+                  placeholder="—"
+                />
               </div>
               <div>
                 <Label htmlFor={`cbs-ibs-${index}`}>CBS + IBS</Label>

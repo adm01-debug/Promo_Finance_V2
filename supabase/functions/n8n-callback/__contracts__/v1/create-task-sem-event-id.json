@@ -1,0 +1,24 @@
+{
+  "descricao": "v1 sem event_id: a chave de idempotência é o sha256 do corpo bruto, a mesma que a v2 recebe explícita.",
+  "headers": {
+    "x-n8n-secret": "n8n-compat"
+  },
+  "v1": {
+    "action": "create_task",
+    "payload": {
+      "subject": "Ligar para o cliente",
+      "order_id": "PED-1001",
+      "deal_id": 1234
+    }
+  },
+  "v2": {
+    "action": "create_task",
+    "payload": {
+      "subject": "Ligar para o cliente",
+      "order_id": "PED-1001",
+      "deal_id": 1234
+    },
+    "event_id": "f037e6debebab13ba49de3f38609c93423870864430e503910e9a353274c9bdc"
+  },
+  "efeitos": ["POST rpc/webhook_claim"]
+}

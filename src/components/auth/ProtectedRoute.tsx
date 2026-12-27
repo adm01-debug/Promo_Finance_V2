@@ -35,7 +35,12 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   const effectiveRole = isRotaEscopoGlobal(location.pathname)
     ? role
     : papelEfetivo(role, roleAtual, currentEmpresaId ?? null);
-  const { desafioPendente, carregando: aalCarregando } = useNivelGarantia();
+  const {
+    desafioPendente,
+    carregando: aalCarregando,
+    falhou: aalFalhou,
+    recarregar: recarregarAal,
+  } = useNivelGarantia();
 
   // Espera o papel chegar junto com a sessão. Antes só `isLoading` era
   // checado, e ele virava false assim que o usuário existia: a rota negava o
@@ -64,6 +69,26 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <Loader2 className="h-10 w-10 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (aalFalhou) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+        <Card className="max-w-md w-full" role="alert">
+          <CardHeader className="text-center">
+            <CardTitle>Não foi possível confirmar seu acesso</CardTitle>
+            <CardDescription>
+              A verificação em duas etapas não respondeu. Confira a conexão e tente novamente.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button className="w-full" onClick={() => recarregarAal()}>
+              Tentar novamente
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
