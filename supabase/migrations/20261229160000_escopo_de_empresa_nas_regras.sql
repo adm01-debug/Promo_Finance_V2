@@ -5,6 +5,9 @@
 -- já é lida com a regra dela. O alcance do administrador não muda aqui.
 
 -- 1. A empresa da linha, ou da tabela-mãe, tem de ser acessível --------------------------------
+-- O banco real já tem esta coluna, com chave e índice; numa montagem do zero ela faltava.
+ALTER TABLE public.expert_conversations ADD COLUMN IF NOT EXISTS empresa_id uuid REFERENCES public.empresas(id);
+CREATE INDEX IF NOT EXISTS idx_expert_conversations_empresa_id ON public.expert_conversations (empresa_id);
 DROP POLICY IF EXISTS so_empresa_acessivel ON public.expert_conversations;
 CREATE POLICY so_empresa_acessivel ON public.expert_conversations AS RESTRICTIVE FOR ALL TO authenticated
   USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))
@@ -13,10 +16,11 @@ DROP POLICY IF EXISTS so_empresa_acessivel ON public.kpis_operacionais;
 CREATE POLICY so_empresa_acessivel ON public.kpis_operacionais AS RESTRICTIVE FOR ALL TO authenticated
   USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))
   WITH CHECK (empresa_id IS NULL OR public.empresa_acessivel(empresa_id));
+-- `::uuid`: na montagem do zero esta coluna é texto; no banco real já é uuid e a conversão some.
 DROP POLICY IF EXISTS so_empresa_acessivel ON public.user_filter_presets;
 CREATE POLICY so_empresa_acessivel ON public.user_filter_presets AS RESTRICTIVE FOR ALL TO authenticated
-  USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))
-  WITH CHECK (empresa_id IS NULL OR public.empresa_acessivel(empresa_id));
+  USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid))
+  WITH CHECK (empresa_id IS NULL OR public.empresa_acessivel(empresa_id::uuid));
 DROP POLICY IF EXISTS so_empresa_acessivel ON public.extrato_bancario;
 CREATE POLICY so_empresa_acessivel ON public.extrato_bancario AS RESTRICTIVE FOR ALL TO authenticated
   USING (conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id))

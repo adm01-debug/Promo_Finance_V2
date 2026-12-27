@@ -118,23 +118,19 @@ function mesmoCnpj(a: string | null | undefined, b: string | null | undefined): 
 /**
  * Monta o `p_nota` da RPC a partir do XML autorizado e do objeto do Bling.
  *
- * Os campos NOT NULL de `notas_fiscais` (`numero`, `serie`, `cliente_nome`,
- * `natureza_operacao`, `valor_produtos`, `valor_total`, `created_by`) sao
- * preenchidos com o que o XML garante; o que so existe no Bling entra como
- * fallback. `created_by` e preenchido aqui porque a RPC nao tem como inferir
- * o dono da nota quando a linha e criada.
+ * Os campos vem do que o XML garante; o que so existe no Bling entra como
+ * fallback. So vao colunas que `notas_fiscais` tem: a RPC recusa a nota inteira
+ * se vier outra. O XML fica no bucket, no caminho padrao da chave de acesso.
  */
 export function montarNota(args: {
   xml: string;
   bling: Record<string, unknown>;
-  userId: string;
 }): Record<string, unknown> {
   const doc = parseDoc(args.xml);
   const chave = doc && doc.kind === 'nfe' ? doc.chaveAcesso : null;
   const nfe = doc && doc.kind === 'nfe' ? doc : null;
 
   const contato = args.bling.contato as { nome?: string; numeroDocumento?: string } | undefined;
-  const natureza = args.bling.naturezaOperacao as { descricao?: string } | string | undefined;
 
   const valorTotal =
     nfe?.valorTotal ??
@@ -151,12 +147,7 @@ export function montarNota(args: {
     data_emissao: nfe?.dataEmissao ?? texto(args.bling.dataEmissao) ?? new Date().toISOString(),
     valor_produtos: somarProdutos(args.xml) ?? valorTotal,
     valor_total: valorTotal,
-    natureza_operacao:
-      (typeof natureza === 'object' && natureza ? natureza.descricao : natureza) ??
-      'Venda de mercadoria',
     status: statusDoProc(args.xml),
-    xml_nfe: args.xml,
-    created_by: args.userId,
   };
 }
 
@@ -205,7 +196,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
 
     const guard = await exigirUsuarioComEmpresa(req, corpo?.empresa_id ?? null);
     if (!guard.ok) return guard.resposta;
-    const { userId, token, clientDoUsuario, empresaId } = guard.dados;
+    const { token, clientDoUsuario, empresaId } = guard.dados;
 
     try {
       const buscar = deps?.buscarNfeBling ?? ((id: number) => chamarBlingProxy(token, id));
@@ -284,7 +275,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
       const grupo = extrairIbscbs(xml);
       const itens = extrairItens(xml);
 
-      const nota = montarNota({ xml, bling, userId });
+      const nota = montarNota({ xml, bling });
 
       const { data, error } = await clientDoUsuario.rpc('salvar_nfe_autorizada', {
         p_empresa_id: empresaId,
