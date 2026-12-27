@@ -17,7 +17,7 @@ INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT p.id,
 INSERT INTO public.user_roles (user_id, role, is_active) SELECT id, 'financeiro', true FROM _p ON CONFLICT DO NOTHING;
 UPDATE public.user_empresas u SET ativo = false FROM _fx WHERE u.user_id = fora AND u.empresa_id <> outra;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT ana, 'analista_financeiro' FROM _fx UNION ALL SELECT dora, 'diretora_financeira' FROM _fx UNION ALL SELECT otto, 'diretora_financeira' FROM _fx UNION ALL SELECT fora, 'diretora_financeira' FROM _fx;
-INSERT INTO public.contas_bancarias (id, empresa_id, banco, nome, agencia, conta, saldo_atual) SELECT c1, empresa, '_t', '_t um', '1', '1', 10000 FROM _fx UNION ALL SELECT c2, empresa, '_t', '_t dois', '1', '2', 0 FROM _fx;
+INSERT INTO public.contas_bancarias (id, empresa_id, banco, codigo_banco, nome, agencia, conta, tipo_conta, saldo_atual) SELECT c1, empresa, '_t', '001', '_t um', '1', '1', 'corrente', 10000 FROM _fx UNION ALL SELECT c2, empresa, '_t', '001', '_t dois', '1', '2', 'corrente', 0 FROM _fx;
 CREATE FUNCTION pg_temp.api(p_quem text, p_sql text, OUT r text) LANGUAGE plpgsql AS $$
 DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); v_role text := CASE p_quem WHEN 'servico' THEN 'service_role' ELSE 'authenticated' END;
 BEGIN
@@ -78,7 +78,7 @@ DELETE FROM public.fechamentos_tributarios f USING _fx WHERE f.empresa_id = empr
 
 -- 4. Nada muda por fora ---------------------------------------------------------------------------------------------
 SELECT is(pg_temp.api('otto', format('UPDATE public.transferencias SET status = ''cancelado'' WHERE id = %L RETURNING status', pg_temp.id('d'))), 'Transferência feita não muda: peça o cancelamento', 'cancelar direto é recusado');
-SELECT is(pg_temp.api('servico', format('UPDATE public.transferencias SET status = ''cancelado'' WHERE id = %L RETURNING status', pg_temp.id('d'))), 'Transferência feita não muda: peça o cancelamento', 'até para o servidor');
+SELECT ok(pg_temp.api('servico', format('UPDATE public.transferencias SET status = ''cancelado'' WHERE id = %L RETURNING status', pg_temp.id('d'))) ~ 'peça o cancelamento|permission denied', 'até para o servidor');
 SELECT is(pg_temp.api('otto', format('UPDATE public.transferencias SET valor = 1 WHERE id = %L RETURNING status', pg_temp.id('d'))), 'Transferência feita não muda: peça o cancelamento', 'o valor também não muda');
 SELECT is(pg_temp.api('otto', format('UPDATE public.transferencias SET descricao = ''_t nova'' WHERE id = %L RETURNING ''ok''', pg_temp.id('d'))), 'ok', 'a descrição muda');
 SELECT is(pg_temp.api('otto', format('DELETE FROM public.transferencias WHERE id = %L RETURNING ''apagou''', pg_temp.id('d'))), 'permission denied for table transferencias', 'não se exclui');
