@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -44,12 +45,17 @@ interface LinhaComparativa {
   referencia: number | null;
 }
 
-function situacao(linha: LinhaComparativa): {
+function situacao(
+  linha: LinhaComparativa,
+  falhaLeitura: boolean
+): {
   rotulo: string;
   variant: 'default' | 'destructive' | 'outline';
 } {
   const dif = divergenciaEmPontosPercentuais(linha.motor, linha.referencia);
-  if (dif === null) return { rotulo: 'Sem referência', variant: 'outline' };
+  if (dif === null) {
+    return { rotulo: falhaLeitura ? 'Não lida' : 'Sem referência', variant: 'outline' };
+  }
   if (dif === 0) return { rotulo: 'Igual', variant: 'default' };
   return { rotulo: 'Divergente', variant: 'destructive' };
 }
@@ -89,8 +95,8 @@ export function AliquotasReferenciaTab() {
           <div>
             <CardTitle>Alíquotas de referência — IBS e CBS</CardTitle>
             <CardDescription>
-              Números oficiais da Receita Federal para o ano, ao lado do que o motor tributário
-              aplica na simulação.
+              Valores sincronizados do ambiente piloto da calculadora da Receita Federal, ao lado do
+              que o motor tributário aplica na simulação.
             </CardDescription>
           </div>
           <div className="w-full space-y-2 md:w-40">
@@ -125,7 +131,7 @@ export function AliquotasReferenciaTab() {
                 </TableHeader>
                 <TableBody>
                   {linhas.map((linha) => {
-                    const s = situacao(linha);
+                    const s = situacao(linha, resumo.isError);
                     const dif = divergenciaEmPontosPercentuais(linha.motor, linha.referencia);
                     return (
                       <TableRow key={linha.chave}>
@@ -155,28 +161,38 @@ export function AliquotasReferenciaTab() {
           {resumo.isError && (
             <Alert variant="error">
               <AlertDescription>
-                Não foi possível ler o catálogo de alíquotas de referência. A coluna de referência
-                fica vazia até a próxima sincronização.
+                Não foi possível ler o catálogo de alíquotas de referência.
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="ml-3"
+                  onClick={() => void resumo.refetch()}
+                >
+                  Tentar de novo
+                </Button>
               </AlertDescription>
             </Alert>
           )}
 
-          <p className="text-sm text-muted-foreground">
-            {resumo.fonte
-              ? `Fonte: ${resumo.fonte}, carregada em ${
-                  resumo.carregadoEm ? new Date(resumo.carregadoEm).toLocaleString('pt-BR') : '—'
-                }.`
-              : 'Nenhuma alíquota de referência carregada para este ano.'}
-            {resumo.municipios > 0 &&
-              ` IBS municipal calculado sobre ${resumo.municipios} município(s).`}
-          </p>
+          {(!resumo.isError || resumo.fonte) && (
+            <p className="text-sm text-muted-foreground">
+              {resumo.fonte
+                ? `Fonte: ${resumo.fonte}, carregada em ${
+                    resumo.carregadoEm ? new Date(resumo.carregadoEm).toLocaleString('pt-BR') : '—'
+                  }.`
+                : 'Nenhuma alíquota de referência carregada para este ano.'}
+              {resumo.municipios > 0 &&
+                ` IBS municipal calculado sobre ${resumo.municipios} município(s).`}
+            </p>
+          )}
 
           <Alert variant="info">
             <AlertDescription>
-              A referência é o valor publicado pela RFB; o motor aplica o cronograma de transição
-              (LC 214/2025). Em ano-teste as duas colunas divergem por desenho: em 2026 o IBS da
-              referência já vem dividido entre estado e município, enquanto o cronograma trata o
-              período como teste.
+              A referência vem da API de dados abertos do ambiente piloto da RFB e não deve ser lida
+              como a alíquota cobrada no ano; o motor aplica o cronograma de transição (LC
+              214/2025). Em 2026, ano-teste, as colunas divergem: o cronograma aplica CBS de 0,9% e
+              IBS de teste, enquanto a referência traz valores próprios de CBS, IBS estadual e
+              municipal.
             </AlertDescription>
           </Alert>
         </CardContent>

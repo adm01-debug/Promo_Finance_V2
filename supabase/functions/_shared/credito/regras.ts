@@ -193,3 +193,68 @@ export function escolherCadastroDoCnpj<T extends { empresa_id: string | null }>(
   }
   return candidatos[0];
 }
+
+/**
+ * O que falta para registrar a decisão (o banco repete a regra em gatilho).
+ * Sinal do cliente novo é definido caso a caso pelo Financeiro e o modo fiscal é
+ * definido por pedido, combinado com o vendedor: nada aqui sugere valor.
+ */
+export function pendenciaDaDecisao(params: {
+  decisao: 'aprovado' | 'reprovado';
+  clienteNovo: boolean;
+  sinalPercentual?: number | null;
+  modoFiscal?: string | null;
+  modoFiscalAlinhado?: boolean;
+  motivoRecusa?: string | null;
+  parecer?: string | null;
+}):
+  | 'sinal_obrigatorio'
+  | 'modo_fiscal_obrigatorio'
+  | 'modo_fiscal_sem_alinhamento'
+  | 'motivo_recusa_obrigatorio'
+  | 'parecer_obrigatorio'
+  | null {
+  if (params.decisao === 'reprovado') {
+    if (!params.motivoRecusa) return 'motivo_recusa_obrigatorio';
+    return (params.parecer ?? '').trim() ? null : 'parecer_obrigatorio';
+  }
+  if (params.clienteNovo && params.sinalPercentual == null) return 'sinal_obrigatorio';
+  if (!params.modoFiscal) return 'modo_fiscal_obrigatorio';
+  return params.modoFiscalAlinhado ? null : 'modo_fiscal_sem_alinhamento';
+}
+
+/** Valor do sinal em reais, a partir do percentual que o Financeiro definiu. */
+export function valorDoSinal(
+  valorPedido: number | null | undefined,
+  percentual: number | null | undefined
+): number | null {
+  if (valorPedido == null || percentual == null) return null;
+  // Em centavos inteiros: 1.005 * 100 em ponto flutuante perderia um centavo.
+  const centavos = Math.round(valorPedido * 100);
+  return Math.round((centavos * Math.round(percentual * 100)) / 10_000) / 100;
+}
+
+/**
+ * Quem vendeu não decide o crédito do próprio pedido. O Champions identifica o vendedor
+ * pelo e-mail; quando ele não vem, ou quem decide não tem e-mail para comparar, a pessoa
+ * precisa declarar que não vendeu.
+ */
+export function conflitoComVendedor(params: {
+  emailVendedor: string | null | undefined;
+  emailsDeQuemDecide: Array<string | null | undefined>;
+  declarouNaoVender?: boolean;
+}): 'vendedor_nao_decide' | 'vendedor_nao_identificado' | null {
+  const normalizar = (email: string | null | undefined) => (email ?? '').trim().toLowerCase();
+  const vendedor = normalizar(params.emailVendedor);
+  const decisor = params.emailsDeQuemDecide.map(normalizar).filter(Boolean);
+  if (vendedor && decisor.includes(vendedor)) return 'vendedor_nao_decide';
+  if (vendedor && decisor.length > 0) return null;
+  return params.declarouNaoVender ? null : 'vendedor_nao_identificado';
+}
+
+/** Deixa no texto da decisão que a pessoa declarou não ter vendido. */
+export function comDeclaracao(texto: string | null, declarou: boolean): string | null {
+  if (!declarou) return texto;
+  const nota = '[Vendedor não identificado: quem decidiu declarou que não vendeu este pedido]';
+  return texto?.trim() ? `${texto.trim()}\n${nota}` : nota;
+}

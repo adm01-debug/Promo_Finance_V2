@@ -164,6 +164,11 @@ export function createHandler(deps: DepsServico = depsServicoPadrao) {
         vendedor_email: payload.vendedor_email ?? null,
         solicitado_em: payload.solicitado_em ?? new Date().toISOString(),
         alertas: avaliarAlertas(null, valorPedido),
+        cliente_novo: payload.cliente_novo ?? true,
+        modo_fiscal_sugerido: payload.modo_fiscal_sugerido ?? null,
+        margem_multiplo_custo: payload.margem?.multiplo_custo ?? null,
+        margem_abaixo_de_2x: payload.margem?.abaixo_de_2x ?? null,
+        aprovacao_comercial: payload.aprovacao_comercial ?? null,
       })
       .select('id')
       .single();

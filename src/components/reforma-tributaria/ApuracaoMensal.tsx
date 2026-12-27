@@ -344,14 +344,15 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                         )}
                         {(ap.status === 'calculado' || ap.status === 'revisado') && (
                           <Button
-                            aria-label="Transmitir apuração"
                             size="sm"
                             variant="default"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleTransmitir(ap.id);
                             }}
-                            disabled={transmitirApuracao.isPending}
+                            disabled
+                            title="Transmissão indisponível no sistema"
+                            aria-label={`Transmissão indisponível no sistema — não é possível transmitir a apuração de ${meses[ap.mes - 1]}/${ap.ano}`}
                           >
                             <Send className="h-3 w-3" />
                           </Button>
