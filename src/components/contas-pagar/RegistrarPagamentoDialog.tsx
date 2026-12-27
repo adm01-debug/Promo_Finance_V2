@@ -370,7 +370,11 @@ export function RegistrarPagamentoDialog({
               somaDoDia={situacao.data?.valor_na_alcada}
               limiteAnalista={situacao.data?.limite_analista}
             />
-            <QuemAssina contaId={conta.id} pendente={temSolicitacaoPendente} />
+            <QuemAssina
+              contaId={conta.id}
+              pendente={temSolicitacaoPendente}
+              dia={form.watch('data_pagamento')}
+            />
           </div>
         )}
         <AvisoFornecedorCadastro

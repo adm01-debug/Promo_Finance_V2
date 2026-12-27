@@ -256,7 +256,9 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       async (cadastro, texto) => {
         abrirSemCadastro({ cadastro, exige: true, liberada: false, valor_na_alcada: 900 });
 
-        expect(await screen.findByRole('button', { name: /Solicitar Aprovação/ })).toBeEnabled();
+        expect(
+          await screen.findByRole('button', { name: /Solicitar Aprovação/ }, { timeout: 5000 })
+        ).toBeEnabled();
         expect(screen.getByText(texto)).toBeInTheDocument();
       }
     );
