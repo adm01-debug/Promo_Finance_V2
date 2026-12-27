@@ -107,6 +107,7 @@ AS $function$
            private.numero_ou_zero(COALESCE(p_compra ->> 'quantidade_total', (
              SELECT i.dados #>> '{compra,quantidade_total}' FROM public.evento_inbox i
               WHERE i.tipo = 'pagamento.solicitado' AND private.oc_do_evento(i.ids, i.dados) = p_oc
+                AND i.origem IN ('supply', 'promo_supply')
               ORDER BY i.ocorrido_em DESC, i.recebido_em DESC LIMIT 1))) AS quantidade
   )
   SELECT CASE
@@ -284,9 +285,30 @@ BEGIN
     RETURN private.liberar_parcelas(p_evento_id, p_oc, 'triagem_aprovada')
          + private.liberar_parcelas(p_evento_id, p_oc, 'recebimento_conferido');
   END IF;
+  -- Ninguém paga enquanto a liberação muda. Mesma ordem do pagamento: a conta, depois a parcela.
+  PERFORM 1 FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
+    WHERE p.supply_pedido_compra_id = p_oc AND p.gatilho = p_gatilho ORDER BY p.parcela FOR UPDATE OF c;
   v_retido := private.saldo_retido(p_oc, p_gatilho);
   IF v_retido = 'sem_aviso' THEN
     RETURN 0;   -- só no encerramento: a mercadoria ainda não chegou
+  END IF;
+  -- O aviso foi corrigido e a compra deixou de estar completa: retém de novo o que não foi pago.
+  IF v_retido IS NOT NULL THEN
+    FOR r IN
+      UPDATE public.pagamento_solicitado_parcelas p
+         SET liberacao_status = 'aguardando_gatilho', liberada_em = NULL, liberada_por_evento_id = NULL
+        FROM public.contas_pagar c
+       WHERE c.id = p.conta_pagar_id AND p.supply_pedido_compra_id = p_oc AND p.gatilho = p_gatilho
+         AND p.liberacao_status = 'liberada' AND private.saldo_ajustavel(p, c)
+      RETURNING p.conta_pagar_id
+    LOOP
+      UPDATE public.contas_pagar c
+         SET tags = array_append(array_remove(COALESCE(c.tags, '{}'), 'aguardando_' || p_gatilho), 'aguardando_' || p_gatilho),
+             metadata = (COALESCE(c.metadata, '{}'::jsonb) - 'liberada_em' - 'liberada_por_evento_id')
+                        || jsonb_build_object('liberacao', 'aguardando_gatilho', 'retida_de_novo_em', now(),
+                                              'retida_por_evento_id', p_evento_id)
+       WHERE c.id = r.conta_pagar_id;
+    END LOOP;
   END IF;
   FOR r IN
     UPDATE public.pagamento_solicitado_parcelas p

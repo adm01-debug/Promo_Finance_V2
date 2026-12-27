@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(45);
+SELECT plan(53);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS colega, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
   gen_random_uuid() AS estranho, gen_random_uuid() AS leitor, gen_random_uuid() AS empresa, gen_random_uuid() AS outra, gen_random_uuid() AS banco, gen_random_uuid() AS cat;
@@ -133,6 +133,17 @@ SELECT is(pg_temp.pede('lanca', 'b'), 'ok 1', 'pode pedir de novo');
 SELECT is(pg_temp.decide('lanca', 'b', false), 'ok 1', 'quem pediu pode desistir');
 SELECT is((SELECT string_agg(status, ',' ORDER BY pedido_em, status) FROM public.pagamentos_desfeitos WHERE conta_pagar_id = pg_temp.id('b')), 'cancelado,recusado', 'o histórico fica');
 
+-- Paga, desfaz, cancela e lança outra para o mesmo recebedor: o dia continua somando.
+SELECT pg_temp.conta('s', 4900, '2031-02-01'), pg_temp.comprovante('s');
+SELECT is(pg_temp.paga('s', 4900), 'ok 1', 'R$ 4.900 pagos');
+SELECT pg_temp.pede('lanca', 's'), pg_temp.decide('analista', 's');
+SELECT is(pg_temp.conta_agora('s'), 'pendente 0.00 false', 'desfeito pelo analista');
+UPDATE public.contas_pagar SET status = 'cancelado' WHERE id = pg_temp.id('s');
+INSERT INTO _c (nome) VALUES ('s2');
+SELECT pg_temp.api('lanca', format('INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_nome, numero_documento) VALUES (%L, ''_t s2'', 4900, ''2031-03-01'', ''pendente'', %L, ''_t F s'', ''s2'')', pg_temp.id('s2'), empresa)) FROM _fx;
+SELECT is(private.valor_para_alcada(pg_temp.id('s2'), 4900), 9800.00, 'a segunda soma com a desfeita: só a Diretora aprova');
+SELECT is(private.valor_para_alcada(pg_temp.id('s'), 4900), 4900.00, 'a própria conta não soma o pagamento que ela desfez');
+
 -- 4. Pagamento em partes ----------------------------------------------------------------------------------------
 SELECT pg_temp.conta('p', 1000, '2031-01-12'), pg_temp.comprovante('p');
 SELECT pg_temp.paga('p', 400);
@@ -146,6 +157,16 @@ CREATE FUNCTION pg_temp.impede(p text) RETURNS text LANGUAGE sql AS $$ SELECT pr
 INSERT INTO public.fechamentos_tributarios (empresa_id, ano, mes, status) SELECT empresa, extract(year FROM now())::int, extract(month FROM now())::int, 'fechado' FROM _fx;
 SELECT is(pg_temp.impede('b'), 'mes_fechado', 'mês fechado');
 SELECT matches(pg_temp.pede('lanca', 'b'), 'Fechamento Mensal', 'diz onde reabrir');
+-- O dia vale no horário de Brasília; data sem hora (meia-noite UTC) é o próprio dia.
+SELECT is(private.dia_do_lancamento('2026-12-01 01:30+00'), '2026-11-30'::date, '30/11 às 22h30 em Brasília é novembro');
+SELECT is(private.dia_do_lancamento('2026-12-01 00:00+00'), '2026-12-01'::date, 'data sem hora continua em dezembro');
+INSERT INTO public.fechamentos_tributarios (empresa_id, ano, mes, status) SELECT empresa, 2026, 11, 'fechado' FROM _fx;
+UPDATE public.fechamentos_tributarios SET status = 'aberto' WHERE empresa_id = (SELECT empresa FROM _fx) AND (ano, mes) <> (2026, 11);
+UPDATE public.movimentacoes SET data_movimentacao = '2026-12-01 01:30+00' WHERE id = pg_temp.mov('b');
+SELECT is(pg_temp.impede('b'), 'mes_fechado', 'lançamento da noite do último dia segue o mês fechado');
+UPDATE public.movimentacoes SET data_movimentacao = '2026-12-01 00:00+00' WHERE id = pg_temp.mov('b');
+SELECT is(pg_temp.impede('b'), NULL, 'o do dia 1º, não');
+UPDATE public.movimentacoes SET data_movimentacao = now() WHERE id = pg_temp.mov('b');
 UPDATE public.fechamentos_tributarios SET status = 'aberto' WHERE empresa_id = (SELECT empresa FROM _fx);
 INSERT INTO public.asaas_transfers (empresa_id, valor, chave_pix, tipo_chave, status, conta_pagar_id, idempotency_key, user_id) SELECT empresa, 1, 'x@y.z', 'EMAIL', 'DONE', pg_temp.id('b'), '_t b', lanca FROM _fx;
 SELECT is(pg_temp.impede('b'), 'pix_enviado', 'PIX enviado');
@@ -155,7 +176,7 @@ UPDATE public.movimentacoes SET origem = 'conciliacao' WHERE id = pg_temp.mov('b
 SELECT is(pg_temp.impede('b'), 'conciliado', 'conciliação');
 UPDATE public.movimentacoes SET origem = 'manual' WHERE id = pg_temp.mov('b');
 SELECT pg_temp.pede('lanca', 'b');
-UPDATE public.fechamentos_tributarios SET status = 'fechado' WHERE empresa_id = (SELECT empresa FROM _fx);
+UPDATE public.fechamentos_tributarios SET status = 'fechado' WHERE empresa_id = (SELECT empresa FROM _fx) AND (ano, mes) = (extract(year FROM now())::int, extract(month FROM now())::int);
 SELECT matches(pg_temp.decide('diretora', 'b'), 'mês do pagamento está fechado', 'o mês que fecha depois do pedido também impede');
 
 SELECT * FROM finish();

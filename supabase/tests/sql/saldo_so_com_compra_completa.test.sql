@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(47);
+SELECT plan(55);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -54,6 +54,28 @@ SELECT is(pg_temp.saldo('A'), 'aguardando_gatilho compra_incompleta', 'o mesmo l
 SELECT pg_temp.triagem('A', 'lote-2', 40, 'total', 2);
 SELECT is(pg_temp.saldo('A'), 'liberada', 'com as outras 40, libera e o motivo sai');
 SELECT is((SELECT count(*)::int FROM public.contas_pagar c WHERE c.metadata ->> 'supply_pedido_compra_id' = pg_temp.oc('A')::text AND c.metadata ->> 'liberacao' = 'liberada'), 2, 'entrada e saldo liberados');
+
+-- Triagem corrigida depois de liberar: volta a reter enquanto não foi paga.
+SELECT pg_temp.pedido('V', 100);
+SELECT pg_temp.triagem('V', 'v1', 100, 'total');
+SELECT is(pg_temp.saldo('V'), 'liberada', '100 de 100: libera');
+SELECT pg_temp.triagem('V', 'v1', 60, 'parcial', 1);
+SELECT is(pg_temp.saldo('V'), 'aguardando_gatilho triagem_parcial', 'o mesmo lote corrigido para 60: volta a reter');
+SELECT is((SELECT (c.metadata ->> 'liberacao') || ' ' || ('aguardando_triagem_aprovada' = ANY (c.tags))::text || ' ' || (k.liberada_por_evento_id IS NULL)::text || ' ' || (c.metadata ? 'liberada_em')::text
+             FROM public.pagamento_solicitado_parcelas k JOIN public.contas_pagar c ON c.id = k.conta_pagar_id WHERE k.supply_pedido_compra_id = pg_temp.oc('V') AND k.parcela = 2), 'aguardando_gatilho true true false', 'e a conta mostra que espera');
+SELECT is(pg_temp.paga('V'), 'Parcela aguardando o gatilho "triagem_aprovada": ainda não pode ser paga', 'e não se paga');
+SELECT is((SELECT liberacao_status FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('V') AND parcela = 1), 'liberada', 'a entrada não muda');
+SELECT pg_temp.triagem('V', 'v2', 40, 'total', 2);
+SELECT is(pg_temp.saldo('V'), 'liberada', 'chegaram as outras 40: libera de novo');
+SELECT pg_temp.paga('V');
+SELECT pg_temp.triagem('V', 'v1', 50, 'parcial', 3);
+SELECT is(pg_temp.saldo('V'), 'liberada', 'depois de paga, nada muda');
+-- Quantidade da compra vem só do Supply.
+SELECT pg_temp.pedido('W', 100);
+INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+SELECT gen_random_uuid(), 'pagamento.solicitado', 'estoki', now() + interval '1 hour', jsonb_build_object('supply_pedido_compra_id', pg_temp.oc('W')::text), '{"compra": {"quantidade_total": 10}}';
+SELECT pg_temp.triagem('W', 'w1', 60, 'total');
+SELECT is(pg_temp.saldo('W'), 'aguardando_gatilho compra_incompleta', 'pedido de outra origem não muda a quantidade comprada');
 
 -- 2. Reprovadas e repescagem -----------------------------------------------------------
 SELECT pg_temp.pedido('B', 100);
