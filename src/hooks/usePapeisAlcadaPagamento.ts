@@ -2,7 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
-export type PapelAlcada = 'analista_financeiro' | 'coordenador_financeiro';
+export type PapelAlcada = 'analista_financeiro' | 'diretora_financeira';
 
 export interface PapelAlcadaPagamento {
   id: string;

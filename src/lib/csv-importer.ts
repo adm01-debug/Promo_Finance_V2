@@ -31,7 +31,7 @@ export interface CsvParseResult<T> {
   totalLines: number;
 }
 
-const HEADER_FATURAMENTO = [
+export const HEADER_FATURAMENTO = [
   'ano',
   'mes',
   'receita_bruta',
@@ -41,7 +41,7 @@ const HEADER_FATURAMENTO = [
   'receita_exportacao',
 ];
 
-const HEADER_FOLHA = [
+export const HEADER_FOLHA = [
   'ano',
   'mes',
   'salarios',
