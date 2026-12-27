@@ -51,13 +51,9 @@ export function useCreateMeta() {
       ano: number;
       mes: number;
     }) => {
-<<<<<<< HEAD
       // Sem empresa_id a RLS de metas_financeiras recusa o cadastro.
       if (!currentEmpresaId) throw new Error('Selecione uma empresa antes de criar a meta');
       const payload = { ...input, user_id: user?.id ?? null, empresa_id: currentEmpresaId };
-=======
-      const payload = { ...input, user_id: user?.id ?? null };
->>>>>>> 9540ce9d0 (feat(seg): absorve as PRs #1242, #1220, #1201, #1165, #1249 e #1236)
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         const enfileirada = await enfileirarOperacao({
           tipo: 'criar_meta',

@@ -13,11 +13,7 @@ const TABLES = new Set([
   'transacoes_bancarias',
   'contas_pagar',
   'contas_receber',
-<<<<<<< HEAD
   'contatos_financeiros',
-=======
-  'contatos',
->>>>>>> 9540ce9d0 (feat(seg): absorve as PRs #1242, #1220, #1201, #1165, #1249 e #1236)
 ]);
 
 /**
