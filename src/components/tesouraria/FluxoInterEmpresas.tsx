@@ -9,12 +9,15 @@ import { ArrowRight, Building2, AlertCircle, Lightbulb } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { QueryErrorState } from '@/components/ui/query-boundary';
+import { usePedidosCancelamento } from '@/hooks/useCancelarTransferencia';
+import { PedirCancelamentoTransferencia } from './PedirCancelamentoTransferencia';
 
 export function FluxoInterEmpresas() {
   const empresasQuery = useEmpresas();
   const { data: empresas = [], isLoading: le } = empresasQuery;
   const contasQuery = useContasBancarias();
   const { data: contas = [], isLoading: lc } = contasQuery;
+  const { data: pedidos = [] } = usePedidosCancelamento();
 
   // Fetch transferências inter-empresas
   const transferenciasQuery = useQuery({
@@ -207,7 +210,16 @@ export function FluxoInterEmpresas() {
                       >
                         {formatCurrency(t.valor || 0)}
                       </span>
-                      {t.status === 'cancelado' && <Badge variant="outline">Cancelada</Badge>}
+                      {t.status === 'cancelado' ? (
+                        <Badge variant="outline">Cancelada</Badge>
+                      ) : pedidos.some((p) => p.transferencia_id === t.id) ? (
+                        <Badge variant="outline">Cancelamento pedido</Badge>
+                      ) : t.conta_destino_id ? (
+                        <PedirCancelamentoTransferencia
+                          id={t.id}
+                          rotulo={`${t.descricao || 'Transferência'}, ${formatCurrency(t.valor || 0)}`}
+                        />
+                      ) : null}
                     </div>
                   </div>
                 );
