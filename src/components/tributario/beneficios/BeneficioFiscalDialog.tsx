@@ -40,8 +40,6 @@ interface Props {
   beneficio: BeneficioFiscal | null;
 }
 
-const SEM_UF = '__sem_uf';
-
 interface CampoProps {
   id: string;
   rotulo: string;
@@ -136,15 +134,11 @@ export function BeneficioFiscalDialog({ aberto, onFechar, onSalvar, salvando, be
 
           <div className="space-y-1.5">
             <Label htmlFor="bf-uf">UF</Label>
-            <Select
-              value={valores.uf || SEM_UF}
-              onValueChange={(v) => alterar('uf', v === SEM_UF ? '' : v)}
-            >
+            <Select value={valores.uf} onValueChange={(v) => alterar('uf', v)}>
               <SelectTrigger id="bf-uf" aria-invalid={erros.uf ? true : undefined}>
                 <SelectValue placeholder="Selecione a UF" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={SEM_UF}>Sem UF</SelectItem>
                 {UFS_BENEFICIO.map((u) => (
                   <SelectItem key={u} value={u}>
                     {u}

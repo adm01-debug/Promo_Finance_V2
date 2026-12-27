@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
@@ -59,12 +60,19 @@ export function PagamentoRecorrenteForm({ onSuccess, onCancel }: PagamentoRecorr
       frequencia: 'mensal',
       data_inicio: new Date(),
       data_fim: null,
-      empresa_id: empresas[0]?.id || '',
+      empresa_id: '',
       centro_custo_id: null,
       tipo_cobranca: 'transferencia',
       observacoes: '',
     },
   });
+
+  // Com uma empresa só ela já vem preenchida; com mais de uma, a pessoa escolhe.
+  const unicaEmpresa = empresas.length === 1 ? empresas[0].id : null;
+  const semEmpresa = !form.watch('empresa_id');
+  useEffect(() => {
+    if (unicaEmpresa && semEmpresa) form.setValue('empresa_id', unicaEmpresa);
+  }, [unicaEmpresa, semEmpresa, form]);
 
   const onSubmit = (values: FormValues) => {
     createPagamentoRecorrente(
