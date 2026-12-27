@@ -9245,11 +9245,11 @@
   {
    "arquivo": "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 176,
    "testa": [
     "supabase/functions/mcp-query/index.ts"
    ],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/mcp-query/index_test.ts",

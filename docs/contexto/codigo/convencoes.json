@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: mcp-query somente leitura não grava mais nem escapa do proxy admin (#1399)",
    "fix: papel de admin desativado ou vencido não cria token SCIM (#1398)",
    "fix: assistente pergunta em qual empresa criar a conta (#1434)",
    "fix: quem vendeu o pedido não decide o próprio crédito (#1435)",
-   "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)",
-   "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)"
+   "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

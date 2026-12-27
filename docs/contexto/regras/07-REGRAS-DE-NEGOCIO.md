@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84031d2a28` · branch `main` · 2026-12-27 12:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `235ba5a5be` · branch `main` · 2026-12-27 14:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4798,7 +4798,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **validarAdminPath(path: string)** — `supabase/functions/mcp-query/index.ts`
   ```
-  if (!ADMIN_PATH.test(path)) { return 'admin.path deve começar com storage/v1/ ou auth/v1/'; } if (path.includes('\\') || path.includes('%')) { return 'admin.path contém caracteres não permitidos'; } const segmentos = path.split('/'); if (segmentos.some((segmento) => segmento === '' || segmento === '.' || segmento === '..')) { return 'admin.path contém segmentos inválidos'; } return null;
+  if (!ADMIN_PATH.test(path)) { return 'admin.path deve começar com storage/v1/ ou auth/v1/'; } // O parser de URL do fetch descarta TAB/CR/LF e espaço final: `.<TAB>.` vira `..`. const temControle = [...path].some((c) => c.charCodeAt(0) < 0x20) || path.endsWith(' '); if (temControle || path.includes('\\') || path.includes('%')) { return 'admin.path contém caracteres não permitidos'; } const segmentos = path.split('/'); if (segmentos.some((segmento) => segmento === '' || segmento === '.' || segmen …
   ```
 - **validarAdminMetodoERota(path: string, method: string)** — `supabase/functions/mcp-query/index.ts`
   ```
@@ -5473,7 +5473,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_IRPJ_CSLL_COMBINADA` | `0.34` | `src/lib/tributario/elisao/types.ts` |
 | `ALIQUOTA_IRPJ_BASICA` | `0.15` | `src/lib/tributario/elisao/types.ts` |
 | `REDUCAO_IRPJ_REGIONAL` | `0.75` | `src/lib/tributario/elisao/types.ts` |
-| … +246 linhas — lista completa em `context.json` | | |
+| … +247 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

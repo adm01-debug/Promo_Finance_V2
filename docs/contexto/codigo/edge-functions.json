@@ -3158,7 +3158,7 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 3,
-   "linhas": 747,
+   "linhas": 761,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

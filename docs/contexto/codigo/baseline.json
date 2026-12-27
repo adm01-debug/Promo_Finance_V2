@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84031d2a28f2ef8875e645e8d9a493d8bf47b343",
+  "commit": "235ba5a5becd2d0d6ffd9e013b8621aac1786f1c",
   "branch": "main",
-  "data_commit": "2026-12-27T09:09:46-03:00",
+  "data_commit": "2026-12-27T13:34:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "235ba5a",
+    "data": "2026-12-27",
+    "assunto": "fix: mcp-query somente leitura não grava mais nem escapa do proxy admin (#1399)"
+   },
    {
     "sha": "84031d2",
     "data": "2026-12-27",
@@ -126,11 +131,6 @@
     "sha": "833fb7d",
     "data": "2026-12-26",
     "assunto": "fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration entra depois da main (#1405)"
-   },
-   {
-    "sha": "93a02ec",
-    "data": "2026-12-26",
-    "assunto": "fix: executa o plano de correção do front-end (27 itens) (#1386)"
    }
   ],
   "arquivos_mudados_7d": 926,
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "pasta": "src/components/dashboard",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 5491,
   "arquivos_codigo": 3584,
-  "linhas_codigo": 600777,
+  "linhas_codigo": 600882,
   "rotas": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -764,7 +764,7 @@
   },
   "supabase/functions": {
    "arquivos": 525,
-   "linhas": 85528
+   "linhas": 85633
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -882,7 +882,7 @@
   },
   {
    "arquivo": "supabase/functions/mcp-query/index.ts",
-   "linhas": 677
+   "linhas": 691
   }
  ],
  "qualidade": {

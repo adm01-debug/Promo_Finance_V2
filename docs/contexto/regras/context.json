@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84031d2a28f2ef8875e645e8d9a493d8bf47b343",
+  "sha": "235ba5a5becd2d0d6ffd9e013b8621aac1786f1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 12:11 UTC",
+  "generated_at": "2026-12-27 14:03 UTC",
   "files_total": 5524,
   "code_files": 4969,
-  "code_lines": 712697
+  "code_lines": 712802
  },
  "version": "1.3.2",
- "facts_hash": "accb76611a9b86ad",
+ "facts_hash": "8104e5e38689ae97",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92578,7 +92578,7 @@
   {
    "module": "supabase/functions",
    "files": 525,
-   "lines": 86053,
+   "lines": 86158,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -98211,6 +98211,7 @@
     "supabase/functions/health/index.ts",
     "supabase/functions/insights-relatorio/index.ts",
     "supabase/functions/log-sped-bitrix24/index.ts",
+    "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/monitorar-erros-frontend/index.ts",
     "supabase/functions/n8n-callback/index.ts",
@@ -132265,6 +132266,11 @@
     "value": "10"
    },
    {
+    "file": "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
+    "name": "UPDATE_ACEITO",
+    "value": "\"UPDATE public.profiles SET role = '"
+   },
+   {
     "file": "supabase/functions/mcp-query/index.ts",
     "name": "MAX_TRANSACTION_STATEMENTS",
     "value": "100"
@@ -132307,7 +132313,7 @@
    {
     "file": "supabase/functions/mcp-query/index.ts",
     "name": "REF_PRODUCAO_FINANCE",
-    "value": "'bwwbeynolnnzppeuhgkcd'"
+    "value": "'bwwbeyolnnzppeuhgkcd'"
    },
    {
     "file": "supabase/functions/monitor-health/index.ts",
@@ -152790,7 +152796,7 @@
     "file": "supabase/functions/mcp-query/index.ts",
     "name": "validarAdminPath",
     "params": "path: string",
-    "body": "if (!ADMIN_PATH.test(path)) { return 'admin.path deve começar com storage/v1/ ou auth/v1/'; } if (path.includes('\\\\') || path.includes('%')) { return 'admin.path contém caracteres não permitidos'; } const segmentos = path.split('/'); if (segmentos.some((segmento) => segmento === '' || segmento === '.' || segmento === '..')) { return 'admin.path contém segmentos inválidos'; } return null;"
+    "body": "if (!ADMIN_PATH.test(path)) { return 'admin.path deve começar com storage/v1/ ou auth/v1/'; } // O parser de URL do fetch descarta TAB/CR/LF e espaço final: `.<TAB>.` vira `..`. const temControle = [...path].some((c) => c.charCodeAt(0) < 0x20) || path.endsWith(' '); if (temControle || path.includes('\\\\') || path.includes('%')) { return 'admin.path contém caracteres não permitidos'; } const segmentos = path.split('/'); if (segmentos.some((segmento) => segmento === '' || segmento === '.' || segmen …"
    },
    {
     "file": "supabase/functions/mcp-query/index.ts",
@@ -328644,11 +328650,20 @@
   },
   "supabase/functions/mcp-query/fin02_somente_leitura_test.ts": {
    "path": "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
-   "lines": 86
+   "lines": 177,
+   "env": [
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "UPDATE_ACEITO",
+     "value": "\"UPDATE public.profiles SET role = '"
+    }
+   ]
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 678,
+   "lines": 692,
    "exports": [
     "type SqlClient",
     "interface RuntimeDeps",
@@ -328698,7 +328713,7 @@
     },
     {
      "name": "REF_PRODUCAO_FINANCE",
-     "value": "'bwwbeynolnnzppeuhgkcd'"
+     "value": "'bwwbeyolnnzppeuhgkcd'"
     }
    ],
    "rule_comments": [
@@ -328716,7 +328731,7 @@
     {
      "name": "validarAdminPath",
      "params": "path: string",
-     "body": "if (!ADMIN_PATH.test(path)) { return 'admin.path deve começar com storage/v1/ ou auth/v1/'; } if (path.includes('\\\\') || path.includes('%')) { return 'admin.path contém caracteres não permitidos'; } const segmentos = path.split('/'); if (segmentos.some((segmento) => segmento === '' || segmento === '.' || segmento === '..')) { return 'admin.path contém segmentos inválidos'; } return null;"
+     "body": "if (!ADMIN_PATH.test(path)) { return 'admin.path deve começar com storage/v1/ ou auth/v1/'; } // O parser de URL do fetch descarta TAB/CR/LF e espaço final: `.<TAB>.` vira `..`. const temControle = [...path].some((c) => c.charCodeAt(0) < 0x20) || path.endsWith(' '); if (temControle || path.includes('\\\\') || path.includes('%')) { return 'admin.path contém caracteres não permitidos'; } const segmentos = path.split('/'); if (segmentos.some((segmento) => segmento === '' || segmento === '.' || segmen …"
     },
     {
      "name": "validarAdminMetodoERota",
@@ -341376,10 +341391,20 @@
   }
  },
  "git": {
-  "sha": "84031d2a28f2ef8875e645e8d9a493d8bf47b343",
+  "sha": "235ba5a5becd2d0d6ffd9e013b8621aac1786f1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "235ba5a",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: mcp-query somente leitura não grava mais nem escapa do proxy admin (#1399)",
+    "files": [
+     "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
+     "supabase/functions/mcp-query/index.ts"
+    ]
+   },
    {
     "sha": "84031d2",
     "date": "2026-12-27",
@@ -342379,17 +342404,6 @@
      "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
      "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
     ]
-   },
-   {
-    "sha": "29aa521",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(db): destrava o prod-migrate sem apagar o histórico do agendador (#1383)",
-    "files": [
-     "supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql",
-     "supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql",
-     "supabase/migrations/20261226230100_cleanup_old_cron_logs_nao_apaga.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -342404,6 +342418,10 @@
    [
     "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
     3
+   ],
+   [
+    "supabase/functions/mcp-query/index.ts",
+    2
    ],
    [
     "src/components/clientes/DialogoAnaliseCredito.tsx",
@@ -342467,10 +342485,6 @@
    ],
    [
     "src/pages/ContasBancarias.tsx",
-    2
-   ],
-   [
-    "src/components/contratos/GestaoContratos.tsx",
     2
    ]
   ]
