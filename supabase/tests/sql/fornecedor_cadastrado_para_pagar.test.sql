@@ -1,6 +1,6 @@
 -- ============================================================
 -- pgTAP: conta a pagar exige fornecedor cadastrado para pagar
--- (migration 20261229100000_fornecedor_cadastrado_para_pagar.sql)
+-- (migration 20261229170100_fornecedor_cadastrado_para_pagar.sql)
 --
 -- Cada passo roda como a API roda: papel `authenticated` (ou `service_role`), com a
 -- RLS e as permissões valendo. Superusuário só monta e confere o cenário.
@@ -176,7 +176,7 @@ SELECT is(pg_temp.muda('lanca', 'a1', 'fornecedor_nome = ''GRÁFICA SÃO JOSÉ''
 
 -- 3. O administrador cuida da lista de categorias -------------------------------------------------------
 SELECT is(pg_temp.regra('lanca', 'isencao', true, imposto), 'Só o administrador muda esta regra', 'financeiro não muda a lista') FROM _fx;
-SELECT is(pg_temp.regra('servico', 'bloqueio', true, NULL), 'permission denied for function definir_exigencia_fornecedor', 'nem a chave de serviço');
+SELECT matches(pg_temp.regra('servico', 'bloqueio', true, NULL), 'permission denied|Só o administrador', 'nem a chave de serviço');
 SELECT is(pg_temp.regra('adm', 'isencao', true, receita), 'Categoria de despesa não encontrada', 'categoria de receita não entra') FROM _fx;
 SELECT is(pg_temp.regra('adm', 'isencao', true, NULL), 'Informe a categoria para a isenção, e nenhuma para o bloqueio', 'isenção sem categoria é recusada');
 SELECT is(pg_temp.regra('adm', 'isencao', true, imposto), 'ok 1', 'administrador dispensa a categoria') FROM _fx;

@@ -40,6 +40,8 @@ COMMENT ON TABLE public.pagamentos_desfeitos IS 'Pedido de desfazer um pagamento
 -- O mesmo pagamento tem no máximo um pedido em aberto ou confirmado.
 CREATE UNIQUE INDEX IF NOT EXISTS pagamentos_desfeitos_um_por_pagamento
   ON public.pagamentos_desfeitos (movimentacao_id) WHERE status IN ('pendente', 'confirmado');
+CREATE INDEX IF NOT EXISTS pagamentos_desfeitos_conta ON public.pagamentos_desfeitos (conta_pagar_id);
+CREATE INDEX IF NOT EXISTS pagamentos_desfeitos_estorno ON public.pagamentos_desfeitos (estorno_id);
 CREATE INDEX IF NOT EXISTS pagamentos_desfeitos_empresa ON public.pagamentos_desfeitos (empresa_id, status, pedido_em DESC);
 ALTER TABLE public.pagamentos_desfeitos ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.pagamentos_desfeitos FROM PUBLIC, anon, authenticated, service_role;
