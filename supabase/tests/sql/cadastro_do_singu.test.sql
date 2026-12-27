@@ -1,5 +1,5 @@
 -- ============================================================
--- pgTAP: cadastro e chave PIX que vêm do Singu (migration 20261229150000, parte B)
+-- pgTAP: cadastro e chave PIX que vêm do Singu (migration 20261229160300, parte B)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/cadastro_do_singu.test.sql
 -- Os eventos entram pela caixa de entrada, como em produção. Dentro de BEGIN/ROLLBACK.
 -- ============================================================
