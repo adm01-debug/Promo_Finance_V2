@@ -1430,22 +1430,28 @@ export type Database = {
       aprovacao_assinaturas: {
         Row: {
           assinado_em: string
+          fornecedor_assinado: string | null
           id: string
           solicitacao_id: string
           user_id: string
+          valor_assinado: number | null
         }
         ComputedFields: never
         Insert: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id: string
           user_id: string
+          valor_assinado?: number | null
         }
         Update: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id?: string
           user_id?: string
+          valor_assinado?: number | null
         }
         Relationships: [
           {
@@ -21886,6 +21892,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      situacao_aprovacao_conta: {
+        Args: { p_conta_pagar_id: string; p_dia?: string }
+        Returns: Json
       }
       snapshot_table_bloat: { Args: Record<PropertyKey, never>; Returns: Json }
       solicitacao_aprovacao_visivel: {
