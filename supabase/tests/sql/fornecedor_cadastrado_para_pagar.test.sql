@@ -113,7 +113,7 @@ SELECT pg_temp.conta('a2', 4900, 'GRAFICA SAO JOSE', NULL, '2031-01-11');
 SELECT is(pg_temp.paga('a1'), :recusa, 'fornecedor digitado de R$ 4.900 pede aprovação, como o cadastrado');
 SELECT is(pg_temp.fluxo('a1'), 'ok 1', 'aprovada pelo analista, é paga');
 SELECT is(pg_temp.paga('a2'), :recusa, 'a segunda soma com ela, pelo nome digitado');
-SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('a2'))) - '{limite_analista,eu_pedi,titular_ausente,substitutos,assinaturas}'::text[],
+SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('a2'))) - '{limite_analista,eu_pedi,libera_em,titular_ausente,substitutos,assinaturas}'::text[],
           '{"exige": true, "liberada": false, "valor_na_alcada": 9800, "cadastro": "avisar"}'::jsonb, 'a tela recebe o motivo');
 SELECT is(pg_temp.pede('a2'), 'ok 1', 'pedido de aprovação');
 SELECT is(pg_temp.aprova('analista', 'a2'), 'alcada_insuficiente', 'o analista não aprova a soma');

@@ -168,6 +168,20 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       );
     });
 
+    it('liberado pela dupla, dentro do prazo: não paga nem pede de novo', async () => {
+      const em = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString();
+      mockRpc.mockResolvedValue({
+        data: situacao({ exige: true, liberada: false, libera_em: em }),
+        error: null,
+      });
+      abrirAprovada();
+
+      expect(await screen.findByText('Liberado, à espera do prazo')).toBeInTheDocument();
+      expect(screen.getByText(/^Sai depois de/)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeDisabled();
+      expect(screen.queryByRole('button', { name: /Solicitar Aprovação/ })).not.toBeInTheDocument();
+    });
+
     it('quem pediu não paga: botão travado e o motivo na tela', async () => {
       mockRpc.mockResolvedValue({
         data: situacao({ exige: true, liberada: true, eu_pedi: true }),

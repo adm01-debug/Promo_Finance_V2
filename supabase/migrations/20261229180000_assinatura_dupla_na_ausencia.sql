@@ -1,14 +1,15 @@
 -- Assinatura dupla na ausência de quem aprova sozinho, e quem pede não paga (E016).
 --
--- Decisões do dono, 27/12/2026. Titular ausente = férias que vêm do Departamento Pessoal, ou ausência
--- que a própria pessoa marcou. Nessa hora, dois substitutos assinam juntos o que é da alçada dela. Um
--- só não libera. Quem pediu ou lançou não assina; se era um dos dois, entra a reserva. O titular que
--- estiver em serviço continua assinando sozinho.
+-- Decisões do dono, 27/12/2026. Acima do limite aprova a Diretora ou um sócio, sozinho. Com a Diretora
+-- fora, vale também a dupla: dois substitutos juntos, quem responder primeiro. Com só o sócio fora, a
+-- dupla vale apenas no que a Diretora pediu. Um substituto só nunca libera. Quem pediu ou lançou não
+-- assina; se era um dos dois, entra a reserva. Fora = férias que vêm do Departamento Pessoal, ou
+-- ausência registrada aqui. Dupla acima de R$ 20.000 espera 4 horas, e um titular pode cancelar.
 
 -- 1. Papéis e ausência ------------------------------------------------------------------------------
 ALTER TABLE public.papeis_alcada_pagamento DROP CONSTRAINT IF EXISTS papeis_alcada_pagamento_papel_check;
 ALTER TABLE public.papeis_alcada_pagamento ADD CONSTRAINT papeis_alcada_pagamento_papel_check
-  CHECK (papel IN ('analista_financeiro', 'diretora_financeira', 'substituto_diretora', 'substituto_reserva'));
+  CHECK (papel IN ('analista_financeiro', 'diretora_financeira', 'socio', 'substituto_diretora', 'substituto_reserva'));
 
 CREATE TABLE IF NOT EXISTS public.ausencias_alcada (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -17,17 +18,54 @@ CREATE TABLE IF NOT EXISTS public.ausencias_alcada (
   fim date NOT NULL,
   motivo text,
   marcada_em timestamptz NOT NULL DEFAULT now(),
+  registrada_por uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   encerrada_em timestamptz,
+  encerrada_por uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   CHECK (fim >= inicio)
 );
-COMMENT ON TABLE public.ausencias_alcada IS 'Ausência que a própria pessoa da alçada marcou. As férias vêm do Departamento Pessoal (tarefa_ferias).';
+COMMENT ON TABLE public.ausencias_alcada IS 'Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias).';
 CREATE INDEX IF NOT EXISTS ausencias_alcada_pessoa ON public.ausencias_alcada (user_id, inicio, fim);
+CREATE INDEX IF NOT EXISTS ausencias_alcada_registrada_por ON public.ausencias_alcada (registrada_por);
+CREATE INDEX IF NOT EXISTS ausencias_alcada_encerrada_por ON public.ausencias_alcada (encerrada_por);
 ALTER TABLE public.ausencias_alcada ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.ausencias_alcada FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON public.ausencias_alcada TO authenticated, service_role;
 DROP POLICY IF EXISTS ausencias_alcada_ler ON public.ausencias_alcada;
 CREATE POLICY ausencias_alcada_ler ON public.ausencias_alcada FOR SELECT TO authenticated
   USING (public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]));
+
+-- Números das regras de pagamento, com histórico: vale a linha mais nova de cada um. Nenhuma tela grava.
+CREATE TABLE IF NOT EXISTS public.parametros_pagamento (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  chave text NOT NULL,
+  valor numeric NOT NULL,
+  motivo text NOT NULL,
+  definido_por uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  definido_em timestamptz NOT NULL DEFAULT now()
+);
+COMMENT ON TABLE public.parametros_pagamento IS 'Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.';
+CREATE INDEX IF NOT EXISTS parametros_pagamento_chave ON public.parametros_pagamento (chave, id DESC);
+CREATE INDEX IF NOT EXISTS parametros_pagamento_definido_por ON public.parametros_pagamento (definido_por);
+ALTER TABLE public.parametros_pagamento ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.parametros_pagamento FROM PUBLIC, anon, authenticated, service_role;
+GRANT SELECT ON public.parametros_pagamento TO authenticated, service_role;
+DROP POLICY IF EXISTS parametros_pagamento_ler ON public.parametros_pagamento;
+CREATE POLICY parametros_pagamento_ler ON public.parametros_pagamento FOR SELECT TO authenticated
+  USING (public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]));
+INSERT INTO public.parametros_pagamento (chave, valor, motivo)
+SELECT x.chave, x.valor, x.motivo FROM (VALUES
+  ('dupla_espera_acima_de', 20000, 'Dupla acima deste valor espera antes de pagar (decisão do dono, 27/12/2026)'),
+  ('dupla_espera_horas', 4, 'Quantas horas a dupla espera; nesse prazo um titular pode cancelar')) x(chave, valor, motivo)
+ WHERE NOT EXISTS (SELECT 1 FROM public.parametros_pagamento p WHERE p.chave = x.chave);
+
+CREATE OR REPLACE FUNCTION private.parametro_pagamento(p_chave text)
+RETURNS numeric
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p.valor FROM public.parametros_pagamento p WHERE p.chave = p_chave ORDER BY p.id DESC LIMIT 1
+$function$;
 
 ALTER TABLE public.aprovacao_assinaturas
   ADD COLUMN IF NOT EXISTS como text CHECK (como IN ('titular', 'substituto')),
@@ -54,20 +92,7 @@ AS $function$
     ) y ORDER BY y.fim DESC LIMIT 1
 $function$;
 
--- Quem aprova sozinho e está fora hoje. Nulo = todos em serviço, ou ninguém com esse papel.
-CREATE OR REPLACE FUNCTION private.titular_ausente(p_dia date DEFAULT NULL)
-RETURNS jsonb
-LANGUAGE sql
-STABLE SECURITY DEFINER
-SET search_path TO ''
-AS $function$
-  SELECT jsonb_agg(a ORDER BY a ->> 'nome')
-    FROM (SELECT private.ausencia_de(p.user_id, p_dia) AS a FROM public.papeis_alcada_pagamento p
-           WHERE p.papel = 'diretora_financeira' AND p.ativo) x
-   WHERE a IS NOT NULL
-$function$;
-
--- Quem lançou a conta ou pediu a aprovação dela.
+-- Quem lançou a conta ou pediu a aprovação dela alguma vez, mesmo que o pedido tenha sido recusado.
 CREATE OR REPLACE FUNCTION private.pediu_a_conta(p_conta_pagar_id uuid, p_user_id uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -77,8 +102,28 @@ AS $function$
   SELECT p_user_id IS NOT NULL
      AND (EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.user_id = p_user_id)
        OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao s
-                   WHERE s.conta_pagar_id = p_conta_pagar_id AND s.status IN ('pendente', 'aprovado')
-                     AND p_user_id IN (s.user_id, s.solicitado_por)))
+                   WHERE s.conta_pagar_id = p_conta_pagar_id AND p_user_id IN (s.user_id, s.solicitado_por)))
+$function$;
+
+-- A dupla vale para esta conta? Nulo = não. Senão, quem está fora: a Diretora; ou, quando nenhum
+-- titular pode aprovar (está fora, ou foi quem pediu), o que estiver fora.
+CREATE OR REPLACE FUNCTION private.titulares_fora(p_conta_pagar_id uuid)
+RETURNS jsonb
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  WITH t AS (
+    SELECT p.user_id, bool_or(p.papel = 'diretora_financeira') AS diretora, private.ausencia_de(p.user_id) AS fora,
+           private.pediu_a_conta(p_conta_pagar_id, p.user_id) AS pediu
+      FROM public.papeis_alcada_pagamento p
+     WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio')
+     GROUP BY p.user_id
+  )
+  SELECT CASE WHEN bool_or(t.diretora AND t.fora IS NOT NULL)
+                OR (bool_and(t.fora IS NOT NULL OR t.pediu) AND bool_or(t.fora IS NOT NULL))
+              THEN jsonb_agg(t.fora ORDER BY t.fora ->> 'nome') FILTER (WHERE t.fora IS NOT NULL) END
+    FROM t
 $function$;
 
 -- Parâmetro. Muda só por migration conferida, como o limite do analista: não há tela que desligue.
@@ -98,8 +143,24 @@ AS $function$
   SELECT private.quem_pede_nao_paga() AND private.pediu_a_conta(p_conta_pagar_id, p_user_id)
 $function$;
 
+-- Consegue assinar esta conta? Precisa estar na empresa dela, ter acesso ao Financeiro, não ter pedido
+-- nem lançado e não estar fora.
+CREATE OR REPLACE FUNCTION private.livre_para_assinar(p_user_id uuid, p_conta_pagar_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT EXISTS (SELECT 1 FROM public.contas_pagar c JOIN public.user_empresas e ON e.empresa_id = c.empresa_id
+                  WHERE c.id = p_conta_pagar_id AND e.user_id = p_user_id AND e.ativo)
+     AND EXISTS (SELECT 1 FROM public.user_roles r
+                  WHERE r.user_id = p_user_id AND r.is_active AND r.role IN ('admin', 'financeiro'))
+     AND private.ausencia_de(p_user_id) IS NULL
+     AND NOT private.pediu_a_conta(p_conta_pagar_id, p_user_id)
+$function$;
+
 -- Quem pode assinar em dupla esta conta: os dois substitutos que estiverem livres; faltando um, a
--- reserva. Livre = não pediu, não lançou e não está fora. Vazio enquanto não houver titular ausente.
+-- reserva. Vazio enquanto a dupla não valer.
 CREATE OR REPLACE FUNCTION private.substitutos_da_conta(p_conta_pagar_id uuid)
 RETURNS SETOF uuid
 LANGUAGE sql
@@ -110,11 +171,11 @@ AS $function$
     SELECT p.user_id, bool_or(p.papel = 'substituto_diretora') AS principal
       FROM public.papeis_alcada_pagamento p
      WHERE p.ativo AND p.papel IN ('substituto_diretora', 'substituto_reserva')
-       AND private.ausencia_de(p.user_id) IS NULL AND NOT private.pediu_a_conta(p_conta_pagar_id, p.user_id)
+       AND private.livre_para_assinar(p.user_id, p_conta_pagar_id)
      GROUP BY p.user_id
   )
   SELECT l.user_id FROM livres l
-   WHERE private.titular_ausente() IS NOT NULL
+   WHERE private.titulares_fora(p_conta_pagar_id) IS NOT NULL
      AND (l.principal OR (SELECT count(*) FROM livres x WHERE x.principal) < 2)
 $function$;
 
@@ -136,8 +197,21 @@ AS $function$
   SELECT count(DISTINCT a.user_id)::int FROM public.aprovacao_assinaturas a
    WHERE a.solicitacao_id = p_solicitacao_id AND (NOT p_dupla OR a.como = 'substituto')
 $function$;
-REVOKE ALL ON FUNCTION private.ausencia_de(uuid, date), private.titular_ausente(date), private.pediu_a_conta(uuid, uuid),
-  private.quem_pede_nao_paga(), private.pediu_e_quer_pagar(uuid, uuid), private.substitutos_da_conta(uuid)
+-- Dupla acima do valor combinado: só paga algumas horas depois da segunda assinatura. Nulo = sem espera.
+CREATE OR REPLACE FUNCTION private.dupla_libera_em(p_solicitacao_id uuid, p_valor_na_alcada numeric)
+RETURNS timestamptz
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT CASE WHEN count(DISTINCT a.user_id) >= 2 AND p_valor_na_alcada > private.parametro_pagamento('dupla_espera_acima_de')
+              THEN max(a.assinado_em) + make_interval(hours => private.parametro_pagamento('dupla_espera_horas')::int) END
+    FROM public.aprovacao_assinaturas a
+   WHERE a.solicitacao_id = p_solicitacao_id AND a.como = 'substituto'
+$function$;
+
+REVOKE ALL ON FUNCTION private.ausencia_de(uuid, date), private.titulares_fora(uuid), private.parametro_pagamento(text), private.dupla_libera_em(uuid, numeric), private.pediu_a_conta(uuid, uuid),
+  private.quem_pede_nao_paga(), private.pediu_e_quer_pagar(uuid, uuid), private.livre_para_assinar(uuid, uuid), private.substitutos_da_conta(uuid)
   FROM PUBLIC, anon, authenticated;
 -- A aprovação roda com o papel de quem aprova; por isso estas respondem a quem está logado.
 REVOKE ALL ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean) FROM PUBLIC, anon;
@@ -168,8 +242,8 @@ AS $function$
            ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.user_id <> p_user_id),
            format('%s fora de %s a %s', COALESCE((SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = p_user_id), 'Quem aprova'),
                   to_char(p_inicio, 'DD/MM'), to_char(p_fim, 'DD/MM/YYYY')),
-           'Nesses dias, dois substitutos também podem liberar juntos os pagamentos acima do limite.')
-   WHERE EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND p.papel = 'diretora_financeira')
+           'Nesses dias, dois substitutos podem ser chamados para assinar juntos.')
+   WHERE EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))
 $function$;
 
 CREATE OR REPLACE FUNCTION private.ferias_avisa_alcada()
@@ -191,8 +265,31 @@ DROP TRIGGER IF EXISTS trg_ferias_avisa_alcada ON public.tarefa_ferias;
 CREATE TRIGGER trg_ferias_avisa_alcada AFTER INSERT OR UPDATE ON public.tarefa_ferias
   FOR EACH ROW EXECUTE FUNCTION private.ferias_avisa_alcada();
 
--- Pedido novo, ou primeira assinatura dada: quem ainda pode assinar é chamado. Liberado pelos dois:
--- os titulares ficam sabendo.
+-- De quem é a vez: até o limite, o analista; acima, ou se ele pediu, a Diretora; se ela está fora ou
+-- pediu, o sócio e a dupla, quem responder primeiro.
+CREATE OR REPLACE FUNCTION private.quem_aprova(p_conta_pagar_id uuid)
+RETURNS SETOF uuid
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  WITH livres AS (
+    SELECT DISTINCT p.user_id, p.papel FROM public.papeis_alcada_pagamento p
+     WHERE p.ativo AND private.livre_para_assinar(p.user_id, p_conta_pagar_id)
+  ), conta AS (
+    SELECT private.valor_para_alcada(c.id, c.valor) <= private.alcada_limite_analista() AS do_analista
+      FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id
+  ), vez AS (
+    SELECT 1 AS ordem, l.user_id FROM livres l, conta WHERE conta.do_analista AND l.papel = 'analista_financeiro'
+    UNION ALL SELECT 2, l.user_id FROM livres l WHERE l.papel = 'diretora_financeira'
+    UNION ALL SELECT 3, l.user_id FROM livres l WHERE l.papel = 'socio'
+    UNION ALL SELECT 3, s.id FROM private.substitutos_da_conta(p_conta_pagar_id) s(id)
+  )
+  SELECT DISTINCT v.user_id FROM vez v WHERE v.ordem = (SELECT min(x.ordem) FROM vez x)
+$function$;
+
+-- Pedido novo: avisa de quem é a vez. Primeira assinatura da dupla: chama a outra pessoa. Liberado pela
+-- dupla, ou pedido por um titular: os titulares ficam sabendo.
 CREATE OR REPLACE FUNCTION private.dupla_avisa()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -206,9 +303,14 @@ DECLARE
   v_texto text;
   v_assinaram uuid[];
   v_nomes text;
+  v_titulares uuid[] := ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio'));
+  v_pediu_titular uuid;
+  v_libera timestamptz;
 BEGIN
-  SELECT s.conta_pagar_id, s.status, format('R$ %s, %s', translate(to_char(c.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(c.fornecedor_nome, c.descricao, 'conta a pagar'))
-    INTO v_conta, v_status, v_texto
+  SELECT s.conta_pagar_id, s.status, format('R$ %s, %s', translate(to_char(c.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(c.fornecedor_nome, c.descricao, 'conta a pagar')),
+         (SELECT x FROM unnest(v_titulares) x WHERE x IN (s.user_id, s.solicitado_por, c.user_id) LIMIT 1),
+         private.dupla_libera_em(s.id, private.valor_para_alcada(c.id, c.valor))
+    INTO v_conta, v_status, v_texto, v_pediu_titular, v_libera
     FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = v_solicitacao;
   IF NOT FOUND THEN
     RETURN NEW;
@@ -217,12 +319,17 @@ BEGIN
     FROM public.aprovacao_assinaturas a LEFT JOIN public.profiles p ON p.id = a.user_id
    WHERE a.solicitacao_id = v_solicitacao AND a.como = 'substituto';
   IF v_status = 'aprovado' AND cardinality(v_assinaram) >= 2 THEN
-    PERFORM private.avisa_alcada(ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel = 'diretora_financeira'),
-                                 'Pagamento liberado por dois substitutos', v_texto || '. Assinaram ' || v_nomes || '.', v_conta);
-  ELSIF v_status = 'pendente' AND cardinality(COALESCE(v_assinaram, '{}')) < 2
-        AND private.valor_para_alcada(v_conta, (SELECT c.valor FROM public.contas_pagar c WHERE c.id = v_conta)) > private.alcada_limite_analista() THEN
-    PERFORM private.avisa_alcada(ARRAY(SELECT x FROM private.substitutos_da_conta(v_conta) x WHERE x <> ALL (COALESCE(v_assinaram, '{}'))),
-                                 'Pagamento espera a sua assinatura', v_texto || COALESCE('. Já assinou: ' || v_nomes, '') || '.', v_conta);
+    PERFORM private.avisa_alcada(v_titulares, 'Pagamento liberado por dois substitutos',
+      v_texto || '. Assinaram ' || v_nomes || '.'
+      || COALESCE(' Sai depois de ' || to_char(v_libera AT TIME ZONE 'America/Sao_Paulo', 'DD/MM "às" HH24:MI') || '; até lá dá para cancelar.', ''), v_conta);
+  ELSIF v_status = 'aprovado' AND v_pediu_titular IS NOT NULL THEN
+    PERFORM private.avisa_alcada(array_remove(v_titulares, v_pediu_titular), 'Pagamento pedido por um titular foi aprovado',
+      v_texto || '. Pediu: ' || (SELECT COALESCE(p.full_name, p.email) FROM public.profiles p WHERE p.id = v_pediu_titular) || '.', v_conta);
+  ELSIF v_status = 'pendente' AND v_assinaram IS NOT NULL THEN
+    PERFORM private.avisa_alcada(ARRAY(SELECT x FROM private.substitutos_da_conta(v_conta) x WHERE x <> ALL (v_assinaram)),
+      'Pagamento espera a sua assinatura', v_texto || '. Já assinou: ' || v_nomes || '.', v_conta);
+  ELSIF v_status = 'pendente' AND TG_OP = 'INSERT' THEN
+    PERFORM private.avisa_alcada(ARRAY(SELECT x FROM private.quem_aprova(v_conta) x), 'Pagamento espera a sua aprovação', v_texto || '.', v_conta);
   END IF;
   RETURN NEW;
 END
@@ -234,10 +341,10 @@ DROP TRIGGER IF EXISTS trg_dupla_avisa ON public.aprovacao_assinaturas;
 CREATE TRIGGER trg_dupla_avisa AFTER INSERT ON public.aprovacao_assinaturas
   FOR EACH ROW WHEN (NEW.como = 'substituto') EXECUTE FUNCTION private.dupla_avisa();
 REVOKE ALL ON FUNCTION private.avisa_alcada(uuid[], text, text, uuid), private.avisa_ausencia(uuid, date, date),
-  private.ferias_avisa_alcada(), private.dupla_avisa() FROM PUBLIC, anon, authenticated;
+  private.ferias_avisa_alcada(), private.quem_aprova(uuid), private.dupla_avisa() FROM PUBLIC, anon, authenticated;
 
--- 2. A própria pessoa marca e encerra a ausência --------------------------------------------------------
-CREATE OR REPLACE FUNCTION public.marcar_ausencia_alcada(p_inicio date, p_fim date, p_motivo text DEFAULT NULL)
+-- 2. Registrar e encerrar a ausência; cancelar o que a dupla liberou -------------------------------------
+CREATE OR REPLACE FUNCTION public.marcar_ausencia_alcada(p_inicio date, p_fim date, p_motivo text DEFAULT NULL, p_user_id uuid DEFAULT NULL)
 RETURNS uuid
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -245,23 +352,31 @@ SET search_path TO ''
 AS $function$
 DECLARE
   v_uid uuid := auth.uid();
+  v_quem uuid := COALESCE(p_user_id, v_uid);
   v_id uuid;
 BEGIN
-  IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo) THEN
-    RAISE EXCEPTION 'Só quem tem papel na alçada marca a própria ausência' USING ERRCODE = '42501';
+  IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_quem AND p.ativo) THEN
+    RAISE EXCEPTION 'A ausência só vale para quem tem papel na alçada' USING ERRCODE = '42501';
+  END IF;
+  -- Falta de última hora: um titular ou a reserva registra. Os dois substitutos, não: é a ausência
+  -- que dá a assinatura a eles.
+  IF v_quem <> v_uid AND NOT EXISTS (
+       SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo
+       HAVING bool_or(p.papel IN ('diretora_financeira', 'socio')) OR (bool_or(p.papel = 'substituto_reserva') AND NOT bool_or(p.papel = 'substituto_diretora'))) THEN
+    RAISE EXCEPTION 'A ausência de outra pessoa é registrada por um titular ou pela reserva' USING ERRCODE = '42501';
   END IF;
   IF p_inicio IS NULL OR p_fim IS NULL OR p_fim < p_inicio OR p_inicio < (now() AT TIME ZONE 'America/Sao_Paulo')::date
      OR p_fim > p_inicio + 90 THEN
     RAISE EXCEPTION 'Período inválido: de hoje em diante, até 90 dias' USING ERRCODE = '22023';
   END IF;
-  PERFORM pg_advisory_xact_lock(hashtextextended('ausencia_alcada:' || v_uid, 0));
+  PERFORM pg_advisory_xact_lock(hashtextextended('ausencia_alcada:' || v_quem, 0));
   IF EXISTS (SELECT 1 FROM public.ausencias_alcada a
-              WHERE a.user_id = v_uid AND a.encerrada_em IS NULL AND a.inicio <= p_fim AND a.fim >= p_inicio) THEN
+              WHERE a.user_id = v_quem AND a.encerrada_em IS NULL AND a.inicio <= p_fim AND a.fim >= p_inicio) THEN
     RAISE EXCEPTION 'Já existe uma ausência marcada nesse período' USING ERRCODE = '22023';
   END IF;
-  INSERT INTO public.ausencias_alcada (user_id, inicio, fim, motivo)
-  VALUES (v_uid, p_inicio, p_fim, NULLIF(btrim(p_motivo), '')) RETURNING id INTO v_id;
-  PERFORM private.avisa_ausencia(v_uid, p_inicio, p_fim);
+  INSERT INTO public.ausencias_alcada (user_id, inicio, fim, motivo, registrada_por)
+  VALUES (v_quem, p_inicio, p_fim, NULLIF(btrim(p_motivo), ''), v_uid) RETURNING id INTO v_id;
+  PERFORM private.avisa_ausencia(v_quem, p_inicio, p_fim);
   RETURN v_id;
 END
 $function$;
@@ -272,18 +387,116 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
 AS $function$
+DECLARE
+  v_uid uuid := auth.uid();
 BEGIN
-  UPDATE public.ausencias_alcada SET encerrada_em = now()
-   WHERE id = p_id AND user_id = auth.uid() AND encerrada_em IS NULL;
+  UPDATE public.ausencias_alcada a SET encerrada_em = now(), encerrada_por = v_uid
+   WHERE a.id = p_id AND a.encerrada_em IS NULL
+     AND (a.user_id = v_uid OR EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p
+                                        WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio')));
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Ausência não encontrada' USING ERRCODE = '42501';
   END IF;
 END
 $function$;
-REVOKE ALL ON FUNCTION public.marcar_ausencia_alcada(date, date, text), public.encerrar_ausencia_alcada(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.marcar_ausencia_alcada(date, date, text), public.encerrar_ausencia_alcada(uuid) TO authenticated;
+
+-- Um titular desfaz o que a dupla liberou, enquanto nada saiu. A conta volta a precisar de aprovação.
+CREATE OR REPLACE FUNCTION public.cancelar_liberacao_dupla(p_conta_pagar_id uuid, p_motivo text)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_solicitacao uuid;
+BEGIN
+  IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p
+       WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))
+     OR NOT EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND public.empresa_acessivel(c.empresa_id)) THEN
+    RAISE EXCEPTION 'Só a Diretora Financeira ou um sócio cancela a liberação' USING ERRCODE = '42501';
+  END IF;
+  IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN
+    RAISE EXCEPTION 'Diga o motivo do cancelamento' USING ERRCODE = '22023';
+  END IF;
+  -- Quem está pagando segura a conta; quem cancela espera e vê o que aconteceu.
+  PERFORM 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id FOR UPDATE;
+  IF EXISTS (SELECT 1 FROM public.contas_pagar c
+              WHERE c.id = p_conta_pagar_id AND (c.status IN ('pago', 'parcial') OR COALESCE(c.valor_pago, 0) > 0))
+     OR EXISTS (SELECT 1 FROM public.asaas_transfers t
+                 WHERE t.conta_pagar_id = p_conta_pagar_id AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED')) THEN
+    RAISE EXCEPTION 'O pagamento já saiu ou está saindo' USING ERRCODE = '22023';
+  END IF;
+  SELECT s.id INTO v_solicitacao FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id
+   ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1;
+  UPDATE public.solicitacoes_aprovacao s
+     SET status = 'rejeitado', aprovado_por = v_uid, aprovado_em = now(), motivo_rejeicao = 'Liberação cancelada: ' || btrim(p_motivo)
+   WHERE s.id = v_solicitacao AND s.status = 'aprovado'
+     AND EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = s.id AND a.como = 'substituto');
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Este pagamento não foi liberado por dois substitutos' USING ERRCODE = '22023';
+  END IF;
+END
+$function$;
+-- Quem está na alçada, para a tela de ausências. Só responde a quem também está.
+CREATE OR REPLACE FUNCTION public.pessoas_da_alcada()
+RETURNS TABLE (user_id uuid, nome text, papeis text[])
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p.user_id, COALESCE(max(x.full_name), max(x.email)), array_agg(DISTINCT p.papel)
+    FROM public.papeis_alcada_pagamento p LEFT JOIN public.profiles x ON x.id = p.user_id
+   WHERE p.ativo AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento eu WHERE eu.user_id = auth.uid() AND eu.ativo)
+   GROUP BY p.user_id
+$function$;
+
+-- O que a dupla liberou e ainda não foi pago. Só os titulares veem: são eles que podem cancelar.
+CREATE OR REPLACE FUNCTION public.liberados_pela_dupla()
+RETURNS TABLE (conta_pagar_id uuid, descricao text, fornecedor_nome text, valor numeric, assinaram text, libera_em timestamptz)
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT c.id, c.descricao::text, c.fornecedor_nome::text, c.valor, a.nomes, private.dupla_libera_em(s.id, private.valor_para_alcada(c.id, c.valor))
+    FROM public.contas_pagar c
+    JOIN LATERAL (SELECT x.id, x.status FROM public.solicitacoes_aprovacao x WHERE x.conta_pagar_id = c.id
+                   ORDER BY x.solicitado_em DESC, x.created_at DESC, x.id DESC LIMIT 1) s ON s.status = 'aprovado'
+    JOIN LATERAL (SELECT string_agg(COALESCE(p.full_name, p.email), ' e ' ORDER BY y.assinado_em) AS nomes
+                    FROM public.aprovacao_assinaturas y LEFT JOIN public.profiles p ON p.id = y.user_id
+                   WHERE y.solicitacao_id = s.id AND y.como = 'substituto' HAVING count(*) >= 2) a ON true
+   WHERE c.deleted_at IS NULL AND c.status NOT IN ('pago', 'parcial', 'cancelado') AND public.empresa_acessivel(c.empresa_id)
+     AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento eu
+                  WHERE eu.user_id = auth.uid() AND eu.ativo AND eu.papel IN ('diretora_financeira', 'socio'))
+   ORDER BY c.data_vencimento
+$function$;
+
+REVOKE ALL ON FUNCTION public.marcar_ausencia_alcada(date, date, text, uuid), public.encerrar_ausencia_alcada(uuid),
+  public.cancelar_liberacao_dupla(uuid, text), public.pessoas_da_alcada(), public.liberados_pela_dupla() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.marcar_ausencia_alcada(date, date, text, uuid), public.encerrar_ausencia_alcada(uuid),
+  public.cancelar_liberacao_dupla(uuid, text), public.pessoas_da_alcada(), public.liberados_pela_dupla() TO authenticated;
 
 -- 3. A assinatura guarda em que condição foi dada -----------------------------------------------------
+CREATE OR REPLACE FUNCTION private.aprovador_na_alcada(p_user_id uuid, p_valor numeric)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+  SELECT p_user_id IS NOT NULL
+     AND p_valor IS NOT NULL
+     AND EXISTS (
+       SELECT 1
+         FROM public.papeis_alcada_pagamento p
+        WHERE p.user_id = p_user_id
+          AND p.ativo
+          AND (
+                p.papel IN ('diretora_financeira', 'socio')
+             OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista())
+          )
+     )
+$function$;
+
 CREATE OR REPLACE FUNCTION private.assinatura_grava_valor_visto()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -298,14 +511,62 @@ BEGIN
     FROM public.solicitacoes_aprovacao s
     JOIN public.contas_pagar c ON c.id = s.conta_pagar_id
    WHERE s.id = NEW.solicitacao_id;
-  -- Em que condição a pessoa assinou, e quem estava ausente. Também só do banco.
+  -- Em que condição a pessoa assinou, quando, e quem estava ausente. Também só do banco.
+  NEW.assinado_em := clock_timestamp();
   NEW.como := NULL;
   NEW.titular_ausente := NULL;
   SELECT CASE WHEN private.aprovador_na_alcada(NEW.user_id, private.valor_para_alcada(s.conta_pagar_id, NEW.valor_assinado)) THEN 'titular'
               WHEN private.substituto_vale(NEW.user_id, s.conta_pagar_id) THEN 'substituto' END
     INTO NEW.como FROM public.solicitacoes_aprovacao s WHERE s.id = NEW.solicitacao_id AND s.conta_pagar_id IS NOT NULL;
   IF NEW.como = 'substituto' THEN
-    NEW.titular_ausente := private.titular_ausente();
+    SELECT private.titulares_fora(s.conta_pagar_id) INTO NEW.titular_ausente
+      FROM public.solicitacoes_aprovacao s WHERE s.id = NEW.solicitacao_id;
+  END IF;
+  RETURN NEW;
+END
+$function$;
+
+-- O pedido só vira "aprovado" pela função de aprovar.
+CREATE OR REPLACE FUNCTION private.solicitacao_registro_da_alcada()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  v_uid uuid := auth.uid();
+BEGIN
+  IF NOT private.sessao_da_api() THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    -- O pedido nasce em aberto, agora e em nome de quem está logado.
+    IF v_uid IS NOT NULL THEN
+      NEW.user_id := v_uid;
+      NEW.solicitado_por := v_uid;
+    END IF;
+    NEW.status := 'pendente';
+    NEW.aprovado_por := NULL;
+    NEW.aprovado_em := NULL;
+    NEW.solicitado_em := clock_timestamp();
+    RETURN NEW;
+  END IF;
+
+  IF NEW.user_id IS DISTINCT FROM OLD.user_id
+     OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por
+     OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id
+     OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN
+    RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501';
+  END IF;
+  -- "Aprovado" só sai da função de aprovar, que confere a alçada e conta as assinaturas; e pedido
+  -- encerrado não volta a ficar em aberto. Recusar e cancelar o pedido continuam livres.
+  IF NEW.conta_pagar_id IS NOT NULL AND NEW.status IS DISTINCT FROM OLD.status AND NEW.status NOT IN ('rejeitado', 'cancelado')
+     AND current_setting('app.aprovacao_rpc', true) IS DISTINCT FROM 'on' THEN
+    RAISE EXCEPTION 'O pagamento é aprovado pela tela de aprovações' USING ERRCODE = '42501';
+  END IF;
+  IF NEW.aprovado_em IS DISTINCT FROM OLD.aprovado_em AND NEW.aprovado_em IS NOT NULL THEN
+    NEW.aprovado_em := now();
   END IF;
   RETURN NEW;
 END
@@ -367,7 +628,7 @@ BEGIN
   IF (NOT private.dispensa_aprovacao(v_conta_pagar_id, v_fornecedor_id, v_categoria_id)
       OR v_valor_alcada > private.alcada_limite_analista())
      AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
-    -- Titular ausente: valem dois substitutos, juntos.
+    -- Titular fora: valem dois substitutos, juntos.
     v_substituto := private.substituto_vale(v_uid, v_conta_pagar_id);
     IF NOT v_substituto THEN
       RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
@@ -412,7 +673,6 @@ BEGIN
   RETURNING fornecedor_nome INTO v_fornecedor;
 
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
-  PERFORM set_config('app.aprovacao_rpc', 'off', true);
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
@@ -424,6 +684,7 @@ BEGIN
    WHERE id = p_solicitacao_id;
 
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'solicitacao_inacessivel' USING ERRCODE = '42501';
   END IF;
@@ -448,7 +709,7 @@ CREATE OR REPLACE FUNCTION private.pagamento_na_alcada(p_conta_pagar_id uuid, p_
  SET search_path TO ''
 AS $function$
   WITH validas AS (
-    SELECT a.user_id, a.como
+    SELECT a.user_id, a.como, ult.id AS solicitacao_id
       FROM (
         SELECT s.id, s.status, s.user_id, s.solicitado_por
           FROM public.solicitacoes_aprovacao s
@@ -469,7 +730,10 @@ AS $function$
            SELECT 1 FROM validas v
             WHERE private.aprovador_na_alcada(v.user_id, private.valor_para_alcada(p_conta_pagar_id, p_valor, p_dia)))
       -- Dupla: duas pessoas assinaram com a titular ausente e continuam com o papel de substituto.
-      OR (SELECT count(DISTINCT v.user_id) >= 2 FROM validas v
+      OR (SELECT count(DISTINCT v.user_id) >= 2
+                 AND COALESCE(private.dupla_libera_em((array_agg(v.solicitacao_id))[1],
+                       private.valor_para_alcada(p_conta_pagar_id, p_valor, p_dia)), '-infinity') <= now()
+            FROM validas v
            WHERE v.como = 'substituto'
              AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p
                           WHERE p.user_id = v.user_id AND p.ativo AND p.papel IN ('substituto_diretora', 'substituto_reserva')))
@@ -494,6 +758,7 @@ DECLARE
   v_limite numeric;
   v_quorum integer;
   v_dispensa boolean;
+  v_do_extrato numeric;     -- o que saiu pela conciliação com o extrato
   v_solicitacao_id uuid;
   v_solicitacao_status text;
   v_assinaturas integer;
@@ -536,8 +801,9 @@ BEGIN
 
   SELECT COALESCE(sum(m.valor), 0),
          (array_agg(m.data_movimentacao::date ORDER BY m.created_at DESC, m.id DESC))[1],
-         COALESCE(bool_or(m.origem = 'conciliacao'), false)
-    INTO v_caixa, v_dia_caixa, v_conciliada
+         COALESCE(bool_or(m.origem = 'conciliacao'), false),
+         COALESCE(sum(m.valor) FILTER (WHERE m.origem = 'conciliacao'), 0)
+    INTO v_caixa, v_dia_caixa, v_conciliada, v_do_extrato
     FROM public.movimentacoes m
    WHERE m.conta_pagar_id = NEW.id AND m.tipo = 'saida' AND m.deleted_at IS NULL;
 
@@ -592,8 +858,9 @@ BEGIN
             HINT = 'Peça nova aprovação: o valor, o fornecedor ou a soma do dia mudou. Com juros ou multa, corrija antes o valor da conta.';
   END IF;
 
-  -- Quem pediu não registra a saída do dinheiro. A conciliação só confirma o que o extrato mostra.
-  IF NOT v_dispensa AND NOT v_conciliada AND private.pediu_e_quer_pagar(NEW.id, v_uid) THEN
+  -- Quem pediu não registra a saída do dinheiro. A conciliação só confirma o que o extrato mostra, e
+  -- só até o valor dele.
+  IF NOT v_dispensa AND v_do_extrato + 0.01 < v_saida AND private.pediu_e_quer_pagar(NEW.id, v_uid) THEN
     RAISE EXCEPTION 'Quem pediu o pagamento não pode pagar'
       USING ERRCODE = '42501', HINT = 'Outra pessoa do Financeiro registra este pagamento.';
   END IF;
@@ -846,7 +1113,7 @@ DECLARE
   v_conta public.contas_pagar%ROWTYPE;
   v_na_alcada numeric;
   v_exige boolean;
-  v_ausente jsonb := private.titular_ausente();
+  v_ausente jsonb := private.titulares_fora(p_conta_pagar_id);
   v_solicitacao uuid;
 BEGIN
   SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id;
@@ -866,6 +1133,7 @@ BEGIN
     'cadastro', private.situacao_do_cadastro(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id),
     'eu_pedi', v_exige AND private.pediu_e_quer_pagar(v_conta.id, auth.uid()),
     'titular_ausente', v_ausente,
+    'libera_em', private.dupla_libera_em(v_solicitacao, v_na_alcada),
     -- Só interessa com a titular ausente: quem pode assinar esta conta, dois a dois.
     'substitutos', CASE WHEN v_ausente IS NOT NULL THEN COALESCE((
       SELECT jsonb_agg(jsonb_build_object('nome', COALESCE(p.full_name, p.email), 'eu', x.id = auth.uid()) ORDER BY COALESCE(p.full_name, p.email))

@@ -36,6 +36,11 @@ export function QuemAssina({ contaId, pendente }: { contaId?: string; pendente: 
       linhas.push({ texto: `Assinou: ${a.nome}, em ${formatDateTime(a.em)}.` });
     }
   }
+  if (!pendente && data.libera_em && new Date(data.libera_em) > new Date()) {
+    linhas.push({
+      texto: `Sai depois de ${formatDateTime(data.libera_em)}. Até lá, um titular pode cancelar.`,
+    });
+  }
   if (linhas.length === 0) return null;
   return (
     <div className="rounded-lg border bg-muted/30 p-3 text-sm" data-testid="quem-assina">

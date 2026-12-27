@@ -17,6 +17,8 @@ export interface SituacaoAprovacaoConta {
   eu_pedi?: boolean;
   /** Quem aprova sozinho e está fora hoje; nulo quando ninguém está. */
   titular_ausente?: { nome: string; origem: 'ferias' | 'marcada'; ate: string }[] | null;
+  /** Dupla acima do valor combinado: só sai depois desta hora. */
+  libera_em?: string | null;
   /** Com titular fora: quem pode assinar esta conta, dois a dois. */
   substitutos?: { nome: string; eu: boolean }[] | null;
   assinaturas?: { nome: string; em: string; como: 'titular' | 'substituto' | null; eu: boolean }[];

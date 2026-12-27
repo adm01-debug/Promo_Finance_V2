@@ -40,6 +40,7 @@ import {
 const PAPEL_LABEL: Record<PapelAlcada, string> = {
   analista_financeiro: 'Analista financeiro (até R$ 5.000)',
   diretora_financeira: 'Diretora Financeira (sem teto)',
+  socio: 'Sócio (sem teto)',
   substituto_diretora: 'Substituto (assina em dupla na ausência)',
   substituto_reserva: 'Reserva (entra se faltar um substituto)',
 };
@@ -73,7 +74,7 @@ export default function AlcadaPagamentoAdmin() {
         <div className="container mx-auto p-6 relative z-10 space-y-8">
           <PageHeader
             title="Alçada de Pagamento a Fornecedor"
-            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima só a Diretora Financeira, sem teto. Quando ela está fora, dois substitutos assinam juntos. Quem pede não aprova nem paga. Contam o total da ordem de compra e a soma do dia para o fornecedor."
+            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima a Diretora Financeira ou um sócio, sem teto. Com ela fora, dois substitutos também podem assinar juntos. Quem pede não aprova nem paga. Contam o total da ordem de compra e a soma do dia para o fornecedor."
             badge="RB-010 / RB-228"
             icon={ShieldCheck}
             gradientFrom="from-purple-600"
@@ -134,7 +135,7 @@ export default function AlcadaPagamentoAdmin() {
                             <Badge
                               variant="outline"
                               className={
-                                p.papel === 'diretora_financeira'
+                                p.papel === 'diretora_financeira' || p.papel === 'socio'
                                   ? 'bg-destructive/10 text-destructive border-destructive/20'
                                   : 'bg-primary/10 text-primary border-primary/20'
                               }
