@@ -35,6 +35,7 @@ describe('ExigenciaFornecedorCard', () => {
         ],
         historico: [mudanca],
         avisos: { quantidade: 2, valor: 9800 },
+        tarifas: { quantidade: 3, valor: 87.5 },
       },
     });
   });
@@ -42,6 +43,7 @@ describe('ExigenciaFornecedorCard', () => {
   it('mostra o que já saiu sem cadastro e quem mudou a lista', () => {
     render(<ExigenciaFornecedorCard />);
     expect(screen.getByText(/2 pagamento\(s\) sem cadastro/)).toHaveTextContent('9.800,00');
+    expect(screen.getByText(/Tarifas bancárias pagas sem aprovação/)).toHaveTextContent('87,50');
     expect(screen.getAllByText(/Ana Souza/).length).toBeGreaterThan(0);
     expect(screen.getByRole('switch', { name: 'Dispensar Impostos (Matriz)' })).toBeChecked();
   });

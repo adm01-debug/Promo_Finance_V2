@@ -6,14 +6,16 @@
 --     já é conhecido (governo, colaborador e banco). O administrador muda a lista na tela, e
 --     fica gravado quem mudou e quando;
 --   * fornecedor digitado passa pela mesma alçada do cadastrado: até o limite aprova o analista;
---   * categoria dispensada segue sem aprovação até o limite, mas não escapa da soma do dia nem
---     da Diretora acima dele. Trocar para categoria dispensada depois de lançar pede aprovação;
+--   * tributo, salário e devolução ao cliente também: a dispensa é só do cadastro;
+--   * tarifa bancária é a única sem aprovação até o limite, porque o banco já debitou. Fica
+--     registrada, aparece no painel e, acima do limite, segue com a Diretora. Trocar uma conta
+--     para ela depois de lançada pede aprovação;
 --   * o bloqueio existe e nasce desligado.
 --
 -- O que muda:
 --   1. a soma do dia junta também as contas com o mesmo nome ou documento digitado, e o que foi
 --      digitado com o cadastro correspondente;
---   2. conta com fornecedor digitado também pede aprovação;
+--   2. conta sem fornecedor cadastrado também pede aprovação;
 --   3. pagamento sem cadastro fica registrado; com o bloqueio ligado, é recusado.
 --
 -- Nada é apagado e nenhuma conta existente muda.
@@ -31,16 +33,16 @@ CREATE UNIQUE INDEX IF NOT EXISTS fornecedores_singu_empresa_key
 -- Cada linha é uma mudança; vale a última de cada chave. Ninguém altera nem apaga.
 CREATE TABLE IF NOT EXISTS public.exigencia_fornecedor_registro (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  tipo text NOT NULL CHECK (tipo IN ('isencao', 'bloqueio')),
+  tipo text NOT NULL CHECK (tipo IN ('isencao', 'bloqueio', 'sem_aprovacao')),
   categoria_id uuid REFERENCES public.categorias(id),
   ligado boolean NOT NULL,
   motivo text,
   alterado_por uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   alterado_em timestamptz NOT NULL DEFAULT now(),
-  CHECK ((tipo = 'isencao') = (categoria_id IS NOT NULL))
+  CHECK ((tipo = 'bloqueio') = (categoria_id IS NULL))
 );
 COMMENT ON TABLE public.exigencia_fornecedor_registro IS
-  'Categorias dispensadas de fornecedor cadastrado e chave do bloqueio, com quem mudou e quando.';
+  'Categorias dispensadas de fornecedor cadastrado, a que paga sem aprovação e a chave do bloqueio, com quem mudou e quando.';
 CREATE INDEX IF NOT EXISTS exigencia_fornecedor_registro_chave
   ON public.exigencia_fornecedor_registro (tipo, categoria_id, id DESC);
 
@@ -50,6 +52,7 @@ CREATE TABLE IF NOT EXISTS public.pagamentos_sem_cadastro (
   conta_pagar_id uuid NOT NULL REFERENCES public.contas_pagar(id) ON DELETE CASCADE,
   empresa_id uuid NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE,
   situacao text NOT NULL CHECK (situacao IN ('avisado', 'isento')),
+  sem_aprovacao boolean NOT NULL DEFAULT false,
   valor_pago numeric NOT NULL,
   fornecedor_nome text,
   fornecedor_documento text,
@@ -277,8 +280,31 @@ AS $function$
   SELECT p_categoria_id IS NOT NULL AND private.exigencia_fornecedor_ligada('isencao', p_categoria_id)
 $function$;
 
--- Até o limite do analista, quem paga sem aprovação: devolução ao cliente e categoria dispensada
--- desde o lançamento. Todo o resto passa pela alçada, com fornecedor cadastrado ou digitado.
+-- Tarifa bancária: a migration marca, e nenhuma tela muda. Vale enquanto for dispensada do cadastro.
+CREATE OR REPLACE FUNCTION private.categoria_sem_aprovacao(p_categoria_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT private.categoria_dispensada(p_categoria_id)
+     AND private.exigencia_fornecedor_ligada('sem_aprovacao', p_categoria_id)
+$function$;
+
+-- A troca de categoria tira alguma exigência da conta?
+CREATE OR REPLACE FUNCTION private.troca_para_dispensada(p_de uuid, p_para uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p_para IS DISTINCT FROM p_de
+     AND ((private.categoria_dispensada(p_para) AND NOT private.categoria_dispensada(p_de))
+          OR (private.categoria_sem_aprovacao(p_para) AND NOT private.categoria_sem_aprovacao(p_de)))
+$function$;
+
+-- Até o limite do analista, só a tarifa bancária lançada assim desde o começo é paga sem
+-- aprovação. Fornecedor cadastrado ou digitado, tributo, salário e devolução passam pela alçada.
 CREATE OR REPLACE FUNCTION private.dispensa_aprovacao(
   p_conta_pagar_id uuid, p_fornecedor_id uuid, p_categoria_id uuid)
 RETURNS boolean
@@ -287,12 +313,12 @@ STABLE SECURITY DEFINER
 SET search_path TO ''
 AS $function$
   SELECT p_fornecedor_id IS NULL
-     AND (EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id)
-          OR (private.categoria_dispensada(p_categoria_id)
-              AND NOT EXISTS (SELECT 1 FROM private.contas_dispensadas_depois x
-                               WHERE x.conta_pagar_id = p_conta_pagar_id)))
+     AND private.categoria_sem_aprovacao(p_categoria_id)
+     AND NOT EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id)
+     AND NOT EXISTS (SELECT 1 FROM private.contas_dispensadas_depois x WHERE x.conta_pagar_id = p_conta_pagar_id)
 $function$;
-REVOKE ALL ON FUNCTION private.categoria_dispensada(uuid), private.dispensa_aprovacao(uuid, uuid, uuid)
+REVOKE ALL ON FUNCTION private.categoria_dispensada(uuid), private.categoria_sem_aprovacao(uuid),
+  private.troca_para_dispensada(uuid, uuid), private.dispensa_aprovacao(uuid, uuid, uuid)
   FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION private.dispensa_aprovacao(uuid, uuid, uuid) TO authenticated;
 
@@ -463,8 +489,7 @@ BEGIN
   -- acima, só a Diretora Financeira, sem teto. O valor que conta é o maior entre
   -- a conta, o total da ordem de compra e a soma do dia para quem recebe.
   v_valor_alcada := private.valor_para_alcada(v_conta_pagar_id, v_valor);
-  -- Fornecedor digitado segue a mesma faixa. Tributo, salário e tarifa só dispensam a
-  -- aprovação até o limite.
+  -- Sem fornecedor cadastrado, a faixa é a mesma. A tarifa só dispensa aprovação até o limite.
   IF (NOT private.dispensa_aprovacao(v_conta_pagar_id, v_fornecedor_id, v_categoria_id)
       OR v_valor_alcada > private.alcada_limite_analista())
      AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
@@ -584,8 +609,7 @@ BEGIN
     RAISE EXCEPTION 'O fornecedor muda antes do pagamento, com nova aprovação'
       USING ERRCODE = '42501';
   END IF;
-  IF NEW.categoria_id IS DISTINCT FROM OLD.categoria_id AND NEW.fornecedor_id IS NULL
-     AND private.categoria_dispensada(NEW.categoria_id) AND NOT private.categoria_dispensada(OLD.categoria_id) THEN
+  IF NEW.fornecedor_id IS NULL AND private.troca_para_dispensada(OLD.categoria_id, NEW.categoria_id) THEN
     RAISE EXCEPTION 'A categoria muda antes do pagamento, com nova aprovação'
       USING ERRCODE = '42501';
   END IF;
@@ -631,15 +655,18 @@ BEGIN
     END IF;
   END IF;
 
-  -- Fornecedor cadastrado ou digitado sempre passa pela alçada. Conta dispensada (tributo,
-  -- salário, tarifa, devolução ao cliente) só quando ela ou a soma do dia passa do limite.
+  -- Todo pagamento passa pela alçada. A tarifa bancária, só quando ela ou a soma do dia passa
+  -- do limite.
   v_dispensa := private.dispensa_aprovacao(NEW.id, NEW.fornecedor_id, NEW.categoria_id);
   IF (NOT v_dispensa
       OR private.valor_para_alcada(NEW.id, v_montante, v_dia) > private.alcada_limite_analista())
      AND NOT private.pagamento_na_alcada(NEW.id, v_montante, v_dia) THEN
-    RAISE EXCEPTION '%', CASE WHEN NOT v_dispensa
-                              THEN 'Pagamento a fornecedor exige aprovação na alçada'
-                              ELSE 'Pagamento acima da alçada exige aprovação' END
+    RAISE EXCEPTION '%', CASE
+        WHEN v_dispensa THEN 'Pagamento acima da alçada exige aprovação'
+        WHEN NEW.fornecedor_id IS NULL
+         AND private.situacao_do_cadastro(NEW.id, NULL, NEW.categoria_id) IN ('ok', 'isento')
+          THEN 'Pagamento exige aprovação na alçada'
+        ELSE 'Pagamento a fornecedor exige aprovação na alçada' END
       USING ERRCODE = '42501',
             DETAIL = format(
               'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só a Diretora Financeira (contam a ordem de compra e a soma do dia)',
@@ -765,8 +792,7 @@ BEGIN
          IS DISTINCT FROM private.recebedor_digitado(OLD.fornecedor_nome, OLD.fornecedor_documento) THEN
     RAISE EXCEPTION 'O fornecedor de conta com pagamento não muda' USING ERRCODE = '42501';
   END IF;
-  IF NEW.categoria_id IS DISTINCT FROM OLD.categoria_id
-     AND private.categoria_dispensada(NEW.categoria_id) AND NOT private.categoria_dispensada(OLD.categoria_id) THEN
+  IF private.troca_para_dispensada(OLD.categoria_id, NEW.categoria_id) THEN
     INSERT INTO private.contas_dispensadas_depois (conta_pagar_id, categoria_id, trocada_por)
     VALUES (NEW.id, NEW.categoria_id, v_uid) ON CONFLICT (conta_pagar_id) DO NOTHING;
   END IF;
@@ -791,7 +817,7 @@ DECLARE
 BEGIN
   -- Mudou só a categoria: interessa quando ela passa a ser uma das dispensadas.
   IF NOT NEW.valor > OLD.valor AND NOT v_recebedor
-     AND (private.categoria_dispensada(OLD.categoria_id) OR NOT private.categoria_dispensada(NEW.categoria_id)) THEN
+     AND NOT private.troca_para_dispensada(OLD.categoria_id, NEW.categoria_id) THEN
     RETURN NULL;
   END IF;
   UPDATE public.solicitacoes_aprovacao s
@@ -846,8 +872,9 @@ BEGIN
             HINT = 'Escolha o fornecedor na conta ou peça o cadastro no Singu.';
   END IF;
   INSERT INTO public.pagamentos_sem_cadastro
-    (conta_pagar_id, empresa_id, situacao, valor_pago, fornecedor_nome, fornecedor_documento, categoria_id, pago_por)
+    (conta_pagar_id, empresa_id, situacao, sem_aprovacao, valor_pago, fornecedor_nome, fornecedor_documento, categoria_id, pago_por)
   VALUES (NEW.id, NEW.empresa_id, CASE v_situacao WHEN 'isento' THEN 'isento' ELSE 'avisado' END,
+          NOT private.pagamento_na_alcada(NEW.id, COALESCE(NEW.valor_pago, NEW.valor)),
           COALESCE(NEW.valor_pago, 0), NEW.fornecedor_nome, NEW.fornecedor_documento, NEW.categoria_id, auth.uid());
   RETURN NULL;
 END
@@ -906,7 +933,8 @@ SECURITY DEFINER
 SET search_path TO ''
 AS $function$
 BEGIN
-  IF private.sessao_da_api() AND private.categoria_dispensada(OLD.id)
+  IF private.sessao_da_api()
+     AND (private.categoria_dispensada(OLD.id) OR private.exigencia_fornecedor_ligada('sem_aprovacao', OLD.id))
      AND (NEW.nome, NEW.tipo, NEW.empresa_id) IS DISTINCT FROM (OLD.nome, OLD.tipo, OLD.empresa_id)
      AND NOT COALESCE(public.has_role(auth.uid(), 'admin'), false) THEN
     RAISE EXCEPTION 'Só o administrador muda categoria dispensada de fornecedor' USING ERRCODE = '42501';
@@ -1024,3 +1052,10 @@ SELECT 'isencao', c.id, true, 'Regra inicial: quem recebe já é conhecido (gove
    AND private.nome_normalizado(c.nome) IN ('impostosetaxas', 'folhadepagamento', 'tarifasbancarias')
    AND NOT EXISTS (SELECT 1 FROM public.exigencia_fornecedor_registro r
                     WHERE r.tipo = 'isencao' AND r.categoria_id = c.id);
+-- A tarifa bancária é a única paga sem aprovação até o limite.
+INSERT INTO public.exigencia_fornecedor_registro (tipo, categoria_id, ligado, motivo)
+SELECT 'sem_aprovacao', c.id, true, 'Regra inicial: o banco já debitou'
+  FROM public.categorias c
+ WHERE c.tipo = 'despesa' AND private.nome_normalizado(c.nome) = 'tarifasbancarias'
+   AND NOT EXISTS (SELECT 1 FROM public.exigencia_fornecedor_registro r
+                    WHERE r.tipo = 'sem_aprovacao' AND r.categoria_id = c.id);

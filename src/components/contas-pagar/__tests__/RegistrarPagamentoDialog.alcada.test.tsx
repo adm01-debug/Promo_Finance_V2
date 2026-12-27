@@ -222,7 +222,8 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
 
     it.each([
       ['avisar', /até R\$ 5\.000 aprova o analista/],
-      ['isento', /categoria desta conta mudou depois do lançamento/],
+      ['isento', /até R\$ 5\.000 aprova o analista/],
+      ['ok', /até R\$ 5\.000 aprova o analista/],
     ] as const)(
       'abaixo do limite, situação %s: diz por que pede aprovação',
       async (cadastro, texto) => {

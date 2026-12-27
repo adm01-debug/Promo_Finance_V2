@@ -9,13 +9,13 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(83);
+SELECT plan(96);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
        gen_random_uuid() AS adm, gen_random_uuid() AS leitor, gen_random_uuid() AS estranho,
        gen_random_uuid() AS empresa, gen_random_uuid() AS outra, gen_random_uuid() AS forn,
-       gen_random_uuid() AS imposto, gen_random_uuid() AS servico, gen_random_uuid() AS receita,
+       gen_random_uuid() AS imposto, gen_random_uuid() AS servico, gen_random_uuid() AS receita, gen_random_uuid() AS tarifa,
        gen_random_uuid() AS singu_a, gen_random_uuid() AS singu_b;
 INSERT INTO auth.users (id, email)
 SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora), (adm), (leitor), (estranho)) v(u);
@@ -38,7 +38,9 @@ SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'dire
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT forn, 'Tintas Boa Vista Ltda', '33000167000101', empresa FROM _fx;
 INSERT INTO public.categorias (id, nome, tipo, empresa_id)
 SELECT imposto, '_t Impostos', 'despesa', empresa FROM _fx UNION ALL SELECT servico, '_t Serviços', 'despesa', empresa FROM _fx
-UNION ALL SELECT receita, '_t Vendas', 'receita', empresa FROM _fx;
+UNION ALL SELECT receita, '_t Vendas', 'receita', empresa FROM _fx UNION ALL SELECT tarifa, '_t Tarifas', 'despesa', empresa FROM _fx;
+INSERT INTO public.exigencia_fornecedor_registro (tipo, categoria_id, ligado)
+SELECT t, tarifa, true FROM _fx, (VALUES ('isencao'), ('sem_aprovacao')) v(t);
 
 -- Um comando como a API executa. Devolve "ok <linhas>" ou a mensagem da recusa.
 CREATE FUNCTION pg_temp.api(p_quem text, p_sql text) RETURNS text LANGUAGE plpgsql AS $$
@@ -100,6 +102,7 @@ DECLARE r text; BEGIN
   RETURN CASE WHEN r = 'ok 1' THEN pg_temp.paga(p_nome) ELSE r END;
 END $$;
 \set recusa '''Pagamento a fornecedor exige aprovação na alçada'''
+\set exige '''Pagamento exige aprovação na alçada'''
 \set acima '''Pagamento acima da alçada exige aprovação'''
 
 -- 1. Dividir o pagamento em contas sem cadastro não escapa da alçada ------------------------------
@@ -194,9 +197,30 @@ SELECT is((SELECT jsonb_agg(jsonb_build_object('s', p.situacao, 'v', p.valor_pag
 SELECT pg_temp.conta('t1', 3000, 'Receita Federal', NULL, '2031-02-01', imposto) FROM _fx;
 SELECT pg_temp.conta('t2', 3000, 'Receita Federal', NULL, '2031-02-02', imposto) FROM _fx;
 SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('t1'))) ->> 'cadastro', 'isento', 'tributo não pede cadastro');
+SELECT is(pg_temp.paga('t1'), :exige, 'mas pede aprovação, também até R$ 5.000');
+SELECT is(pg_temp.aprova('lanca', 't1'), 'solicitacao_nao_pendente', 'sem pedido não há o que aprovar');
+SELECT pg_temp.pede('t1');
+SELECT is(pg_temp.aprova('lanca', 't1'), 'autoaprovacao_nao_permitida', 'quem lançou não aprova o próprio lançamento');
+SELECT is(pg_temp.aprova('analista', 't1'), 'ok 1', 'o analista aprova');
 SELECT is(pg_temp.paga('t1'), 'ok 1', 'e é pago');
-SELECT is((SELECT situacao FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('t1')), 'isento', 'registrado como dispensado');
-SELECT is(pg_temp.paga('t2'), :acima, 'dispensa do cadastro não dispensa a soma do dia nem a alçada');
+SELECT is((SELECT situacao || '/' || sem_aprovacao FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('t1')), 'isento/false', 'registrado como dispensado do cadastro, com aprovação');
+SELECT is(pg_temp.fluxo('t2'), 'alcada_insuficiente', 'dispensa do cadastro não dispensa a soma do dia');
+SELECT pg_temp.conta('dv', 800, 'Cliente Um', NULL, '2031-02-19');
+INSERT INTO public.devolucoes_sinal (empresa_id, valor, motivo, conta_pagar_id, criado_por) SELECT empresa, 800, '_t', pg_temp.id('dv'), lanca FROM _fx;
+SELECT is(pg_temp.paga('dv'), :exige, 'devolução ao cliente abaixo do limite também pede aprovação');
+SELECT is(pg_temp.fluxo('dv'), 'ok 1', 'e o analista basta');
+-- A tarifa bancária é a única paga sem aprovação, até o limite.
+SELECT pg_temp.conta('tb1', 3000, 'Banco Inter', NULL, '2031-02-20', tarifa) FROM _fx;
+SELECT pg_temp.conta('tb2', 3000, 'Banco Inter', NULL, '2031-02-21', tarifa) FROM _fx;
+SELECT is(pg_temp.paga('tb1'), 'ok 1', 'tarifa bancária é paga sem aprovação');
+SELECT is((SELECT situacao || '/' || sem_aprovacao FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('tb1')), 'isento/true', 'e fica registrada como paga sem aprovação');
+SELECT is(pg_temp.paga('tb2'), :acima, 'acima do limite, na soma do dia, segue com a Diretora');
+SELECT pg_temp.conta('tb3', 900, 'Prefeitura Velha', NULL, '2031-02-22', imposto) FROM _fx;
+SELECT is(pg_temp.muda('lanca', 'tb3', format('categoria_id = %L', tarifa)) || pg_temp.paga('tb3'), 'ok 1' || :exige, 'trocar de imposto para tarifa depois de lançar não livra da aprovação') FROM _fx;
+SELECT pg_temp.conta('tb4', 900, NULL, NULL, '2031-02-23', tarifa, forn) FROM _fx;
+SELECT is(pg_temp.paga('tb4'), :recusa, 'nem a categoria de tarifa em conta de fornecedor cadastrado');
+SELECT is(pg_temp.regra('adm', 'sem_aprovacao', true, servico), 'Informe a categoria para a isenção, e nenhuma para o bloqueio', 'nenhuma tela põe outra categoria sem aprovação') FROM _fx;
+SELECT is(pg_temp.api('lanca', format('UPDATE public.categorias SET nome = ''Diversos'' WHERE id = %L', tarifa)), 'Só o administrador muda categoria dispensada de fornecedor', 'nem o financeiro renomeia a de tarifa') FROM _fx;
 SELECT is(pg_temp.api('lanca', 'DELETE FROM public.pagamentos_sem_cadastro'), 'permission denied for table pagamentos_sem_cadastro', 'o registro de pagamentos não se apaga');
 SELECT is(pg_temp.api('estranho', 'SELECT 1 FROM public.pagamentos_sem_cadastro'), 'ok 0', 'outra empresa não vê');
 
@@ -208,8 +232,8 @@ SELECT pg_temp.pede('v1');
 SELECT pg_temp.aprova('analista', 'v1');
 SELECT is(pg_temp.muda('lanca', 'v1', format('categoria_id = %L', imposto)), 'ok 1', 'trocar antes de pagar é permitido') FROM _fx;
 SELECT is((SELECT motivo_rejeicao FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('v1')), 'A categoria da conta mudou depois do pedido de aprovação: peça nova aprovação.', 'a aprovação anterior cai, com o motivo');
-SELECT is(pg_temp.paga('v1'), :recusa, 'e a conta não é paga sem outra');
-SELECT is(pg_temp.muda('lanca', 'v1', format('categoria_id = %L', servico)) || pg_temp.muda('lanca', 'v1', format('categoria_id = %L', imposto)) || pg_temp.paga('v1'), 'ok 1ok 1' || :recusa, 'ir e voltar também não livra') FROM _fx;
+SELECT is(pg_temp.paga('v1'), :exige, 'e a conta não é paga sem outra');
+SELECT is(pg_temp.muda('lanca', 'v1', format('categoria_id = %L', servico)) || pg_temp.muda('lanca', 'v1', format('categoria_id = %L', imposto)) || pg_temp.paga('v1'), 'ok 1ok 1' || :exige, 'ir e voltar também não livra') FROM _fx;
 SELECT is(pg_temp.fluxo('v1'), 'ok 1', 'com nova aprovação, paga');
 SELECT pg_temp.conta('v2', 900, 'Limpadora Lua', NULL, '2031-02-11', servico) FROM _fx;
 SELECT pg_temp.pede('v2');
@@ -228,7 +252,7 @@ SELECT pg_temp.aprova('analista', 'k1');
 SELECT is(pg_temp.paga('k1'), 'Pagamento exige fornecedor cadastrado', 'aprovada, mas sem cadastro, não paga');
 SELECT is(pg_temp.paga('k1', 'servico'), 'Pagamento exige fornecedor cadastrado', 'nem pela chave de serviço');
 SELECT pg_temp.conta('t3', 50, 'Prefeitura', NULL, '2031-03-02', imposto) FROM _fx;
-SELECT is(pg_temp.paga('t3'), 'ok 1', 'categoria dispensada segue pagando');
+SELECT is(pg_temp.fluxo('t3'), 'ok 1', 'categoria dispensada do cadastro segue pagando');
 SELECT is(pg_temp.muda('lanca', 'k1', format('fornecedor_id = %L', forn)), 'ok 1', 'escolhido o fornecedor') FROM _fx;
 SELECT pg_temp.pede('k1');
 SELECT pg_temp.aprova('diretora', 'k1');

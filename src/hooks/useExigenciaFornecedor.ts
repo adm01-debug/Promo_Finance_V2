@@ -21,16 +21,28 @@ export interface CategoriaExigencia {
   ultimaMudanca: MudancaExigencia | null;
 }
 
+interface Resumo {
+  quantidade: number;
+  valor: number;
+}
+
 export interface ExigenciaFornecedor {
   bloqueio: boolean;
   categorias: CategoriaExigencia[];
   historico: MudancaExigencia[];
   /** Pagamentos sem cadastro nos últimos 30 dias, fora os dispensados. */
-  avisos: { quantidade: number; valor: number };
+  avisos: Resumo;
+  /** Tarifas bancárias pagas sem aprovação no mesmo período. */
+  tarifas: Resumo;
 }
 
 const CHAVE = ['exigencia-fornecedor'] as const;
 const DIAS = 30;
+
+const resumir = (linhas: { valor_pago: number }[]): Resumo => ({
+  quantidade: linhas.length,
+  valor: linhas.reduce((soma, l) => soma + Number(l.valor_pago), 0),
+});
 
 /** Regra "pagar exige fornecedor cadastrado": chave do bloqueio, dispensas e histórico. */
 export function useExigenciaFornecedor() {
@@ -48,11 +60,11 @@ export function useExigenciaFornecedor() {
         supabase
           .from('exigencia_fornecedor_registro')
           .select('id, tipo, categoria_id, ligado, motivo, alterado_por, alterado_em')
+          .in('tipo', ['isencao', 'bloqueio'])
           .order('id', { ascending: false }),
         supabase
           .from('pagamentos_sem_cadastro')
-          .select('valor_pago')
-          .eq('situacao', 'avisado')
+          .select('valor_pago, situacao, sem_aprovacao')
           .gte('criado_em', desde),
       ]);
       if (categorias.error) throw categorias.error;
@@ -88,10 +100,10 @@ export function useExigenciaFornecedor() {
           };
         }),
         historico,
-        avisos: {
-          quantidade: avisos.data?.length ?? 0,
-          valor: (avisos.data ?? []).reduce((soma, a) => soma + Number(a.valor_pago), 0),
-        },
+        avisos: resumir((avisos.data ?? []).filter((a) => a.situacao === 'avisado')),
+        tarifas: resumir(
+          (avisos.data ?? []).filter((a) => a.situacao === 'isento' && a.sem_aprovacao)
+        ),
       };
     },
   });

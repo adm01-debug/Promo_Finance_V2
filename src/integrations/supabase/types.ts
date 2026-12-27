@@ -13255,6 +13255,7 @@ export type Database = {
           fornecedor_nome: string | null
           id: number
           pago_por: string | null
+          sem_aprovacao: boolean
           situacao: string
           valor_pago: number
         }
@@ -13267,6 +13268,7 @@ export type Database = {
           fornecedor_nome?: string | null
           id?: number
           pago_por?: string | null
+          sem_aprovacao?: boolean
           situacao: string
           valor_pago: number
         }
@@ -13279,6 +13281,7 @@ export type Database = {
           fornecedor_nome?: string | null
           id?: number
           pago_por?: string | null
+          sem_aprovacao?: boolean
           situacao?: string
           valor_pago?: number
         }
