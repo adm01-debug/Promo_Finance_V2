@@ -40,7 +40,10 @@ import {
 const PAPEL_LABEL: Record<PapelAlcada, string> = {
   analista_financeiro: 'Analista financeiro (até R$ 5.000)',
   diretora_financeira: 'Diretora Financeira (sem teto)',
+  substituto_diretora: 'Substituto (assina em dupla na ausência)',
+  substituto_reserva: 'Reserva (entra se faltar um substituto)',
 };
+const PAPEIS = Object.keys(PAPEL_LABEL) as PapelAlcada[];
 
 export default function AlcadaPagamentoAdmin() {
   const { data: papeis = [], isLoading } = usePapeisAlcadaPagamento();
@@ -70,7 +73,7 @@ export default function AlcadaPagamentoAdmin() {
         <div className="container mx-auto p-6 relative z-10 space-y-8">
           <PageHeader
             title="Alçada de Pagamento a Fornecedor"
-            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima só a Diretora Financeira, sem teto. Contam o total da ordem de compra e a soma do dia para o fornecedor."
+            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima só a Diretora Financeira, sem teto. Quando ela está fora, dois substitutos assinam juntos. Quem pede não aprova nem paga. Contam o total da ordem de compra e a soma do dia para o fornecedor."
             badge="RB-010 / RB-228"
             icon={ShieldCheck}
             gradientFrom="from-purple-600"
@@ -195,12 +198,11 @@ export default function AlcadaPagamentoAdmin() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-border text-foreground">
-                  <SelectItem value="analista_financeiro">
-                    {PAPEL_LABEL.analista_financeiro}
-                  </SelectItem>
-                  <SelectItem value="diretora_financeira">
-                    {PAPEL_LABEL.diretora_financeira}
-                  </SelectItem>
+                  {PAPEIS.map((p) => (
+                    <SelectItem key={p} value={p}>
+                      {PAPEL_LABEL[p]}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

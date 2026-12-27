@@ -13,6 +13,13 @@ export interface SituacaoAprovacaoConta {
   /** Maior entre a conta, a ordem de compra e a soma do dia do fornecedor. */
   valor_na_alcada: number;
   limite_analista: number;
+  /** A pessoa logada lançou a conta ou pediu a aprovação: não aprova nem paga. */
+  eu_pedi?: boolean;
+  /** Quem aprova sozinho e está fora hoje; nulo quando ninguém está. */
+  titular_ausente?: { nome: string; origem: 'ferias' | 'marcada'; ate: string }[] | null;
+  /** Com titular fora: quem pode assinar esta conta, dois a dois. */
+  substitutos?: { nome: string; eu: boolean }[] | null;
+  assinaturas?: { nome: string; em: string; como: 'titular' | 'substituto' | null; eu: boolean }[];
 }
 
 /**

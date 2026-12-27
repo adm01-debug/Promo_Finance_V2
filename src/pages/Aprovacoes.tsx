@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import { AprovacoesPendentes } from '@/components/aprovacoes/AprovacoesPendentes';
 import { ComprasEncerradasCard } from '@/components/aprovacoes/ComprasEncerradasCard';
+import { MinhaAusenciaCard } from '@/components/aprovacoes/MinhaAusenciaCard';
 import { PedidosDesfazerPagamento } from '@/components/aprovacoes/PedidosDesfazerPagamento';
 import { ConfiguracaoAprovacaoCard } from '@/components/aprovacoes/ConfiguracaoAprovacaoCard';
 import { HistoricoAprovacoes } from '@/components/aprovacoes/HistoricoAprovacoes';
@@ -65,6 +66,7 @@ const Aprovacoes = () => {
 
       <PedidosDesfazerPagamento />
       <ComprasEncerradasCard />
+      <MinhaAusenciaCard />
 
       {/* Grid Principal */}
       <div className="grid gap-6 lg:grid-cols-2">
