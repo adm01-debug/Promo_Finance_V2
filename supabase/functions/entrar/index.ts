@@ -4,13 +4,13 @@
 // PÚBLICA — é chamada antes do login.
 //
 // A tentativa é contada antes de conferir a senha e desfeita se o serviço de login não
-// responder. A contagem é por conta e endereço, e o endereço só vale quando vem do proxy
-// (`cf-connecting-ip`): os outros cabeçalhos o visitante consegue escrever. Sem ele, a
-// senha é conferida e ninguém espera.
+// responder. A contagem é por conta e endereço. Sem endereço, a senha é conferida e ninguém
+// espera.
 // ============================================
 import { problem } from '../_shared/http-errors.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { ipDoCliente } from '../_shared/ip-cliente.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
@@ -35,7 +35,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   if (req.method !== 'POST') return problem(req, 'METHOD_NOT_ALLOWED', 'Use POST.');
 
   const admin = deps.supabase();
-  const ip = req.headers.get('cf-connecting-ip')?.trim() || null;
+  const ip = ipDoCliente(req);
   if (ip) {
     const limite = await checkRateLimit(admin, {
       endpoint: 'entrar',
