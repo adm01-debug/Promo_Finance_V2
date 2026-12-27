@@ -14,6 +14,19 @@ const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
 }));
 
+vi.mock('@/hooks/useSituacaoAprovacaoConta', () => ({
+  useSituacaoAprovacaoConta: () => ({
+    data: {
+      exige: false,
+      liberada: null,
+      cadastro: 'ok',
+      valor_na_alcada: 0,
+      limite_analista: 5000,
+    },
+    isPending: false,
+    isError: false,
+  }),
+}));
 vi.mock('@/hooks/use-toast', () => ({ toast: mocks.toast }));
 
 vi.mock('@/hooks/useAprovacoes', () => ({

@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(58);
+SELECT plan(60);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -111,6 +111,11 @@ SELECT pg_temp.conta('b1', 3000, 'Nome Um', '12.345.678/0001-95', '2031-01-12');
 SELECT pg_temp.conta('b2', 3000, 'Nome Dois', '12345678000195', '2031-01-13');
 SELECT is(pg_temp.paga('b1'), 'ok 1', 'documento digitado, primeira conta');
 SELECT is(pg_temp.paga('b2'), :recusa, 'mesmo documento com outro nome também soma');
+SELECT pg_temp.conta('l1', 3000, 'Letra Um', '12.ABC.345/01DE-35', '2031-01-13');
+SELECT pg_temp.conta('l2', 3000, 'Letra Dois', '12abc34501de35', '2031-01-13');
+SELECT pg_temp.conta('l3', 3000, 'Letra Tres', '12XYZ34501DE35', '2031-01-13');
+SELECT is(pg_temp.paga('l1'), :recusa, 'CNPJ com letras soma do mesmo jeito');
+SELECT is(pg_temp.paga('l3'), 'ok 1', 'e não se confunde com outro de mesmos números');
 SELECT pg_temp.conta('c1', 3000, 'Tintas Boa Vista', NULL, '2031-01-14');
 SELECT pg_temp.conta('c2', 3000, NULL, NULL, '2031-01-14', NULL, forn) FROM _fx;
 SELECT is(pg_temp.paga('c1'), :recusa, 'digitada soma com a do fornecedor cadastrado de mesmo nome');

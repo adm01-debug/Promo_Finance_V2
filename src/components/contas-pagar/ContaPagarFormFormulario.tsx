@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Building2 } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
@@ -11,17 +12,11 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { ContaPagarFormFields } from './ContaPagarFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
+import { EscolherFornecedorDialog, type FornecedorEscolhido } from './EscolherFornecedorDialog';
 import type { ContaPagarFormData } from './ContaPagarForm.types';
 
 import type { ContaPagar } from '@/components/contas-pagar/ContaPagarForm.types';
@@ -38,6 +33,7 @@ interface ContaPagarFormFormularioProps {
         'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
       recorrente?: boolean; // entrada do schema: tem .default(false)
       fornecedor_id?: string;
+      fornecedor_documento?: string;
       data_emissao?: string;
       centro_custo_id?: string;
       categoria_id?: string;
@@ -57,6 +53,7 @@ interface ContaPagarFormFormularioProps {
         'boleto' | 'pix' | 'cartao_credito' | 'cartao_debito' | 'transferencia' | 'dinheiro';
       recorrente: boolean;
       fornecedor_id?: string;
+      fornecedor_documento?: string;
       data_emissao?: string;
       centro_custo_id?: string;
       categoria_id?: string;
@@ -69,8 +66,7 @@ interface ContaPagarFormFormularioProps {
   onSubmit: (data: ContaPagarFormData) => void;
   setShowFornecedorSelect: import('react').Dispatch<import('react').SetStateAction<boolean>>;
   showFornecedorSelect: boolean;
-  handleFornecedorSelect: (fornecedorId: string) => void;
-  fornecedores: import('@/hooks/useFinancialData').ExternalCliente[];
+  onFornecedorEscolhido: (fornecedor: FornecedorEscolhido) => void;
   formForFields: import('react-hook-form').UseFormReturn<import('react-hook-form').FieldValues>;
   empresas: {
     aliquota_rat: number | null;
@@ -113,8 +109,7 @@ export function ContaPagarFormFormulario({
   onSubmit,
   setShowFornecedorSelect,
   showFornecedorSelect,
-  handleFornecedorSelect,
-  fornecedores,
+  onFornecedorEscolhido,
   formForFields,
   empresas,
   centrosCustoOptions,
@@ -125,6 +120,7 @@ export function ContaPagarFormFormulario({
   requestClose,
   isPending,
 }: ContaPagarFormFormularioProps) {
+  const [escolhendoFornecedor, setEscolhendoFornecedor] = useState(false);
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -149,19 +145,17 @@ export function ContaPagarFormFormulario({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
               >
-                <Select onValueChange={handleFornecedorSelect} value={form.watch('fornecedor_id')}>
-                  <SelectTrigger aria-label="Selecione um fornecedor">
-                    <SelectValue placeholder="Selecione um fornecedor" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {fornecedores.map((f) => (
-                      <SelectItem key={f.id} value={f.id}>
-                        {f.razao_social}
-                        {f.nome_fantasia && ` (${f.nome_fantasia})`}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full justify-start gap-2"
+                  onClick={() => setEscolhendoFornecedor(true)}
+                >
+                  <Building2 className="h-4 w-4" />
+                  {form.watch('fornecedor_id')
+                    ? form.watch('fornecedor_nome')
+                    : 'Escolher fornecedor'}
+                </Button>
               </motion.div>
             ) : (
               <motion.div
@@ -185,9 +179,38 @@ export function ContaPagarFormFormulario({
                     </FormItem>
                   )}
                 />
+                <FormField
+                  control={form.control}
+                  name="fornecedor_documento"
+                  render={({ field }) => (
+                    <FormItem className="mt-2">
+                      <FormControl>
+                        <Input
+                          {...field}
+                          value={field.value ?? ''}
+                          aria-label="CNPJ ou CPF de quem recebe"
+                          placeholder="CNPJ ou CPF (opcional)"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Prefira escolher do cadastro: sem ele, o pagamento gera aviso, menos em tributos,
+                  salários e tarifas.
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
+          <EscolherFornecedorDialog
+            open={escolhendoFornecedor}
+            onOpenChange={setEscolhendoFornecedor}
+            empresaId={form.watch('empresa_id')}
+            nomeSugerido={form.watch('fornecedor_nome')}
+            documentoSugerido={form.watch('fornecedor_documento')}
+            onEscolher={onFornecedorEscolhido}
+          />
         </div>
 
         <div className="space-y-6 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">

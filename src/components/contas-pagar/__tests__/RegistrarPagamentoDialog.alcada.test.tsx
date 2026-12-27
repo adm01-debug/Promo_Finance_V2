@@ -38,6 +38,16 @@ const wrapper = () => {
   );
 };
 
+/** Resposta do banco para uma conta pequena, sem nada pendente. */
+const situacao = (over: Record<string, unknown>) => ({
+  exige: false,
+  liberada: null,
+  cadastro: 'ok',
+  valor_na_alcada: 0,
+  limite_analista: 5000,
+  ...over,
+});
+
 const conta = {
   id: 'c1',
   empresa_id: 'empresa-A',
@@ -53,6 +63,7 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockUseConfig.mockReturnValue({ data: null });
+    mockRpc.mockResolvedValue({ data: situacao({}), error: null });
     mockFrom.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
@@ -146,7 +157,7 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
     };
 
     it('ainda vale: Confirmar liberado', async () => {
-      mockRpc.mockResolvedValue({ data: { liberada: true }, error: null });
+      mockRpc.mockResolvedValue({ data: situacao({ exige: true, liberada: true }), error: null });
       abrirAprovada();
 
       expect(await screen.findByText('Pagamento Aprovado')).toBeInTheDocument();
@@ -158,7 +169,7 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
     });
 
     it('a soma do dia passou do limite: explica e oferece novo pedido', async () => {
-      mockRpc.mockResolvedValue({ data: { liberada: false }, error: null });
+      mockRpc.mockResolvedValue({ data: situacao({ exige: true, liberada: false }), error: null });
       abrirAprovada();
 
       const pedir = await screen.findByRole('button', { name: /Solicitar Aprovação/ });
@@ -178,6 +189,62 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       expect(await screen.findByRole('button', { name: 'Tentar novamente' })).toBeEnabled();
       expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Solicitar Aprovação/ })).not.toBeInTheDocument();
+    });
+  });
+
+  describe('conta sem fornecedor cadastrado', () => {
+    const abrirSemCadastro = (resposta: Record<string, unknown>) => {
+      mockUseConfig.mockReturnValue({
+        data: { ativo: true, valor_minimo_aprovacao: 5000 },
+        isPending: false,
+        isError: false,
+      });
+      mockRpc.mockResolvedValue({ data: situacao(resposta), error: null });
+      const Wrapper = wrapper();
+      render(
+        <Wrapper>
+          <RegistrarPagamentoDialog
+            conta={{ ...conta, valor: 4900, fornecedor_id: null }}
+            open
+            onOpenChange={() => {}}
+          />
+        </Wrapper>
+      );
+    };
+
+    it('avisa e deixa pagar', async () => {
+      abrirSemCadastro({ cadastro: 'avisar' });
+
+      expect(await screen.findByText('Fornecedor sem cadastro')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Escolher fornecedor' })).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
+    });
+
+    it('com o bloqueio ligado, não paga', async () => {
+      abrirSemCadastro({ cadastro: 'bloquear' });
+
+      expect(await screen.findByText(/só sai para fornecedor cadastrado/)).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeDisabled();
+    });
+
+    it('categoria dispensada não mostra aviso', async () => {
+      abrirSemCadastro({ cadastro: 'isento' });
+
+      expect(await screen.findByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
+      expect(screen.queryByText('Fornecedor sem cadastro')).not.toBeInTheDocument();
+    });
+
+    it('a soma do dia passou do limite: explica o valor e pede aprovação', async () => {
+      abrirSemCadastro({
+        cadastro: 'avisar',
+        exige: true,
+        liberada: false,
+        valor_na_alcada: 9800,
+      });
+
+      expect(await screen.findByRole('button', { name: /Solicitar Aprovação/ })).toBeEnabled();
+      expect(screen.getByText(/9\.800,00/)).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Confirmar Pagamento' })).not.toBeInTheDocument();
     });
   });
 
