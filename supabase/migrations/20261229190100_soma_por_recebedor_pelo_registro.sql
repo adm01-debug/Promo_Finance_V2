@@ -443,7 +443,7 @@ BEGIN
 END
 $function$;
 
--- 5. Os textos e o que a tela mostra ------------------------------------------------------------------------------
+-- 5. Os textos, o que a tela mostra e o saldo livre para o PIX (o que já foi pago mais o PIX a caminho) ------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.aprovar_solicitacao_pagamento(p_solicitacao_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -638,9 +638,7 @@ BEGIN
   END IF;
 
   IF p_valor IS NULL OR p_valor <= 0
-     OR p_valor > v_conta.valor - GREATEST(coalesce(v_conta.valor_pago, 0), (
-          SELECT coalesce(sum(t.valor), 0) FROM public.asaas_transfers t
-           WHERE t.conta_pagar_id = v_conta.id AND coalesce(t.status, '') NOT IN ('FAILED', 'CANCELLED'))) THEN
+     OR p_valor > v_conta.valor - private.ja_saiu(v_conta.id, v_conta.valor_pago) THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'valor_invalido',
       'mensagem', 'O valor precisa ser positivo e no máximo o saldo da conta.');
   END IF;
