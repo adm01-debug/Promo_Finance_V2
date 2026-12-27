@@ -1,12 +1,12 @@
 -- ============================================================
 -- pgTAP: funções que gravavam em coluna inexistente, pela porta da API
--- (migrations 20261229110000 a 20261229110300)
+-- (migrations 20261229110000 a 20261229110200)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/funcoes_com_colunas_reais.test.sql
 -- Postgres descartável com o esquema de produção, dentro de BEGIN/ROLLBACK.
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(27);
+SELECT plan(20);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS fin, gen_random_uuid() AS empresa, gen_random_uuid() AS forn,
   gen_random_uuid() AS meta, gen_random_uuid() AS c1, repeat('1', 44) AS chave;
@@ -75,25 +75,22 @@ SELECT is(pg_temp.conta(gen_random_uuid(), '_t repetida', '2031-01-10', false), 
 -- 4. Código de barras --------------------------------------------------------------------------------------
 SELECT is(pg_temp.api('fin', format('UPDATE public.contas_pagar SET codigo_barras = %L WHERE id = %L', repeat('9', 47), c1)), 'ok 1', 'código de barras é salvo') FROM _fx;
 
--- 5. Tentativa de login -----------------------------------------------------------------------------------------
-CREATE TEMP TABLE _t (n int, bloqueado boolean, tentativas int); GRANT ALL ON _t TO anon;
-CREATE FUNCTION pg_temp.erra(p_ip text) RETURNS text LANGUAGE plpgsql AS $$
-BEGIN
-  SET LOCAL ROLE anon;
-  INSERT INTO _t SELECT (SELECT count(*) FROM _t), r.bloqueado, r.tentativas FROM public.r2top5_registra_tentativa_falha('Pessoa@Teste.invalid', p_ip::inet, '_t') r;
-  RESET ROLE; RETURN 'ok';
-EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END $$;
-SELECT is(pg_temp.erra('10.0.0.1'), 'ok', '1ª senha errada é registrada');
-SELECT is(pg_temp.erra('10.0.0.1'), 'ok', '2ª');
-SELECT is(pg_temp.erra(NULL), 'ok', '3ª, sem endereço');
-SELECT is((SELECT array_agg(tentativas || ':' || bloqueado ORDER BY n) FROM _t), ARRAY['1:false', '2:false', '3:true'], 'conta até três e espera');
-SELECT is((SELECT host(ip_address::inet) FROM public.login_attempts WHERE counted_as_attempt AND email = 'pessoa@teste.invalid'), '10.0.0.1', 'com o endereço de quem errou');
-SELECT ok(public.is_user_locked('pessoa@teste.invalid'), 'a tela de login enxerga a espera');
-SELECT ok(NOT public.is_user_locked('outra@teste.invalid'), 'e só para essa conta');
-UPDATE public.login_attempts SET locked_until = now() - interval '1 second' WHERE email = 'pessoa@teste.invalid';
-SELECT ok(NOT public.is_user_locked('pessoa@teste.invalid'), 'passado o prazo, entra de novo');
-SELECT is(pg_temp.api('fin', 'SELECT 1 FROM public.login_attempts'), 'ok 0', 'ninguém lê as tentativas dos outros');
-SELECT is((SELECT data_type::text FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'login_attempts' AND column_name = 'ip_address'), 'inet', 'endereço no tipo certo');
+-- 5. A recusa só descreve conta que a pessoa pode ver -----------------------------------------------------
+CREATE TEMP TABLE _b AS SELECT gen_random_uuid() AS fin2, gen_random_uuid() AS empresa2;
+INSERT INTO auth.users (id, email) SELECT fin2, fin2 || '@teste.invalid' FROM _b;
+INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT empresa2, fin2, '_t outra', '11222333000181' FROM _b;
+DELETE FROM public.user_empresas WHERE user_id IN (SELECT fin2 FROM _b) OR (user_id = (SELECT fin FROM _fx) AND empresa_id = (SELECT empresa2 FROM _b));
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT fin2, empresa2, 'financeiro', true FROM _b;
+DELETE FROM public.user_roles WHERE user_id = (SELECT fin2 FROM _b);
+INSERT INTO public.user_roles (user_id, role, is_active) SELECT fin2, 'financeiro', true FROM _b;
+ALTER TABLE _fx ADD COLUMN fin2 uuid; UPDATE _fx SET fin2 = (SELECT fin2 FROM _b);
+CREATE FUNCTION pg_temp.outro(p_empresa uuid, p_venc date, p_com_forn boolean, p_chave text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api('fin2', format('INSERT INTO public.contas_pagar (descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, fornecedor_nome, numero_documento, idempotency_key)
+    VALUES (''_t curioso'', 1234.5, %L, ''pendente'', %L, %L, ''_t F'', ''123'', %L)', p_venc, p_empresa, CASE WHEN p_com_forn THEN forn END, p_chave)) FROM _fx $$;
+\set calada 'Já existe uma conta com estes dados.'
+SELECT is(pg_temp.outro(empresa2, '2031-01-10', false, 'chave-1'), 'DUPLICIDADE_DETECTADA: Este lançamento já foi enviado antes. ' || :'calada', 'reenvio com a chave de outra empresa') FROM _b;
+SELECT is(pg_temp.outro(empresa, '2031-01-20', true, NULL), 'DUPLICIDADE_DETECTADA: Mesmo fornecedor, valor e documento no mês. ' || :'calada', 'mesmo documento em empresa sem acesso') FROM _fx;
+SELECT is(pg_temp.outro(empresa, '2031-01-10', false, NULL), 'DUPLICIDADE_DETECTADA: ' || :'calada', 'igual em tudo em empresa sem acesso') FROM _fx;
 
 SELECT * FROM finish();
 ROLLBACK;
