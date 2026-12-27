@@ -338,7 +338,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
               const comprovante = await confirmarComprovantePix(
                 supabase,
                 { id: localTransfer.id },
-                { apiKey: chaveAsaasDaEmpresa(localTransfer.empresa_id, deps.env) ?? undefined }
+                {
+                  apiKey: chaveAsaasDaEmpresa(localTransfer.empresa_id, deps.env) ?? undefined,
+                  exigirConsulta: true,
+                }
               );
               if (!comprovante.ok) {
                 const msg = `comprovante do pagamento ${localTransfer.id}: ${comprovante.motivo}`;
