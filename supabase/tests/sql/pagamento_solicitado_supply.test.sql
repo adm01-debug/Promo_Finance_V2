@@ -78,16 +78,25 @@ RETURNS jsonb LANGUAGE sql AS $fn$
 $fn$;
 
 CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply')
-RETURNS boolean LANGUAGE sql AS $fn$
+RETURNS boolean LANGUAGE plpgsql AS $fn$
+-- Pela API, com o papel do servidor, como a função eventos-inbox.
+DECLARE v boolean; v_uid text := current_setting('request.jwt.claim.sub', true); v_papel text := current_setting('request.jwt.claim.role', true); v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true), set_config('request.jwt.claims', '{"role": "service_role"}', true);
+  SET LOCAL ROLE service_role;
   -- `ids` como o produtor do Supply realmente manda: o id universal da compra
   -- (Promo_Supply_V2/supabase/migrations/
   --  20261207010000_supply_pede_pagamento_ao_finance.sql:334). Antes ia
   -- '{}'::jsonb, e o teste provava o caminho com um envelope que o produtor
   -- nunca produz.
-  SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(),
+  v := public.eventos_receber(p_ev, p_tipo, p_origem, now(),
     CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb
          ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END,
-    p_dados)
+    p_dados);
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claim.sub', COALESCE(v_uid, ''), true), set_config('request.jwt.claim.role', COALESCE(v_papel, ''), true), set_config('request.jwt.claims', COALESCE(v_claims, ''), true);
+  RETURN v;
+END
 $fn$;
 
 -- ---------------------------------------------------------------------------

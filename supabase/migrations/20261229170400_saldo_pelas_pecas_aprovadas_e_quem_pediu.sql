@@ -4,9 +4,11 @@
 --    para a personalização e não muda o que se deve ao fornecedor.
 -- 2. Lote com mais peças aprovadas do que recebidas foi contado duas vezes: o saldo espera, com o motivo.
 -- 3. Parcela liberada que volta a esperar perde a aprovação: quem aprova confere de novo.
--- 4. Compra encerrada que vale menos que a entrada ainda não paga: a entrada também baixa. Só o que já
---    saiu fica como valor a recuperar, e o Financeiro é avisado.
--- 5. Quem aprova vê o nome de quem pediu.
+-- 4. Compra encerrada com menos peças: a entrada também baixa, até o que já saiu dela. Só o que passou
+--    do devido fica como valor a recuperar, e o Financeiro é avisado. PIX que falha e pagamento
+--    desfeito refazem a conta.
+-- 5. Nenhum pagamento passa do devido na compra encerrada: PIX, manual, em lote ou depois de desfeito.
+-- 6. Quem aprova vê o nome de quem pediu.
 
 CREATE OR REPLACE FUNCTION private.saldo_retido(p_oc uuid, p_gatilho text, p_compra jsonb DEFAULT NULL::jsonb)
  RETURNS text
@@ -111,11 +113,11 @@ BEGIN
          SET tags = array_append(array_remove(COALESCE(c.tags, '{}'), 'aguardando_' || p_gatilho), 'aguardando_' || p_gatilho),
              metadata = (COALESCE(c.metadata, '{}'::jsonb) - 'liberada_em' - 'liberada_por_evento_id')
                         || jsonb_build_object('liberacao', 'aguardando_gatilho', 'retida_de_novo_em', now(),
-                                              'retida_por_evento_id', p_evento_id),
-             aprovado_por = NULL
+                                              'retida_por_evento_id', p_evento_id)
        WHERE c.id = r.conta_pagar_id;
       UPDATE public.solicitacoes_aprovacao s
-         SET status = 'rejeitado', motivo_rejeicao = 'A compra deixou de estar completa: confira e aprove de novo quando o saldo voltar a ser liberado.'
+         SET status = 'rejeitado', aprovado_por = NULL,   -- ninguém recusou; quem assinou segue em aprovacao_assinaturas
+             motivo_rejeicao = 'A compra deixou de estar completa: confira e aprove de novo quando o saldo voltar a ser liberado.'
        WHERE s.conta_pagar_id = r.conta_pagar_id AND s.status = 'aprovado';
     END LOOP;
   END IF;
@@ -158,23 +160,39 @@ BEGIN
 END
 $function$;
 
-CREATE OR REPLACE FUNCTION private.saldo_ajustavel(p pagamento_solicitado_parcelas, c contas_pagar)
- RETURNS boolean
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO ''
+-- O que já saiu de uma conta: o que está pago e o PIX que ainda não falhou, sem contar duas vezes o PIX
+-- que o pagamento já registrou.
+CREATE OR REPLACE FUNCTION private.ja_saiu(p_conta_pagar_id uuid, p_pago numeric, p_menos uuid DEFAULT NULL)
+RETURNS numeric
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
 AS $function$
-  SELECT p.gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido')
-     AND c.status IN ('pendente', 'vencido') AND COALESCE(c.valor_pago, 0) = 0
-     AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
-                      WHERE t.conta_pagar_id = c.id AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))
+  SELECT GREATEST(COALESCE(p_pago, 0) + COALESCE(sum(t.valor) FILTER (WHERE t.status IS DISTINCT FROM 'DONE'), 0),
+                  COALESCE(sum(t.valor), 0))
+    FROM public.asaas_transfers t
+   WHERE t.conta_pagar_id = p_conta_pagar_id AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED')
+     AND t.id IS DISTINCT FROM p_menos
 $function$;
 
+-- Conta paga em parte também se ajusta e volta a esperar no que falta. Com PIX a caminho, não.
+CREATE OR REPLACE FUNCTION private.saldo_ajustavel(p public.pagamento_solicitado_parcelas, c public.contas_pagar)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p.gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido')
+     AND c.status IN ('pendente', 'vencido', 'parcial')
+     AND private.ja_saiu(c.id, c.valor_pago) <= COALESCE(c.valor_pago, 0)
+$function$;
+
+-- Pode rodar de novo: o valor só baixa, e o aviso só sai quando há mais a recuperar.
 CREATE OR REPLACE FUNCTION private.aplica_encerramento(p_oc uuid)
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
 AS $function$
 DECLARE
   e public.compras_encerradas%ROWTYPE;
@@ -185,18 +203,19 @@ DECLARE
   v_faltante numeric;
   v_resta numeric;
   v_nova numeric;
+  v_conta numeric;
   v_recuperar numeric := 0;
 BEGIN
-  SELECT * INTO e FROM public.compras_encerradas x
-   WHERE x.supply_pedido_compra_id = p_oc AND x.aplicada_em IS NULL FOR UPDATE;
+  -- Ninguém paga enquanto o valor muda. A conta primeiro, depois o encerramento: a mesma ordem do pagamento.
+  PERFORM 1 FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
+    WHERE p.supply_pedido_compra_id = p_oc ORDER BY p.parcela FOR UPDATE OF c;
+  SELECT * INTO e FROM public.compras_encerradas x WHERE x.supply_pedido_compra_id = p_oc FOR UPDATE;
   IF NOT FOUND OR e.quantidade_total <> COALESCE(NULLIF(private.quantidade_da_compra(p_oc), 0), e.quantidade_total) THEN
     RETURN;   -- quantidade diferente da do pedido: não mexe em valor; `saldo_retido` segura e diz por quê
   END IF;
-  -- Ninguém paga enquanto o valor muda.
-  PERFORM 1 FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
-    WHERE p.supply_pedido_compra_id = p_oc ORDER BY p.parcela FOR UPDATE OF c;
   SELECT sum(p.valor_solicitado), (array_agg(p.empresa_id))[1], max(p.compra_numero),
-         sum(p.valor_solicitado) FILTER (WHERE c.status <> 'cancelado' AND NOT private.saldo_ajustavel(p, c))
+         sum(LEAST(p.valor_solicitado, c.valor + COALESCE(p.credito_abatido, 0)))
+           FILTER (WHERE c.status <> 'cancelado' AND NOT private.saldo_ajustavel(p, c))
     INTO v_total, v_empresa, v_numero, v_resta
     FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
    WHERE p.supply_pedido_compra_id = p_oc;
@@ -209,37 +228,47 @@ BEGIN
   v_resta := v_total - v_faltante - COALESCE(v_resta, 0);
 
   FOR r IN
-    SELECT p.*, c.valor AS conta_valor
+    SELECT p.*, c.valor AS conta_valor, COALESCE(c.valor_pago, 0) AS conta_paga
       FROM public.pagamento_solicitado_parcelas p
       JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
-     WHERE p.supply_pedido_compra_id = p_oc AND private.saldo_ajustavel(p, c)
+     WHERE p.supply_pedido_compra_id = p_oc
+       AND (private.saldo_ajustavel(p, c) OR (c.status = 'cancelado' AND c.metadata ? 'valor_antes_do_encerramento'))
      ORDER BY p.parcela
   LOOP
     v_nova := LEAST(r.valor_solicitado, GREATEST(v_resta, 0));
     v_resta := v_resta - v_nova;
-    v_recuperar := v_recuperar + GREATEST(COALESCE(r.credito_abatido, 0) - v_nova, 0);
-    v_nova := GREATEST(v_nova - COALESCE(r.credito_abatido, 0), 0);
-    IF v_nova < r.conta_valor THEN
+    v_conta := GREATEST(v_nova - COALESCE(r.credito_abatido, 0), r.conta_paga);
+    v_recuperar := v_recuperar + GREATEST(v_conta + COALESCE(r.credito_abatido, 0) - v_nova, 0);
+    IF v_conta < r.conta_valor THEN
       UPDATE public.contas_pagar c
-         SET valor = v_nova,
-             status = CASE WHEN v_nova = 0 THEN 'cancelado' ELSE c.status END,
+         SET valor = v_conta,
+             status = CASE WHEN v_conta = 0 THEN 'cancelado' ELSE c.status END,
              metadata = COALESCE(c.metadata, '{}'::jsonb) || jsonb_build_object(
-               'valor_antes_do_encerramento', r.conta_valor, 'compra_encerrada_evento_id', e.evento_id)
+               'valor_antes_do_encerramento', COALESCE((c.metadata ->> 'valor_antes_do_encerramento')::numeric, r.conta_valor),
+               'compra_encerrada_evento_id', e.evento_id)
        WHERE c.id = r.conta_pagar_id;
+      -- Já saiu tudo o que era devido nela: a conta fecha. Sem aprovação valendo, fica como parcial, sem nada a pagar.
+      IF v_conta > 0 AND v_conta <= r.conta_paga THEN
+        BEGIN
+          UPDATE public.contas_pagar c SET status = 'pago' WHERE c.id = r.conta_pagar_id;
+        EXCEPTION WHEN insufficient_privilege THEN
+          NULL;
+        END;
+      END IF;
     END IF;
   END LOOP;
 
+  v_recuperar := v_recuperar + GREATEST(-v_resta, 0);
   UPDATE public.compras_encerradas x
      SET empresa_id = v_empresa, compra_numero = COALESCE(x.compra_numero, v_numero),
          valor_total = v_total, valor_faltante = v_faltante, valor_a_pagar = v_total - v_faltante,
-         valor_a_recuperar = v_recuperar + GREATEST(-v_resta, 0), aplicada_em = now()
+         valor_a_recuperar = v_recuperar, aplicada_em = COALESCE(x.aplicada_em, now())
    WHERE x.supply_pedido_compra_id = p_oc;
 
-  v_recuperar := v_recuperar + GREATEST(-v_resta, 0);
-  IF v_recuperar > 0 THEN
+  IF v_recuperar > COALESCE(e.valor_a_recuperar, 0) THEN
     INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
     SELECT u.user_id, v_empresa, 'compra_encerrada', 'Valor a recuperar do fornecedor',
-           format('A compra %s foi encerrada com menos peças, e o que já saiu passa do devido em R$ %s.',
+           format('A compra %s foi encerrada com menos peças, e o que já saiu, contando PIX a caminho, passa do devido em R$ %s.',
                   COALESCE(e.compra_numero, v_numero, ''), translate(to_char(v_recuperar, 'FM999,999,999,990.00'), ',.', '.,')),
            'alta', p_oc, 'compra', '/aprovacoes'
       FROM public.user_empresas u
@@ -248,6 +277,103 @@ BEGIN
   END IF;
 END
 $function$;
+
+-- PIX que falhou ou pagamento desfeito: a conta da compra encerrada é refeita.
+CREATE OR REPLACE FUNCTION private.refaz_encerramento()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_oc uuid;
+BEGIN
+  SELECT p.supply_pedido_compra_id INTO v_oc
+    FROM public.pagamento_solicitado_parcelas p
+    JOIN public.compras_encerradas x ON x.supply_pedido_compra_id = p.supply_pedido_compra_id AND x.aplicada_em IS NOT NULL
+   WHERE p.conta_pagar_id = CASE TG_TABLE_NAME WHEN 'asaas_transfers' THEN (to_jsonb(NEW) ->> 'conta_pagar_id')::uuid ELSE NEW.id END;
+  IF FOUND THEN
+    PERFORM private.aplica_encerramento(v_oc);
+  END IF;
+  RETURN NULL;
+END
+$function$;
+DROP TRIGGER IF EXISTS trg_transferencia_refaz_encerramento ON public.asaas_transfers;
+CREATE TRIGGER trg_transferencia_refaz_encerramento AFTER UPDATE OF status ON public.asaas_transfers
+  FOR EACH ROW WHEN (NEW.status IN ('FAILED', 'CANCELLED') AND NEW.status IS DISTINCT FROM OLD.status)
+  EXECUTE FUNCTION private.refaz_encerramento();
+DROP TRIGGER IF EXISTS trg_pagamento_desfeito_refaz_encerramento ON public.contas_pagar;
+CREATE TRIGGER trg_pagamento_desfeito_refaz_encerramento AFTER UPDATE OF valor_pago ON public.contas_pagar
+  FOR EACH ROW WHEN (COALESCE(NEW.valor_pago, 0) < COALESCE(OLD.valor_pago, 0))
+  EXECUTE FUNCTION private.refaz_encerramento();
+
+-- A conferência única: o que já saiu na compra mais este valor não passa do devido.
+CREATE OR REPLACE FUNCTION private.confere_devido_da_compra(p_conta_pagar_id uuid, p_total_da_conta numeric)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_oc uuid;
+  v_devido numeric;
+  v_outras numeric;
+BEGIN
+  SELECT x.supply_pedido_compra_id, x.valor_a_pagar INTO v_oc, v_devido
+    FROM public.pagamento_solicitado_parcelas p
+    JOIN public.compras_encerradas x ON x.supply_pedido_compra_id = p.supply_pedido_compra_id
+   WHERE p.conta_pagar_id = p_conta_pagar_id AND x.aplicada_em IS NOT NULL
+     FOR UPDATE OF x;   -- duas parcelas da mesma compra não pagam ao mesmo tempo
+  IF NOT FOUND THEN
+    RETURN;
+  END IF;
+  SELECT COALESCE(sum(COALESCE(p.credito_abatido, 0) + CASE WHEN c.id = p_conta_pagar_id THEN 0
+           ELSE private.ja_saiu(c.id, GREATEST(COALESCE(c.valor_pago, 0), CASE WHEN c.status = 'pago' THEN c.valor ELSE 0 END)) END), 0)
+    INTO v_outras
+    FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
+   WHERE p.supply_pedido_compra_id = v_oc;
+  IF v_outras + p_total_da_conta > v_devido + 0.01 THEN
+    RAISE EXCEPTION 'Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ %',
+      translate(to_char(GREATEST(v_devido - v_outras, 0), 'FM999,999,999,990.00'), ',.', '.,') USING ERRCODE = '42501';
+  END IF;
+END
+$function$;
+
+CREATE OR REPLACE FUNCTION private.pagamento_dentro_do_devido()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_antes numeric;
+  v_depois numeric;
+BEGIN
+  IF TG_TABLE_NAME = 'asaas_transfers' THEN
+    IF NEW.conta_pagar_id IS NOT NULL AND COALESCE(NEW.status, '') NOT IN ('FAILED', 'CANCELLED') THEN
+      SELECT private.ja_saiu(c.id, c.valor_pago, NEW.id) INTO v_antes FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id;
+      PERFORM private.confere_devido_da_compra(NEW.conta_pagar_id, COALESCE(v_antes, 0) + NEW.valor);
+    END IF;
+    RETURN NEW;
+  END IF;
+  v_antes := GREATEST(COALESCE(OLD.valor_pago, 0), CASE WHEN OLD.status = 'pago' THEN OLD.valor ELSE 0 END);
+  v_depois := GREATEST(COALESCE(NEW.valor_pago, 0), CASE WHEN NEW.status = 'pago' THEN NEW.valor ELSE 0 END);
+  -- Lançar no caixa um PIX que o banco já confirmou só registra o que aconteceu.
+  IF v_depois > v_antes
+     AND v_depois > COALESCE((SELECT sum(t.valor) FROM public.asaas_transfers t WHERE t.conta_pagar_id = NEW.id AND t.status = 'DONE'), 0) + 0.01 THEN
+    PERFORM private.confere_devido_da_compra(NEW.id, private.ja_saiu(NEW.id, v_depois));
+  END IF;
+  RETURN NEW;
+END
+$function$;
+DROP TRIGGER IF EXISTS trg_transferencia_dentro_do_devido ON public.asaas_transfers;
+CREATE TRIGGER trg_transferencia_dentro_do_devido BEFORE INSERT ON public.asaas_transfers
+  FOR EACH ROW EXECUTE FUNCTION private.pagamento_dentro_do_devido();
+DROP TRIGGER IF EXISTS trg_contas_pagar_dentro_do_devido ON public.contas_pagar;
+CREATE TRIGGER trg_contas_pagar_dentro_do_devido BEFORE UPDATE OF status, valor_pago ON public.contas_pagar
+  FOR EACH ROW EXECUTE FUNCTION private.pagamento_dentro_do_devido();
+REVOKE ALL ON FUNCTION private.ja_saiu(uuid, numeric, uuid), private.refaz_encerramento(), private.confere_devido_da_compra(uuid, numeric),
+  private.pagamento_dentro_do_devido() FROM PUBLIC, anon, authenticated;
 
 -- Só o nome, e só para quem pode aprovar aquele pedido.
 CREATE OR REPLACE FUNCTION public.quem_pediu_aprovacao(p_solicitacoes uuid[])
@@ -263,10 +389,8 @@ AS $function$
    WHERE s.id = ANY (p_solicitacoes)
      AND public.empresa_acessivel(c.empresa_id)
      AND NULLIF(btrim(p.full_name), '') IS NOT NULL
-     AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento a
-                  WHERE a.user_id = (SELECT auth.uid()) AND a.ativo
-                    AND (a.papel <> 'analista_financeiro'
-                         OR private.valor_para_alcada(c.id, c.valor) <= private.alcada_limite_analista()))
+     AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])
+     AND private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor))
 $function$;
 REVOKE ALL ON FUNCTION public.quem_pediu_aprovacao(uuid[]) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.quem_pediu_aprovacao(uuid[]) TO authenticated;
