@@ -4496,6 +4496,42 @@ export type Database = {
           },
         ]
       }
+      compras_ajustes: {
+        Row: {
+          atualizado_em: string
+          compra_numero: string | null
+          empresa_id: string
+          supply_pedido_compra_id: string
+          valor_a_pagar: number
+          valor_a_recuperar: number
+          valor_abatido: number
+          valor_faltante: number
+          valor_total: number
+        }
+        Insert: {
+          atualizado_em?: string
+          compra_numero?: string | null
+          empresa_id: string
+          supply_pedido_compra_id: string
+          valor_a_pagar: number
+          valor_a_recuperar?: number
+          valor_abatido?: number
+          valor_faltante?: number
+          valor_total: number
+        }
+        Update: {
+          atualizado_em?: string
+          compra_numero?: string | null
+          empresa_id?: string
+          supply_pedido_compra_id?: string
+          valor_a_pagar?: number
+          valor_a_recuperar?: number
+          valor_abatido?: number
+          valor_faltante?: number
+          valor_total?: number
+        }
+        Relationships: []
+      }
       compras_encerradas: {
         Row: {
           aplicada_em: string | null

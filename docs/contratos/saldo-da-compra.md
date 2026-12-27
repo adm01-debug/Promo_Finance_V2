@@ -97,10 +97,25 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 | `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total` |
 | `compra_incompleta` | as peças ainda não cobrem a compra |
 | `encerramento_com_outra_quantidade` | o encerramento chegou antes do pedido de pagamento e fala de outra quantidade; o valor não muda até o Supply mandar o encerramento certo |
-| `quantidade_mudou_no_supply` | o Supply reenviou o pedido com outra quantidade; não segura o pagamento, só avisa |
-| `valor_mudou_no_supply` | o Supply reenviou a parcela com outro valor; vale o primeiro, não segura o pagamento, só avisa |
+| `ocorrencia_aberta` | há ocorrência aberta na compra |
+| `ocorrencia_sem_valor` | resolvida com desconto, sem o valor |
+| `aguarda_encerramento` | houve devolução: falta `compra.encerrada` com a quantidade aceita |
+
+## 5. Ocorrência da compra
+
+`ocorrencia.aberta` vem do Estoki e `ocorrencia.resolvida`, do Supply, com o mesmo `dados.ocorrencia_id`. Entre os dois, o saldo espera, mesmo com todas as peças aprovadas. A entrada não muda.
+
+- **Aberta** é a que tem o último aviso de abertura mais novo que o de resolução. A ordem de chegada não importa. Reaberta com zero peças não conta.
+- **Mais de uma na mesma compra:** só solta quando não restar nenhuma.
+- **Desconto (`valor_abatimento`), em qualquer desfecho:** sai das parcelas ainda não pagas, da última para a primeira. O que não couber vira valor a recuperar. Reaberta e resolvida de novo, o valor da segunda soma com o da primeira.
+- **`abatimento` ou `conserto_cobrado` sem valor:** o saldo espera, e o Financeiro é avisado.
+- **`devolucao` sem valor:** espera a `compra.encerrada`, que traz a quantidade sem as peças devolvidas.
+- **Resolver não aprova peça:** a soma das peças continua valendo.
+- **Compra já paga:** nada é estornado; o Financeiro é avisado.
 
 ## O pedido muda no Supply depois de enviado
 
-Valor e parcelas seguem o pedido que as criou, e a quantidade também. Se aquele pedido não informou a quantidade, vale a maior que o Supply já tiver dito, em qualquer ordem de chegada. Reenvio com parcela que não existia é recusado, com erro no painel de integrações: criaria conta além do valor da compra. Fora isso, o reenvio é aceito e não muda nenhum dos três: as parcelas ganham o aviso `quantidade_mudou_no_supply` e o saldo continua retido até chegar a quantidade original. Quem compra resolve de um destes jeitos: encerra a compra com a quantidade aceita (`compra.encerrada`) ou cancela e refaz o pedido de pagamento.
+Pedido registrado não muda por reenvio. Reenvio idêntico é aceito e não faz nada. Com outro valor, outra quantidade ou outra parcela, é recusado, com erro no painel de integrações. Quem compra resolve de um destes jeitos: encerra a compra com a quantidade aceita (`compra.encerrada`) ou cancela e refaz o pedido de pagamento. Pedido que não informou a quantidade pode recebê-la depois.
+
+`compra.encerrada` com quantidade final zero não deixa nada a pagar, nem o frete. Com parte aceita, o frete vai inteiro. Preço maior que o do pedido registrado é recusado.
 
