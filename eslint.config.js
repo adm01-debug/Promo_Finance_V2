@@ -27,6 +27,8 @@ export default tseslint.config(
       'scripts/**',
       '*.config.{js,ts,cjs}',
       'src/integrations/supabase/types.ts',
+      // cópia literal do kit promo-tarefas, conferida por hash (check-promo-tarefas)
+      'src/vendor/**',
     ],
   },
   {
