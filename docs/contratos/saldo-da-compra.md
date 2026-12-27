@@ -88,3 +88,4 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 | `recebimento_com_divergencia` | o último recebimento tem divergência |
 | `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total` |
 | `compra_incompleta` | as peças ainda não cobrem a compra |
+| `encerramento_com_outra_quantidade` | o encerramento chegou antes do pedido de pagamento e fala de outra quantidade; o valor não muda até alguém corrigir |

@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS public.exigencia_fornecedor_registro (
 );
 COMMENT ON TABLE public.exigencia_fornecedor_registro IS
   'Categorias dispensadas de fornecedor cadastrado, a que paga sem aprovação e a chave do bloqueio, com quem mudou e quando.';
+CREATE INDEX IF NOT EXISTS exigencia_fornecedor_registro_categoria ON public.exigencia_fornecedor_registro (categoria_id);
+CREATE INDEX IF NOT EXISTS exigencia_fornecedor_registro_alterado_por ON public.exigencia_fornecedor_registro (alterado_por);
 CREATE INDEX IF NOT EXISTS exigencia_fornecedor_registro_chave
   ON public.exigencia_fornecedor_registro (tipo, categoria_id, id DESC);
 
@@ -62,6 +64,8 @@ CREATE TABLE IF NOT EXISTS public.pagamentos_sem_cadastro (
 );
 COMMENT ON TABLE public.pagamentos_sem_cadastro IS
   'Pagamentos de conta sem fornecedor cadastrado: os avisados e os dispensados pela categoria.';
+CREATE INDEX IF NOT EXISTS pagamentos_sem_cadastro_conta ON public.pagamentos_sem_cadastro (conta_pagar_id);
+CREATE INDEX IF NOT EXISTS pagamentos_sem_cadastro_pago_por ON public.pagamentos_sem_cadastro (pago_por);
 CREATE INDEX IF NOT EXISTS pagamentos_sem_cadastro_empresa
   ON public.pagamentos_sem_cadastro (empresa_id, criado_em DESC);
 

@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(55);
+SELECT plan(59);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -189,6 +189,14 @@ SELECT matches(pg_temp.encerra('S', 100, 120), 'inválidas', 'quantidade final m
 SELECT matches(pg_temp.encerra('S', 100, 98, '{"quantidade_final": "noventa"}'), 'inválidas', 'número escrito por extenso é recusado');
 SELECT matches(pg_temp.encerra('S', 100, 98, '{"itens": [{"quantidade_comprada": 100, "quantidade_aceita": 90, "preco_unitario": 10}]}'), 'não fecham', 'itens que não fecham com o total são recusados');
 SELECT is(pg_temp.valor('S'), '500.00 pendente', 'e nada muda na conta');
+SELECT matches(pg_temp.encerra('S', 1000, 100), 'fala de 1000 peças, e o pedido de pagamento desta compra, de 100', 'encerramento de outra quantidade é recusado, com os dois números');
+SELECT is(pg_temp.valor('S'), '500.00 pendente', 'e o saldo não é cancelado');
+SELECT is(pg_temp.encerra('X', 1000, 100), 'ok', 'encerramento que chega antes do pedido');
+SELECT pg_temp.triagem('X', 'x1', 100, 'total');
+SELECT pg_temp.pedido('X', 100);
+SELECT is((SELECT k.liberacao_status || ' ' || array_to_string(ARRAY(SELECT x FROM unnest(k.pendencias) x WHERE x LIKE 'encerramento%'), ',') || ' ' || pg_temp.valor('X')
+             FROM public.pagamento_solicitado_parcelas k WHERE k.supply_pedido_compra_id = pg_temp.oc('X') AND k.parcela = 2),
+          'aguardando_gatilho encerramento_com_outra_quantidade 500.00 pendente', 'pedido de outra quantidade entra, o valor não muda e o saldo fica retido, com o motivo');
 SET LOCAL ROLE authenticated;
 SELECT throws_ok($$ UPDATE public.compras_encerradas SET valor_a_recuperar = 0 $$, '42501', NULL, 'ninguém altera o encerramento pela API');
 RESET ROLE;
