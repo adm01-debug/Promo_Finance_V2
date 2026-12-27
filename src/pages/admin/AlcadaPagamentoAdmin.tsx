@@ -21,6 +21,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { AvisoFaixaSemAprovador } from '@/components/admin/AvisoFaixaSemAprovador';
 import {
   Select,
   SelectContent,
@@ -85,6 +86,8 @@ export default function AlcadaPagamentoAdmin() {
               Atribuir Papel
             </Button>
           </PageHeader>
+
+          <AvisoFaixaSemAprovador />
 
           <div className="grid grid-cols-1 gap-6">
             <Card className="bg-card/5 border-border backdrop-blur-xl">

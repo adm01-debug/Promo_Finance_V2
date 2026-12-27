@@ -9,6 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import type { ComentarioAprovacao } from '@/hooks/useAprovacoes';
 interface AprovacoesPendentesConteudoProps {
   detailsDialog: { open: boolean; solicitacao: SolicitacaoAprovacao | null };
+  pediu: string;
   comentarios: ComentarioAprovacao[] | undefined;
   novoComentario: string;
   setNovoComentario: import('react').Dispatch<import('react').SetStateAction<string>>;
@@ -17,6 +18,7 @@ interface AprovacoesPendentesConteudoProps {
 
 export function AprovacoesPendentesConteudo({
   detailsDialog,
+  pediu,
   comentarios,
   novoComentario,
   setNovoComentario,
@@ -35,7 +37,7 @@ export function AprovacoesPendentesConteudo({
               id: '1',
               nome: 'Solicitação',
               status: 'completo',
-              aprovador: detailsDialog.solicitacao?.solicitante?.full_name || 'Usuário',
+              aprovador: pediu,
             },
             { id: '2', nome: 'Gestor Direto', status: 'atual' },
             { id: '3', nome: 'Diretoria Financeira', status: 'pendente' },
