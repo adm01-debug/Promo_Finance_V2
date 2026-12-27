@@ -7,6 +7,7 @@
 // Este job lê o XML de novo, extrai o grupo e REGRAVA o crédito com
 // `origem='xml_destacado'`. Idempotente por `chave_acesso`: rodar duas vezes
 // não duplica crédito nem nota.
+import { RequestSchema } from './schema.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeadersComSegredoPara, exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -15,8 +16,6 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { extrairIbscbs, type IbscbsNota } from '../_shared/nfe/ibscbs.ts';
 import { NFE_XML_BUCKET, buildXmlPath } from '../_shared/nfe/xml-storage.ts';
-import { z } from '../_shared/zod.ts';
-
 const log = createLogger('reprocessar-creditos-ibscbs');
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -24,9 +23,6 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
 /** 2026 é ano de teste: o valor é destacado, mas o crédito é informativo. */
 export const ANO_INICIO_APROPRIACAO = 2027;
-
-/** Quantas notas processar por invocação — o cron roda várias vezes até drenar. */
-const LOTE_PADRAO = 200;
 
 export interface CreditoReprocessado {
   tipo_tributo: 'CBS' | 'IBS';
@@ -180,15 +176,10 @@ export const handler = async (req: Request) => {
 
   try {
     const url = new URL(req.url);
-    const params = z
-      .object({
-        limite: z.coerce.number().int().positive().catch(LOTE_PADRAO),
-        empresa_id: z.string().uuid().optional(),
-      })
-      .safeParse({
-        limite: url.searchParams.get('limite') ?? undefined,
-        empresa_id: url.searchParams.get('empresa_id') ?? undefined,
-      });
+    const params = RequestSchema.safeParse({
+      limite: url.searchParams.get('limite') ?? undefined,
+      empresa_id: url.searchParams.get('empresa_id') ?? undefined,
+    });
     if (!params.success) {
       // Falha de contrato segue o envelope canônico 422 da catraca
       // `contract-coverage_test.ts` — status genérico aqui é dívida nova.

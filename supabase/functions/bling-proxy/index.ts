@@ -20,6 +20,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { resolverEmpresaDoUsuario } from '../_shared/empresa-usuario.ts';
 import { criarAlerta } from '../_shared/alertas-integracao.ts';
+import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('bling-proxy');
 
 const BLING_API_BASE = 'https://api.bling.com.br/Api/v3';
@@ -698,7 +699,9 @@ Deno.serve(
             return await blingGet(accessToken, '/naturezas-operacoes', params.filtros, corsHeaders);
 
           default:
-            return jsonResponse({ error: `Ação desconhecida: ${action}` }, 400, corsHeaders);
+            return problem(req, 'VALIDATION_ERROR', `Ação desconhecida: ${action}`, [
+              { path: 'action', message: 'Ação desconhecida', code: 'invalid_enum_value' },
+            ]);
         }
       } catch (error) {
         log.error('Bling proxy error:', {

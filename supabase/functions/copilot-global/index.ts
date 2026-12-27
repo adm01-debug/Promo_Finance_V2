@@ -1,7 +1,6 @@
 // Edge: copilot-global
 // Assistente IA contextual para todas as páginas. SSE streaming via Lovable AI Gateway.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -9,27 +8,10 @@ import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { erros, problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
 const log = createLogger('copilot-global');
-
-const CopilotGlobalBodySchema = z.object({
-  contexto_pagina: z.string().max(64).optional(),
-  // N-199: recorte de empresa vindo do escopo do usuario (RLS segue mandando).
-  empresa_id: z.string().uuid().optional().nullable(),
-  messages: z
-    .array(
-      z.object({
-        role: z.enum(['system', 'user', 'assistant', 'tool']),
-        content: z.string().max(20000).optional(),
-        tool_call_id: z.string().optional(),
-        tool_calls: z.array(z.unknown()).optional(),
-      })
-    )
-    .max(50)
-    .optional(),
-});
-
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -234,7 +216,7 @@ Deno.serve(
         if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(CopilotGlobalBodySchema, rawBody, req);
+        const validation = await validateContract(RequestSchema, rawBody, req);
         if (!validation.success) return validation.response;
         const body = validation.data;
         const contexto = String(body.contexto_pagina ?? 'financeiro');

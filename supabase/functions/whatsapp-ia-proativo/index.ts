@@ -67,6 +67,24 @@ function respostaJson(
   });
 }
 
+/** 422 canônico (docs/api/ERROS.md) apontando cada campo de `data` recusado. */
+function entradaInvalida(
+  message: string,
+  campos: string[],
+  cors: Record<string, string>,
+  reason?: string
+): Response {
+  return problem(
+    undefined,
+    'VALIDATION_ERROR',
+    message,
+    campos.map((path) => ({ path, message, code: 'custom' })),
+    reason ? { reason } : undefined,
+    undefined,
+    cors
+  );
+}
+
 function extrairEmpresaSolicitada(
   data: Record<string, unknown>,
   cors: Record<string, string>
@@ -83,13 +101,11 @@ function extrairEmpresaSolicitada(
     if (typeof valor !== 'string' || !UUID_RE.test(valor)) {
       return {
         ok: false,
-        resposta: respostaJson(
-          {
-            error: 'empresa_invalida',
-            message: 'empresa_id deve ser um UUID válido.',
-          },
-          400,
-          cors
+        resposta: entradaInvalida(
+          'empresa_id deve ser um UUID válido.',
+          ['data.empresa_id'],
+          cors,
+          'empresa_invalida'
         ),
       };
     }
@@ -99,13 +115,11 @@ function extrairEmpresaSolicitada(
   if (ids.length > 1) {
     return {
       ok: false,
-      resposta: respostaJson(
-        {
-          error: 'empresa_ambigua',
-          message: 'Os identificadores de empresa informados não coincidem.',
-        },
-        400,
-        cors
+      resposta: entradaInvalida(
+        'Os identificadores de empresa informados não coincidem.',
+        ['data.empresa_id', 'data.contexto.empresa_id'],
+        cors,
+        'empresa_ambigua'
       ),
     };
   }
@@ -527,12 +541,13 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
           typeof mensagem !== 'string' ||
           mensagem.trim().length === 0
         ) {
-          return respostaJson(
-            {
-              success: false,
-              error: 'telefone e mensagem são obrigatórios',
-            },
-            400,
+          const vazio = (v: unknown) => typeof v !== 'string' || v.trim().length === 0;
+          return entradaInvalida(
+            'telefone e mensagem são obrigatórios',
+            [
+              ...(vazio(telefone) ? ['data.telefone'] : []),
+              ...(vazio(mensagem) ? ['data.mensagem'] : []),
+            ],
             corsHeaders
           );
         }
@@ -547,13 +562,16 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
             clienteIdInformado !== null &&
             (typeof clienteIdInformado !== 'string' || !UUID_RE.test(clienteIdInformado)))
         ) {
-          return respostaJson(
-            {
-              error: 'referencia_invalida',
-              message: 'conta_receber_id e cliente_id devem ser UUIDs válidos.',
-            },
-            400,
-            corsHeaders
+          const uuidInvalido = (v: unknown) =>
+            v !== undefined && v !== null && (typeof v !== 'string' || !UUID_RE.test(v));
+          return entradaInvalida(
+            'conta_receber_id e cliente_id devem ser UUIDs válidos.',
+            [
+              ...(uuidInvalido(contaReceberId) ? ['data.conta_receber_id'] : []),
+              ...(uuidInvalido(clienteIdInformado) ? ['data.cliente_id'] : []),
+            ],
+            corsHeaders,
+            'referencia_invalida'
           );
         }
 
@@ -756,12 +774,9 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         const { pergunta_cliente, contexto } = data;
 
         if (typeof pergunta_cliente !== 'string' || pergunta_cliente.trim().length === 0) {
-          return respostaJson(
-            {
-              success: false,
-              error: 'pergunta_cliente é obrigatória',
-            },
-            400,
+          return entradaInvalida(
+            'pergunta_cliente é obrigatória',
+            ['data.pergunta_cliente'],
             corsHeaders
           );
         }
@@ -823,7 +838,9 @@ export function createHandler(overrides: Partial<WhatsappIaProativoDependencies>
         );
       }
 
-      return problem(req, 'VALIDATION_ERROR', 'Ação não reconhecida');
+      return problem(req, 'VALIDATION_ERROR', 'Ação não reconhecida', [
+        { path: 'action', message: 'Ação não reconhecida', code: 'invalid_enum_value' },
+      ]);
     } catch (error) {
       log.error('[whatsapp-ia-proativo] Erro:', {
         error_message: mensagemErro(error),

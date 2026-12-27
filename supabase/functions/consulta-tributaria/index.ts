@@ -22,60 +22,14 @@ import {
   vigentes,
   type MatchInfo,
 } from './helpers.ts';
+import { RequestSchema } from './schema.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
 import { problem } from '../_shared/http-errors.ts';
 const log = createLogger('consulta-tributaria');
-
-const UFS = [
-  'AC',
-  'AL',
-  'AP',
-  'AM',
-  'BA',
-  'CE',
-  'DF',
-  'ES',
-  'GO',
-  'MA',
-  'MT',
-  'MS',
-  'MG',
-  'PA',
-  'PB',
-  'PR',
-  'PE',
-  'PI',
-  'RJ',
-  'RN',
-  'RS',
-  'RO',
-  'RR',
-  'SC',
-  'SP',
-  'SE',
-  'TO',
-] as const;
-
-const ufSchema = z.enum(UFS);
-const boolish = z
-  .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
-  .transform((v) => v === true || v === 'true' || v === '1');
-
-const ParamsSchema = z.object({
-  recurso: z.enum(['uf', 'cnae', 'ncm']),
-  uf: ufSchema.optional(),
-  uf_destino: ufSchema.optional(),
-  codigo: z.string().trim().min(1).max(20).optional(),
-  categoria: z.string().trim().min(1).max(60).optional(),
-  municipio: z.coerce.number().int().positive().optional(),
-  monofasico: boolish.optional(),
-  st: boolish.optional(),
-  limite: z.coerce.number().int().min(1).max(200).optional().default(25),
-});
-
-type Params = z.infer<typeof ParamsSchema>;
+type Params = z.infer<typeof RequestSchema>;
 
 function json(
   payload: unknown,
@@ -86,6 +40,18 @@ function json(
     status,
     headers: { ...headers, 'Content-Type': 'application/json' },
   });
+}
+
+/** Regra entre campos que o Zod aceita isolados: 422 canônico com o campo. */
+function parametroInvalido(
+  res: (payload: unknown, status?: number) => Response,
+  path: string,
+  message: string
+): Response {
+  return res(
+    { code: VALIDATION_ERROR_CODE, message, fields: [{ path, message, code: 'custom' }] },
+    422
+  );
 }
 
 // Funções puras de normalização/vigência/fallback vivem em `helpers.ts`
@@ -99,7 +65,7 @@ async function consultarUF(
   p: Params,
   res: (payload: unknown, status?: number) => Response
 ) {
-  if (!p.uf) return res({ error: 'Parâmetro "uf" é obrigatório para recurso=uf' }, 400);
+  if (!p.uf) return parametroInvalido(res, 'uf', 'Parâmetro "uf" é obrigatório para recurso=uf');
 
   const [internasRes, interRes, protocolosRes, beneficiosRes, issRes] = await Promise.all([
     db.from('aliquotas_internas_uf').select('*').eq('uf', p.uf),
@@ -165,10 +131,11 @@ async function consultarCNAE(
   p: Params,
   res: (payload: unknown, status?: number) => Response
 ) {
-  if (!p.codigo) return res({ error: 'Parâmetro "codigo" é obrigatório para recurso=cnae' }, 400);
+  if (!p.codigo)
+    return parametroInvalido(res, 'codigo', 'Parâmetro "codigo" é obrigatório para recurso=cnae');
 
   const digitos = somenteDigitos(p.codigo);
-  if (digitos.length < 2) return res({ error: 'Código CNAE inválido' }, 400);
+  if (digitos.length < 2) return parametroInvalido(res, 'codigo', 'Código CNAE inválido');
 
   const select =
     'codigo, descricao, atividade, anexo_simples, sujeito_fator_r, vedado_simples, presuncao_irpj, presuncao_csll, rat_padrao, terceiros_padrao';
@@ -305,7 +272,7 @@ async function consultarNCM(
   }
 
   const digitos = somenteDigitos(p.codigo);
-  if (digitos.length < 2) return res({ error: 'Código NCM inválido' }, 400);
+  if (digitos.length < 2) return parametroInvalido(res, 'codigo', 'Código NCM inválido');
 
   // Fallback hierárquico do NCM: 8 → 6 → 4 → 2 dígitos (item → subposição → posição → capítulo).
   let escolhido: NcmRow | null = null;
@@ -395,7 +362,7 @@ Deno.serve(
           Object.assign(raw, body ?? {});
         }
 
-        const parsed = ParamsSchema.safeParse(raw);
+        const parsed = RequestSchema.safeParse(raw);
         if (!parsed.success) {
           return problem(req, 'VALIDATION_ERROR', 'Parâmetros inválidos', parsed.error);
         }

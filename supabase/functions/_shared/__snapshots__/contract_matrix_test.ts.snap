@@ -1409,6 +1409,306 @@ snapshot[`E-165 convidar-usuario: matriz de contrato no handler real 12`] = `
 }
 `;
 
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 1`] = `
+{
+  caso: "event ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_literal",
+        message: 'Invalid literal value, expected "credito.solicitado"',
+        path: "event",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 2`] = `
+{
+  caso: "event com tipo number",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_literal",
+        message: 'Invalid literal value, expected "credito.solicitado"',
+        path: "event",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 3`] = `
+{
+  caso: 'event = ""',
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_literal",
+        message: 'Invalid literal value, expected "credito.solicitado"',
+        path: "event",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 4`] = `
+{
+  caso: 'event = "   "',
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_literal",
+        message: 'Invalid literal value, expected "credito.solicitado"',
+        path: "event",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 5`] = `
+{
+  caso: "correlation_key ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Required",
+        path: "correlation_key",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 6`] = `
+{
+  caso: "correlation_key com tipo number",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Expected string, received number",
+        path: "correlation_key",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 7`] = `
+{
+  caso: 'correlation_key = ""',
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "too_small",
+        message: "String must contain at least 1 character(s)",
+        path: "correlation_key",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 8`] = `
+{
+  caso: "payload ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Required",
+        path: "payload",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 9`] = `
+{
+  caso: "payload com tipo number",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Expected object, received number",
+        path: "payload",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 10`] = `
+{
+  caso: "payload.pedido_id ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Required",
+        path: "payload.pedido_id",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 11`] = `
+{
+  caso: "payload.cliente ausente",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "invalid_type",
+        message: "Required",
+        path: "payload.cliente",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 12`] = `
+{
+  caso: "chave extra (.strict)",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_payload",
+    fields: [
+      {
+        code: "unrecognized_keys",
+        message: "Unrecognized key(s) in object: 'campo_extra_e165'",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 13`] = `
+{
+  caso: "JSON truncado",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_json",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON inválido",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 14`] = `
+{
+  caso: "corpo vazio",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_json",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON inválido",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
+snapshot[`E-165 credito-solicitacao: matriz de contrato no handler real 15`] = `
+{
+  caso: "Content-Type form-urlencoded",
+  corpo: {
+    code: "VALIDATION_ERROR",
+    error: "invalid_json",
+    fields: [
+      {
+        code: "invalid_json",
+        message: "JSON inválido",
+        path: "\$",
+      },
+    ],
+    message: "Payload inválido",
+    ok: false,
+  },
+  status: 422,
+}
+`;
+
 snapshot[`E-165 n8n-callback: matriz de contrato no handler real 1`] = `
 {
   caso: "action ausente",
@@ -1421,7 +1721,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 1`] = `
         path: "action",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1439,7 +1739,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 2`] = `
         path: "action",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1457,7 +1757,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 3`] = `
         path: "action",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1475,7 +1775,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 4`] = `
         path: "action",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1493,7 +1793,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 5`] = `
         path: "payload",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1511,7 +1811,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 6`] = `
         path: "payload",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1529,7 +1829,7 @@ snapshot[`E-165 n8n-callback: matriz de contrato no handler real 7`] = `
         path: "payload.empresa_id",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1601,7 +1901,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 1`] =
         path: "event",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1619,7 +1919,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 2`] =
         path: "event",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1637,7 +1937,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 3`] =
         path: "event",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1655,7 +1955,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 4`] =
         path: "event",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1673,7 +1973,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 5`] =
         path: "correlation_key",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1691,7 +1991,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 6`] =
         path: "correlation_key",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1709,7 +2009,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 7`] =
         path: "correlation_key",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1727,7 +2027,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 8`] =
         path: "payload",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1745,7 +2045,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 9`] =
         path: "payload",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1773,7 +2073,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 10`] 
         path: "payload.order_id",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1791,7 +2091,7 @@ snapshot[`E-165 receber-venda-aprovada: matriz de contrato no handler real 11`] 
         path: "\$",
       },
     ],
-    message: "Payload invalido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1863,7 +2163,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 1`] = `
         path: "provider_id",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1881,7 +2181,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 2`] = `
         path: "provider_id",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1899,7 +2199,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 3`] = `
         path: "provider_id",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1917,7 +2217,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 4`] = `
         path: "provider_id",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1935,7 +2235,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 5`] = `
         path: "return_origin",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1953,7 +2253,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 6`] = `
         path: "return_origin",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1971,7 +2271,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 7`] = `
         path: "return_origin",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -1989,7 +2289,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 8`] = `
         path: "\$",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -2007,7 +2307,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 9`] = `
         path: "\$",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }
@@ -2025,7 +2325,7 @@ snapshot[`E-165 sso-logout: matriz de contrato no handler real 10`] = `
         path: "\$",
       },
     ],
-    message: "Payload inv?lido",
+    message: "Payload inválido",
   },
   status: 422,
 }

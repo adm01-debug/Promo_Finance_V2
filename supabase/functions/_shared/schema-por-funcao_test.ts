@@ -1,9 +1,8 @@
 /**
  * E-162: contrato por função em `<fn>/schema.ts`, exportando `RequestSchema`.
  *
- * 1. Catraca: `z.object` inline em `index.ts` só pode sair. `PENDENTES` é a
- *    dívida conhecida; função nova com schema inline reprova, e função que
- *    migrou para `schema.ts` e continua na lista também reprova.
+ * 1. Catraca: `z.object` inline em `index.ts` não existe mais. `PENDENTES` está
+ *    vazia; função nova com schema inline reprova.
  * 2. Fuzz: todo `schema.ts` do disco é carregado e bombardeado pelo
  *    `_shared/fuzzer.ts` — `safeParse` nunca pode lançar, e lixo óbvio
  *    (`null`, string solta, array de 100 itens) nunca pode passar.
@@ -12,72 +11,7 @@ import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.t
 import { Fuzzer } from './fuzzer.ts';
 import type { ZodTypeAny } from './zod.ts';
 
-const PENDENTES_Z_OBJECT_INLINE: readonly string[] = [
-  'aceitar-convite',
-  'analise-fluxo-ia',
-  'api-keys-manage',
-  'comparar-benchmark-setorial',
-  'conciliacao-ia',
-  'consulta-tributaria',
-  'convidar-contador',
-  'copilot-global',
-  'copilot-tributario',
-  'decidir-regime',
-  'detectar-anomalias-financeiras',
-  'digest-silenciamentos-erro',
-  'enviar-bitrix24-tributario',
-  'enviar-convite-organizacao',
-  'enviar-digest-conformidade',
-  'executar-fechamento-tributario',
-  'executar-regua-cobranca',
-  'exportar-sped-contribuicoes',
-  'gerar-acoes-recomendadas',
-  'gerar-alertas',
-  'gerar-dre-tributaria',
-  'gerar-heatmap-tributario',
-  'gerar-pacote-evidencias',
-  'gerar-pdf-tributario',
-  'gerar-relatorio-anual',
-  'gerar-resumo-executivo-semanal',
-  'gerar-snapshots-conformidade',
-  'gerar-sped-ecd',
-  'gerar-sped-ecf',
-  'guardar-xml-nfe-autorizada',
-  'insights-relatorio',
-  'log-sped-bitrix24',
-  'mcp-query',
-  'monitorar-erros-frontend',
-  'n8n-dispatch',
-  'nfe-upload-certificado',
-  'notify-saved-filter',
-  'open-finance',
-  'overlay-rejeicoes-auditoria',
-  'prever-carga-tributaria',
-  'processar-nf-ocr',
-  'processar-solicitacao-lgpd',
-  'projecao-reforma',
-  'relatorio-diario-anomalias',
-  'reprocessar-creditos-ibscbs',
-  'sefaz-dfe-puxar',
-  'sefaz-manifestar',
-  'send-device-alert',
-  'send-push-notification',
-  'sincronizar-anomalia-bitrix24',
-  'sso-generate-metadata',
-  'sso-initiate',
-  'sso-test-login',
-  'sso-validate-config',
-  'sync-aliquota-referencia',
-  'sync-catalogo-cclasstrib',
-  'sync-catalogo-ncm-nbs',
-  'sync-fundamentacao-legal',
-  'sync-profile-to-bitrix',
-  'validate-ip-geo',
-  'verificar-conformidade-fiscal',
-  'webhook-replay',
-  'webhook-simulator',
-  'whatsapp-ai-analyzer',
-];
+const PENDENTES_Z_OBJECT_INLINE: readonly string[] = [];
 
 const RAIZ = new URL('../', import.meta.url);
 
@@ -144,5 +78,5 @@ Deno.test('E-162: fuzz cobre o RequestSchema de todo <fn>/schema.ts', async () =
     }
     cobertos++;
   }
-  assert(cobertos >= 15, `esperava 15+ schema.ts, achei ${cobertos}`);
+  assert(cobertos >= 108, `esperava 108+ schema.ts, achei ${cobertos}`);
 });

@@ -4,7 +4,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { respostaPreflight, jsonComCors } from '../_shared/cors.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
-import { z } from '../_shared/zod.ts';
+import { RequestSchema } from './schema.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 
@@ -100,16 +100,6 @@ export function respostaSemApuracao(ano: number, empresaId: string) {
   );
 }
 
-const ReqBodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  ano: z
-    .number()
-    .int()
-    .min(2000)
-    .max(2100)
-    .default(() => new Date().getFullYear()),
-});
-
 Deno.serve(
   withEdgeObservability('gerar-heatmap-tributario', async (req) => {
     if (req.method === 'OPTIONS') return respostaPreflight(req);
@@ -121,7 +111,7 @@ Deno.serve(
     if (!guard.ok) return guard.resposta;
 
     try {
-      const parsed = ReqBodySchema.safeParse(await req.json().catch(() => null));
+      const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'empresa_id ou ano inválido', parsed.error);
       const { empresa_id: empresaId, ano } = parsed.data;

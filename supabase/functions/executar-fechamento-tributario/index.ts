@@ -5,23 +5,18 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { exigirVinculoEmpresa } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
-
+import { RequestSchema } from './schema.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { parseJsonBody } from '../_shared/validation.ts';
 
 // Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
 const RESEND_TIMEOUT_MS = 10000;
-const _FechamentoSchema = z.object({
-  empresa_id: z.string().uuid(),
-  ano: z.number().int().min(2000).max(2100),
-  mes: z.number().int().min(1).max(12),
-});
 
 interface CheckResult {
   id: string;
@@ -74,13 +69,12 @@ Deno.serve(
       }
       const isAdmin = (roles ?? []).some((r) => r.role === 'admin');
 
-      const _raw = await req.json();
-      const _v = await validateContract(_FechamentoSchema, _raw, req);
+      const corpo = await parseJsonBody(req, 'executar-fechamento-tributario');
+      if (!corpo.success) return corpo.response;
+      const _raw = corpo.data;
+      const _v = await validateContract(RequestSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data as unknown as ReqBody;
-      if (!body.empresa_id || !body.ano || !body.mes) {
-        return problem(req, 'VALIDATION_ERROR', 'invalid_payload');
-      }
 
       // O RBAC acima é global (user_roles não tem empresa_id): ser "financeiro"
       // não diz em qual empresa. Sem este vínculo, o body.empresa_id permitiria

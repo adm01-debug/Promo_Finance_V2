@@ -8,7 +8,6 @@ import {
   type DadosMensagem,
   type TemplateCobranca,
 } from './domain.ts';
-import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -16,11 +15,9 @@ import { contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
+import { RequestSchema } from './schema.ts';
 
 const log = createLogger('executar-regua-cobranca');
-
-const BodySchema = z.object({ dry_run: z.boolean().default(false) });
-
 /**
  * Janela de leitura das contas e teto por execução (etapa 173). A carteira
  * cresce e o request tem tempo limitado: processar em páginas com um teto
@@ -68,7 +65,7 @@ export const handler = withEdgeObservability('executar-regua-cobranca', async (r
       return res({ error: 'Não autorizado' }, 401);
 
     try {
-      const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
+      const parsed = RequestSchema.safeParse(await req.json().catch(() => ({})));
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
       const dryRun = parsed.data.dry_run;

@@ -4,8 +4,11 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { exigirChamadaInterna, type ChamadaInterna } from '../_shared/auth-guard.ts';
 import { createErrorResponse, validatePayload } from '../_shared/validation.ts';
-import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import {
+  VALIDATION_ERROR_CODE,
+  createValidationErrorResponse,
+} from '../_shared/contract-response.ts';
+import { z } from '../_shared/zod.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { withTimeout } from '../_shared/resilience.ts';
@@ -82,7 +85,11 @@ export function createHandler(deps: HandlerDeps) {
     const alert = extractAlert(parsed.data as AlertBody);
 
     if (!alert?.severity) {
-      return res({ error: 'payload inválido' }, 400);
+      return withCors(
+        createValidationErrorResponse([
+          { path: 'severity', message: 'Obrigatório', code: 'invalid_type' },
+        ])
+      );
     }
 
     if (alert.severity !== 'critical' && alert.severity !== 'warning') {

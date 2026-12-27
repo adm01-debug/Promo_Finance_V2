@@ -3,6 +3,7 @@ import { type ClaimMapping, evaluateClaims, type RoleMapping } from './pipeline.
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { RequestSchema } from './schema.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const ANON = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -23,19 +24,8 @@ Deno.serve(
 
     try {
       const raw = await req.json().catch(() => ({}));
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload } = await import('../_shared/validation.ts');
-      const Schema = z
-        .object({
-          mock_claims: z.record(z.any()),
-          claim_mapping: z.record(z.any()).optional(),
-          role_mappings: z.array(z.any()).optional(),
-          default_role: z.string().optional(),
-          allowed_domains: z.array(z.string()).optional(),
-          provider_id: z.string().uuid().optional(),
-        })
-        .passthrough();
-      const parsed = validatePayload(Schema, raw, 'sso-test-login', req);
+      const parsed = validatePayload(RequestSchema, raw, 'sso-test-login', req);
       if (!parsed.success) return parsed.response;
       const payload = parsed.data as {
         mock_claims: Record<string, unknown>;

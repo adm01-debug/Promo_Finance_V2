@@ -8,6 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Edit, DollarSign } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
 import { supabase } from '@/integrations/supabase/client';
+import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 import { useAuth } from '@/hooks/useAuth';
 import {
   useClientes,
@@ -34,6 +35,7 @@ import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
+import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -139,6 +141,8 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   // já remove sentinela + marcadores em sequência antes de confirmar.
   const requestClose = (next: boolean) => {
     if (!next) {
+      // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
+      if (!isEditing) abandonarTarefa('conta_receber_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -250,6 +254,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
+      concluirTarefa('conta_receber_nova');
       rascunho.limpar();
       form.reset();
       onOpenChange(false);
@@ -360,6 +365,13 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
         });
       }
     },
+  });
+
+  // N-157: funil de criacao (abriu -> salvou | abandonou).
+  useFunilFormulario('conta_receber_nova', {
+    aberto: open,
+    editando: isEditing,
+    concluida: createMutation.isSuccess,
   });
 
   const onSubmit = (data: ContaReceberFormData) => {

@@ -82,7 +82,8 @@ serve(
           return problem(
             req,
             'VALIDATION_ERROR',
-            'relatorio_id obrigatório para chamadas de usuário'
+            'relatorio_id obrigatório para chamadas de usuário',
+            [{ path: 'relatorio_id', message: 'Obrigatório', code: 'custom' }]
           );
         }
 

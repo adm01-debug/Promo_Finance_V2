@@ -1,12 +1,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { ConcurrencyLimiter } from '../_shared/concurrency-limiter.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersComSegredoPara, exigirPapel } from '../_shared/auth-guard.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { resolveSecret } from '../_shared/webhook-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
 // crypto.getRandomValues no lugar de Math.random: os valores vão para
 // payloads simulados de webhook — rand criptográfico evita o alerta de PRNG
@@ -16,14 +16,6 @@ const aleatorio = (max: number): number => {
   crypto.getRandomValues(buf);
   return (buf[0] / 0x100000000) * max;
 };
-
-const _WebhookSimSchema = z.object({
-  run_id: z.string().uuid(),
-  target_function: z.string().min(1),
-  scenarios_count: z.number().int().positive().max(1000).optional(),
-  mode: z.string().optional(),
-});
-
 Deno.serve(
   withEdgeObservability('webhook-simulator', async (req) => {
     if (req.method === 'OPTIONS') {
@@ -40,7 +32,7 @@ Deno.serve(
 
     try {
       const _raw = await req.json().catch(() => null);
-      const _v = await validateContract(_WebhookSimSchema, _raw, req);
+      const _v = await validateContract(RequestSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data;
       const { run_id, target_function, scenarios_count = 10, mode = 'normal' } = body;
