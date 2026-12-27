@@ -8,12 +8,15 @@
 -- As regras que decidem o que é duplicado não mudam. Só a conta sem fornecedor cadastrado
 -- passa a receber a mesma explicação, em vez do nome do índice.
 
-CREATE OR REPLACE FUNCTION private.descreve_conta_pagar(p_conta_pagar_id uuid)
+-- Só descreve conta da empresa do lançamento, e só para quem acessa essa empresa. Quem decide é
+-- esta função, porque a recusa acontece antes da regra de acesso da tabela.
+CREATE OR REPLACE FUNCTION private.descreve_conta_pagar(p_conta_pagar_id uuid, p_empresa_id uuid)
 RETURNS text
 LANGUAGE sql
 STABLE SECURITY DEFINER
 SET search_path TO ''
 AS $function$
+  SELECT COALESCE((
   SELECT format('Já existe a conta "%s"%s, de R$ %s, com vencimento em %s (%s).',
            c.descricao,
            CASE WHEN COALESCE(c.numero_documento, '') <> '' THEN ', documento ' || c.numero_documento ELSE '' END,
@@ -22,8 +25,11 @@ AS $function$
            CASE WHEN c.deleted_at IS NOT NULL THEN 'na lixeira' ELSE c.status END)
     FROM public.contas_pagar c
    WHERE c.id = p_conta_pagar_id
+     AND c.empresa_id = p_empresa_id
+     AND (auth.uid() IS NULL OR public.empresa_acessivel(c.empresa_id))
+  ), 'Já existe uma conta com estes dados.')
 $function$;
-REVOKE ALL ON FUNCTION private.descreve_conta_pagar(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION private.descreve_conta_pagar(uuid, uuid) FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.validar_duplicidade_financeira()
  RETURNS trigger
@@ -44,7 +50,7 @@ BEGIN
           AND id != COALESCE(NEW.id, '00000000-0000-0000-0000-000000000000'::uuid)
         LIMIT 1;
         IF v_conflito_id IS NOT NULL THEN
-            v_motivo := 'Este lançamento já foi enviado antes. ' || private.descreve_conta_pagar(v_conflito_id);
+            v_motivo := 'Este lançamento já foi enviado antes. ' || private.descreve_conta_pagar(v_conflito_id, NEW.empresa_id);
             PERFORM public.registrar_bloqueio_duplicidade_regra_remoto(
                 NEW.empresa_id, to_jsonb(NEW), v_motivo,
                 jsonb_build_object('conta_existente_id', v_conflito_id, 'origem', 'reenvio'),
@@ -63,7 +69,7 @@ BEGIN
       AND status != 'cancelado'
     LIMIT 1;
     IF v_conflito_id IS NOT NULL THEN
-        v_motivo := 'Mesmo fornecedor, valor e documento no mês. ' || private.descreve_conta_pagar(v_conflito_id);
+        v_motivo := 'Mesmo fornecedor, valor e documento no mês. ' || private.descreve_conta_pagar(v_conflito_id, NEW.empresa_id);
         PERFORM public.registrar_bloqueio_duplicidade_regra_remoto(
             NEW.empresa_id, to_jsonb(NEW), v_motivo,
             jsonb_build_object('conta_existente_id', v_conflito_id, 'origem', 'mes'),
@@ -92,7 +98,7 @@ BEGIN
                 v_motivo := format('Regra de duplicidade acionada (campos: %s; janela: %s). ',
                     array_to_string(v_regra.o_campos, ', '),
                     COALESCE(v_regra.o_tempo_minutos::text || ' min', 'sem limite'))
-                    || private.descreve_conta_pagar(v_regra.o_conflito_id);
+                    || private.descreve_conta_pagar(v_regra.o_conflito_id, NEW.empresa_id);
                 PERFORM public.registrar_bloqueio_duplicidade_regra_remoto(
                     NEW.empresa_id, v_novo, v_motivo,
                     jsonb_build_object('conta_existente_id', v_regra.o_conflito_id,
@@ -152,7 +158,7 @@ BEGIN
   END IF;
 
   RAISE sqlstate '23505' USING
-    message = 'DUPLICIDADE_DETECTADA: ' || private.descreve_conta_pagar(v_copia.id),
+    message = 'DUPLICIDADE_DETECTADA: ' || private.descreve_conta_pagar(v_copia.id, NEW.empresa_id),
     detail = format('Conta a pagar duplicada; já existe a conta %s.', v_copia.id),
     schema = 'public',
     table = 'contas_pagar',
