@@ -110,7 +110,6 @@ export function EscolherFornecedorDialog({
         </DialogHeader>
 
         <Input
-          autoFocus
           aria-label="Nome ou CNPJ do fornecedor"
           placeholder="Nome ou CNPJ"
           value={termo}

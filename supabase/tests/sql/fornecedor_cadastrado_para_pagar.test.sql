@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(60);
+SELECT plan(83);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -93,12 +93,20 @@ BEGIN
   IF r <> 'ok 1' THEN RETURN to_jsonb(r); END IF;
   SELECT _v.j INTO j FROM _v; RETURN j;
 END $$;
-\set recusa '''Pagamento acima da alçada exige aprovação'''
+-- Pedido, aprovação do analista e pagamento, na ordem da tela.
+CREATE FUNCTION pg_temp.fluxo(p_nome text, p_quem text DEFAULT 'analista') RETURNS text LANGUAGE plpgsql AS $$
+DECLARE r text; BEGIN
+  PERFORM pg_temp.pede(p_nome); r := pg_temp.aprova(p_quem, p_nome);
+  RETURN CASE WHEN r = 'ok 1' THEN pg_temp.paga(p_nome) ELSE r END;
+END $$;
+\set recusa '''Pagamento a fornecedor exige aprovação na alçada'''
+\set acima '''Pagamento acima da alçada exige aprovação'''
 
 -- 1. Dividir o pagamento em contas sem cadastro não escapa da alçada ------------------------------
 SELECT pg_temp.conta('a1', 4900, 'Gráfica São José Ltda', NULL, '2031-01-10');
 SELECT pg_temp.conta('a2', 4900, 'GRAFICA SAO JOSE', NULL, '2031-01-11');
-SELECT is(pg_temp.paga('a1'), 'ok 1', 'a primeira, de R$ 4.900, é paga');
+SELECT is(pg_temp.paga('a1'), :recusa, 'fornecedor digitado de R$ 4.900 pede aprovação, como o cadastrado');
+SELECT is(pg_temp.fluxo('a1'), 'ok 1', 'aprovada pelo analista, é paga');
 SELECT is(pg_temp.paga('a2'), :recusa, 'a segunda soma com ela, pelo nome digitado');
 SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('a2'))) - 'limite_analista',
           '{"exige": true, "liberada": false, "valor_na_alcada": 9800, "cadastro": "avisar"}'::jsonb, 'a tela recebe o motivo');
@@ -109,30 +117,46 @@ SELECT is(pg_temp.paga('a2'), 'ok 1', 'e a conta é paga');
 
 SELECT pg_temp.conta('b1', 3000, 'Nome Um', '12.345.678/0001-95', '2031-01-12');
 SELECT pg_temp.conta('b2', 3000, 'Nome Dois', '12345678000195', '2031-01-13');
-SELECT is(pg_temp.paga('b1'), 'ok 1', 'documento digitado, primeira conta');
-SELECT is(pg_temp.paga('b2'), :recusa, 'mesmo documento com outro nome também soma');
+SELECT is(pg_temp.fluxo('b1'), 'ok 1', 'documento digitado, primeira conta');
+SELECT is(pg_temp.fluxo('b2'), 'alcada_insuficiente', 'mesmo documento com outro nome também soma');
 SELECT pg_temp.conta('l1', 3000, 'Letra Um', '12.ABC.345/01DE-35', '2031-01-13');
 SELECT pg_temp.conta('l2', 3000, 'Letra Dois', '12abc34501de35', '2031-01-13');
 SELECT pg_temp.conta('l3', 3000, 'Letra Tres', '12XYZ34501DE35', '2031-01-13');
-SELECT is(pg_temp.paga('l1'), :recusa, 'CNPJ com letras soma do mesmo jeito');
-SELECT is(pg_temp.paga('l3'), 'ok 1', 'e não se confunde com outro de mesmos números');
+SELECT is(pg_temp.fluxo('l1'), 'alcada_insuficiente', 'CNPJ com letras soma do mesmo jeito');
+SELECT is(pg_temp.fluxo('l3'), 'ok 1', 'e não se confunde com outro de mesmos números');
 SELECT pg_temp.conta('c1', 3000, 'Tintas Boa Vista', NULL, '2031-01-14');
 SELECT pg_temp.conta('c2', 3000, NULL, NULL, '2031-01-14', NULL, forn) FROM _fx;
-SELECT is(pg_temp.paga('c1'), :recusa, 'digitada soma com a do fornecedor cadastrado de mesmo nome');
+SELECT is(pg_temp.fluxo('c1'), 'alcada_insuficiente', 'digitada soma com a do fornecedor cadastrado de mesmo nome');
 SELECT pg_temp.pede('c2');
 SELECT is(pg_temp.aprova('analista', 'c2'), 'alcada_insuficiente', 'e a do cadastrado soma com a digitada');
 SELECT pg_temp.conta('d1', 3000, 'Oficina Norte', NULL, '2031-01-15');
 SELECT pg_temp.conta('d2', 3000, 'Oficina Sul', NULL, '2031-01-15');
-SELECT is(pg_temp.paga('d1'), 'ok 1', 'nomes diferentes não somam');
-SELECT is(pg_temp.paga('d2'), 'ok 1', 'cada um na sua');
+SELECT is(pg_temp.fluxo('d1'), 'ok 1', 'nomes diferentes não somam');
+SELECT is(pg_temp.fluxo('d2'), 'ok 1', 'cada um na sua');
 SELECT pg_temp.conta('n1', 3000, NULL, NULL, '2031-01-16');
 SELECT pg_temp.conta('n2', 3000, NULL, NULL, '2031-01-16');
-SELECT is(pg_temp.paga('n1'), :recusa, 'contas sem nome nem documento somam entre si');
+SELECT is(pg_temp.fluxo('n1'), 'alcada_insuficiente', 'contas sem nome nem documento somam entre si');
 SELECT pg_temp.conta('g1', 8000, 'Locadora Oeste', NULL, '2031-01-17');
 SELECT pg_temp.pede('g1');
 SELECT is(pg_temp.aprova('analista', 'g1'), 'alcada_insuficiente', 'R$ 8.000 sem cadastro: o analista não aprova');
 SELECT is(pg_temp.aprova('diretora', 'g1'), 'ok 1', 'a diretora aprova');
 SELECT is(pg_temp.paga('g1', 'servico'), 'ok 1', 'e a chave de serviço segue a mesma regra');
+
+-- O mesmo fornecedor escrito de outro jeito. Cada par vence em um dia só dele.
+CREATE TEMP TABLE _pares (n int, a text, da text, b text, db text, soma boolean, o_que text);
+INSERT INTO _pares VALUES
+  (1, 'BoaVista Papéis', NULL, 'Boa Vista Papéis Ltda', NULL, true, 'nome junto e separado'),
+  (2, 'J.B. Silva', NULL, 'JB Silva ME', NULL, true, 'sigla com e sem ponto'),
+  (3, 'Gráfica Açaí', NULL, 'Gra' || U&'\0301' || 'fica Ac' || U&'\0327' || 'ai' || U&'\0301', NULL, true, 'acento solto da letra, colado de PDF'),
+  (4, 'Zero Um', '01.222.333/0001-81', 'Zero Dois', '1222333000181', true, 'CNPJ sem o zero da frente'),
+  (5, 'Tintas Boa Vista', NULL, 'Outro Nome Qualquer', '33.000.167/0001-01', true, 'um com o nome, outro com o CNPJ do mesmo cadastro'),
+  (6, 'Outro Nome Aqui', '33000167000101', 'Apelido das Tintas', NULL, true, 'um com o CNPJ, outro com o nome fantasia do cadastro'),
+  (7, 'Matriz Azul', '11.222.333/0001-81', 'Filial Verde', '11.222.333/0002-62', false, 'CNPJ de filial é outro recebedor'),
+  (8, 'Ana Lima', NULL, 'Ana Lins', NULL, false, 'nomes parecidos não se misturam');
+UPDATE public.fornecedores SET nome_fantasia = 'Apelido das Tintas' WHERE id = (SELECT forn FROM _fx);
+SELECT pg_temp.conta('pa' || n, 3000, a, da, '2031-05-01'::date + n), pg_temp.conta('pb' || n, 3000, b, db, '2031-05-01'::date + n) FROM _pares;
+SELECT is((pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('pb' || n))) ->> 'valor_na_alcada')::numeric,
+          CASE WHEN soma THEN 6000 ELSE 3000 END::numeric, o_que) FROM _pares ORDER BY n;
 
 -- 2. Quem recebe não troca depois da aprovação nem do pagamento --------------------------------------
 SELECT pg_temp.conta('h1', 7000, 'Marcenaria Leste', NULL, '2031-01-18');
@@ -172,14 +196,36 @@ SELECT pg_temp.conta('t2', 3000, 'Receita Federal', NULL, '2031-02-02', imposto)
 SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('t1'))) ->> 'cadastro', 'isento', 'tributo não pede cadastro');
 SELECT is(pg_temp.paga('t1'), 'ok 1', 'e é pago');
 SELECT is((SELECT situacao FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('t1')), 'isento', 'registrado como dispensado');
-SELECT is(pg_temp.paga('t2'), :recusa, 'dispensa do cadastro não dispensa a soma do dia nem a alçada');
+SELECT is(pg_temp.paga('t2'), :acima, 'dispensa do cadastro não dispensa a soma do dia nem a alçada');
 SELECT is(pg_temp.api('lanca', 'DELETE FROM public.pagamentos_sem_cadastro'), 'permission denied for table pagamentos_sem_cadastro', 'o registro de pagamentos não se apaga');
 SELECT is(pg_temp.api('estranho', 'SELECT 1 FROM public.pagamentos_sem_cadastro'), 'ok 0', 'outra empresa não vê');
+
+-- Trocar a categoria depois de lançar não é caminho para pagar sem aprovação.
+SELECT pg_temp.conta('v1', 900, 'Limpadora Sol', NULL, '2031-02-10', servico) FROM _fx;
+SELECT is(pg_temp.muda('lanca', 'v1', format('categoria_id = %L, status = ''pago'', valor_pago = valor', imposto)),
+          'A categoria muda antes do pagamento, com nova aprovação', 'trocar a categoria e pagar junto é recusado') FROM _fx;
+SELECT pg_temp.pede('v1');
+SELECT pg_temp.aprova('analista', 'v1');
+SELECT is(pg_temp.muda('lanca', 'v1', format('categoria_id = %L', imposto)), 'ok 1', 'trocar antes de pagar é permitido') FROM _fx;
+SELECT is((SELECT motivo_rejeicao FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('v1')), 'A categoria da conta mudou depois do pedido de aprovação: peça nova aprovação.', 'a aprovação anterior cai, com o motivo');
+SELECT is(pg_temp.paga('v1'), :recusa, 'e a conta não é paga sem outra');
+SELECT is(pg_temp.muda('lanca', 'v1', format('categoria_id = %L', servico)) || pg_temp.muda('lanca', 'v1', format('categoria_id = %L', imposto)) || pg_temp.paga('v1'), 'ok 1ok 1' || :recusa, 'ir e voltar também não livra') FROM _fx;
+SELECT is(pg_temp.fluxo('v1'), 'ok 1', 'com nova aprovação, paga');
+SELECT pg_temp.conta('v2', 900, 'Limpadora Lua', NULL, '2031-02-11', servico) FROM _fx;
+SELECT pg_temp.pede('v2');
+SELECT pg_temp.aprova('analista', 'v2');
+SELECT is(pg_temp.muda('lanca', 'v2', 'categoria_id = NULL') || pg_temp.paga('v2'), 'ok 1ok 1', 'troca entre categorias comuns mantém a aprovação');
+SELECT is(pg_temp.api('lanca', format('UPDATE public.categorias SET nome = ''Fornecedores'' WHERE id = %L', imposto)), 'Só o administrador muda categoria dispensada de fornecedor', 'financeiro não renomeia categoria dispensada') FROM _fx;
+SELECT is(pg_temp.api('servico', format('UPDATE public.categorias SET nome = ''Fornecedores'' WHERE id = %L', imposto)), 'Só o administrador muda categoria dispensada de fornecedor', 'nem a chave de serviço') FROM _fx;
+SELECT is(pg_temp.api('lanca', format('UPDATE public.categorias SET nome = ''_t Serviços gerais'' WHERE id = %L', servico)), 'ok 1', 'categoria comum ele renomeia') FROM _fx;
+SELECT is(pg_temp.api('adm', format('UPDATE public.categorias SET nome = ''_t Impostos e taxas'' WHERE id = %L', imposto)), 'ok 1', 'e o administrador, qualquer uma') FROM _fx;
 
 -- 5. Bloqueio: nasce desligado -----------------------------------------------------------------------------------
 SELECT pg_temp.conta('k1', 100, 'Papelaria Central', NULL, '2031-03-01', servico) FROM _fx;
 SELECT is(pg_temp.regra('adm', 'bloqueio', true, NULL), 'ok 1', 'administrador liga o bloqueio');
-SELECT is(pg_temp.paga('k1'), 'Pagamento exige fornecedor cadastrado', 'sem cadastro não paga');
+SELECT pg_temp.pede('k1');
+SELECT pg_temp.aprova('analista', 'k1');
+SELECT is(pg_temp.paga('k1'), 'Pagamento exige fornecedor cadastrado', 'aprovada, mas sem cadastro, não paga');
 SELECT is(pg_temp.paga('k1', 'servico'), 'Pagamento exige fornecedor cadastrado', 'nem pela chave de serviço');
 SELECT pg_temp.conta('t3', 50, 'Prefeitura', NULL, '2031-03-02', imposto) FROM _fx;
 SELECT is(pg_temp.paga('t3'), 'ok 1', 'categoria dispensada segue pagando');
@@ -204,6 +250,14 @@ SELECT is((SELECT f.singu_empresa_id FROM public.fornecedores f, _fx WHERE f.id 
 SELECT is(pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, %L)', empresa, singu_b)),
           pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, %L)', empresa, singu_b)), 'escolher de novo devolve o mesmo') FROM _fx;
 SELECT is((SELECT count(*)::int FROM public.fornecedores f, _fx WHERE f.singu_empresa_id = singu_b), 1, 'uma referência só');
+
+INSERT INTO public.espelho_empresas (empresa_id, source_id, papel, nome, cnpj_cpf) SELECT outra, u, 'fornecedor', n, d
+  FROM _fx, (VALUES ('00000000-0000-4000-8000-00000000e001'::uuid, 'Fábrica Nova', '44.555.666/0001-81'), ('00000000-0000-4000-8000-00000000e002', 'Fábrica Nova (repetida)', '44555666000181')) v(u, n, d);
+INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id, ativo, deleted_at)
+SELECT '00000000-0000-4000-8000-00000000f001', 'Fábrica Nova antiga', '44555666000181', empresa, false, now() FROM _fx;
+SELECT is(pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, ''00000000-0000-4000-8000-00000000e001'')', empresa)), '"00000000-0000-4000-8000-00000000f001"'::jsonb, 'cadastro igual na lixeira é o que volta') FROM _fx;
+SELECT is((SELECT deleted_at IS NULL AND ativo AND singu_empresa_id = '00000000-0000-4000-8000-00000000e001' FROM public.fornecedores WHERE id = '00000000-0000-4000-8000-00000000f001'), true, 'em uso, ativo e ligado ao Singu');
+SELECT is(pg_temp.valor('lanca', format('public.usar_fornecedor_do_singu(%L, ''00000000-0000-4000-8000-00000000e002'')', empresa)), '"00000000-0000-4000-8000-00000000f001"'::jsonb, 'empresa repetida no Singu, mesmo CNPJ: o mesmo fornecedor') FROM _fx;
 
 SELECT * FROM finish();
 ROLLBACK;
