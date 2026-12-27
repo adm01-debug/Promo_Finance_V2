@@ -1260,7 +1260,7 @@
    "nome": "convidar-contador",
    "entrada": "supabase/functions/convidar-contador/index.ts",
    "arquivos": 2,
-   "linhas": 277,
+   "linhas": 283,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1269,7 +1269,9 @@
     "convites_contador",
     "user_empresas"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "has_any_role"
+   ],
    "env": [],
    "buckets": [],
    "chama_edges": [],
@@ -1282,6 +1284,7 @@
     "contract-response.ts",
     "correlation.ts",
     "cors.ts",
+    "digest.ts",
     "edge-observability.ts",
     "handler-deps.ts",
     "http-errors.ts",
@@ -1515,8 +1518,8 @@
   {
    "nome": "decidir-regime",
    "entrada": "supabase/functions/decidir-regime/index.ts",
-   "arquivos": 2,
-   "linhas": 395,
+   "arquivos": 3,
+   "linhas": 424,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2614,7 +2617,7 @@
    "nome": "gerar-pdf-tributario",
    "entrada": "supabase/functions/gerar-pdf-tributario/index.ts",
    "arquivos": 3,
-   "linhas": 517,
+   "linhas": 532,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `beea246596` · branch `main` · 2026-12-27 14:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6406240f15` · branch `main` · 2026-12-27 15:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2540,7 +2540,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **RequestSchema** (`supabase/functions/gerar-pdf-tributario/schema.ts`, z.object):
   ```ts
-  { empresaId: z.string().uuid(), anoReferencia: z.number().int().min(2020).max(2100), mesReferencia: z.number().int().min(1).max(12), }
+  { empresaId: z.string().uuid(), anoReferencia: z.number().int().min(2020).max(2100), mesReferencia: z.number().int().min(1).max(12), // Repassados ao decidir-regime; opcionais para o front que ainda não os envia. regimeAtual: z.enum(['simples_nacional', 'lucro_presumido', 'lucro_real']).optional().nullable(), parametrosOverride: z.record(z.any()).optional().nullable(), }
   ```
 - **RequestSchema** (`supabase/functions/gerar-relatorio-anual/schema.ts`, z.object):
   ```ts
@@ -6244,7 +6244,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
-| … +1044 linhas — lista completa em `context.json` | |
+| … +1047 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6332,7 +6332,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
 | `financeiro` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
 
-## K. Testes como especificação (8028 testes em 838 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8048 testes em 841 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6636,7 +6636,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/simular-presumido.test.ts` | 9 | simularPresumido · retorna inelegível quando faturamento > R$ 78mi · aplica presunção 8% comércio para empresa puramente comercial · aplica presunção 32% serviços … |
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
 | `src/routes/__tests__/layoutRoutes.test.tsx` | 9 | LayoutProtegido (E-066) · rota fria mostra o esqueleto dentro do shell, nao o PageLoading de tela cheia · navegar entre rotas (inclusive fria) nao remonta o layout · defeito em uma tela preserva o menu e some ao trocar de rota … |
-| … +538 linhas — lista completa em `context.json` | | |
+| … +541 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7260,4 +7260,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
 | Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
-| … +929 linhas — lista completa em `context.json` | |
+| … +931 linhas — lista completa em `context.json` | |

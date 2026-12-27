@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "beea246596d3c7eabec879292b4630c28f39e851",
+  "commit": "6406240f15c5bae7850926a806e1e55a15d77dea",
   "branch": "main",
-  "data_commit": "2026-12-27T11:12:41-03:00",
+  "data_commit": "2026-12-27T14:55:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6406240",
+    "data": "2026-12-27",
+    "assunto": "fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)"
+   },
+   {
+    "sha": "7e22395",
+    "data": "2026-12-27",
+    "assunto": "fix: avisos e valor anual na recomendação tributária; alertas do PDF sem sobreposição (#1418)"
+   },
+   {
+    "sha": "a8ddfb3",
+    "data": "2026-12-27",
+    "assunto": "chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)"
+   },
    {
     "sha": "beea246",
     "data": "2026-12-27",
@@ -116,32 +131,17 @@
     "sha": "0a5f575",
     "data": "2026-12-26",
     "assunto": "fix: isenta acesso_auditoria do expurgo e destrava o Gate #35 (#1411)"
-   },
-   {
-    "sha": "a2affa4",
-    "data": "2026-12-26",
-    "assunto": "feat(plano200): Onda 1 - apuracao, SPED, barreira de rota, docs e API fantasma (#1388)"
-   },
-   {
-    "sha": "fa78fe7",
-    "data": "2026-12-26",
-    "assunto": "feat: Financeiro define sinal e modo fiscal de cada pedido (#1409)"
-   },
-   {
-    "sha": "31a5e8f",
-    "data": "2026-12-26",
-    "assunto": "chore(docs): marca E006-E009 como concluídos no plano de 200 etapas (#1410)"
    }
   ],
-  "arquivos_mudados_7d": 962,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 266
+    "pasta": "src/lib/tributario",
+    "mudancas": 265
    },
    {
-    "pasta": "src/lib/tributario",
-    "mudancas": 264
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 265
    },
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 172
+    "mudancas": 178
    },
    {
     "pasta": "src/components/contabilidade",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 144
+    "mudancas": 146
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -210,19 +210,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 10
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 12
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 10
    },
    {
@@ -242,11 +238,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 7
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/decidir-regime/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/processar-nf-ocr/index.ts",
     "mudancas": 7
    },
@@ -266,11 +270,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
    },
    {
     "arquivo": "docs/ci/kpi.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 6
    },
    {
@@ -283,18 +295,6 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-crons.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
    }
   ],
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5491,
-  "arquivos_codigo": 3582,
-  "linhas_codigo": 600715,
+  "arquivos_total": 5495,
+  "arquivos_codigo": 3586,
+  "linhas_codigo": 601230,
   "rotas": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 374,
   "migrations": 1278,
   "cron_jobs": 42,
-  "testes": 1082,
+  "testes": 1085,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 273
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1295,
-   "linhas": 211711
+   "linhas": 211770
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 499,
-   "linhas": 70770
+   "arquivos": 500,
+   "linhas": 70885
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,16 +739,16 @@
    "linhas": 22603
   },
   "src/lib": {
-   "arquivos": 631,
-   "linhas": 87072
+   "arquivos": 632,
+   "linhas": 87126
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 333,
-   "linhas": 54627
+   "arquivos": 334,
+   "linhas": 54798
   },
   "src/routes": {
    "arquivos": 19,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 525,
-   "linhas": 85633
+   "arquivos": 526,
+   "linhas": 85749
   },
   "supabase/tests": {
    "arquivos": 2,

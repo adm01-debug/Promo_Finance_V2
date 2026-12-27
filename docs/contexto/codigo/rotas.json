@@ -10955,6 +10955,7 @@
     "useQueryClient",
     "useReativarEmpresa",
     "useSaldosContas",
+    "useSearchParams",
     "useSpring",
     "useState",
     "useTransferenciasPainel",
@@ -11813,12 +11814,13 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "button",
     "financeiro",
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -12250,6 +12252,7 @@
     "useQueryClient",
     "useReativarEmpresa",
     "useReexecutarSimulacaoRegime",
+    "useSearchParams",
     "useSimulacaoRegimes",
     "useSpring",
     "useState",

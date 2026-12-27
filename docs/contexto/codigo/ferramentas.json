@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3430)",
+   "TypeScript (3434)",
    "SQL (1385)",
    "Markdown (273)",
    "JSON (117)",
@@ -1816,15 +1816,15 @@
     "arquivos": 7
    },
    {
+    "host": "app.test",
+    "arquivos": 6
+   },
+   {
     "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
     "arquivos": 6
    },
    {
     "host": "api.asaas.com",
-    "arquivos": 5
-   },
-   {
-    "host": "app.test",
     "arquivos": 5
    },
    {
@@ -2534,7 +2534,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 47
+    "ocorrencias": 48
    },
    {
     "papel": "status",
@@ -2741,6 +2741,7 @@
    }
   ],
   "rpcs_de_autorizacao": [
+   "has_any_role",
    "has_role",
    "is_country_allowed_for_login",
    "is_country_blocked",

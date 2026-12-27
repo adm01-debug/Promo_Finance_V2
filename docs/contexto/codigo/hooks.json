@@ -8142,7 +8142,7 @@
    "hooks_exportados": [
     "useSimulacaoRegimes"
    ],
-   "linhas": 351,
+   "linhas": 397,
    "dominio": "hooks",
    "tabelas": [
     "faturamento_mensal",
@@ -8168,7 +8168,7 @@
     "src/pages/tributario/SimulacaoRegimes.parts.tsx",
     "src/pages/tributario/SimulacaoRegimes.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSincronizarAnomaliaBitrix.ts",

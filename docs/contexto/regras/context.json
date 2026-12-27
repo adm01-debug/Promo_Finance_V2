@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "beea246596d3c7eabec879292b4630c28f39e851",
+  "sha": "6406240f15c5bae7850926a806e1e55a15d77dea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 14:51 UTC",
-  "files_total": 5524,
-  "code_files": 4968,
-  "code_lines": 712685
+  "generated_at": "2026-12-27 15:40 UTC",
+  "files_total": 5528,
+  "code_files": 4972,
+  "code_lines": 713204
  },
  "version": "1.3.2",
- "facts_hash": "526181ebd1d2ed61",
+ "facts_hash": "3eafbd6859c14289",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,8 +384,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1903,
-   ".tsx": 1526,
+   ".ts": 1905,
+   ".tsx": 1528,
    ".sql": 1385,
    ".mjs": 91,
    ".py": 46,
@@ -91329,7 +91329,7 @@
   {
    "module": "src/components",
    "files": 1295,
-   "lines": 213006,
+   "lines": 213065,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -91627,8 +91627,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 499,
-   "lines": 71269,
+   "files": 500,
+   "lines": 71385,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -92017,8 +92017,8 @@
   },
   {
    "module": "src/lib",
-   "files": 631,
-   "lines": 87703,
+   "files": 632,
+   "lines": 87758,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -92073,7 +92073,7 @@
     "concurrency-limiter.ts: LimitedRunner, ConcurrencyLimiter, createConcurrencyLimiter, runWithConcurrency",
     "confetti-lazy.ts: ConfettiOptions, confetti",
     "correlation-id.ts: newCorrelationId, getCorrelationId, withCorrelationHeader, CORRELATION_HEADER",
-    "csv-importer.ts: CsvKind, FaturamentoRow, FolhaRow, CsvParseResult, parseCsv, downloadCsvTemplate",
+    "csv-importer.ts: CsvKind, FaturamentoRow, FolhaRow, CsvParseResult, HEADER_FATURAMENTO, HEADER_FOLHA",
     "currency.ts: CurrencyCode, CurrencyInfo, formatCurrency, parseCurrency, centsToValue, valueToCents",
     "custom-field-values.ts: CUSTOM_FIELD_TEXT_MAX, CustomFieldResult, opcoesDoCampo, validarValorCampo, validarValoresCampos",
     "db-gates.ts: GateId, Severidade, AchadoGate, GateMeta, GATES, GATE_IDS",
@@ -92228,8 +92228,8 @@
   },
   {
    "module": "src/pages",
-   "files": 333,
-   "lines": 54960,
+   "files": 334,
+   "lines": 55132,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -92612,8 +92612,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 525,
-   "lines": 86158,
+   "files": 526,
+   "lines": 86275,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -98540,6 +98540,9 @@
    "get_table_bloat": [
     "src/pages/admin/AdminBloatMonitor.tsx"
    ],
+   "has_any_role": [
+    "supabase/functions/convidar-contador/index.ts"
+   ],
    "has_role": [
     "src/pages/AdminEdgeHealth.tsx",
     "src/pages/AdminSystemHealth.tsx",
@@ -100538,7 +100541,7 @@
     "file": "supabase/functions/gerar-pdf-tributario/schema.ts",
     "name": "RequestSchema",
     "kind": "object",
-    "body": "{ empresaId: z.string().uuid(), anoReferencia: z.number().int().min(2020).max(2100), mesReferencia: z.number().int().min(1).max(12), }",
+    "body": "{ empresaId: z.string().uuid(), anoReferencia: z.number().int().min(2020).max(2100), mesReferencia: z.number().int().min(1).max(12), // Repassados ao decidir-regime; opcionais para o front que ainda não os envia. regimeAtual: z.enum(['simples_nacional', 'lucro_presumido', 'lucro_real']).optional().nullable(), parametrosOverride: z.record(z.any()).optional().nullable(), }",
     "refines": [],
     "chain": []
    },
@@ -105776,6 +105779,14 @@
     "msg": "Informe valores da folha"
    },
    {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.tsx",
+    "msg": "\n              className="
+   },
+   {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.tsx",
+    "msg": "Não foi possível copiar. Selecione o link e copie manualmente."
+   },
+   {
     "file": "src/components/tributario/pf/ResultadoPf.tsx",
     "msg": ";\nimport { Badge } from "
    },
@@ -107230,6 +107241,10 @@
    {
     "file": "src/hooks/useSessions.ts",
     "msg": "Erro ao encerrar sessões"
+   },
+   {
+    "file": "src/hooks/useSimulacaoRegimes.ts",
+    "msg": "O faturamento e a folha da empresa ainda não foram lidos. A simulação não foi salva."
    },
    {
     "file": "src/hooks/useSimulacaoRegimes.ts",
@@ -112432,6 +112447,10 @@
     "text": "após o prazo legal (base zerada — piso da obrigação é aplicado)."
    },
    {
+    "file": "src/pages/tributario/OnboardingTributario.tsx",
+    "text": "Com as inativas: CNPJ de empresa desativada também não pode ser recriado."
+   },
+   {
     "file": "src/pages/tributario/PfVinculada.tsx",
     "text": "IRRF de 10% no mês acima de R$ 50 mil + IRPFM anual (regra em lib/tributario/pf-vinculada)"
    },
@@ -113426,6 +113445,10 @@
    {
     "file": "supabase/functions/credito-analise/index.ts",
     "text": "Aprovar com limite exige um destino para gravá-lo. Sem CNPJ na análise só"
+   },
+   {
+    "file": "supabase/functions/decidir-regime/anual.ts",
+    "text": "ano. Incompleto: os 12 meses anteriores ao mês de referência, pela mesma regra"
    },
    {
     "file": "supabase/functions/digest-silenciamentos-erro/index.ts",
@@ -162899,6 +162922,14 @@
     "name": "não invalida quando o convite falha"
    },
    {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "name": "com o e-mail não enviado, mostra o link em vez de "
+   },
+   {
+    "file": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    "name": "erro HTTP mostra a mensagem devolvida pela função"
+   },
+   {
     "file": "src/components/tributario/regime-tributario/__tests__/RegimeTributarioSection.test.tsx",
     "name": "RegimeTributarioSection"
    },
@@ -167765,6 +167796,18 @@
    {
     "file": "src/hooks/__tests__/useSessoesConciliacao.test.ts",
     "name": "falha ao abrir a sessão não altera o resultado do lote"
+   },
+   {
+    "file": "src/hooks/__tests__/useSimulacaoRegimes.avisos.test.tsx",
+    "name": "useSimulacaoRegimes — avisos e bloqueio de gravação"
+   },
+   {
+    "file": "src/hooks/__tests__/useSimulacaoRegimes.avisos.test.tsx",
+    "name": "mostra as premissas de exemplo até os parâmetros serem alterados"
+   },
+   {
+    "file": "src/hooks/__tests__/useSimulacaoRegimes.avisos.test.tsx",
+    "name": "falha na leitura do histórico avisa e não deixa salvar"
    },
    {
     "file": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
@@ -177575,6 +177618,34 @@
     "name": "Anexo V (Fator R baixo) inicia com alíquota superior ao Anexo III"
    },
    {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "valor anual do histórico em decidir-regime"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "ano incompleto usa 12 meses, não só os meses do ano de referência"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "em janeiro um mês não vira o ano"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "ano de referência completo continua sendo o próprio ano (relatório anual)"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "menos de 12 meses é proporcionalizado, como no RBT12 do motor"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "sem mês anterior à referência, mantém a soma do que existe"
+   },
+   {
+    "file": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+    "name": "a folha segue a mesma janela"
+   },
+   {
     "file": "src/lib/tributario/__tests__/catalogos-alertas.test.ts",
     "name": "alertas proativos de catálogos fiscais"
    },
@@ -185019,6 +185090,30 @@
     "name": "encontra o verbete pela sigla e a exibe"
    },
    {
+    "file": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+    "name": "OnboardingTributario - empresa do passo 2"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+    "name": "nova busca não mantém a empresa da busca anterior"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+    "name": "CNPJ de empresa desativada não pode ser recriado nem selecionado"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+    "name": "não deixa criar com a lista de empresas em erro"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+    "name": "grava o regime do CNPJá na empresa criada"
+   },
+   {
+    "file": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+    "name": "regime ambíguo do CNPJá não é chutado"
+   },
+   {
     "file": "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx",
     "name": "OperacoesIcmsHistorico"
    },
@@ -186869,6 +186964,14 @@
    {
     "file": "supabase/functions/convidar-contador/index.test.ts",
     "name": "convidar-contador: sem Authorization é 401"
+   },
+   {
+    "file": "supabase/functions/convidar-contador/index.test.ts",
+    "name": "convidar-contador: vale o papel global, não o do vínculo (igual à RLS)"
+   },
+   {
+    "file": "supabase/functions/convidar-contador/index.test.ts",
+    "name": "convidar-contador: papel global sem permissão é 403 mesmo com vínculo admin"
    },
    {
     "file": "supabase/functions/convidar-usuario/index.test.ts",
@@ -269800,23 +269903,32 @@
   },
   "src/components/tributario/onboarding/StepConvidarContador.test.tsx": {
    "path": "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
-   "lines": 58,
+   "lines": 88,
    "is_test": true,
+   "errors": [
+    "Sem permissão para convidar"
+   ],
    "tests": [
     "StepConvidarContador",
     "renderiza a lista de convites ao lado do formulário",
     "invalida a lista de convites depois de convidar",
-    "não invalida quando o convite falha"
+    "não invalida quando o convite falha",
+    "com o e-mail não enviado, mostra o link em vez de ",
+    "erro HTTP mostra a mensagem devolvida pela função"
    ]
   },
   "src/components/tributario/onboarding/StepConvidarContador.tsx": {
    "path": "src/components/tributario/onboarding/StepConvidarContador.tsx",
-   "lines": 141,
+   "lines": 170,
    "exports": [
     "function StepConvidarContador"
    ],
    "invokes": [
     "convidar-contador"
+   ],
+   "errors": [
+    "\n              className=",
+    "Não foi possível copiar. Selecione o link e copie manualmente."
    ],
    "zod": [
     {
@@ -285291,7 +285403,7 @@
   },
   "src/hooks/useSimulacaoRegimes.ts": {
    "path": "src/hooks/useSimulacaoRegimes.ts",
-   "lines": 352,
+   "lines": 398,
    "exports": [
     "interface SimulaoHistoricoItem",
     "interface SimulacaoHistoricoAuditada",
@@ -285327,6 +285439,7 @@
     ]
    },
    "errors": [
+    "O faturamento e a folha da empresa ainda não foram lidos. A simulação não foi salva.",
     "Selecione uma empresa para salvar a simulação.",
     "Simulação salva, mas não foi registrada no histórico detalhado",
     "Snapshot sem parâmetros válidos — não é possível restaurar."
@@ -288960,6 +289073,16 @@
     "falha ao abrir a sessão não altera o resultado do lote"
    ]
   },
+  "src/hooks/__tests__/useSimulacaoRegimes.avisos.test.tsx": {
+   "path": "src/hooks/__tests__/useSimulacaoRegimes.avisos.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "tests": [
+    "useSimulacaoRegimes — avisos e bloqueio de gravação",
+    "mostra as premissas de exemplo até os parâmetros serem alterados",
+    "falha na leitura do histórico avisa e não deixa salvar"
+   ]
+  },
   "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx": {
    "path": "src/hooks/__tests__/useSincronizarPreferenciasRegionais.test.tsx",
    "lines": 56,
@@ -291266,6 +291389,8 @@
     "interface FaturamentoRow",
     "interface FolhaRow",
     "interface CsvParseResult",
+    "const HEADER_FATURAMENTO",
+    "const HEADER_FOLHA",
     "function parseCsv",
     "function downloadCsvTemplate"
    ],
@@ -301949,6 +302074,21 @@
     "identificarFaixa retorna null acima do teto",
     "Anexo I faixa 1 tem alíquota 4% sem PD",
     "Anexo V (Fator R baixo) inicia com alíquota superior ao Anexo III"
+   ]
+  },
+  "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts": {
+   "path": "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "doc": "Valor anual usado pela edge `decidir-regime` (PDF executivo e relatório anual).",
+   "tests": [
+    "valor anual do histórico em decidir-regime",
+    "ano incompleto usa 12 meses, não só os meses do ano de referência",
+    "em janeiro um mês não vira o ano",
+    "ano de referência completo continua sendo o próprio ano (relatório anual)",
+    "menos de 12 meses é proporcionalizado, como no RBT12 do motor",
+    "sem mês anterior à referência, mantém a soma do que existe",
+    "a folha segue a mesma janela"
    ]
   },
   "src/lib/tributario/__tests__/catalogos-alertas.test.ts": {
@@ -312923,7 +313063,7 @@
   },
   "src/pages/tributario/HistoricoFinanceiro.tsx": {
    "path": "src/pages/tributario/HistoricoFinanceiro.tsx",
-   "lines": 77,
+   "lines": 82,
    "exports": [
     "function HistoricoFinanceiro"
    ],
@@ -313222,16 +313362,17 @@
   },
   "src/pages/tributario/OnboardingTributario.helpers.ts": {
    "path": "src/pages/tributario/OnboardingTributario.helpers.ts",
-   "lines": 32,
+   "lines": 42,
    "exports": [
     "function regimeLabel",
+    "function regimeParaCadastro",
     "function passoComApoio"
    ],
    "doc": "Helpers da página OnboardingTributario — extraídos para zerar max-lines."
   },
   "src/pages/tributario/OnboardingTributario.parts.tsx": {
    "path": "src/pages/tributario/OnboardingTributario.parts.tsx",
-   "lines": 217,
+   "lines": 225,
    "exports": [
     "type Step",
     "function StepIndicator",
@@ -313240,7 +313381,7 @@
     "function StepImportarHistorico"
    ],
    "navigates": [
-    "/tributario/dashboard"
+    "/tributario/historico-financeiro?empresa="
    ],
    "doc": "Sub-componentes da página OnboardingTributario — extraídos para zerar max-lines."
   },
@@ -313274,15 +313415,18 @@
   },
   "src/pages/tributario/OnboardingTributario.tsx": {
    "path": "src/pages/tributario/OnboardingTributario.tsx",
-   "lines": 423,
+   "lines": 449,
    "exports": [
     "function OnboardingTributario"
    ],
    "navigates": [
-    "/tributario/recomendacao"
+    "/tributario/recomendacao?empresa="
    ],
    "errors": [
     "Selecione ou crie uma empresa antes de concluir"
+   ],
+   "rule_comments": [
+    "Com as inativas: CNPJ de empresa desativada também não pode ser recriado."
    ]
   },
   "src/pages/tributario/OperacoesIcmsHistorico.tsx": {
@@ -313443,7 +313587,7 @@
   },
   "src/pages/tributario/RecomendacaoExecutiva.tsx": {
    "path": "src/pages/tributario/RecomendacaoExecutiva.tsx",
-   "lines": 412,
+   "lines": 419,
    "exports": [
     "function RecomendacaoExecutiva"
    ],
@@ -313678,6 +313822,20 @@
    "tests": [
     "GlossarioTributario",
     "encontra o verbete pela sigla e a exibe"
+   ]
+  },
+  "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx": {
+   "path": "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "doc": "Passo 2 do onboarding: nova busca de CNPJ descarta a empresa anterior, CNPJ de empresa desativada não é recriado e o regime do CNPJá é gravado.",
+   "tests": [
+    "OnboardingTributario - empresa do passo 2",
+    "nova busca não mantém a empresa da busca anterior",
+    "CNPJ de empresa desativada não pode ser recriado nem selecionado",
+    "não deixa criar com a lista de empresas em erro",
+    "grava o regime do CNPJá na empresa criada",
+    "regime ambíguo do CNPJá não é chutado"
    ]
   },
   "src/pages/tributario/__tests__/OperacoesIcmsHistorico.test.tsx": {
@@ -323543,7 +323701,7 @@
   },
   "supabase/functions/convidar-contador/index.test.ts": {
    "path": "supabase/functions/convidar-contador/index.test.ts",
-   "lines": 97,
+   "lines": 163,
    "is_test": true,
    "params": [
     {
@@ -323551,11 +323709,16 @@
      "value": "'11111111-1111-4111-8111-111111111111'"
     }
    ],
+   "role_checks": [
+    "papeis"
+   ],
    "tests": [
     "convidar-contador: sem CONTADOR_INVITE_SECRET nem JWT_SECRET responde 500 explícito (etapa 175)",
     "convidar-contador: SERVICE_ROLE_KEY não assina convite (etapa 175)",
     "convidar-contador: com a chave dedicada emite o convite",
-    "convidar-contador: sem Authorization é 401"
+    "convidar-contador: sem Authorization é 401",
+    "convidar-contador: vale o papel global, não o do vínculo (igual à RLS)",
+    "convidar-contador: papel global sem permissão é 403 mesmo com vínculo admin"
    ],
    "side_effects": [
     "invoke("
@@ -323564,7 +323727,7 @@
   },
   "supabase/functions/convidar-contador/index.ts": {
    "path": "supabase/functions/convidar-contador/index.ts",
-   "lines": 269,
+   "lines": 275,
    "exports": [
     "function createHandler",
     "const handler"
@@ -323583,13 +323746,15 @@
     "user_empresas": [
      "ativo",
      "empresa_id",
-     "role",
      "user_id"
     ],
     "convites_contador": [
      "id"
     ]
    },
+   "rpc": [
+    "has_any_role"
+   ],
    "external_urls": [
     "https://api.resend.com/emails"
    ],
@@ -324340,9 +324505,20 @@
    "lines": 6,
    "doc": "Contrato da função (E-162); o schema é compartilhado e vive em `_shared/credito/schemas.ts`."
   },
+  "supabase/functions/decidir-regime/anual.ts": {
+   "path": "supabase/functions/decidir-regime/anual.ts",
+   "lines": 31,
+   "exports": [
+    "const faturamentoAnualDoHistorico",
+    "const folhaAnualDoHistorico"
+   ],
+   "rule_comments": [
+    "ano. Incompleto: os 12 meses anteriores ao mês de referência, pela mesma regra"
+   ]
+  },
   "supabase/functions/decidir-regime/index.ts": {
    "path": "supabase/functions/decidir-regime/index.ts",
-   "lines": 380,
+   "lines": 379,
    "tables": [
     {
      "table": "empresas",
@@ -327298,7 +327474,7 @@
   },
   "supabase/functions/gerar-pdf-tributario/index.ts": {
    "path": "supabase/functions/gerar-pdf-tributario/index.ts",
-   "lines": 437,
+   "lines": 449,
    "tables": [
     {
      "table": "user_empresas",
@@ -327384,7 +327560,7 @@
   },
   "supabase/functions/gerar-pdf-tributario/schema.ts": {
    "path": "supabase/functions/gerar-pdf-tributario/schema.ts",
-   "lines": 9,
+   "lines": 12,
    "exports": [
     "const RequestSchema"
    ],
@@ -327392,7 +327568,7 @@
     {
      "name": "RequestSchema",
      "kind": "object",
-     "body": "{ empresaId: z.string().uuid(), anoReferencia: z.number().int().min(2020).max(2100), mesReferencia: z.number().int().min(1).max(12), }",
+     "body": "{ empresaId: z.string().uuid(), anoReferencia: z.number().int().min(2020).max(2100), mesReferencia: z.number().int().min(1).max(12), // Repassados ao decidir-regime; opcionais para o front que ainda não os envia. regimeAtual: z.enum(['simples_nacional', 'lucro_presumido', 'lucro_real']).optional().nullable(), parametrosOverride: z.record(z.any()).optional().nullable(), }",
      "refines": [],
      "chain": []
     }
@@ -341380,10 +341556,54 @@
   }
  },
  "git": {
-  "sha": "beea246596d3c7eabec879292b4630c28f39e851",
+  "sha": "6406240f15c5bae7850926a806e1e55a15d77dea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6406240",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)",
+    "files": [
+     "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+     "src/components/tributario/onboarding/StepConvidarContador.tsx",
+     "src/lib/csv-importer.ts",
+     "src/pages/tributario/HistoricoFinanceiro.tsx",
+     "src/pages/tributario/OnboardingTributario.helpers.ts",
+     "src/pages/tributario/OnboardingTributario.parts.tsx",
+     "src/pages/tributario/OnboardingTributario.tsx",
+     "src/pages/tributario/RecomendacaoExecutiva.tsx",
+     "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
+     "supabase/functions/convidar-contador/index.test.ts",
+     "supabase/functions/convidar-contador/index.ts"
+    ]
+   },
+   {
+    "sha": "7e22395",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: avisos e valor anual na recomendação tributária; alertas do PDF sem sobreposição (#1418)",
+    "files": [
+     "src/hooks/__tests__/useSimulacaoRegimes.avisos.test.tsx",
+     "src/hooks/useSimulacaoRegimes.ts",
+     "src/lib/arquitetura/grafo-observado.json",
+     "src/lib/tributario/__tests__/anual-decidir-regime-edge.test.ts",
+     "supabase/functions/decidir-regime/anual.ts",
+     "supabase/functions/decidir-regime/index.ts",
+     "supabase/functions/gerar-pdf-tributario/index.ts",
+     "supabase/functions/gerar-pdf-tributario/schema.ts"
+    ]
+   },
+   {
+    "sha": "a8ddfb3",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "beea246",
     "date": "2026-12-27",
@@ -341791,268 +342011,12 @@
      "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
      "supabase/tests/sql/devolucao_sinal.test.sql"
     ]
-   },
-   {
-    "sha": "3d2fa28",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat: contrato validado, erro 422 único e v1/v2 em todas as Edge Functions (#1385)",
-    "files": [
-     "docs/api/ERROS.md",
-     "src/lib/arquitetura/grafo-observado.json",
-     "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/n8n-callback.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/n8n-callback.v2.json",
-     "supabase/functions/_shared/__contracts__/json-schema/receber-venda-aprovada.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/receber-venda-aprovada.v2.json",
-     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
-     "supabase/functions/_shared/compat-harness.ts",
-     "supabase/functions/_shared/console-persist.ts",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/_shared/contract-exaustivo_test.ts",
-     "supabase/functions/_shared/contract-schemas_test.ts",
-     "supabase/functions/_shared/contract-versions_test.ts",
-     "supabase/functions/_shared/create-handler-gate_test.ts",
-     "supabase/functions/_shared/credito/schemas.ts",
-     "supabase/functions/_shared/http-errors.ts",
-     "supabase/functions/_shared/schema-por-funcao_test.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/_shared/testing/payload-valido.ts",
-     "supabase/functions/_shared/venda/schemas.ts",
-     "supabase/functions/_shared/versioned-contract.ts",
-     "supabase/functions/_shared/zod-json-schema.ts",
-     "supabase/functions/aceitar-convite/index.ts",
-     "supabase/functions/aceitar-convite/schema.ts",
-     "supabase/functions/analise-fluxo-ia/index.ts",
-     "supabase/functions/analise-fluxo-ia/schema.ts",
-     "supabase/functions/analise-preditiva/schema.ts",
-     "supabase/functions/analyze-document/schema.ts",
-     "supabase/functions/api-keys-manage/index.ts",
-     "supabase/functions/api-keys-manage/schema.ts",
-     "supabase/functions/asaas-proxy/index.ts",
-     "supabase/functions/asaas-proxy/schema.ts",
-     "supabase/functions/benchmarking-setorial/schema.ts",
-     "supabase/functions/bitrix24-sync/schema.ts",
-     "supabase/functions/bling-proxy/index.ts",
-     "supabase/functions/bling-proxy/schema.ts",
-     "supabase/functions/calcular-health-score-operacional/schema.ts",
-     "supabase/functions/calculo-iva/index.ts",
-     "supabase/functions/calculo-iva/schema.ts",
-     "supabase/functions/categorizar-despesa/index.ts",
-     "supabase/functions/categorizar-despesa/schema.ts",
-     "supabase/functions/ci-security-gate-log/index.ts",
-     "supabase/functions/cnpja-lookup/schema.ts",
-     "supabase/functions/comparar-benchmark-setorial/index.ts",
-     "supabase/functions/comparar-benchmark-setorial/schema.ts",
-     "supabase/functions/conciliacao-ia/index.ts",
-     "supabase/functions/conciliacao-ia/schema.ts",
-     "supabase/functions/conciliacao-proxy/index.ts",
-     "supabase/functions/consulta-tributaria/index.ts",
-     "supabase/functions/consulta-tributaria/schema.ts",
-     "supabase/functions/contabilizar-evento/schema.ts",
-     "supabase/functions/convidar-contador/index.ts",
-     "supabase/functions/convidar-contador/schema.ts",
-     "supabase/functions/copilot-global/index.ts",
-     "supabase/functions/copilot-global/schema.ts",
-     "supabase/functions/copilot-tributario/index.ts",
-     "supabase/functions/copilot-tributario/schema.ts",
-     "supabase/functions/credito-analise/index.ts",
-     "supabase/functions/credito-analise/schema.ts",
-     "supabase/functions/credito-solicitacao/__contracts__/v1/valor-em-texto.json",
-     "supabase/functions/credito-solicitacao/__contracts__/v1/valor-ilegivel.json",
-     "supabase/functions/credito-solicitacao/__contracts__/valid/credito_solicitado.json",
-     "supabase/functions/credito-solicitacao/compat_test.ts",
-     "supabase/functions/credito-solicitacao/index.ts",
-     "supabase/functions/credito-solicitacao/schema.ts",
-     "supabase/functions/decidir-regime/index.ts",
-     "supabase/functions/decidir-regime/schema.ts",
-     "supabase/functions/detectar-anomalias-financeiras/index.ts",
-     "supabase/functions/detectar-anomalias-financeiras/schema.ts",
-     "supabase/functions/digest-silenciamentos-erro/index.ts",
-     "supabase/functions/digest-silenciamentos-erro/schema.ts",
-     "supabase/functions/enviar-alerta-email/schema.ts",
-     "supabase/functions/enviar-bitrix24-tributario/index.ts",
-     "supabase/functions/enviar-bitrix24-tributario/schema.ts",
-     "supabase/functions/enviar-convite-organizacao/index.ts",
-     "supabase/functions/enviar-convite-organizacao/schema.ts",
-     "supabase/functions/enviar-digest-conformidade/index.ts",
-     "supabase/functions/enviar-digest-conformidade/schema.ts",
-     "supabase/functions/enviar-sms-cobranca/schema.ts",
-     "supabase/functions/executar-fechamento-tributario/index.ts",
-     "supabase/functions/executar-fechamento-tributario/schema.ts",
-     "supabase/functions/executar-regua-cobranca/index.ts",
-     "supabase/functions/executar-regua-cobranca/schema.ts",
-     "supabase/functions/executar-relatorios/index.ts",
-     "supabase/functions/executar-relatorios/schema.ts",
-     "supabase/functions/expert-agent/schema.ts",
-     "supabase/functions/exportar-sped-contribuicoes/index.ts",
-     "supabase/functions/exportar-sped-contribuicoes/schema.ts",
-     "supabase/functions/external-data/index.ts",
-     "supabase/functions/gerar-acoes-recomendadas/index.ts",
-     "supabase/functions/gerar-acoes-recomendadas/schema.ts",
-     "supabase/functions/gerar-alertas-dispatcher/index.ts",
-     "supabase/functions/gerar-alertas/index.ts",
-     "supabase/functions/gerar-alertas/schema.ts",
-     "supabase/functions/gerar-dre-tributaria/index.ts",
-     "supabase/functions/gerar-dre-tributaria/schema.ts",
-     "supabase/functions/gerar-heatmap-tributario/index.ts",
-     "supabase/functions/gerar-heatmap-tributario/schema.ts",
-     "supabase/functions/gerar-pacote-evidencias/index.ts",
-     "supabase/functions/gerar-pacote-evidencias/schema.ts",
-     "supabase/functions/gerar-pdf-tributario/index.ts",
-     "supabase/functions/gerar-pdf-tributario/schema.ts",
-     "supabase/functions/gerar-relatorio-anual/index.ts",
-     "supabase/functions/gerar-relatorio-anual/schema.ts",
-     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
-     "supabase/functions/gerar-resumo-executivo-semanal/schema.ts",
-     "supabase/functions/gerar-snapshots-conformidade/index.ts",
-     "supabase/functions/gerar-snapshots-conformidade/schema.ts",
-     "supabase/functions/gerar-sped-ecd/index.ts",
-     "supabase/functions/gerar-sped-ecd/schema.ts",
-     "supabase/functions/gerar-sped-ecf/index.ts",
-     "supabase/functions/gerar-sped-ecf/schema.ts",
-     "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-     "supabase/functions/guardar-xml-nfe-autorizada/schema.ts",
-     "supabase/functions/insights-relatorio/index.ts",
-     "supabase/functions/insights-relatorio/schema.ts",
-     "supabase/functions/log-sped-bitrix24/index.ts",
-     "supabase/functions/log-sped-bitrix24/schema.ts",
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/mcp-query/schema.ts",
-     "supabase/functions/monitorar-erros-frontend/index.ts",
-     "supabase/functions/monitorar-erros-frontend/schema.ts",
-     "supabase/functions/n8n-callback/__contracts__/v1/create-task-sem-event-id.json",
-     "supabase/functions/n8n-callback/__contracts__/v1/log-com-event-id.json",
-     "supabase/functions/n8n-callback/compat_test.ts",
-     "supabase/functions/n8n-callback/index.ts",
-     "supabase/functions/n8n-callback/schema.ts",
-     "supabase/functions/n8n-dispatch/index.ts",
-     "supabase/functions/n8n-dispatch/schema.ts",
-     "supabase/functions/nfe-upload-certificado/index.ts",
-     "supabase/functions/nfe-upload-certificado/schema.ts",
-     "supabase/functions/nfe-vinculo-proxy/index.ts",
-     "supabase/functions/nfe-vinculo-proxy/schema.ts",
-     "supabase/functions/notify-performance-alert/index.ts",
-     "supabase/functions/notify-saved-filter/index.ts",
-     "supabase/functions/notify-saved-filter/schema.ts",
-     "supabase/functions/open-finance/index.ts",
-     "supabase/functions/open-finance/schema.ts",
-     "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
-     "supabase/functions/overlay-rejeicoes-auditoria/schema.ts",
-     "supabase/functions/prever-carga-tributaria/index.ts",
-     "supabase/functions/prever-carga-tributaria/schema.ts",
-     "supabase/functions/processar-nf-ocr/index.ts",
-     "supabase/functions/processar-nf-ocr/schema.ts",
-     "supabase/functions/processar-solicitacao-lgpd/index.ts",
-     "supabase/functions/processar-solicitacao-lgpd/schema.ts",
-     "supabase/functions/projecao-reforma/index.ts",
-     "supabase/functions/projecao-reforma/schema.ts",
-     "supabase/functions/receber-venda-aprovada/__contracts__/v1/pedido-criado-order-id.json",
-     "supabase/functions/receber-venda-aprovada/__contracts__/v1/venda-aprovada-pedido-id.json",
-     "supabase/functions/receber-venda-aprovada/compat_test.ts",
-     "supabase/functions/receber-venda-aprovada/index.ts",
-     "supabase/functions/receber-venda-aprovada/schema.ts",
-     "supabase/functions/relatorio-diario-anomalias/index.ts",
-     "supabase/functions/relatorio-diario-anomalias/schema.ts",
-     "supabase/functions/reprocessar-creditos-ibscbs/index.ts",
-     "supabase/functions/reprocessar-creditos-ibscbs/schema.ts",
-     "supabase/functions/sefaz-dfe-puxar/index.ts",
-     "supabase/functions/sefaz-dfe-puxar/schema.ts",
-     "supabase/functions/sefaz-manifestar/index.ts",
-     "supabase/functions/sefaz-manifestar/schema.ts",
-     "supabase/functions/send-device-alert/index.ts",
-     "supabase/functions/send-device-alert/schema.ts",
-     "supabase/functions/send-push-notification/index.ts",
-     "supabase/functions/send-push-notification/schema.ts",
-     "supabase/functions/simular-presumido/schema.ts",
-     "supabase/functions/simular-real/schema.ts",
-     "supabase/functions/simular-simples/schema.ts",
-     "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
-     "supabase/functions/sincronizar-anomalia-bitrix24/schema.ts",
-     "supabase/functions/sso-generate-metadata/index.ts",
-     "supabase/functions/sso-generate-metadata/schema.ts",
-     "supabase/functions/sso-initiate/index.ts",
-     "supabase/functions/sso-initiate/schema.ts",
-     "supabase/functions/sso-test-login/index.ts",
-     "supabase/functions/sso-test-login/schema.ts",
-     "supabase/functions/sso-validate-config/index.ts",
-     "supabase/functions/sso-validate-config/schema.ts",
-     "supabase/functions/sync-aliquota-referencia/index.ts",
-     "supabase/functions/sync-aliquota-referencia/schema.ts",
-     "supabase/functions/sync-catalogo-cclasstrib/index.ts",
-     "supabase/functions/sync-catalogo-cclasstrib/schema.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/index.ts",
-     "supabase/functions/sync-catalogo-ncm-nbs/schema.ts",
-     "supabase/functions/sync-fundamentacao-legal/index.ts",
-     "supabase/functions/sync-fundamentacao-legal/schema.ts",
-     "supabase/functions/sync-profile-to-bitrix/index.ts",
-     "supabase/functions/sync-profile-to-bitrix/schema.ts",
-     "supabase/functions/upload-anexo/index.ts",
-     "supabase/functions/validar-token-contador/index.ts",
-     "supabase/functions/validate-ip-geo/index.ts",
-     "supabase/functions/validate-ip-geo/schema.ts",
-     "supabase/functions/verificar-conformidade-fiscal/index.ts",
-     "supabase/functions/verificar-conformidade-fiscal/schema.ts",
-     "supabase/functions/webhook-replay/index.ts",
-     "supabase/functions/webhook-replay/schema.ts",
-     "supabase/functions/webhook-simulator/index.ts",
-     "supabase/functions/webhook-simulator/schema.ts",
-     "supabase/functions/whatsapp-ai-analyzer/index.ts",
-     "supabase/functions/whatsapp-ai-analyzer/schema.ts",
-     "supabase/functions/whatsapp-ia-proativo/index.ts",
-     "supabase/functions/whatsapp-ia-proativo/schema.ts"
-    ]
-   },
-   {
-    "sha": "548c670",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(aviso): filtra workflow_run por branches antes de enfileirar (#1402)",
-    "files": [
-     ".github/workflows/aviso-ci-vermelha.yml"
-    ]
-   },
-   {
-    "sha": "833fb7d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration entra depois da main (#1405)",
-    "files": [
-     ".promo-tarefas.lock",
-     "scripts/security/migration-ddl-silenciado.mjs",
-     "scripts/security/test-migration-ddl-silenciado.test.mjs",
-     "src/components/admin/barramento/FilaSaidaBarramento.tsx",
-     "src/components/admin/barramento/barramentoUi.ts",
-     "src/hooks/admin/__tests__/useBarramento.test.ts",
-     "src/hooks/admin/useBarramento.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/functions/eventos-despachante/segredo-cron.ts",
-     "supabase/functions/tarefas-api/index.ts",
-     "supabase/functions/tarefas-inbox/index.ts",
-     "supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
-     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/functions/_shared/credito/schemas.ts",
-    3
-   ],
-   [
-    "supabase/functions/credito-analise/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
-    3
+    "supabase/functions/gerar-pdf-tributario/index.ts",
+    2
    ],
    [
     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
@@ -342083,10 +342047,6 @@
     2
    ],
    [
-    "supabase/functions/mcp-query/index.ts",
-    2
-   ],
-   [
     "src/components/clientes/DialogoAnaliseCredito.tsx",
     2
    ],
@@ -342099,14 +342059,6 @@
     2
    ],
    [
-    "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v1.json",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v2.json",
-    2
-   ],
-   [
     "supabase/functions/_shared/credito/regras.ts",
     2
    ],
@@ -342115,12 +342067,32 @@
     2
    ],
    [
-    "supabase/functions/gerar-pdf-tributario/index.ts",
+    "supabase/functions/_shared/credito/schemas.ts",
     2
    ],
    [
-    "supabase/functions/credito-solicitacao/index.ts",
+    "supabase/functions/credito-analise/index.ts",
     2
+   ],
+   [
+    "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
+    2
+   ],
+   [
+    "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
+    1
+   ],
+   [
+    "src/components/tributario/onboarding/StepConvidarContador.tsx",
+    1
+   ],
+   [
+    "src/lib/csv-importer.ts",
+    1
+   ],
+   [
+    "src/pages/tributario/HistoricoFinanceiro.tsx",
+    1
    ]
   ]
  }

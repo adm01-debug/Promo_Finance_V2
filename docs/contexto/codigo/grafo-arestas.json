@@ -7389,7 +7389,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useConvitesContador.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/edge-function-error.ts"
   ],
   "src/components/tributario/pf/ResultadoPf.tsx": [
    "src/components/ui/alert.tsx",
@@ -12661,6 +12662,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useCnpjaLookup.ts",
+   "src/lib/csv-importer.ts",
    "src/lib/utils.ts",
    "src/pages/tributario/OnboardingTributario.helpers.ts"
   ],
@@ -13807,6 +13809,7 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/handler-deps.ts",
    "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/obrigacoes/digest.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/convidar-contador/schema.ts"
   ],
@@ -13889,6 +13892,9 @@
   "supabase/functions/credito-solicitacao/schema.ts": [
    "supabase/functions/_shared/credito/schemas.ts"
   ],
+  "supabase/functions/decidir-regime/anual.ts": [
+   "supabase/functions/_shared/tributario-logic.ts"
+  ],
   "supabase/functions/decidir-regime/index.ts": [
    "supabase/functions/_shared/correlation.ts",
    "supabase/functions/_shared/cors.ts",
@@ -13900,6 +13906,7 @@
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/tributario-logic.ts",
    "supabase/functions/_shared/validation.ts",
+   "supabase/functions/decidir-regime/anual.ts",
    "supabase/functions/decidir-regime/schema.ts"
   ],
   "supabase/functions/decidir-regime/schema.ts": [

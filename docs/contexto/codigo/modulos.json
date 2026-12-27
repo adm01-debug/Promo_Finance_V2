@@ -7200,7 +7200,7 @@
    "modulo": "components/tributario",
    "arquivos": 79,
    "testes": 21,
-   "linhas": 10962,
+   "linhas": 10991,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8033,7 +8033,7 @@
    "modulo": "hooks",
    "arquivos": 302,
    "testes": 12,
-   "linhas": 45356,
+   "linhas": 45402,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10060,7 +10060,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 139,
+   "testes": 140,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12168,7 +12168,7 @@
   {
    "modulo": "lib/tributario",
    "arquivos": 137,
-   "testes": 106,
+   "testes": 107,
    "linhas": 20788,
    "itens_menu": [],
    "telas": [],
@@ -14610,8 +14610,8 @@
   {
    "modulo": "pages/tributario",
    "arquivos": 98,
-   "testes": 15,
-   "linhas": 14673,
+   "testes": 16,
+   "linhas": 14729,
    "itens_menu": [],
    "telas": [
     "/tributario",
