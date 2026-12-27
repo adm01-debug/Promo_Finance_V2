@@ -168,8 +168,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['sso-logout', 'json', 'jwt', false],
   ['sso-test-login', 'json', 'jwt', true],
   ['sso-validate-config', 'json', 'jwt', true],
-  ['tarefas-api', 'text', 'hmac', false], // RB-024: sistema dono das tarefas; HMAC x-timestamp + corpo
-  ['tarefas-inbox', 'text', 'hmac', false], // RB-024: recebe os eventos da malha e abre/conclui tarefas
   ['sync-aliquota-referencia', 'none', 'secret', false],
   ['sync-catalogo-cclasstrib', 'none', 'secret', false],
   ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
