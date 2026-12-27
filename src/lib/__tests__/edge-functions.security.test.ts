@@ -164,6 +164,13 @@ const PENDENTES_AUDITORIA_ORIGEM: Record<string, string> = {
   'sso-initiate': 'Início de SSO, anterior ao login; auditar se o service_role é necessário.',
   'validate-ip-geo': 'Chamada antes da sessão existir (allowlist de IP/país no login).',
   'whatsapp-ia-proativo': 'Consome IA paga com service_role e nenhuma prova de origem.',
+  // Kit promo-tarefas (dono: sistema de tarefas). A prova de origem e a
+  // assinatura HMAC, conferida dentro de `_shared/promo-tarefas/http.ts`
+  // (`conferirAssinaturaCompativel`) e chamada por `criarHandlerApi` /
+  // `criarHandlerInbox` antes de qualquer escrita. O gate le o `index.ts`,
+  // por isso nao ve a chamada que vive no handler compartilhado.
+  'tarefas-api': 'Assinatura HMAC conferida em _shared/promo-tarefas/http.ts antes da escrita.',
+  'tarefas-inbox': 'Assinatura HMAC conferida em _shared/promo-tarefas/http.ts antes da escrita.',
 };
 
 function listarFuncoes(): string[] {
