@@ -2,8 +2,9 @@
  * E-009 / N-004 — rotas de diagnóstico só existem em DEV.
  *
  * Em build de produção (`import.meta.env.DEV === false`) `/theme-diagnostics`
- * e `/design-system-debug` precisam cair no NotFound; `/status` segue pública
- * (expõe status por dependência, ASAAS/Bling inclusos; decisão pendente do dono).
+ * e `/design-system-debug` precisam cair no NotFound; `/status` fica sob acesso
+ * de sessão/admin (decisão D12, opção A — commit 46cfd9d6b), então nunca renderiza
+ * para visitante anônimo.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { ReactNode } from 'react';
@@ -16,6 +17,7 @@ vi.mock('@/components/ui/toaster', () => ({ Toaster: nada }));
 vi.mock('@/components/ui/tooltip', () => ({ TooltipProvider: passa }));
 vi.mock('@/components/theme/ThemeProvider', () => ({ ThemeProvider: passa }));
 vi.mock('@/hooks/AuthProvider', () => ({ AuthProvider: passa }));
+vi.mock('@/components/auth/ProtectedRoute', () => ({ ProtectedRoute: nada }));
 vi.mock('@/components/layout/KeyboardShortcutsProvider', () => ({
   KeyboardShortcutsProvider: passa,
 }));
@@ -80,9 +82,9 @@ describe('rotas de diagnóstico (E-009 / N-004)', () => {
     expect(await screen.findByText('pagina-theme-diagnostics')).toBeInTheDocument();
   });
 
-  it('/status segue pública em produção (página de status intencional)', async () => {
+  it('/status exige sessão admin em produção (D12 opção A)', async () => {
     await renderEm('/status', false);
-    expect(await screen.findByText('pagina-status')).toBeInTheDocument();
+    expect(screen.queryByText('pagina-status')).not.toBeInTheDocument();
   });
 });
 
