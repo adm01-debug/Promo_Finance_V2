@@ -363,7 +363,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "descricao": "* Confere o perimetro do GitHub contra o baseline versionado",
-   "linhas": 829,
+   "linhas": 793,
    "env": [
     "ADMIN_READ_TOKEN",
     "GITHUB_API_URL",

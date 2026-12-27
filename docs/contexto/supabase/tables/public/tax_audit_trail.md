@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -51,6 +51,16 @@
 
 
 ## Policies (RLS)
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((empresa_id IS NULL) OR empresa_acessivel(empresa_id))` |
+| WITH CHECK | `((empresa_id IS NULL) OR empresa_acessivel(empresa_id))` |
 
 ### `tax_audit_select`
 

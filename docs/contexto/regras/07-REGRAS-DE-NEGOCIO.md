@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c88d1fa32` · branch `main` · 2026-12-27 22:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `324e11ff3c` · branch `main` · 2026-12-27 22:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6003,7 +6003,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | URL inesperada: ${url} | `scripts/ci/check-colisao-migration.unit.mjs` |
 | github-settings-baseline.json sem branch_protection_main.required_status_checks (lista de nomes) | `scripts/ci/fila-merge.mjs` |
 | rede caiu | `scripts/ci/fila-merge.unit.mjs` |
-| contexts ilegiveis ou vazios: restauracao abortada para nao apagar os checks obrigatorios | `scripts/ci/github-settings-guard.mjs` |
 | Glob com sintaxe não suportada por este script: ${glob} | `scripts/ci/listar-specs-quarentena.ts` |
 | config quebrado | `scripts/ci/listar-specs-quarentena.unit.mjs` |
 | bloco  | `scripts/ci/render-workflow-docs.mjs` |
@@ -6276,7 +6275,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| … +1055 linhas — lista completa em `context.json` | |
+| Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
+| … +1054 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

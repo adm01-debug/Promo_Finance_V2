@@ -1292,3 +1292,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229110200 | [codigo_de_barras_na_conta_a_pagar](migrations/20261229110200_codigo_de_barras_na_conta_a_pagar.sql) | 2 |
 | 20261229160000 | [escopo_de_empresa_nas_regras](migrations/20261229160000_escopo_de_empresa_nas_regras.sql) | 36 |
 | 20261229160050 | [papeis_so_de_leitura](migrations/20261229160050_papeis_so_de_leitura.sql) | 10 |
+| 20261229160100 | [escopo_do_administrador](migrations/20261229160100_escopo_do_administrador.sql) | 43 |

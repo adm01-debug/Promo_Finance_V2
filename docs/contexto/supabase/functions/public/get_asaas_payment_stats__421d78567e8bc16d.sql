@@ -7,16 +7,7 @@ AS $function$
 DECLARE
   v_result jsonb;
 BEGIN
-  -- Autorização: admin OU usuário vinculado à empresa
-  IF NOT (
-    public.has_role(auth.uid(), 'admin'::public.app_role)
-    OR EXISTS (
-      SELECT 1 FROM public.user_empresas ue
-      WHERE ue.user_id = auth.uid()
-        AND ue.empresa_id = p_empresa_id
-        AND ue.ativo = true
-    )
-  ) THEN
+  IF NOT public.empresa_acessivel(p_empresa_id) THEN
     RAISE EXCEPTION 'Acesso negado: usuário sem vínculo com a empresa informada.';
   END IF;
 

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)",
    "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)",
    "fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)",
    "fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)",
-   "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)",
-   "fix: confirmação por cima de outra janela e aviso de faixa sem aprovador (#1444)"
+   "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0c88d1fa325b00f1c66455795fb9cbbc2f650cef",
+  "sha": "324e11ff3cdf4a9aaacf902a3b05c75e334d8171",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 22:05 UTC",
+  "generated_at": "2026-12-27 22:18 UTC",
   "files_total": 5577,
   "code_files": 5018,
-  "code_lines": 727866
+  "code_lines": 727853
  },
  "version": "1.3.2",
- "facts_hash": "2d434a2869be1188",
+ "facts_hash": "d519771857c3491e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -95037,7 +95037,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 57242,
+   "lines": 57229,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -107808,10 +107808,6 @@
    {
     "file": "scripts/ci/fila-merge.unit.mjs",
     "msg": "rede caiu"
-   },
-   {
-    "file": "scripts/ci/github-settings-guard.mjs",
-    "msg": "contexts ilegiveis ou vazios: restauracao abortada para nao apagar os checks obrigatorios"
    },
    {
     "file": "scripts/ci/listar-specs-quarentena.ts",
@@ -253567,7 +253563,7 @@
   },
   "scripts/ci/github-settings-guard.mjs": {
    "path": "scripts/ci/github-settings-guard.mjs",
-   "lines": 830,
+   "lines": 794,
    "exports": [
     "function assinaturaDe",
     "function validarBaseline"
@@ -253580,9 +253576,6 @@
     "GITHUB_TOKEN",
     "PERIMETER_SNAPSHOT_PATH",
     "SETTINGS_GUARD_AUTOR"
-   ],
-   "errors": [
-    "contexts ilegiveis ou vazios: restauracao abortada para nao apagar os checks obrigatorios"
    ],
    "params": [
     {
@@ -253619,6 +253612,9 @@
     "deixaria o job verde sem ter olhado nada por causa de um limite transitório.",
     "W04: o GET /repos so devolve os campos de merge para quem tem permissao",
     ")`, 200, 'resposta sem os campos de merge: o token nao tem permissao push/admin para le-los');",
+    "Cada regra pelo nome, se esta ligada, em que ramo e o que exige: contar so a quantidade nao",
+    "acusaria alguem desligar a regra sem apaga-la. A guarda so compara; nunca escreve em regra.",
+    "O GitHub so mostra quem pode pular a regra a quem pode edita-la. Sem o campo, e ponto cego.",
     "comentario humano ou de outro bot depois do marcador nao pode zerar o dedupe, e um",
     "marcador colado por terceiros nao pode acioná-lo (achado no port do Zapp_Web_V2)."
    ],
@@ -253637,7 +253633,7 @@
   },
   "scripts/ci/github-settings-guard.unit.mjs": {
    "path": "scripts/ci/github-settings-guard.unit.mjs",
-   "lines": 1003,
+   "lines": 1026,
    "env": [
     "PATH"
    ],
@@ -253673,7 +253669,8 @@
    ],
    "rule_comments": [
     "Um humano (ou outro bot) comentando na issue nao pode fazer o guard voltar a",
-    "`\\n` NÃO pode forjar uma linha nova no log do workflow."
+    "`\\n` NÃO pode forjar uma linha nova no log do workflow.",
+    "A trava de banco como a API devolve no detalhe da regra, conforme o baseline."
    ]
   },
   "scripts/ci/listar-excecoes-npm-nativo.py": {
@@ -350551,10 +350548,24 @@
   }
  },
  "git": {
-  "sha": "0c88d1fa325b00f1c66455795fb9cbbc2f650cef",
+  "sha": "324e11ff3cdf4a9aaacf902a3b05c75e334d8171",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "324e11f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)",
+    "files": [
+     ".github/workflows/aviso-ci-vermelha.yml",
+     ".github/workflows/settings-guard.yml",
+     "docs/ci/README.md",
+     "scripts/ci/github-settings-baseline.json",
+     "scripts/ci/github-settings-guard.mjs",
+     "scripts/ci/github-settings-guard.unit.mjs"
+    ]
+   },
    {
     "sha": "0c88d1f",
     "date": "2026-12-27",
@@ -351263,16 +351274,6 @@
      "src/components/dashboard/__tests__/MetasFinanceirasPanel.editar.test.tsx",
      "src/hooks/useMetasFinanceiras.ts"
     ]
-   },
-   {
-    "sha": "34f9194",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: glossário busca e exibe a sigla do verbete (#1419)",
-    "files": [
-     "src/pages/tributario/GlossarioTributario.tsx",
-     "src/pages/tributario/__tests__/GlossarioTributario.sigla.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -351345,15 +351346,15 @@
     2
    ],
    [
-    "scripts/security/test-canonical-db-gates.mjs",
+    ".github/workflows/aviso-ci-vermelha.yml",
     1
    ],
    [
-    "scripts/security/test-canonical-db-gates.test.mjs",
+    ".github/workflows/settings-guard.yml",
     1
    ],
    [
-    "supabase/migrations/20261229160100_escopo_do_administrador.sql",
+    "docs/ci/README.md",
     1
    ]
   ]

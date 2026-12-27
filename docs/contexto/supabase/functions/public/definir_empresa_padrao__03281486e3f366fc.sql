@@ -12,7 +12,7 @@ BEGIN
   END IF;
 
   SELECT COALESCE(ativo, true) INTO v_ativo FROM public.empresas WHERE id = _empresa_id;
-  IF NOT FOUND THEN
+  IF NOT FOUND OR NOT public.empresa_acessivel(_empresa_id) THEN
     RAISE EXCEPTION 'Empresa inexistente';
   END IF;
   IF NOT v_ativo THEN

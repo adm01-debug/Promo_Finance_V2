@@ -70,8 +70,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_comentarios.solicitacao_id)))))` |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_comentarios.solicitacao_id)))))` |
+| USING | `((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_comentarios.solicitacao_id))))` |
+| WITH CHECK | `((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_comentarios.solicitacao_id))))` |
 
 
 ## Triggers

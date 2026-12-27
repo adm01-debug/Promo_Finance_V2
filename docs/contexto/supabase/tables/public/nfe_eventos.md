@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -63,6 +63,16 @@
 | roles | authenticated |
 | USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM (nfe_recebidas r      JOIN user_empresas ue ON ((ue.empresa_id = r.empresa_id)))   WHERE ((r.chave_acesso = nfe_eventos.chave_acesso) AND (ue.user_id = ( SELECT auth.uid() AS uid))))))` |
 | WITH CHECK |  |
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM nfe_recebidas x   WHERE (x.chave_acesso = nfe_eventos.chave_acesso)))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM nfe_recebidas x   WHERE (x.chave_acesso = nfe_eventos.chave_acesso)))` |
 
 
 ## Triggers

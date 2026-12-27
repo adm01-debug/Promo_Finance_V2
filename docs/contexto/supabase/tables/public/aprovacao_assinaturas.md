@@ -75,8 +75,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_assinaturas.solicitacao_id))))` |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_assinaturas.solicitacao_id))))` |
+| USING | `(EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_assinaturas.solicitacao_id)))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM solicitacoes_aprovacao x   WHERE (x.id = aprovacao_assinaturas.solicitacao_id)))` |
 
 
 ## Triggers

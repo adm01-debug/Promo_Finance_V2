@@ -66,8 +66,8 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((company_id IS NULL) OR empresa_acessivel(company_id)))` |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((company_id IS NULL) OR empresa_acessivel(company_id)))` |
+| USING | `((company_id IS NULL) OR empresa_acessivel(company_id))` |
+| WITH CHECK | `((company_id IS NULL) OR empresa_acessivel(company_id))` |
 
 ### `so_leitura_nao_apaga`
 

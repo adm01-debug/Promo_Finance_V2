@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -93,6 +93,16 @@
 | roles | authenticated |
 | USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id)))` |
 | WITH CHECK |  |
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((empresa_id IS NULL) OR empresa_acessivel(empresa_id))` |
+| WITH CHECK | `((empresa_id IS NULL) OR empresa_acessivel(empresa_id))` |
 
 ### `so_leitura_nao_apaga`
 

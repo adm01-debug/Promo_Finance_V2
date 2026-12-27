@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c88d1fa325b00f1c66455795fb9cbbc2f650cef` (2026-12-27T21:19:29Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `324e11ff3cdf4a9aaacf902a3b05c75e334d8171` (2026-12-27T21:46:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5544 |
 | arquivos_codigo | 3612 |
-| linhas_codigo | 605556 |
+| linhas_codigo | 605543 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -508,13 +508,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (19)
+- env.manifest.json (18)
 - scripts/integrity/baseline/schema-counts.json (16)
 - src/integrations/supabase/types.ts (14)
 - .github/workflows/ci.yml (12)
+- docs/ci/README.md (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - .env.example (9)
-- docs/ci/README.md (9)
 - scripts/integrity/baseline/expected-policies.json (8)
 - src/pages/Relatorios.tsx (8)
 - supabase/functions/_shared/create-handler-gate_test.ts (8)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `324e11f` ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)
 - 2026-12-27 `0c88d1f` fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)
 - 2026-12-27 `a0f2bba` fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)
 - 2026-12-27 `65b46e2` fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `6406240` fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)
 - 2026-12-27 `7e22395` fix: avisos e valor anual na recomendação tributária; alertas do PDF sem sobreposição (#1418)
 - 2026-12-27 `a8ddfb3` chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)
-- 2026-12-27 `beea246` fix: portal do cliente copia o link completo, não só o token (#1441)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -56,6 +56,16 @@
 
 
 ## Policies (RLS)
+
+### `so_empresa_acessivel`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((provider_id IS NULL) OR (EXISTS ( SELECT 1    FROM sso_providers x   WHERE (x.id = sso_sandbox_runs.provider_id))))` |
+| WITH CHECK | `((provider_id IS NULL) OR (EXISTS ( SELECT 1    FROM sso_providers x   WHERE (x.id = sso_sandbox_runs.provider_id))))` |
 
 ### `sso_sandbox_runs_admin`
 

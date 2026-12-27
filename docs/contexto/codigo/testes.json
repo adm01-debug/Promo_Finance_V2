@@ -445,7 +445,7 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
    "tipo": "unit",
-   "linhas": 1002,
+   "linhas": 1025,
    "testa": [
     "scripts/ci/github-settings-guard.mjs"
    ],

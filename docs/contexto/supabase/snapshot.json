@@ -302,7 +302,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "RUNNING_MIGRATIONS"
+        "status": "FUNCTIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -87496,7 +87496,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "00ab673f07121238",
+        "definition_sha": "1932bb4a129bc1ac",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -88078,7 +88078,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 123,
+          "code_total_files": 124,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -88089,6 +88089,7 @@
             "public.certificado_get_password",
             "public.contabilizar_movimentacao_registro",
             "public.criar_acordo_parcelamento",
+            "public.definir_empresa_padrao",
             "public.desfazer_conciliacao",
             "public.detectar_duplicidades_financeiras",
             "public.empresa_membro_ativo",
@@ -88096,6 +88097,7 @@
             "public.fn_transferencia_movimentacao",
             "public.gerar_darf_retencoes",
             "public.get_acessos_suspeitos",
+            "public.get_asaas_payment_stats",
             "public.get_retencoes_pendentes_count",
             "public.nfe_create_conta_pagar_from_nfe",
             "public.nfe_link_conta_pagar",
@@ -88115,6 +88117,7 @@
             "public.salvar_nfe_autorizada",
             "public.situacao_aprovacao_conta",
             "public.solicitacao_aprovacao_visivel",
+            "public.user_role_in_empresa",
             "public.validar_chave_pix_fornecedor"
           ],
           "triggers": [],
@@ -91274,7 +91277,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "bd09569bf7cc8ac5",
+        "definition_sha": "e108dc7973736e4c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92824,7 +92827,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 237,
+          "code_total_files": 238,
           "cron": [],
           "db": [
             "private.vincular_criador_empresa",
@@ -92847,7 +92850,6 @@
             "public.export_asaas_audit_csv",
             "public.fn_transferencia_movimentacao",
             "public.get_acessos_suspeitos",
-            "public.get_asaas_payment_stats",
             "public.get_bloat_history",
             "public.get_bloat_snapshots",
             "public.get_catalogos_tributarios_health",
@@ -101536,7 +101538,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "97e87e129bca3cd8",
+        "definition_sha": "f6c49a7c96eca126",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -129556,6 +129558,12 @@
         "statements": 10,
         "statements_sha": "e591c18cadfaf44d",
         "version": "20261229160050"
+      },
+      {
+        "name": "escopo_do_administrador",
+        "statements": 43,
+        "statements_sha": "0c5ffeb402be485c",
+        "version": "20261229160100"
       }
     ],
     "policies": [
@@ -130396,8 +130404,8 @@
         ],
         "schema": "public",
         "table": "aprovacao_assinaturas",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_assinaturas.solicitacao_id))))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_assinaturas.solicitacao_id))))"
+        "using": "(EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_assinaturas.solicitacao_id)))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_assinaturas.solicitacao_id)))"
       },
       {
         "cmd": "INSERT",
@@ -130432,8 +130440,8 @@
         ],
         "schema": "public",
         "table": "aprovacao_comentarios",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_comentarios.solicitacao_id)))))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_comentarios.solicitacao_id)))))"
+        "using": "((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_comentarios.solicitacao_id))))",
+        "with_check": "((solicitacao_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM solicitacoes_aprovacao x\n  WHERE (x.id = aprovacao_comentarios.solicitacao_id))))"
       },
       {
         "cmd": "DELETE",
@@ -131241,6 +131249,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "bling_sync_logs",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
         "name": "bling_tokens_service_role_only",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -131404,8 +131424,8 @@
         ],
         "schema": "public",
         "table": "budgets",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((company_id IS NULL) OR empresa_acessivel(company_id)))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((company_id IS NULL) OR empresa_acessivel(company_id)))"
+        "using": "((company_id IS NULL) OR empresa_acessivel(company_id))",
+        "with_check": "((company_id IS NULL) OR empresa_acessivel(company_id))"
       },
       {
         "cmd": "DELETE",
@@ -131598,6 +131618,18 @@
         "table": "categorias",
         "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))",
         "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "categorias",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -132306,6 +132338,18 @@
         "table": "custom_field_definitions",
         "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))",
         "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "custom_field_definitions",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -133038,6 +133082,18 @@
         "table": "entregas_obrigacoes",
         "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
         "with_check": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "entregas_obrigacoes",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -135045,6 +135101,18 @@
         "with_check": null
       },
       {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "nfe_eventos",
+        "using": "(EXISTS ( SELECT 1\n   FROM nfe_recebidas x\n  WHERE (x.chave_acesso = nfe_eventos.chave_acesso)))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM nfe_recebidas x\n  WHERE (x.chave_acesso = nfe_eventos.chave_acesso)))"
+      },
+      {
         "cmd": "SELECT",
         "name": "nfe_rec_empresa_read",
         "permissive": "PERMISSIVE",
@@ -135067,6 +135135,18 @@
         "table": "nfe_recebidas",
         "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NOT NULL) AND empresa_acessivel(empresa_id)))",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "nfe_recebidas",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -135511,6 +135591,18 @@
         "table": "overlay_rejeicoes_auditoria",
         "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR (has_role(( SELECT auth.uid() AS uid), 'financeiro'::app_role) AND empresa_acessivel(empresa_id)))",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "overlay_rejeicoes_auditoria",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "SELECT",
@@ -136102,6 +136194,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "portal_cliente_acessos",
+        "using": "((cliente_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM clientes x\n  WHERE (x.id = portal_cliente_acessos.cliente_id))))",
+        "with_check": "((cliente_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM clientes x\n  WHERE (x.id = portal_cliente_acessos.cliente_id))))"
+      },
+      {
+        "cmd": "ALL",
         "name": "portal_tokens_admin_all",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -136111,6 +136215,18 @@
         "table": "portal_cliente_tokens",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "portal_cliente_tokens",
+        "using": "((cliente_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM clientes x\n  WHERE (x.id = portal_cliente_tokens.cliente_id))))",
+        "with_check": "((cliente_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM clientes x\n  WHERE (x.id = portal_cliente_tokens.cliente_id))))"
       },
       {
         "cmd": "DELETE",
@@ -137465,8 +137581,8 @@
         ],
         "schema": "public",
         "table": "saved_filters",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "SELECT",
@@ -137515,6 +137631,18 @@
         "table": "scim_tokens",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "scim_tokens",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "ALL",
@@ -137789,8 +137917,8 @@
         ],
         "schema": "public",
         "table": "solicitacoes_lgpd",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR ((empresa_id IS NULL) OR empresa_acessivel(empresa_id)))"
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "ALL",
@@ -138070,6 +138198,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sso_role_mappings",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
+      },
+      {
+        "cmd": "ALL",
         "name": "sso_role_mappings_admin",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -138082,6 +138222,18 @@
       },
       {
         "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sso_sandbox_runs",
+        "using": "((provider_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM sso_providers x\n  WHERE (x.id = sso_sandbox_runs.provider_id))))",
+        "with_check": "((provider_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM sso_providers x\n  WHERE (x.id = sso_sandbox_runs.provider_id))))"
+      },
+      {
+        "cmd": "ALL",
         "name": "sso_sandbox_runs_admin",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -138091,6 +138243,18 @@
         "table": "sso_sandbox_runs",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": "(has_role(auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sso_user_groups",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1\n   FROM sso_providers x\n  WHERE (x.id = sso_user_groups.provider_id))))",
+        "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1\n   FROM sso_providers x\n  WHERE (x.id = sso_user_groups.provider_id))))"
       },
       {
         "cmd": "SELECT",
@@ -138391,6 +138555,18 @@
         "table": "tarefas",
         "using": "tarefas_pode('ler'::text, responsavel_id, criado_por_id, time_id)",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "so_empresa_acessivel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tax_audit_trail",
+        "using": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))",
+        "with_check": "((empresa_id IS NULL) OR empresa_acessivel(empresa_id))"
       },
       {
         "cmd": "SELECT",

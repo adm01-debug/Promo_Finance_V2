@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0c88d1fa325b00f1c66455795fb9cbbc2f650cef",
+  "commit": "324e11ff3cdf4a9aaacf902a3b05c75e334d8171",
   "branch": "main",
-  "data_commit": "2026-12-27T21:19:29Z",
+  "data_commit": "2026-12-27T21:46:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "324e11f",
+    "data": "2026-12-27",
+    "assunto": "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)"
+   },
    {
     "sha": "0c88d1f",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "74afe27",
     "data": "2026-12-26",
     "assunto": "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)"
-   },
-   {
-    "sha": "b1742b9",
-    "data": "2026-12-26",
-    "assunto": "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)"
    }
   ],
-  "arquivos_mudados_7d": 1264,
+  "arquivos_mudados_7d": 1268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -214,15 +214,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 10
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/ci/README.md",
     "mudancas": 9
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 5544,
   "arquivos_codigo": 3612,
-  "linhas_codigo": 605556,
+  "linhas_codigo": 605543,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -572,7 +572,7 @@
   },
   "scripts/ci": {
    "arquivos": 36,
-   "linhas": 9604
+   "linhas": 9591
   },
   "scripts/data": {
    "arquivos": 3,
@@ -861,16 +861,16 @@
    "linhas": 846
   },
   {
-   "arquivo": "scripts/ci/github-settings-guard.mjs",
-   "linhas": 829
-  },
-  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 811
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 802
+  },
+  {
+   "arquivo": "scripts/ci/github-settings-guard.mjs",
+   "linhas": 793
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
@@ -887,7 +887,7 @@
  ],
  "qualidade": {
   "any": 419,
-  "console_log": 259,
+  "console_log": 258,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 22:18 UTC
+
+- **functions** alterado (5): `public.definir_empresa_padrao(_empresa_id uuid)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.get_asaas_payment_stats(p_empresa_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.user_role_in_empresa(_user_id uuid, _empresa_id uuid)`
+- **migrations** adicionado (1): `20261229160100_escopo_do_administrador`
+- **policies (RLS)** adicionado (14): `public.bling_sync_logs.so_empresa_acessivel`, `public.categorias.so_empresa_acessivel`, `public.custom_field_definitions.so_empresa_acessivel`, `public.entregas_obrigacoes.so_empresa_acessivel`, `public.nfe_eventos.so_empresa_acessivel`, `public.nfe_recebidas.so_empresa_acessivel`, `public.overlay_rejeicoes_auditoria.so_empresa_acessivel`, `public.portal_cliente_acessos.so_empresa_acessivel`, `public.portal_cliente_tokens.so_empresa_acessivel`, `public.scim_tokens.so_empresa_acessivel`, `public.sso_role_mappings.so_empresa_acessivel`, `public.sso_sandbox_runs.so_empresa_acessivel`, `public.sso_user_groups.so_empresa_acessivel`, `public.tax_audit_trail.so_empresa_acessivel`
+- **policies (RLS)** alterado (5): `public.aprovacao_assinaturas.so_empresa_acessivel`, `public.aprovacao_comentarios.so_empresa_acessivel`, `public.budgets.so_empresa_acessivel`, `public.saved_filters.so_empresa_acessivel`, `public.solicitacoes_lgpd.so_empresa_acessivel`
+
 ## 2026-12-27 21:08 UTC
 
 - **edge functions** alterado (79): `aceitar-convite`, `analise-fluxo-ia`, `api-keys-manage`, `bling-proxy`, `calculo-iva`, `categorizar-despesa`, `ci-security-gate-log`, `comparar-benchmark-setorial`, `conciliacao-ia`, `conciliacao-proxy`, `consulta-tributaria`, `convidar-contador`, `copilot-global`, `copilot-tributario`, `credito-analise`, `credito-solicitacao`, `decidir-regime`, `detectar-anomalias-financeiras`, `digest-silenciamentos-erro`, `enviar-bitrix24-tributario`, `enviar-convite-organizacao`, `enviar-digest-conformidade`, `enviar-sms-cobranca`, `eventos-inbox`, `executar-fechamento-tributario`, `executar-regua-cobranca`, `executar-relatorios`, `exportar-sped-contribuicoes`, `gerar-acoes-recomendadas`, `gerar-alertas`, `gerar-alertas-dispatcher`, `gerar-dre-tributaria`, `gerar-heatmap-tributario`, `gerar-pacote-evidencias`, `gerar-pdf-tributario`, `gerar-relatorio-anual`, `gerar-resumo-executivo-semanal`, `gerar-snapshots-conformidade`, `gerar-sped-ecd`, `gerar-sped-ecf` … (+39)
