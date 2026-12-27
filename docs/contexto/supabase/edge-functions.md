@@ -80,7 +80,7 @@ URL base: `https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/<slug>`. Metada
 | n8n-dispatch | n8n-dispatch | ACTIVE | 177 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/n8n-dispatch/index.ts |
 | nfe-upload-certificado | nfe-upload-certificado | ACTIVE | 178 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/nfe-upload-certificado/index.ts |
 | nfe-vinculo-proxy | nfe-vinculo-proxy | ACTIVE | 174 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/nfe-vinculo-proxy/index.ts |
-| notify-performance-alert | notify-performance-alert | ACTIVE | 178 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/notify-performance-alert/index.ts |
+| notify-performance-alert | notify-performance-alert | ACTIVE | 179 | não | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/notify-performance-alert/index.ts |
 | notify-saved-filter | notify-saved-filter | ACTIVE | 177 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/notify-saved-filter/index.ts |
 | observabilidade-banco | observabilidade-banco | ACTIVE | 13 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/observabilidade-banco/index.ts |
 | open-finance | open-finance | ACTIVE | 173 | sim | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/open-finance/index.ts |

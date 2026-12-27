@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 13:30 UTC
+
+- **edge functions** alterado (1): `notify-performance-alert`
+
 ## 2026-12-27 12:23 UTC
 
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`

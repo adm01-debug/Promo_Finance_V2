@@ -20,10 +20,10 @@
   },
   "branches": [
     {
-      "git_branch": "claude/feat-fornecedor-cadastrado-261227-0110",
-      "id": "a89b2b87-4858-4de0-bf52-8aa9164b6db8",
+      "git_branch": "claude/fix-entrada-contada-no-servidor-261227-0951",
+      "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",
       "is_default": false,
-      "name": "claude/feat-fornecedor-cadastrado-261227-0110",
+      "name": "claude/fix-entrada-contada-no-servidor-261227-0951",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },
