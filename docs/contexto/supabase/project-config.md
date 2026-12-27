@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -24,14 +24,6 @@
       "id": "a89b2b87-4858-4de0-bf52-8aa9164b6db8",
       "is_default": false,
       "name": "claude/feat-fornecedor-cadastrado-261227-0110",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "claude/fix-credito-quem-vendeu-nao-decide-261227-0129",
-      "id": "334f18ff-9f55-49d9-8df2-416046a2e60c",
-      "is_default": false,
-      "name": "claude/fix-credito-quem-vendeu-nao-decide-261227-0129",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },

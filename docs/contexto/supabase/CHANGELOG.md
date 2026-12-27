@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 12:23 UTC
+
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+- **migrations** adicionado (1): `20261226234500_scim_tokens_papel_revogado_nao_autoriza`
+- **policies (RLS)** alterado (1): `public.scim_tokens.Admins manage scim_tokens`
+
 ## 2026-12-26 21:32 UTC
 
 - **functions** alterado (5): `private.analises_credito_exige_campos()`, `private.analises_credito_grava_historico()`, `public.alterar_modo_fiscal_pedido(p_analise_id uuid, p_modo_fiscal text, p_motivo text, p_usuario_id uuid)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`
