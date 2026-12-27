@@ -225,7 +225,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/bling': { label: 'Bling', parent: '/integracoes', requiredRoles: ['admin', 'financeiro'] },
   '/integracoes': { label: 'Integrações', requiredRoles: ['admin'] },
-  '/status': { label: 'Status do Sistema' },
+  '/status': { label: 'Status do Sistema', requiredRoles: ['admin'] },
   '/style-guide': { label: 'Guia de Estilo' },
 };
 
