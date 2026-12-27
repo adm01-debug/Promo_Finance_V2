@@ -42,6 +42,7 @@ on:
           - decidir-regime
           - detectar-anomalias-financeiras
           - digest-silenciamentos-erro
+          - entrar
           - enviar-alerta-email
           - enviar-bitrix24-tributario
           - enviar-convite-organizacao

@@ -1,5 +1,4 @@
 import { useState, useRef, useCallback } from 'react';
-import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { logger } from '@/lib/logger';
@@ -107,47 +106,12 @@ export function useAuthValidation() {
    * contador: expor `record_failed_login` a `anon` faria qualquer terceiro
    * trancar a conta de um funcionário só chutando o e-mail dele.
    */
-  const logLoginAttempt = useCallback(
-    async (email: string, success: boolean, blockedReason?: string) => {
-      if (success) {
-        // Só `authenticated` executa a limpeza; se o RPC faltar (banco ainda sem
-        // a migration), o login não pode falhar por causa disso.
-        // `as unknown`: a migration da etapa R2 pode não estar aplicada no banco,
-        // então o RPC não aparece nos tipos gerados.
-        const { error: erroLimpeza } = await supabaseDyn.rpc('r2top5_limpa_tentativas', {
-          p_email: email,
-        });
-        if (erroLimpeza) logger.error('Erro ao limpar tentativas de login:', erroLimpeza);
-        return;
-      }
-
-      if (typeof supabase.rpc !== 'function') return;
-
-      // Idem: função fora dos tipos gerados enquanto a migration não sobe.
-      const { data, error } = await supabaseDyn.rpc<
-        Array<{ bloqueado?: boolean; motivo?: string; tentativas?: number }>
-      >('r2top5_registra_tentativa_falha', {
-        p_email: email,
-        p_ip_address: ipServidor.current ?? undefined,
-        p_user_agent: typeof navigator === 'undefined' ? undefined : navigator.userAgent,
-      });
-
-      if (error) {
-        logger.error('Erro ao registrar tentativa de login:', error);
-        return;
-      }
-
-      const registro = Array.isArray(data) ? data[0] : data;
-      if (!registro?.bloqueado) return;
-
-      logger.warn('Conta bloqueada por tentativas de login', {
-        motivo: registro.motivo ?? blockedReason,
-        tentativas: registro.tentativas,
-      });
-      toast.warning(registro.motivo ?? 'Conta temporariamente bloqueada por tentativas de login.');
-    },
-    []
-  );
+  /** Depois de entrar por outro caminho (biometria), zera as tentativas da própria conta. */
+  const limparTentativas = useCallback(async (email: string) => {
+    // Só `authenticated` executa a limpeza; se o RPC faltar, o login não pode falhar por isso.
+    const { error } = await supabaseDyn.rpc('r2top5_limpa_tentativas', { p_email: email });
+    if (error) logger.error('Erro ao limpar tentativas de login:', error);
+  }, []);
 
   /** IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */
   const obterOrigemLogin = useCallback(
@@ -167,7 +131,7 @@ export function useAuthValidation() {
     validateIp,
     validateGeo,
     checkBlockedIp,
-    logLoginAttempt,
+    limparTentativas,
     obterOrigemLogin,
     resetBlocks,
   };

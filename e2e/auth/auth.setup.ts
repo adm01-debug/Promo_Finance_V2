@@ -32,7 +32,11 @@ setup('authenticate', async ({ page }) => {
   await page.locator('#login-email').fill(email);
   await page.locator('#login-password').fill(password);
   const tokenResponse = page.waitForResponse(
-    (response) => response.url().includes('/auth/v1/token') && response.request().method() === 'POST',
+    // O login passa pela função `entrar`; sem ela publicada, segue direto para o Auth.
+    (response) =>
+      response.request().method() === 'POST' &&
+      (response.url().includes('/auth/v1/token') ||
+        (response.url().includes('/functions/v1/entrar') && response.status() !== 404)),
     { timeout: 15_000 },
   );
   await page.getByRole('button', { name: /Acessar Plataforma/i }).click();

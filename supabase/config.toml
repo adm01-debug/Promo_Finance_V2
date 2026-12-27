@@ -26,6 +26,10 @@ verify_jwt = false
 [functions.expert-agent]
 verify_jwt = false
 
+# verify_jwt=false: login por e-mail e senha, chamado antes de existir sessao; limite por endereco e espera apos senha errada no proprio codigo.
+[functions.entrar]
+verify_jwt = false
+
 [functions.conciliacao-ia]
 verify_jwt = true
 

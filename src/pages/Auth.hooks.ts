@@ -9,6 +9,7 @@ import { useDeviceDetection } from '@/hooks/useDeviceDetection';
 import { useWebAuthn } from '@/hooks/useWebAuthn';
 import { useAuthValidation } from '@/hooks/useAuthValidation';
 import { readSloFailure, type SloFailureSnapshot } from '@/lib/sso-slo-state';
+import { entrar } from '@/lib/entrar';
 import { env } from '@/config/env';
 
 // Validation schemas
@@ -70,7 +71,7 @@ export function useAuthPage() {
     validateIp,
     validateGeo,
     checkBlockedIp,
-    logLoginAttempt,
+    limparTentativas,
     obterOrigemLogin,
     resetBlocks,
   } = useAuthValidation();
@@ -208,25 +209,9 @@ export function useAuthPage() {
     setAccountLocked(false);
 
     try {
-      // Check account lockout — uses is_user_locked (boolean, granted to anon).
-      // get_lockout_details is revoked from anon (lockout oracle risk); this wrapper
-      // returns only true/false without exposing counts or remaining duration.
-      const { data: isLocked, error: lockoutError } = await supabase.rpc('is_user_locked', {
-        _email: email,
-      });
-
-      if (!lockoutError && isLocked === true) {
-        setAccountLocked(true);
-        setLockoutMessage('Sua conta está temporariamente bloqueada. Tente novamente mais tarde.');
-        await logLoginAttempt(email, false, 'Conta bloqueada');
-        setIsLoading(false);
-        return;
-      }
-
       // Validate geo and IP
       const geoValidation = await validateGeo();
       if (!geoValidation.allowed) {
-        await logLoginAttempt(email, false, geoValidation.reason);
         toast.error('Acesso bloqueado: País não autorizado');
         setIsLoading(false);
         return;
@@ -234,7 +219,6 @@ export function useAuthPage() {
 
       const ipValidation = await validateIp();
       if (!ipValidation.allowed) {
-        await logLoginAttempt(email, false, ipValidation.reason);
         toast.error('Acesso bloqueado: IP não autorizado');
         setIsLoading(false);
         return;
@@ -242,34 +226,20 @@ export function useAuthPage() {
 
       const isBlocked = await checkBlockedIp();
       if (isBlocked) {
-        await logLoginAttempt(email, false, 'IP bloqueado permanentemente');
         toast.error('Este IP está bloqueado. Contate o administrador.');
         setIsLoading(false);
         return;
       }
 
       // Sign in
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const recusa = await entrar(email, password);
 
-      if (error) {
-        // O contador roda dentro do banco (r2top5_registra_tentativa_falha): a
-        // função não devolve dado de outra conta e não aceita tentar gravar uma
-        // falha em nome de terceiros sem que o próprio banco registre o evento,
-        // então não há oráculo de bloqueio nem lockout forçado pelo cliente.
-        await logLoginAttempt(email, false, error.message);
-
-        if (error.message.includes('Invalid login credentials')) {
-          toast.error('Email ou senha incorretos');
-        } else if (error.message.includes('Email not confirmed')) {
-          toast.error('Email não confirmado. Verifique sua caixa de entrada.');
-        } else {
-          toast.error(error.message);
-        }
+      if (recusa?.emEspera) {
+        setAccountLocked(true);
+        setLockoutMessage(recusa.mensagem);
+      } else if (recusa) {
+        toast.error(recusa.mensagem);
       } else {
-        // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-        await supabase.rpc('reset_failed_attempts', { _email: email });
-        await logLoginAttempt(email, true);
-
         const {
           data: { user },
         } = await supabase.auth.getUser();
@@ -280,7 +250,6 @@ export function useAuthPage() {
         toast.success('Login realizado com sucesso!');
       }
     } catch {
-      await logLoginAttempt(email, false, 'Erro desconhecido');
       toast.error('Erro ao realizar login');
     } finally {
       setIsLoading(false);
@@ -311,7 +280,7 @@ export function useAuthPage() {
 
     if (result.success && result.userId) {
       toast.success('Autenticação biométrica bem-sucedida!');
-      await logLoginAttempt(email, true);
+      await limparTentativas(email);
       await checkDevice(result.userId, obterOrigemLogin());
       toast.info('Para completar o login biométrico, a integração com o backend é necessária.');
     }
