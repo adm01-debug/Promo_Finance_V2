@@ -13,6 +13,7 @@ import { sounds } from '@/lib/sound-feedback';
 import { haptic } from '@/lib/haptic-feedback';
 import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
+import { QuemAssina } from '@/components/aprovacoes/QuemAssina';
 import { useSituacaoAprovacaoConta } from '@/hooks/useSituacaoAprovacaoConta';
 import { exigeAprovacao } from '@/lib/alcadaPagamento';
 import { updateComLockOtimista } from '@/lib/optimistic-lock';
@@ -364,6 +365,7 @@ export function RegistrarPagamentoDialog({
               somaDoDia={situacao.data?.valor_na_alcada}
               limiteAnalista={situacao.data?.limite_analista}
             />
+            <QuemAssina contaId={conta.id} pendente={temSolicitacaoPendente} />
           </div>
         )}
         <AvisoFornecedorCadastro
@@ -560,7 +562,12 @@ export function RegistrarPagamentoDialog({
               ) : (
                 <Button
                   type="submit"
-                  disabled={updateMutation.isPending || aprovacaoBloqueada || semCadastroBloqueia}
+                  disabled={
+                    updateMutation.isPending ||
+                    aprovacaoBloqueada ||
+                    semCadastroBloqueia ||
+                    situacao.data?.eu_pedi === true
+                  }
                   className="gap-2 bg-gradient-to-r from-success to-success/80 shadow-lg shadow-success/25 text-success-foreground"
                 >
                   {(updateMutation.isPending || alcada.isPending || situacao.isPending) && (
