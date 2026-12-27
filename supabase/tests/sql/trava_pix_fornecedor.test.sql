@@ -17,6 +17,8 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
 SELECT plan(34);
+-- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
+INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 

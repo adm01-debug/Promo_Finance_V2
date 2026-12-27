@@ -38,11 +38,17 @@ import { EmptyState } from '@/components/ui/micro-interactions';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import { AprovacoesPendentesConteudo } from './AprovacoesPendentesConteudo';
 import { QuemAssina } from './QuemAssina';
+import { nomeDe, useProfilesByIds } from '@/hooks/useProfilesByIds';
+import { useQuemPediu } from '@/hooks/useQuemPediu';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { iniciarTarefa, concluirTarefa } from '@/lib/task-funnel';
 
 export const AprovacoesPendentes = () => {
   const { data: solicitacoes, isLoading } = useSolicitacoesPendentes();
+  const { data: nomes } = useProfilesByIds((solicitacoes ?? []).map((s) => s.solicitado_por));
+  const { data: quemPediu } = useQuemPediu((solicitacoes ?? []).map((s) => s.id));
+  const pediu = (s: SolicitacaoAprovacao | null) =>
+    (s && quemPediu?.get(s.id)) || nomeDe(nomes, s?.solicitado_por);
   const aprovarMutation = useAprovarSolicitacao();
   const rejeitarMutation = useRejeitarSolicitacao();
   const addComentarioMutation = useAdicionarComentario();
@@ -213,7 +219,7 @@ export const AprovacoesPendentes = () => {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-background/50 p-3 rounded-lg border border-border/30">
+                      <div className="flex flex-wrap gap-x-6 gap-y-3 bg-background/50 p-3 rounded-lg border border-border/30 whitespace-nowrap">
                         <div className="space-y-1">
                           <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
                             Valor
@@ -223,7 +229,7 @@ export const AprovacoesPendentes = () => {
                             {formatCurrency(solicitacao.conta_pagar?.valor || 0)}
                           </div>
                         </div>
-                        <div className="space-y-1 border-l pl-4 border-border/30">
+                        <div className="space-y-1">
                           <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
                             Vencimento
                           </p>
@@ -236,20 +242,16 @@ export const AprovacoesPendentes = () => {
                             </span>
                           </div>
                         </div>
-                        <div className="space-y-1 border-l pl-4 border-border/30">
+                        <div className="space-y-1">
                           <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
                             Solicitante
                           </p>
-                          <div className="flex items-center gap-1.5 truncate">
+                          <div className="flex items-center gap-1.5">
                             <User className="h-4 w-4 text-muted-foreground" />
-                            <span className="text-sm truncate">
-                              {solicitacao.solicitante?.full_name ||
-                                solicitacao.solicitante?.email ||
-                                'Usuário'}
-                            </span>
+                            <span className="text-sm whitespace-normal">{pediu(solicitacao)}</span>
                           </div>
                         </div>
-                        <div className="space-y-1 border-l pl-4 border-border/30">
+                        <div className="space-y-1">
                           <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
                             Aguardando há
                           </p>
@@ -318,6 +320,7 @@ export const AprovacoesPendentes = () => {
 
           <AprovacoesPendentesConteudo
             detailsDialog={detailsDialog}
+            pediu={pediu(detailsDialog.solicitacao)}
             comentarios={comentarios}
             novoComentario={novoComentario}
             setNovoComentario={setNovoComentario}

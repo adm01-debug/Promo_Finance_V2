@@ -21,6 +21,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { AvisoFaixaSemAprovador } from '@/components/admin/AvisoFaixaSemAprovador';
 import {
   Select,
   SelectContent,
@@ -74,7 +75,7 @@ export default function AlcadaPagamentoAdmin() {
         <div className="container mx-auto p-6 relative z-10 space-y-8">
           <PageHeader
             title="Alçada de Pagamento a Fornecedor"
-            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima a Diretora Financeira ou um sócio, sem teto. Com ela fora, dois substitutos também podem assinar juntos. Quem pede não aprova nem paga. Contam o total da ordem de compra e a soma do dia para o fornecedor."
+            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima a Diretora Financeira ou um sócio, sem teto. Com ela fora, dois substitutos também podem assinar juntos. Quem pede não aprova nem paga. Contam o total da ordem de compra e o que soma para quem recebe, no dia e em sete dias."
             badge="RB-010 / RB-228"
             icon={ShieldCheck}
             gradientFrom="from-purple-600"
@@ -89,6 +90,8 @@ export default function AlcadaPagamentoAdmin() {
               Atribuir Papel
             </Button>
           </PageHeader>
+
+          <AvisoFaixaSemAprovador />
 
           <div className="grid grid-cols-1 gap-6">
             <Card className="bg-card/5 border-border backdrop-blur-xl">

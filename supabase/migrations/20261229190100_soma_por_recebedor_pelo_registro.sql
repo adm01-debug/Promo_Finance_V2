@@ -50,6 +50,11 @@ SELECT c.id, GREATEST(COALESCE(c.valor_pago, 0), CASE WHEN c.status = 'pago' THE
  WHERE GREATEST(COALESCE(c.valor_pago, 0), CASE WHEN c.status = 'pago' THEN c.valor ELSE 0 END) > 0
    AND NOT EXISTS (SELECT 1 FROM private.saidas_registradas s WHERE s.conta_pagar_id = c.id);
 
+-- Quantos dias somam, contando o próprio. Vale a linha mais nova.
+INSERT INTO public.parametros_pagamento (chave, valor, motivo)
+SELECT 'soma_dias', 7, 'Pagamentos sem pedido de compra para quem recebe somam nesta janela (decisão do dono, 27/12/2026)'
+ WHERE NOT EXISTS (SELECT 1 FROM public.parametros_pagamento p WHERE p.chave = 'soma_dias');
+
 -- 2. Quem recebe: também pela raiz do CNPJ e pela chave PIX ------------------------------------------------
 CREATE OR REPLACE FUNCTION private.chaves_do_recebedor(p_fornecedor_id uuid, p_nome text, p_documento text, p_categoria_id uuid)
  RETURNS text[]
@@ -116,6 +121,7 @@ SET search_path TO ''
 AS $function$
   WITH conta AS (
     SELECT c.id, c.data_vencimento AS vence, private.tem_lastro(c.id) AS lastro, h.hoje,
+           GREATEST(private.parametro_pagamento('soma_dias')::int - 1, 0) AS n,
            LEAST(COALESCE(p_dia, h.hoje), h.hoje) AS dia,
            private.chaves_do_recebedor(c.fornecedor_id, c.fornecedor_nome, c.fornecedor_documento, c.categoria_id) AS chaves
       FROM public.contas_pagar c, (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje) h
@@ -123,22 +129,22 @@ AS $function$
   ),
   -- Só o que vence perto, ou de que saiu dinheiro há pouco.
   candidatas AS (
-    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento BETWEEN k.vence - 6 AND k.vence + 6
+    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento BETWEEN k.vence - k.n AND k.vence + k.n
     UNION
     SELECT s.conta_pagar_id FROM conta k JOIN private.saidas_registradas s
-        ON s.registrado_em >= ((k.hoje - 6)::timestamp AT TIME ZONE 'America/Sao_Paulo')
+        ON s.registrado_em >= ((k.hoje - k.n)::timestamp AT TIME ZONE 'America/Sao_Paulo')
     UNION
-    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_pagamento BETWEEN k.dia - 6 AND k.hoje
+    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_pagamento BETWEEN k.dia - k.n AND k.hoje
     UNION
     SELECT COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) FROM conta k JOIN public.movimentacoes x
-        ON x.data_movimentacao >= k.dia - 7 AND x.data_movimentacao < k.hoje + 2 AND x.tipo = 'saida'
+        ON x.data_movimentacao >= k.dia - k.n - 1 AND x.data_movimentacao < k.hoje + 2 AND x.tipo = 'saida'
        AND COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) IS NOT NULL
     UNION
     SELECT x.conta_pagar_id FROM conta k JOIN public.asaas_transfers x
-        ON x.created_at >= ((k.hoje - 6)::timestamp AT TIME ZONE 'America/Sao_Paulo') AND x.conta_pagar_id IS NOT NULL
+        ON x.created_at >= ((k.hoje - k.n)::timestamp AT TIME ZONE 'America/Sao_Paulo') AND x.conta_pagar_id IS NOT NULL
   ),
   outras AS (
-    SELECT o.id, k.vence, k.dia, k.hoje, k.lastro, o.data_vencimento,
+    SELECT o.id, k.vence, k.dia, k.hoje, k.lastro, k.n, o.data_vencimento,
            GREATEST(o.valor, COALESCE(o.valor_pago, 0), COALESCE(m.total, 0), COALESCE(t.total, 0)) AS valor,
            (o.deleted_at IS NULL AND o.status <> 'cancelado') AS em_uso,
            (COALESCE(o.valor_pago, 0) > 0 OR o.status IN ('pago', 'parcial') OR COALESCE(m.total, 0) > 0 OR COALESCE(t.total, 0) > 0) AS saiu,
@@ -165,8 +171,8 @@ AS $function$
     SELECT o.id, o.valor,
            (o.dias && ARRAY[o.dia, o.hoje]) OR (o.data_vencimento = o.vence AND (o.em_uso OR o.saiu)) AS no_dia,
            NOT o.lastro AND NOT private.tem_lastro(o.id)
-             AND ((o.em_uso AND o.data_vencimento BETWEEN o.vence - 6 AND o.vence + 6)
-                  OR EXISTS (SELECT 1 FROM unnest(o.dias) d WHERE d BETWEEN o.dia - 6 AND o.hoje)) AS na_semana
+             AND ((o.em_uso AND o.data_vencimento BETWEEN o.vence - o.n AND o.vence + o.n)
+                  OR EXISTS (SELECT 1 FROM unnest(o.dias) d WHERE d BETWEEN o.dia - o.n AND o.hoje)) AS na_semana
       FROM outras o
   )
   SELECT q.id, q.valor, COALESCE(q.no_dia, false), COALESCE(q.na_semana, false) FROM marcadas q WHERE q.no_dia OR q.na_semana
@@ -754,8 +760,6 @@ BEGIN
     'valor_na_alcada', v_na_alcada,
     'limite_analista', private.alcada_limite_analista(),
     'cadastro', private.situacao_do_cadastro(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id),
-    'pediu', (SELECT COALESCE(p.full_name, p.email) FROM public.profiles p
-               WHERE p.id = COALESCE((SELECT x.user_id FROM public.solicitacoes_aprovacao x WHERE x.id = v_solicitacao), v_conta.user_id)),
     -- As contas que somam com esta para quem recebe, para quem aprova ver a lista junta.
     'somam', COALESCE((
       SELECT jsonb_agg(jsonb_build_object('descricao', c.descricao, 'fornecedor', c.fornecedor_nome, 'valor', q.valor, 'vencimento', c.data_vencimento, 'pago', c.status IN ('pago', 'parcial'))
@@ -775,3 +779,8 @@ BEGIN
        WHERE a.solicitacao_id = v_solicitacao), '[]'::jsonb));
 END
 $function$;
+
+-- 6. Conta de teste não aprova pagamento de verdade ---------------------------------------------------------------
+-- Fica cadastrada, com o papel desligado. `.invalid` é domínio reservado: nenhuma pessoa tem e-mail nele.
+UPDATE public.papeis_alcada_pagamento p SET ativo = false
+  FROM auth.users u WHERE u.id = p.user_id AND p.ativo AND u.email ILIKE '%.invalid';

@@ -10,6 +10,8 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 SELECT plan(98);
+-- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
+INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -113,7 +115,7 @@ SELECT pg_temp.conta('a2', 4900, 'GRAFICA SAO JOSE', NULL, '2031-01-11');
 SELECT is(pg_temp.paga('a1'), :recusa, 'fornecedor digitado de R$ 4.900 pede aprovação, como o cadastrado');
 SELECT is(pg_temp.fluxo('a1'), 'ok 1', 'aprovada pelo analista, é paga');
 SELECT is(pg_temp.paga('a2'), :recusa, 'a segunda soma com ela, pelo nome digitado');
-SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('a2'))) - '{limite_analista,eu_pedi,libera_em,titular_ausente,substitutos,assinaturas}'::text[],
+SELECT is(pg_temp.valor('lanca', format('public.situacao_aprovacao_conta(%L)', pg_temp.id('a2'))) - '{limite_analista,somam,eu_pedi,libera_em,titular_ausente,substitutos,assinaturas}'::text[],
           '{"exige": true, "liberada": false, "valor_na_alcada": 9800, "cadastro": "avisar"}'::jsonb, 'a tela recebe o motivo');
 SELECT is(pg_temp.pede('a2'), 'ok 1', 'pedido de aprovação');
 SELECT is(pg_temp.aprova('analista', 'a2'), 'alcada_insuficiente', 'o analista não aprova a soma');
@@ -156,7 +158,7 @@ INSERT INTO _pares VALUES
   (4, 'Zero Um', '01.222.333/0001-81', 'Zero Dois', '1222333000181', true, 'CNPJ sem o zero da frente'),
   (5, 'Tintas Boa Vista', NULL, 'Outro Nome Qualquer', '33.000.167/0001-01', true, 'um com o nome, outro com o CNPJ do mesmo cadastro'),
   (6, 'Outro Nome Aqui', '33000167000101', 'Apelido das Tintas', NULL, true, 'um com o CNPJ, outro com o nome fantasia do cadastro'),
-  (7, 'Matriz Azul', '11.222.333/0001-81', 'Filial Verde', '11.222.333/0002-62', false, 'CNPJ de filial é outro recebedor'),
+  (7, 'Matriz Azul', '11.222.333/0001-81', 'Filial Verde', '11.222.333/0002-62', true, 'filial soma com a matriz'),
   (8, 'Ana Lima', NULL, 'Ana Lins', NULL, false, 'nomes parecidos não se misturam');
 UPDATE public.fornecedores SET nome_fantasia = 'Apelido das Tintas' WHERE id = (SELECT forn FROM _fx);
 SELECT pg_temp.conta('pa' || n, 3000, a, da, '2031-05-01'::date + n), pg_temp.conta('pb' || n, 3000, b, db, '2031-05-01'::date + n) FROM _pares;
