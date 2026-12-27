@@ -22150,6 +22150,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      quem_pediu_aprovacao: {
+        Args: { p_solicitacoes: string[] }
+        Returns: { nome: string; solicitacao_id: string }[]
+      }
       situacao_aprovacao_conta: {
         Args: { p_conta_pagar_id: string; p_dia?: string }
         Returns: Json
