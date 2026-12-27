@@ -3,7 +3,7 @@
 -- Decisões do dono, 27/12/2026. Acima do limite aprova a Diretora ou um sócio, sozinho. Com a Diretora
 -- fora, vale também a dupla: dois substitutos juntos, quem responder primeiro. Com só o sócio fora, a
 -- dupla vale apenas no que a Diretora pediu. Um substituto só nunca libera. Quem pediu ou lançou não
--- assina; se era um dos dois, entra a reserva. Fora = férias que vêm do Departamento Pessoal, ou
+-- assina; se era um dos dois, decide o sócio, e a reserva entra se ele também não puder. Fora = férias que vêm do Departamento Pessoal, ou
 -- ausência registrada aqui. Dupla acima de R$ 20.000 espera 4 horas, e um titular pode cancelar.
 
 -- 1. Papéis e ausência ------------------------------------------------------------------------------
@@ -105,6 +105,13 @@ AS $function$
                    WHERE s.conta_pagar_id = p_conta_pagar_id AND p_user_id IN (s.user_id, s.solicitado_por)))
 $function$;
 
+CREATE OR REPLACE FUNCTION private.eu_pedi_a_conta(p_conta_pagar_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$ SELECT private.pediu_a_conta(p_conta_pagar_id, auth.uid()) $function$;
+
 -- A dupla vale para esta conta? Nulo = não. Senão, quem está fora: a Diretora; ou, quando nenhum
 -- titular pode aprovar (está fora, ou foi quem pediu), o que estiver fora.
 CREATE OR REPLACE FUNCTION private.titulares_fora(p_conta_pagar_id uuid)
@@ -120,7 +127,7 @@ AS $function$
      WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio')
      GROUP BY p.user_id
   )
-  SELECT CASE WHEN bool_or(t.diretora AND t.fora IS NOT NULL)
+  SELECT CASE WHEN (bool_or(t.diretora) AND bool_and(NOT t.diretora OR t.fora IS NOT NULL))
                 OR (bool_and(t.fora IS NOT NULL OR t.pediu) AND bool_or(t.fora IS NOT NULL))
               THEN jsonb_agg(t.fora ORDER BY t.fora ->> 'nome') FILTER (WHERE t.fora IS NOT NULL) END
     FROM t
@@ -154,13 +161,15 @@ AS $function$
   SELECT EXISTS (SELECT 1 FROM public.contas_pagar c JOIN public.user_empresas e ON e.empresa_id = c.empresa_id
                   WHERE c.id = p_conta_pagar_id AND e.user_id = p_user_id AND e.ativo)
      AND EXISTS (SELECT 1 FROM public.user_roles r
-                  WHERE r.user_id = p_user_id AND r.is_active AND r.role IN ('admin', 'financeiro'))
+                  WHERE r.user_id = p_user_id AND r.is_active AND r.role IN ('admin', 'financeiro')
+                    AND (r.expires_at IS NULL OR r.expires_at > now()))
      AND private.ausencia_de(p_user_id) IS NULL
      AND NOT private.pediu_a_conta(p_conta_pagar_id, p_user_id)
 $function$;
 
--- Quem pode assinar em dupla esta conta: os dois substitutos que estiverem livres; faltando um, a
--- reserva. Vazio enquanto a dupla não valer.
+-- Quem pode assinar em dupla esta conta: os dois substitutos, se estiverem livres. Faltando um, a
+-- reserva só entra quando nenhum titular pode assinar; senão a conta é do titular. Com menos de duas
+-- pessoas não há dupla. Vazio enquanto ela não valer.
 CREATE OR REPLACE FUNCTION private.substitutos_da_conta(p_conta_pagar_id uuid)
 RETURNS SETOF uuid
 LANGUAGE sql
@@ -173,10 +182,16 @@ AS $function$
      WHERE p.ativo AND p.papel IN ('substituto_diretora', 'substituto_reserva')
        AND private.livre_para_assinar(p.user_id, p_conta_pagar_id)
      GROUP BY p.user_id
+  ), dupla AS (
+    SELECT l.user_id FROM livres l
+     WHERE l.principal
+        OR ((SELECT count(*) FROM livres x WHERE x.principal) < 2
+            AND NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento t
+                             WHERE t.ativo AND t.papel IN ('diretora_financeira', 'socio')
+                               AND private.livre_para_assinar(t.user_id, p_conta_pagar_id)))
   )
-  SELECT l.user_id FROM livres l
-   WHERE private.titulares_fora(p_conta_pagar_id) IS NOT NULL
-     AND (l.principal OR (SELECT count(*) FROM livres x WHERE x.principal) < 2)
+  SELECT d.user_id FROM dupla d
+   WHERE private.titulares_fora(p_conta_pagar_id) IS NOT NULL AND (SELECT count(*) FROM dupla) >= 2
 $function$;
 
 CREATE OR REPLACE FUNCTION private.substituto_vale(p_user_id uuid, p_conta_pagar_id uuid)
@@ -214,8 +229,8 @@ REVOKE ALL ON FUNCTION private.ausencia_de(uuid, date), private.titulares_fora(u
   private.quem_pede_nao_paga(), private.pediu_e_quer_pagar(uuid, uuid), private.livre_para_assinar(uuid, uuid), private.substitutos_da_conta(uuid)
   FROM PUBLIC, anon, authenticated;
 -- A aprovação roda com o papel de quem aprova; por isso estas respondem a quem está logado.
-REVOKE ALL ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean) TO authenticated;
+REVOKE ALL ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean), private.eu_pedi_a_conta(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean), private.eu_pedi_a_conta(uuid) TO authenticated;
 
 -- Avisos, para quem tem estes papéis na alçada.
 CREATE OR REPLACE FUNCTION private.avisa_alcada(p_quem uuid[], p_titulo text, p_mensagem text, p_conta_pagar_id uuid DEFAULT NULL)
@@ -227,7 +242,7 @@ AS $function$
   INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
   SELECT q.id, (SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id), 'alcada', p_titulo, p_mensagem, 'alta',
          p_conta_pagar_id, CASE WHEN p_conta_pagar_id IS NOT NULL THEN 'conta_pagar' END,
-         CASE WHEN p_conta_pagar_id IS NOT NULL THEN '/aprovacoes' ELSE '/admin/alcada-pagamento' END
+         '/aprovacoes'
     FROM (SELECT DISTINCT x AS id FROM unnest(p_quem) x WHERE x IS NOT NULL) q
 $function$;
 
@@ -358,12 +373,15 @@ BEGIN
   IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_quem AND p.ativo) THEN
     RAISE EXCEPTION 'A ausência só vale para quem tem papel na alçada' USING ERRCODE = '42501';
   END IF;
-  -- Falta de última hora: um titular ou a reserva registra. Os dois substitutos, não: é a ausência
-  -- que dá a assinatura a eles.
+  -- Falta de última hora: um titular registra a de qualquer um; a reserva, só a de um titular, porque a
+  -- de um substituto daria a assinatura a ela. Os dois substitutos não registram a falta de ninguém.
   IF v_quem <> v_uid AND NOT EXISTS (
        SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo
-       HAVING bool_or(p.papel IN ('diretora_financeira', 'socio')) OR (bool_or(p.papel = 'substituto_reserva') AND NOT bool_or(p.papel = 'substituto_diretora'))) THEN
-    RAISE EXCEPTION 'A ausência de outra pessoa é registrada por um titular ou pela reserva' USING ERRCODE = '42501';
+       HAVING bool_or(p.papel IN ('diretora_financeira', 'socio'))
+           OR (bool_or(p.papel = 'substituto_reserva') AND NOT bool_or(p.papel = 'substituto_diretora')
+               AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento q
+                            WHERE q.user_id = v_quem AND q.ativo AND q.papel IN ('diretora_financeira', 'socio')))) THEN
+    RAISE EXCEPTION 'Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular' USING ERRCODE = '42501';
   END IF;
   IF p_inicio IS NULL OR p_fim IS NULL OR p_fim < p_inicio OR p_inicio < (now() AT TIME ZONE 'America/Sao_Paulo')::date
      OR p_fim > p_inicio + 90 THEN
@@ -377,6 +395,11 @@ BEGIN
   INSERT INTO public.ausencias_alcada (user_id, inicio, fim, motivo, registrada_por)
   VALUES (v_quem, p_inicio, p_fim, NULLIF(btrim(p_motivo), ''), v_uid) RETURNING id INTO v_id;
   PERFORM private.avisa_ausencia(v_quem, p_inicio, p_fim);
+  IF v_quem <> v_uid THEN
+    PERFORM private.avisa_alcada(ARRAY[v_quem], 'Marcaram você como fora',
+      format('De %s a %s, por %s. Se você está em serviço, desminta agora na tela de Aprovações.', to_char(p_inicio, 'DD/MM'), to_char(p_fim, 'DD/MM/YYYY'),
+             (SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = v_uid)));
+  END IF;
   RETURN v_id;
 END
 $function$;
@@ -615,8 +638,8 @@ BEGIN
     RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023';
   END IF;
 
-  -- Segregação de função: quem solicitou ou lançou a conta nunca a aprova.
-  IF v_uid = v_solicitante_id OR v_uid = v_lancador_id THEN
+  -- Segregação de função: quem lançou ou pediu a conta, alguma vez, nunca a aprova.
+  IF v_uid = v_solicitante_id OR v_uid = v_lancador_id OR private.eu_pedi_a_conta(v_conta_pagar_id) THEN
     RAISE EXCEPTION 'autoaprovacao_nao_permitida' USING ERRCODE = '42501';
   END IF;
 
@@ -723,6 +746,7 @@ AS $function$
        AND a.user_id IS DISTINCT FROM ult.user_id
        AND a.user_id IS DISTINCT FROM ult.solicitado_por
        AND a.user_id IS DISTINCT FROM c.user_id
+       AND NOT private.pediu_a_conta(p_conta_pagar_id, a.user_id)
        AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01   -- tolerância da conciliação
        AND a.fornecedor_assinado IS NOT DISTINCT FROM c.fornecedor_id
   )
@@ -859,8 +883,11 @@ BEGIN
   END IF;
 
   -- Quem pediu não registra a saída do dinheiro. A conciliação só confirma o que o extrato mostra, e
-  -- só até o valor dele.
-  IF NOT v_dispensa AND v_do_extrato + 0.01 < v_saida AND private.pediu_e_quer_pagar(NEW.id, v_uid) THEN
+  -- só até o valor dele. "Pago" sem dizer o valor é a conta inteira.
+  IF NOT v_dispensa
+     AND NOT (v_do_extrato > 0 AND v_do_extrato + 0.01 >= GREATEST(v_saida,
+              CASE WHEN NEW.status = 'pago' THEN NEW.valor - abs(COALESCE(NEW.valor_ajuste_conciliacao, 0)) ELSE 0 END))
+     AND private.pediu_e_quer_pagar(NEW.id, v_uid) THEN
     RAISE EXCEPTION 'Quem pediu o pagamento não pode pagar'
       USING ERRCODE = '42501', HINT = 'Outra pessoa do Financeiro registra este pagamento.';
   END IF;
@@ -954,7 +981,8 @@ BEGIN
   SELECT cp.id, cp.empresa_id, cp.fornecedor_id, cp.valor, cp.valor_pago, cp.status, cp.deleted_at
     INTO v_conta
     FROM public.contas_pagar cp
-   WHERE cp.id = p_conta_pagar_id;
+   WHERE cp.id = p_conta_pagar_id
+     FOR UPDATE;   -- quem cancela a liberação espera, e o PIX lê a aprovação já decidida
 
   IF NOT FOUND OR v_conta.deleted_at IS NOT NULL OR v_conta.empresa_id IS DISTINCT FROM p_empresa_id THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'conta_nao_encontrada',

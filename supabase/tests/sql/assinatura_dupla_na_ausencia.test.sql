@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(108);
+SELECT plan(126);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS compras, gen_random_uuid() AS ana, gen_random_uuid() AS beto, gen_random_uuid() AS rita,
   gen_random_uuid() AS dora, gen_random_uuid() AS jo, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
@@ -119,7 +119,7 @@ SELECT is(pg_temp.conta('r2', 9000, 'compras', 'beto'), 'ok ok', 'um lança, o s
 SELECT is(pg_temp.podem('r2'), 'ana, rita', 'pedir a aprovação também impede');
 SELECT is(pg_temp.conta('r3', 900, 'ana') || ' ' || pg_temp.assina('r3', 'beto') || ' ' || pg_temp.assina('r3', 'rita'), 'ok ok pendente 1/2 aprovado 2/2', 'conta pequena que a analista pediu: a dupla também resolve');
 SELECT is(pg_temp.marca('beto', 0, 2), 'marcada', 'um substituto também sai');
-SELECT is(pg_temp.podem('r1'), 'rita', 'pedida por uma e com o outro fora, sobra uma pessoa');
+SELECT is(pg_temp.podem('r1'), 'ninguém', 'pedida por uma e com o outro fora, sobra uma pessoa: não há dupla');
 SELECT is(pg_temp.assina('r2', 'rita') || ' ' || pg_temp.assina('r2', 'beto'), 'pendente 1/2 autoaprovacao_nao_permitida', 'uma pessoa só nunca libera');
 SELECT is(pg_temp.assina('r2', 'ana'), 'aprovado 2/2', 'com a segunda, libera');
 
@@ -166,8 +166,8 @@ SELECT is(pg_temp.assina('s2', 'ana'), 'alcada_insuficiente', 'e a dupla não as
 SELECT is(pg_temp.conta('s3', 8000, 'dora') || ' ' || pg_temp.podem('s3'), 'ok ok ana, rita', 'no que a Diretora pediu, com o sócio fora, vale a dupla');
 SELECT is(pg_temp.conta('s6', 900, 'dora') || ' ' || pg_temp.assina('s6', 'ana'), 'ok ok aprovado 1/1', 'pequeno, pedido pela Diretora: a analista aprova');
 SELECT is(pg_temp.avisados('Pagamento pedido por um titular foi aprovado', 's6'), 'jo', 'e o outro titular é avisado');
-SELECT is(pg_temp.marca_outro('ana', 'dora', 0), 'A ausência de outra pessoa é registrada por um titular ou pela reserva', 'substituta não registra a falta da Diretora');
-SELECT is(pg_temp.marca_outro('otto', 'dora', 0), 'A ausência de outra pessoa é registrada por um titular ou pela reserva', 'nem quem não tem papel');
+SELECT is(pg_temp.marca_outro('ana', 'dora', 0), 'Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular', 'substituta não registra a falta da Diretora');
+SELECT is(pg_temp.marca_outro('otto', 'dora', 0), 'Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular', 'nem quem não tem papel');
 SELECT is(pg_temp.marca_outro('rita', 'dora', 0), 'marcada', 'a reserva registra');
 SELECT is((SELECT p.nome FROM public.ausencias_alcada a JOIN _p p ON p.id = a.registrada_por, _fx WHERE a.user_id = dora AND a.inicio = hoje AND a.encerrada_em IS NULL), 'rita', 'e fica guardado quem registrou');
 SELECT is(pg_temp.conta('s4', 25000) || ' ' || pg_temp.podem('s4'), 'ok ok ana, rita', 'os dois titulares fora: a dupla');
@@ -215,8 +215,33 @@ SELECT is(pg_temp.conta('x3', 1000) || ' ' || pg_temp.assina('x3', 'ana'), 'ok o
 INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, conta_pagar_id, tipo, valor, data_movimentacao, descricao, origem) SELECT empresa, empresa, pg_temp.id('x3'), 'saida', 0.01, hoje, '_t', 'conciliacao' FROM _fx;
 SELECT is(pg_temp.paga('x3', 'compras'), 'Quem pediu o pagamento não pode pagar', 'um centavo conciliado não libera o resto para quem pediu');
 
+-- 9. Mais contornos ----------------------------------------------------------------------------------------------------------
+UPDATE public.ausencias_alcada SET encerrada_em = now() WHERE encerrada_em IS NULL;
+SELECT is(pg_temp.conta('y1', 1000) || ' ' || pg_temp.assina('y1', 'ana'), 'ok ok aprovado 1/1', 'aprovada');
+SELECT is(pg_temp.api('compras', format('UPDATE public.contas_pagar SET status = ''pago'' WHERE id = %L RETURNING status', pg_temp.id('y1'))), 'Quem pediu o pagamento não pode pagar', 'pago sem dizer o valor também é pagar');
+SELECT is(pg_temp.api('compras', format('UPDATE public.contas_pagar SET status = ''parcial'' WHERE id = %L RETURNING status', pg_temp.id('y1'))), 'Quem pediu o pagamento não pode pagar', 'e parcial sem valor');
+SELECT is(pg_temp.marca('dora', 0, 0), 'marcada', 'a Diretora sai; o sócio fica');
+SELECT is(pg_temp.conta('y2', 8000, 'ana') || ' ' || pg_temp.podem('y2'), 'ok ok ninguém', 'pedido pela analista, com o sócio em serviço: não há dupla');
+SELECT is(pg_temp.assina('y2', 'rita') || ' ' || pg_temp.assina('y2', 'jo'), 'alcada_insuficiente aprovado 1/1', 'a reserva não assina; o sócio decide');
+SELECT is(pg_temp.conta('y3', 8000) || ' ' || pg_temp.podem('y3'), 'ok ok ana, beto', 'pedido por outra pessoa: o sócio ou os dois substitutos');
+SELECT is(pg_temp.marca_outro('rita', 'beto', 0), 'Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular', 'a reserva não tira um substituto do caminho');
+SELECT is(pg_temp.marca_outro('rita', 'jo', 0), 'marcada', 'a falta do sócio ela registra');
+SELECT is(pg_temp.avisados('Marcaram você como fora'), 'dora, jo', 'e quem foi marcado é avisado na hora');
+SELECT is((SELECT acao_url FROM public.alertas a, _fx WHERE a.user_id = jo AND a.titulo = 'Marcaram você como fora' LIMIT 1), '/aprovacoes', 'com o caminho para desmentir');
+SELECT is(COALESCE(NULLIF(pg_temp.api('jo', format('SELECT public.encerrar_ausencia_alcada(%L)::text', (SELECT a.id FROM public.ausencias_alcada a, _fx WHERE a.user_id = jo AND a.encerrada_em IS NULL))), ''), 'desmentida'), 'desmentida', 'e desmente');
+SELECT is(pg_temp.conta('y4', 9000, 'jo'), 'ok ok', 'o sócio pede');
+SELECT is(pg_temp.api('jo', format('UPDATE public.solicitacoes_aprovacao SET status = ''cancelado'' WHERE id = %L RETURNING status', pg_temp.ultimo('y4'))) || ' ' || pg_temp.pede('y4', 'otto'), 'cancelado ok', 'cancela, e outra pessoa pede de novo');
+SELECT is(pg_temp.assina('y4', 'jo'), 'autoaprovacao_nao_permitida', 'ele continua sem poder aprovar');
+UPDATE public.user_roles SET expires_at = now() - interval '1 day' WHERE user_id = (SELECT beto FROM _fx);
+SELECT is(pg_temp.podem('y3'), 'ninguém', 'acesso vencido não conta como livre');
+UPDATE public.user_roles SET expires_at = NULL WHERE user_id = (SELECT beto FROM _fx);
+INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT otto, 'diretora_financeira' FROM _fx;
+SELECT is(pg_temp.podem('y3'), 'ninguém', 'duas Diretoras e só uma fora: a outra aprova');
+UPDATE public.papeis_alcada_pagamento SET ativo = false WHERE user_id = (SELECT otto FROM _fx);
+SELECT matches(pg_get_functiondef('public.reservar_pix_fornecedor(uuid,uuid,uuid,numeric,text,text,text,boolean)'::regprocedure), 'FOR UPDATE;', 'o PIX trava a conta antes de ler a aprovação');
+
 SELECT is((SELECT count(*)::int FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'private'
-            AND p.proname IN ('ausencia_de', 'titulares_fora', 'quem_aprova', 'dupla_libera_em', 'parametro_pagamento', 'pediu_a_conta', 'pediu_e_quer_pagar', 'quem_pede_nao_paga', 'substitutos_da_conta')
+            AND p.proname IN ('ausencia_de', 'titulares_fora', 'quem_aprova', 'dupla_libera_em', 'parametro_pagamento', 'pediu_a_conta', 'pediu_e_quer_pagar', 'quem_pede_nao_paga', 'substitutos_da_conta', 'livre_para_assinar')
             AND has_function_privilege('authenticated', p.oid, 'EXECUTE')), 0, 'as regras não são chamadas de fora');
 
 SELECT * FROM finish();
