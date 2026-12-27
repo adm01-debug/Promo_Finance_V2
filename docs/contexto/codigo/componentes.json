@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1113,
- "orfaos": 26,
+ "total": 1110,
+ "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
    "src/components/ui/accordion.tsx",
@@ -76,13 +76,11 @@
    "src/pages/admin/InsightsIA.tsx"
   ],
   "KpiCard": [
-   "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/contabilidade/sped-ecf-wizard/wizard-atoms.tsx",
    "src/components/contabilidade/SpedEcdWizardBits.tsx",
    "src/pages/tributario/KpiCard.tsx"
   ],
   "KpiChip": [
-   "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/contabilidade/sped-ecf-wizard/wizard-atoms.tsx",
    "src/components/contabilidade/SpedEcdWizardBits.tsx"
   ],
@@ -97,7 +95,6 @@
    "src/pages/tributario/PisCofinsCreditos.MemoriaTable.tsx"
   ],
   "MetaField": [
-   "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/contabilidade/sped-ecf-wizard/wizard-atoms.tsx",
    "src/components/contabilidade/SpedEcdWizardBits.tsx"
   ],
@@ -150,7 +147,6 @@
    "src/pages/tributario/OnboardingTributario.parts.tsx"
   ],
   "StepPills": [
-   "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/contabilidade/sped-ecf-wizard/wizard-atoms.tsx",
    "src/components/contabilidade/SpedEcdWizardBits.tsx"
   ],
@@ -2130,10 +2126,11 @@
     "AssinaturaDialog"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 226,
    "dominio": "components/asaas",
    "hooks_locais": [
-    "useAsaas"
+    "useAsaas",
+    "useConfirmarPorEmpresa"
    ],
    "tabelas": [],
    "edges": [],
@@ -2226,10 +2223,11 @@
     "LinkPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 246,
    "dominio": "components/asaas",
    "hooks_locais": [
-    "useAsaas"
+    "useAsaas",
+    "useConfirmarPorEmpresa"
    ],
    "tabelas": [],
    "edges": [],
@@ -2260,10 +2258,11 @@
     "NovaCobrancaDialog"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 356,
    "dominio": "components/asaas",
    "hooks_locais": [
-    "useAsaas"
+    "useAsaas",
+    "useConfirmarPorEmpresa"
    ],
    "tabelas": [
     "contas_receber"
@@ -2413,10 +2412,11 @@
     "TransferenciaPixDialog"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 216,
    "dominio": "components/asaas",
    "hooks_locais": [
-    "useAsaas"
+    "useAsaas",
+    "useEmpresaEmUso"
    ],
    "tabelas": [],
    "edges": [],
@@ -2739,7 +2739,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -3497,7 +3497,7 @@
     "PortalClientePanel"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 148,
    "dominio": "components/clientes",
    "hooks_locais": [
     "useCreatePortalToken",
@@ -5799,23 +5799,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/contabilidade/sped-ecd-atoms.tsx",
-   "exports": [
-    "KpiCard",
-    "KpiChip",
-    "MetaField",
-    "StepPills"
-   ],
-   "export_default": null,
-   "linhas": 119,
-   "dominio": "components/contabilidade",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/contabilidade/sped-ecf-historico/AlertasResumo.tsx",
    "exports": [
     "AlertasResumo",
@@ -7903,6 +7886,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/empresa/EscolhaDaEmpresa.tsx",
+   "exports": [
+    "EmpresaDaOperacao",
+    "EscolhaDaEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "dominio": "components/empresa",
+   "hooks_locais": [
+    "useEmpresaEmUso"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 8,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/empresas/AnimatedCounter.tsx",
    "exports": [
     "AnimatedCounter"
@@ -9764,7 +9764,7 @@
     "PagamentoRecorrenteForm"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 401,
    "dominio": "components/pagamentos-recorrentes",
    "hooks_locais": [
     "useAllCentrosCusto",
@@ -9842,7 +9842,7 @@
    "dominio": "components/pix-hub",
    "hooks_locais": [
     "useAsaas",
-    "useEmpresas"
+    "useEmpresaEmUso"
    ],
    "tabelas": [],
    "edges": [],
@@ -9978,7 +9978,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -10001,11 +10001,11 @@
     "ApuracaoMensal"
    ],
    "export_default": "ApuracaoMensal",
-   "linhas": 400,
+   "linhas": 403,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
-    "useAllEmpresas",
-    "useApuracoesTributarias"
+    "useApuracoesTributarias",
+    "useEmpresaEmUso"
    ],
    "tabelas": [],
    "edges": [],
@@ -10212,12 +10212,13 @@
     "DashboardReformaTributaria"
    ],
    "export_default": "DashboardReformaTributaria",
-   "linhas": 317,
+   "linhas": 319,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAlertasTributarios",
     "useAllEmpresas",
     "useApuracoesTributarias",
+    "useEmpresaEmUso",
     "useReformaTributaria"
    ],
    "tabelas": [],
@@ -10306,11 +10307,11 @@
     "GestorCreditosTributarios"
    ],
    "export_default": "GestorCreditosTributarios",
-   "linhas": 496,
+   "linhas": 497,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
-    "useAllEmpresas",
-    "useCreditosTributarios"
+    "useCreditosTributarios",
+    "useEmpresaEmUso"
    ],
    "tabelas": [],
    "edges": [],
@@ -10448,29 +10449,15 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/reforma-tributaria/KPIComparativo.tsx",
-   "exports": [
-    "KPIComparativo"
-   ],
-   "export_default": "KPIComparativo",
-   "linhas": 50,
-   "dominio": "components/reforma-tributaria",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
    "exports": [
     "ModuloIRPJCSLL"
    ],
    "export_default": "ModuloIRPJCSLL",
-   "linhas": 307,
+   "linhas": 310,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
-    "useAllEmpresas",
+    "useEmpresaEmUso",
     "useIRPJCSLL"
    ],
    "tabelas": [],
@@ -10547,10 +10534,10 @@
     "OperacoesLista"
    ],
    "export_default": "OperacoesLista",
-   "linhas": 164,
+   "linhas": 165,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
-    "useAllEmpresas",
+    "useEmpresaEmUso",
     "useOperacoesTributaveis"
    ],
    "tabelas": [],
@@ -12893,7 +12880,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -12909,7 +12896,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -12947,7 +12934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 517,
+   "usado_por": 516,
    "orfao": false
   },
   {
@@ -13037,7 +13024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 547,
+   "usado_por": 546,
    "orfao": false
   },
   {
@@ -13432,7 +13419,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 264,
+   "usado_por": 263,
    "orfao": false
   },
   {
@@ -13778,7 +13765,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {
@@ -13877,7 +13864,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 180,
+   "usado_por": 179,
    "orfao": false
   },
   {
@@ -13935,7 +13922,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 90,
+   "usado_por": 89,
    "orfao": false
   },
   {
@@ -13990,7 +13977,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 95,
+   "usado_por": 94,
    "orfao": false
   },
   {
@@ -14315,22 +14302,6 @@
    "edges": [],
    "usado_por": 19,
    "orfao": false
-  },
-  {
-   "arquivo": "src/hooks/usePrefetchRoutes.tsx",
-   "exports": [
-    "PrefetchOnVisible"
-   ],
-   "export_default": null,
-   "linhas": 30,
-   "dominio": "hooks",
-   "hooks_locais": [
-    "usePrefetchRoutes"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/lib/toast-confetti.tsx",
@@ -14816,14 +14787,14 @@
     "Asaas"
    ],
    "export_default": "Asaas",
-   "linhas": 420,
+   "linhas": 434,
    "dominio": "pages",
    "hooks_locais": [
     "useAbrirDownload",
-    "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
     "useAuth",
+    "useEmpresaEmUso",
     "useUrlTab"
    ],
    "tabelas": [],
@@ -15944,7 +15915,7 @@
     "DashboardEmpresa"
    ],
    "export_default": "DashboardEmpresa",
-   "linhas": 383,
+   "linhas": 384,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -15952,6 +15923,7 @@
     "useContasPagar",
     "useContasReceber",
     "useDashboardKPIs",
+    "useEmpresaEmUso",
     "useEmpresas"
    ],
    "tabelas": [],
@@ -16113,7 +16085,7 @@
     "Expert"
    ],
    "export_default": "Expert",
-   "linhas": 439,
+   "linhas": 444,
    "dominio": "pages",
    "hooks_locais": [
     "useConfirm",
@@ -16480,10 +16452,10 @@
     "PixHub"
    ],
    "export_default": "PixHub",
-   "linhas": 115,
+   "linhas": 119,
    "dominio": "pages",
    "hooks_locais": [
-    "useEmpresas"
+    "useEmpresaEmUso"
    ],
    "tabelas": [],
    "edges": [],
@@ -16972,6 +16944,7 @@
    "hooks_locais": [
     "useAllEmpresas",
     "useDashboardTributario",
+    "useEmpresaEmUso",
     "useExportarSped",
     "useRelatorioAnual"
    ],
@@ -17496,22 +17469,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
-   "exports": [
-    "CatalogoTab"
-   ],
-   "export_default": null,
-   "linhas": 240,
-   "dominio": "pages/tributario",
-   "hooks_locais": [
-    "useCatalogoEstrategiasElisao"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
    "orfao": false
   },
   {

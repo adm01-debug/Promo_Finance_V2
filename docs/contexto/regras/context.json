@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "235ba5a5becd2d0d6ffd9e013b8621aac1786f1c",
+  "sha": "beea246596d3c7eabec879292b4630c28f39e851",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 14:03 UTC",
+  "generated_at": "2026-12-27 14:51 UTC",
   "files_total": 5524,
-  "code_files": 4969,
-  "code_lines": 712802
+  "code_files": 4968,
+  "code_lines": 712685
  },
  "version": "1.3.2",
- "facts_hash": "8104e5e38689ae97",
+ "facts_hash": "526181ebd1d2ed61",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1905,
+   ".ts": 1903,
    ".tsx": 1526,
-   ".sql": 1384,
+   ".sql": 1385,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -46214,6 +46214,15 @@
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
    },
    {
+    "name": "trg_empresas_vincula_criador",
+    "when": "AFTER INSERT",
+    "table": "empresas",
+    "function": "vincular_criador_empresa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -52963,6 +52972,19 @@
      "devolucoes_sinal",
      "devolucoes_sinal_historico",
      "v_devolucao"
+    ]
+   },
+   "vincular_criador_empresa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_usuario uuid := auth.uid(); v_papel public.app_role; BEGIN IF v_usuario IS NULL THEN RETURN NEW; END IF; IF public.has_role(v_usuario, 'admin'::public.app_role) THEN v_papel := 'admin'; ELSIF public.has_role(v_usuario, 'financeiro'::public.app_role) THEN v_papel := 'financeiro'; ELSE RETURN NEW; END IF; INSERT INTO public.user_empresas (user_id, empresa_id, role) VALUES (v_usuario, NEW.id, v_papel) ON CONFLICT (user_id, empresa_id) DO NOTHING; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "user_empresas"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -63146,6 +63168,7 @@
    "supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
    "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
    "supabase/migrations/20261228110000_g35_isencao_acesso_auditoria.sql",
+   "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -76244,6 +76267,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.vincular_criador_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -80758,12 +80789,12 @@
      "gerar-resumo-financeiro-diario"
     ],
     "rpc_transitive": [
-     "definir_empresa_padrao",
      "export_asaas_audit_csv",
      "get_asaas_payment_stats",
-     "log_audit"
+     "log_audit",
+     "registrar_auditoria_config"
     ],
-    "deps_count": 98
+    "deps_count": 102
    },
    {
     "path": "/audit-logs",
@@ -81404,7 +81435,7 @@
     "rpc_transitive": [
      "registrar_auditoria_config"
     ],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "/dashboard-receber",
@@ -81526,7 +81557,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 58
+    "deps_count": 60
    },
    {
     "path": "/financeiro",
@@ -81809,7 +81840,7 @@
      "aprovar_solicitacao_pagamento",
      "registrar_auditoria_config"
     ],
-    "deps_count": 76
+    "deps_count": 80
    },
    {
     "path": "/portal/:token",
@@ -81865,7 +81896,7 @@
      "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 166
+    "deps_count": 168
    },
    {
     "path": "/relatorios",
@@ -87476,7 +87507,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1304,
+  "components_count": 1298,
   "hooks": [
    {
     "name": "useContacts",
@@ -87549,10 +87580,6 @@
    {
     "name": "useSpedEcdRascunho",
     "file": "src/components/contabilidade/useSpedEcdRascunho.ts"
-   },
-   {
-    "name": "usePageTransition",
-    "file": "src/components/layout/page-transition.constants.ts"
    },
    {
     "name": "useTransitionDefaults",
@@ -88499,6 +88526,10 @@
     "file": "src/hooks/useConfirm.tsx"
    },
    {
+    "name": "useConfirmarPorEmpresa",
+    "file": "src/hooks/useConfirmarPorEmpresa.tsx"
+   },
+   {
     "name": "useConformidadeFiscal",
     "file": "src/hooks/useConformidadeFiscal.ts"
    },
@@ -88701,6 +88732,10 @@
    {
     "name": "useDivergenciasConciliacao",
     "file": "src/hooks/useDivergenciasConciliacao.ts"
+   },
+   {
+    "name": "useEmpresaEmUso",
+    "file": "src/hooks/useEmpresaEmUso.ts"
    },
    {
     "name": "useAllEmpresas",
@@ -91293,8 +91328,8 @@
   },
   {
    "module": "src/components",
-   "files": 1301,
-   "lines": 213198,
+   "files": 1295,
+   "lines": 213006,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -91592,8 +91627,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 496,
-   "lines": 71095,
+   "files": 499,
+   "lines": 71269,
    "tables": [
     "acoes_recomendadas",
     "acordos_parcelamento",
@@ -92193,8 +92228,8 @@
   },
   {
    "module": "src/pages",
-   "files": 332,
-   "lines": 55111,
+   "files": 333,
+   "lines": 54960,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -92869,8 +92904,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1277,
-   "lines": 114385,
+   "files": 1278,
+   "lines": 114437,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -101996,11 +102031,6 @@
     "values": "federal | estadual"
    },
    {
-    "file": "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
-    "name": "StatusObrigacao",
-    "values": "pendente | em_andamento | transmitida | atrasada | nao_aplicavel"
-   },
-   {
     "file": "src/components/reforma-tributaria/RelatoriosContabeisTributarios.types.ts",
     "name": "TipoRelatorio",
     "values": "dre-tributario | balancete | comparativo | creditos | carga-efetiva"
@@ -108030,10 +108060,6 @@
     "msg": ";\nimport { Badge } from "
    },
    {
-    "file": "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
-    "msg": ";\nimport { Badge } from "
-   },
-   {
     "file": "src/pages/tributario/oportunidades-elisao/HistoricoTab.tsx",
     "msg": ";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from "
    },
@@ -109234,6 +109260,14 @@
    {
     "file": "supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+    "value": "financeiro"
    }
   ],
   "comments": [
@@ -109488,14 +109522,6 @@
    {
     "file": "src/components/auth/MFASettings.tsx",
     "text": "E-056: erro de consulta não pode virar \"nenhuma sessão ativa\". */}"
-   },
-   {
-    "file": "src/components/auth/PermissionGate.hoc.tsx",
-    "text": "* HOC de permissão para componentes que só devem montar para quem tem a"
-   },
-   {
-    "file": "src/components/auth/PermissionGate.hoc.tsx",
-    "text": "permissão. Mantido como API pública: `PermissionGate` cobre o caso inline,"
    },
    {
     "file": "src/components/auth/PermissionGate.tsx",
@@ -138331,12 +138357,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/components/layout/page-transition.constants.ts",
-    "field": "type",
-    "value": "tween",
-    "kind": "escreve"
-   },
-   {
     "file": "src/components/layout/sidebar/MobileBottomNav.tsx",
     "field": "type",
     "value": "spring",
@@ -157583,6 +157603,18 @@
     "name": "não exporta nada com a fila vazia"
    },
    {
+    "file": "src/components/asaas/__tests__/NovaCobrancaDialog.empresa.test.tsx",
+    "name": "NovaCobrancaDialog — por qual empresa"
+   },
+   {
+    "file": "src/components/asaas/__tests__/NovaCobrancaDialog.empresa.test.tsx",
+    "name": "com mais de uma, mostra a empresa e só emite depois de confirmar"
+   },
+   {
+    "file": "src/components/asaas/__tests__/NovaCobrancaDialog.empresa.test.tsx",
+    "name": "com uma só, emite direto como antes"
+   },
+   {
     "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
     "name": "TransferenciaPixDialog — idempotência"
    },
@@ -157597,6 +157629,10 @@
    {
     "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
     "name": "(c) o payload enviado leva valor numérico, chave_pix, tipo_chave e empresa_id"
+   },
+   {
+    "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
+    "name": "com mais de uma empresa, a confirmação diz de qual conta sai"
    },
    {
     "file": "src/components/auth/__tests__/EmpresaGuard.vinculo.test.tsx",
@@ -157625,14 +157661,6 @@
    {
     "file": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
     "name": "erro de leitura não vira "
-   },
-   {
-    "file": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
-    "name": "withPermission"
-   },
-   {
-    "file": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
-    "name": "envolve o componente no PermissionGate com a permissao informada"
    },
    {
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
@@ -157809,6 +157837,14 @@
    {
     "file": "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
     "name": "pedido sem vendedor: só decide depois de confirmar que não vendeu"
+   },
+   {
+    "file": "src/components/clientes/__tests__/PortalClientePanel.test.tsx",
+    "name": "PortalClientePanel"
+   },
+   {
+    "file": "src/components/clientes/__tests__/PortalClientePanel.test.tsx",
+    "name": "copia a URL completa do portal, não só o token"
    },
    {
     "file": "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx",
@@ -161921,78 +161957,6 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/ImportacaoXMLPanel.test.tsx",
     "name": "não afirma conformidade fiscal antes da importação"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "KPIComparativo"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "Cálculo de variação"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "exibe variação positiva"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "exibe variação negativa"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "exibe Estável quando variação < 0.5%"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "exibe Estável para variação zero"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "Cores semânticas"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "variação positiva tem cor success"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "variação negativa tem cor destructive"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "Modo invertido"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "variação negativa fica verde quando invertido"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "variação positiva fica vermelha quando invertido"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "Edge cases"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "retorna null quando valorAnterior é 0"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "variação de 100% (dobrou)"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "valores muito pequenos"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "className"
-   },
-   {
-    "file": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-    "name": "aplica className adicional"
    },
    {
     "file": "src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx",
@@ -166495,6 +166459,26 @@
     "name": "tira o que mudaria o filtro do PostgREST e mantém o número do pedido"
    },
    {
+    "file": "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+    "name": "useEmpresaEmUso"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+    "name": "usa a escolhida, mesmo que outra venha antes na ordem alfabética"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+    "name": "com mais de uma e nenhuma escolhida, não escolhe pela pessoa"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+    "name": "com uma empresa só, ela é a resposta e nada aparece"
+   },
+   {
+    "file": "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+    "name": "empresa desativada não entra; a que a permissão esconde, sim"
+   },
+   {
     "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
     "name": "useEstrategiasElisaoCatalogoAdmin"
    },
@@ -166517,6 +166501,10 @@
    {
     "file": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
     "name": "traduz código duplicado (23505) e falta de permissão (42501)"
+   },
+   {
+    "file": "src/hooks/__tests__/useExpertActions.recusa.test.tsx",
+    "name": "useExpertActions - motivo da recusa"
    },
    {
     "file": "src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx",
@@ -167353,6 +167341,10 @@
    {
     "file": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
     "name": "com uma só, não pergunta"
+   },
+   {
+    "file": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+    "name": "empresa desativada não aparece na lista"
    },
    {
     "file": "src/hooks/__tests__/usePreferenciasSistema.test.tsx",
@@ -184079,6 +184071,14 @@
     "name": "user_id can be set"
    },
    {
+    "file": "src/pages/__tests__/Asaas.empresa.test.tsx",
+    "name": "Asaas — empresa das cobranças"
+   },
+   {
+    "file": "src/pages/__tests__/Asaas.empresa.test.tsx",
+    "name": "sem escolha, pede a empresa e não consulta nenhuma"
+   },
+   {
     "file": "src/pages/__tests__/ConciliacaoPendentesConteudo.virtual.test.tsx",
     "name": "ConciliacaoPendentesConteudo (E-070)"
    },
@@ -184093,6 +184093,18 @@
    {
     "file": "src/pages/__tests__/ConciliacaoPendentesConteudo.virtual.test.tsx",
     "name": "deep-link ?txId= monta o cartão alvo fora da janela inicial"
+   },
+   {
+    "file": "src/pages/__tests__/Expert.acao-recusada.test.tsx",
+    "name": "Expert - ação recusada pelo banco"
+   },
+   {
+    "file": "src/pages/__tests__/Expert.acao-recusada.test.tsx",
+    "name": "diz o motivo e o botão continua disponível"
+   },
+   {
+    "file": "src/pages/__tests__/Expert.acao-recusada.test.tsx",
+    "name": "aceita fica como executada"
    },
    {
     "file": "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx",
@@ -184189,6 +184201,18 @@
    {
     "file": "src/pages/__tests__/NotFound.voltar.test.tsx",
     "name": "Alt+← faz o mesmo Voltar fora do MainLayout"
+   },
+   {
+    "file": "src/pages/__tests__/PixHub.empresa.test.tsx",
+    "name": "Central PIX — empresa que recebe"
+   },
+   {
+    "file": "src/pages/__tests__/PixHub.empresa.test.tsx",
+    "name": "a cobrança sai pela empresa escolhida, visível na tela"
+   },
+   {
+    "file": "src/pages/__tests__/PixHub.empresa.test.tsx",
+    "name": "sem empresa escolhida, não deixa receber"
    },
    {
     "file": "src/pages/__tests__/ResetPassword.test.tsx",
@@ -185193,34 +185217,6 @@
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.contrato.test.ts",
     "name": "CODIGOS_AVALIADOS_PELO_MOTOR espelha os detectores em disco"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "CatalogoTab — catálogo de estratégias de elisão"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "lê public.estrategias_elisao ordenado por código"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "exibe base legal, fórmula, prazo e custo que não existem em nenhuma outra tela"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "separa o que o motor avalia do que exige análise manual"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "filtra por base legal"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "mostra a mensagem real do erro quando a rejeição não é um Error"
-   },
-   {
-    "file": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-    "name": "catálogo vazio não finge conteúdo"
    },
    {
     "file": "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx",
@@ -201689,6 +201685,15 @@
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
    },
    {
+    "name": "trg_empresas_vincula_criador",
+    "when": "AFTER INSERT",
+    "table": "empresas",
+    "function": "vincular_criador_empresa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -208440,6 +208445,19 @@
      "v_devolucao"
     ]
    },
+   "vincular_criador_empresa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_usuario uuid := auth.uid(); v_papel public.app_role; BEGIN IF v_usuario IS NULL THEN RETURN NEW; END IF; IF public.has_role(v_usuario, 'admin'::public.app_role) THEN v_papel := 'admin'; ELSIF public.has_role(v_usuario, 'financeiro'::public.app_role) THEN v_papel := 'financeiro'; ELSE RETURN NEW; END IF; INSERT INTO public.user_empresas (user_id, empresa_id, role) VALUES (v_usuario, NEW.id, v_papel) ON CONFLICT (user_id, empresa_id) DO NOTHING; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "user_empresas"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -213324,7 +213342,6 @@
       "escreve:src/components/expert/ProactiveSuggestions.tsx"
      ],
      "tween": [
-      "escreve:src/components/layout/page-transition.constants.ts",
       "escreve:src/components/layout/transitions/presets.ts"
      ],
      "failure_count": [
@@ -221756,6 +221773,7 @@
    "supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
    "supabase/migrations/20261228090000_decisao_do_pedido_sinal_e_modo_fiscal.sql",
    "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql",
+   "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -222103,6 +222121,7 @@
    "validar_chave_pix_fornecedor",
    "validar_duplicidade_avancada",
    "validar_duplicidade_financeira",
+   "vincular_criador_empresa",
    "watch_cron_failures",
    "webhook_claim",
    "webhook_dequeue_retries",
@@ -234944,6 +234963,14 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.vincular_criador_empresa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
    },
    {
     "kind": "revoke",
@@ -251483,7 +251510,7 @@
   },
   "src/components/asaas/AssinaturaDialog.tsx": {
    "path": "src/components/asaas/AssinaturaDialog.tsx",
-   "lines": 210,
+   "lines": 227,
    "exports": [
     "function AssinaturaDialog"
    ],
@@ -251570,7 +251597,7 @@
   },
   "src/components/asaas/LinkPagamentoDialog.tsx": {
    "path": "src/components/asaas/LinkPagamentoDialog.tsx",
-   "lines": 230,
+   "lines": 247,
    "exports": [
     "function LinkPagamentoDialog"
    ],
@@ -251599,7 +251626,7 @@
   },
   "src/components/asaas/NovaCobrancaDialog.tsx": {
    "path": "src/components/asaas/NovaCobrancaDialog.tsx",
-   "lines": 338,
+   "lines": 357,
    "exports": [
     "function NovaCobrancaDialog"
    ],
@@ -251722,7 +251749,7 @@
   },
   "src/components/asaas/TransferenciaPixDialog.tsx": {
    "path": "src/components/asaas/TransferenciaPixDialog.tsx",
-   "lines": 211,
+   "lines": 217,
    "exports": [
     "function TransferenciaPixDialog"
    ],
@@ -251815,9 +251842,19 @@
     "asaas"
    ]
   },
+  "src/components/asaas/__tests__/NovaCobrancaDialog.empresa.test.tsx": {
+   "path": "src/components/asaas/__tests__/NovaCobrancaDialog.empresa.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "NovaCobrancaDialog — por qual empresa",
+    "com mais de uma, mostra a empresa e só emite depois de confirmar",
+    "com uma só, emite direto como antes"
+   ]
+  },
   "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx": {
    "path": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
-   "lines": 121,
+   "lines": 141,
    "is_test": true,
    "errors": [
     "botão de confirmação ainda não montado"
@@ -251837,7 +251874,8 @@
     "TransferenciaPixDialog — idempotência",
     "(a) retentativa após falha carrega a mesma idempotency_key",
     "(b) nova intenção depois de um sucesso usa idempotency_key diferente",
-    "(c) o payload enviado leva valor numérico, chave_pix, tipo_chave e empresa_id"
+    "(c) o payload enviado leva valor numérico, chave_pix, tipo_chave e empresa_id",
+    "com mais de uma empresa, a confirmação diz de qual conta sai"
    ]
   },
   "src/components/asaas/tabs/CobrancasTab.helpers.ts": {
@@ -252235,17 +252273,6 @@
     ";\nimport { useMfaSessoes } from "
    ]
   },
-  "src/components/auth/PermissionGate.hoc.tsx": {
-   "path": "src/components/auth/PermissionGate.hoc.tsx",
-   "lines": 21,
-   "exports": [
-    "function withPermission"
-   ],
-   "rule_comments": [
-    "* HOC de permissão para componentes que só devem montar para quem tem a",
-    "permissão. Mantido como API pública: `PermissionGate` cobre o caso inline,"
-   ]
-  },
   "src/components/auth/PermissionGate.tsx": {
    "path": "src/components/auth/PermissionGate.tsx",
    "lines": 66,
@@ -252360,15 +252387,6 @@
     "sem registros: explica quando a verificação aparece",
     "mostra sessão ativa com prazo e as expiradas em ",
     "erro de leitura não vira "
-   ]
-  },
-  "src/components/auth/__tests__/PermissionGate.hoc.test.tsx": {
-   "path": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
-   "lines": 24,
-   "is_test": true,
-   "tests": [
-    "withPermission",
-    "envolve o componente no PermissionGate com a permissao informada"
    ]
   },
   "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx": {
@@ -253393,7 +253411,7 @@
   },
   "src/components/clientes/PortalClientePanel.tsx": {
    "path": "src/components/clientes/PortalClientePanel.tsx",
-   "lines": 147,
+   "lines": 149,
    "exports": [
     "function PortalClientePanel"
    ],
@@ -253458,6 +253476,15 @@
     "margem abaixo de 2x mostra o motivo comercial e o Financeiro ainda recusa",
     "quem vendeu o pedido não consegue decidir",
     "pedido sem vendedor: só decide depois de confirmar que não vendeu"
+   ]
+  },
+  "src/components/clientes/__tests__/PortalClientePanel.test.tsx": {
+   "path": "src/components/clientes/__tests__/PortalClientePanel.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "PortalClientePanel",
+    "copia a URL completa do portal, não só o token"
    ]
   },
   "src/components/clientes/__tests__/RiscoCreditoCard.test.tsx": {
@@ -257187,24 +257214,6 @@
    ],
    "percents": [
     "transition={{ delay: idx * 0.05 }}"
-   ]
-  },
-  "src/components/contabilidade/sped-ecd-atoms.tsx": {
-   "path": "src/components/contabilidade/sped-ecd-atoms.tsx",
-   "lines": 120,
-   "exports": [
-    "function StepPills",
-    "function MetaField",
-    "function KpiChip",
-    "function KpiCard"
-   ]
-  },
-  "src/components/contabilidade/sped-ecd-types.ts": {
-   "path": "src/components/contabilidade/sped-ecd-types.ts",
-   "lines": 8,
-   "exports": [
-    "type Step",
-    "const STEPS"
    ]
   },
   "src/components/contabilidade/useSpedEcdRascunho.ts": {
@@ -262075,6 +262084,14 @@
    ],
    "doc": "EmpresaScopeBar — substitui o EmpresaSwitcher legado. - Mostra badges das empresas em escopo - Toggle \"📊 Consolidado\" / \"🎯 Focado\" - Multi-select via popover (consolidado) - Single-select via popover (focado) - Suporta atalho Cmd+E (ou Ctrl+E) para abrir"
   },
+  "src/components/empresa/EscolhaDaEmpresa.tsx": {
+   "path": "src/components/empresa/EscolhaDaEmpresa.tsx",
+   "lines": 50,
+   "exports": [
+    "function EscolhaDaEmpresa",
+    "function EmpresaDaOperacao"
+   ]
+  },
   "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx": {
    "path": "src/components/empresa/__tests__/EmpresaActionPicker.fontes.test.tsx",
    "lines": 140,
@@ -264228,27 +264245,6 @@
     "Renderiza somente quando explicitamente solicitado para evitar contaminar a UI do app."
    ]
   },
-  "src/components/layout/page-transition.constants.ts": {
-   "path": "src/components/layout/page-transition.constants.ts",
-   "lines": 40,
-   "exports": [
-    "const pageVariants",
-    "const slideVariants",
-    "const fadeVariants",
-    "const scaleVariants",
-    "function usePageTransition"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "tween",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "usePageTransition"
-   ]
-  },
   "src/components/layout/__tests__/DownloadsTray.test.tsx": {
    "path": "src/components/layout/__tests__/DownloadsTray.test.tsx",
    "lines": 103,
@@ -265847,7 +265843,7 @@
   },
   "src/components/pagamentos-recorrentes/PagamentoRecorrenteForm.tsx": {
    "path": "src/components/pagamentos-recorrentes/PagamentoRecorrenteForm.tsx",
-   "lines": 394,
+   "lines": 402,
    "exports": [
     "function PagamentoRecorrenteForm"
    ]
@@ -266205,7 +266201,7 @@
   },
   "src/components/reforma-tributaria/ApuracaoMensal.tsx": {
    "path": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-   "lines": 401,
+   "lines": 404,
    "exports": [
     "function ApuracaoMensal"
    ],
@@ -266501,7 +266497,7 @@
   },
   "src/components/reforma-tributaria/DashboardReformaTributaria.tsx": {
    "path": "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
-   "lines": 318,
+   "lines": 320,
    "exports": [
     "function DashboardReformaTributaria"
    ],
@@ -266572,7 +266568,7 @@
   },
   "src/components/reforma-tributaria/GestorCreditosTributarios.tsx": {
    "path": "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-   "lines": 497,
+   "lines": 498,
    "exports": [
     "function GestorCreditosTributarios"
    ],
@@ -266717,17 +266713,9 @@
     "function IncentivosFiscaisPanelCardsResumo"
    ]
   },
-  "src/components/reforma-tributaria/KPIComparativo.tsx": {
-   "path": "src/components/reforma-tributaria/KPIComparativo.tsx",
-   "lines": 51,
-   "exports": [
-    "function KPIComparativo"
-   ],
-   "doc": "KPI COM COMPARATIVO TEMPORAL Badge com ↑↓% vs período anterior"
-  },
   "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx": {
    "path": "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
-   "lines": 308,
+   "lines": 311,
    "exports": [
     "function ModuloIRPJCSLL"
    ],
@@ -266779,14 +266767,6 @@
     }
    ],
    "doc": "Esfera federativa de uma obrigação do catálogo canônico."
-  },
-  "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts": {
-   "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
-   "lines": 119,
-   "exports": [
-    "const OBRIGACOES"
-   ],
-   "doc": "Definição das obrigações acessórias"
   },
   "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx": {
    "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.presenter.tsx",
@@ -266866,23 +266846,9 @@
    ],
    "doc": "COMPONENTE: OBRIGAÇÕES ACESSÓRIAS Dashboard de compliance tributário"
   },
-  "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts": {
-   "path": "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
-   "lines": 19,
-   "exports": [
-    "type StatusObrigacao",
-    "interface ObrigacaoStatus"
-   ],
-   "enums": [
-    {
-     "name": "StatusObrigacao",
-     "values": "pendente | em_andamento | transmitida | atrasada | nao_aplicavel"
-    }
-   ]
-  },
   "src/components/reforma-tributaria/OperacoesLista.tsx": {
    "path": "src/components/reforma-tributaria/OperacoesLista.tsx",
-   "lines": 165,
+   "lines": 166,
    "exports": [
     "function OperacoesLista"
    ],
@@ -267130,7 +267096,7 @@
   },
   "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
-   "lines": 126,
+   "lines": 133,
    "is_test": true,
    "tests": [
     "ApuracaoMensal - download da apuracao",
@@ -267213,7 +267179,7 @@
   },
   "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
-   "lines": 143,
+   "lines": 150,
    "is_test": true,
    "rule_comments": [
     "valor que o usuário não pode apropriar."
@@ -267316,31 +267282,6 @@
     "não afirma conformidade fiscal antes da importação"
    ]
   },
-  "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx": {
-   "path": "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-   "lines": 87,
-   "is_test": true,
-   "tests": [
-    "KPIComparativo",
-    "Cálculo de variação",
-    "exibe variação positiva",
-    "exibe variação negativa",
-    "exibe Estável quando variação < 0.5%",
-    "exibe Estável para variação zero",
-    "Cores semânticas",
-    "variação positiva tem cor success",
-    "variação negativa tem cor destructive",
-    "Modo invertido",
-    "variação negativa fica verde quando invertido",
-    "variação positiva fica vermelha quando invertido",
-    "Edge cases",
-    "retorna null quando valorAnterior é 0",
-    "variação de 100% (dobrou)",
-    "valores muito pequenos",
-    "className",
-    "aplica className adicional"
-   ]
-  },
   "src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx",
    "lines": 92,
@@ -267384,7 +267325,7 @@
   },
   "src/components/reforma-tributaria/__tests__/OperacoesLista.exportar.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/OperacoesLista.exportar.test.tsx",
-   "lines": 94,
+   "lines": 97,
    "is_test": true,
    "doc": "O botão \"Exportar operações\" existia na UI sem `onClick` — clicar não gerava arquivo nenhum. Aqui travamos que o CSV recebe exatamente a lista filtrada pela busca (e não as 50 linhas que a tabela recorta na tela).",
    "tests": [
@@ -276717,6 +276658,16 @@
     "useConfirm"
    ]
   },
+  "src/hooks/useConfirmarPorEmpresa.tsx": {
+   "path": "src/hooks/useConfirmarPorEmpresa.tsx",
+   "lines": 64,
+   "exports": [
+    "function useConfirmarPorEmpresa"
+   ],
+   "hooks": [
+    "useConfirmarPorEmpresa"
+   ]
+  },
   "src/hooks/useConformidadeFiscal.ts": {
    "path": "src/hooks/useConformidadeFiscal.ts",
    "lines": 99,
@@ -278319,6 +278270,17 @@
     "useDivergenciasConciliacao"
    ]
   },
+  "src/hooks/useEmpresaEmUso.ts": {
+   "path": "src/hooks/useEmpresaEmUso.ts",
+   "lines": 43,
+   "exports": [
+    "interface EmpresaEmUso",
+    "function useEmpresaEmUso"
+   ],
+   "hooks": [
+    "useEmpresaEmUso"
+   ]
+  },
   "src/hooks/useEmpresas.ts": {
    "path": "src/hooks/useEmpresas.ts",
    "lines": 132,
@@ -278578,7 +278540,7 @@
   },
   "src/hooks/useExpertActions.ts": {
    "path": "src/hooks/useExpertActions.ts",
-   "lines": 108,
+   "lines": 115,
    "exports": [
     "const acaoPedeEmpresa",
     "function useExpertActions"
@@ -282479,7 +282441,7 @@
   },
   "src/hooks/usePerguntarEmpresa.tsx": {
    "path": "src/hooks/usePerguntarEmpresa.tsx",
-   "lines": 73,
+   "lines": 71,
    "exports": [
     "function usePerguntarEmpresa"
    ],
@@ -282804,13 +282766,6 @@
     "staleTime: 2 * 60 * 1000,",
     "window.requestIdleCallback(prefetch, { timeout: 3000 });",
     "{ timeout: 2000 }"
-   ]
-  },
-  "src/hooks/usePrefetchRoutes.tsx": {
-   "path": "src/hooks/usePrefetchRoutes.tsx",
-   "lines": 31,
-   "exports": [
-    "function PrefetchOnVisible"
    ]
   },
   "src/hooks/usePrevisaoTributaria.ts": {
@@ -286222,7 +286177,7 @@
   },
   "src/hooks/useUserEmpresas.ts": {
    "path": "src/hooks/useUserEmpresas.ts",
-   "lines": 265,
+   "lines": 267,
    "exports": [
     "interface UserEmpresaLink",
     "function useUserEmpresas",
@@ -288204,6 +288159,18 @@
     "tira o que mudaria o filtro do PostgREST e mantém o número do pedido"
    ]
   },
+  "src/hooks/__tests__/useEmpresaEmUso.test.ts": {
+   "path": "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "useEmpresaEmUso",
+    "usa a escolhida, mesmo que outra venha antes na ordem alfabética",
+    "com mais de uma e nenhuma escolhida, não escolhe pela pessoa",
+    "com uma empresa só, ela é a resposta e nada aparece",
+    "empresa desativada não entra; a que a permissão esconde, sim"
+   ]
+  },
   "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx": {
    "path": "src/hooks/__tests__/useEstrategiasElisaoCatalogoAdmin.test.tsx",
    "lines": 108,
@@ -288215,6 +288182,14 @@
     "criar insere, invalida o cache e avisa",
     "atualizar, alternarAtivo e excluir filtram pelo id",
     "traduz código duplicado (23505) e falta de permissão (42501)"
+   ]
+  },
+  "src/hooks/__tests__/useExpertActions.recusa.test.tsx": {
+   "path": "src/hooks/__tests__/useExpertActions.recusa.test.tsx",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "useExpertActions - motivo da recusa"
    ]
   },
   "src/hooks/__tests__/useExpertContext.inadimplencia.test.tsx": {
@@ -288725,13 +288700,14 @@
   },
   "src/hooks/__tests__/usePerguntarEmpresa.test.tsx": {
    "path": "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
-   "lines": 63,
+   "lines": 73,
    "is_test": true,
    "tests": [
     "usePerguntarEmpresa",
     "com mais de uma empresa, pergunta e usa a escolhida",
     "fechar sem escolher não escolhe por ninguém",
-    "com uma só, não pergunta"
+    "com uma só, não pergunta",
+    "empresa desativada não aparece na lista"
    ]
   },
   "src/hooks/__tests__/usePreferenciasSistema.test.tsx": {
@@ -308668,7 +308644,7 @@
   },
   "src/pages/Asaas.tsx": {
    "path": "src/pages/Asaas.tsx",
-   "lines": 421,
+   "lines": 435,
    "exports": [
     "function Asaas"
    ],
@@ -309655,7 +309631,7 @@
   },
   "src/pages/DashboardEmpresa.tsx": {
    "path": "src/pages/DashboardEmpresa.tsx",
-   "lines": 384,
+   "lines": 385,
    "exports": [
     "function DashboardEmpresa"
    ],
@@ -309914,7 +309890,7 @@
   },
   "src/pages/Expert.tsx": {
    "path": "src/pages/Expert.tsx",
-   "lines": 440,
+   "lines": 445,
    "exports": [
     "function Expert"
    ],
@@ -310344,7 +310320,7 @@
   },
   "src/pages/PixHub.tsx": {
    "path": "src/pages/PixHub.tsx",
-   "lines": 116,
+   "lines": 120,
    "exports": [
     "function PixHub"
    ],
@@ -310816,6 +310792,15 @@
     "user_id can be set"
    ]
   },
+  "src/pages/__tests__/Asaas.empresa.test.tsx": {
+   "path": "src/pages/__tests__/Asaas.empresa.test.tsx",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "Asaas — empresa das cobranças",
+    "sem escolha, pede a empresa e não consulta nenhuma"
+   ]
+  },
   "src/pages/__tests__/ConciliacaoPendentesConteudo.virtual.test.tsx": {
    "path": "src/pages/__tests__/ConciliacaoPendentesConteudo.virtual.test.tsx",
    "lines": 93,
@@ -310826,6 +310811,16 @@
     "poucas transações: todos os cartões, com data-highlight-id",
     "500 transações: só a janela visível no DOM",
     "deep-link ?txId= monta o cartão alvo fora da janela inicial"
+   ]
+  },
+  "src/pages/__tests__/Expert.acao-recusada.test.tsx": {
+   "path": "src/pages/__tests__/Expert.acao-recusada.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "Expert - ação recusada pelo banco",
+    "diz o motivo e o botão continua disponível",
+    "aceita fica como executada"
    ]
   },
   "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx": {
@@ -310942,6 +310937,19 @@
     "NotFound — Voltar (N-056)",
     "Voltar anuncia o Dashboard e leva a ele em entrada direta",
     "Alt+← faz o mesmo Voltar fora do MainLayout"
+   ]
+  },
+  "src/pages/__tests__/PixHub.empresa.test.tsx": {
+   "path": "src/pages/__tests__/PixHub.empresa.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "Central PIX — empresa que recebe",
+    "a cobrança sai pela empresa escolhida, visível na tela",
+    "sem empresa escolhida, não deixa receber"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/pages/__tests__/ResetPassword.test.tsx": {
@@ -311158,7 +311166,7 @@
   },
   "src/pages/__tests__/botoes-acao-inertes.test.tsx": {
    "path": "src/pages/__tests__/botoes-acao-inertes.test.tsx",
-   "lines": 77,
+   "lines": 81,
    "is_test": true,
    "doc": "Etapa 198 / ACH-UI-05 - cinco botões de ação eram habilitados, prometiam clique e não tinham handler nenhum. A convenção do repositório (admin/ApiManagement.tsx: `disabled` + `title` com o motivo) é o que comunica a limitação; \"Conciliação\" ganhou o link real para /conciliacao.",
    "tests": [
@@ -313837,16 +313845,6 @@
     "O caller embute nota:notas_fiscais_ocr(*) e regra:elisao_regras_creditos(*) no select,"
    ]
   },
-  "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx": {
-   "path": "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
-   "lines": 241,
-   "exports": [
-    "function CatalogoTab"
-   ],
-   "errors": [
-    ";\nimport { Badge } from "
-   ]
-  },
   "src/pages/tributario/oportunidades-elisao/ContextoForm.tsx": {
    "path": "src/pages/tributario/oportunidades-elisao/ContextoForm.tsx",
    "lines": 248,
@@ -313946,24 +313944,6 @@
     "contrato catálogo ↔ detectores do motor de elisão",
     "o parser enxerga os detectores",
     "CODIGOS_AVALIADOS_PELO_MOTOR espelha os detectores em disco"
-   ]
-  },
-  "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx": {
-   "path": "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx",
-   "lines": 142,
-   "is_test": true,
-   "rule_comments": [
-    "de cálculo, prazo, custo e impacto da Reforma — e nenhuma linha de `src/` ou de"
-   ],
-   "doc": "public.estrategias_elisao tem 17 estratégias em produção — base legal, fórmula de cálculo, prazo, custo e impacto da Reforma — e nenhuma linha de `src/` ou de Edge Function a lia. Esta aba passa a exibi-las e marca quais o motor de 13 detectores avalia sozinho; as demais só saem no papel se alguém o …",
-   "tests": [
-    "CatalogoTab — catálogo de estratégias de elisão",
-    "lê public.estrategias_elisao ordenado por código",
-    "exibe base legal, fórmula, prazo e custo que não existem em nenhuma outra tela",
-    "separa o que o motor avalia do que exige análise manual",
-    "filtra por base legal",
-    "mostra a mensagem real do erro quando a rejeição não é um Error",
-    "catálogo vazio não finge conteúdo"
    ]
   },
   "src/pages/tributario/oportunidades-elisao/__tests__/RegrasCreditosTab.test.tsx": {
@@ -341088,6 +341068,15 @@
    "path": "supabase/migrations/20261228110000_g35_isencao_acesso_auditoria.sql",
    "lines": 10
   },
+  "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql": {
+   "path": "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql",
+   "lines": 52,
+   "role_checks": [
+    "admin",
+    "financeiro"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -341391,10 +341380,100 @@
   }
  },
  "git": {
-  "sha": "235ba5a5becd2d0d6ffd9e013b8621aac1786f1c",
+  "sha": "beea246596d3c7eabec879292b4630c28f39e851",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "beea246",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: portal do cliente copia o link completo, não só o token (#1441)",
+    "files": [
+     "src/components/clientes/PortalClientePanel.tsx",
+     "src/components/clientes/__tests__/PortalClientePanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "89feeb8",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore: remove 9 arquivos mortos já substituídos por versões em uso (#1442)",
+    "files": [
+     "src/components/auth/PermissionGate.hoc.tsx",
+     "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+     "src/components/contabilidade/sped-ecd-atoms.tsx",
+     "src/components/contabilidade/sped-ecd-types.ts",
+     "src/components/layout/page-transition.constants.ts",
+     "src/components/reforma-tributaria/KPIComparativo.tsx",
+     "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
+     "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
+     "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
+     "src/hooks/usePrefetchRoutes.tsx",
+     "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
+     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx"
+    ]
+   },
+   {
+    "sha": "fca4d26",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix: criador da empresa ganha vínculo em user_empresas (#1422)",
+    "files": [
+     "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
+    ]
+   },
+   {
+    "sha": "5d123fc",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(cobranca): cobranças e PIX saem pela empresa escolhida (#1437)",
+    "files": [
+     "src/components/asaas/AssinaturaDialog.tsx",
+     "src/components/asaas/LinkPagamentoDialog.tsx",
+     "src/components/asaas/NovaCobrancaDialog.tsx",
+     "src/components/asaas/TransferenciaPixDialog.tsx",
+     "src/components/asaas/__tests__/NovaCobrancaDialog.empresa.test.tsx",
+     "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
+     "src/components/empresa/EscolhaDaEmpresa.tsx",
+     "src/components/pagamentos-recorrentes/PagamentoRecorrenteForm.tsx",
+     "src/components/pix-hub/PixRecebimento.tsx",
+     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+     "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
+     "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+     "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
+     "src/components/reforma-tributaria/OperacoesLista.tsx",
+     "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+     "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
+     "src/components/reforma-tributaria/__tests__/OperacoesLista.exportar.test.tsx",
+     "src/hooks/__tests__/useEmpresaEmUso.test.ts",
+     "src/hooks/__tests__/useExpertActions.recusa.test.tsx",
+     "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+     "src/hooks/useConfirmarPorEmpresa.tsx",
+     "src/hooks/useEmpresaEmUso.ts",
+     "src/hooks/useExpertActions.ts",
+     "src/hooks/usePerguntarEmpresa.tsx",
+     "src/hooks/useUserEmpresas.ts",
+     "src/pages/Asaas.tsx",
+     "src/pages/DashboardEmpresa.tsx",
+     "src/pages/Expert.tsx",
+     "src/pages/PixHub.tsx",
+     "src/pages/__tests__/Asaas.empresa.test.tsx",
+     "src/pages/__tests__/Expert.acao-recusada.test.tsx",
+     "src/pages/__tests__/PixHub.empresa.test.tsx",
+     "src/pages/__tests__/botoes-acao-inertes.test.tsx",
+     "src/pages/tributario/DashboardTributario.tsx"
+    ]
+   },
+   {
+    "sha": "4a10b20",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): leva o relatório do front-end para a main (#1439)",
+    "files": [
+     "docs/auditoria/AUDITORIA_FRONTEND_2026-12-25.md"
+    ]
+   },
    {
     "sha": "235ba5a",
     "date": "2026-12-27",
@@ -341960,450 +342039,6 @@
      "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
      "supabase/tests/sql/eventos_publicar_sem_destino.test.sql"
     ]
-   },
-   {
-    "sha": "93a02ec",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: executa o plano de correção do front-end (27 itens) (#1386)",
-    "files": [
-     "docs/PLANO_CORRECAO_FRONTEND_2026-12-25.md",
-     "index.html",
-     "public/robots.txt",
-     "public/sw.js",
-     "scripts/a11y/contrast.mjs",
-     "scripts/ci/baselines/vercel-headers.json",
-     "src/components/admin/AnomaliasFiltersBar.tsx",
-     "src/components/admin/AuditoriaTributariaTab.tsx",
-     "src/components/admin/AutomacoesTab.tsx",
-     "src/components/admin/GerenciadorPermissoes.tsx",
-     "src/components/admin/SLOPanel.tsx",
-     "src/components/admin/sso/CopyField.tsx",
-     "src/components/admin/sso/SSOProvidersList.tsx",
-     "src/components/admin/sso/SSOStepConexao.tsx",
-     "src/components/admin/sso/SSOStepValidacao.tsx",
-     "src/components/admin/sso/SSOWizardDialogDominiosEmailPermitidos.tsx",
-     "src/components/admin/sso/ScimTokensTab.tsx",
-     "src/components/admin/sso/ScimUserJsonGenerator.tsx",
-     "src/components/admin/sso/sandbox/SandboxHistory.tsx",
-     "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
-     "src/components/admin/telemetry/PerformanceAlertsPanel.tsx",
-     "src/components/admin/telemetry/TelemetriaFilters.tsx",
-     "src/components/alertas/AlertaComponents.tsx",
-     "src/components/analytics/BenchmarkingSetorial.tsx",
-     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
-     "src/components/aprovacoes/HistoricoAprovacoes.tsx",
-     "src/components/aprovacoes/PasswordResetApprovals.tsx",
-     "src/components/asaas/AntecipacaoDialog.tsx",
-     "src/components/asaas/AssinaturaDialog.tsx",
-     "src/components/asaas/ClientesAsaasDialog.tsx",
-     "src/components/asaas/EstornoDialog.tsx",
-     "src/components/asaas/ExtratoAsaasPanel.tsx",
-     "src/components/asaas/LinkPagamentoDialog.tsx",
-     "src/components/asaas/NovaCobrancaDialogVincularContaReceber.tsx",
-     "src/components/asaas/NovaCobrancaSections.tsx",
-     "src/components/asaas/NovoClienteAsaasForm.tsx",
-     "src/components/asaas/SegundaViaDialog.tsx",
-     "src/components/asaas/TransferenciaPixDialog.tsx",
-     "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
-     "src/components/asaas/tabs/CobrancasTab.tsx",
-     "src/components/audit/AuditSecurityAlerts.tsx",
-     "src/components/auth/MFASettings.tsx",
-     "src/components/auth/MfaChallenge.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/auth/TwoFactorSetup.tsx",
-     "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
-     "src/components/bling/BlingContatosPanel.tsx",
-     "src/components/bling/BlingEstoquePanel.tsx",
-     "src/components/bling/BlingFinanceiroPanel.tsx",
-     "src/components/bling/BlingFinanceiroPanelFinanceiro.tsx",
-     "src/components/bling/BlingLogisticaPanel.tsx",
-     "src/components/bling/BlingNFeTab.tsx",
-     "src/components/bling/BlingPedidosPanel.tsx",
-     "src/components/bling/BlingProdutosPanel.tsx",
-     "src/components/bling/ProdutoCclasstribDialog.tsx",
-     "src/components/boletos/BoletoGlobalHistory.tsx",
-     "src/components/boletos/BoletoHistorico.tsx",
-     "src/components/centros-custo/CentroCustoForm.tsx",
-     "src/components/clientes/ClienteFormFields.tsx",
-     "src/components/cobranca/CustomerDeepScore.tsx",
-     "src/components/cobranca/ReguaCobrancaConfig.tsx",
-     "src/components/cobranca/WhatsAppProativoPanel.tsx",
-     "src/components/cobranca/previsao/PrevisaoClienteCard.tsx",
-     "src/components/command-palette/CommandPalette.tsx",
-     "src/components/compliance/AuditFiltersBar.tsx",
-     "src/components/compliance/EvidenciasTab.tsx",
-     "src/components/compliance/TrilhaTable.tsx",
-     "src/components/compras/ConferenciaRecebimento.tsx",
-     "src/components/comprovantes/ComprovanteOCR.tsx",
-     "src/components/conciliacao/ConciliacaoAuditPanel.tsx",
-     "src/components/conciliacao/ConciliacaoFilters.tsx",
-     "src/components/conciliacao/ConciliacaoSplitDialog.tsx",
-     "src/components/conciliacao/ExtratoPreviewStep.tsx",
-     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
-     "src/components/conciliacao/ia/RejeicaoDialog.tsx",
-     "src/components/conciliacao/ia/SugestoesMatchSections.tsx",
-     "src/components/configuracoes/CronJobsPanel.tsx",
-     "src/components/configuracoes/NotificacoesPreferencias.tsx",
-     "src/components/configuracoes/SecuritySettings.tsx",
-     "src/components/contabilidade/AuditoriaLancamentosPanel.tsx",
-     "src/components/contabilidade/DreBalancoTab.tsx",
-     "src/components/contabilidade/LancamentosTabConteudo.tsx",
-     "src/components/contabilidade/NovoLancamentoDialog.tsx",
-     "src/components/contabilidade/PlanoContasTab.tsx",
-     "src/components/contabilidade/PlanoContasTabConteudo.tsx",
-     "src/components/contabilidade/PreValidacaoSpedPanel.tsx",
-     "src/components/contabilidade/SpedContabilTab.tsx",
-     "src/components/contabilidade/VerificacaoIntegracoesPanel.tsx",
-     "src/components/contabilidade/balancete/BalanceteTable.tsx",
-     "src/components/contabilidade/contabilizacao-automatica/RegraFormDialog.tsx",
-     "src/components/contabilidade/contabilizacao-automatica/RegrasTable.tsx",
-     "src/components/contabilidade/contabilizacao-automatica/SimulacaoDialog.tsx",
-     "src/components/contabilidade/dre-balanco/DreBalancoToolbar.tsx",
-     "src/components/contabilidade/elisao/ElisaoFiscalTab.tsx",
-     "src/components/contabilidade/elisao/GerenciarTarefaElisaoDialog.tsx",
-     "src/components/contabilidade/razao-diario/FiltersBar.tsx",
-     "src/components/contabilidade/sped-contabil/SpedFilterBar.tsx",
-     "src/components/contabilidade/sped-contabil/SpedHistoricoTable.tsx",
-     "src/components/contabilidade/sped-ecf-historico/HistoricoRow.tsx",
-     "src/components/contas-bancarias/ContaBancariaCard.tsx",
-     "src/components/contas-bancarias/NovaContaDialog.tsx",
-     "src/components/contas-bancarias/TransferenciaDialog.tsx",
-     "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
-     "src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx",
-     "src/components/contas-pagar/ContasPagarFilters.tsx",
-     "src/components/contas-pagar/ContasPagarTableRow.tsx",
-     "src/components/contas-pagar/PagarViaPixDialog.tsx",
-     "src/components/contas-pagar/SolicitarAprovacaoDialog.tsx",
-     "src/components/contas-receber/AplicarDescontoDialog.tsx",
-     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-     "src/components/contas-receber/ContaReceberDetailDrawer.tsx",
-     "src/components/contas-receber/ContaReceberForm.tsx",
-     "src/components/contas-receber/ContaReceberFormFieldsCliente.tsx",
-     "src/components/contas-receber/ContaReceberFormFieldsRecorrente.tsx",
-     "src/components/contas-receber/ContasReceberFilters.tsx",
-     "src/components/contas-receber/ContasReceberKPIs.tsx",
-     "src/components/contas-receber/ContasReceberKanban.tsx",
-     "src/components/contas-receber/ContasReceberTableRow.tsx",
-     "src/components/contas-receber/DrawerDetailsTab.tsx",
-     "src/components/contas-receber/DrawerTimelineTab.tsx",
-     "src/components/contas-receber/EnviarCobrancaDialog.tsx",
-     "src/components/contas-receber/WebhookConfigPanel.tsx",
-     "src/components/contas-receber/__tests__/ContaReceberForm.parcelas.test.tsx",
-     "src/components/contas-receber/row/AcoesCell.tsx",
-     "src/components/contas-receber/row/DescricaoCell.tsx",
-     "src/components/contas-receber/row/StatusCell.tsx",
-     "src/components/contas-receber/row/ValorCell.tsx",
-     "src/components/contas-receber/row/VencimentoCell.tsx",
-     "src/components/contratos/GestaoContratos.tsx",
-     "src/components/dashboard-receber/ReceberKpis.tsx",
-     "src/components/dashboard/AlertasPreditivosPanel.tsx",
-     "src/components/dashboard/CentroAcoesInteligentes.tsx",
-     "src/components/dashboard/DashboardConfigDialog.tsx",
-     "src/components/dashboard/DashboardExecutivo.tsx",
-     "src/components/dashboard/DashboardFiltersHeader.tsx",
-     "src/components/dashboard/HealthScoreCard.tsx",
-     "src/components/dashboard/MetasFinanceirasPanel.tsx",
-     "src/components/dashboard/PlanosAcaoPanel.tsx",
-     "src/components/dashboard/PrevisaoIA.tsx",
-     "src/components/dashboard/SaldoPorBancoCard.tsx",
-     "src/components/dashboard/SecondaryKPICards.tsx",
-     "src/components/dashboard/StatusContasPieChart.tsx",
-     "src/components/dashboard/TopCentrosCustoChart.tsx",
-     "src/components/dashboard/TopClientesLeaderboard.tsx",
-     "src/components/dashboard/__tests__/DashboardExecutivo.duplicidades.test.tsx",
-     "src/components/dashboard/previsao-ia/PrevisaoIAAlertas.tsx",
-     "src/components/dashboard/previsao-ia/PrevisaoIAProjecoes.tsx",
-     "src/components/dashboard/previsao-ia/PrevisaoIATendencias.tsx",
-     "src/components/dashboard/previsao-ia/PrevisaoIAVisaoGeral.tsx",
-     "src/components/demonstrativos/BalancoPatrimonial.tsx",
-     "src/components/demonstrativos/ContasNaoClassificadasDialog.tsx",
-     "src/components/demonstrativos/DREStatement.tsx",
-     "src/components/demonstrativos/FluxoCaixaContabil.tsx",
-     "src/components/demonstrativos/FluxoCaixaContabilCardsResumo.tsx",
-     "src/components/demonstrativos/FonteDadosToggle.tsx",
-     "src/components/empresas/EmpresaFormCidade.tsx",
-     "src/components/error/ErrorBoundary.tsx",
-     "src/components/expert/DocumentAnalyzer.tsx",
-     "src/components/expert/ExpertHistoryPanel.tsx",
-     "src/components/expert/ProactiveSuggestions.tsx",
-     "src/components/fluxo-caixa/ProjecaoDiariaGrid.tsx",
-     "src/components/fornecedores/FornecedoresFiltersPanel.tsx",
-     "src/components/fornecedores/form/FornecedorObservacoes.tsx",
-     "src/components/insights-ia/ConciliacaoHistoricoTab.tsx",
-     "src/components/integracoes/WebhookEventsPanel.tsx",
-     "src/components/integracoes/WebhookReplayPanel.tsx",
-     "src/components/integracoes/open-finance/OpenFinanceImportDialog.tsx",
-     "src/components/layout/Header.tsx",
-     "src/components/layout/PageHeader.tsx",
-     "src/components/layout/ResponsiveSidebar.tsx",
-     "src/components/layout/sidebar/MobileBottomNav.tsx",
-     "src/components/layout/sidebar/RecentAndFavorites.tsx",
-     "src/components/layout/sidebar/SidebarNavGroups.tsx",
-     "src/components/nfe/AlertasRejeicao.tsx",
-     "src/components/nfe/BlingNFePanel.tsx",
-     "src/components/nfe/ContingenciaNFe.tsx",
-     "src/components/nfe/EventoDetalhes.tsx",
-     "src/components/nfe/EventosHistorico.tsx",
-     "src/components/nfe/NovaNFeForm.tsx",
-     "src/components/nfe/SefazAnalytics.tsx",
-     "src/components/nfe/auto-contingencia/ContingenciaGlobalSettings.tsx",
-     "src/components/nfe/auto-contingencia/ContingenciaRulesList.tsx",
-     "src/components/nfe/contingencia/ContingenciaDialogs.tsx",
-     "src/components/nfe/sefaz-monitor/SefazAlertsPanel.tsx",
-     "src/components/onboarding/OnboardingChecklist.tsx",
-     "src/components/pagamentos-recorrentes/PagamentosRecorrentesList.tsx",
-     "src/components/reforma-tributaria/AlertasTributarios.tsx",
-     "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-     "src/components/reforma-tributaria/CalculadoraTributos.tsx",
-     "src/components/reforma-tributaria/CashbackSimuladorPanel.tsx",
-     "src/components/reforma-tributaria/ComparativoRegimesPanel.tsx",
-     "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
-     "src/components/reforma-tributaria/DashboardMetricasTributarias.tsx",
-     "src/components/reforma-tributaria/DashboardReformaTributariaHeaderWithGlobalEmpresa.tsx",
-     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-     "src/components/reforma-tributaria/GlossarioTooltip.tsx",
-     "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
-     "src/components/reforma-tributaria/ObrigacoesAcessorias.tsx",
-     "src/components/reforma-tributaria/PerDcompPanel.tsx",
-     "src/components/reforma-tributaria/RelatoriosContabeisTributariosFiltros.tsx",
-     "src/components/reforma-tributaria/RetencoesFonte.tsx",
-     "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx",
-     "src/components/reforma-tributaria/SplitPaymentPanel.tsx",
-     "src/components/reforma-tributaria/irpj-csll/IRPJCSLLCalculadora.tsx",
-     "src/components/reforma-tributaria/per-dcomp/PerDcompFormDialog.tsx",
-     "src/components/reforma-tributaria/retencoes/RetencoesTable.tsx",
-     "src/components/reforma-tributaria/simulador/SimuladorInputForm.tsx",
-     "src/components/relatorios/ExportRelatorioAvancadoPDF.tsx",
-     "src/components/relatorios/RelatorioDrillDown.tsx",
-     "src/components/relatorios/RelatorioDrillLevels.tsx",
-     "src/components/relatorios/RelatoriosAgendados.tsx",
-     "src/components/relatorios/RelatoriosAgendadosHistoricoExecucoes.tsx",
-     "src/components/relatorios/RelatoriosDetalhado.tsx",
-     "src/components/relatorios/RelatoriosFilters.tsx",
-     "src/components/relatorios/RelatoriosKpis.tsx",
-     "src/components/relatorios/RelatoriosResumosSemanais.tsx",
-     "src/components/relatorios/agendados/AgendamentoCard.tsx",
-     "src/components/relatorios/agendados/CriarAgendamentoDialog.tsx",
-     "src/components/relatorios/relatorio-views/DREBalancoViews.tsx",
-     "src/components/relatorios/relatorio-views/FluxoCaixaView.tsx",
-     "src/components/security/GeoRestrictionPanel.tsx",
-     "src/components/shared/BotaoBuscarCnpj.tsx",
-     "src/components/shared/StandardFilterSection.tsx",
-     "src/components/shared/SubscriptionPopover.tsx",
-     "src/components/shared/__tests__/BotaoBuscarCnpj.test.tsx",
-     "src/components/simuladores/SimuladorAntecipacao.tsx",
-     "src/components/simuladores/SimuladorAntecipacaoParts.tsx",
-     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-     "src/components/tesouraria/FluxoInterEmpresas.tsx",
-     "src/components/tesouraria/MatrizCNPJBanco.tsx",
-     "src/components/tesouraria/TesourariaCentralizada.tsx",
-     "src/components/tributario/CertificadosDigitaisTab.tsx",
-     "src/components/tributario/NfeVinculoDialog.tsx",
-     "src/components/tributario/calculadora/NumberField.tsx",
-     "src/components/tributario/dashboard/DRETributariaPanel.tsx",
-     "src/components/tributario/dashboard/HeatmapTributarioAnual.tsx",
-     "src/components/tributario/dashboard/RelatoriosAgendadosCard.tsx",
-     "src/components/tributario/historico/FaturamentoTab.tsx",
-     "src/components/tributario/historico/FolhaTab.tsx",
-     "src/components/ui/__tests__/badge.test.tsx",
-     "src/components/ui/__tests__/card.test.tsx",
-     "src/components/ui/advanced-filters.tsx",
-     "src/components/ui/alert.tsx",
-     "src/components/ui/badge.tsx",
-     "src/components/ui/badge.variants.ts",
-     "src/components/ui/card.tsx",
-     "src/components/ui/collapse.tsx",
-     "src/components/ui/command.tsx",
-     "src/components/ui/data-grid.tsx",
-     "src/components/ui/data-table.tsx",
-     "src/components/ui/file-upload.tsx",
-     "src/components/ui/hover-card.tsx",
-     "src/components/ui/pagination.tsx",
-     "src/components/ui/progress.tsx",
-     "src/components/ui/search-input.tsx",
-     "src/components/ui/sortable-header.tsx",
-     "src/components/ui/table-pagination.tsx",
-     "src/components/ui/tabs.tsx",
-     "src/components/ui/tooltip.tsx",
-     "src/components/ui/tree-view.tsx",
-     "src/components/ui/ux-validator.tsx",
-     "src/components/usuarios/ConviteUsuarioDialog.tsx",
-     "src/hooks/__tests__/periodos-e-escopo.test.tsx",
-     "src/hooks/__tests__/useAcordosParcelamento.criacao.test.tsx",
-     "src/hooks/__tests__/useAprovacoesPendentesCount.test.tsx",
-     "src/hooks/__tests__/useConciliacaoPage.test-harness.tsx",
-     "src/hooks/useAcordosParcelamento.ts",
-     "src/hooks/useAprovacoesPendentesCount.ts",
-     "src/hooks/useBudget.ts",
-     "src/hooks/useBulkActions.ts",
-     "src/hooks/useCertificadoAtivo.ts",
-     "src/hooks/useCnpjaLookup.ts",
-     "src/hooks/useConciliacao.ts",
-     "src/hooks/useConciliacaoPage.ts",
-     "src/hooks/useConciliacaoPageState.ts",
-     "src/hooks/useConciliacaoTributaria.ts",
-     "src/hooks/useConformidadeFiscal.ts",
-     "src/hooks/useContasReceberLogic.ts",
-     "src/hooks/useCreditosTributarios.ts",
-     "src/hooks/useDashboardMetrics.ts",
-     "src/hooks/useDemonstrativosContabeis.ts",
-     "src/hooks/useDivergenciasConciliacao.ts",
-     "src/hooks/useFluxoCaixa.ts",
-     "src/hooks/useNivelGarantia.ts",
-     "src/hooks/usePagamentosRecorrentes.ts",
-     "src/hooks/useSavedFilterAlerts.ts",
-     "src/index.css",
-     "src/lib/__tests__/conciliacao-transacoes-paginadas.test.ts",
-     "src/lib/__tests__/navigation.test.ts",
-     "src/lib/__tests__/swRotasComChave.test.ts",
-     "src/lib/__tests__/telemetry.test.ts",
-     "src/lib/cashflow-scenarios.ts",
-     "src/lib/conciliacao-page-helpers.ts",
-     "src/lib/contabilidade/demonstrativos-competencia.ts",
-     "src/lib/downloads/central-downloads.ts",
-     "src/lib/navigation.ts",
-     "src/lib/reforma-tributaria/__tests__/arredondamento.test.ts",
-     "src/lib/reforma-tributaria/arredondamento.ts",
-     "src/lib/telemetry.ts",
-     "src/lib/tributario/validador-ncm-cst.ts",
-     "src/main.tsx",
-     "src/pages/Alertas.tsx",
-     "src/pages/Aprovacoes.tsx",
-     "src/pages/Asaas.parts.tsx",
-     "src/pages/AuditLogsFiltros.tsx",
-     "src/pages/AuditLogsFiltrosConteudo.tsx",
-     "src/pages/BIFuturistaConteudo.tsx",
-     "src/pages/BenchmarkingSetorial.tsx",
-     "src/pages/Categorias.tsx",
-     "src/pages/CentroCustosArvore.tsx",
-     "src/pages/CentroPrivacidadeLGPD.tsx",
-     "src/pages/Clientes.tsx",
-     "src/pages/Cobrancas.tsx",
-     "src/pages/Compras.tsx",
-     "src/pages/ConciliacaoPendentes.tsx",
-     "src/pages/Configuracoes.tsx",
-     "src/pages/Contabilidade.tsx",
-     "src/pages/ContasBancarias.tsx",
-     "src/pages/ContasPagar.tsx",
-     "src/pages/ContasPagar/components/List.tsx",
-     "src/pages/ContasReceber.tsx",
-     "src/pages/ContasReceberConteudo.tsx",
-     "src/pages/ContasReceberConteudo.types.ts",
-     "src/pages/ContasReceberConteudoConteudo.tsx",
-     "src/pages/DashboardEmpresa.tsx",
-     "src/pages/DashboardReceber.tsx",
-     "src/pages/DashboardReceberConteudo.tsx",
-     "src/pages/Demonstrativos.tsx",
-     "src/pages/Empresas.tsx",
-     "src/pages/Financeiro.tsx",
-     "src/pages/Fornecedores.tsx",
-     "src/pages/Integracoes.tsx",
-     "src/pages/MeuPerfil.tsx",
-     "src/pages/Movimentacoes.tsx",
-     "src/pages/NotFound.tsx",
-     "src/pages/NotasFiscaisAbas.tsx",
-     "src/pages/OrcamentoEvento.tsx",
-     "src/pages/Orcamentos.tsx",
-     "src/pages/PortalClientePublico.tsx",
-     "src/pages/Relatorios.tsx",
-     "src/pages/SimuladorAntecipacao.tsx",
-     "src/pages/Usuarios.tsx",
-     "src/pages/Vendedores.tsx",
-     "src/pages/__tests__/MeuPerfil.telefone-bitrix.test.tsx",
-     "src/pages/admin/AdminBloatMonitor.tsx",
-     "src/pages/admin/AdminErrosFrontend.tsx",
-     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-     "src/pages/admin/ApiManagement.tsx",
-     "src/pages/admin/AuditSsoProfileSync.tsx",
-     "src/pages/admin/CustomFieldsAdmin.tsx",
-     "src/pages/admin/SSOJitEvents.tsx",
-     "src/pages/admin/ScimAudit.tsx",
-     "src/pages/admin/SharedFiltersAdmin.tsx",
-     "src/pages/bloqueios-duplicidade/BloqueiosTable.tsx",
-     "src/pages/bloqueios-duplicidade/DetailsDialog.tsx",
-     "src/pages/bloqueios-duplicidade/FiltersBar.tsx",
-     "src/pages/bloqueios-duplicidade/StatsCards.tsx",
-     "src/pages/clientes/ClientesFiltersPanel.tsx",
-     "src/pages/clientes/PortalTokens.tsx",
-     "src/pages/configuracoes/HistoricoNotificacoes.tsx",
-     "src/pages/configuracoes/SinoNotificacoesFiltros.parts.tsx",
-     "src/pages/configuracoes/SinoNotificacoesFiltros.tsx",
-     "src/pages/organizacoes/Organizacoes.parts.tsx",
-     "src/pages/organizacoes/Organizacoes.tsx",
-     "src/pages/tributario/CalculadoraTributaria.parts.tsx",
-     "src/pages/tributario/CalculadoraTributaria.tsx",
-     "src/pages/tributario/DarfConsolidado.helpers.ts",
-     "src/pages/tributario/DarfConsolidado.tsx",
-     "src/pages/tributario/DashboardTributario.tsx",
-     "src/pages/tributario/FechamentoMensal.tsx",
-     "src/pages/tributario/ImportacaoXML.tsx",
-     "src/pages/tributario/IrpjCsllLucroRealApuracao.tsx",
-     "src/pages/tributario/NfeRecebidas.tsx",
-     "src/pages/tributario/ObservabilidadeDigest.tsx",
-     "src/pages/tributario/OnboardingTributario.tsx",
-     "src/pages/tributario/OportunidadesElisao.tsx",
-     "src/pages/tributario/PerDcomp.tsx",
-     "src/pages/tributario/PfVinculada.tsx",
-     "src/pages/tributario/PisCofinsCreditosSaldoCredorPIS.tsx",
-     "src/pages/tributario/ProjecaoReforma.tsx",
-     "src/pages/tributario/RelatoriosContabeis.tsx",
-     "src/pages/tributario/RetencoesFonte.tsx",
-     "src/pages/tributario/SpedExport.tsx",
-     "src/pages/tributario/oportunidades-elisao/ContextoForm.tsx",
-     "src/pages/tributario/oportunidades-elisao/HistoricoTab.tsx",
-     "src/routes/__tests__/layoutRoutes.test.tsx",
-     "src/routes/layoutRoutes.tsx",
-     "supabase/functions/cnpja-lookup/index.ts",
-     "supabase/functions/portal-cliente/index.ts",
-     "tailwind.config.ts",
-     "vercel.json",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "c63c9de",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(ux04): fila offline de mutacoes entra na main (recupera a #1354) (#1366)",
-    "files": [
-     "src/components/offline/OfflineBanner.tsx",
-     "src/hooks/useMetasFinanceiras.ts",
-     "src/hooks/useOfflineSync.ts",
-     "src/lib/offline/__tests__/useOfflineSync.test.ts",
-     "src/lib/offline/fila-offline.ts"
-    ]
-   },
-   {
-    "sha": "0c32c75",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(fila): limita testes de PRs que só receberam a main (#1387)",
-    "files": [
-     ".github/workflows/freio-atualizacoes.yml",
-     "scripts/automation.config.json",
-     "scripts/ci/freio-atualizacoes.mjs",
-     "scripts/ci/freio-atualizacoes.unit.mjs"
-    ]
-   },
-   {
-    "sha": "05d852b",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)",
-    "files": [
-     "supabase/migrations/20261226233700_n8n_configs_so_admin.sql"
-    ]
-   },
-   {
-    "sha": "3cf3512",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat: pedido de pagamento do Supply vira tarefa Pagar fornecedor no quadro Contas a Pagar (#1367)",
-    "files": [
-     "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
-     "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -342418,6 +342053,34 @@
    [
     "supabase/functions/overlay-rejeicoes-auditoria/index.ts",
     3
+   ],
+   [
+    "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+    2
+   ],
+   [
+    "src/components/reforma-tributaria/__tests__/ApuracaoMensal.exportar.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useExpertActions.ts",
+    2
+   ],
+   [
+    "src/hooks/usePerguntarEmpresa.tsx",
+    2
+   ],
+   [
+    "src/pages/Expert.tsx",
+    2
+   ],
+   [
+    "src/pages/__tests__/botoes-acao-inertes.test.tsx",
+    2
    ],
    [
     "supabase/functions/mcp-query/index.ts",
@@ -342452,39 +342115,11 @@
     2
    ],
    [
-    "src/pages/tributario/PfVinculada.tsx",
-    2
-   ],
-   [
     "supabase/functions/gerar-pdf-tributario/index.ts",
     2
    ],
    [
-    "src/pages/tributario/CalculadoraTributaria.parts.tsx",
-    2
-   ],
-   [
-    "src/pages/tributario/CalculadoraTributaria.tsx",
-    2
-   ],
-   [
-    "src/components/dashboard/MetasFinanceirasPanel.tsx",
-    2
-   ],
-   [
-    "src/hooks/useMetasFinanceiras.ts",
-    2
-   ],
-   [
-    "src/components/contas-bancarias/ContaBancariaCard.tsx",
-    2
-   ],
-   [
-    "src/components/contas-bancarias/NovaContaDialog.tsx",
-    2
-   ],
-   [
-    "src/pages/ContasBancarias.tsx",
+    "supabase/functions/credito-solicitacao/index.ts",
     2
    ]
   ]

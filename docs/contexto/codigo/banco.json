@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1277,
+ "migrations": 1278,
  "seeds": [],
  "avisos": [
   "236 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1602,6 +1602,13 @@
    "evento": "insert or update or delete",
    "tabela": "empresas",
    "funcao": "audit_trigger_function"
+  },
+  {
+   "nome": "trg_empresas_vincula_criador",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "empresas",
+   "funcao": "private"
   },
   {
    "nome": "update_empresas_updated_at",
@@ -22954,6 +22961,7 @@
    ],
    "triggers": [
     "audit_empresas",
+    "trg_empresas_vincula_criador",
     "update_empresas_updated_at"
    ],
    "sem_rls": false,

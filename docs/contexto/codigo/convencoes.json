@@ -6,13 +6,13 @@
    "src/pages (134)"
   ],
   "componentes": [
-   "src/components (880)",
-   "src/pages (225)",
-   "src/hooks (3)"
+   "src/components (879)",
+   "src/pages (224)",
+   "src/contexts (2)"
   ],
   "hooks": [
-   "src/hooks (316)",
-   "src/components (28)",
+   "src/hooks (317)",
+   "src/components (27)",
    "src/pages (6)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (729)",
+   "co-localizado (__tests__) (733)",
    "outro (166)",
    "co-localizado (*.test) (120)"
   ],
@@ -39,7 +39,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (91%)",
+  "componentes": "PascalCase (92%)",
   "hooks": "use + PascalCase",
   "servicos": "kebab-case (52%)",
   "edge_functions": "kebab-case (99%)",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1113)"
+  ".tsx (1110)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: mcp-query somente leitura não grava mais nem escapa do proxy admin (#1399)",
-   "fix: papel de admin desativado ou vencido não cria token SCIM (#1398)",
-   "fix: assistente pergunta em qual empresa criar a conta (#1434)",
-   "fix: quem vendeu o pedido não decide o próprio crédito (#1435)",
-   "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)"
+   "fix: portal do cliente copia o link completo, não só o token (#1441)",
+   "chore: remove 9 arquivos mortos já substituídos por versões em uso (#1442)",
+   "fix: criador da empresa ganha vínculo em user_empresas (#1422)",
+   "fix(cobranca): cobranças e PIX saem pela empresa escolhida (#1437)",
+   "chore(auditoria): leva o relatório do front-end para a main (#1439)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

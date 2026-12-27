@@ -327,22 +327,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/components/layout/page-transition.constants.ts",
-   "hooks_exportados": [
-    "usePageTransition"
-   ],
-   "linhas": 39,
-   "dominio": "components/layout",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/components/layout/transitions/index.ts",
    "hooks_exportados": [
     "useTransition",
@@ -694,6 +678,7 @@
     "src/hooks/useAlertasPendenciaConciliacao.ts",
     "src/hooks/useConciliacaoPageState.ts",
     "src/hooks/useConformidadeSnapshots.ts",
+    "src/hooks/useEmpresaEmUso.ts",
     "src/hooks/useEntregasObrigacoes.ts",
     "src/hooks/useExpertActions.ts",
     "src/hooks/useExpertContext.ts",
@@ -701,7 +686,6 @@
     "src/hooks/useNfeEventos.ts",
     "src/hooks/useNfeRecebidas.ts",
     "src/hooks/useNotasFiscaisLocais.ts",
-    "src/hooks/usePerguntarEmpresa.tsx",
     "src/hooks/useRealtimeAlertas.ts",
     "src/hooks/useRegrasAlerta.ts",
     "src/hooks/useScoringClientes.ts",
@@ -2871,12 +2855,11 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
     "src/pages/tributario/oportunidades-elisao/catalogo/CatalogoEstrategiasTab.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCatalogoIssMunicipal.ts",
@@ -3538,6 +3521,29 @@
     "src/pages/Expert.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useConfirmarPorEmpresa.tsx",
+   "hooks_exportados": [
+    "useConfirmarPorEmpresa"
+   ],
+   "linhas": 63,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEmpresaEmUso"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/asaas/AssinaturaDialog.tsx",
+    "src/components/asaas/LinkPagamentoDialog.tsx",
+    "src/components/asaas/NovaCobrancaDialog.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useConformidadeFiscal.ts",
@@ -4326,6 +4332,39 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useEmpresaEmUso.ts",
+   "hooks_exportados": [
+    "useEmpresaEmUso"
+   ],
+   "linhas": 42,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresaScope"
+   ],
+   "canais_realtime": [],
+   "usado_por": 14,
+   "usado_por_arquivos": [
+    "src/components/asaas/TransferenciaPixDialog.tsx",
+    "src/components/empresa/EscolhaDaEmpresa.tsx",
+    "src/components/pix-hub/PixRecebimento.tsx",
+    "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
+    "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
+    "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
+    "src/components/reforma-tributaria/OperacoesLista.tsx",
+    "src/hooks/useConfirmarPorEmpresa.tsx",
+    "src/hooks/usePerguntarEmpresa.tsx",
+    "src/pages/Asaas.tsx",
+    "src/pages/DashboardEmpresa.tsx",
+    "src/pages/PixHub.tsx",
+    "src/pages/tributario/DashboardTributario.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useEmpresas.ts",
    "hooks_exportados": [
     "useAllEmpresas",
@@ -4350,25 +4389,20 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 21,
    "usado_por_arquivos": [
     "src/components/empresas/EmpresaCardView.types.ts",
     "src/components/empresas/EmpresaForm.tsx",
     "src/components/empresas/EmpresaForm.types.ts",
     "src/components/pagamentos-recorrentes/PagamentoRecorrenteForm.tsx",
     "src/components/reforma-tributaria/AlertasTributarios.tsx",
-    "src/components/reforma-tributaria/ApuracaoMensal.tsx",
     "src/components/reforma-tributaria/DashboardMetricasTributarias.tsx",
     "src/components/reforma-tributaria/DashboardReformaTributaria.tsx",
     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-    "src/components/reforma-tributaria/GestorCreditosTributarios.tsx",
-    "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx",
-    "src/components/reforma-tributaria/OperacoesLista.tsx",
     "src/components/reforma-tributaria/PerDcompPanel.tsx",
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
     "src/components/reforma-tributaria/RetencoesFonte.tsx",
     "src/components/reforma-tributaria/SplitPaymentPanel.tsx",
-    "src/pages/Asaas.tsx",
     "src/pages/Empresas.tsx",
     "src/pages/EmpresasConteudo.tsx",
     "src/pages/tributario/CalculadoraTributaria.tsx",
@@ -4489,7 +4523,7 @@
    "hooks_exportados": [
     "useExpertActions"
    ],
-   "linhas": 107,
+   "linhas": 114,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4507,7 +4541,7 @@
     "src/hooks/useExpertConversations.ts",
     "src/pages/Expert.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useExpertContext.ts",
@@ -4727,7 +4761,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 56,
+   "usado_por": 54,
    "usado_por_arquivos": [
     "src/components/admin/sso/ScimTokensTab.tsx",
     "src/components/clientes/ClienteDetailDialog.tsx",
@@ -4755,10 +4789,10 @@
     "src/components/nfe/InutilizacaoNFe.tsx",
     "src/components/nfe/NovaNFeForm.tsx",
     "src/components/pix-hub/PixDashboardRealtime.tsx",
-    "src/components/pix-hub/PixRecebimento.tsx",
     "src/components/pix-hub/PixTemplates.tsx",
     "src/components/relatorios/RelatoriosAgendados.tsx",
-    "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx"
+    "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
+    "src/components/tesouraria/FluxoInterEmpresas.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -6597,14 +6631,14 @@
    "hooks_exportados": [
     "usePerguntarEmpresa"
    ],
-   "linhas": 72,
+   "linhas": 70,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useEmpresaScope"
+    "useEmpresaEmUso"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -6824,29 +6858,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/providers/DataPrefetcher.tsx",
-    "src/hooks/usePrefetchRoutes.tsx"
+    "src/components/providers/DataPrefetcher.tsx"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/usePrefetchRoutes.tsx",
-   "hooks_exportados": [],
-   "linhas": 30,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useEffect",
-    "usePrefetchRoutes",
-    "useRef"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -8855,7 +8870,7 @@
     "useTemVinculoAtivo",
     "useUserEmpresas"
    ],
-   "linhas": 264,
+   "linhas": 266,
    "dominio": "hooks",
    "tabelas": [
     "empresas",

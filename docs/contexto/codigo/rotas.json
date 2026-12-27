@@ -2495,21 +2495,20 @@
    "redireciona": null,
    "hooks": [
     "useAbrirDownload",
-    "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
     "useAsaasAuditoriaEmpresa",
     "useAsaasFila",
     "useAsaasPaymentStats",
-    "useAtualizarEmpresa",
     "useAuth",
     "useCallback",
     "useConciliacoes",
+    "useConfirmarPorEmpresa",
     "useContext",
-    "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEffect",
-    "useExcluirEmpresa",
+    "useEmpresaEmUso",
+    "useEmpresaScope",
     "useExportarAuditoriaAsaas",
     "useExtratoBancario",
     "useHistoricoAnalisesPreditivas",
@@ -2519,38 +2518,39 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useReativarEmpresa",
     "useReenfileirarWebhooks",
     "useSearchParams",
     "useSpring",
     "useState",
+    "useTemVinculoAtivo",
     "useTransform",
     "useUrlTab",
+    "useUserEmpresas",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
    "hooks_locais": [
     "useAbrirDownload",
-    "useAllEmpresas",
     "useAsaas",
     "useAsaasAuditTrail",
     "useAsaasAuditoriaEmpresa",
     "useAsaasFila",
     "useAsaasPaymentStats",
-    "useAtualizarEmpresa",
     "useAuth",
     "useConciliacoes",
-    "useCriarEmpresa",
+    "useConfirmarPorEmpresa",
     "useDefinirEmpresaPadrao",
-    "useExcluirEmpresa",
+    "useEmpresaEmUso",
+    "useEmpresaScope",
     "useExportarAuditoriaAsaas",
     "useExtratoBancario",
     "useHistoricoAnalisesPreditivas",
     "useJobs",
     "useJobsOptional",
-    "useReativarEmpresa",
     "useReenfileirarWebhooks",
+    "useTemVinculoAtivo",
     "useUrlTab",
+    "useUserEmpresas",
     "useWebhooksLog",
     "useWebhooksRecentes"
    ],
@@ -2577,10 +2577,10 @@
     "webhooks_log"
    ],
    "rpcs": [
-    "definir_empresa_padrao",
     "export_asaas_audit_csv",
     "get_asaas_payment_stats",
-    "log_audit"
+    "log_audit",
+    "registrar_auditoria_config"
    ],
    "edges": [
     "asaas-proxy",
@@ -2597,7 +2597,7 @@
     "presentation",
     "progressbar"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -6406,6 +6406,7 @@
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
@@ -6439,6 +6440,7 @@
     "useDashboardKPIs",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
@@ -6477,7 +6479,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -7040,6 +7042,7 @@
     "useDefinirEmpresaPadrao",
     "useDeleteConversation",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useExpertActions",
     "useExpertContext",
@@ -7070,6 +7073,7 @@
     "useCreateConversation",
     "useDefinirEmpresaPadrao",
     "useDeleteConversation",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useExpertActions",
     "useExpertContext",
@@ -7119,7 +7123,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -8359,6 +8363,7 @@
     "useConfetti",
     "useConfiguracaoAprovacao",
     "useConfirm",
+    "useConfirmarPorEmpresa",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -8372,6 +8377,7 @@
     "useDeleteContaPagar",
     "useDeletePixTemplate",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
@@ -8409,6 +8415,7 @@
     "useConfetti",
     "useConfiguracaoAprovacao",
     "useConfirm",
+    "useConfirmarPorEmpresa",
     "useContasBancarias",
     "useContasPagar",
     "useContasPagarPaginated",
@@ -8420,6 +8427,7 @@
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useDeletePixTemplate",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
@@ -8478,7 +8486,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 82
   },
   {
    "protegida": false,
@@ -8547,6 +8555,7 @@
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEntregasObrigacoes",
     "useExcluirEmpresa",
@@ -8595,6 +8604,7 @@
     "useCreditosTributarios",
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEntregasObrigacoes",
     "useExcluirEmpresa",
@@ -8679,7 +8689,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,
@@ -8712,6 +8722,7 @@
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEntregasObrigacoes",
     "useExcluirEmpresa",
@@ -8760,6 +8771,7 @@
     "useCreditosTributarios",
     "useCriarEmpresa",
     "useDefinirEmpresaPadrao",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEntregasObrigacoes",
     "useExcluirEmpresa",
@@ -8844,7 +8856,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,
@@ -9452,6 +9464,7 @@
     "useDecidirRegimeServer",
     "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
@@ -9507,6 +9520,7 @@
     "useDashboardTributario",
     "useDecidirRegimeServer",
     "useDefinirEmpresaPadrao",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
@@ -9606,7 +9620,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 186
   },
   {
    "protegida": true,
@@ -10547,6 +10561,7 @@
     "useDecidirRegimeServer",
     "useDefinirEmpresaPadrao",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
@@ -10602,6 +10617,7 @@
     "useDashboardTributario",
     "useDecidirRegimeServer",
     "useDefinirEmpresaPadrao",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useExcluirEmpresa",
     "useExcluirNotaFiscalOCR",
@@ -10701,7 +10717,7 @@
     "progressbar",
     "user"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 186
   },
   {
    "protegida": true,

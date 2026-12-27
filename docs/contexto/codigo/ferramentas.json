@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3432)",
-   "SQL (1384)",
-   "Markdown (272)",
+   "TypeScript (3430)",
+   "SQL (1385)",
+   "Markdown (273)",
    "JSON (117)",
    "JavaScript (109)",
    "Python (46)",
@@ -1441,11 +1441,11 @@
  ],
  "docs_em_subpastas": [
   {
-   "pasta": "docs/archive",
-   "arquivos_md": 16
+   "pasta": "docs/auditoria",
+   "arquivos_md": 17
   },
   {
-   "pasta": "docs/auditoria",
+   "pasta": "docs/archive",
    "arquivos_md": 16
   },
   {
@@ -2566,7 +2566,7 @@
    },
    {
     "papel": "assistant",
-    "ocorrencias": 6
+    "ocorrencias": 7
    },
    {
     "papel": "dialog",

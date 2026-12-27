@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "235ba5a5becd2d0d6ffd9e013b8621aac1786f1c",
+  "commit": "beea246596d3c7eabec879292b4630c28f39e851",
   "branch": "main",
-  "data_commit": "2026-12-27T13:34:40Z",
+  "data_commit": "2026-12-27T11:12:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "beea246",
+    "data": "2026-12-27",
+    "assunto": "fix: portal do cliente copia o link completo, não só o token (#1441)"
+   },
+   {
+    "sha": "89feeb8",
+    "data": "2026-12-27",
+    "assunto": "chore: remove 9 arquivos mortos já substituídos por versões em uso (#1442)"
+   },
+   {
+    "sha": "fca4d26",
+    "data": "2026-12-27",
+    "assunto": "fix: criador da empresa ganha vínculo em user_empresas (#1422)"
+   },
+   {
+    "sha": "5d123fc",
+    "data": "2026-12-27",
+    "assunto": "fix(cobranca): cobranças e PIX saem pela empresa escolhida (#1437)"
+   },
+   {
+    "sha": "4a10b20",
+    "data": "2026-12-27",
+    "assunto": "chore(auditoria): leva o relatório do front-end para a main (#1439)"
+   },
    {
     "sha": "235ba5a",
     "data": "2026-12-27",
@@ -106,34 +131,9 @@
     "sha": "31a5e8f",
     "data": "2026-12-26",
     "assunto": "chore(docs): marca E006-E009 como concluídos no plano de 200 etapas (#1410)"
-   },
-   {
-    "sha": "4d94ab6",
-    "data": "2026-12-26",
-    "assunto": "feat(telemetria): recupera o painel do funil de tarefas e a navegacao 7d (N-157) (#1362)"
-   },
-   {
-    "sha": "c68ff34",
-    "data": "2026-12-26",
-    "assunto": "feat: cancelamento com sinal pago devolve tudo, com trilha (#1407)"
-   },
-   {
-    "sha": "3d2fa28",
-    "data": "2026-12-26",
-    "assunto": "feat: contrato validado, erro 422 único e v1/v2 em todas as Edge Functions (#1385)"
-   },
-   {
-    "sha": "548c670",
-    "data": "2026-12-26",
-    "assunto": "ci(aviso): filtra workflow_run por branches antes de enfileirar (#1402)"
-   },
-   {
-    "sha": "833fb7d",
-    "data": "2026-12-26",
-    "assunto": "fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration entra depois da main (#1405)"
    }
   ],
-  "arquivos_mudados_7d": 926,
+  "arquivos_mudados_7d": 962,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,23 +149,23 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 170
+    "mudancas": 172
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 168
+    "mudancas": 170
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 162
+    "mudancas": 165
+   },
+   {
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 155
    },
    {
     "pasta": "src/components/tributario",
     "mudancas": 144
-   },
-   {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 143
    },
    {
     "pasta": "src/lib/__tests__",
@@ -180,11 +180,11 @@
     "mudancas": 95
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 63
+    "pasta": "src/components/layout",
+    "mudancas": 64
    },
    {
-    "pasta": "src/components/layout",
+    "pasta": "src/components/dashboard",
     "mudancas": 63
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/Cobrancas.tsx",
     "mudancas": 7
    },
@@ -278,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 6
    },
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
     "mudancas": 6
    },
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
    }
   ],
@@ -323,23 +323,23 @@
  },
  "contagens": {
   "arquivos_total": 5491,
-  "arquivos_codigo": 3584,
-  "linhas_codigo": 600882,
+  "arquivos_codigo": 3582,
+  "linhas_codigo": 600715,
   "rotas": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 145,
-  "componentes": 1113,
+  "componentes": 1110,
   "hooks": 356,
   "edge_functions": 126,
   "tabelas": 374,
-  "migrations": 1277,
+  "migrations": 1278,
   "cron_jobs": 42,
-  "testes": 1078,
+  "testes": 1082,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 272
+  "docs_md": 273
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -715,8 +715,8 @@
    "linhas": 190
   },
   "src/components": {
-   "arquivos": 1301,
-   "linhas": 211897
+   "arquivos": 1295,
+   "linhas": 211711
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 496,
-   "linhas": 70599
+   "arquivos": 499,
+   "linhas": 70770
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -747,8 +747,8 @@
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 332,
-   "linhas": 54779
+   "arquivos": 333,
+   "linhas": 54627
   },
   "src/routes": {
    "arquivos": 19,
@@ -1170,9 +1170,7 @@
   "componentes_orfaos": [
    "src/components/compras/ConferenciaRecebimento.tsx",
    "src/components/compras/PedidoCompraForm.tsx",
-   "src/components/contabilidade/sped-ecd-atoms.tsx",
    "src/components/nfe/SefazStatusPanel.tsx",
-   "src/components/reforma-tributaria/KPIComparativo.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/collapse.tsx",
    "src/components/ui/context-menu.tsx",
@@ -1192,8 +1190,7 @@
    "src/components/ui/sidebar.tsx",
    "src/components/ui/status-badge.tsx",
    "src/components/ui/tree-view.tsx",
-   "src/components/ui/wizard.tsx",
-   "src/hooks/usePrefetchRoutes.tsx"
+   "src/components/ui/wizard.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "Accordion",

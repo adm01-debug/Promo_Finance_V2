@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `235ba5a5be` · branch `main` · 2026-12-27 14:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `beea246596` · branch `main` · 2026-12-27 14:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +32 linhas — lista completa em `context.json` | | | | |
+| … +33 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1509,7 +1509,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `text` | escreve | `supabase/functions/analyze-document/index.ts`<br>`supabase/functions/enviar-sms-cobranca/index.ts`<br>`supabase/functions/processar-nf-ocr/index.ts` |
 | `type` | `time_window` | compara, escreve | `src/components/nfe/AutoContingenciaConfig.tsx`<br>`src/components/nfe/auto-contingencia/ContingenciaRuleDialog.tsx`<br>`src/components/nfe/auto-contingencia/ContingenciaRulesList.tsx`<br>`src/lib/sefaz-contingency/constants.ts`<br>`src/lib/sefaz-contingency/rules.ts` |
 | `type` | `top-clientes` | escreve | `src/hooks/useDashboardConfig.ts` |
-| `type` | `tween` | escreve | `src/components/layout/page-transition.constants.ts`<br>`src/components/layout/transitions/presets.ts` |
+| `type` | `tween` | escreve | `src/components/layout/transitions/presets.ts` |
 | `type` | `uint8array` | escreve | `supabase/functions/gerar-pacote-evidencias/index.ts` |
 | `type` | `unhandledrejection` | escreve | `src/lib/telemetry.ts` |
 | `type` | `vencimentos` | escreve | `src/hooks/useDashboardConfig.ts` |
@@ -1746,7 +1746,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | BackButtonPlacement | header \| breadcrumb \| page | `src/components/navigation/BackButton.tsx` |
 | Periodo | 24h \| 7d \| 30d \| 90d | `src/components/nfe/SefazAnalytics.types.ts` |
 | Esfera | federal \| estadual | `src/components/reforma-tributaria/ObrigacoesAcessorias.esfera.ts` |
-| StatusObrigacao | pendente \| em_andamento \| transmitida \| atrasada \| nao_aplicavel | `src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts` |
 | TipoRelatorio | dre-tributario \| balancete \| comparativo \| creditos \| carga-efetiva | `src/components/reforma-tributaria/RelatoriosContabeisTributarios.types.ts` |
 | SeverityKey | critica \| alta \| media \| baixa | `src/components/shared/AdvancedSearchPopover.tsx` |
 | GrupoSituacao | regular \| irregular \| encerrada \| desconhecida | `src/components/shared/situacao-cadastral.utils.ts` |
@@ -1975,7 +1974,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Periodicidade | mensal \| trimestral \| anual \| marco | `src/lib/tributario/obrigacoes/types.ts` |
 | Orgao | RFB \| SEFAZ \| CAIXA \| MTE | `src/lib/tributario/obrigacoes/types.ts` |
 | AjusteDiaNaoUtil | antecipa \| posterga | `src/lib/tributario/obrigacoes/types.ts` |
-| … +79 linhas — lista completa em `context.json` | | |
+| BaseMulta | faturamento \| tributos_declarados \| fixa | `src/lib/tributario/obrigacoes/types.ts` |
+| … +78 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -6244,7 +6244,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
-| … +1045 linhas — lista completa em `context.json` | |
+| … +1044 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6329,8 +6329,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261214001000_aposenta_rotulos_app_role.sql` |
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
+| `admin` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
+| `financeiro` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
 
-## K. Testes como especificação (8034 testes em 834 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8028 testes em 838 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6428,7 +6430,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/conformidade-fiscal.test.ts` | 19 | classificarConformidade · mapeia as quatro faixas nos limites exatos · calcularConformidade — casos unitários · retorna 100 para conjunto vazio (sem obrigações, sem risco) … |
 | `src/lib/tributario/__tests__/empresa-candidata.test.ts` | 19 | regimeTributarioValido · aceita os três regimes do union · rejeita nulo, vazio e texto fora do union · rbt12Valido … |
 | `supabase/functions/bitrix24-sync/index.test.ts` | 19 | 066: não lê mais BITRIX24_ACCESS_TOKEN do env · 066: getValidToken recebe e filtra a empresa · 066: token renovado guarda a empresa · 066: sem token da empresa falha com mensagem explícita … |
-| `src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx` | 18 | KPIComparativo · Cálculo de variação · exibe variação positiva · exibe variação negativa … |
 | `src/components/ui/__tests__/card.test.tsx` | 18 | Card · renders children · has default classes · applies custom className … |
 | `src/lib/__tests__/audit-priority.test.ts` | 18 | audit-priority · classifyAuditPriority · mapeia actions base corretamente · tabela sensível eleva para high … |
 | `src/lib/__tests__/currency.test.ts` | 18 | Currency Utilities - Robustness & Regression · Floating Point Precision · deve somar valores decimais corretamente evitando erros de precisão IEEE 754 · deve lidar com somas complexas com muitos decimais … |
@@ -6634,7 +6635,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/simular-presumido.test.ts` | 9 | simularPresumido · retorna inelegível quando faturamento > R$ 78mi · aplica presunção 8% comércio para empresa puramente comercial · aplica presunção 32% serviços … |
 | `src/lib/tributario/catalogos/__tests__/cclasstrib-reducao.test.ts` | 9 | consulta por NCM — classificação tributária (etapa 84) · lista os CST do catálogo em ordem, sem repetir nem aceitar vazio · filtra pelo CST escolhido mantendo o restante do catálogo · busca por trecho sem acento e sem caixa na descrição … |
-| … +534 linhas — lista completa em `context.json` | | |
+| `src/routes/__tests__/layoutRoutes.test.tsx` | 9 | LayoutProtegido (E-066) · rota fria mostra o esqueleto dentro do shell, nao o PageLoading de tela cheia · navegar entre rotas (inclusive fria) nao remonta o layout · defeito em uma tela preserva o menu e some ao trocar de rota … |
+| … +538 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7021,8 +7023,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Valor, Vencimento e Parcelas */} | `src/components/asaas/NovaCobrancaDialogVincularContaReceber.tsx` |
 | reconectar) mantém os dados anteriores e não pode derrubar a página | `src/components/auth/EmpresaGuard.tsx` |
 | E-056: erro de consulta não pode virar "nenhuma sessão ativa". */} | `src/components/auth/MFASettings.tsx` |
-| * HOC de permissão para componentes que só devem montar para quem tem a | `src/components/auth/PermissionGate.hoc.tsx` |
-| permissão. Mantido como API pública: `PermissionGate` cobre o caso inline, | `src/components/auth/PermissionGate.hoc.tsx` |
 | No permission specified, allow access | `src/components/auth/PermissionGate.tsx` |
 | Provedor sem end_session_endpoint — apenas confirmamos sucesso local. | `src/components/auth/SloFailureBanner.tsx` |
 | * A versao anterior fabricava os dois a partir de banco + valor + vencimento + | `src/components/boletos/BoletoBarcode.tsx` |
@@ -7258,4 +7258,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +931 linhas — lista completa em `context.json` | |
+| evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
+| Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
+| … +929 linhas — lista completa em `context.json` | |
