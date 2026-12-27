@@ -44,6 +44,7 @@ import { ConciliacaoConteudo } from './ConciliacaoConteudo';
 import { ConciliacaoBulkActionsBar } from './ConciliacaoBulkActionsBar';
 import { ConciliacaoPendentes } from './ConciliacaoPendentes';
 import { PendenciasConciliacaoCard } from '@/components/conciliacao/PendenciasConciliacaoCard';
+import { iniciarTarefa, concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 export default function Conciliacao() {
   const {
@@ -136,6 +137,22 @@ export default function Conciliacao() {
   };
   const handleClearPreset = () => setActivePresetId(null);
 
+  // N-157: a sessão de conciliação começa quando o extrato da conta carrega
+  // com pendências; termina quando não sobra nenhuma pendente (0 = concluída)
+  // e é abandonada ao sair da tela com pendências.
+  const temPendencia = pendentes > 0;
+  useEffect(() => {
+    if (temPendencia) iniciarTarefa('conciliacao');
+  }, [temPendencia]);
+  useEffect(() => {
+    if (totalTransacoes > 0 && !temPendencia) concluirTarefa('conciliacao');
+  }, [totalTransacoes, temPendencia]);
+  useEffect(
+    () => () => {
+      abandonarTarefa('conciliacao');
+    },
+    []
+  );
   const sortedTransacoes = useMemo(() => {
     const arr = [...filteredTransacoes];
     const dir = sort.dir === 'asc' ? 1 : -1;

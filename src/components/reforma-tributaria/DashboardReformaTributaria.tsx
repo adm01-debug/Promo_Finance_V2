@@ -1,6 +1,7 @@
 // DASHBOARD REFORMA TRIBUTÁRIA
 // Visão executiva para empresas Lucro Real
 
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState, useCallback, useEffect } from 'react';
 import { AssistenteFechamentoMensal } from '@/components/tributario/dashboard/AssistenteFechamentoMensal';
 import { useNavigate } from 'react-router-dom';
@@ -95,7 +96,8 @@ export function DashboardReformaTributaria({ initialTab }: { initialTab?: string
 
   // Dados reais
   const { alertas: alertasData } = useAlertasTributarios(escopoEmpresas);
-  const chaveEmpresaAba = empresaIdFiltro ?? empresas?.[0]?.id ?? 'todas';
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
+  const chaveEmpresaAba = empresaIdFiltro ?? empresaEmUso?.id ?? 'todas';
   const { apuracoes } = useApuracoesTributarias(escopoEmpresas);
 
   // Contagem real de alertas críticos

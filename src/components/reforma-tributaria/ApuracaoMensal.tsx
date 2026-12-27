@@ -1,6 +1,8 @@
 // COMPONENTE: APURAÇÃO TRIBUTÁRIA MENSAL
 // Gestão de apurações CBS/IBS/IS
 
+import { EmpresaDaOperacao } from '@/components/empresa/EscolhaDaEmpresa';
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -41,7 +43,6 @@ import {
   Send,
 } from 'lucide-react';
 import { useApuracoesTributarias, ApuracaoTributaria } from '@/hooks/useApuracoesTributarias';
-import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
 import { exportToCSV } from '@/lib/export-utils';
 import { COLUNAS_APURACAO } from './ApuracaoMensal.columns';
@@ -55,9 +56,10 @@ interface ApuracaoMensalProps {
 }
 
 export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps = {}) {
-  const { data: empresas } = useAllEmpresas();
   // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
-  const empresaId = empresaIdProp || empresas?.[0]?.id;
+  // Filtro em "Todas": vale a empresa que a pessoa está usando, nunca a primeira da lista.
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
+  const empresaId = empresaIdProp || empresaEmUso?.id;
   const { apuracoes, isLoading, criarApuracao, calcularApuracao, transmitirApuracao } =
     useApuracoesTributarias(empresaId);
 
@@ -218,6 +220,7 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                 </DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
+                <EmpresaDaOperacao empresaId={empresaId} />
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="text-sm font-medium">Mês</label>
@@ -344,14 +347,15 @@ export function ApuracaoMensal({ empresaId: empresaIdProp }: ApuracaoMensalProps
                         )}
                         {(ap.status === 'calculado' || ap.status === 'revisado') && (
                           <Button
-                            aria-label="Transmitir apuração"
                             size="sm"
                             variant="default"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleTransmitir(ap.id);
                             }}
-                            disabled={transmitirApuracao.isPending}
+                            disabled
+                            title="Transmissão indisponível no sistema"
+                            aria-label={`Transmissão indisponível no sistema — não é possível transmitir a apuração de ${meses[ap.mes - 1]}/${ap.ano}`}
                           >
                             <Send className="h-3 w-3" />
                           </Button>

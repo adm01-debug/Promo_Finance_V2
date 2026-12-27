@@ -1,6 +1,7 @@
 // GESTOR DE CRÉDITOS TRIBUTÁRIOS
 // Controle de créditos IBS/CBS com dados reais
 
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -31,7 +32,6 @@ import {
   Legend,
 } from 'recharts';
 import { useCreditosTributarios } from '@/hooks/useCreditosTributarios';
-import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { formatCurrency } from '@/lib/formatters';
 import { exportToCSV } from '@/lib/export-utils';
 import { COLUNAS_EXPORT } from './GestorCreditosTributarios.columns';
@@ -54,9 +54,10 @@ interface GestorCreditosTributariosProps {
 export function GestorCreditosTributarios({
   empresaId: empresaIdProp,
 }: GestorCreditosTributariosProps = {}) {
-  const { data: empresas } = useAllEmpresas();
   // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
-  const empresaId = empresaIdProp || empresas?.[0]?.id;
+  // Filtro em "Todas": vale a empresa que a pessoa está usando, nunca a primeira da lista.
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
+  const empresaId = empresaIdProp || empresaEmUso?.id;
 
   const { creditos, isLoading } = useCreditosTributarios(empresaId);
 
