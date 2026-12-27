@@ -5,6 +5,7 @@ import { ComprasEncerradasCard } from '@/components/aprovacoes/ComprasEncerradas
 import { AusenciasDaAlcadaCard } from '@/components/aprovacoes/AusenciasDaAlcadaCard';
 import { LiberadosPelaDuplaCard } from '@/components/aprovacoes/LiberadosPelaDuplaCard';
 import { PedidosDesfazerPagamento } from '@/components/aprovacoes/PedidosDesfazerPagamento';
+import { PedidosCancelarTransferencia } from '@/components/aprovacoes/PedidosCancelarTransferencia';
 import { ConfiguracaoAprovacaoCard } from '@/components/aprovacoes/ConfiguracaoAprovacaoCard';
 import { HistoricoAprovacoes } from '@/components/aprovacoes/HistoricoAprovacoes';
 import { PasswordResetApprovals } from '@/components/aprovacoes/PasswordResetApprovals';
@@ -67,6 +68,7 @@ const Aprovacoes = () => {
 
       <LiberadosPelaDuplaCard />
       <PedidosDesfazerPagamento />
+      <PedidosCancelarTransferencia />
       <ComprasEncerradasCard />
       <AusenciasDaAlcadaCard />
 
