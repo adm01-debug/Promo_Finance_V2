@@ -1,15 +1,17 @@
 -- ============================================================
--- pgTAP: saldo do fabricado só com a compra completa (migration 20261229170200)
+-- pgTAP: saldo do fabricado só com a compra completa (migrations 20261229170200 e 20261229170400)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/saldo_so_com_compra_completa.test.sql
 -- Tudo entra pela caixa de entrada, como em produção. Dentro de BEGIN/ROLLBACK.
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(78);
+SELECT plan(91);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT empresa, dono, '_t saldo', '12345678000199' FROM _fx;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT dono, empresa, 'financeiro', true FROM _fx ON CONFLICT DO NOTHING;
+INSERT INTO public.user_roles (user_id, role, is_active) SELECT dono, 'financeiro', true FROM _fx ON CONFLICT DO NOTHING;
 INSERT INTO public.fornecedores (razao_social, cnpj, empresa_id) SELECT '_t Fabrica Saldo', '11.222.333/0001-81', empresa FROM _fx;
 CREATE TEMP TABLE _oc (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
 
@@ -34,14 +36,21 @@ CREATE FUNCTION pg_temp.triagem(p text, p_lote text, p_aprovada numeric, p_liber
     'liberacao', p_liberacao, 'quantidade_recebida', p_aprovada, 'quantidade_aprovada', p_aprovada, 'aprovado_em', now())), now() + make_interval(mins => p_min)) $$;
 CREATE FUNCTION pg_temp.saldo(p text) RETURNS text LANGUAGE sql AS $$
   SELECT k.liberacao_status || COALESCE(' ' || NULLIF(array_to_string(ARRAY(SELECT x FROM unnest(k.pendencias) x
-           WHERE x IN ('triagem_parcial', 'recebimento_com_divergencia', 'quantidade_da_compra_nao_informada', 'compra_incompleta')), ','), ''), '')
+           WHERE x IN ('triagem_parcial', 'triagem_repetida', 'recebimento_com_divergencia', 'quantidade_da_compra_nao_informada', 'compra_incompleta')), ','), ''), '')
     FROM public.pagamento_solicitado_parcelas k WHERE k.supply_pedido_compra_id = pg_temp.oc($1) AND k.parcela = 2 $$;
-CREATE FUNCTION pg_temp.paga(p text) RETURNS text LANGUAGE plpgsql AS $$
+CREATE FUNCTION pg_temp.paga(p text, p_parcela int DEFAULT 2) RETURNS text LANGUAGE plpgsql AS $$
 BEGIN
   UPDATE public.contas_pagar SET status = 'pago', valor_pago = valor
-   WHERE id = (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc(p) AND parcela = 2);
+   WHERE id = (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc(p) AND parcela = p_parcela);
   RETURN 'pagou';
 EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END $$;
+
+CREATE FUNCTION pg_temp.encerra(p text, p_total numeric, p_final numeric, p_extra jsonb DEFAULT '{}', p_origem text DEFAULT 'supply') RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v uuid := gen_random_uuid(); BEGIN
+  PERFORM public.eventos_receber(v, 'compra.encerrada', p_origem, now(), jsonb_build_object('supply_pedido_compra_id', pg_temp.oc(p)::text),
+    jsonb_build_object('quantidade_total', p_total, 'quantidade_final', p_final, 'motivo', 'fornecedor sem estoque') || p_extra);
+  RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok');
+END $$;
 
 -- 1. 60 de 100 peças ------------------------------------------------------------------
 SELECT pg_temp.pedido('A', 100);
@@ -84,13 +93,39 @@ SELECT is(pg_temp.saldo('B'), 'aguardando_gatilho triagem_parcial', 'triagem par
 SELECT pg_temp.triagem('B', 'b2', 30, 'total', 1);
 SELECT is(pg_temp.saldo('B'), 'liberada', 'as 30 repostas completam a compra');
 
+-- Contam as aprovadas; "liberada" é o que segue para a personalização.
+CREATE FUNCTION pg_temp.lote(p text, p_id text, p_aprovada numeric, p_extra jsonb, p_min int DEFAULT 0) RETURNS boolean LANGUAGE sql AS $$
+  SELECT pg_temp.receber('triagem.ok', pg_temp.oc(p), jsonb_build_object('estoki_triagem_id', p_id, 'liberacao', 'parcial', 'quantidade_aprovada', p_aprovada, 'aprovado_em', now()) || p_extra, now() + make_interval(mins => p_min)) $$;
+SELECT pg_temp.pedido('B2', 100), pg_temp.lote('B2', 'b2-1', 100, '{"quantidade_liberada": 80, "quantidade_recebida": 100}');
+SELECT is(pg_temp.saldo('B2'), 'liberada', '100 aprovadas e 80 liberadas: o saldo sai');
+SELECT pg_temp.pedido('B3', 100), pg_temp.lote('B3', 'b3-1', 90, '{"estoki_lote_id": "L3", "quantidade_recebida": 100, "quantidade_reprovada": 10}');
+SELECT is(pg_temp.saldo('B3'), 'aguardando_gatilho triagem_parcial', '90 de 100: espera a reposição');
+SELECT pg_temp.lote('B3', 'b3-2', 10, '{"estoki_lote_id": "L3", "triagem_origem_id": "b3-1", "quantidade_recebida": 12, "quantidade_reprovada": 2}', 1);
+SELECT is(pg_temp.saldo('B3'), 'liberada', 'a reposição completa as 100, mesmo com 2 reprovadas nela');
+-- O mesmo lote triado duas vezes do começo conta a peça duas vezes.
+SELECT pg_temp.pedido('B4', 100), pg_temp.lote('B4', 'b4-1', 60, '{"estoki_lote_id": "L4", "quantidade_recebida": 60}'), pg_temp.lote('B4', 'b4-2', 60, '{"estoki_lote_id": "L4", "quantidade_recebida": 60}', 1);
+SELECT is(pg_temp.saldo('B4'), 'aguardando_gatilho triagem_repetida', 'chegaram 60 no lote e aprovaram 120: não solta, com o motivo');
+SELECT is(pg_temp.encerra('B4', 100, 100) || ' ' || pg_temp.saldo('B4'), 'ok aguardando_gatilho triagem_repetida', 'nem com a compra encerrada');
+SELECT pg_temp.lote('B4', 'b4-2', 0, '{"estoki_lote_id": "L4", "quantidade_recebida": 60}', 2), pg_temp.lote('B4', 'b4-3', 40, '{"estoki_lote_id": "L5", "quantidade_recebida": 40}', 3);
+SELECT is(pg_temp.saldo('B4'), 'liberada', 'corrigida a repetida e com o outro lote: libera, e o motivo sai');
+SELECT pg_temp.pedido('B5', 100), pg_temp.lote('B5', 'b5-1', 50, '{"estoki_lote_id": "L6"}'), pg_temp.lote('B5', 'b5-2', 50, '{"estoki_lote_id": "L6"}', 1);
+SELECT is(pg_temp.saldo('B5'), 'aguardando_gatilho triagem_repetida', 'sem dizer quanto chegou, duas primeiras triagens do lote: não solta');
+-- A parcela que volta a esperar perde a aprovação.
+SELECT pg_temp.pedido('B6', 100), pg_temp.lote('B6', 'b6-1', 100, '{"estoki_lote_id": "L7", "quantidade_recebida": 100}');
+INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, user_id, solicitado_por, status, aprovado_por, aprovado_em)
+SELECT k.conta_pagar_id, dono, dono, 'aprovado', dono, now() FROM public.pagamento_solicitado_parcelas k, _fx WHERE k.supply_pedido_compra_id = pg_temp.oc('B6');
+SELECT pg_temp.lote('B6', 'b6-1', 95, '{"estoki_lote_id": "L7", "quantidade_recebida": 100}', 1);
+SELECT is((SELECT string_agg(k.parcela || ' ' || k.liberacao_status || ' ' || s.status || ' ' || COALESCE(left(s.motivo_rejeicao, 38), '-'), ', ' ORDER BY k.parcela)
+             FROM public.pagamento_solicitado_parcelas k JOIN public.solicitacoes_aprovacao s ON s.conta_pagar_id = k.conta_pagar_id WHERE k.supply_pedido_compra_id = pg_temp.oc('B6')),
+          '1 liberada aprovado -, 2 aguardando_gatilho rejeitado A compra deixou de estar completa: con', 'triagem corrigida para menos: a aprovação do saldo cai, com o motivo, e a da entrada fica');
+
 -- 3. Sem a informação, fica retido ---------------------------------------------------------
 SELECT pg_temp.pedido('C', NULL);
 SELECT pg_temp.triagem('C', 'c1', 100, 'total');
 SELECT is(pg_temp.saldo('C'), 'aguardando_gatilho quantidade_da_compra_nao_informada', 'o Supply não disse a quantidade: retido');
 SELECT pg_temp.pedido('D', 100);
 SELECT pg_temp.triagem('D', 'd1', 100, NULL);
-SELECT is(pg_temp.saldo('D'), 'aguardando_gatilho triagem_parcial', 'triagem sem dizer se é total: retido');
+SELECT is(pg_temp.saldo('D'), 'liberada', '100 aprovadas de 100, sem dizer se é total: valem as aprovadas');
 
 -- 4. A triagem chega antes do pedido de pagamento --------------------------------------------
 SELECT pg_temp.triagem('E', 'e1', 60, 'total');
@@ -127,15 +162,9 @@ SELECT pg_temp.recebimento('R', 'r2', 40, false, 3);
 SELECT is(pg_temp.saldo('R'), 'liberada', 'divergência resolvida e 100 peças: libera');
 
 -- 7. Compras encerra com menos peças -----------------------------------------------------------------
-CREATE FUNCTION pg_temp.encerra(p text, p_total numeric, p_final numeric, p_extra jsonb DEFAULT '{}', p_origem text DEFAULT 'supply') RETURNS text LANGUAGE plpgsql AS $$
-DECLARE v uuid := gen_random_uuid(); BEGIN
-  PERFORM public.eventos_receber(v, 'compra.encerrada', p_origem, now(), jsonb_build_object('supply_pedido_compra_id', pg_temp.oc(p)::text),
-    jsonb_build_object('quantidade_total', p_total, 'quantidade_final', p_final, 'motivo', 'fornecedor sem estoque') || p_extra);
-  RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok');
-END $$;
-CREATE FUNCTION pg_temp.valor(p text) RETURNS text LANGUAGE sql AS $$
+CREATE FUNCTION pg_temp.valor(p text, p_parcela int DEFAULT 2) RETURNS text LANGUAGE sql AS $$
   SELECT c.valor::numeric(12,2) || ' ' || c.status FROM public.pagamento_solicitado_parcelas k JOIN public.contas_pagar c ON c.id = k.conta_pagar_id
-   WHERE k.supply_pedido_compra_id = pg_temp.oc($1) AND k.parcela = 2 $$;
+   WHERE k.supply_pedido_compra_id = pg_temp.oc($1) AND k.parcela = $2 $$;
 CREATE FUNCTION pg_temp.conta_da_compra(p text) RETURNS text LANGUAGE sql AS $$
   SELECT concat_ws(' ', valor_faltante, valor_a_pagar, valor_a_recuperar) FROM public.compras_encerradas WHERE supply_pedido_compra_id = pg_temp.oc($1) $$;
 
@@ -163,11 +192,19 @@ SELECT pg_temp.pedido('M', 100);
 SELECT is(pg_temp.saldo('M') || ' ' || pg_temp.valor('M'), 'liberada 480.00 pendente', 'tudo antes do pedido de pagamento: nasce liberado e já pelo valor certo');
 
 SELECT pg_temp.pedido('N', 100);
+SELECT is(pg_temp.paga('N', 1), 'pagou', 'a entrada de R$ 500 já saiu');
 SELECT pg_temp.triagem('N', 'n1', 30, 'parcial');
 SELECT pg_temp.encerra('N', 100, 30);
 SELECT is(pg_temp.valor('N'), '0.00 cancelado', '30 peças valem menos que a entrada: não há saldo a pagar');
 SELECT is(pg_temp.conta_da_compra('N'), '700.00 300.00 200.00', 'e aparecem R$ 200 a recuperar do fornecedor');
 
+SELECT is((SELECT string_agg(a.titulo || ': ' || a.mensagem, ' | ') FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'),
+          'Valor a recuperar do fornecedor: A compra N foi encerrada com menos peças, e o que já saiu passa do devido em R$ 200,00.', 'e o Financeiro é avisado');
+SELECT pg_temp.pedido('N2', 100), pg_temp.triagem('N2', 'n2', 30, 'parcial'), pg_temp.encerra('N2', 100, 30);
+SELECT is(pg_temp.conta_da_compra('N2') || ' ' || pg_temp.valor('N2') || ' ' || pg_temp.valor('N2', 1), '700.00 300.00 0.00 0.00 cancelado 300.00 pendente', 'entrada ainda não paga: baixa para o devido, e não há o que recuperar');
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'), 1, 'e ninguém é avisado à toa');
+SELECT pg_temp.pedido('N3', 100), pg_temp.paga('N3', 1), pg_temp.triagem('N3', 'n3', 90, 'parcial'), pg_temp.encerra('N3', 100, 90);
+SELECT is(pg_temp.conta_da_compra('N3') || ' ' || pg_temp.valor('N3') || ' ' || pg_temp.saldo('N3'), '100.00 900.00 0.00 400.00 pendente liberada', 'sinal pago, 90 de 100: saldo de R$ 400');
 SELECT pg_temp.pedido('P', 100);
 SELECT pg_temp.triagem('P', 'p1', 97, 'parcial');
 SELECT pg_temp.encerra('P', 100, 97, '{"itens": [{"quantidade_comprada": 50, "quantidade_aceita": 48, "preco_unitario": 12}, {"quantidade_comprada": 50, "quantidade_aceita": 49, "preco_unitario": 5.5}]}');
@@ -179,7 +216,7 @@ SELECT is(pg_temp.conta_da_compra('Q'), '18.00 982.00 0.00', 'com frete no total
 
 SELECT pg_temp.pedido('T', 100);
 SELECT pg_temp.triagem('T', 't1', 100, 'total');
-SELECT pg_temp.paga('T');
+SELECT pg_temp.paga('T', 1), pg_temp.paga('T');
 SELECT pg_temp.encerra('T', 100, 98);
 SELECT is(pg_temp.conta_da_compra('T') || ' ' || pg_temp.valor('T'), '20.00 980.00 20.00 500.00 pago', 'encerrada depois de paga: a conta não muda e a diferença fica a recuperar');
 SELECT pg_temp.pedido('S', 100);

@@ -114,6 +114,38 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
     expect(screen.queryByText('Confirmar Pagamento')).not.toBeInTheDocument();
   });
 
+  it('parcela que espera a mercadoria: diz o motivo e não deixa pagar', async () => {
+    mockUseConfig.mockReturnValue({ data: { ativo: false }, isPending: false, isError: false });
+    const parcela = { gatilho: 'triagem_aprovada', liberacao_status: 'aguardando_gatilho' };
+    mockFrom.mockImplementation((tabela: string) => ({
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      order: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({
+        data:
+          tabela === 'pagamento_solicitado_parcelas'
+            ? { ...parcela, pendencias: ['chave_pix_validada_ausente', 'compra_incompleta'] }
+            : null,
+        error: null,
+      }),
+    }));
+    const Wrapper = wrapper();
+    render(
+      <Wrapper>
+        <RegistrarPagamentoDialog conta={conta} open onOpenChange={() => {}} />
+      </Wrapper>
+    );
+
+    expect(await screen.findByText('Esta parcela ainda não pode ser paga')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Ainda faltam peças. O saldo sai quando toda a mercadoria comprada for aprovada na triagem.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeDisabled();
+  });
+
   it('registro legado sem empresa_id cai no filtro global', () => {
     const Wrapper = wrapper();
     render(

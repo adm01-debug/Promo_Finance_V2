@@ -38,12 +38,16 @@ import { EmptyState } from '@/components/ui/micro-interactions';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import { AprovacoesPendentesConteudo } from './AprovacoesPendentesConteudo';
 import { nomeDe, useProfilesByIds } from '@/hooks/useProfilesByIds';
+import { useQuemPediu } from '@/hooks/useQuemPediu';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
 import { iniciarTarefa, concluirTarefa } from '@/lib/task-funnel';
 
 export const AprovacoesPendentes = () => {
   const { data: solicitacoes, isLoading } = useSolicitacoesPendentes();
   const { data: nomes } = useProfilesByIds((solicitacoes ?? []).map((s) => s.solicitado_por));
+  const { data: quemPediu } = useQuemPediu((solicitacoes ?? []).map((s) => s.id));
+  const pediu = (s: SolicitacaoAprovacao | null) =>
+    (s && quemPediu?.get(s.id)) || nomeDe(nomes, s?.solicitado_por);
   const aprovarMutation = useAprovarSolicitacao();
   const rejeitarMutation = useRejeitarSolicitacao();
   const addComentarioMutation = useAdicionarComentario();
@@ -242,9 +246,7 @@ export const AprovacoesPendentes = () => {
                           </p>
                           <div className="flex items-center gap-1.5">
                             <User className="h-4 w-4 text-muted-foreground" />
-                            <span className="text-sm whitespace-normal">
-                              {nomeDe(nomes, solicitacao.solicitado_por)}
-                            </span>
+                            <span className="text-sm whitespace-normal">{pediu(solicitacao)}</span>
                           </div>
                         </div>
                         <div className="space-y-1">
@@ -315,7 +317,7 @@ export const AprovacoesPendentes = () => {
 
           <AprovacoesPendentesConteudo
             detailsDialog={detailsDialog}
-            pediu={nomeDe(nomes, detailsDialog.solicitacao?.solicitado_por)}
+            pediu={pediu(detailsDialog.solicitacao)}
             comentarios={comentarios}
             novoComentario={novoComentario}
             setNovoComentario={setNovoComentario}
