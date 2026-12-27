@@ -43,3 +43,15 @@ ALTER POLICY solicitacoes_lgpd_admin_all ON public.solicitacoes_lgpd
 
 -- Transferência do Asaas: nenhuma tela grava, só o servidor.
 REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.asaas_transfers FROM anon, authenticated;
+
+-- Comprovante oficial do PIX: o servidor guarda, a empresa lê. Mesmo modelo de
+-- `bloqueia_insert_direto_financeiro`.
+DROP POLICY IF EXISTS comprovante_pix_so_servidor_insere ON storage.objects;
+CREATE POLICY comprovante_pix_so_servidor_insere ON storage.objects AS RESTRICTIVE FOR INSERT TO authenticated
+  WITH CHECK (bucket_id <> 'comprovantes-financeiro');
+DROP POLICY IF EXISTS comprovante_pix_so_servidor_muda ON storage.objects;
+CREATE POLICY comprovante_pix_so_servidor_muda ON storage.objects AS RESTRICTIVE FOR UPDATE TO authenticated
+  USING (bucket_id <> 'comprovantes-financeiro') WITH CHECK (bucket_id <> 'comprovantes-financeiro');
+DROP POLICY IF EXISTS comprovante_pix_so_servidor_apaga ON storage.objects;
+CREATE POLICY comprovante_pix_so_servidor_apaga ON storage.objects AS RESTRICTIVE FOR DELETE TO authenticated
+  USING (bucket_id <> 'comprovantes-financeiro');

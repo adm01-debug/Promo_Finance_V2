@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(53);
+SELECT plan(57);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS ope, gen_random_uuid() AS ver, gen_random_uuid() AS con, gen_random_uuid() AS e;
 INSERT INTO auth.users (id, email) SELECT u, u || '@teste.invalid' FROM _fx, LATERAL (VALUES (adm), (fin), (ope), (ver), (con)) v(u);
@@ -60,6 +60,12 @@ SELECT is(pg_temp.api('ver', format('DELETE FROM public.anexos_financeiros WHERE
 SELECT is(pg_temp.api('ver', format('SELECT 1 FROM public.anexos_financeiros WHERE entidade_id = %L', cp)), 'ok 1', 'mas vê') FROM _ids;
 SELECT ok(NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'UPDATE') AND NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'INSERT') AND NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'DELETE')
       AND has_table_privilege('service_role', 'public.asaas_transfers', 'UPDATE'), 'transferência do Asaas: só o servidor grava');
+
+INSERT INTO storage.objects (bucket_id, name) SELECT 'comprovantes-financeiro', e || '/2026/c.pdf' FROM _fx;
+SELECT is(pg_temp.api('fin', 'SELECT 1 FROM storage.objects WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 1', 'comprovante oficial do PIX: a empresa lê');
+SELECT is(pg_temp.api('adm', 'UPDATE storage.objects SET name = name WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 0', 'ninguém troca pela tela');
+SELECT is(pg_temp.api('adm', format('INSERT INTO storage.objects (bucket_id, name) VALUES (''comprovantes-financeiro'', %L)', e || '/x.pdf')), 'recusado', 'nem envia outro no lugar') FROM _fx;
+SELECT is((SELECT count(*)::int FROM pg_policies WHERE schemaname = 'storage' AND policyname LIKE 'comprovante_pix_so_servidor_%' AND permissive = 'RESTRICTIVE'), 3, 'inserir, mudar e apagar: só o servidor');
 
 -- 3. O que é da própria pessoa ------------------------------------------------------------------------------------
 INSERT INTO public.saved_filters (user_id, entity_type, name, empresa_id, is_shared) SELECT fin, '_t', '_t meu', e, false FROM _fx;
