@@ -71,7 +71,11 @@ export function PagarViaPixDialog({ conta, open, onOpenChange }: Props) {
       setDuplicidadeOpen(false);
       onOpenChange(false);
     } catch (err) {
-      if (err instanceof EdgeFunctionError && err.status === 409) {
+      // 409 também é a resposta de empresa sem conta Asaas: só a duplicidade pede confirmação.
+      if (
+        err instanceof EdgeFunctionError &&
+        (err.body as { motivo?: string } | null)?.motivo === 'possivel_duplicidade'
+      ) {
         setDuplicidadeOpen(true);
         return;
       }

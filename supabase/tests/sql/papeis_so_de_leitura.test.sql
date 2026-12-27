@@ -9,6 +9,7 @@ SELECT plan(57);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS ope, gen_random_uuid() AS ver, gen_random_uuid() AS con, gen_random_uuid() AS e;
 INSERT INTO auth.users (id, email) SELECT u, u || '@teste.invalid' FROM _fx, LATERAL (VALUES (adm), (fin), (ope), (ver), (con)) v(u);
+INSERT INTO public.profiles (id, user_id) SELECT u, u FROM _fx, LATERAL (VALUES (adm), (fin), (ope), (ver), (con)) v(u) ON CONFLICT DO NOTHING;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT e, adm, '_t', '11444777000161' FROM _fx;
 DELETE FROM public.user_empresas WHERE empresa_id = (SELECT e FROM _fx);
 INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT u, e, r::public.app_role, true FROM _fx, LATERAL (VALUES (adm, 'admin'), (fin, 'financeiro'), (ope, 'operacional'), (ver, 'visualizador'), (con, 'contador')) v(u, r);
@@ -61,6 +62,9 @@ SELECT is(pg_temp.api('ver', format('SELECT 1 FROM public.anexos_financeiros WHE
 SELECT ok(NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'UPDATE') AND NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'INSERT') AND NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'DELETE')
       AND has_table_privilege('service_role', 'public.asaas_transfers', 'UPDATE'), 'transferência do Asaas: só o servidor grava');
 
+-- No projeto real o usuário logado já tem estas permissões; em banco montado do zero, não.
+DO $$ BEGIN IF NOT has_table_privilege('authenticated', 'storage.objects', 'UPDATE') OR NOT has_schema_privilege('authenticated', 'storage', 'USAGE') THEN
+  GRANT USAGE ON SCHEMA storage TO authenticated; GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO authenticated; ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY; END IF; END $$;
 INSERT INTO storage.objects (bucket_id, name) SELECT 'comprovantes-financeiro', e || '/2026/c.pdf' FROM _fx;
 SELECT is(pg_temp.api('fin', 'SELECT 1 FROM storage.objects WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 1', 'comprovante oficial do PIX: a empresa lê');
 SELECT is(pg_temp.api('adm', 'UPDATE storage.objects SET name = name WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 0', 'ninguém troca pela tela');

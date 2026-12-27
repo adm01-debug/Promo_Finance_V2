@@ -38,6 +38,9 @@ DROP POLICY IF EXISTS so_empresa_acessivel ON public.solicitacoes_lgpd;
 CREATE POLICY so_empresa_acessivel ON public.solicitacoes_lgpd AS RESTRICTIVE FOR ALL TO authenticated
   USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))
   WITH CHECK (empresa_id IS NULL OR public.empresa_acessivel(empresa_id));
+-- O banco real já tem esta coluna e o índice; numa montagem do zero faltavam.
+ALTER TABLE public.sso_role_mappings ADD COLUMN IF NOT EXISTS empresa_id uuid;
+CREATE INDEX IF NOT EXISTS idx_sso_role_mappings_empresa_id ON public.sso_role_mappings (empresa_id);
 DROP POLICY IF EXISTS so_empresa_acessivel ON public.sso_role_mappings;
 CREATE POLICY so_empresa_acessivel ON public.sso_role_mappings AS RESTRICTIVE FOR ALL TO authenticated
   USING (empresa_id IS NULL OR public.empresa_acessivel(empresa_id))
@@ -88,7 +91,7 @@ CREATE OR REPLACE FUNCTION public.user_role_in_empresa(_user_id uuid, _empresa_i
 AS $function$
   SELECT role FROM public.user_empresas
   WHERE user_id = _user_id AND empresa_id = _empresa_id AND ativo = true
-    AND ((SELECT auth.uid()) IS NULL OR _user_id = (SELECT auth.uid())
+    AND ((SELECT auth.role()) = 'service_role' OR _user_id = (SELECT auth.uid())
          OR (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(_empresa_id)))
   LIMIT 1;
 $function$;
