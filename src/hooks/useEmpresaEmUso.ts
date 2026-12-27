@@ -4,6 +4,8 @@ import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 export interface EmpresaEmUso {
   id: string;
   nome: string;
+  /** Para documento (boleto): o nome legal, não o fantasia. */
+  razaoSocial: string;
   cnpj: string;
 }
 
@@ -22,6 +24,7 @@ export function useEmpresaEmUso() {
         .map((v) => ({
           id: v.empresa_id,
           nome: v.empresa.nome_fantasia || v.empresa.razao_social || 'Empresa sem nome visível',
+          razaoSocial: v.empresa.razao_social,
           cnpj: v.empresa.cnpj,
         })),
     [availableEmpresas]

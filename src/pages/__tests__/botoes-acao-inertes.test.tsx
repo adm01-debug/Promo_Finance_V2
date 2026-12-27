@@ -11,7 +11,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 vi.mock('@/hooks/useEmpresaEmUso', () => ({
-  useEmpresaEmUso: () => ({ empresa: null, opcoes: [], temEscolha: false }),
+  useEmpresaEmUso: () => ({ empresa: { id: 'emp-1' }, opcoes: [], temEscolha: false }),
 }));
 vi.mock('@/components/empresa/EscolhaDaEmpresa', () => ({ EscolhaDaEmpresa: () => null }));
 vi.mock('@/components/integracoes/OpenFinancePanel', () => ({ OpenFinancePanel: () => null }));

@@ -413,7 +413,7 @@ function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
         />
         <BoletoPreviewDialog
           payment={selectedBoletoPreview}
-          empresaNome={empresa.nome}
+          empresaNome={empresa.razaoSocial}
           empresaCnpj={empresa.cnpj}
           onClose={() => setSelectedBoletoPreview(null)}
         />
