@@ -61,7 +61,9 @@ Sem preço nenhum, o Finance usa o total da compra dividido pela quantidade.
 
 - **A pagar** = total da compra menos o preço das peças que faltaram. Sem frete nem desconto, é o preço unitário vezes as aceitas.
 - O ajuste sai das parcelas ainda não pagas, inclusive a entrada. Parcela que fica em zero é cancelada.
-- O que já foi pago além das peças aceitas fica em `valor_a_recuperar`, e o Financeiro é avisado.
+- Conta paga em parte baixa até o que já saiu dela. PIX a caminho conta como dinheiro que saiu.
+- O que já saiu além das peças aceitas fica em `valor_a_recuperar`, e o Financeiro é avisado. Se o PIX falha ou o pagamento é desfeito, a conta é refeita.
+- Nenhum pagamento passa do devido, por nenhum caminho: PIX, manual, em lote ou depois de desfeito. Lançar no caixa um PIX que o banco já confirmou continua permitido.
 - O saldo só é liberado quando chegam avisos que somam a quantidade final.
 - A ordem dos eventos não importa.
 

@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(10);
+SELECT plan(12);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS fora, gen_random_uuid() AS carla,
   gen_random_uuid() AS empresa, gen_random_uuid() AS outra;
@@ -45,6 +45,10 @@ SELECT is(pg_temp.ve('fora'), 'nada', 'aprovador de outra empresa não vê');
 SELECT is(pg_temp.ve('anon'), 'permission denied for function quem_pediu_aprovacao', 'sem login, a função não abre');
 SELECT is(pg_temp.api('dora', format('SELECT count(*)::text FROM public.profiles WHERE id = %L', (SELECT carla FROM _fx))), '0', 'e o cadastro da pessoa continua fechado');
 SELECT is(pg_temp.api('dora', 'SELECT count(*)::text FROM public.quem_pediu_aprovacao(NULL)'), '0', 'sem lista, nada volta');
+UPDATE public.user_roles SET is_active = false WHERE user_id = (SELECT dora FROM _fx);
+SELECT is(pg_temp.ve('dora'), 'nada', 'quem perdeu o acesso ao Financeiro deixa de ver, mesmo ainda na alçada');
+UPDATE public.user_roles SET is_active = true WHERE user_id = (SELECT dora FROM _fx);
+SELECT is(pg_temp.ve('dora'), 'grande _t carla, pequena _t carla', 'com o acesso de volta, vê');
 UPDATE public.papeis_alcada_pagamento SET ativo = false WHERE user_id = (SELECT dora FROM _fx);
 SELECT is(pg_temp.ve('dora'), 'nada', 'papel desativado deixa de ver');
 SELECT is((SELECT array_agg(parameter_name::text ORDER BY ordinal_position) FROM information_schema.parameters WHERE specific_schema = 'public' AND specific_name LIKE 'quem_pediu_aprovacao%' AND parameter_mode = 'OUT'),
