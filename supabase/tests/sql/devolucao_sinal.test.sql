@@ -42,9 +42,10 @@ SELECT u, u::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (fin), (coord), 
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
 SELECT empresa, fin, '_t Promo', '12345678000199' FROM _fx
 UNION ALL SELECT outra, estranho, '_t Outra', '98765432000199' FROM _fx;
-INSERT INTO public.user_empresas (user_id, empresa_id, ativo)
-SELECT u, empresa, true FROM _fx, LATERAL (VALUES (fin), (coord), (analista), (leitor)) v(u)
-UNION ALL SELECT estranho, outra, true FROM _fx;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+SELECT u, empresa, r::public.app_role, true
+  FROM _fx, LATERAL (VALUES (fin, 'financeiro'), (coord, 'financeiro'), (analista, 'financeiro'), (leitor, 'visualizador')) v(u, r)
+UNION ALL SELECT estranho, outra, 'financeiro', true FROM _fx;
 INSERT INTO public.user_roles (user_id, role)
 SELECT u, 'financeiro' FROM _fx, LATERAL (VALUES (fin), (coord), (analista), (estranho)) v(u)
 ON CONFLICT DO NOTHING;
@@ -109,8 +110,8 @@ DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; v_conta uuid := pg_temp.
 BEGIN
   PERFORM pg_temp.dono();
   INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v);
-  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, storage_path, finalidade, nome_arquivo, url, created_at)
-  SELECT 'contas_pagar', v_conta, empresa, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
+  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at)
+  SELECT 'contas_pagar', v_conta, empresa, fin, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
   PERFORM pg_temp.como((SELECT fin FROM _fx));
   PERFORM public.registrar_pagamento_titulo(v_conta, p, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
 END $$;

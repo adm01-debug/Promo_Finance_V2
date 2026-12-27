@@ -93,8 +93,8 @@ CREATE FUNCTION pg_temp.paga_no_caixa(p_nome text, p_valor numeric, p_dia date) 
 DECLARE v text := '_t/' || gen_random_uuid() || '.pdf';
 BEGIN
   INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v);
-  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, storage_path, finalidade, nome_arquivo, url, created_at)
-  SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
+  INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at)
+  SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
   RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia));
 END $$;
 INSERT INTO storage.buckets (id, name) VALUES ('financeiro', 'financeiro') ON CONFLICT DO NOTHING;
@@ -213,7 +213,7 @@ SELECT is(pg_temp.paga_no_caixa('z1', 3000, (SELECT hoje + 1 FROM _fx)), 'A data
 SELECT is(pg_temp.paga_no_caixa('z1', 2999, (SELECT hoje FROM _fx)), 'ok 1', 'pagamento parcial de hoje pelo caixa');
 CREATE FUNCTION pg_temp.caixa(p_nome text, p_acao text) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.api('lanca', format(p_acao || ' WHERE conta_pagar_id = %L', pg_temp.id(p_nome))) $$;
-SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET data_movimentacao = data_movimentacao - 1'), 'Lançamento de pagamento não se altera', 'a data do lançamento não muda');
+SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET data_movimentacao = data_movimentacao - interval ''1 day'''), 'Lançamento de pagamento não se altera', 'a data do lançamento não muda');
 SELECT is(pg_temp.caixa('z1', 'UPDATE public.movimentacoes SET valor = 1'), 'Lançamento de pagamento não se altera', 'nem o valor');
 SELECT is(pg_temp.caixa('z1', 'DELETE FROM public.movimentacoes'), 'Lançamento de pagamento não se altera', 'nem é apagado');
 SELECT is(pg_temp.muda('lanca', 'z1', 'status = ''pendente'', valor_pago = 0'), 'Pagamento feito não se edita na conta', 'o pagamento não se desfaz direto na conta');
@@ -224,8 +224,8 @@ SELECT is(pg_temp.api('lanca', format('UPDATE public.asaas_transfers SET status 
           'Transferência de pagamento só é gravada pelo servidor', 'PIX enviado não muda pela tela');
 SELECT is(pg_temp.api('servico', format('UPDATE public.asaas_transfers SET status = ''DONE'' WHERE conta_pagar_id = %L', pg_temp.id('x1'))), 'ok 1', 'o servidor atualiza o PIX');
 SELECT pg_temp.aprovada('w1', 100, 'O', '2031-08-03');
-SELECT is(pg_temp.muda('lanca', 'w1', 'valor_original = 4000'), 'ok 1', 'valor corrigido por valor_original');
-SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('w1')), 'rejeitado', 'também pede nova aprovação');
+SELECT is(pg_temp.muda('lanca', 'w1', 'valor = 4000'), 'ok 1', 'valor corrigido depois da aprovação');
+SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('w1')), 'rejeitado', 'pede nova aprovação');
 SELECT is(pg_temp.paga('w1'), :recusa, 'a aprovação de R$ 100 não paga R$ 4.000');
 SELECT is(pg_temp.api('lanca', format('INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, descricao, conta_pagar_id, origem) SELECT %L, ''saida'', 4000, current_date, ''_t'', %L, ''conciliacao''', (SELECT empresa FROM _fx), pg_temp.id('w1'))),
           'Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo', 'saída ligada à conta pela API é pagamento manual');

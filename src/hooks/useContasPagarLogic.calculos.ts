@@ -25,6 +25,7 @@ export interface ContaKpi {
   valor_pago?: number | null;
   data_pagamento?: string | null;
   aprovado_por?: string | null;
+  fornecedor_id?: string | null;
 }
 
 export function calcularKpisContasPagar<C extends ContaKpi>(
@@ -251,6 +252,8 @@ export interface ContaAprovacao {
   valor: number;
   status?: string | null;
   aprovado_por?: string | null;
+  /** Pagamento a fornecedor passa pela alçada em qualquer valor. */
+  fornecedor_id?: string | null;
 }
 
 /**
