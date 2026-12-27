@@ -6,6 +6,10 @@
  * `papel`, `nome` e `cnpj` vão junto para o Singu preencher o formulário.
  */
 
+/** Só letras e números: o CNPJ pode ter letras desde julho de 2026. */
+export const normalizarDocumento = (documento: string | null | undefined): string =>
+  (documento ?? '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+
 /** Endereço do Singu em produção. */
 const SINGU_URL = 'https://singu-v2.vercel.app';
 
@@ -16,7 +20,7 @@ export function buildSinguNovoFornecedorUrl(
   const nome = opcoes.nome?.trim();
   if (nome) params.set('nome', nome);
   // Só CNPJ: CPF é dado de pessoa e não vai em endereço de página.
-  const digitos = (opcoes.documento ?? '').replace(/\D/g, '');
-  if (digitos.length === 14) params.set('cnpj', digitos);
+  const documento = normalizarDocumento(opcoes.documento);
+  if (documento.length === 14) params.set('cnpj', documento);
   return `${SINGU_URL}/empresas?${params.toString()}`;
 }

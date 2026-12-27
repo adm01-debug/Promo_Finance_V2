@@ -93,6 +93,16 @@ AS $function$
     '( (ltda|limitada|me|epp|eireli|mei|sa|s a|cia))+$', '')), '')
 $function$;
 
+-- Só letras e números: o CNPJ pode ter letras desde julho de 2026.
+CREATE OR REPLACE FUNCTION private.documento_normalizado(p_documento text)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO ''
+AS $function$
+  SELECT NULLIF(regexp_replace(upper(COALESCE(p_documento, '')), '[^0-9A-Z]', '', 'g'), '')
+$function$;
+
 -- Identidade digitada na conta: mudou, pede nova aprovação.
 CREATE OR REPLACE FUNCTION private.recebedor_digitado(p_nome text, p_documento text)
 RETURNS text
@@ -101,7 +111,7 @@ IMMUTABLE
 SET search_path TO ''
 AS $function$
   SELECT COALESCE(private.nome_normalizado(p_nome), '') || '|'
-      || regexp_replace(COALESCE(p_documento, ''), '\D', '', 'g')
+      || COALESCE(private.documento_normalizado(p_documento), '')
 $function$;
 
 CREATE OR REPLACE FUNCTION private.chave_documento(p_documento text)
@@ -111,7 +121,7 @@ IMMUTABLE
 SET search_path TO ''
 AS $function$
   SELECT CASE WHEN length(d) IN (11, 14) THEN 'doc:' || d END
-    FROM (SELECT regexp_replace(COALESCE(p_documento, ''), '\D', '', 'g')) x(d)
+    FROM (SELECT private.documento_normalizado(p_documento)) x(d)
 $function$;
 
 -- Última mudança de cada chave; sem registro, desligado.
@@ -180,7 +190,8 @@ AS $function$
   SELECT private.trava_chaves(private.chaves_do_recebedor(p_fornecedor_id, NULL, NULL, NULL))
 $function$;
 
-REVOKE ALL ON FUNCTION private.nome_normalizado(text), private.recebedor_digitado(text, text),
+REVOKE ALL ON FUNCTION private.nome_normalizado(text), private.documento_normalizado(text),
+  private.recebedor_digitado(text, text),
   private.chave_documento(text), private.exigencia_fornecedor_ligada(text, uuid),
   private.chaves_do_recebedor(uuid, text, text, uuid), private.trava_chaves(text[]),
   private.trava_fornecedor(uuid)
@@ -772,7 +783,7 @@ SET search_path TO ''
 AS $function$
 DECLARE
   v_nome text := private.nome_normalizado(p_termo);
-  v_digitos text := regexp_replace(COALESCE(p_termo, ''), '\D', '', 'g');
+  v_documento text := private.documento_normalizado(p_termo);
 BEGIN
   IF NOT public.has_any_role(auth.uid(), ARRAY['admin', 'financeiro']::public.app_role[])
      OR NOT public.empresa_acessivel(p_empresa_id) THEN
@@ -789,8 +800,8 @@ BEGIN
                   FROM public.espelho_empresas e
                  WHERE e.source = 'singu.companies' AND e.papel = 'fornecedor' AND e.ativo
                    AND ((length(v_nome) >= 2 AND private.nome_normalizado(e.nome) LIKE '%' || v_nome || '%')
-                        OR (length(v_digitos) >= 4
-                            AND regexp_replace(COALESCE(e.cnpj_cpf, ''), '\D', '', 'g') LIKE v_digitos || '%'))
+                        OR (length(v_documento) >= 4 AND v_documento ~ '^[0-9]'
+                            AND private.documento_normalizado(e.cnpj_cpf) LIKE v_documento || '%'))
                  ORDER BY e.source_id, e.synced_at DESC) d
                ORDER BY d.nome LIMIT 20) i), '[]'::jsonb));
 END
@@ -820,14 +831,14 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'Fornecedor não encontrado na lista do Singu' USING ERRCODE = 'P0002';
   END IF;
-  v_documento := NULLIF(regexp_replace(COALESCE(e.cnpj_cpf, ''), '\D', '', 'g'), '');
+  v_documento := private.documento_normalizado(e.cnpj_cpf);
   PERFORM pg_advisory_xact_lock(hashtextextended('fornecedor_singu:' || p_empresa_id || p_singu_empresa_id, 0));
 
   SELECT f.id INTO v_id FROM public.fornecedores f
    WHERE f.empresa_id = p_empresa_id AND f.deleted_at IS NULL
      AND (f.singu_empresa_id = p_singu_empresa_id
           OR (f.singu_empresa_id IS NULL AND v_documento IS NOT NULL
-              AND regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '\D', '', 'g') = v_documento))
+              AND private.documento_normalizado(COALESCE(f.cnpj, f.cnpj_cpf)) = v_documento))
    ORDER BY (f.singu_empresa_id = p_singu_empresa_id) DESC NULLS LAST, f.created_at
    LIMIT 1;
   IF v_id IS NOT NULL THEN

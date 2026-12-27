@@ -4860,6 +4860,7 @@ export type Database = {
           descricao: string
           empresa_id: string
           forma_pagamento: string | null
+          fornecedor_documento: string | null
           fornecedor_id: string | null
           fornecedor_nome: string | null
           id: string
@@ -4907,6 +4908,7 @@ export type Database = {
           descricao: string
           empresa_id: string
           forma_pagamento?: string | null
+          fornecedor_documento?: string | null
           fornecedor_id?: string | null
           fornecedor_nome?: string | null
           id?: string
@@ -4947,6 +4949,7 @@ export type Database = {
           descricao?: string
           empresa_id?: string
           forma_pagamento?: string | null
+          fornecedor_documento?: string | null
           fornecedor_id?: string | null
           fornecedor_nome?: string | null
           id?: string
@@ -8040,6 +8043,44 @@ export type Database = {
           },
         ]
       }
+      exigencia_fornecedor_registro: {
+        Row: {
+          alterado_em: string
+          alterado_por: string | null
+          categoria_id: string | null
+          id: number
+          ligado: boolean
+          motivo: string | null
+          tipo: string
+        }
+        Insert: {
+          alterado_em?: string
+          alterado_por?: string | null
+          categoria_id?: string | null
+          id?: number
+          ligado: boolean
+          motivo?: string | null
+          tipo: string
+        }
+        Update: {
+          alterado_em?: string
+          alterado_por?: string | null
+          categoria_id?: string | null
+          id?: number
+          ligado?: boolean
+          motivo?: string | null
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exigencia_fornecedor_registro_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       extrato_bancario: {
         Row: {
           arquivo_origem: string | null
@@ -8996,6 +9037,7 @@ export type Database = {
           ramo_atividade: string | null
           razao_social: string
           score: number | null
+          singu_empresa_id: string | null
           telefone: string | null
           updated_at: string | null
           user_id: string | null
@@ -9021,6 +9063,7 @@ export type Database = {
           ramo_atividade?: string | null
           razao_social: string
           score?: number | null
+          singu_empresa_id?: string | null
           telefone?: string | null
           updated_at?: string | null
           user_id?: string | null
@@ -9045,6 +9088,7 @@ export type Database = {
           ramo_atividade?: string | null
           razao_social?: string
           score?: number | null
+          singu_empresa_id?: string | null
           telefone?: string | null
           updated_at?: string | null
           user_id?: string | null
@@ -13198,6 +13242,60 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_tributario_dashboard"
             referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      pagamentos_sem_cadastro: {
+        Row: {
+          categoria_id: string | null
+          conta_pagar_id: string
+          criado_em: string
+          empresa_id: string
+          fornecedor_documento: string | null
+          fornecedor_nome: string | null
+          id: number
+          pago_por: string | null
+          situacao: string
+          valor_pago: number
+        }
+        Insert: {
+          categoria_id?: string | null
+          conta_pagar_id: string
+          criado_em?: string
+          empresa_id: string
+          fornecedor_documento?: string | null
+          fornecedor_nome?: string | null
+          id?: number
+          pago_por?: string | null
+          situacao: string
+          valor_pago: number
+        }
+        Update: {
+          categoria_id?: string | null
+          conta_pagar_id?: string
+          criado_em?: string
+          empresa_id?: string
+          fornecedor_documento?: string | null
+          fornecedor_nome?: string | null
+          id?: number
+          pago_por?: string | null
+          situacao?: string
+          valor_pago?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pagamentos_sem_cadastro_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pagamentos_sem_cadastro_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -20247,6 +20345,10 @@ export type Database = {
           tabela: string
         }[]
       }
+      buscar_fornecedor_do_singu: {
+        Args: { p_empresa_id: string; p_termo: string }
+        Returns: Json
+      }
       cadastrar_chave_pix_fornecedor: {
         Args: {
           p_chave_pix: string
@@ -20536,6 +20638,15 @@ export type Database = {
           }
         | { Args: { p_payload: Json }; Returns: Json }
       definir_empresa_padrao: { Args: { _empresa_id: string }; Returns: Json }
+      definir_exigencia_fornecedor: {
+        Args: {
+          p_categoria_id?: string
+          p_ligado: boolean
+          p_motivo?: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
       delete_cron_job: { Args: { job_id: number }; Returns: boolean }
       desfazer_conciliacao: {
         Args: {
@@ -21935,6 +22046,10 @@ export type Database = {
           total_receber: number
           total_vencidas_receber: number
         }[]
+      }
+      usar_fornecedor_do_singu: {
+        Args: { p_empresa_id: string; p_singu_empresa_id: string }
+        Returns: string
       }
       use_reset_token: {
         Args: { p_ip_address?: unknown; p_token_hash: string }

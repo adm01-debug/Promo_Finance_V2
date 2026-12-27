@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { queryKeys } from '@/lib/query-keys';
 import { useDebounce } from '@/hooks/useDebounce';
+import { normalizarDocumento } from '@/lib/singuWeb';
 
 export interface FornecedorDoFinance {
   id: string;
@@ -33,9 +34,11 @@ export function useBuscaFornecedor(empresaId: string | null | undefined, termo: 
       const empresa = empresaId as string;
       // Vírgula, parêntese, aspas e curinga têm significado no filtro do PostgREST.
       const seguro = busca.replace(/[,()"\\%*]/g, ' ').trim();
-      const digitos = busca.replace(/\D/g, '');
+      const documento = normalizarDocumento(busca);
       const filtros = [`razao_social.ilike."%${seguro}%"`, `nome_fantasia.ilike."%${seguro}%"`];
-      if (digitos.length >= 4) filtros.push(`cnpj.ilike."${digitos}%"`);
+      if (documento.length >= 4 && /^\d/.test(documento)) {
+        filtros.push(`cnpj.ilike."${documento}%"`, `cnpj.ilike."${seguro}%"`);
+      }
       const [locais, singu] = await Promise.all([
         supabase
           .from('fornecedores')

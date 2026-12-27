@@ -10,7 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useBuscaFornecedor, useUsarFornecedorDoSingu } from '@/hooks/useFornecedorDaConta';
-import { buildSinguNovoFornecedorUrl } from '@/lib/singuWeb';
+import { buildSinguNovoFornecedorUrl, normalizarDocumento } from '@/lib/singuWeb';
 import { toast } from '@/hooks/use-toast';
 
 export interface FornecedorEscolhido {
@@ -72,9 +72,9 @@ export function EscolherFornecedorDialog({
   const busca = useBuscaFornecedor(open ? empresaId : null, termo);
   const usarDoSingu = useUsarFornecedorDoSingu();
   const locais = busca.data?.locais ?? [];
-  const jaUsados = new Set(locais.map((f) => (f.cnpj ?? '').replace(/\D/g, '')).filter(Boolean));
+  const jaUsados = new Set(locais.map((f) => normalizarDocumento(f.cnpj)).filter(Boolean));
   const doSingu = (busca.data?.singu.itens ?? []).filter(
-    (f) => !jaUsados.has((f.documento ?? '').replace(/\D/g, ''))
+    (f) => !jaUsados.has(normalizarDocumento(f.documento))
   );
   const procurou = termo.trim().length >= 2;
 
@@ -130,7 +130,12 @@ export function EscolherFornecedorDialog({
           {busca.isError && (
             <div className="flex items-center justify-between gap-2 p-2 text-sm text-destructive">
               Não foi possível procurar agora.
-              <Button type="button" variant="outline" size="sm" onClick={() => void busca.refetch()}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void busca.refetch()}
+              >
                 Tentar novamente
               </Button>
             </div>

@@ -11,6 +11,9 @@ interface PagamentoApprovalAlertProps {
   motivoRejeicao?: string | null;
   valorMinimoAprovacao?: number;
   aFornecedor?: boolean;
+  /** Maior entre a conta, a ordem de compra e a soma do dia para quem recebe. */
+  somaDoDia?: number;
+  limiteAnalista?: number;
 }
 
 export function PagamentoApprovalAlert({
@@ -21,6 +24,8 @@ export function PagamentoApprovalAlert({
   motivoRejeicao,
   valorMinimoAprovacao,
   aFornecedor,
+  somaDoDia,
+  limiteAnalista,
 }: PagamentoApprovalAlertProps) {
   if (estaAprovado) {
     return (
@@ -38,8 +43,8 @@ export function PagamentoApprovalAlert({
         <ShieldAlert className="h-4 w-4" />
         <AlertTitle>A aprovação não cobre mais este pagamento</AlertTitle>
         <AlertDescription>
-          O valor ou a soma do dia para este fornecedor mudou depois da assinatura. Peça nova
-          aprovação: acima de R$ 5.000 quem assina é a Diretora Financeira.
+          O valor ou a soma do dia para quem recebe mudou depois da assinatura. Peça nova aprovação:
+          acima de R$ 5.000 quem assina é a Diretora Financeira.
         </AlertDescription>
       </Alert>
     );
@@ -69,6 +74,12 @@ export function PagamentoApprovalAlert({
     );
   }
 
+  const passouNaSoma =
+    !aFornecedor &&
+    somaDoDia !== undefined &&
+    limiteAnalista !== undefined &&
+    somaDoDia > limiteAnalista;
+
   return (
     <Alert variant="error">
       <ShieldAlert className="h-4 w-4" />
@@ -76,7 +87,9 @@ export function PagamentoApprovalAlert({
       <AlertDescription>
         {aFornecedor
           ? 'Pagamento a fornecedor sempre passa pela alçada: até R$ 5.000 aprova o analista financeiro; acima, a Diretora Financeira.'
-          : `Pagamentos acima de ${formatCurrency(valorMinimoAprovacao || 0)} requerem aprovação prévia.`}
+          : passouNaSoma
+            ? `Com as outras contas do dia para quem recebe, são ${formatCurrency(somaDoDia)}: acima de ${formatCurrency(limiteAnalista)} aprova a Diretora Financeira.`
+            : `Pagamentos acima de ${formatCurrency(valorMinimoAprovacao || 0)} requerem aprovação prévia.`}
       </AlertDescription>
     </Alert>
   );

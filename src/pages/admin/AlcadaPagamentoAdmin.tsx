@@ -28,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { ExigenciaFornecedorCard } from '@/components/admin/ExigenciaFornecedorCard';
 import {
   usePapeisAlcadaPagamento,
   useUsuariosParaAlcada,
@@ -156,6 +157,7 @@ export default function AlcadaPagamentoAdmin() {
                 </Table>
               </CardContent>
             </Card>
+            <ExigenciaFornecedorCard />
           </div>
         </div>
       </div>

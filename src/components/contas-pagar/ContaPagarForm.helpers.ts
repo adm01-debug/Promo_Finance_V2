@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { validateCPFOrCNPJ } from '@/lib/brazilian-validators';
 
 export const contaPagarSchema = z.object({
   fornecedor_id: z.string().optional(),
@@ -6,6 +7,10 @@ export const contaPagarSchema = z.object({
     .string()
     .min(2, 'Nome do fornecedor é obrigatório')
     .max(200, 'Nome muito longo'),
+  fornecedor_documento: z
+    .string()
+    .optional()
+    .refine((v) => !v?.trim() || validateCPFOrCNPJ(v), 'CNPJ ou CPF inválido'),
   descricao: z.string().min(3, 'Descrição é obrigatória').max(500, 'Descrição muito longa'),
   valor: z.number().positive('Valor deve ser maior que zero').max(999999999, 'Valor muito alto'),
   data_vencimento: z.string().min(1, 'Data de vencimento é obrigatória'),
