@@ -57,7 +57,7 @@ describe.each([
 ] as const)('%s por cima de outro diálogo', (_nome, Componente) => {
   function PorCima({ carregando = false }: { carregando?: boolean }) {
     const [baixo, setBaixo] = useState(true);
-    const [cima, setCima] = useState(true);
+    const [cima, setCima] = useState(false);
     const props = {
       isOpen: cima,
       onClose: () => setCima(false),
@@ -73,6 +73,7 @@ describe.each([
         <Dialog open={baixo} onOpenChange={setBaixo}>
           <DialogContent aria-describedby={undefined}>
             <DialogTitle>Pagamento</DialogTitle>
+            <button onClick={() => setCima(true)}>Pagar</button>
           </DialogContent>
         </Dialog>
         <Componente {...props} />
@@ -80,24 +81,30 @@ describe.each([
     );
   }
 
+  const pedirConfirmacao = async (props = {}) => {
+    render(<PorCima {...props} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Pagar' }));
+  };
+
   it('recebe o clique e não fecha o de baixo', async () => {
     confirmou.mockClear();
-    render(<PorCima />);
+    await pedirConfirmacao();
     // userEvent recusa clicar onde o navegador não entregaria o clique (pointer-events: none).
     await userEvent.click(screen.getByRole('button', { name: 'Sim, pagar' }));
     expect(confirmou).toHaveBeenCalledTimes(1);
     expect(screen.getByText('baixo aberto')).toBeInTheDocument();
   });
 
-  it('Esc fecha só a confirmação', async () => {
-    render(<PorCima />);
+  it('Esc fecha só a confirmação e o foco volta', async () => {
+    await pedirConfirmacao();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByText('Tem certeza?')).not.toBeInTheDocument());
     expect(screen.getByText('baixo aberto')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pagar' })).toHaveFocus());
   });
 
   it('enquanto processa, Esc não fecha', async () => {
-    render(<PorCima carregando />);
+    await pedirConfirmacao({ carregando: true });
     await userEvent.keyboard('{Escape}');
     expect(screen.getByText('Tem certeza?')).toBeInTheDocument();
   });

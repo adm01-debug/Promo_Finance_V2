@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { AlertTriangle, Info, CheckCircle, XCircle, Loader2, X } from 'lucide-react';
 import { Button } from './button';
 import { cn } from '@/lib/utils';
+import { useDevolveFoco } from './use-devolve-foco';
 
 interface ConfirmDialogProps {
   // Support both naming conventions
@@ -98,6 +99,7 @@ export function ConfirmDialog({
   };
 
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const foco = useDevolveFoco(cancelRef);
 
   if (!isOpen) return null;
 
@@ -112,10 +114,7 @@ export function ConfirmDialog({
           onEscapeKeyDown={(e) => isLoading && e.preventDefault()}
           onInteractOutside={(e) => isLoading && e.preventDefault()}
           // Foco na ação menos destrutiva, padrão WAI-ARIA de confirmação.
-          onOpenAutoFocus={(e) => {
-            e.preventDefault();
-            cancelRef.current?.focus();
-          }}
+          {...foco}
           className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg bg-card shadow-xl animate-in fade-in-0 zoom-in-95"
         >
           {/* Close button */}

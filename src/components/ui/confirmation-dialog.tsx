@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cn } from '@/lib/utils';
 import { AlertTriangle, Trash2, CheckCircle, Info, HelpCircle, X } from 'lucide-react';
 import { Button } from './button';
+import { useDevolveFoco } from './use-devolve-foco';
 
 // Types
 
@@ -92,6 +93,7 @@ export function ConfirmationDialog({
   className,
 }: ConfirmationDialogProps) {
   const [loading, setLoading] = useState(false);
+  const foco = useDevolveFoco();
   const config = typeConfig[type];
   const Icon = config.icon;
 
@@ -118,6 +120,7 @@ export function ConfirmationDialog({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 bg-black/50 z-50" />
         <DialogPrimitive.Content
+          {...foco}
           onEscapeKeyDown={(e) => isProcessing && e.preventDefault()}
           onInteractOutside={(e) => isProcessing && e.preventDefault()}
           className={cn(

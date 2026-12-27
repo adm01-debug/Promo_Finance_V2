@@ -118,7 +118,12 @@ export default function Expert() {
     setExecutingActions(messageId);
     for (const action of actions) {
       const resultado = await executeAction(action, empresas.get(action) ?? null);
-      if (!resultado.success) toast.error(resultado.message);
+      if (!resultado.success) {
+        // Recusada não é executada: o motivo aparece e o botão continua disponível.
+        toast.error(resultado.message);
+        setExecutingActions(null);
+        return;
+      }
     }
     setMessages((prev) =>
       prev.map((m) => (m.id === messageId ? { ...m, actionsExecuted: true } : m))
