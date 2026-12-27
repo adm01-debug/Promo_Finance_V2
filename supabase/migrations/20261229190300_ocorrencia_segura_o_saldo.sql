@@ -36,16 +36,14 @@ ON CONFLICT DO NOTHING;
 
 -- 2. As ocorrências de uma compra, em qualquer ordem de chegada -------------------------------------------------
 -- Aberta: o último aviso de abertura é mais novo que o último de resolução. Sem quantidade, ou com zero, segura igual.
-DROP FUNCTION IF EXISTS private.ocorrencias_da_compra(uuid);
 CREATE OR REPLACE FUNCTION private.ocorrencias_da_compra(p_oc uuid)
-RETURNS TABLE (ocorrencia_id text, aberta boolean, sem_valor boolean, espera_encerramento boolean, abatido numeric, aceitas numeric, aberta_em timestamptz)
+RETURNS TABLE (ocorrencia_id text, aberta boolean, sem_valor boolean, espera_encerramento boolean, abatido numeric, aberta_em timestamptz)
 LANGUAGE sql
 STABLE SECURITY DEFINER
 SET search_path TO ''
 AS $function$
   WITH avisos AS (
     SELECT i.tipo, i.dados ->> 'ocorrencia_id' AS id, i.ocorrido_em, i.recebido_em, i.dados ->> 'desfecho' AS desfecho,
-           CASE WHEN i.dados ->> 'quantidade_aceita' ~ '^[0-9]+([.][0-9]+)?$' THEN (i.dados ->> 'quantidade_aceita')::numeric END AS aceitas,
            CASE WHEN i.dados ->> 'valor_abatimento' ~ '^[0-9]+([.][0-9]+)?$' THEN (i.dados ->> 'valor_abatimento')::numeric END AS valor,
            CASE WHEN pg_input_is_valid(i.dados ->> 'resolvida_em', 'timestamptz') THEN (i.dados ->> 'resolvida_em')::timestamptz END AS resolvida_em
       FROM public.evento_inbox i
@@ -61,7 +59,7 @@ AS $function$
   ),
   -- Vale só a resolução mais nova de cada ocorrência: o desconto dela substitui o anterior, e pode ser zero.
   ultimas AS (
-    SELECT DISTINCT ON (r.id) r.id, max(r.ocorrido_em) OVER (PARTITION BY r.id) AS em, r.valor, r.desfecho, r.ocorrido_em, r.aceitas
+    SELECT DISTINCT ON (r.id) r.id, max(r.ocorrido_em) OVER (PARTITION BY r.id) AS em, r.valor, r.desfecho, r.ocorrido_em
       FROM avisos r WHERE r.tipo = 'ocorrencia.resolvida'
      ORDER BY r.id, r.resolvida_em DESC NULLS LAST, r.ocorrido_em DESC, r.valor IS NULL, r.recebido_em DESC
   )
@@ -70,7 +68,7 @@ AS $function$
          -- Peça devolvida não se paga: a quantidade certa vem no encerramento.
          COALESCE(u.valor IS NULL AND u.desfecho = 'devolucao', false) AND NOT EXISTS (
            SELECT 1 FROM public.compras_encerradas e WHERE e.supply_pedido_compra_id = p_oc AND e.encerrada_em >= u.ocorrido_em),
-         COALESCE(u.valor, 0), COALESCE(u.aceitas, 0), a.em
+         COALESCE(u.valor, 0), a.em
     FROM aberturas a FULL JOIN ultimas u ON u.id = a.id
 $function$;
 
@@ -110,9 +108,8 @@ AS $function$
                                  CASE WHEN count(*) FILTER (WHERE primeira) > 1 THEN 0 END)
   ),
   resumo AS (
-    -- Peça com defeito que Compras aceitou como está conta como aprovada; só devolvida ou recusada não se paga.
-    SELECT count(*) AS n, COALESCE(sum(pecas), 0)
-             + CASE WHEN p_gatilho = 'triagem_aprovada' THEN (SELECT COALESCE(sum(o.aceitas), 0) FROM private.ocorrencias_da_compra(p_oc) o) ELSE 0 END AS pecas,
+    -- Peça com defeito aceita com desconto só conta quando o Estoque a aprova numa nova triagem.
+    SELECT count(*) AS n, COALESCE(sum(pecas), 0) AS pecas,
            COALESCE((array_agg(inteiro ORDER BY ocorrido_em DESC))[1], false) AS ultimo_inteiro
       FROM avisos
   ),
@@ -613,9 +610,6 @@ BEGIN
     END IF;
     IF i.dados ->> 'valor_abatimento' IS NOT NULL AND i.dados ->> 'valor_abatimento' !~ '^[0-9]+([.][0-9]+)?$' THEN
       RAISE EXCEPTION 'ocorrencia.resolvida com desconto inválido: %', i.dados ->> 'valor_abatimento';
-    END IF;
-    IF i.dados ->> 'quantidade_aceita' IS NOT NULL AND i.dados ->> 'quantidade_aceita' !~ '^[0-9]+([.][0-9]+)?$' THEN
-      RAISE EXCEPTION 'ocorrencia.resolvida com quantidade aceita inválida: %', i.dados ->> 'quantidade_aceita';
     END IF;
     IF NOT COALESCE(pg_input_is_valid(i.dados ->> 'resolvida_em', 'timestamptz'), false) THEN
       RAISE EXCEPTION 'ocorrencia.resolvida sem a data da resolução';
