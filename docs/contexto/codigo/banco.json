@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1288,
+ "migrations": 1289,
  "seeds": [],
  "avisos": [
   "244 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -13141,6 +13141,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -15379,6 +15385,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Users can delete own categorias",
@@ -20386,6 +20398,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -23354,6 +23372,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -34573,6 +34597,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -34841,6 +34871,12 @@
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -37756,6 +37792,12 @@
      "comando": "delete",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -40801,6 +40843,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -40973,6 +41021,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -47189,6 +47243,12 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -50007,6 +50067,13 @@
      "default": "now()",
      "ref": null
     },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -50052,6 +50119,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "sso_role_mappings_admin",
      "comando": "all",
      "para": "authenticated",
@@ -50059,6 +50132,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_sso_role_mappings_empresa_id",
+     "colunas": "empresa_id",
+     "unico": false
+    },
     {
      "nome": "idx_sso_role_mappings_provider",
      "colunas": "provider_id, ordem",
@@ -50083,7 +50161,6 @@
    "drift": {
     "so_na_migration": [],
     "so_no_types": [
-     "empresa_id",
      "provider_role"
     ]
    },
@@ -50226,6 +50303,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "sso_sandbox_runs_admin",
@@ -50384,6 +50467,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "sso_user_groups_select",
@@ -52898,6 +52987,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "so_empresa_acessivel",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "tax_audit_select",
      "comando": "select",

@@ -1973,13 +1973,14 @@
     "AprovacoesPendentes"
    ],
    "export_default": null,
-   "linhas": 419,
+   "linhas": 420,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useAdicionarComentario",
     "useAprovarSolicitacao",
     "useCelebrations",
     "useComentariosAprovacao",
+    "useProfilesByIds",
     "useRejeitarSolicitacao",
     "useSolicitacoesPendentes",
     "useUserEmpresas"
@@ -1995,7 +1996,7 @@
     "AprovacoesPendentesConteudo"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 130,
    "dominio": "components/aprovacoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -2045,9 +2046,10 @@
     "HistoricoAprovacoes"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 154,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
+    "useProfilesByIds",
     "useSolicitacoesAprovacao"
    ],
    "tabelas": [],
@@ -11697,10 +11699,9 @@
     "FluxoInterEmpresas"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 221,
    "dominio": "components/tesouraria",
    "hooks_locais": [
-    "useCancelTransferencia",
     "useContasBancarias",
     "useEmpresas"
    ],
@@ -13002,7 +13003,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 619,
+   "usado_por": 618,
    "orfao": false
   },
   {
@@ -13140,7 +13141,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 30,
    "orfao": false
   },
   {

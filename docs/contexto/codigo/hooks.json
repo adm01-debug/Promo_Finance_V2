@@ -4844,10 +4844,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_arquivos": [
     "src/components/contas-bancarias/TransferenciaDialog.tsx",
-    "src/components/tesouraria/FluxoInterEmpresas.tsx",
     "src/pages/Movimentacoes.tsx"
    ],
    "coberto_por_testes": 3
@@ -7004,7 +7003,7 @@
    "hooks_exportados": [
     "useProfilesByIds"
    ],
-   "linhas": 57,
+   "linhas": 66,
    "dominio": "hooks",
    "tabelas": [
     "profiles"
@@ -7015,12 +7014,14 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliasList.tsx",
-    "src/components/admin/useAnomaliasPanelDerivations.ts"
+    "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/aprovacoes/AprovacoesPendentes.tsx",
+    "src/components/aprovacoes/HistoricoAprovacoes.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useProjecoesReforma.ts",

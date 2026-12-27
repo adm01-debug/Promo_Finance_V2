@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1106,
+ "total": 1107,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -783,11 +783,11 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.test.mjs",
    "tipo": "unit",
-   "linhas": 1191,
+   "linhas": 1214,
    "testa": [
     "scripts/security/test-canonical-db-gates.mjs"
    ],
-   "casos": 40
+   "casos": 41
   },
   {
    "arquivo": "scripts/security/test-index-drift.test.mjs",
@@ -1196,11 +1196,12 @@
   {
    "arquivo": "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 103,
    "testa": [
-    "src/components/aprovacoes/AprovacoesPendentes.tsx"
+    "src/components/aprovacoes/AprovacoesPendentes.tsx",
+    "src/hooks/useProfilesByIds.ts"
    ],
-   "casos": 1
+   "casos": 3
   },
   {
    "arquivo": "src/components/aprovacoes/__tests__/AuditoriaResetSenha.test.tsx",
@@ -1219,6 +1220,17 @@
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/aprovacoes/__tests__/HistoricoAprovacoes.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/aprovacoes/HistoricoAprovacoes.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/useProfilesByIds.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
@@ -2826,15 +2838,6 @@
     "src/components/simuladores/SimuladorAntecipacao.tsx"
    ],
    "casos": 2
-  },
-  {
-   "arquivo": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
-   "tipo": "unit",
-   "linhas": 53,
-   "testa": [
-    "src/components/tesouraria/FluxoInterEmpresas.tsx"
-   ],
-   "casos": 1
   },
   {
    "arquivo": "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx",
@@ -10060,6 +10063,7 @@
   "supabase/tests/sql/decisao_do_pedido.test.sql",
   "supabase/tests/sql/devolucao_sinal.test.sql",
   "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
+  "supabase/tests/sql/escopo_do_administrador.test.sql",
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
   "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
   "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
@@ -10166,6 +10170,7 @@
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
   "src/components/aprovacoes/AuditoriaResetSenha.tsx": 1,
   "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx": 1,
+  "src/components/aprovacoes/HistoricoAprovacoes.tsx": 1,
   "src/components/asaas/NovaCobrancaDialog.tsx": 1,
   "src/components/asaas/TransferenciaPixDialog.tsx": 1,
   "src/components/asaas/tabs/ConfigTab.tsx": 1,
@@ -10361,7 +10366,6 @@
   "src/components/shared/saved-filters-bar/SavePresetDialog.tsx": 1,
   "src/components/shared/situacao-cadastral.utils.ts": 1,
   "src/components/simuladores/SimuladorAntecipacao.tsx": 1,
-  "src/components/tesouraria/FluxoInterEmpresas.tsx": 1,
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": 1,
   "src/components/tributario/CertificadoAusenteAlert.tsx": 1,
   "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx": 1,
@@ -10404,7 +10408,7 @@
   "src/components/ui/query-boundary.tsx": 1,
   "src/components/ui/table.tsx": 1,
   "src/components/ui/tabs.tsx": 5,
-  "src/components/ui/tooltip.tsx": 22,
+  "src/components/ui/tooltip.tsx": 23,
   "src/components/usuarios/ConviteUsuarioDialog.tsx": 1,
   "src/config/env.ts": 2,
   "src/config/reforma-tributaria.ts": 7,
@@ -10552,6 +10556,7 @@
   "src/hooks/usePrefersReducedMotion.ts": 1,
   "src/hooks/useProcessarNFOCR.ts": 2,
   "src/hooks/useProdutoCclasstribPadrao.ts": 1,
+  "src/hooks/useProfilesByIds.ts": 2,
   "src/hooks/useQueuedMessage.ts": 1,
   "src/hooks/useRascunhoFormulario.ts": 1,
   "src/hooks/useRealtimeAlertas.ts": 1,
@@ -11285,7 +11290,6 @@
    "src/hooks/usePrefetchRoutes.ts",
    "src/hooks/usePreValidacaoSped.ts",
    "src/hooks/usePrevisaoTributaria.ts",
-   "src/hooks/useProfilesByIds.ts",
    "src/hooks/useProjecoesReforma.ts",
    "src/hooks/useProjecoesReformaSalvas.ts",
    "src/hooks/useProtestos.ts",

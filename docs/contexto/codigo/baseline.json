@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1f56842ed2ed6fd7e8bf4066aee06c59902ca1ff",
+  "commit": "0c88d1fa325b00f1c66455795fb9cbbc2f650cef",
   "branch": "main",
-  "data_commit": "2026-12-27T19:53:35Z",
+  "data_commit": "2026-12-27T21:19:29Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c88d1f",
+    "data": "2026-12-27",
+    "assunto": "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)"
+   },
+   {
+    "sha": "a0f2bba",
+    "data": "2026-12-27",
+    "assunto": "fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)"
+   },
+   {
+    "sha": "65b46e2",
+    "data": "2026-12-27",
+    "assunto": "fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)"
+   },
    {
     "sha": "1f56842",
     "data": "2026-12-27",
@@ -116,24 +131,9 @@
     "sha": "b1742b9",
     "data": "2026-12-26",
     "assunto": "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)"
-   },
-   {
-    "sha": "762fc9f",
-    "data": "2026-12-26",
-    "assunto": "fix: calculadora tributária usa dados reais corretos e soma o Simples completo (#1417)"
-   },
-   {
-    "sha": "f3d4016",
-    "data": "2026-12-26",
-    "assunto": "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)"
-   },
-   {
-    "sha": "36b4287",
-    "data": "2026-12-26",
-    "assunto": "feat: mostra o fluxo de caixa realizado dia a dia (#1426)"
    }
   ],
-  "arquivos_mudados_7d": 1258,
+  "arquivos_mudados_7d": 1264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 18
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -212,10 +212,6 @@
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
@@ -228,6 +224,10 @@
    {
     "arquivo": "docs/ci/README.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/Relatorios.tsx",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5542,
+  "arquivos_total": 5544,
   "arquivos_codigo": 3612,
-  "linhas_codigo": 605559,
+  "linhas_codigo": 605556,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -334,9 +334,9 @@
   "hooks": 359,
   "edge_functions": 126,
   "tabelas": 376,
-  "migrations": 1288,
+  "migrations": 1289,
   "cron_jobs": 42,
-  "testes": 1106,
+  "testes": 1107,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 275
@@ -664,7 +664,7 @@
   },
   "scripts/security": {
    "arquivos": 20,
-   "linhas": 7013
+   "linhas": 7025
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1300,
-   "linhas": 212196
+   "linhas": 212172
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 504,
-   "linhas": 71338
+   "linhas": 71347
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -802,7 +802,7 @@
   },
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 1408
+   "linhas": 1397
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",

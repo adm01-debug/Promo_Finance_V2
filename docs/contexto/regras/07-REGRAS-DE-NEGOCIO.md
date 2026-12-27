@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f56842ed2` · branch `main` · 2026-12-27 21:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c88d1fa32` · branch `main` · 2026-12-27 22:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +602 linhas — lista completa em `context.json` | | | | | | |
+| … +616 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -945,9 +945,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invocar_regua_cobranca` | Secret regua_cron_secret ausente ou inválido no Vault | `supabase/migrations/20260822115000_agendar_regua_cobranca.sql` |
 | `backfill_empresa_id` | backfill_empresa_id: acesso restrito a administradores | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `capture_pg_stat_statements_baseline` | access denied: admin role required | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `definir_empresa_padrao` | Apenas administradores podem definir a empresa padrão | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `definir_empresa_padrao` | Empresa inexistente | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `definir_empresa_padrao` | Empresa inativa não pode ser a padrão | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `delete_cron_job` | Apenas administradores podem remover tarefas agendadas | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `delete_cron_job` | Tarefa agendada % não encontrada | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `detectar_duplicidades_financeiras` | empresa_id é obrigatório | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
@@ -956,7 +953,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `duplicate_saved_filter` | Não autenticado | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `duplicate_saved_filter` | Preset não encontrado ou sem acesso | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `empresas_unica_padrao` | Uma empresa inativa não pode ser a empresa padrão | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `get_asaas_payment_stats` | Acesso negado: usuário sem vínculo com a empresa informada. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_bloat_history` | Acesso negado: apenas administradores podem consultar histórico de bloat. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_bloat_snapshots` | Acesso negado: apenas administradores podem consultar snapshots de bloat. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_catalogos_tributarios_history` | acesso negado: requer papel admin | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
@@ -1229,6 +1225,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `anular_devolucao_sinal` | sem_permissao | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | `anular_devolucao_sinal` | motivo_obrigatorio | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | `anular_devolucao_sinal` | devolucao_nao_encontrada | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
+| `anular_devolucao_sinal` | devolucao_ja_paga_ou_anulada | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
+| `contas_pagar_protege_devolucao` | devolucao_nao_se_exclui | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
+| `contas_pagar_protege_devolucao` | devolucao_integral_nao_muda | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
+| `contas_pagar_protege_devolucao` | devolucao_incompleta | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | … +104 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -6366,7 +6366,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 
-## K. Testes como especificação (8153 testes em 853 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8156 testes em 853 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6384,9 +6384,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/currency.formatacao.test.ts` | 46 | formatCurrency — separadores por moeda · BRL usa ponto de milhar e vírgula decimal, com símbolo · USD e GBP invertem os separadores · EUR e ARS seguem o padrão latino … |
 | `src/hooks/__tests__/useDebounce.test.tsx` | 43 | useDebounce · devolve o valor inicial de imediato · só propaga o novo valor depois do delay · digitação contínua reinicia a contagem: só o último valor chega … |
 | `src/lib/__tests__/masks.test.ts` | 42 | maskCnpjCpf · aplica máscara CPF parcial · aplica máscara CPF completo · aplica máscara CNPJ … |
+| `scripts/security/test-canonical-db-gates.test.mjs` | 41 | evaluateRequiredMigrations falha quando uma migration obrigatória some · evaluateRequiredMigrations tolera migration introduzida pelo próprio PR · evaluateRequiredMigrations ainda falha para migration ausente que o PR não introduziu · pendingPrMigrations extrai versões dos arquivos adicionados pelo PR … |
 | `src/lib/compras/__tests__/conferencia-recebimento.test.ts` | 41 | conferirRecebimento — DD-136 · constantes da decisão do dono · tudo igual: aprovado e paga o total da nota · quantidade ±3% … |
 | `src/lib/tributario/produtos/__tests__/cclasstrib-padrao.test.ts` | 41 | normalizarNcm · aceita NCM com mascara e devolve so digitos · recusa NCM incompleto, vazio ou ausente · normalizarCodigo … |
-| `scripts/security/test-canonical-db-gates.test.mjs` | 40 | evaluateRequiredMigrations falha quando uma migration obrigatória some · evaluateRequiredMigrations tolera migration introduzida pelo próprio PR · evaluateRequiredMigrations ainda falha para migration ausente que o PR não introduziu · pendingPrMigrations extrai versões dos arquivos adicionados pelo PR … |
 | `src/lib/__tests__/error-tracking.test.ts` | 40 | redactPath · mascara o token de /convite/ e /contador/, em qualquer caixa · remove query string e fragmento por completo · decodifica URL-encoding antes de mascarar … |
 | `src/lib/__tests__/telemetry.test.ts` | 38 | sanitizeBreadcrumbData · devolve undefined quando não há dado · redige as chaves de URL conhecidas, em qualquer caixa · redige dentro de listas e objetos sob chave de URL … |
 | `src/lib/tributario/obrigacoes/__tests__/preferencias-digest.test.ts` | 38 | normalizarPreferencia · aplica todos os defaults numa linha vazia · trata ativo ausente e nulo como ativo, e só true como ativo explícito · aceita as frequências e severidades do domínio e descarta o resto … |
@@ -6988,7 +6988,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_bitrix24_task` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_email` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_n8n_webhook` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +75 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

@@ -1152,6 +1152,7 @@
    "src/components/ui/textarea.tsx",
    "src/components/wrappers/CelebrationActions.tsx",
    "src/hooks/useAprovacoes.ts",
+   "src/hooks/useProfilesByIds.ts",
    "src/hooks/useUserEmpresas.ts",
    "src/lib/formatters.ts",
    "src/lib/task-funnel.ts"
@@ -1191,6 +1192,7 @@
    "src/components/ui/query-boundary.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useAprovacoes.ts",
+   "src/hooks/useProfilesByIds.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/aprovacoes/PasswordResetApprovals.tsx": [
@@ -6935,13 +6937,10 @@
   ],
   "src/components/tesouraria/FluxoInterEmpresas.tsx": [
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useFinancialData.ts",
-   "src/hooks/useFinancialOperations.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"

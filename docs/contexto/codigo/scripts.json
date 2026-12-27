@@ -961,7 +961,7 @@
   {
    "arquivo": "scripts/integrity/16_isolamento_empresa.sql",
    "descricao": null,
-   "linhas": 87,
+   "linhas": 88,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
    "descricao": null,
-   "linhas": 1408,
+   "linhas": 1397,
    "env": [],
    "npm_scripts": [],
    "workflows": [

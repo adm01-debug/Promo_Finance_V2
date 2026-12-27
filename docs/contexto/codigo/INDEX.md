@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1f56842ed2ed6fd7e8bf4066aee06c59902ca1ff` (2026-12-27T19:53:35Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c88d1fa325b00f1c66455795fb9cbbc2f650cef` (2026-12-27T21:19:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3460), SQL (1403), Markdown (275), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3460), SQL (1405), Markdown (275), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5542 |
+| arquivos_total | 5544 |
 | arquivos_codigo | 3612 |
-| linhas_codigo | 605559 |
+| linhas_codigo | 605556 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 359 |
 | edge_functions | 126 |
 | tabelas | 376 |
-| migrations | 1288 |
+| migrations | 1289 |
 | cron_jobs | 42 |
-| testes | 1106 |
+| testes | 1107 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 275 |
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/admin | 0 | 0 | 131 | 136 | 14 | 74 |
 | components/analytics | 0 | 0 | 6 | 14 | 0 | 14 |
-| components/aprovacoes | 0 | 0 | 7 | 22 | 0 | 9 |
+| components/aprovacoes | 0 | 0 | 7 | 23 | 0 | 10 |
 | components/asaas | 0 | 0 | 28 | 20 | 3 | 19 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
 | components/auth | 0 | 0 | 14 | 17 | 6 | 9 |
@@ -103,7 +103,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/relatorios | 0 | 0 | 22 | 31 | 4 | 18 |
 | components/security | 0 | 0 | 11 | 18 | 2 | 13 |
 | components/shared | 0 | 0 | 20 | 6 | 1 | 6 |
-| components/tesouraria | 0 | 0 | 5 | 28 | 1 | 18 |
+| components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 79 | 71 | 13 | 52 |
 | components/ui | 0 | 0 | 94 | 18 | 0 | 5 |
 | hooks | 0 | 0 | 304 | 607 | 65 | 236 |
@@ -509,13 +509,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - env.manifest.json (19)
-- scripts/integrity/baseline/schema-counts.json (18)
+- scripts/integrity/baseline/schema-counts.json (16)
 - src/integrations/supabase/types.ts (14)
 - .github/workflows/ci.yml (12)
-- scripts/integrity/baseline/expected-policies.json (10)
 - supabase/functions/_shared/testing/contracts.registry.ts (10)
 - .env.example (9)
 - docs/ci/README.md (9)
+- scripts/integrity/baseline/expected-policies.json (8)
 - src/pages/Relatorios.tsx (8)
 - supabase/functions/_shared/create-handler-gate_test.ts (8)
 - scripts/automation.config.json (7)
@@ -700,6 +700,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `0c88d1f` fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)
+- 2026-12-27 `a0f2bba` fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)
+- 2026-12-27 `65b46e2` fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)
 - 2026-12-27 `1f56842` fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)
 - 2026-12-27 `ab13161` fix: confirmação por cima de outra janela e aviso de faixa sem aprovador (#1444)
 - 2026-12-27 `d9c2f35` fix(asaas): cada empresa usa a própria conta (#1443)
@@ -712,9 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `7e22395` fix: avisos e valor anual na recomendação tributária; alertas do PDF sem sobreposição (#1418)
 - 2026-12-27 `a8ddfb3` chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)
 - 2026-12-27 `beea246` fix: portal do cliente copia o link completo, não só o token (#1441)
-- 2026-12-27 `89feeb8` chore: remove 9 arquivos mortos já substituídos por versões em uso (#1442)
-- 2026-12-27 `fca4d26` fix: criador da empresa ganha vínculo em user_empresas (#1422)
-- 2026-12-27 `5d123fc` fix(cobranca): cobranças e PIX saem pela empresa escolhida (#1437)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
