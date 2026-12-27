@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { logger } from '@/lib/logger';
+import { mensagemDeErro } from '@/lib/manutencao-banco';
 import { useEmpresaScope } from '@/contexts/useEmpresaScope';
 
 // Re-export types
@@ -26,6 +27,12 @@ import {
   consultarVencimentos,
 } from './expert-actions/query-actions';
 import type { ExpertAction, ActionResult } from './expert-actions/types';
+
+/** O erro do banco chega como objeto, não como Error: sem isto o motivo se perdia. */
+const motivoDaRecusa = (erro: unknown): string =>
+  (erro as { code?: string } | null)?.code === '42501'
+    ? 'Você não tem permissão para gravar nesta empresa.'
+    : mensagemDeErro(erro, 'Erro ao executar ação');
 
 /** Ação que grava numa empresa: a tela pergunta qual antes de executar. */
 export const acaoPedeEmpresa = (action: ExpertAction): boolean =>
@@ -80,7 +87,7 @@ export function useExpertActions() {
       logger.error('Erro ao executar ação:', error);
       return {
         success: false,
-        message: error instanceof Error ? error.message : 'Erro ao executar ação',
+        message: motivoDaRecusa(error),
       };
     }
   };
