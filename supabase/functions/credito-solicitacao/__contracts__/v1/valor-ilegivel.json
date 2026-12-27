@@ -1,0 +1,42 @@
+{
+  "descricao": "Texto não numérico na v1 grava pedido sem valor; a v2 exige null explícito.",
+  "headers": {},
+  "v1": {
+    "event": "credito.solicitado",
+    "correlation_key": "cred-1",
+    "payload": {
+      "pedido_id": "ped-1",
+      "pedido_numero": "PED-1001",
+      "valor_total": "R$ 10,00",
+      "cliente": {
+        "nome": "Cliente Exemplo",
+        "email": "compras@exemplo.com"
+      },
+      "vendedor_email": "vendedor@exemplo.com",
+      "origem": "promo_champions",
+      "solicitado_em": "2026-12-01T12:00:00Z"
+    }
+  },
+  "v2": {
+    "event": "credito.solicitado",
+    "correlation_key": "cred-1",
+    "payload": {
+      "pedido_id": "ped-1",
+      "pedido_numero": "PED-1001",
+      "valor_total": null,
+      "cliente": {
+        "nome": "Cliente Exemplo",
+        "email": "compras@exemplo.com"
+      },
+      "vendedor_email": "vendedor@exemplo.com",
+      "origem": "promo_champions",
+      "solicitado_em": "2026-12-01T12:00:00Z"
+    }
+  },
+  "retornos": {
+    "analises_credito": {
+      "id": "an-1"
+    }
+  },
+  "efeitos": ["POST analises_credito"]
+}

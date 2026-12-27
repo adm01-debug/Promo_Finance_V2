@@ -126,7 +126,7 @@ export function AuditoriaTributariaTab() {
             />
           </div>
           <Select value={filtroAcao} onValueChange={setFiltroAcao}>
-            <SelectTrigger className="w-full sm:w-40">
+            <SelectTrigger aria-label="Filtro: Todas as ações" className="w-full sm:w-40">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -137,7 +137,7 @@ export function AuditoriaTributariaTab() {
             </SelectContent>
           </Select>
           <Select value={filtroEntidade} onValueChange={setFiltroEntidade}>
-            <SelectTrigger className="w-full sm:w-52">
+            <SelectTrigger aria-label="Filtro: Todas as entidades" className="w-full sm:w-52">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

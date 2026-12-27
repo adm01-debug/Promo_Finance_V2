@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { EmpresaGuard } from './EmpresaGuard';
 import { MfaChallenge } from './MfaChallenge';
 import { useNivelGarantia } from '@/hooks/useNivelGarantia';
+import { EMAIL_SUPORTE } from '@/lib/suporte';
 
 type AppRole = 'admin' | 'financeiro' | 'operacional' | 'visualizador';
 
@@ -34,7 +35,12 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   const effectiveRole = isRotaEscopoGlobal(location.pathname)
     ? role
     : papelEfetivo(role, roleAtual, currentEmpresaId ?? null);
-  const { desafioPendente, carregando: aalCarregando } = useNivelGarantia();
+  const {
+    desafioPendente,
+    carregando: aalCarregando,
+    falhou: aalFalhou,
+    recarregar: recarregarAal,
+  } = useNivelGarantia();
 
   // Espera o papel chegar junto com a sessão. Antes só `isLoading` era
   // checado, e ele virava false assim que o usuário existia: a rota negava o
@@ -67,6 +73,26 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
     );
   }
 
+  if (aalFalhou) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+        <Card className="max-w-md w-full" role="alert">
+          <CardHeader className="text-center">
+            <CardTitle>Não foi possível confirmar seu acesso</CardTitle>
+            <CardDescription>
+              A verificação em duas etapas não respondeu. Confira a conexão e tente novamente.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button className="w-full" onClick={() => recarregarAal()}>
+              Tentar novamente
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   if (desafioPendente) {
     return <MfaChallenge />;
   }
@@ -78,7 +104,7 @@ export function ProtectedRoute({ children, requiredRoles }: ProtectedRouteProps)
   ) {
     const requiredLabels = requiredRoles.map((r) => ROLE_LABELS[r]);
     const currentLabel = effectiveRole ? ROLE_LABELS[effectiveRole] : 'Não definido';
-    const adminMailto = `mailto:?subject=${encodeURIComponent(
+    const adminMailto = `mailto:${EMAIL_SUPORTE}?subject=${encodeURIComponent(
       'Solicitação de acesso — perfil ' + requiredLabels.join(' ou ')
     )}&body=${encodeURIComponent(
       `Olá,\n\nGostaria de solicitar acesso ao módulo restrito (perfil necessário: ${requiredLabels.join(

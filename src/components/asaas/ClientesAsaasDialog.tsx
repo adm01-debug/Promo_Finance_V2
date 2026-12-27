@@ -106,6 +106,7 @@ export function ClientesAsaasDialog({ open, onOpenChange, empresaId }: Props) {
                       <>
                         <TableCell>
                           <Input
+                            aria-label="Nome"
                             value={editData.nome}
                             onChange={(e) => setEditData((d) => ({ ...d, nome: e.target.value }))}
                             className="h-8 text-sm"
@@ -116,6 +117,7 @@ export function ClientesAsaasDialog({ open, onOpenChange, empresaId }: Props) {
                         </TableCell>
                         <TableCell>
                           <Input
+                            aria-label="E-mail"
                             value={editData.email}
                             onChange={(e) => setEditData((d) => ({ ...d, email: e.target.value }))}
                             className="h-8 text-sm"

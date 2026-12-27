@@ -193,6 +193,7 @@ export function RegrasConciliacaoPanel() {
             {filtered.map((r) => (
               <div key={r.id} className="flex items-center gap-3 p-3 rounded-lg border bg-card">
                 <Switch
+                  aria-label="Regra ativa"
                   checked={r.ativo ?? false}
                   onCheckedChange={(checked) => toggleRegra.mutate({ id: r.id, ativo: checked })}
                 />
@@ -284,10 +285,10 @@ export function RegrasConciliacaoPanel() {
                         <Search className="h-4 w-4 text-primary/40" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
                           Sem Match Automático
                         </p>
-                        <p className="text-sm font-bold text-muted-foreground/60 italic">
+                        <p className="text-sm font-bold text-muted-foreground/80 italic">
                           Requer conciliação manual
                         </p>
                       </div>
@@ -364,6 +365,7 @@ function AddRegraDialog({
               Padrão de descrição (extrato)
             </Label>
             <Input
+              aria-label="Padrão de descrição (extrato)"
               placeholder="Ex: PIX FORNECEDOR ABC"
               value={padrao}
               onChange={(e) => setPadrao(e.target.value)}
@@ -378,6 +380,7 @@ function AddRegraDialog({
               Entidade (fornecedor/cliente)
             </Label>
             <Input
+              aria-label="Entidade (fornecedor/cliente)"
               placeholder="Ex: ABC Comércio Ltda"
               value={entidade}
               onChange={(e) => setEntidade(e.target.value)}
@@ -389,7 +392,10 @@ function AddRegraDialog({
               Tipo de Lançamento
             </Label>
             <Select value={tipo} onValueChange={setTipo}>
-              <SelectTrigger className="h-12 rounded-xl border-primary/10 bg-primary/[0.02]">
+              <SelectTrigger
+                aria-label="Tipo de Lançamento"
+                className="h-12 rounded-xl border-primary/10 bg-primary/[0.02]"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -1,5 +1,7 @@
 // CASH FLOW SCENARIO PROJECTIONS ENGINE
 
+import { parseDateOnly } from '@/lib/formatters';
+
 export type CenarioTipo = 'otimista' | 'realista' | 'pessimista';
 
 export interface CenarioConfig {
@@ -175,7 +177,7 @@ export function detectarAlertasRuptura(
     [diaRuptura, diaRiscoAlto, diaRiscoMedio].filter(Boolean).forEach((dia) => {
       if (!dia) return;
 
-      const dataEvento = new Date(dia.data);
+      const dataEvento = parseDateOnly(dia.data);
       dataEvento.setHours(0, 0, 0, 0);
       const diasAteEvento = Math.ceil(
         (dataEvento.getTime() - hoje.getTime()) / (1000 * 60 * 60 * 24)

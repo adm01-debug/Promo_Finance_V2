@@ -71,7 +71,11 @@ export function PagarViaPixDialog({ conta, open, onOpenChange }: Props) {
       setDuplicidadeOpen(false);
       onOpenChange(false);
     } catch (err) {
-      if (err instanceof EdgeFunctionError && err.status === 409) {
+      // 409 também é a resposta de empresa sem conta Asaas: só a duplicidade pede confirmação.
+      if (
+        err instanceof EdgeFunctionError &&
+        (err.body as { motivo?: string } | null)?.motivo === 'possivel_duplicidade'
+      ) {
         setDuplicidadeOpen(true);
         return;
       }
@@ -112,6 +116,7 @@ export function PagarViaPixDialog({ conta, open, onOpenChange }: Props) {
             <div className="space-y-2">
               <Label>Valor (R$) *</Label>
               <Input
+                aria-label="Valor (R$)"
                 type="number"
                 step="0.01"
                 min="0.01"
@@ -123,6 +128,7 @@ export function PagarViaPixDialog({ conta, open, onOpenChange }: Props) {
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Textarea
+                aria-label="Descrição"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 placeholder="Descrição do pagamento (opcional)"

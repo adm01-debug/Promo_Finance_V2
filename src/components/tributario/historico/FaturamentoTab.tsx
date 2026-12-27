@@ -94,6 +94,7 @@ export function FaturamentoTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Ano</Label>
             <Input
+              aria-label="Ano"
               type="number"
               value={novo.ano}
               onChange={(e) => setNovo({ ...novo, ano: Number(e.target.value) })}
@@ -105,7 +106,7 @@ export function FaturamentoTab({ empresaId }: { empresaId: string }) {
               value={String(novo.mes)}
               onValueChange={(v) => setNovo({ ...novo, mes: Number(v) })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Mês">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -129,6 +130,7 @@ export function FaturamentoTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Serviços</Label>
             <Input
+              aria-label="Serviços"
               type="number"
               value={novo.receita_servicos}
               onChange={(e) => setNovo({ ...novo, receita_servicos: Number(e.target.value) })}
@@ -137,6 +139,7 @@ export function FaturamentoTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Revenda</Label>
             <Input
+              aria-label="Revenda"
               type="number"
               value={novo.receita_revenda}
               onChange={(e) => setNovo({ ...novo, receita_revenda: Number(e.target.value) })}
@@ -145,6 +148,7 @@ export function FaturamentoTab({ empresaId }: { empresaId: string }) {
           <div>
             <Label className="text-xs">Indústria</Label>
             <Input
+              aria-label="Indústria"
               type="number"
               value={novo.receita_industria}
               onChange={(e) => setNovo({ ...novo, receita_industria: Number(e.target.value) })}

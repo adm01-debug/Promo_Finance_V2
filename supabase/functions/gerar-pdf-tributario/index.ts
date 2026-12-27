@@ -2,9 +2,9 @@
 // Gera PDF executivo com recomendação tributária e faz upload no bucket
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { jsPDF } from 'npm:jspdf@2.5.1';
-import autoTable from 'npm:jspdf-autotable@3.8.2';
+import autoTableModulo from 'npm:jspdf-autotable@3.8.2';
 import { createLogger } from '../_shared/observability.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { z } from '../_shared/zod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
@@ -12,14 +12,14 @@ import { renderNotaCreditoApuracao } from './memoria-calculo.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { RequestSchema } from './schema.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { problem } from '../_shared/http-errors.ts';
-const PdfTributarioBodySchema = z.object({
-  empresaId: z.string().uuid(),
-  anoReferencia: z.number().int().min(2020).max(2100),
-  mesReferencia: z.number().int().min(1).max(12),
-});
-type ReqBody = z.infer<typeof PdfTributarioBodySchema>;
+
+// No Deno o default deste pacote CJS chega como objeto; a função fica em `.default`.
+const autoTable = ((autoTableModulo as unknown as { default?: unknown }).default ??
+  autoTableModulo) as unknown as typeof autoTableModulo;
+type ReqBody = z.infer<typeof RequestSchema>;
 
 const formatBRL = (n: number) =>
   n.toLocaleString('pt-BR', {
@@ -76,7 +76,7 @@ Deno.serve(
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const rawBody = await req.json().catch(() => ({}));
-      const validation = await validateContract(PdfTributarioBodySchema, rawBody, req);
+      const validation = await validateContract(RequestSchema, rawBody, req);
       if (!validation.success) return validation.response;
       const body: ReqBody = validation.data;
 
@@ -216,13 +216,25 @@ Deno.serve(
       doc.text(splitJust, 15, resumoY + 10);
 
       if (decisao?.alertas?.length > 0) {
+        // Abaixo da justificativa: em y fixo os alertas caíam sobre a tabela.
+        let y = resumoY + 10 + splitJust.length * 5 + 6;
+        if (y > 270) {
+          doc.addPage();
+          y = 20;
+        }
         doc.setFontSize(12);
         doc.setTextColor(180, 83, 9);
-        doc.text('Alertas:', 15, 70);
+        doc.text('Alertas:', 15, y);
+        y += 8;
         doc.setFontSize(9);
-        decisao.alertas.forEach((alerta: string, i: number) => {
+        decisao.alertas.forEach((alerta: string) => {
           const split = doc.splitTextToSize(`• ${alerta}`, pageWidth - 30);
-          doc.text(split, 15, 78 + i * 10);
+          if (y + split.length * 5 > 285) {
+            doc.addPage();
+            y = 20;
+          }
+          doc.text(split, 15, y);
+          y += split.length * 5 + 2;
         });
       }
 

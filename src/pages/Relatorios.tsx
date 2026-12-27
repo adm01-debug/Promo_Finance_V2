@@ -50,6 +50,7 @@ import { relatoriosDisponiveis } from './Relatorios.catalogo';
 import { PageBackground } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useUrlTab } from '@/hooks/useUrlTab';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 // Abas na URL (?tab=): Voltar retorna à aba anterior e o link abre na visão certa.
 // Modelos cuja exportação existe de fato nesta tela. Os demais mostram o porquê
@@ -103,7 +104,8 @@ export default function Relatorios() {
     void handleExport('pdf');
   };
 
-  const { data: empresas } = useEmpresas();
+  const empresasQuery = useEmpresas();
+  const { data: empresas } = empresasQuery;
   const { data: contasBancarias } = useContasBancarias();
   // E-051: "Todas" vira a lista explícita das empresas do seletor; sem lista,
   // os hooks não disparam (antes a consulta saía sem filtro de empresa).
@@ -111,31 +113,31 @@ export default function Relatorios() {
     () => (empresaSelecionada === 'all' ? (empresas || []).map((e) => e.id) : empresaSelecionada),
     [empresaSelecionada, empresas]
   );
-  const { data: comparativoPeriodos, isLoading: loadingComparativo } = useComparativoPeriodos(
-    6,
-    escopoEmpresas
-  );
-  const { data: fluxoMensal, isLoading: loadingFluxo } = useFluxoMensal(6, escopoEmpresas);
-  const { data: despesasPorCategoria, isLoading: loadingDespesas } =
-    useDespesasPorCategoria(escopoEmpresas);
-  const { data: receitasPorCliente, isLoading: loadingReceitas } = useReceitasPorCliente(
-    6,
-    escopoEmpresas
-  );
-  const { data: inadimplenciaPorMes, isLoading: loadingInadimplencia } = useInadimplenciaPorMes(
-    6,
-    escopoEmpresas
-  );
-  const {
-    data: kpis,
-    isLoading: loadingKpis,
-    refetch: refetchKpis,
-  } = useRelatorioKPIs(periodoInicio, periodoFim, escopoEmpresas);
-  const { data: transacoesDetalhadas, isLoading: loadingDetalhado } = useRelatorioDetalhado(
-    periodoInicio,
-    periodoFim,
-    escopoEmpresas
-  );
+  const comparativoQuery = useComparativoPeriodos(6, escopoEmpresas);
+  const { data: comparativoPeriodos, isLoading: loadingComparativo } = comparativoQuery;
+  const fluxoQuery = useFluxoMensal(6, escopoEmpresas);
+  const { data: fluxoMensal, isLoading: loadingFluxo } = fluxoQuery;
+  const despesasQuery = useDespesasPorCategoria(escopoEmpresas);
+  const { data: despesasPorCategoria, isLoading: loadingDespesas } = despesasQuery;
+  const receitasQuery = useReceitasPorCliente(6, escopoEmpresas);
+  const { data: receitasPorCliente, isLoading: loadingReceitas } = receitasQuery;
+  const inadimplenciaQuery = useInadimplenciaPorMes(6, escopoEmpresas);
+  const { data: inadimplenciaPorMes, isLoading: loadingInadimplencia } = inadimplenciaQuery;
+  const kpisQuery = useRelatorioKPIs(periodoInicio, periodoFim, escopoEmpresas);
+  const { data: kpis, isLoading: loadingKpis, refetch: refetchKpis } = kpisQuery;
+  const detalhadoQuery = useRelatorioDetalhado(periodoInicio, periodoFim, escopoEmpresas);
+  const { data: transacoesDetalhadas, isLoading: loadingDetalhado } = detalhadoQuery;
+  // Exportar com consulta falha geraria um documento com valores zerados.
+  const exportacaoIndisponivel = [
+    empresasQuery,
+    comparativoQuery,
+    fluxoQuery,
+    despesasQuery,
+    receitasQuery,
+    inadimplenciaQuery,
+    kpisQuery,
+    detalhadoQuery,
+  ].some((q) => q.error);
 
   const isLoading =
     loadingComparativo ||
@@ -243,10 +245,10 @@ export default function Relatorios() {
               Ecossistema Central de Inteligência e Exportação Avançada
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button disabled={isGenerating}>
+                <Button disabled={isGenerating || exportacaoIndisponivel}>
                   {isGenerating ? (
                     <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
                   ) : (
@@ -319,14 +321,20 @@ export default function Relatorios() {
           onRefresh={handleRefresh}
         />
 
-        <RelatoriosKpiCards
-          totalReceitas={totalReceitas}
-          totalDespesas={totalDespesas}
-          saldoPeriodo={saldoPeriodo}
-          crescimento={crescimento}
-          loadingKpis={loadingKpis}
-          loadingComparativo={loadingComparativo}
-        />
+        <QueryBoundary
+          queries={[empresasQuery, kpisQuery, comparativoQuery]}
+          renderWhileLoading
+          errorTitle="Não foi possível carregar os totais do período"
+        >
+          <RelatoriosKpiCards
+            totalReceitas={totalReceitas}
+            totalDespesas={totalDespesas}
+            saldoPeriodo={saldoPeriodo}
+            crescimento={crescimento}
+            loadingKpis={loadingKpis}
+            loadingComparativo={loadingComparativo}
+          />
+        </QueryBoundary>
 
         <Tabs value={tab} onValueChange={setTab} className="space-y-6">
           <TabsList>
@@ -365,25 +373,49 @@ export default function Relatorios() {
           </TabsContent>
 
           <TabsContent value="visao-geral">
-            <RelatoriosVisaoGeral
-              fluxoMensal={fluxoMensal}
-              despesasPorCategoria={despesasPorCategoria}
-              receitasPorCliente={receitasPorCliente}
-              inadimplenciaPorMes={inadimplenciaPorMes}
-              loadingFluxo={loadingFluxo}
-              loadingDespesas={loadingDespesas}
-            />
+            <QueryBoundary
+              queries={[
+                empresasQuery,
+                fluxoQuery,
+                despesasQuery,
+                receitasQuery,
+                inadimplenciaQuery,
+              ]}
+              renderWhileLoading
+              errorTitle="Não foi possível carregar os gráficos"
+            >
+              <RelatoriosVisaoGeral
+                fluxoMensal={fluxoMensal}
+                despesasPorCategoria={despesasPorCategoria}
+                receitasPorCliente={receitasPorCliente}
+                inadimplenciaPorMes={inadimplenciaPorMes}
+                loadingFluxo={loadingFluxo}
+                loadingDespesas={loadingDespesas}
+              />
+            </QueryBoundary>
           </TabsContent>
 
           <TabsContent value="comparativo">
-            <RelatoriosComparativo data={comparativoPeriodos} />
+            <QueryBoundary
+              queries={[empresasQuery, comparativoQuery]}
+              renderWhileLoading
+              errorTitle="Não foi possível carregar o comparativo"
+            >
+              <RelatoriosComparativo data={comparativoPeriodos} />
+            </QueryBoundary>
           </TabsContent>
 
           <TabsContent value="detalhado">
-            <RelatoriosDetalhado
-              transacoes={transacoesDetalhadasNormalizadas}
-              isLoading={loadingDetalhado}
-            />
+            <QueryBoundary
+              queries={[empresasQuery, detalhadoQuery]}
+              renderWhileLoading
+              errorTitle="Não foi possível carregar o relatório detalhado"
+            >
+              <RelatoriosDetalhado
+                transacoes={transacoesDetalhadasNormalizadas}
+                isLoading={loadingDetalhado}
+              />
+            </QueryBoundary>
           </TabsContent>
 
           <TabsContent value="modelos">

@@ -201,7 +201,10 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
               />
             </div>
             <Select value={origemFiltro} onValueChange={setOrigemFiltro}>
-              <SelectTrigger className="w-[200px] h-12 rounded-2xl border-line bg-card/5 font-bold">
+              <SelectTrigger
+                aria-label="Filtro: Todas as origens"
+                className="w-[200px] h-12 rounded-2xl border-line bg-card/5 font-bold"
+              >
                 <Filter className="h-4 w-4 mr-2 opacity-50" />
                 <SelectValue />
               </SelectTrigger>
@@ -218,7 +221,10 @@ export function VerificacaoIntegracoesPanel({ empresaId, ano }: Props) {
               value={statusFiltro}
               onValueChange={(v) => setStatusFiltro(v as 'todos' | StatusConsistencia)}
             >
-              <SelectTrigger className="w-[220px] h-12 rounded-2xl border-line bg-card/5 font-bold">
+              <SelectTrigger
+                aria-label="Filtro: Todos os status"
+                className="w-[220px] h-12 rounded-2xl border-line bg-card/5 font-bold"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">

@@ -35,9 +35,9 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
     <div className="space-y-8">
       <motion.div variants={itemVariants}>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+          <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/80">
             <Calendar className="h-4 w-4 text-primary" />
-            Quantum Projections: Cash Flow Horizon
+            Projeções do fluxo de caixa
           </h3>
           <Button
             variant="ghost"
@@ -76,7 +76,7 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
                   </CardHeader>
                   <CardContent className="p-5 space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                         Inbound
                       </span>
                       <span className="font-black text-lg tracking-tighter text-success">
@@ -84,7 +84,7 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                         Outbound
                       </span>
                       <span className="font-black text-lg tracking-tighter text-destructive">
@@ -93,7 +93,7 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
                     </div>
                     <div className="pt-4 border-t border-line space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
                           Balance
                         </span>
                         <span
@@ -127,7 +127,7 @@ export function PrevisaoIAProjecoes({ projecao, recomendacoes, parseValor }: Pro
       <motion.div variants={itemVariants}>
         <Card className="border-line bg-black/20 backdrop-blur-xl overflow-hidden shadow-2xl">
           <CardHeader className="pb-4 border-b border-line">
-            <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+            <CardTitle className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.2em] text-muted-foreground/80">
               <Lightbulb className="h-4 w-4 text-primary" />
               Strategic Neural Directives
             </CardTitle>

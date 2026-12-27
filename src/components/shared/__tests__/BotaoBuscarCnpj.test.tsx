@@ -54,4 +54,13 @@ describe('BotaoBuscarCnpj', () => {
     await waitFor(() => expect(mocks.mutateAsync).toHaveBeenCalled());
     expect(onResultado).not.toHaveBeenCalled();
   });
+
+  it('aceita o CNPJ alfanumérico', async () => {
+    mocks.mutateAsync.mockResolvedValue(RESULTADO);
+    render(<BotaoBuscarCnpj cnpj="12.ABC.345/01de-35" onResultado={() => {}} />);
+    await userEvent.click(screen.getByRole('button'));
+    await waitFor(() =>
+      expect(mocks.mutateAsync).toHaveBeenCalledWith({ cnpj: '12ABC34501DE35', force: false })
+    );
+  });
 });

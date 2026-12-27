@@ -1,22 +1,15 @@
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('gerar-alertas');
-
-const _GerarAlertasSchema = z
-  .object({
-    incluirMetas: z.boolean().optional(),
-    userId: z.string().uuid().nullable().optional(),
-  })
-  .partial();
-
 serve(
   withEdgeObservability('gerar-alertas', async (req) => {
     const _t0 = Date.now();
@@ -46,7 +39,7 @@ serve(
         let options = { incluirMetas: true, userId: null };
         try {
           const _raw = await req.json();
-          const _v = await validateContract(_GerarAlertasSchema, _raw, req);
+          const _v = await validateContract(RequestSchema, _raw, req);
           if (!_v.success) return _v.response;
           options = { ...options, ..._v.data } as typeof options;
         } catch {

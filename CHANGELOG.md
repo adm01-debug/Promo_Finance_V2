@@ -84,11 +84,11 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Sistema completo de contas a pagar/receber
 - Conciliação bancária com IA
 - Geração de boletos
-- Emissão de NFe (SEFAZ)
+- Emissão de NFe (SEFAZ) — ⚠️ não disponível: o envio está bloqueado em `NovaNFeForm.tsx` até a decisão D07
 - Dashboard executivo
 - Análise preditiva de inadimplência
 - Integração Bitrix24
-- Integração Open Finance
+- Integração Open Finance — ⚠️ não disponível: a edge `open-finance` responde 503 (não homologada) até a decisão D05
 - PWA completo
 - Real-time updates
 

@@ -112,11 +112,17 @@ export function AlertasPreditivosPanel({
               </div>
               Matriz de Riscos Preditivos
             </CardTitle>
-            <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+            <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
               Previsões baseadas em padrões neurais
             </CardDescription>
           </div>
-          <Button variant="outline" size="sm" onClick={handleReanalisar} disabled={isAnalyzing}>
+          <Button
+            aria-label="Reanalisar"
+            variant="outline"
+            size="sm"
+            onClick={handleReanalisar}
+            disabled={isAnalyzing}
+          >
             {isAnalyzing ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (

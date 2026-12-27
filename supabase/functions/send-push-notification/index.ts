@@ -8,6 +8,8 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { assinaturaVapid, criptografarPayload } from './webpush.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('send-push-notification');
 
 interface PushNotificationRequest {
@@ -125,21 +127,8 @@ export async function handler(req: Request): Promise<Response> {
     const __json = await parseJsonBody(req, 'send-push-notification');
     if (!__json.success) return __json.response;
     const raw = __json.data;
-    const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
     const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-    const Schema = z
-      .object({
-        userId: z.string().uuid().optional(),
-        title: z.string().min(1),
-        body: z.string().min(1),
-        icon: z.string().optional(),
-        badge: z.string().optional(),
-        tag: z.string().optional(),
-        data: z.record(z.any()).optional(),
-        prioridade: z.enum(['baixa', 'media', 'alta', 'critica']).optional(),
-      })
-      .passthrough();
-    const parsed = validatePayload(Schema, raw, 'send-push-notification');
+    const parsed = validatePayload(RequestSchema, raw, 'send-push-notification');
     if (!parsed.success) return parsed.response;
     const { userId, title, body, icon, badge, tag, data, prioridade } =
       parsed.data as PushNotificationRequest;

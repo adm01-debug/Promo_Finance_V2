@@ -21,7 +21,7 @@ export function ValorCell({ conta }: { conta: ContaReceberWithRelations }) {
         {conta.valor_recebido && conta.valor_recebido > 0 && (
           <div className="pt-1.5 max-w-[120px]">
             <Progress value={percentualRecebido} className="h-1" aria-label="Percentual recebido" />
-            <p className="text-[9px] font-black text-muted-foreground/40 uppercase tracking-widest mt-1">
+            <p className="text-[9px] font-black text-muted-foreground/80 uppercase tracking-widest mt-1">
               Saldo: {formatCurrency(saldo)}
             </p>
           </div>

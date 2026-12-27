@@ -10,27 +10,18 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeaders } from '../_shared/validation.ts';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
-import { z } from '../_shared/zod.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
+import { RequestSchema } from './schema.ts';
 
 // Timeout do envio: mesmo fornecedor (Resend) e mesma ordem de grandeza do
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
 const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('monitorar-erros-frontend');
-
-const BodySchema = z
-  .object({
-    windowMinutes: z.union([z.number(), z.string().trim().min(1)]).optional(),
-    threshold: z.union([z.number(), z.string().trim().min(1)]).optional(),
-    cooldownMinutes: z.union([z.number(), z.string().trim().min(1)]).optional(),
-    limit: z.union([z.number(), z.string().trim().min(1)]).optional(),
-  })
-  .strict();
 
 interface AlertaErro {
   assinatura: string;
@@ -140,7 +131,7 @@ Deno.serve(
         } catch {
           raw = {};
         }
-        const parsed = BodySchema.safeParse(raw);
+        const parsed = RequestSchema.safeParse(raw);
         if (!parsed.success) return createValidationErrorResponse(parsed.error, corsHeaders);
         raw = parsed.data;
 

@@ -1,3 +1,4 @@
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Building2, CreditCard, FileText, Loader2 } from 'lucide-react';
@@ -54,15 +55,15 @@ export default function DashboardEmpresa() {
 
   const consultaEmpresas = useEmpresas();
   const { data: empresas = [], isLoading: loadingEmpresas } = consultaEmpresas;
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
+  const empresaPadrao = empresaEmUso?.id ?? empresas[0]?.id ?? '';
   const consultaBancarias = useContasBancarias();
   const { data: contasBancarias = [] } = consultaBancarias;
   const consultaPagar = useContasPagar();
   const contasPagar = consultaPagar.data?.rows ?? [];
   const consultaReceber = useContasReceber();
   const contasReceber = consultaReceber.data?.rows ?? [];
-  const consultaKpis = useDashboardKPIs(
-    selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '')
-  );
+  const consultaKpis = useDashboardKPIs(selectedEmpresa || empresaPadrao);
   const kpis = consultaKpis.data;
   const consultasDoPainel = [
     consultaEmpresas,
@@ -72,7 +73,7 @@ export default function DashboardEmpresa() {
     consultaKpis,
   ];
 
-  const empresaId = selectedEmpresa || (empresas.length > 0 ? empresas[0].id : '');
+  const empresaId = selectedEmpresa || empresaPadrao;
   const empresa = empresas.find((e) => e.id === empresaId);
 
   const contasBancariasEmpresa = useMemo(
@@ -293,7 +294,7 @@ export default function DashboardEmpresa() {
         </div>
         <div className="flex items-center gap-3">
           <Select value={empresaId} onValueChange={setSelectedEmpresa}>
-            <SelectTrigger className="w-[280px]">
+            <SelectTrigger aria-label="Selecione a empresa" className="w-[280px]">
               <Building2 className="h-4 w-4 mr-2" />
               <SelectValue placeholder="Selecione a empresa" />
             </SelectTrigger>
@@ -306,7 +307,7 @@ export default function DashboardEmpresa() {
             </SelectContent>
           </Select>
           <Select value={periodoAnalise} onValueChange={setPeriodoAnalise}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger aria-label="Período" className="w-[140px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

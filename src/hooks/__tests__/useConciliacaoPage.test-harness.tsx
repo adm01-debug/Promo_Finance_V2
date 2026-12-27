@@ -112,9 +112,17 @@ vi.mock('@/integrations/supabase/client', () => {
       limit: vi.fn(function (this: any) {
         return this;
       }),
-      order: vi.fn(() =>
+      order: vi.fn(function (this: any) {
+        return this;
+      }),
+      range: vi.fn(() =>
         Promise.resolve(mocks.supabase.selectResp[table] ?? { data: [], error: null })
       ),
+      then: (resolver: any, rejeitar: any) =>
+        Promise.resolve(mocks.supabase.selectResp[table] ?? { data: [], error: null }).then(
+          resolver,
+          rejeitar
+        ),
       single: vi.fn(() =>
         Promise.resolve(mocks.supabase.singleResp[table] ?? { data: null, error: null })
       ),

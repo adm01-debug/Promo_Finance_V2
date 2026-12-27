@@ -203,7 +203,7 @@ export default function SharedFiltersAdmin() {
               />
             </div>
             <Select value={entityFilter} onValueChange={setEntityFilter}>
-              <SelectTrigger className="w-[200px]">
+              <SelectTrigger aria-label="Entidade" className="w-[200px]">
                 <SelectValue placeholder="Entidade" />
               </SelectTrigger>
               <SelectContent>

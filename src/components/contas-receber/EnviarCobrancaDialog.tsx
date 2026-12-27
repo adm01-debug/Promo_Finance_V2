@@ -242,6 +242,7 @@ export function EnviarCobrancaDialog({ conta, open, onOpenChange }: EnviarCobran
           <div className="space-y-2">
             <label className="text-sm font-medium">Mensagem</label>
             <Textarea
+              aria-label="Mensagem"
               value={mensagem}
               onChange={(e) => setMensagem(e.target.value)}
               placeholder={mensagemPadrao}

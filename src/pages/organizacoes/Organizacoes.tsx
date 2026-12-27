@@ -180,7 +180,7 @@ export default function Organizacoes() {
                   value={orgSelecionada ?? undefined}
                   onValueChange={(valor) => setOrgSelecionada(valor)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Selecione uma organização">
                     <SelectValue placeholder="Selecione uma organização" />
                   </SelectTrigger>
                   <SelectContent>

@@ -59,7 +59,7 @@ export function ConciliacaoFilters({ filters, onFiltersChange }: ConciliacaoFilt
       }}
     >
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="relative">
+        <Button aria-label="Filtros" variant="outline" size="icon" className="relative">
           <Filter className="h-4 w-4" />
           {activeCount > 0 && (
             <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary text-[10px] text-primary-foreground flex items-center justify-center font-bold">
@@ -134,7 +134,7 @@ export function ConciliacaoFilters({ filters, onFiltersChange }: ConciliacaoFilt
                 setDraft((d) => ({ ...d, tipo: v as ConciliacaoFilterState['tipo'] }))
               }
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tipo de Transação">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -157,7 +157,7 @@ export function ConciliacaoFilters({ filters, onFiltersChange }: ConciliacaoFilt
                 setDraft((d) => ({ ...d, confiancaIA: v as ConciliacaoFilterState['confiancaIA'] }))
               }
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Filtro: Todas">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -177,7 +177,7 @@ export function ConciliacaoFilters({ filters, onFiltersChange }: ConciliacaoFilt
                 value={draft.centroCustoId}
                 onValueChange={(v) => setDraft((d) => ({ ...d, centroCustoId: v }))}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Filtro: Todos os centros">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

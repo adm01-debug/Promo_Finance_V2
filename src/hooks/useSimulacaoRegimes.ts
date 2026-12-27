@@ -90,6 +90,22 @@ const DEFAULT_PARAMS: ParametrosSimulacao = {
   despesasOperacionais: 100_000,
 };
 
+const reais = (n: number) =>
+  n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+const AVISO_PREMISSAS_PADRAO =
+  `Premissas de exemplo, não são dados da empresa: faturamento anual ${reais(DEFAULT_PARAMS.faturamentoAnual)}, ` +
+  `margem ${DEFAULT_PARAMS.margemLucro}%, serviços ${DEFAULT_PARAMS.percentualServicos}%, ` +
+  `folha ${reais(DEFAULT_PARAMS.folhaAnual ?? 0)}, compras com crédito ${reais(DEFAULT_PARAMS.comprasComCredito ?? 0)}, ` +
+  `despesas ${reais(DEFAULT_PARAMS.despesasOperacionais ?? 0)}. O histórico mensal, quando existe, ` +
+  'ajusta só o RBT12 e a folha do Simples e a sazonalidade.';
+
+const AVISO_HISTORICO_COM_ERRO =
+  'Não foi possível ler o faturamento ou a folha da empresa: a recomendação abaixo pode ignorar o histórico. Não salve nem exporte; recarregue a página.';
+
+const AVISO_HISTORICO_CARREGANDO =
+  'Carregando faturamento e folha da empresa: a recomendação abaixo ainda não considera o histórico.';
+
 export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
   const {
     empresaId,
@@ -105,7 +121,11 @@ export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
   const [serverResult, setServerResult] = useState<ResultadoDecisao | null>(null);
 
   // Histórico de faturamento
-  const { data: faturamentoMensal = [] } = useQuery({
+  const {
+    data: faturamentoMensal = [],
+    isError: erroFaturamento,
+    isPending: semFaturamento,
+  } = useQuery({
     queryKey: ['faturamento-mensal', empresaId],
     queryFn: async () => {
       if (!empresaId) return [];
@@ -124,7 +144,11 @@ export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
   });
 
   // Histórico de folha
-  const { data: folhaMensal = [] } = useQuery({
+  const {
+    data: folhaMensal = [],
+    isError: erroFolha,
+    isPending: semFolha,
+  } = useQuery({
     queryKey: ['folha-pagamento', empresaId],
     queryFn: async () => {
       if (!empresaId) return [];
@@ -141,6 +165,9 @@ export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
     enabled: !!empresaId,
     staleTime: 5 * 60_000,
   });
+
+  const erroHistorico = erroFaturamento || erroFolha;
+  const carregandoHistorico = !!empresaId && (semFaturamento || semFolha);
 
   // Histórico de simulações salvas
   const { data: historicoSimulacoes = [] } = useQuery({
@@ -215,13 +242,28 @@ export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
 
   // Resultado da simulação (computado em memória ou retornado do server)
   const resultado: ResultadoDecisao = useMemo(() => {
-    if (serverResult) return serverResult;
-    return decidirRegime(parametrosCompletos, {
-      anoReferencia,
-      mesReferencia,
-      regimeAtual,
-    });
-  }, [parametrosCompletos, anoReferencia, mesReferencia, regimeAtual, serverResult]);
+    const decisao =
+      serverResult ??
+      decidirRegime(parametrosCompletos, { anoReferencia, mesReferencia, regimeAtual });
+    // Os avisos vão em `alertas` para aparecerem na tela e no PDF exportado.
+    const avisos = [
+      erroHistorico && AVISO_HISTORICO_COM_ERRO,
+      !erroHistorico && carregandoHistorico && AVISO_HISTORICO_CARREGANDO,
+      parametros === DEFAULT_PARAMS && AVISO_PREMISSAS_PADRAO,
+    ].filter((a): a is string => !!a);
+    return avisos.length
+      ? { ...decisao, alertas: [...avisos, ...(decisao.alertas ?? [])] }
+      : decisao;
+  }, [
+    parametros,
+    parametrosCompletos,
+    anoReferencia,
+    mesReferencia,
+    regimeAtual,
+    serverResult,
+    erroHistorico,
+    carregandoHistorico,
+  ]);
 
   const isRecomendacaoIA = !!resultado.justificativaIA;
 
@@ -246,6 +288,10 @@ export function useSimulacaoRegimes(options: UseSimulacaoOptions = {}) {
   const salvarSimulacao = useMutation({
     mutationFn: async () => {
       if (!empresaId) throw new Error('Selecione uma empresa para salvar a simulação.');
+      if (erroHistorico || carregandoHistorico)
+        throw new Error(
+          'O faturamento e a folha da empresa ainda não foram lidos. A simulação não foi salva.'
+        );
       // Trilha de auditoria: registra as correções automáticas aplicadas às
       // entradas, de modo que o snapshot seja reproduzível e explicável.
       const ajustesAplicados = diagnosticarParametros(parametros);

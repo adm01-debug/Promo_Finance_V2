@@ -229,8 +229,8 @@ export function WebhookEventsPanel() {
           </div>
         ) : linhas.length === 0 ? (
           <div className="rounded-xl border border-dashed p-8 text-center">
-            <Inbox className="mx-auto mb-2 h-8 w-8 text-muted-foreground/30" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/50">
+            <Inbox className="mx-auto mb-2 h-8 w-8 text-muted-foreground/80" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">
               Nenhum evento neste filtro
             </p>
           </div>
@@ -264,7 +264,7 @@ export function WebhookEventsPanel() {
                         {e.error_message}
                       </p>
                     )}
-                    <p className="text-[10px] text-muted-foreground/70">
+                    <p className="text-[10px] text-muted-foreground/80">
                       recebido {dataCurta(e.received_at)}
                       {e.processed_at && ` · processado ${dataCurta(e.processed_at)}`}
                       {e.lalamove_order_id && ` · pedido externo ${e.lalamove_order_id}`}

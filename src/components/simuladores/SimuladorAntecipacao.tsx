@@ -176,12 +176,13 @@ export function SimuladorAntecipacao() {
         <CardContent className="p-8 pt-4 space-y-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="space-y-4">
-              <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+              <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                 <Calendar className="h-4 w-4 text-primary" />
                 Horizonte de Antecipação
               </Label>
               <div className="relative group">
                 <Input
+                  aria-label="Horizonte de Antecipação"
                   type="date"
                   value={dataAntecipacao}
                   onChange={(e) => setDataAntecipacao(e.target.value)}
@@ -192,7 +193,7 @@ export function SimuladorAntecipacao() {
             </div>
 
             <div className="space-y-4">
-              <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+              <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                 <DollarSign className="h-4 w-4 text-primary" />
                 Seleção de Ativos Alpha
               </Label>
@@ -215,13 +216,13 @@ export function SimuladorAntecipacao() {
             {recebiveis.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
                 <div className="h-16 w-16 rounded-full bg-card/5 flex items-center justify-center border border-line-2">
-                  <DollarSign className="h-8 w-8 text-muted-foreground/30" />
+                  <DollarSign className="h-8 w-8 text-muted-foreground/80" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-lg font-black tracking-tight opacity-40 italic">
                     Zero Liquid Assets Available
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/30">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                     Nenhum título pendente detectado no repositório
                   </p>
                 </div>
@@ -306,7 +307,7 @@ export function SimuladorAntecipacao() {
                                     </Badge>
                                   )}
                                 </div>
-                                <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                                <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                                   <span>{sim.instituicao.taxaMensal}% a.m.</span>
                                   <span className="w-1 h-1 rounded-full bg-card/20" />
                                   <span>{sim.instituicao.prazoAprovacao}</span>
@@ -317,7 +318,7 @@ export function SimuladorAntecipacao() {
                               <p className="font-black text-lg tracking-tighter text-success">
                                 {formatCurrency(sim.valorLiquido)}
                               </p>
-                              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40">
+                              <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/80">
                                 -{formatCurrency(sim.taxaTotal)}
                               </p>
                             </div>
@@ -340,7 +341,7 @@ export function SimuladorAntecipacao() {
                     <Card className="border-line bg-black/20 p-8 rounded-[2rem] shadow-inner">
                       <div className="space-y-6">
                         <div className="flex items-center justify-between">
-                          <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+                          <Label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                             <Percent className="h-4 w-4 text-primary" />
                             Taxa Personalizada
                           </Label>
@@ -356,7 +357,7 @@ export function SimuladorAntecipacao() {
                           step={0.05}
                           className="py-4"
                         />
-                        <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-muted-foreground/30 italic">
+                        <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-muted-foreground/80 italic">
                           <span>Minimum (0.5%)</span>
                           <span>Daily Rate: {(taxaPersonalizada / 30).toFixed(4)}%</span>
                           <span>Maximum (6.0%)</span>
@@ -392,7 +393,7 @@ export function SimuladorAntecipacao() {
                             key={i}
                             className="p-6 rounded-2xl bg-card/5 border border-line space-y-1"
                           >
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
                               {stat.label}
                             </p>
                             <p className={cn('text-xl font-black tracking-tighter', stat.color)}>
@@ -415,7 +416,7 @@ export function SimuladorAntecipacao() {
                           </div>
                           <div>
                             <p className="text-sm font-black tracking-tight">Ganho de Eficiência</p>
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 italic">
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80 italic">
                               vs. instrumentos de dívida padrão
                             </p>
                           </div>

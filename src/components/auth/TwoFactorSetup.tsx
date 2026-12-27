@@ -150,7 +150,12 @@ export function TwoFactorSetup({ onComplete, onSkip }: TwoFactorSetupProps) {
                 <div className="space-y-2">
                   <Label className="text-xs text-muted-foreground">Ou digite manualmente:</Label>
                   <div className="flex gap-2">
-                    <Input value={secret} readOnly className="font-mono text-xs" />
+                    <Input
+                      aria-label="Ou digite manualmente"
+                      value={secret}
+                      readOnly
+                      className="font-mono text-xs"
+                    />
                     <Button
                       aria-label="Copiar chave secreta"
                       size="icon"

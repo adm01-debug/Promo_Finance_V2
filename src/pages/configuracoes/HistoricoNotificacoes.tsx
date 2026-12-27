@@ -209,7 +209,7 @@ export default function HistoricoNotificacoes() {
         <div className="flex items-center gap-2 ml-auto">
           <FilterIcon className="h-4 w-4 text-muted-foreground" />
           <Select value={filterName} onValueChange={setFilterName}>
-            <SelectTrigger className="h-9 w-[220px]">
+            <SelectTrigger aria-label="Filtrar por preset" className="h-9 w-[220px]">
               <SelectValue placeholder="Filtrar por preset" />
             </SelectTrigger>
             <SelectContent>
@@ -310,7 +310,7 @@ export default function HistoricoNotificacoes() {
                       {format(new Date(n.created_at), 'dd/MM/yyyy HH:mm', {
                         locale: ptBR,
                       })}
-                      <span className="text-muted-foreground/60">
+                      <span className="text-muted-foreground/80">
                         ·{' '}
                         {formatDistanceToNow(new Date(n.created_at), {
                           addSuffix: true,

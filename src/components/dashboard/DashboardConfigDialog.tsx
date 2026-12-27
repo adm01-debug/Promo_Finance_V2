@@ -133,7 +133,7 @@ export const DashboardConfigDialog = forwardRef<HTMLDivElement, DashboardConfigD
                         }
                         disabled={!widget.visible}
                       >
-                        <SelectTrigger className="w-[100px]">
+                        <SelectTrigger aria-label="Tamanho" className="w-[100px]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -146,6 +146,7 @@ export const DashboardConfigDialog = forwardRef<HTMLDivElement, DashboardConfigD
                       </Select>
 
                       <Switch
+                        aria-label="Mostrar no painel"
                         checked={widget.visible}
                         onCheckedChange={() => onToggleWidget(widget.id)}
                       />

@@ -93,6 +93,7 @@ export function SolicitarAprovacaoDialog({
             <div className="space-y-2">
               <label className="text-sm font-medium">Observações (opcional)</label>
               <Input
+                aria-label="Observações (opcional)"
                 placeholder="Adicione uma justificativa ou observação..."
                 value={observacoes}
                 onChange={(e) => onObservacoesChange(e.target.value)}

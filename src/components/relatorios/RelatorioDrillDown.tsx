@@ -220,7 +220,7 @@ export function RelatorioDrillDown() {
             </div>
           </div>
           <Select value={periodo} onValueChange={setPeriodo}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger aria-label="Período" className="w-[180px]">
               <Calendar className="mr-2 h-4 w-4" />
               <SelectValue />
             </SelectTrigger>

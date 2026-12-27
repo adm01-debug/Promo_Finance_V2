@@ -1,6 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { parseDateOnly, toISOLocal } from '@/lib/formatters';
+import { addMonths } from 'date-fns';
 
 export interface Budget {
   id: string;
@@ -62,12 +64,7 @@ export function useBudgetsWithSpent(period: string, companyId?: string) {
         .select('valor_pago, categoria:categorias(nome)')
         .eq('status', 'pago')
         .gte('data_pagamento', `${period}-01`)
-        .lt(
-          'data_pagamento',
-          period === '2026-12'
-            ? '2027-01-01'
-            : `${period.split('-')[0]}-${String(Number(period.split('-')[1]) + 1).padStart(2, '0')}-01`
-        );
+        .lt('data_pagamento', toISOLocal(addMonths(parseDateOnly(`${period}-01`), 1)));
 
       if (companyId) {
         spentQuery = spentQuery.eq('empresa_id', companyId);

@@ -116,7 +116,12 @@ export function PrevisaoClienteCard({ cliente }: { cliente: ClienteRisco }) {
                 outra pessoa.
               */}
               {cliente.clienteIdReal ? (
-                <Button size="sm" variant="ghost" onClick={() => setShowWhatsApp(true)}>
+                <Button
+                  aria-label="Enviar WhatsApp"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setShowWhatsApp(true)}
+                >
                   <MessageSquare className="h-4 w-4" />
                 </Button>
               ) : null}

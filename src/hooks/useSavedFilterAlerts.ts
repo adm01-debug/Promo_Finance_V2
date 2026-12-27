@@ -7,6 +7,7 @@ import type {
   ConciliacaoFilters,
   ConciliacaoRow,
 } from './saved-filter-alerts/types';
+import { parseDateOnly } from '@/lib/formatters';
 
 export type {
   AnomaliaFilters,
@@ -60,7 +61,7 @@ export function useSavedFilterAlertsConciliacao() {
         currency: 'BRL',
       }).format(Math.abs(Number(row.valor) || 0));
       const sinal = row.tipo === 'credito' ? '+' : '−';
-      const data = new Date(row.data).toLocaleDateString('pt-BR');
+      const data = parseDateOnly(row.data).toLocaleDateString('pt-BR');
       return `${sinal} ${valor} · ${data} · ${row.descricao ?? 'sem descrição'}`;
     },
     buildPushUrl: () => `/conciliacao`,

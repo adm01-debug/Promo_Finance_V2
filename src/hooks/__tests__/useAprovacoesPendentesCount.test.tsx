@@ -139,4 +139,16 @@ describe('useAprovacoesPendentesCount', () => {
     expect(mocks.channel).toHaveBeenCalledTimes(1);
     expect(mocks.removeChannel).not.toHaveBeenCalled();
   });
+
+  it('CLOSED disparado dentro de removeChannel não vira recursão', async () => {
+    mocks.removeChannel.mockImplementation(() => mocks.statusCb?.('CLOSED'));
+    renderHook(() => useAprovacoesPendentesCount(), { wrapper });
+    await drenar();
+
+    await act(async () => {
+      expect(() => mocks.statusCb?.('CHANNEL_ERROR')).not.toThrow();
+    });
+    expect(mocks.removeChannel).toHaveBeenCalledTimes(1);
+    mocks.removeChannel.mockReset();
+  });
 });

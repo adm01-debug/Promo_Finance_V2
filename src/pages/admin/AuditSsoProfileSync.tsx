@@ -149,7 +149,7 @@ export default function AuditSsoProfileSync() {
             <div>
               <label className="text-xs text-muted-foreground block mb-1">Tipo de evento</label>
               <Select value={kindFilter} onValueChange={(v) => setKindFilter(v as EventKindFilter)}>
-                <SelectTrigger className="w-56">
+                <SelectTrigger aria-label="Tipo de evento" className="w-56">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -164,6 +164,7 @@ export default function AuditSsoProfileSync() {
             <div>
               <label className="text-xs text-muted-foreground block mb-1">Início</label>
               <Input
+                aria-label="Início"
                 type="date"
                 className="w-40"
                 value={fromIso ? fromIso.slice(0, 10) : ''}
@@ -175,6 +176,7 @@ export default function AuditSsoProfileSync() {
             <div>
               <label className="text-xs text-muted-foreground block mb-1">Fim</label>
               <Input
+                aria-label="Fim"
                 type="date"
                 className="w-40"
                 value={toIso ? toIso.slice(0, 10) : ''}
@@ -186,7 +188,7 @@ export default function AuditSsoProfileSync() {
             <div>
               <label className="text-xs text-muted-foreground block mb-1">Provider</label>
               <Select value={providerFilter} onValueChange={setProviderFilter}>
-                <SelectTrigger className="w-52">
+                <SelectTrigger aria-label="Provider" className="w-52">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -208,7 +210,7 @@ export default function AuditSsoProfileSync() {
                 onValueChange={(v) => setFieldFilter(v as SsoSyncFieldKey | 'all')}
                 disabled={fieldFilterDisabled}
               >
-                <SelectTrigger className="w-48">
+                <SelectTrigger aria-label="Campo" className="w-48">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -223,6 +225,7 @@ export default function AuditSsoProfileSync() {
             <div className="flex-1 min-w-[200px]">
               <label className="text-xs text-muted-foreground block mb-1">Busca</label>
               <Input
+                aria-label="Busca"
                 placeholder="email, provider, role, grupo..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

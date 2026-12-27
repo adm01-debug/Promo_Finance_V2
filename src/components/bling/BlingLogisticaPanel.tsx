@@ -36,6 +36,7 @@ import {
   useBlingServicosLogistica,
 } from '@/hooks/useBling';
 import { LoadingSkeleton } from './BlingShared';
+import { parseDateOnly } from '@/lib/formatters';
 
 interface BlingLogistica {
   id: string;
@@ -282,7 +283,7 @@ export function BlingLogisticaPanel() {
                         <TableCell className="font-mono text-xs">{r.id}</TableCell>
                         <TableCell>
                           {r.dataCriacao
-                            ? new Date(r.dataCriacao).toLocaleDateString('pt-BR')
+                            ? parseDateOnly(r.dataCriacao).toLocaleDateString('pt-BR')
                             : '-'}
                         </TableCell>
                         <TableCell>{r.logistica?.descricao || '-'}</TableCell>

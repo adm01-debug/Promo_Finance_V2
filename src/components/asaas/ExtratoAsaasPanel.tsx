@@ -70,6 +70,7 @@ export function ExtratoAsaasPanel({ empresaId }: Props) {
           <div className="space-y-1">
             <Label className="text-xs">Data início</Label>
             <Input
+              aria-label="Data início"
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
@@ -79,6 +80,7 @@ export function ExtratoAsaasPanel({ empresaId }: Props) {
           <div className="space-y-1">
             <Label className="text-xs">Data fim</Label>
             <Input
+              aria-label="Data fim"
               type="date"
               value={finishDate}
               onChange={(e) => setFinishDate(e.target.value)}

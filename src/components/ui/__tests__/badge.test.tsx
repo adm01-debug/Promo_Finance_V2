@@ -8,9 +8,9 @@ describe('Badge', () => {
     expect(screen.getByText('Default')).toBeInTheDocument();
   });
 
-  it('renders default variant with bg-acc (Vela)', () => {
+  it('renders default variant with bg-acc-strong (Vela)', () => {
     render(<Badge>Primary</Badge>);
-    expect(screen.getByText('Primary')).toHaveClass('bg-acc');
+    expect(screen.getByText('Primary')).toHaveClass('bg-acc-strong');
   });
 
   it('renders secondary variant', () => {

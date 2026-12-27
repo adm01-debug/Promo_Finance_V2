@@ -10,6 +10,7 @@ import {
   CenarioTipo,
   gerarTodasProjecoes as gerarTodasProjecoesLib,
 } from '@/lib/cashflow-scenarios';
+import { paginarTudo } from '@/lib/paginar-postgrest';
 
 export interface FluxoKPIs {
   saldoTotal: number;
@@ -195,23 +196,39 @@ export function useFluxoCaixaProjetado(dias: number = 30) {
 }
 
 export function useFluxoCaixaHistorico(dias: number = 30) {
+  const { currentEmpresaId } = useAuth();
+
   return useQuery({
-    queryKey: ['fluxo-caixa-historico', dias],
+    queryKey: ['fluxo-caixa-historico', dias, currentEmpresaId],
+    enabled: !!currentEmpresaId,
     queryFn: async (): Promise<ProjecaoDiaria[]> => {
+      const empresaId = exigirEmpresa(currentEmpresaId);
       const hoje = new Date();
       const dataInicio = addDays(hoje, -dias);
       const dataInicioStr = format(dataInicio, 'yyyy-MM-dd');
       const hojeStr = format(hoje, 'yyyy-MM-dd');
 
-      // Buscar transações bancárias do período
-      const { data: transacoes, error } = await supabase
-        .from('transacoes_bancarias')
-        .select('data, valor, tipo, saldo')
-        .gte('data', dataInicioStr)
-        .lte('data', hojeStr)
-        .order('data', { ascending: true });
+      // `transacoes_bancarias` não tem empresa_id: o recorte sai das contas.
+      const { data: contas, error: errorContas } = await supabase
+        .from('contas_bancarias')
+        .select('id')
+        .eq('empresa_id', empresaId);
+      if (errorContas) throw errorContas;
+      if (!contas?.length) return [];
 
-      if (error) throw error;
+      const transacoes = await paginarTudo(
+        supabase
+          .from('transacoes_bancarias')
+          .select('data, valor, tipo, saldo', { count: 'exact' })
+          .in(
+            'conta_bancaria_id',
+            contas.map((c) => c.id)
+          )
+          .gte('data', dataInicioStr)
+          .lte('data', hojeStr)
+          .order('data', { ascending: true })
+          .order('id')
+      );
 
       // Agrupar por data
       const fluxoPorData: Record<
@@ -219,7 +236,7 @@ export function useFluxoCaixaHistorico(dias: number = 30) {
         { receitas: number; despesas: number; ultimoSaldo: number }
       > = {};
 
-      (transacoes || []).forEach((t) => {
+      transacoes.forEach((t) => {
         if (!fluxoPorData[t.data]) {
           fluxoPorData[t.data] = { receitas: 0, despesas: 0, ultimoSaldo: 0 };
         }

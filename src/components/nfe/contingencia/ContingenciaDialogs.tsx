@@ -55,7 +55,7 @@ export function ActivateContingencyDialog({ open, onOpenChange, onActivate }: Ac
               value={selectedMode}
               onValueChange={(v) => setSelectedMode(v as ContingencyMode)}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Modo de Contingência">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -74,7 +74,7 @@ export function ActivateContingencyDialog({ open, onOpenChange, onActivate }: Ac
           <div className="space-y-2">
             <Label>Motivo</Label>
             <Select value={selectedReason} onValueChange={setSelectedReason}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Motivo">
                 <SelectValue placeholder="Selecione o motivo" />
               </SelectTrigger>
               <SelectContent>
@@ -90,6 +90,7 @@ export function ActivateContingencyDialog({ open, onOpenChange, onActivate }: Ac
             <div className="space-y-2">
               <Label>Motivo personalizado</Label>
               <Textarea
+                aria-label="Motivo personalizado"
                 value={customReason}
                 onChange={(e) => setCustomReason(e.target.value)}
                 placeholder="Descreva o motivo..."
@@ -99,6 +100,7 @@ export function ActivateContingencyDialog({ open, onOpenChange, onActivate }: Ac
           <div className="space-y-2">
             <Label>Previsão de retorno (horas)</Label>
             <Input
+              aria-label="Previsão de retorno (horas)"
               type="number"
               min="1"
               max="72"

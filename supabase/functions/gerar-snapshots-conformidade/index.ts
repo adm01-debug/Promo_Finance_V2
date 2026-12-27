@@ -13,8 +13,6 @@
  */
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { corsHeaders } from '../_shared/cors.ts';
-import { z } from '../_shared/zod.ts';
-
 import { gerarCalendario, competenciasAoRedor } from '../_shared/obrigacoes/calendario.ts';
 import { calcularConformidade, type RegistroEntrega } from '../_shared/obrigacoes/conformidade.ts';
 import {
@@ -28,6 +26,8 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
+
 const log = createLogger('gerar-snapshots-conformidade');
 
 /** Prefixo usado na coluna `tipo` para deduplicar alertas de conformidade. */
@@ -40,21 +40,6 @@ const PRIORIDADE: Record<AlertaConformidade['severidade'], string> = {
   media: 'media',
   baixa: 'baixa',
 };
-
-const BodySchema = z.object({
-  /** Competências AAAA-MM a recalcular. Se ausente, usa as últimas `meses`. */
-  competencias: z
-    .array(z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/))
-    .max(24)
-    .optional(),
-  /** Quantidade de competências retroativas quando `competencias` não é informado. */
-  meses: z.number().int().min(1).max(24).default(3),
-  /** Restringe a execução a uma empresa. */
-  empresaId: z.string().uuid().optional(),
-  /** Regime considerado no calendário (default: catálogo completo do Lucro Real). */
-  regime: z.enum(['simples', 'presumido', 'real', 'todos']).default('real'),
-});
-
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -118,7 +103,7 @@ Deno.serve(
         if (req.method === 'POST') {
           raw = await req.json().catch(() => ({}));
         }
-        const parsed = BodySchema.safeParse(raw ?? {});
+        const parsed = RequestSchema.safeParse(raw ?? {});
         if (!parsed.success)
           return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.error);
         const { meses, empresaId, regime } = parsed.data;

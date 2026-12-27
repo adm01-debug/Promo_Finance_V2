@@ -14,6 +14,7 @@ import userEvent from '@testing-library/user-event';
 const mocks = vi.hoisted(() => ({
   single: vi.fn(),
   update: vi.fn(),
+  updateUser: vi.fn(),
   eqUpdate: vi.fn(),
   invokeEdge: vi.fn(),
   toastSuccess: vi.fn(),
@@ -49,7 +50,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         },
       }),
     }),
-    auth: { updateUser: vi.fn() },
+    auth: { updateUser: mocks.updateUser },
   },
 }));
 
@@ -124,5 +125,26 @@ describe('MeuPerfil — telefone e espelho no CRM', () => {
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Perfil atualizado!'));
     expect(mocks.toastError).not.toHaveBeenCalled();
     expect(mocks.loggerWarn).toHaveBeenCalled();
+  });
+});
+
+describe('MeuPerfil — troca de senha', () => {
+  it('exige a mesma senha forte do cadastro', async () => {
+    mocks.updateUser.mockResolvedValue({ error: null });
+    const user = userEvent.setup();
+    const { container } = render(<MeuPerfil />);
+    await esperarCarregar();
+    const campo = container.querySelector('input[type="password"]') as HTMLInputElement;
+    const botao = screen.getByRole('button', { name: /Alterar Senha/i });
+
+    await user.type(campo, 'abc123');
+    await user.click(botao);
+    expect(mocks.updateUser).not.toHaveBeenCalled();
+    expect(mocks.toastError).toHaveBeenCalledWith('Senha deve ter no mínimo 8 caracteres');
+
+    await user.clear(campo);
+    await user.type(campo, 'Brinde#2026');
+    await user.click(botao);
+    await waitFor(() => expect(mocks.updateUser).toHaveBeenCalledWith({ password: 'Brinde#2026' }));
   });
 });

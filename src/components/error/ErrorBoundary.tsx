@@ -6,11 +6,14 @@ import { reportErrorToTracker, errorTracker, redactPath } from '@/lib/error-trac
 import { reportError as reportToTelemetry } from '@/lib/telemetry';
 import { motion } from 'framer-motion';
 import { openExternal } from '@/lib/open-external';
+import { mailtoSuporte } from '@/lib/suporte';
 
 interface Props {
   children: ReactNode;
   fallback?: ReactNode;
   onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  /** Mudou, a tela de erro sai: trocar de rota recupera sem recarregar o app. */
+  resetKey?: string;
 }
 
 interface State {
@@ -63,6 +66,10 @@ export class ErrorBoundary extends Component<Props, State> {
       // Mensagem de erro pode embutir o path atual (ex.: falha em /convite/:token).
       data: { message: redactPath(error.message) },
     });
+  }
+
+  public componentDidUpdate(prev: Props) {
+    if (this.state.hasError && prev.resetKey !== this.props.resetKey) this.handleRetry();
   }
 
   private handleReload = () => {
@@ -154,7 +161,7 @@ Component Stack: ${this.state.errorInfo?.componentStack || 'N/A'}
                     {this.state.error.message}
                   </p>
                   {this.state.errorInfo?.componentStack && (
-                    <pre className="mt-2 text-xs text-muted-foreground/70 whitespace-pre-wrap max-h-24 overflow-auto">
+                    <pre className="mt-2 text-xs text-muted-foreground/80 whitespace-pre-wrap max-h-24 overflow-auto">
                       {this.state.errorInfo.componentStack.slice(0, 300)}...
                     </pre>
                   )}
@@ -191,7 +198,7 @@ Component Stack: ${this.state.errorInfo?.componentStack || 'N/A'}
               {/* Link de suporte */}
               <button
                 className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 mx-auto mt-2"
-                onClick={() => openExternal('mailto:suporte@empresa.com')}
+                onClick={() => openExternal(mailtoSuporte('Erro no Promo Finance'))}
               >
                 <MessageCircle className="h-3 w-3" />
                 Precisa de ajuda? Fale com o suporte

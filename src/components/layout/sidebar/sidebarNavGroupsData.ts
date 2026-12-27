@@ -32,6 +32,7 @@ import {
   Scale,
   Wallet,
   UserCog,
+  Undo2,
   Calculator,
   ArrowLeftRight,
   Target,
@@ -41,6 +42,7 @@ import {
   Tag,
   Code2,
   ClipboardCheck,
+  ListTodo,
 } from 'lucide-react';
 import { fiscalNavGroup } from './sidebarFiscalNavGroup';
 import type { NavGroup } from './sidebarNav.types';
@@ -84,6 +86,8 @@ export const navGroups: NavGroup[] = [
       },
       { icon: ArrowUpCircle, href: '/contas-pagar' },
       { icon: ArrowDownCircle, href: '/contas-receber' },
+      { icon: Undo2, href: '/devolucoes-sinal' },
+      { icon: ListTodo, href: '/tarefas' },
       { icon: ArrowLeftRight, href: '/movimentacoes' },
       { icon: RefreshCcw, href: '/conciliacao' },
       { icon: Receipt, href: '/cobrancas' },

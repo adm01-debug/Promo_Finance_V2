@@ -88,11 +88,7 @@ export function useContasReceberLogic() {
 
   const { filterType, handleFilterChange, filterByDate } = useQuickDateFilter();
 
-  const {
-    data: paginatedResult,
-    isLoading,
-    isPlaceholderData: isUpdating,
-  } = useContasReceberPaginated({
+  const listaQuery = useContasReceberPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -101,8 +97,10 @@ export function useContasReceberLogic() {
     empresaId: empresaFilter,
     contaBancariaId: contaBancariaFilter,
   });
+  const { data: paginatedResult, isLoading, isPlaceholderData: isUpdating } = listaQuery;
 
-  const { data: allContasAgregado } = useContasReceber(currentEmpresaId || 'all');
+  const kpisQuery = useContasReceber(currentEmpresaId || 'all');
+  const { data: allContasAgregado } = kpisQuery;
   const allContas = allContasAgregado?.rows ?? [];
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: empresas = [] } = useEmpresas();
@@ -436,6 +434,8 @@ export function useContasReceberLogic() {
     isDeleting,
     isLoading,
     isUpdating,
+    listaQuery,
+    kpisQuery,
     filterType,
     viewMode,
     detailDrawerOpen,

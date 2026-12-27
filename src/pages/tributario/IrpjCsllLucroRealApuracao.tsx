@@ -92,7 +92,7 @@ export function IrpjCsllLucroRealApuracao({
             <div className="space-y-2">
               <Label>Forma de apuração</Label>
               <Select value={forma} onValueChange={(v) => setForma(v as FormaApuracao)}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Forma de apuração">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -107,7 +107,7 @@ export function IrpjCsllLucroRealApuracao({
                 value={atividade}
                 onValueChange={(v) => setAtividade(v as AtividadePresuncao)}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Atividade (presunção da estimativa)">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -122,6 +122,7 @@ export function IrpjCsllLucroRealApuracao({
             <div className="space-y-2">
               <Label>Prejuízo fiscal acumulado</Label>
               <Input
+                aria-label="Prejuízo fiscal acumulado"
                 inputMode="decimal"
                 defaultValue="0"
                 onChange={(e) => setPrejuizoInicial(num(e.target.value))}
@@ -130,6 +131,7 @@ export function IrpjCsllLucroRealApuracao({
             <div className="space-y-2">
               <Label>Base negativa de CSLL</Label>
               <Input
+                aria-label="Base negativa de CSLL"
                 inputMode="decimal"
                 defaultValue="0"
                 onChange={(e) => setBaseNegativaInicial(num(e.target.value))}
@@ -144,6 +146,7 @@ export function IrpjCsllLucroRealApuracao({
               <CardTitle className="text-base">{p.rotulo}</CardTitle>
               {periodos.length > 1 && (
                 <Button
+                  aria-label="Remover período"
                   variant="ghost"
                   size="sm"
                   onClick={() => setPeriodos((prev) => prev.filter((x) => x.id !== p.id))}
@@ -157,6 +160,7 @@ export function IrpjCsllLucroRealApuracao({
                 <div className="space-y-2">
                   <Label>Lucro líquido contábil</Label>
                   <Input
+                    aria-label="Lucro líquido contábil"
                     inputMode="decimal"
                     defaultValue="0"
                     onChange={(e) => atualizar(p.id, { lucroLiquido: num(e.target.value) })}
@@ -165,6 +169,7 @@ export function IrpjCsllLucroRealApuracao({
                 <div className="space-y-2">
                   <Label>Receita bruta</Label>
                   <Input
+                    aria-label="Receita bruta"
                     inputMode="decimal"
                     defaultValue="0"
                     onChange={(e) => atualizar(p.id, { receitaBruta: num(e.target.value) })}
@@ -173,6 +178,7 @@ export function IrpjCsllLucroRealApuracao({
                 <div className="space-y-2">
                   <Label>IRRF compensável</Label>
                   <Input
+                    aria-label="IRRF compensável"
                     inputMode="decimal"
                     defaultValue="0"
                     onChange={(e) => atualizar(p.id, { irrf: num(e.target.value) })}
@@ -181,6 +187,7 @@ export function IrpjCsllLucroRealApuracao({
                 <div className="space-y-2">
                   <Label>CSLL retida</Label>
                   <Input
+                    aria-label="CSLL retida"
                     inputMode="decimal"
                     defaultValue="0"
                     onChange={(e) => atualizar(p.id, { csllRetida: num(e.target.value) })}
@@ -192,7 +199,7 @@ export function IrpjCsllLucroRealApuracao({
                 <div className="flex items-center gap-2">
                   <Label>Ajustes do LALUR Parte A</Label>
                   <Select onValueChange={(v) => adicionarAjuste(p.id, Number(v))}>
-                    <SelectTrigger className="h-8 w-72">
+                    <SelectTrigger aria-label="Ajustes do LALUR Parte A" className="h-8 w-72">
                       <SelectValue placeholder="Adicionar ajuste…" />
                     </SelectTrigger>
                     <SelectContent>
@@ -220,12 +227,18 @@ export function IrpjCsllLucroRealApuracao({
                           {a.alvo.toUpperCase()}
                         </Badge>
                         <Input
+                          aria-label="Valor do ajuste"
                           className="w-40"
                           inputMode="decimal"
                           defaultValue="0"
                           onChange={(e) => atualizarAjuste(p.id, a.id, num(e.target.value))}
                         />
-                        <Button variant="ghost" size="sm" onClick={() => removerAjuste(p.id, a.id)}>
+                        <Button
+                          aria-label="Remover ajuste"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removerAjuste(p.id, a.id)}
+                        >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>

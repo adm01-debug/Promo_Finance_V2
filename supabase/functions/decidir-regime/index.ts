@@ -16,6 +16,9 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
+import { RequestSchema } from './schema.ts';
+import { faturamentoAnualDoHistorico, folhaAnualDoHistorico } from './anual.ts';
+
 function decidirRegimeInternal(
   p: ParametrosSimulacao,
   ano: number,
@@ -161,22 +164,8 @@ Deno.serve(
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
 
       const raw = await req.json().catch(() => ({}));
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload, createErrorResponse } = await import('../_shared/validation.ts');
-      const DecidirBodySchema = z
-        .object({
-          empresaId: z.string().uuid(),
-          anoReferencia: z.number().int().optional().nullable(),
-          mesReferencia: z.number().int().min(1).max(12).optional().nullable(),
-          parametrosOverride: z.record(z.any()).optional().nullable(),
-          regimeAtual: z
-            .enum(['simples_nacional', 'lucro_presumido', 'lucro_real'])
-            .optional()
-            .nullable(),
-          persist: z.boolean().optional(),
-        })
-        .passthrough();
-      const parsed = validatePayload(DecidirBodySchema, raw, 'decidir-regime');
+      const parsed = validatePayload(RequestSchema, raw, 'decidir-regime');
       if (!parsed.success) return parsed.response;
       const {
         empresaId,
@@ -242,12 +231,8 @@ Deno.serve(
           Number(f.total_folha ?? (Number(f.salarios) || 0) + (Number(f.encargos) || 0)) || 0,
       }));
 
-      const faturamentoAnual =
-        faturamentoMensal.filter((f) => f.ano === ano).reduce((a, f) => a + f.receita_bruta, 0) ||
-        faturamentoMensal.slice(0, 12).reduce((a, f) => a + f.receita_bruta, 0);
-      const folhaAnual =
-        folhaMensal.filter((f) => f.ano === ano).reduce((a, f) => a + f.total_folha, 0) ||
-        folhaMensal.slice(0, 12).reduce((a, f) => a + f.total_folha, 0);
+      const faturamentoAnual = faturamentoAnualDoHistorico(faturamentoMensal, ano, mes);
+      const folhaAnual = folhaAnualDoHistorico(folhaMensal, ano, mes);
 
       const params: ParametrosSimulacao = {
         ...normalizarOverride(parametrosOverride),
@@ -261,9 +246,11 @@ Deno.serve(
         despesasOperacionais: numeroFinito(parametrosOverride?.despesasOperacionais) ?? 0,
       };
 
-      // CACHE LOOKUP
+      // CACHE LOOKUP — a chave não inclui o regime atual, então pedido com ele não usa cache.
       const cacheable =
-        persist && (!parametrosOverride || Object.keys(parametrosOverride).length === 0);
+        persist &&
+        !regimeAtual &&
+        (!parametrosOverride || Object.keys(parametrosOverride).length === 0);
       if (cacheable) {
         const { data: cached, error: cacheReadError } = await sb
           .from('regime_decision_cache')

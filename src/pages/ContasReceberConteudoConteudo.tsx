@@ -137,21 +137,25 @@ export function ContasReceberConteudoConteudo({
             <TableHeader>
               <tr className="bg-card/[0.02] border-b border-line">
                 <th className="w-16 p-6 text-center">
-                  <Checkbox checked={isAllSelected} onChange={selectAll} />
+                  <Checkbox
+                    aria-label="Selecionar todos"
+                    checked={isAllSelected}
+                    onChange={selectAll}
+                  />
                 </th>
                 <th className="w-[300px] p-6">
                   <SortableHeader
-                    label="Entity / Client"
+                    label="Cliente"
                     sortKey="cliente_nome"
                     currentSort={sortKey}
                     currentDirection={sortDirection}
                     onSort={handleSort}
                   />
                 </th>
-                <th className="p-6 text-caption text-left">Reference Description</th>
+                <th className="p-6 text-caption text-left">Descrição</th>
                 <th className="p-6">
                   <SortableHeader
-                    label="Nominal Value"
+                    label="Valor"
                     sortKey="valor"
                     currentSort={sortKey}
                     currentDirection={sortDirection}
@@ -160,7 +164,7 @@ export function ContasReceberConteudoConteudo({
                 </th>
                 <th className="p-6">
                   <SortableHeader
-                    label="Maturity Date"
+                    label="Vencimento"
                     sortKey="data_vencimento"
                     currentSort={sortKey}
                     currentDirection={sortDirection}
@@ -169,7 +173,7 @@ export function ContasReceberConteudoConteudo({
                 </th>
                 <th className="w-24 p-6 text-center">
                   <SortableHeader
-                    label="Delay"
+                    label="Atraso"
                     sortKey="data_vencimento"
                     currentSort={sortKey}
                     currentDirection={sortDirection}
@@ -178,8 +182,8 @@ export function ContasReceberConteudoConteudo({
                 </th>
                 <th className="p-6 text-caption text-center">Status</th>
                 <th className="p-6 text-caption text-left">Conta Bancária</th>
-                {empresas.length > 1 && <th className="p-6 text-caption text-left">Corporate</th>}
-                <th className="p-6 text-caption text-center">Credit Score</th>
+                {empresas.length > 1 && <th className="p-6 text-caption text-left">Empresa</th>}
+                <th className="p-6 text-caption text-center">Score de crédito</th>
                 <th className="w-20 p-6"></th>
               </tr>
             </TableHeader>
@@ -188,7 +192,7 @@ export function ContasReceberConteudoConteudo({
                 <tr>
                   <TableCell colSpan={colCount} className="p-0 h-[400px]">
                     <EmptyState
-                      icon={<Inbox className="h-12 w-12 text-muted-foreground/30" />}
+                      icon={<Inbox className="h-12 w-12 text-muted-foreground/80" />}
                       title={contas.length === 0 ? 'Repositório Vazio' : 'Nenhuma Correspondência'}
                       description={
                         contas.length === 0

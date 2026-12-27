@@ -26,7 +26,7 @@ export function AuditLogsFiltrosConteudo({
       <div>
         <label className="text-xs font-medium text-primary mb-1 block">Provider SSO</label>
         <Select value={providerFilter} onValueChange={setProviderFilter}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Provider SSO">
             <SelectValue placeholder="Provider" />
           </SelectTrigger>
           <SelectContent>
@@ -42,7 +42,7 @@ export function AuditLogsFiltrosConteudo({
       <div>
         <label className="text-xs font-medium text-primary mb-1 block">Campo alterado</label>
         <Select value={ssoFieldFilter} onValueChange={setSsoFieldFilter}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Campo alterado">
             <SelectValue placeholder="Campo" />
           </SelectTrigger>
           <SelectContent>

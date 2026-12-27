@@ -99,7 +99,12 @@ export function ScimTokensTab() {
             <div>
               <Label className="text-xs">SCIM Base URL</Label>
               <div className="flex gap-2 mt-1">
-                <Input readOnly value={SCIM_BASE} className="font-mono text-xs" />
+                <Input
+                  aria-label="SCIM Base URL"
+                  readOnly
+                  value={SCIM_BASE}
+                  className="font-mono text-xs"
+                />
                 <Button
                   aria-label="Copiar URL SCIM"
                   size="icon"
@@ -130,7 +135,7 @@ export function ScimTokensTab() {
             </div>
             <div className="flex gap-2">
               <Select value={empresaId} onValueChange={setEmpresaId}>
-                <SelectTrigger className="w-[240px]">
+                <SelectTrigger aria-label="Selecione a empresa" className="w-[240px]">
                   <Building2 className="h-4 w-4 mr-2" />
                   <SelectValue placeholder="Selecione a empresa" />
                 </SelectTrigger>
@@ -195,7 +200,12 @@ export function ScimTokensTab() {
                       </TableCell>
                       <TableCell className="text-right">
                         {t.ativo && (
-                          <Button size="sm" variant="ghost" onClick={() => revoke.mutate(t.id)}>
+                          <Button
+                            aria-label="Revogar token"
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => revoke.mutate(t.id)}
+                          >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         )}
@@ -228,7 +238,12 @@ export function ScimTokensTab() {
                   </AlertDescription>
                 </Alert>
                 <div className="flex gap-2">
-                  <Input readOnly value={issued} className="font-mono text-xs" />
+                  <Input
+                    aria-label="Token gerado"
+                    readOnly
+                    value={issued}
+                    className="font-mono text-xs"
+                  />
                   <Button
                     aria-label="Copiar token"
                     size="icon"
@@ -272,6 +287,7 @@ export function ScimTokensTab() {
                 <div>
                   <Label>Nome do token *</Label>
                   <Input
+                    aria-label="Nome do token"
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Ex: Azure AD - Produção"
@@ -283,7 +299,7 @@ export function ScimTokensTab() {
                     value={defaultRole}
                     onValueChange={(v) => setDefaultRole(v as ScimDefaultRole)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Papel padrão">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

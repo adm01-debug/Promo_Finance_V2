@@ -30,6 +30,7 @@ import {
 } from 'recharts';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const CHART_COLORS = [
   'hsl(var(--primary))',
@@ -40,11 +41,15 @@ const CHART_COLORS = [
 ];
 
 export function ConsolidacaoMultiCNPJ() {
-  const { data: empresas = [], isLoading: le } = useEmpresas();
-  const { data: contas = [], isLoading: lc } = useContasBancarias();
-  const { data: pagarAgregado, isLoading: lp } = useContasPagar();
+  const empresasQuery = useEmpresas();
+  const { data: empresas = [], isLoading: le } = empresasQuery;
+  const contasQuery = useContasBancarias();
+  const { data: contas = [], isLoading: lc } = contasQuery;
+  const pagarQuery = useContasPagar();
+  const { data: pagarAgregado, isLoading: lp } = pagarQuery;
   const pagar = pagarAgregado?.rows ?? [];
-  const { data: receberAgregado, isLoading: lr } = useContasReceber();
+  const receberQuery = useContasReceber();
+  const { data: receberAgregado, isLoading: lr } = receberQuery;
   const receber = receberAgregado?.rows ?? [];
 
   const isLoading = le || lc || lp || lr;
@@ -84,6 +89,11 @@ export function ConsolidacaoMultiCNPJ() {
 
     return { porEmpresa, saldoTotal, totalPagar, totalReceber, totalVencidos };
   }, [empresas, contas, pagar, receber]);
+
+  const consultas = [empresasQuery, contasQuery, pagarQuery, receberQuery];
+  if (consultas.some((q) => q.error)) {
+    return <QueryErrorState queries={consultas} title="Não foi possível carregar a consolidação" />;
+  }
 
   if (isLoading) {
     return (

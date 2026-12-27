@@ -213,6 +213,7 @@ export function PaginationWithPageSize({
       <div className="flex items-center gap-2">
         <span className="text-sm text-muted-foreground">Itens por página:</span>
         <select
+          aria-label="Itens por página"
           value={pageSize}
           onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
           className="h-8 px-2 text-sm border border-border rounded-lg bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"

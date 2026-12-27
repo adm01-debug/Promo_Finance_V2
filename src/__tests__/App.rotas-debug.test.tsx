@@ -2,8 +2,8 @@
  * E-009 / N-004 — rotas de diagnóstico só existem em DEV.
  *
  * Em build de produção (`import.meta.env.DEV === false`) `/theme-diagnostics`
- * e `/design-system-debug` precisam cair no NotFound; `/status` segue pública
- * (expõe status por dependência, ASAAS/Bling inclusos; decisão pendente do dono).
+ * e `/design-system-debug` precisam cair no NotFound; `/status` existe, mas só para
+ * administrador (decisão D12; o comportamento sem sessão está em status-protegida.test.tsx).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { ReactNode } from 'react';
@@ -49,6 +49,19 @@ vi.mock('@/routes/layoutRoutes', async () => {
 vi.mock('@/pages/ThemeDiagnostics', () => ({ default: () => <p>pagina-theme-diagnostics</p> }));
 vi.mock('@/pages/design-system-debug', () => ({ default: () => <p>pagina-ds-debug</p> }));
 vi.mock('@/pages/StatusPage', () => ({ default: () => <p>pagina-status</p> }));
+vi.mock('@/components/auth/ProtectedRoute', () => ({
+  ProtectedRoute: ({
+    requiredRoles,
+    children,
+  }: {
+    requiredRoles?: string[];
+    children?: ReactNode;
+  }) => (
+    <div data-testid="rota-protegida" data-papeis={requiredRoles?.join(',')}>
+      {children}
+    </div>
+  ),
+}));
 vi.mock('@/pages/NotFound', () => ({ default: () => <p>pagina-not-found</p> }));
 
 async function renderEm(path: string, dev: boolean) {
@@ -80,9 +93,10 @@ describe('rotas de diagnóstico (E-009 / N-004)', () => {
     expect(await screen.findByText('pagina-theme-diagnostics')).toBeInTheDocument();
   });
 
-  it('/status segue pública em produção (página de status intencional)', async () => {
+  it('em produção, /status existe e exige administrador', async () => {
     await renderEm('/status', false);
     expect(await screen.findByText('pagina-status')).toBeInTheDocument();
+    expect(screen.getByTestId('rota-protegida')).toHaveAttribute('data-papeis', 'admin');
   });
 });
 

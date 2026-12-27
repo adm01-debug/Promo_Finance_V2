@@ -133,7 +133,7 @@ export function EventosHistorico() {
               />
             </div>
             <Select value={tipoFilter} onValueChange={setTipoFilter}>
-              <SelectTrigger className="w-full md:w-52">
+              <SelectTrigger aria-label="Tipo" className="w-full md:w-52">
                 <Filter className="h-4 w-4 mr-2" />
                 <SelectValue placeholder="Tipo" />
               </SelectTrigger>

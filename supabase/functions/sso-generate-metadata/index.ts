@@ -1,6 +1,7 @@
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
 const PROJECT_REF = 'bwwbeyolnnzppeuhgkcd';
 const ACS_URL = `https://${PROJECT_REF}.supabase.co/auth/v1/sso/saml/acs`;
@@ -16,12 +17,8 @@ Deno.serve(
 
     try {
       const raw = await req.json().catch(() => ({}));
-      const { z } = await import('https://deno.land/x/zod@v3.22.4/mod.ts');
       const { validatePayload } = await import('../_shared/validation.ts');
-      const Schema = z
-        .object({ tipo: z.enum(['oidc', 'saml']), nome: z.string().optional() })
-        .passthrough();
-      const parsed = validatePayload(Schema, raw, 'sso-generate-metadata');
+      const parsed = validatePayload(RequestSchema, raw, 'sso-generate-metadata');
       if (!parsed.success)
         return problem(req, 'VALIDATION_ERROR', 'Payload inválido', parsed.details);
       const { tipo, nome } = parsed.data;
@@ -64,7 +61,9 @@ Deno.serve(
         );
       }
 
-      return res({ error: 'tipo inválido' }, 400);
+      return problem(req, 'VALIDATION_ERROR', 'tipo inválido', [
+        { path: 'tipo', message: "Use 'oidc' ou 'saml'", code: 'invalid_enum_value' },
+      ]);
     } catch (e) {
       return res({ error: e instanceof Error ? e.message : 'Erro' }, 500);
     }

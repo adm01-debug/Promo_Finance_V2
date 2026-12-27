@@ -176,7 +176,7 @@ export function DataTable<T>({
                 <th
                   key={column.key}
                   className={cn(
-                    'px-6 h-14 text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em] whitespace-nowrap',
+                    'px-6 h-14 text-[10px] font-black text-muted-foreground/80 uppercase tracking-[0.2em] whitespace-nowrap',
                     column.align === 'center' && 'text-center',
                     column.align === 'right' && 'text-right',
                     column.align !== 'center' && column.align !== 'right' && 'text-left',
@@ -274,6 +274,7 @@ export function DataTable<T>({
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">Mostrando</span>
             <select
+              aria-label="Itens por página"
               value={pageSize}
               onChange={(e) => {
                 setPageSize(Number(e.target.value));

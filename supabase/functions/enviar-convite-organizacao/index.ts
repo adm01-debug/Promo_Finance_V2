@@ -7,9 +7,10 @@
 //  - Só permite envio se o solicitante for RESPONSAVEL ou ADMIN ativo da org.
 //  - O token do convite nunca é lido do corpo da requisição: é carregado
 //    do banco a partir do convite_id, evitando enumeração/forjamento.
+import { RequestSchema } from './schema.ts';
+
 // ============================================
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from '../_shared/zod.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -22,12 +23,6 @@ import { fetchComTimeout } from '../_shared/resilience.ts';
 // `TIMEOUT_CANAL_MS` de monitor-health; evita um lote inteiro travar num envio.
 const RESEND_TIMEOUT_MS = 10000;
 const log = createLogger('enviar-convite-organizacao');
-
-const BodySchema = z.object({
-  convite_id: z.string().uuid(),
-  origin: z.string().url().max(300).optional(),
-});
-
 const PAPEL_LABEL: Record<string, string> = {
   ADMIN: 'Administrador',
   MEMBRO: 'Membro',
@@ -81,7 +76,7 @@ Deno.serve(
         }
         const solicitanteId = userData.user.id;
 
-        const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+        const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
         if (!parsed.success) {
           return problem(req, 'VALIDATION_ERROR', 'Dados inválidos.', parsed.error);
         }

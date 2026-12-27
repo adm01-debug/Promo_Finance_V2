@@ -314,7 +314,12 @@ export function ComprovanteOCR({ onDadosExtraidos, onVincularPagamento }: Compro
                     )}
                   </div>
 
-                  <Button variant="ghost" size="sm" onClick={() => removeComprovante(comp.id)}>
+                  <Button
+                    aria-label="Remover comprovante"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => removeComprovante(comp.id)}
+                  >
                     <X className="h-4 w-4" />
                   </Button>
                 </div>

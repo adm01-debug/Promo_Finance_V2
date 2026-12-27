@@ -295,6 +295,7 @@ export function WhatsAppProativoPanel() {
                       {editingIdx === idx ? (
                         <div className="space-y-2">
                           <Textarea
+                            aria-label="Mensagem"
                             value={editText}
                             onChange={(e) => setEditText(e.target.value)}
                             className="text-sm min-h-[80px]"

@@ -325,7 +325,7 @@ export function ElisaoFiscalTab({ empresaId }: ElisaoTabProps) {
                 <h4 className="font-medium text-muted-foreground">
                   Nenhuma tarefa de recuperação ativa
                 </h4>
-                <p className="text-xs text-muted-foreground/60 max-w-xs mx-auto mt-1">
+                <p className="text-xs text-muted-foreground/80 max-w-xs mx-auto mt-1">
                   Gere acionáveis a partir das oportunidades identificadas na auditoria.
                 </p>
               </div>

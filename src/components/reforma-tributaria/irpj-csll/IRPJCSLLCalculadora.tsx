@@ -57,7 +57,7 @@ export function IRPJCSLLCalculadora({
             value={formCalculo.apuracaoId}
             onValueChange={(v) => setFormCalculo((p) => ({ ...p, apuracaoId: v }))}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="Selecione a Apuração">
               <SelectValue placeholder="Selecione..." />
             </SelectTrigger>
             <SelectContent>
@@ -93,6 +93,7 @@ export function IRPJCSLLCalculadora({
               <div>
                 <Label className="text-xs">Permanentes</Label>
                 <Input
+                  aria-label="Permanentes"
                   type="number"
                   value={formCalculo.adicoesPermanentes}
                   onChange={(e) =>
@@ -103,6 +104,7 @@ export function IRPJCSLLCalculadora({
               <div>
                 <Label className="text-xs">Temporárias</Label>
                 <Input
+                  aria-label="Temporárias"
                   type="number"
                   value={formCalculo.adicoesTemporarias}
                   onChange={(e) =>
@@ -119,6 +121,7 @@ export function IRPJCSLLCalculadora({
               <div>
                 <Label className="text-xs">Permanentes</Label>
                 <Input
+                  aria-label="Permanentes"
                   type="number"
                   value={formCalculo.exclusoesPermanentes}
                   onChange={(e) =>
@@ -129,6 +132,7 @@ export function IRPJCSLLCalculadora({
               <div>
                 <Label className="text-xs">Temporárias</Label>
                 <Input
+                  aria-label="Temporárias"
                   type="number"
                   value={formCalculo.exclusoesTemporarias}
                   onChange={(e) =>

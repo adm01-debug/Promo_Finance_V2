@@ -40,7 +40,7 @@ export function TelemetriaFilters({
   return (
     <div className="flex items-center gap-3 flex-wrap">
       <Select value={severityFilter} onValueChange={(v) => onSeverityChange(v as SeverityFilter)}>
-        <SelectTrigger className="w-44">
+        <SelectTrigger aria-label="Severidade" className="w-44">
           <SelectValue placeholder="Severidade" />
         </SelectTrigger>
         <SelectContent>
@@ -51,7 +51,7 @@ export function TelemetriaFilters({
         </SelectContent>
       </Select>
       <Select value={timeFilter} onValueChange={(v) => onTimeChange(v as TimeFilter)}>
-        <SelectTrigger className="w-44">
+        <SelectTrigger aria-label="Período" className="w-44">
           <SelectValue placeholder="Período" />
         </SelectTrigger>
         <SelectContent>

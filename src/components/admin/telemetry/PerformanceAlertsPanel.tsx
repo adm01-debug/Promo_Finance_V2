@@ -302,7 +302,7 @@ export function PerformanceAlertsPanel() {
                       ) : null}
                       {r.query_snippet ? (
                         <div
-                          className="truncate text-muted-foreground/70 text-[10px] font-mono"
+                          className="truncate text-muted-foreground/80 text-[10px] font-mono"
                           title={r.query_snippet}
                         >
                           {r.query_snippet}

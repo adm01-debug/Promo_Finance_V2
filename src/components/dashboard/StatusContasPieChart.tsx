@@ -80,9 +80,9 @@ export function StatusContasPieChart({ statusContasPagar }: StatusContasPieChart
             <div className="h-12 w-12 rounded-[1rem] bg-warning/10 flex items-center justify-center shrink-0 shadow-2xl shadow-warning/10">
               <PieChartIcon className="h-4 w-4 text-warning" />
             </div>
-            Payable Liquidity Matrix
+            Situação das contas a pagar
           </CardTitle>
-          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
             Distribuição Neural de Status
           </CardDescription>
         </CardHeader>

@@ -53,7 +53,7 @@ export default function PortalClientePublico() {
 
   useEffect(() => {
     if (!token) {
-      setEstado({ carregando: false, erro: 'Link sem c?digo de acesso' });
+      setEstado({ carregando: false, erro: 'Link sem código de acesso' });
       return;
     }
     let ativo = true;
@@ -63,13 +63,13 @@ export default function PortalClientePublico() {
       });
       if (!ativo) return;
       if (error) {
-        setEstado({ carregando: false, erro: 'N?o foi poss?vel abrir o portal agora' });
+        setEstado({ carregando: false, erro: 'Não foi possível abrir o portal agora' });
         return;
       }
       if (!data?.success) {
         setEstado({
           carregando: false,
-          erro: data?.message || data?.error || 'Link inv?lido ou expirado',
+          erro: data?.message || data?.error || 'Link inválido ou expirado',
         });
         return;
       }
@@ -113,7 +113,7 @@ export default function PortalClientePublico() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Pe?a um link novo ao financeiro da empresa. Links vencem e podem ser desativados.
+              Peça um link novo ao financeiro da empresa. Links vencem e podem ser desativados.
             </p>
           </CardContent>
         </Card>
@@ -168,7 +168,7 @@ export default function PortalClientePublico() {
               <Wallet className="h-4 w-4" /> Faturas em aberto
             </CardTitle>
             <CardDescription>
-              Pagamento direto pelo boleto ou PIX. Em caso de d?vida, fale com o financeiro.
+              Pagamento direto pelo boleto ou PIX. Em caso de dúvida, fale com o financeiro.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -232,7 +232,7 @@ export default function PortalClientePublico() {
         </Card>
 
         <p className="text-xs text-muted-foreground text-center">
-          Este link ? pessoal e d? acesso somente ?s suas faturas. N?o compartilhe.
+          Este link é pessoal e dá acesso somente às suas faturas. Não compartilhe.
         </p>
       </div>
     </div>

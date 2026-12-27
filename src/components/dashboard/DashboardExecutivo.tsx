@@ -1,7 +1,7 @@
 import { useState, ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart3, ShieldCheck, ShieldAlert, FileText, Download } from 'lucide-react';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { useDashboardConfig, DashboardWidget } from '@/hooks/useDashboardConfig';
@@ -33,6 +33,7 @@ import { containerVariants, itemVariants } from './DashboardExecutivo.helpers';
 import { SectionDivider } from './SectionDivider';
 import { DashboardExecutivoConteudo } from './DashboardExecutivoConteudo';
 import { exportarResumoDashboard } from './dashboard-executivo-export';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 // FE-01: sm e md apontavam para a MESMA classe (`2xl:col-span-1`), então
 // "Pequeno" e "Médio" no dialog de configuração davam exatamente o mesmo
@@ -65,7 +66,7 @@ export const DashboardExecutivo = () => {
   // mesmo com uma empresa selecionada no filtro.
   const empresaDuplicidades = normalizeFilterSentinel(empresaFilter) ?? currentEmpresaId ?? null;
 
-  const { data: duplicateStats } = useQuery({
+  const duplicidadesQuery = useQuery({
     queryKey: ['bloqueios-duplicidade-stats', empresaDuplicidades],
     queryFn: async () => {
       let query = supabase
@@ -86,6 +87,17 @@ export const DashboardExecutivo = () => {
       };
     },
   });
+
+  const { data: duplicateStats } = duplicidadesQuery;
+
+  if (metrics.consultasPrincipais.some((q) => q.error)) {
+    return (
+      <QueryErrorState
+        queries={metrics.consultasPrincipais}
+        title="Não foi possível carregar o painel"
+      />
+    );
+  }
 
   if (metrics.isLoading) {
     return <DashboardSkeleton />;
@@ -142,7 +154,7 @@ export const DashboardExecutivo = () => {
                 )
                 .map((c) => ({
                   valor: (c.valor ?? 0) - (c.valor_recebido || 0),
-                  dataVencimento: new Date(c.data_vencimento ?? ''),
+                  dataVencimento: parseDateOnly(c.data_vencimento ?? ''),
                   entidade: c.cliente_nome ?? '',
                 }))}
               despesasPrevistas={metrics.contasPagarFiltradas
@@ -152,7 +164,7 @@ export const DashboardExecutivo = () => {
                 )
                 .map((c) => ({
                   valor: (c.valor ?? 0) - (c.valor_pago || 0),
-                  dataVencimento: new Date(c.data_vencimento ?? ''),
+                  dataVencimento: parseDateOnly(c.data_vencimento ?? ''),
                   entidade: c.fornecedor_nome ?? '',
                 }))}
               historicoInadimplencia={metrics.vencidasReceber
@@ -160,7 +172,7 @@ export const DashboardExecutivo = () => {
                 .map((c) => ({
                   clienteId: c.cliente_id || 'unknown',
                   diasAtraso: Math.floor(
-                    (new Date().getTime() - new Date(c.data_vencimento ?? '').getTime()) /
+                    (new Date().getTime() - parseDateOnly(c.data_vencimento ?? '').getTime()) /
                       (1000 * 60 * 60 * 24)
                   ),
                 }))}
@@ -213,6 +225,11 @@ export const DashboardExecutivo = () => {
           centroCustoFilter={centroCustoFilter}
           setCentroCustoFilter={setCentroCustoFilter}
           onOpenConfig={() => setConfigDialogOpen(true)}
+        />
+
+        <QueryErrorState
+          queries={[...metrics.consultasSecundarias, duplicidadesQuery]}
+          title="Alguns indicadores do painel não carregaram"
         />
 
         {/* Hero KPIs Section */}

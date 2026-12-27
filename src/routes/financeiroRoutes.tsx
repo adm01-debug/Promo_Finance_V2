@@ -21,7 +21,9 @@ import {
   PortalTokensPage,
   ScoringClientesPage,
   AnaliseCreditoPage,
+  DevolucoesSinalPage,
   Compras,
+  Tarefas,
 } from './financeiroPages';
 
 export function financeiroRoutes() {
@@ -32,6 +34,14 @@ export function financeiroRoutes() {
         element={
           <ProtectedRoute>
             <ContasPagar />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tarefas"
+        element={
+          <ProtectedRoute>
+            <Tarefas />
           </ProtectedRoute>
         }
       />
@@ -176,6 +186,14 @@ export function financeiroRoutes() {
         element={
           <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
             <AnaliseCreditoPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/devolucoes-sinal"
+        element={
+          <ProtectedRoute requiredRoles={['admin', 'financeiro']}>
+            <DevolucoesSinalPage />
           </ProtectedRoute>
         }
       />

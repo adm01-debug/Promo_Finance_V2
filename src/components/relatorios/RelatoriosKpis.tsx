@@ -142,7 +142,7 @@ export function RelatoriosKpiCards({
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                     {card.label}
                   </p>
                   {card.loading ? (

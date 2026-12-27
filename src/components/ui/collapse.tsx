@@ -293,6 +293,7 @@ export function ExpandableCard({
           <div className="flex items-center gap-2">
             {actions}
             <button
+              aria-label="Expandir ou recolher"
               onClick={() => setIsExpanded(!isExpanded)}
               className="p-1 rounded-lg hover:bg-muted transition-colors"
             >

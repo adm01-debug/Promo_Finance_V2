@@ -2,19 +2,19 @@ import { corsHeaders, corsHeadersPara } from './cors.ts';
 import { normalizeValidationFields, type ContractFieldError } from './contract-response.ts';
 
 /**
- * M?dulo ?nico de erro HTTP das Edge Functions (E-154).
+ * Módulo único de erro HTTP das Edge Functions (E-154).
  *
- * Por que existe: o reposit?rio tinha ~8 formatos de erro diferentes
- * (`{code,message,fields}` ? m?o, `{error,details,timestamp}` do
+ * Por que existe: o repositório tinha ~8 formatos de erro diferentes
+ * (`{code,message,fields}` à mão, `{error,details,timestamp}` do
  * `createErrorResponse`, `JSON.stringify({ error })` cru, `{success:false}`,
- * `{ok:false}`...). Quem consome a API ? o app, o n8n, o painel de suporte ?
- * n?o conseguia tratar erro de forma uniforme porque o campo que carrega a
- * mensagem mudava de fun??o para fun??o.
+ * `{ok:false}`...). Quem consome a API — o app, o n8n, o painel de suporte —
+ * não conseguia tratar erro de forma uniforme porque o campo que carrega a
+ * mensagem mudava de função para função.
  *
- * Contrato: toda resposta de erro ?
+ * Contrato: toda resposta de erro é
  * `{ code, message, fields?: [{path,message,code}], request_id }`
- * com CORS aplicado, onde `code` ? um dos c?digos de `CodigoErro`. O
- * `request_id` ecoa o `x-request-id` da requisi??o quando presente, para
+ * com CORS aplicado, onde `code` é um dos códigos de `CodigoErro`. O
+ * `request_id` ecoa o `x-request-id` da requisição quando presente, para
  * correlacionar o erro na tela com a linha em `edge_function_logs`.
  */
 
@@ -44,11 +44,11 @@ export interface CorpoErro {
 }
 
 /**
- * Resposta de erro can?nica.
+ * Resposta de erro canônica.
  *
- * `code` tamb?m define o status HTTP (`CODIGOS_ERRO`) ? o call site n?o
- * repete o n?mero e n?o tem como divergir dele. Se o status vier expl?cito
- * e diferente do mapa, prevalece o do mapa: a sem?ntica ? do c?digo, n?o de
+ * `code` também define o status HTTP (`CODIGOS_ERRO`) — o call site não
+ * repete o número e não tem como divergir dele. Se o status vier explícito
+ * e diferente do mapa, prevalece o do mapa: a semântica é do código, não de
  * quem chama.
  */
 export function problem(
@@ -65,7 +65,10 @@ export function problem(
 
   const corpo: CorpoErro = { code, message };
   const fieldsNormalizados = normalizeValidationFields(fields);
-  if (fieldsNormalizados.length > 0) corpo.fields = fieldsNormalizados;
+  // 422 sempre traz a lista (vazia se não houver campo): quem consome não testa presença.
+  if (fieldsNormalizados.length > 0 || CODIGOS_ERRO[code] === 422) {
+    corpo.fields = fieldsNormalizados;
+  }
   if (requestId) corpo.request_id = requestId;
   if (extra) Object.assign(corpo, extra);
 
@@ -85,9 +88,9 @@ function logErroInterno(detalhe: unknown) {
   }
 }
 
-/** A??car para os casos mais frequentes. */
+/** Açúcar para os casos mais frequentes. */
 export const erros = {
-  validacao: (req: Request | undefined, fields: unknown, message = 'Payload inv?lido') =>
+  validacao: (req: Request | undefined, fields: unknown, message = 'Payload inválido') =>
     problem(req, 'VALIDATION_ERROR', message, fields),
   jsonInvalido: (
     req: Request | undefined,
@@ -103,19 +106,19 @@ export const erros = {
       undefined,
       headers
     ),
-  naoAutorizado: (req: Request | undefined, message = 'N?o autenticado') =>
+  naoAutorizado: (req: Request | undefined, message = 'Não autenticado') =>
     problem(req, 'UNAUTHORIZED', message),
   proibido: (req: Request | undefined, message = 'Acesso negado') =>
     problem(req, 'FORBIDDEN', message),
-  naoEncontrado: (req: Request | undefined, message = 'Recurso n?o encontrado') =>
+  naoEncontrado: (req: Request | undefined, message = 'Recurso não encontrado') =>
     problem(req, 'NOT_FOUND', message),
   metodoNaoPermitido: (req: Request | undefined, permitidos: string) =>
-    problem(req, 'METHOD_NOT_ALLOWED', `M?todo n?o permitido. Use ${permitidos}.`),
+    problem(req, 'METHOD_NOT_ALLOWED', `Método não permitido. Use ${permitidos}.`),
   rateLimitado: (req: Request | undefined, retryAfter?: number) =>
     problem(
       req,
       'RATE_LIMITED',
-      'Muitas requisi??es. Tente novamente em instantes.',
+      'Muitas requisições. Tente novamente em instantes.',
       undefined,
       retryAfter ? { retry_after: retryAfter } : undefined
     ),
@@ -134,5 +137,5 @@ export const erros = {
     return problem(req, 'UPSTREAM_ERROR', 'Falha no serviço de origem');
   },
   segredoAusente: (req: Request | undefined, nome: string) =>
-    problem(req, 'SECRET_MISSING', `Segredo ${nome} n?o configurado`),
+    problem(req, 'SECRET_MISSING', `Segredo ${nome} não configurado`),
 } as const;

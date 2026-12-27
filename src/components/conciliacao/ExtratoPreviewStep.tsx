@@ -347,7 +347,7 @@ function TransacaoPreviewItem({
           </p>
           {transacao.numeroReferencia && (
             <>
-              <span className="text-muted-foreground/30">•</span>
+              <span className="text-muted-foreground/80">•</span>
               <p className="text-[10px] font-medium text-muted-foreground truncate max-w-[100px]">
                 REF: {transacao.numeroReferencia}
               </p>

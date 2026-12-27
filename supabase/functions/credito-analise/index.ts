@@ -6,6 +6,8 @@
 //   decidir           -> aprovado/reprovado + limite/parcelas/parecer; devolve a
 //                        decisão ao Promo Champions (receive-credit-decision) e,
 //                        se aprovado e o cliente existe no Finance, grava o limite.
+//   alterar_modo_fiscal -> muda o modo fiscal de pedido já aprovado (só o
+//                        Financeiro, com motivo) e avisa o Champions.
 //   reenviar_callback -> reenvia ao Champions uma decisão já tomada cujo aviso
 //                        falhou (mesma correlation_key; o Champions deduplica).
 //
@@ -19,19 +21,25 @@ import { clientDeServico, exigirPapel } from '../_shared/auth-guard.ts';
 import { createErrorResponse, parseJsonBody, validatePayload } from '../_shared/validation.ts';
 import { CreditoAnaliseSchema } from '../_shared/credito/schemas.ts';
 import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
+import { erros } from '../_shared/http-errors.ts';
 import {
   avaliarAlertas,
   bloqueioParaAprovarComLimite,
+  comDeclaracao,
+  conflitoComVendedor,
   destinoDoLimiteVinculo,
   escolherCadastroDoCnpj,
   filtroCnpjCliente,
   normalizarCnpj,
+  pendenciaDaDecisao,
+  valorDoSinal,
   vinculoDesatualizado,
 } from '../_shared/credito/regras.ts';
 
 const DEFAULT_CALLBACK_URL =
   'https://usyxfpqlsspldubptrdl.supabase.co/functions/v1/receive-credit-decision';
 const PAPEIS = ['admin', 'financeiro'] as const;
+const CAMPOS_RESPOSTA = '*, historico:analises_credito_historico(*)';
 const STATUS_ABERTOS = ['pendente', 'em_analise'];
 // Aviso 'pendente' mais velho que isso = execução interrompida antes do envio.
 const CALLBACK_EM_CURSO_MS = 2 * 60_000;
@@ -67,6 +75,7 @@ interface Analise {
   cliente_id: string | null;
   empresa_id: string | null;
   valor_pedido: number | null;
+  vendedor_email: string | null;
   dados_cnpja: unknown;
   dados_escavador: unknown;
   dados_consulta_financeira: unknown;
@@ -77,10 +86,17 @@ interface Analise {
   decidido_por: string | null;
   decidido_em: string | null;
   callback_status: string;
+  cliente_novo: boolean;
+  sinal_percentual: number | null;
+  modo_fiscal: string | null;
+  modo_fiscal_alinhado: boolean;
+  modo_fiscal_versao: number;
+  modo_fiscal_callback_status: string;
+  motivo_recusa: string | null;
 }
 
 const CAMPOS_ANALISE =
-  'id, referencia_externa, status, cnpj, cliente_id, empresa_id, valor_pedido, dados_cnpja, dados_escavador, dados_consulta_financeira, limite_aprovado, limite_aplicado_em, parcelas_max, parecer, decidido_por, decidido_em, callback_status';
+  'id, referencia_externa, status, cnpj, cliente_id, empresa_id, valor_pedido, vendedor_email, dados_cnpja, dados_escavador, dados_consulta_financeira, limite_aprovado, limite_aplicado_em, parcelas_max, parecer, decidido_por, decidido_em, callback_status, cliente_novo, sinal_percentual, modo_fiscal, modo_fiscal_alinhado, modo_fiscal_versao, modo_fiscal_callback_status, motivo_recusa';
 
 /** IDs das empresas ativas do usuário (mesma regra da policy da tabela). */
 async function empresasAcessiveis(
@@ -96,13 +112,66 @@ async function empresasAcessiveis(
   return (data ?? []).map((linha) => (linha as { empresa_id: string }).empresa_id);
 }
 
-async function notificarChampions(
+/** E-mails de quem decide: o da conta e o do cadastro de acesso vindo do DP. */
+async function emailsDeQuemDecide(
+  admin: ReturnType<typeof clientDeServico>,
+  usuario: { userId: string; email: string | null }
+): Promise<Array<string | null>> {
+  const { data, error } = await admin
+    .from('acesso_usuario')
+    .select('email')
+    .or(`auth_user_id.eq.${usuario.userId},user_id.eq.${usuario.userId}`);
+  // Sem conseguir conferir, não decide: falha aqui não pode virar "não é o vendedor".
+  if (error) throw error;
+  return [usuario.email, ...(data ?? []).map((l) => (l as { email: string | null }).email)];
+}
+
+function avisarDecisao(
   analise: Analise,
   decisao: 'aprovado' | 'reprovado',
   limite: number | null,
   parcelas: number | null,
   parecer: string | null,
   decididoEm: string
+): Promise<{ ok: boolean; erro?: string }> {
+  return notificarChampions('credito.decidido', analise.id, {
+    pedido_id: analise.referencia_externa,
+    analise_id: analise.id,
+    decisao,
+    limite_aprovado: limite,
+    parcelas_max: parcelas,
+    parecer,
+    decidido_em: decididoEm,
+    sinal_percentual: analise.sinal_percentual,
+    sinal_valor: valorDoSinal(analise.valor_pedido, analise.sinal_percentual),
+    modo_fiscal: analise.modo_fiscal,
+    modo_fiscal_versao: analise.modo_fiscal_versao,
+    motivo_recusa: analise.motivo_recusa,
+  });
+}
+
+/** Mudança depois de aprovado: chave própria por versão, para não cair no dedupe da decisão. */
+function avisarModoFiscal(
+  analise: Analise,
+  motivo: string | null
+): Promise<{ ok: boolean; erro?: string }> {
+  return notificarChampions(
+    'pedido.modo_fiscal_alterado',
+    `${analise.id}:modo_fiscal:${analise.modo_fiscal_versao}`,
+    {
+      pedido_id: analise.referencia_externa,
+      analise_id: analise.id,
+      modo_fiscal: analise.modo_fiscal,
+      modo_fiscal_versao: analise.modo_fiscal_versao,
+      motivo,
+    }
+  );
+}
+
+async function notificarChampions(
+  evento: string,
+  correlationKey: string,
+  payload: Record<string, unknown>
 ): Promise<{ ok: boolean; erro?: string }> {
   const secret = Deno.env.get('CHAMPIONS_CREDITO_CALLBACK_SECRET');
   if (!secret) {
@@ -114,17 +183,9 @@ async function notificarChampions(
   const url = Deno.env.get('CHAMPIONS_CREDITO_CALLBACK_URL') || DEFAULT_CALLBACK_URL;
 
   const body = JSON.stringify({
-    event: 'credito.decidido',
-    correlation_key: analise.id,
-    payload: {
-      pedido_id: analise.referencia_externa,
-      analise_id: analise.id,
-      decisao,
-      limite_aprovado: limite,
-      parcelas_max: parcelas,
-      parecer,
-      decidido_em: decididoEm,
-    },
+    event: evento,
+    correlation_key: correlationKey,
+    payload,
   });
 
   const controller = new AbortController();
@@ -135,8 +196,8 @@ async function notificarChampions(
       headers: {
         'Content-Type': 'application/json',
         'x-webhook-signature': await assinar(secret, body),
-        'x-webhook-event': 'credito.decidido',
-        'x-correlation-key': analise.id,
+        'x-webhook-event': evento,
+        'x-correlation-key': correlationKey,
       },
       body,
       signal: controller.signal,
@@ -202,17 +263,38 @@ Deno.serve(
       // Entrega já confirmada não volta para "falhou" por um reenvio que falhou
       // depois: o Champions já recebeu esta decisão.
       const { data, error } = await (callback.ok ? alvo : alvo.neq('callback_status', 'enviado'))
-        .select('*')
+        .select(CAMPOS_RESPOSTA)
         .maybeSingle();
       if (error) throw error;
       if (data) return data;
       const { data: atual, error: erroAtual } = await admin
         .from('analises_credito')
-        .select('*')
+        .select(CAMPOS_RESPOSTA)
         .eq('id', analiseId)
         .single();
       if (erroAtual) throw erroAtual;
       return atual;
+    };
+
+    const registrarCallbackModoFiscal = async (
+      alvo: Analise,
+      callback: { ok: boolean; erro?: string }
+    ) => {
+      const { data, error } = await admin
+        .from('analises_credito')
+        .update({
+          modo_fiscal_callback_status: callback.ok ? 'enviado' : 'falhou',
+          modo_fiscal_callback_erro: callback.ok
+            ? null
+            : (callback.erro ?? 'erro desconhecido').slice(0, 1000),
+        })
+        .eq('id', alvo.id)
+        // Outra mudança pode ter entrado enquanto este aviso saía.
+        .eq('modo_fiscal_versao', alvo.modo_fiscal_versao)
+        .select(CAMPOS_RESPOSTA)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
     };
 
     /**
@@ -294,7 +376,7 @@ Deno.serve(
         const empresas = await empresasAcessiveis(admin, guard.dados.userId);
         let query = admin
           .from('analises_credito')
-          .select('*', { count: 'exact' })
+          .select(CAMPOS_RESPOSTA, { count: 'exact' })
           .order('created_at', { ascending: false })
           .limit(input.limite ?? 100);
         // Escopo por empresa: linhas sem empresa (1ª venda de um cliente que o
@@ -340,7 +422,11 @@ Deno.serve(
         if (!decidida) {
           return responder(req, 409, { error: 'Análise ainda sem decisão' });
         }
-        if (analise.callback_status === 'enviado') {
+        const decisaoEntregue = analise.callback_status === 'enviado';
+        const modoFiscalPendente = ['pendente', 'falhou'].includes(
+          analise.modo_fiscal_callback_status
+        );
+        if (decisaoEntregue && !modoFiscalPendente) {
           return responder(req, 409, {
             error: 'Champions já recebeu esta decisão',
           });
@@ -375,15 +461,33 @@ Deno.serve(
             });
           }
         }
-        const callback = await notificarChampions(
-          analise,
-          analise.status as 'aprovado' | 'reprovado',
-          analise.limite_aprovado,
-          analise.parcelas_max,
-          analise.parecer,
-          analise.decidido_em ?? new Date().toISOString()
-        );
-        const final = await registrarCallback(analise.id, callback);
+        let callback: { ok: boolean; erro?: string } = { ok: true };
+        let final: unknown = null;
+        if (!decisaoEntregue) {
+          callback = await avisarDecisao(
+            analise,
+            analise.status as 'aprovado' | 'reprovado',
+            analise.limite_aprovado,
+            analise.parcelas_max,
+            analise.parecer,
+            analise.decidido_em ?? new Date().toISOString()
+          );
+          final = await registrarCallback(analise.id, callback);
+        }
+        // A mudança de modo fiscal só faz sentido depois de o Champions ter a decisão.
+        if (callback.ok && modoFiscalPendente) {
+          const { data: ultima, error: erroMotivo } = await admin
+            .from('analises_credito_historico')
+            .select('motivo')
+            .eq('analise_id', analise.id)
+            .eq('acao', 'modo_fiscal_alterado')
+            .order('criado_em', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (erroMotivo) throw erroMotivo;
+          callback = await avisarModoFiscal(analise, ultima?.motivo ?? null);
+          final = (await registrarCallbackModoFiscal(analise, callback)) ?? final;
+        }
         logger.info('callback_reenviado', {
           duration_ms: Date.now() - t0,
           status_code: 200,
@@ -422,7 +526,11 @@ Deno.serve(
         const cnpjInformado = input.cnpj !== undefined;
         const novoCnpj = cnpjInformado && input.cnpj ? normalizarCnpj(input.cnpj) : null;
         if (input.cnpj && !novoCnpj) {
-          return responder(req, 400, { error: 'CNPJ inválido (14 dígitos)' });
+          return erros.validacao(
+            req,
+            [{ path: 'cnpj', message: 'CNPJ inválido (14 dígitos)', code: 'custom' }],
+            'CNPJ inválido (14 dígitos)'
+          );
         }
         // Campo esvaziado: o analista apagou o documento — a ficha da Receita
         // vai junto, em vez de voltar preenchida pelo CNPJ antigo.
@@ -533,7 +641,7 @@ Deno.serve(
           .update(patch)
           .eq('id', analise.id)
           .in('status', STATUS_ABERTOS)
-          .select('*')
+          .select(CAMPOS_RESPOSTA)
           .maybeSingle();
         if (updError) throw updError;
         if (!atualizada) {
@@ -544,14 +652,72 @@ Deno.serve(
         return responder(req, 200, { analise: atualizada });
       }
 
+      // Quem vendeu não decide o próprio crédito, nem muda o modo fiscal dele.
+      if (input.action === 'decidir' || input.action === 'alterar_modo_fiscal') {
+        const conflito = conflitoComVendedor({
+          emailVendedor: analise.vendedor_email,
+          emailsDeQuemDecide: await emailsDeQuemDecide(admin, guard.dados),
+          declarouNaoVender: input.declaro_nao_ser_vendedor,
+        });
+        if (conflito) {
+          logger.warn('decisao_recusada_vendedor', {
+            context: { analise_id: analise.id, motivo: conflito },
+          });
+          return responder(req, conflito === 'vendedor_nao_decide' ? 403 : 409, {
+            error: conflito,
+          });
+        }
+      }
+
+      if (input.action === 'alterar_modo_fiscal') {
+        const { data: alterada, error: erroAlterar } = await admin.rpc(
+          'alterar_modo_fiscal_pedido',
+          {
+            p_analise_id: analise.id,
+            p_modo_fiscal: input.modo_fiscal,
+            p_motivo: comDeclaracao(input.motivo, input.declaro_nao_ser_vendedor === true),
+            p_usuario_id: guard.dados.userId,
+          }
+        );
+        if (erroAlterar) {
+          if (['analise_nao_aprovada', 'modo_fiscal_sem_mudanca'].includes(erroAlterar.message)) {
+            return responder(req, 409, { error: erroAlterar.message });
+          }
+          throw erroAlterar;
+        }
+        const nova = alterada as unknown as Analise;
+        const callback = await avisarModoFiscal(nova, input.motivo);
+        const final = await registrarCallbackModoFiscal(nova, callback);
+        logger.info('modo_fiscal_alterado', {
+          duration_ms: Date.now() - t0,
+          status_code: 200,
+          context: { analise_id: analise.id, callback_ok: callback.ok },
+        });
+        await logger.flush();
+        return responder(req, 200, { analise: final, callback: callbackParaResposta(callback) });
+      }
+
       // decidir
       if (decidida) {
         return responder(req, 409, { error: 'Análise já decidida' });
       }
       const limite = input.decisao === 'aprovado' ? (input.limite_aprovado ?? null) : null;
       const parcelas = input.decisao === 'aprovado' ? (input.parcelas_max ?? null) : null;
-      const parecer = input.parecer ?? null;
       const decididoEm = new Date().toISOString();
+      const aprovando = input.decisao === 'aprovado';
+
+      // A declaração não vale como explicação da recusa: a pendência olha só o que foi escrito.
+      const parecer = comDeclaracao(input.parecer ?? null, input.declaro_nao_ser_vendedor === true);
+      const pendencia = pendenciaDaDecisao({
+        decisao: input.decisao,
+        clienteNovo: analise.cliente_novo,
+        sinalPercentual: input.sinal_percentual,
+        modoFiscal: input.modo_fiscal,
+        modoFiscalAlinhado: input.modo_fiscal_alinhado,
+        motivoRecusa: input.motivo_recusa,
+        parecer: input.parecer,
+      });
+      if (pendencia) return responder(req, 409, { error: pendencia });
 
       // Aprovar com limite exige um destino para gravá-lo. Sem CNPJ na análise só
       // sobra o cadastro vinculado por e-mail — e se ele já tem CNPJ não há como
@@ -586,12 +752,16 @@ Deno.serve(
           limite_aprovado: limite,
           parcelas_max: parcelas,
           parecer,
+          sinal_percentual: aprovando ? (input.sinal_percentual ?? null) : null,
+          modo_fiscal: aprovando ? (input.modo_fiscal ?? null) : null,
+          modo_fiscal_alinhado: aprovando && input.modo_fiscal_alinhado === true,
+          motivo_recusa: aprovando ? null : (input.motivo_recusa ?? null),
           decidido_por: guard.dados.userId,
           decidido_em: decididoEm,
         })
         .eq('id', analise.id)
         .in('status', STATUS_ABERTOS)
-        .select('id')
+        .select(CAMPOS_ANALISE)
         .maybeSingle();
       if (decError) throw decError;
       if (!decidido) {
@@ -618,6 +788,10 @@ Deno.serve(
               limite_aprovado: analise.limite_aprovado,
               parcelas_max: analise.parcelas_max,
               parecer: analise.parecer,
+              sinal_percentual: analise.sinal_percentual,
+              modo_fiscal: analise.modo_fiscal,
+              modo_fiscal_alinhado: analise.modo_fiscal_alinhado,
+              motivo_recusa: analise.motivo_recusa,
               decidido_por: analise.decidido_por ?? null,
               decidido_em: analise.decidido_em ?? null,
             })
@@ -646,8 +820,8 @@ Deno.serve(
         }
       }
 
-      const callback = await notificarChampions(
-        analise,
+      const callback = await avisarDecisao(
+        decidido as unknown as Analise,
         input.decisao,
         limite,
         parcelas,

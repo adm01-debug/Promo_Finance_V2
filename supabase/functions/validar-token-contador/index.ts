@@ -56,9 +56,6 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     const _v = await validateContract(_TokenSchema, _raw, req);
     if (!_v.success) return _v.response;
     const { token } = _v.data;
-    if (!token || typeof token !== 'string') {
-      return res({ error: 'Token ausente' }, 400);
-    }
 
     // Com a chave dedicada provisionada, SÓ ela valida — manter as
     // legadas na lista manteria um token forjado com chave comprometida
@@ -86,7 +83,10 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
 
     const rawToken = String(payload.sub ?? '');
     const empresaId = String(payload.empresa_id ?? '');
-    if (!rawToken || !empresaId) return problem(req, 'VALIDATION_ERROR', 'Token malformado');
+    if (!rawToken || !empresaId)
+      return problem(req, 'VALIDATION_ERROR', 'Token malformado', [
+        { path: 'token', message: 'Token malformado', code: 'custom' },
+      ]);
 
     const tokenHash = await sha256Hex(rawToken);
     const admin = deps.supabase();

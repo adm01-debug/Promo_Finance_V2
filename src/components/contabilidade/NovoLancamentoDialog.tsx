@@ -114,6 +114,7 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
               <div className="relative">
                 <CalendarIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-primary opacity-40" />
                 <Input
+                  aria-label="Data do Fato Contábil"
                   type="date"
                   value={data}
                   onChange={(e) => setData(e.target.value)}
@@ -126,6 +127,7 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                 Histórico Narrativo
               </Label>
               <Input
+                aria-label="Histórico Narrativo"
                 value={historico}
                 onChange={(e) => setHistorico(e.target.value)}
                 placeholder="Ex: Recebimento duplicata nº 552..."
@@ -168,7 +170,10 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                         setPartidas(partidas.map((x, j) => (j === i ? { ...x, conta_id: v } : x)))
                       }
                     >
-                      <SelectTrigger className="h-14 rounded-2xl border-line bg-card/5 font-bold transition-all focus:ring-primary/20">
+                      <SelectTrigger
+                        aria-label="Conta Analítica"
+                        className="h-14 rounded-2xl border-line bg-card/5 font-bold transition-all focus:ring-primary/20"
+                      >
                         <SelectValue placeholder="Conta Analítica" />
                       </SelectTrigger>
                       <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
@@ -188,7 +193,10 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                         )
                       }
                     >
-                      <SelectTrigger className="h-14 rounded-2xl border-line bg-card/5 font-bold transition-all focus:ring-primary/20">
+                      <SelectTrigger
+                        aria-label="Débito ou crédito"
+                        className="h-14 rounded-2xl border-line bg-card/5 font-bold transition-all focus:ring-primary/20"
+                      >
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
@@ -211,6 +219,7 @@ export function NovoLancamentoDialog({ empresaId, planoContas }: Props) {
                         R$
                       </span>
                       <Input
+                        aria-label="Valor da partida (R$)"
                         type="number"
                         step="0.01"
                         value={p.valor}

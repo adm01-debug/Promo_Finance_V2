@@ -113,7 +113,10 @@ export function DreBalancoToolbar({
             Empresa
           </Label>
           <Select value={selectedEmpresaId} onValueChange={onChangeEmpresa}>
-            <SelectTrigger className="h-12 w-[220px] rounded-2xl border-line bg-card/5 font-bold">
+            <SelectTrigger
+              aria-label="Empresa"
+              className="h-12 w-[220px] rounded-2xl border-line bg-card/5 font-bold"
+            >
               <SelectValue placeholder="Selecione a empresa" />
             </SelectTrigger>
             <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">
@@ -132,7 +135,10 @@ export function DreBalancoToolbar({
             Mês de Referência
           </Label>
           <Select value={String(mes)} onValueChange={(v) => onChangeMes(Number(v))}>
-            <SelectTrigger className="h-12 w-[140px] rounded-2xl border-line bg-card/5 font-bold">
+            <SelectTrigger
+              aria-label="Mês de Referência"
+              className="h-12 w-[140px] rounded-2xl border-line bg-card/5 font-bold"
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="rounded-2xl border-line-2 bg-background/95 backdrop-blur-xl">

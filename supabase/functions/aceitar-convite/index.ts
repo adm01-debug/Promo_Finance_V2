@@ -3,19 +3,11 @@
 // com a organização. Precisa de service role porque o convidado ainda não
 // possui vínculo (e portanto não passa nas policies de RLS de leitura).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from '../_shared/zod.ts';
+import { RequestSchema } from './schema.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { excedeuRateLimitAuth } from '../_shared/rate-limit-auth.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
-
-const BodySchema = z.object({
-  token: z
-    .string()
-    .trim()
-    .regex(/^[a-f0-9]{64}$/, 'Token inválido'),
-});
-
 type OrgPapel = 'RESPONSAVEL' | 'ADMIN' | 'MEMBRO' | 'LEITOR';
 
 function json(
@@ -65,7 +57,7 @@ Deno.serve(
       if (userError || !userData?.user) return res({ error: 'Unauthorized' }, 401);
       const user = userData.user;
 
-      const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+      const parsed = RequestSchema.safeParse(await req.json().catch(() => null));
       if (!parsed.success) {
         return problem(req, 'VALIDATION_ERROR', 'Requisição inválida', parsed.error);
       }

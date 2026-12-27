@@ -24,6 +24,9 @@ export const PARES = [
   ['success-foreground', 'success', 'bg-success text-success-foreground'],
   ['warning-foreground', 'warning', 'bg-warning text-warning-foreground'],
   ['info-foreground', 'info', 'bg-info text-info-foreground'],
+  ['primary-foreground', 'primary', 'bg-primary text-primary-foreground'],
+  ['primary-text', 'card', 'text-primary sobre card'],
+  ['primary-text', 'sidebar-accent', 'text-primary no menu lateral'],
 ];
 
 /** "H S% L%" -> [r, g, b] em 0..1 */

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText, Plus, Trash2, Loader2 } from 'lucide-react';
+import { FileText, Plus, Trash2, Loader2, Pencil } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -22,7 +22,12 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatCurrency, formatDate } from '@/lib/formatters';
-import { useContratos, useCreateContrato, useDeleteContrato } from '@/hooks/useContratos';
+import {
+  useContratos,
+  useCreateContrato,
+  useDeleteContrato,
+  useUpdateContrato,
+} from '@/hooks/useContratos';
 import { useAuth } from '@/hooks/useAuth';
 
 const statusColors: Record<string, string> = {
@@ -32,50 +37,84 @@ const statusColors: Record<string, string> = {
   vencido: 'bg-muted text-muted-foreground',
 };
 
+const FORM_VAZIO = {
+  descricao: '',
+  tipo: 'servico',
+  data_inicio: '',
+  data_fim: '',
+  valor_mensal: '',
+  valor_total: '',
+  numero_contrato: '',
+  renovacao_automatica: false,
+};
+
 export function GestaoContratos() {
   const { currentEmpresaId } = useAuth();
   const { data: contratos, isLoading } = useContratos(currentEmpresaId ?? undefined);
   const createContrato = useCreateContrato();
   const deleteContrato = useDeleteContrato();
+  const updateContrato = useUpdateContrato();
   const [formOpen, setFormOpen] = useState(false);
-  const [form, setForm] = useState({
-    descricao: '',
-    tipo: 'servico',
-    data_inicio: '',
-    data_fim: '',
-    valor_mensal: '',
-    valor_total: '',
-    numero_contrato: '',
-    renovacao_automatica: false,
-  });
+  const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [form, setForm] = useState(FORM_VAZIO);
+  const salvando = createContrato.isPending || updateContrato.isPending;
 
-  const handleCreate = () => {
+  const alterarDialogo = (aberto: boolean) => {
+    setFormOpen(aberto);
+    if (!aberto) {
+      setEditandoId(null);
+      setForm(FORM_VAZIO);
+    }
+  };
+
+  const abrirEdicao = (c: NonNullable<typeof contratos>[number]) => {
+    setEditandoId(c.id);
+    setForm({
+      descricao: c.descricao,
+      tipo: c.tipo ?? 'servico',
+      data_inicio: c.data_inicio ?? '',
+      data_fim: c.data_fim ?? '',
+      valor_mensal: c.valor_mensal?.toString() ?? '',
+      valor_total: c.valor_total?.toString() ?? '',
+      numero_contrato: c.numero_contrato ?? '',
+      renovacao_automatica: c.renovacao_automatica ?? false,
+    });
+    setFormOpen(true);
+  };
+
+  const handleSubmit = () => {
+    const opcoes = { onSuccess: () => alterarDialogo(false) };
+    const comum = {
+      descricao: form.descricao,
+      tipo: form.tipo,
+      data_inicio: form.data_inicio,
+      renovacao_automatica: form.renovacao_automatica,
+    };
+    if (editandoId) {
+      updateContrato.mutate(
+        {
+          id: editandoId,
+          ...comum,
+          data_fim: form.data_fim || null,
+          valor_mensal: form.valor_mensal ? Number(form.valor_mensal) : null,
+          valor_total: form.valor_total ? Number(form.valor_total) : null,
+          numero_contrato: form.numero_contrato || null,
+        },
+        opcoes
+      );
+      return;
+    }
     createContrato.mutate(
       {
-        descricao: form.descricao,
-        tipo: form.tipo,
-        data_inicio: form.data_inicio,
+        ...comum,
+        // Sem empresa_id a RLS de contratos recusa o cadastro.
+        empresa_id: currentEmpresaId ?? undefined,
         data_fim: form.data_fim || undefined,
         valor_mensal: form.valor_mensal ? Number(form.valor_mensal) : undefined,
         valor_total: form.valor_total ? Number(form.valor_total) : undefined,
         numero_contrato: form.numero_contrato || undefined,
-        renovacao_automatica: form.renovacao_automatica,
       },
-      {
-        onSuccess: () => {
-          setFormOpen(false);
-          setForm({
-            descricao: '',
-            tipo: 'servico',
-            data_inicio: '',
-            data_fim: '',
-            valor_mensal: '',
-            valor_total: '',
-            numero_contrato: '',
-            renovacao_automatica: false,
-          });
-        },
-      }
+      opcoes
     );
   };
 
@@ -103,7 +142,7 @@ export function GestaoContratos() {
               <CardDescription>Contratos com clientes e fornecedores</CardDescription>
             </div>
           </div>
-          <Dialog open={formOpen} onOpenChange={setFormOpen}>
+          <Dialog open={formOpen} onOpenChange={alterarDialogo}>
             <DialogTrigger asChild>
               <Button size="sm" className="gap-2">
                 <Plus className="h-4 w-4" />
@@ -112,12 +151,13 @@ export function GestaoContratos() {
             </DialogTrigger>
             <DialogContent aria-describedby={undefined} className="max-w-lg">
               <DialogHeader>
-                <DialogTitle>Novo Contrato</DialogTitle>
+                <DialogTitle>{editandoId ? 'Editar Contrato' : 'Novo Contrato'}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
                   <Label>Descrição *</Label>
                   <Input
+                    aria-label="Descrição"
                     value={form.descricao}
                     onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
                   />
@@ -129,7 +169,7 @@ export function GestaoContratos() {
                       value={form.tipo}
                       onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Tipo">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -143,6 +183,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Nº Contrato</Label>
                     <Input
+                      aria-label="Nº Contrato"
                       value={form.numero_contrato}
                       onChange={(e) => setForm((f) => ({ ...f, numero_contrato: e.target.value }))}
                     />
@@ -152,6 +193,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Data Início *</Label>
                     <Input
+                      aria-label="Data Início"
                       type="date"
                       value={form.data_inicio}
                       onChange={(e) => setForm((f) => ({ ...f, data_inicio: e.target.value }))}
@@ -160,6 +202,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Data Fim</Label>
                     <Input
+                      aria-label="Data Fim"
                       type="date"
                       value={form.data_fim}
                       onChange={(e) => setForm((f) => ({ ...f, data_fim: e.target.value }))}
@@ -170,6 +213,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Valor Mensal</Label>
                     <Input
+                      aria-label="Valor Mensal"
                       type="number"
                       value={form.valor_mensal}
                       onChange={(e) => setForm((f) => ({ ...f, valor_mensal: e.target.value }))}
@@ -178,6 +222,7 @@ export function GestaoContratos() {
                   <div>
                     <Label>Valor Total</Label>
                     <Input
+                      aria-label="Valor Total"
                       type="number"
                       value={form.valor_total}
                       onChange={(e) => setForm((f) => ({ ...f, valor_total: e.target.value }))}
@@ -187,19 +232,18 @@ export function GestaoContratos() {
                 <div className="flex items-center justify-between">
                   <Label>Renovação Automática</Label>
                   <Switch
+                    aria-label="Renovação automática"
                     checked={form.renovacao_automatica}
                     onCheckedChange={(v) => setForm((f) => ({ ...f, renovacao_automatica: v }))}
                   />
                 </div>
                 <Button
-                  onClick={handleCreate}
-                  disabled={createContrato.isPending || !form.descricao || !form.data_inicio}
+                  onClick={handleSubmit}
+                  disabled={salvando || !currentEmpresaId || !form.descricao || !form.data_inicio}
                   className="w-full"
                 >
-                  {createContrato.isPending ? (
-                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  ) : null}
-                  Criar Contrato
+                  {salvando ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                  {editandoId ? 'Salvar Alterações' : 'Criar Contrato'}
                 </Button>
               </div>
             </DialogContent>
@@ -245,6 +289,16 @@ export function GestaoContratos() {
                   )}
                 </div>
                 <div className="flex gap-1">
+                  {c.status !== 'cancelado' && (
+                    <Button
+                      aria-label="Editar contrato"
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => abrirEdicao(c)}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                  )}
                   {c.status === 'ativo' && (
                     <Button
                       aria-label="Excluir contrato"

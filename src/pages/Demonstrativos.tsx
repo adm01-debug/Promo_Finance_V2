@@ -20,6 +20,7 @@ import {
   type FonteDemonstrativo,
 } from '@/hooks/useDemonstrativosContabeis';
 import { useUrlTab } from '@/hooks/useUrlTab';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 /** Abas em `?tab=`: link de DRE, Balanço ou Fluxo abre na aba certa e o
  *  Voltar do navegador devolve a anterior (N-024). */
@@ -102,6 +103,9 @@ const Demonstrativos = () => {
     fonte: fonteEfetiva,
   });
 
+  // Falha ao ler a contabilidade não pode virar "período sem lançamentos".
+  const erroDados = demoData.error ?? exportData.error;
+
   const meses = [
     'Janeiro',
     'Fevereiro',
@@ -148,9 +152,9 @@ const Demonstrativos = () => {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest animate-fade-in">
               <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Intelligence & Analysis
+              Análise financeira
             </div>
-            <h1 className="text-6xl font-black tracking-tighter md:text-7xl lg:text-8xl leading-none">
+            <h1 className="text-4xl sm:text-6xl font-black tracking-tighter md:text-7xl lg:text-8xl leading-none">
               Demonstrativos{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-purple-600 drop-shadow-2xl">
                 Contábeis
@@ -165,7 +169,10 @@ const Demonstrativos = () => {
             <div className="flex items-center gap-3 px-4 border-r border-line-2 pr-6">
               <Building2 className="h-5 w-5 text-primary" />
               <Select value={empresaId} onValueChange={handleSetEmpresaId}>
-                <SelectTrigger className="w-[200px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-semibold text-sm">
+                <SelectTrigger
+                  aria-label="Empresa"
+                  className="w-[200px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-semibold text-sm"
+                >
                   <SelectValue placeholder="Empresa" />
                 </SelectTrigger>
                 <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
@@ -180,10 +187,13 @@ const Demonstrativos = () => {
             </div>
 
             <div className="flex items-center gap-2 px-2">
-              <Calendar className="h-5 w-5 text-muted-foreground/60 ml-2" />
-              <div className="flex items-center gap-1">
+              <Calendar className="h-5 w-5 text-muted-foreground/80 ml-2" />
+              <div className="flex flex-wrap items-center gap-1">
                 <Select value={periodo} onValueChange={handleSetPeriodo}>
-                  <SelectTrigger className="w-[110px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium">
+                  <SelectTrigger
+                    aria-label="Período"
+                    className="w-[110px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium"
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
@@ -195,7 +205,10 @@ const Demonstrativos = () => {
 
                 {periodo === 'mensal' && (
                   <Select value={mes} onValueChange={handleSetMes}>
-                    <SelectTrigger className="w-[120px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium">
+                    <SelectTrigger
+                      aria-label="Mês"
+                      className="w-[120px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium"
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
@@ -209,7 +222,10 @@ const Demonstrativos = () => {
                 )}
 
                 <Select value={ano} onValueChange={handleSetAno}>
-                  <SelectTrigger className="w-[85px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium">
+                  <SelectTrigger
+                    aria-label="Ano"
+                    className="w-[85px] border-none bg-transparent hover:bg-card/5 transition-all h-10 font-medium"
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-background/95 backdrop-blur-xl border-line-2 rounded-2xl">
@@ -223,18 +239,20 @@ const Demonstrativos = () => {
               </div>
             </div>
 
-            <div className="ml-2 pl-4 border-l border-line-2">
-              <ExportDemonstrativoPDF
-                tipo="dre"
-                periodo={periodo}
-                mes={parseInt(mes)}
-                ano={parseInt(ano)}
-                empresa="Promo Finance"
-                linhas={exportData.dre.linhas}
-                resumoDRE={{ lucroLiquido: exportData.dre.lucroLiquido }}
-                fonte={fonteEfetiva}
-              />
-            </div>
+            {!erroDados && (
+              <div className="ml-2 pl-4 border-l border-line-2">
+                <ExportDemonstrativoPDF
+                  tipo="dre"
+                  periodo={periodo}
+                  mes={parseInt(mes)}
+                  ano={parseInt(ano)}
+                  empresa="Promo Finance"
+                  linhas={exportData.dre.linhas}
+                  resumoDRE={{ lucroLiquido: exportData.dre.lucroLiquido }}
+                  fonte={fonteEfetiva}
+                />
+              </div>
+            )}
           </div>
         </motion.div>
 
@@ -258,7 +276,7 @@ const Demonstrativos = () => {
                   className="relative inline-flex items-center justify-center whitespace-nowrap rounded-xl px-10 py-3 text-sm font-bold tracking-tight transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-lg gap-3"
                 >
                   <TrendingUp className="h-4.5 w-4.5" />
-                  <span>DRE Analytical</span>
+                  <span>DRE</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="balanco"
@@ -272,30 +290,42 @@ const Demonstrativos = () => {
                   className="relative inline-flex items-center justify-center whitespace-nowrap rounded-xl px-10 py-3 text-sm font-bold tracking-tight transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-lg gap-3"
                 >
                   <Wallet className="h-4.5 w-4.5" />
-                  <span>Cash Flow</span>
+                  <span>Fluxo de Caixa</span>
                 </TabsTrigger>
               </TabsList>
             </div>
 
             <div className="min-h-[600px]">
               <TabsContent value="dre" className="mt-0 outline-none focus-visible:ring-0">
-                <DREStatement
-                  periodo={periodo}
-                  mes={parseInt(mes)}
-                  ano={parseInt(ano)}
-                  empresaId={empresaId}
-                  fonte={fonteEfetiva}
-                />
+                <QueryBoundary
+                  queries={[demoData, exportData]}
+                  renderWhileLoading
+                  errorTitle="Não foi possível carregar a DRE"
+                >
+                  <DREStatement
+                    periodo={periodo}
+                    mes={parseInt(mes)}
+                    ano={parseInt(ano)}
+                    empresaId={empresaId}
+                    fonte={fonteEfetiva}
+                  />
+                </QueryBoundary>
               </TabsContent>
 
               <TabsContent value="balanco" className="mt-0 outline-none focus-visible:ring-0">
-                <BalancoPatrimonial
-                  periodo={periodo}
-                  mes={parseInt(mes)}
-                  ano={parseInt(ano)}
-                  empresaId={empresaId}
-                  fonte={fonteEfetiva}
-                />
+                <QueryBoundary
+                  queries={[demoData, exportData]}
+                  renderWhileLoading
+                  errorTitle="Não foi possível carregar o balanço"
+                >
+                  <BalancoPatrimonial
+                    periodo={periodo}
+                    mes={parseInt(mes)}
+                    ano={parseInt(ano)}
+                    empresaId={empresaId}
+                    fonte={fonteEfetiva}
+                  />
+                </QueryBoundary>
               </TabsContent>
 
               <TabsContent value="fluxo" className="mt-0 outline-none focus-visible:ring-0">

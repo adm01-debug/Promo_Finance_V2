@@ -15,6 +15,16 @@ export function regimeLabel(r: CnpjaData['regimeAtual']): string {
 }
 
 /**
+ * Valor de `empresas.regime_tributario` para o regime devolvido pelo CNPJá.
+ * `presumido_real` fica sem valor: a consulta não distingue Presumido de Real.
+ */
+export function regimeParaCadastro(r: CnpjaData['regimeAtual']): 'mei' | 'simples_nacional' | null {
+  if (r === 'mei') return 'mei';
+  if (r === 'simples') return 'simples_nacional';
+  return null;
+}
+
+/**
  * Passo que pode ser exibido com os dados em mãos. O rascunho salvo pode
  * apontar para um passo cujo dado de apoio não sobreviveu (ex.: retomar no
  * passo 2 sem o resultado do CNPJá): nesse caso recua até o passo que

@@ -73,6 +73,7 @@ export function CriarAgendamentoDialog({
           <div className="space-y-2">
             <Label>Nome do Agendamento</Label>
             <Input
+              aria-label="Nome do Agendamento"
               placeholder="Ex: Relatório Semanal de Fluxo"
               value={formData.nome}
               onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
@@ -84,7 +85,7 @@ export function CriarAgendamentoDialog({
               value={formData.tipo_relatorio}
               onValueChange={(v) => setFormData({ ...formData, tipo_relatorio: v })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Tipo de Relatório">
                 <SelectValue placeholder="Selecione o tipo" />
               </SelectTrigger>
               <SelectContent>
@@ -105,7 +106,7 @@ export function CriarAgendamentoDialog({
                   setFormData({ ...formData, frequencia: v, dia_semana: null, dia_mes: null })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Frequência">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -120,6 +121,7 @@ export function CriarAgendamentoDialog({
             <div className="space-y-2">
               <Label>Horário</Label>
               <Input
+                aria-label="Horário"
                 type="time"
                 value={formData.hora_execucao}
                 onChange={(e) => setFormData({ ...formData, hora_execucao: e.target.value })}
@@ -133,7 +135,7 @@ export function CriarAgendamentoDialog({
                 value={formData.dia_semana?.toString() || ''}
                 onValueChange={(v) => setFormData({ ...formData, dia_semana: parseInt(v) })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Dia da Semana">
                   <SelectValue placeholder="Selecione o dia" />
                 </SelectTrigger>
                 <SelectContent>
@@ -153,7 +155,7 @@ export function CriarAgendamentoDialog({
                 value={formData.dia_mes?.toString() || ''}
                 onValueChange={(v) => setFormData({ ...formData, dia_mes: parseInt(v) })}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Dia do Mês">
                   <SelectValue placeholder="Selecione o dia" />
                 </SelectTrigger>
                 <SelectContent>
@@ -174,7 +176,7 @@ export function CriarAgendamentoDialog({
                 setFormData({ ...formData, empresa_id: v === 'all' ? null : v })
               }
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Empresa (opcional)">
                 <SelectValue placeholder="Todas as empresas" />
               </SelectTrigger>
               <SelectContent>

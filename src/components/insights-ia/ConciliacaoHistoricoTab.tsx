@@ -85,7 +85,7 @@ export function ConciliacaoHistoricoTab() {
               />
             </div>
             <Select value={filtro} onValueChange={(v) => setFiltro(v as typeof filtro)}>
-              <SelectTrigger className="w-36 h-8">
+              <SelectTrigger aria-label="Filtro: Todos" className="w-36 h-8">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -1,24 +1,16 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { VALIDATION_ERROR_CODE } from '../_shared/contract-response.ts';
-import { z } from 'npm:zod@3.23.8';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
 import { withEdgeObservability, segundoPlano } from '../_shared/edge-observability.ts';
 import { respostaIntegracaoDesativada, withTimeout } from '../_shared/resilience.ts';
+import { RequestSchema } from './schema.ts';
+
 // Troca de token pequena: 10 s bastam e nao vale retry (o refresh_token e rotacionado).
 const OAUTH_TOKEN_TIMEOUT_MS = 10000;
 const log = createLogger('sync-profile-to-bitrix');
-
-const _SyncProfileSchema = z
-  .object({
-    full_name: z.string().optional(),
-    avatar_url: z.string().url().nullable().optional(),
-    telefone: z.string().nullable().optional(),
-  })
-  .passthrough();
-
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
@@ -156,7 +148,7 @@ Deno.serve(
       let body: SyncBody;
       try {
         const _raw = await req.json();
-        const _v = await validateContract(_SyncProfileSchema, _raw, req);
+        const _v = await validateContract(RequestSchema, _raw, req);
         if (!_v.success) return _v.response;
         body = _v.data as unknown as SyncBody;
       } catch {

@@ -146,7 +146,7 @@ export default function Contabilidade() {
           <div className="space-y-1">
             <Label className="text-xs">Empresa</Label>
             <Select value={empresaId} onValueChange={setEmpresaId}>
-              <SelectTrigger className="w-[260px]">
+              <SelectTrigger aria-label="Empresa" className="w-[260px]">
                 <Building2 className="mr-2 h-4 w-4" />
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
@@ -176,6 +176,7 @@ export default function Contabilidade() {
           <div className="space-y-1">
             <Label className="text-xs">Ano-calendário</Label>
             <Input
+              aria-label="Ano-calendário"
               type="number"
               min={2010}
               max={new Date().getFullYear()}

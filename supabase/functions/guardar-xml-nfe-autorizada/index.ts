@@ -9,6 +9,8 @@
 //   1. buscar a NF-e no Bling (o proxy ja cuida de refresh do OAuth)
 //   2. subir o XML no bucket privado `nfe-xml` (layout por empresa/chave)
 //   3. extrair itens + grupo tributario
+import { RequestSchema } from './schema.ts';
+
 //   4. gravar nota + itens pela RPC `salvar_nfe_autorizada`
 //
 // A gravacao usa o client do USUARIO, nao o service_role: a RPC valida
@@ -16,7 +18,6 @@
 // `not_authenticated`. O storage usa service_role porque o bucket nao tem
 // policy de escrita para `authenticated`.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from '../_shared/zod.ts';
 import { corsHeadersComSegredoPara, exigirUsuarioComEmpresa } from '../_shared/auth-guard.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { createLogger } from '../_shared/observability.ts';
@@ -30,13 +31,6 @@ import { uploadNfeXml } from '../_shared/nfe/xml-storage.ts';
 const log = createLogger('guardar-xml-nfe-autorizada');
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-
-const CorpoSchema = z
-  .object({
-    bling_nfe_id: z.number().int().positive(),
-    empresa_id: z.string().uuid().optional().nullable(),
-  })
-  .strict();
 
 export interface CorpoRequisicao {
   bling_nfe_id: number;
@@ -124,23 +118,19 @@ function mesmoCnpj(a: string | null | undefined, b: string | null | undefined): 
 /**
  * Monta o `p_nota` da RPC a partir do XML autorizado e do objeto do Bling.
  *
- * Os campos NOT NULL de `notas_fiscais` (`numero`, `serie`, `cliente_nome`,
- * `natureza_operacao`, `valor_produtos`, `valor_total`, `created_by`) sao
- * preenchidos com o que o XML garante; o que so existe no Bling entra como
- * fallback. `created_by` e preenchido aqui porque a RPC nao tem como inferir
- * o dono da nota quando a linha e criada.
+ * Os campos vem do que o XML garante; o que so existe no Bling entra como
+ * fallback. So vao colunas que `notas_fiscais` tem: a RPC recusa a nota inteira
+ * se vier outra. O XML fica no bucket, no caminho padrao da chave de acesso.
  */
 export function montarNota(args: {
   xml: string;
   bling: Record<string, unknown>;
-  userId: string;
 }): Record<string, unknown> {
   const doc = parseDoc(args.xml);
   const chave = doc && doc.kind === 'nfe' ? doc.chaveAcesso : null;
   const nfe = doc && doc.kind === 'nfe' ? doc : null;
 
   const contato = args.bling.contato as { nome?: string; numeroDocumento?: string } | undefined;
-  const natureza = args.bling.naturezaOperacao as { descricao?: string } | string | undefined;
 
   const valorTotal =
     nfe?.valorTotal ??
@@ -157,12 +147,7 @@ export function montarNota(args: {
     data_emissao: nfe?.dataEmissao ?? texto(args.bling.dataEmissao) ?? new Date().toISOString(),
     valor_produtos: somarProdutos(args.xml) ?? valorTotal,
     valor_total: valorTotal,
-    natureza_operacao:
-      (typeof natureza === 'object' && natureza ? natureza.descricao : natureza) ??
-      'Venda de mercadoria',
     status: statusDoProc(args.xml),
-    xml_nfe: args.xml,
-    created_by: args.userId,
   };
 }
 
@@ -203,7 +188,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
     if (req.method !== 'POST') return json(405, { error: 'method_not_allowed' });
 
     const _raw = await req.json().catch(() => ({}));
-    const _v = await validateContract(CorpoSchema, _raw, req);
+    const _v = await validateContract(RequestSchema, _raw, req);
     if (!_v.success) return _v.response;
     const corpo = _v.data;
 
@@ -211,7 +196,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
 
     const guard = await exigirUsuarioComEmpresa(req, corpo?.empresa_id ?? null);
     if (!guard.ok) return guard.resposta;
-    const { userId, token, clientDoUsuario, empresaId } = guard.dados;
+    const { token, clientDoUsuario, empresaId } = guard.dados;
 
     try {
       const buscar = deps?.buscarNfeBling ?? ((id: number) => chamarBlingProxy(token, id));
@@ -290,7 +275,7 @@ export function createHandler(deps?: Partial<Dependencias>) {
       const grupo = extrairIbscbs(xml);
       const itens = extrairItens(xml);
 
-      const nota = montarNota({ xml, bling, userId });
+      const nota = montarNota({ xml, bling });
 
       const { data, error } = await clientDoUsuario.rpc('salvar_nfe_autorizada', {
         p_empresa_id: empresaId,

@@ -29,6 +29,7 @@ import { ClienteDetailDialog } from '@/components/clientes/ClienteDetailDialog';
 import { ScoringClientesPanel } from '@/components/clientes/ScoringClientesPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { useQueryClient } from '@tanstack/react-query';
+import { QueryBoundary } from '@/components/ui/query-boundary';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -86,11 +87,7 @@ export default function Clientes() {
   const [pageSize, setPageSize] = useState(10);
   const queryClient = useQueryClient();
 
-  const {
-    data: paginatedResult,
-    isLoading,
-    isPlaceholderData,
-  } = useClientesPaginated({
+  const listaQuery = useClientesPaginated({
     page: currentPage,
     pageSize,
     search: debouncedSearch,
@@ -98,8 +95,10 @@ export default function Clientes() {
     estado: estadoFilter,
     scoreRange: scoreFilter !== 'all' ? scoreFilter : undefined,
   });
+  const { data: paginatedResult, isLoading, isPlaceholderData } = listaQuery;
 
-  const { data: allClientes = [] } = useClientes();
+  const totaisQuery = useClientes();
+  const { data: allClientes = [] } = totaisQuery;
   const clientes = useMemo<ExternalCliente[]>(
     () =>
       (paginatedResult?.data || []).map((c) => ({
@@ -209,13 +208,13 @@ export default function Clientes() {
           <PageHeader
             title="Gestão de Clientes"
             subtitle="Análise de perfil, scoring de crédito e automação de cobranças neurais."
-            badge="Customer Intelligence"
+            badge="Gestão de clientes"
             icon={Users}
             gradientFrom="from-blue-600"
             gradientVia="via-primary"
             gradientTo="to-indigo-500"
             actions={
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <TabsList className="bg-primary/10 border-primary/20 h-10 px-1 rounded-xl glass-effect">
                   <TabsTrigger
                     value="lista"
@@ -255,11 +254,17 @@ export default function Clientes() {
           />
 
           <TabsContent value="lista" className="space-y-6 m-0 border-none p-0">
-            <ClientesKPIs
-              totalClientes={totalClientes}
-              clientesAtivos={clientesAtivos}
-              limiteTotal={limiteTotal}
-            />
+            <QueryBoundary
+              queries={totaisQuery}
+              renderWhileLoading
+              errorTitle="Não foi possível carregar os totais de clientes"
+            >
+              <ClientesKPIs
+                totalClientes={totalClientes}
+                clientesAtivos={clientesAtivos}
+                limiteTotal={limiteTotal}
+              />
+            </QueryBoundary>
             <ClientesFiltersPanel
               searchTerm={searchTerm}
               statusFilter={statusFilter}
@@ -289,79 +294,85 @@ export default function Clientes() {
               }
             />
             <motion.div variants={itemVariants}>
-              <StandardTableCard
-                isLoading={isLoading}
-                isUpdating={isPlaceholderData}
-                pageSize={pageSize}
-                pagination={
-                  totalCount > 0
-                    ? {
-                        currentPage,
-                        totalPages,
-                        pageSize,
-                        totalItems: totalCount,
-                        onPageChange: setCurrentPage,
-                        onPageSizeChange: handlePageSizeChange,
-                      }
-                    : undefined
-                }
+              <QueryBoundary
+                queries={listaQuery}
+                renderWhileLoading
+                errorTitle="Não foi possível carregar os clientes"
               >
-                <Table>
-                  <TableHeader>
-                    <TableRow className="hover:bg-transparent border-b border-line">
-                      <TableHead className="w-[250px] text-caption p-6">Cliente</TableHead>
-                      <TableHead className="text-caption p-6">Contato</TableHead>
-                      <TableHead className="text-caption p-6">Localização</TableHead>
-                      <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/60 p-6">
-                        <div className="flex items-center gap-2">
-                          <Trophy className="h-4 w-4 text-amber-500" />
-                          Score / Rank
-                        </div>
-                      </TableHead>
-                      <TableHead className="text-caption p-6">Limite</TableHead>
-                      <TableHead className="text-caption p-6">Status</TableHead>
-                      <TableHead className="w-[80px] p-6"></TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody className="divide-y divide-line">
-                    {clientes.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={7} className="p-0">
-                          <EmptyState
-                            icon={<Users className="h-8 w-8 text-muted-foreground" />}
-                            title={
-                              !filtroAtivo
-                                ? 'Nenhum cliente cadastrado'
-                                : 'Nenhum cliente encontrado'
-                            }
-                            description={
-                              !filtroAtivo
-                                ? 'Comece adicionando seu primeiro cliente'
-                                : 'Tente ajustar os filtros de busca'
-                            }
-                          />
-                        </TableCell>
+                <StandardTableCard
+                  isLoading={isLoading}
+                  isUpdating={isPlaceholderData}
+                  pageSize={pageSize}
+                  pagination={
+                    totalCount > 0
+                      ? {
+                          currentPage,
+                          totalPages,
+                          pageSize,
+                          totalItems: totalCount,
+                          onPageChange: setCurrentPage,
+                          onPageSizeChange: handlePageSizeChange,
+                        }
+                      : undefined
+                  }
+                >
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="hover:bg-transparent border-b border-line">
+                        <TableHead className="w-[250px] text-caption p-6">Cliente</TableHead>
+                        <TableHead className="text-caption p-6">Contato</TableHead>
+                        <TableHead className="text-caption p-6">Localização</TableHead>
+                        <TableHead className="font-black text-[10px] uppercase tracking-widest text-muted-foreground/80 p-6">
+                          <div className="flex items-center gap-2">
+                            <Trophy className="h-4 w-4 text-amber-500" />
+                            Score / Rank
+                          </div>
+                        </TableHead>
+                        <TableHead className="text-caption p-6">Limite</TableHead>
+                        <TableHead className="text-caption p-6">Status</TableHead>
+                        <TableHead className="w-[80px] p-6"></TableHead>
                       </TableRow>
-                    ) : (
-                      <ClientesTableBody
-                        clientes={clientes}
-                        onView={(c) => {
-                          setViewingCliente(c);
-                          setDetailOpen(true);
-                        }}
-                        onEdit={(c) => {
-                          setEditingCliente(c);
-                          setFormOpen(true);
-                        }}
-                        onDelete={(c) => {
-                          setDeletingCliente(c);
-                          setDeleteDialogOpen(true);
-                        }}
-                      />
-                    )}
-                  </TableBody>
-                </Table>
-              </StandardTableCard>
+                    </TableHeader>
+                    <TableBody className="divide-y divide-line">
+                      {clientes.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={7} className="p-0">
+                            <EmptyState
+                              icon={<Users className="h-8 w-8 text-muted-foreground" />}
+                              title={
+                                !filtroAtivo
+                                  ? 'Nenhum cliente cadastrado'
+                                  : 'Nenhum cliente encontrado'
+                              }
+                              description={
+                                !filtroAtivo
+                                  ? 'Comece adicionando seu primeiro cliente'
+                                  : 'Tente ajustar os filtros de busca'
+                              }
+                            />
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        <ClientesTableBody
+                          clientes={clientes}
+                          onView={(c) => {
+                            setViewingCliente(c);
+                            setDetailOpen(true);
+                          }}
+                          onEdit={(c) => {
+                            setEditingCliente(c);
+                            setFormOpen(true);
+                          }}
+                          onDelete={(c) => {
+                            setDeletingCliente(c);
+                            setDeleteDialogOpen(true);
+                          }}
+                        />
+                      )}
+                    </TableBody>
+                  </Table>
+                </StandardTableCard>
+              </QueryBoundary>
             </motion.div>
           </TabsContent>
 

@@ -45,10 +45,10 @@ describe('CardTitle', () => {
 });
 
 describe('CardDescription', () => {
-  it('has text-sm text-muted-foreground/70', () => {
+  it('has text-sm text-muted-foreground/80', () => {
     render(<CardDescription>Desc</CardDescription>);
     const el = screen.getByText('Desc');
-    expect(el).toHaveClass('text-sm', 'text-muted-foreground/70');
+    expect(el).toHaveClass('text-sm', 'text-muted-foreground/80');
   });
 });
 

@@ -96,6 +96,7 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
+                aria-label="Email do Convidado"
                 type="email"
                 placeholder="nome@empresa.com"
                 value={email}
@@ -118,7 +119,7 @@ export function ConviteUsuarioDialog({ open, onOpenChange }: ConviteUsuarioDialo
           <div>
             <Label>Perfil de Acesso</Label>
             <Select value={role} onValueChange={(v) => setRole(v as AppRole)}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Perfil de Acesso">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

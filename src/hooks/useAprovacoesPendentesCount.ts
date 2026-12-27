@@ -25,8 +25,9 @@ const releaseChannel = () => {
   cancelReconnect();
   if (sharedChannel && subscriberCount === 0) {
     // removeChannel (e não unsubscribe): o canal sai do mapa do cliente.
-    supabase.removeChannel(sharedChannel);
+    const canal = sharedChannel;
     sharedChannel = null;
+    supabase.removeChannel(canal);
   }
 };
 
@@ -55,9 +56,12 @@ const ensureChannel = (queryClient: ReturnType<typeof useQueryClient>): Realtime
     if (status !== 'CHANNEL_ERROR' && status !== 'TIMED_OUT' && status !== 'CLOSED') return;
     // Canal morto sem sinal: remove, zera o singleton e reassina uma vez, com
     // backoff, só se ainda há assinante montado.
+    // Zera antes de remover: removeChannel dispara CLOSED neste mesmo callback
+    // e, com o singleton ainda apontando para o canal, a chamada se repetia
+    // até estourar a pilha.
     if (sharedChannel === channel) {
-      supabase.removeChannel(channel);
       sharedChannel = null;
+      supabase.removeChannel(channel);
     }
     if (subscriberCount > 0 && reconnectTimer === null) {
       reconnectTimer = setTimeout(() => {
@@ -102,5 +106,7 @@ export const useAprovacoesPendentesCount = () => {
   return {
     count: query.data ?? 0,
     isLoading: query.isLoading,
+    error: query.error,
+    refetch: query.refetch,
   };
 };

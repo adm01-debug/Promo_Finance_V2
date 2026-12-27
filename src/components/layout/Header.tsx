@@ -127,7 +127,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
               aria-label="Comando (Ctrl+K): abrir paleta de comandos"
               aria-haspopup="dialog"
               onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
-              className="flex w-full items-center text-left pl-11 pr-4 py-2 bg-muted/40 border border-black/5 dark:border-white/5 hover:bg-muted/60 focus-visible:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background h-10 rounded-xl transition-all text-[13px] font-medium text-muted-foreground/50 shadow-sm"
+              className="flex w-full items-center text-left pl-11 pr-4 py-2 bg-muted/40 border border-black/5 dark:border-white/5 hover:bg-muted/60 focus-visible:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background h-10 rounded-xl transition-all text-[13px] font-medium text-muted-foreground/80 shadow-sm"
             >
               Comando (Ctrl+K)...
             </button>
@@ -279,9 +279,9 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(({ sidebarCollapsed }
               <Button
                 variant="ghost"
                 className="h-9 px-2 gap-2 hover:bg-muted transition-all"
-                aria-label="Menu do usuário"
                 data-testid="user-menu"
               >
+                <span className="sr-only">Menu do usuário:</span>
                 <div className="h-7 w-7 rounded bg-muted flex items-center justify-center font-bold text-muted-foreground text-[10px]">
                   {initials}
                 </div>

@@ -8,7 +8,7 @@ import {
   getNavStackVersion,
 } from '@/lib/navigation';
 import { MODAL_HISTORY_MARKER, navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
-import { addBreadcrumb } from '@/lib/telemetry';
+import { addBreadcrumb, reportNavEvent } from '@/lib/telemetry';
 
 export type BackMethod = 'button' | 'swipe' | 'keyboard' | 'programmatic';
 
@@ -50,9 +50,18 @@ export function useSmartBack(method: BackMethod = 'programmatic'): SmartBack {
       // Lê a pilha no momento do clique, não do último render.
       const target = previousNavEntry();
       const parentPath = resolveParentRoute(location.pathname);
+      const destino = target ? target.pathname : parentPath;
       addBreadcrumb('nav_back', {
         from: location.pathname,
-        to: target ? target.pathname : parentPath,
+        to: destino,
+        method,
+        inApp: target !== undefined,
+      });
+      // N-152: o Voltar vira evento próprio (mede taxa de uso por rota e
+      // método), sem depender de existir um erro para aparecer na telemetria.
+      reportNavEvent('nav_back', {
+        from: location.pathname,
+        to: destino,
         method,
         inApp: target !== undefined,
       });

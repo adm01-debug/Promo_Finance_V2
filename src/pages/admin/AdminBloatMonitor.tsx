@@ -223,7 +223,7 @@ export default function AdminBloatMonitor() {
             Histórico de alertas (monitor_table_bloat)
           </CardTitle>
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="w-32 h-8 text-xs">
+            <SelectTrigger aria-label="Período" className="w-32 h-8 text-xs">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

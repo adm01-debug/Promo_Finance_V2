@@ -184,7 +184,7 @@ export function AutomacoesTab() {
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">{meta.description}</p>
                     {lastRun && (
-                      <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+                      <p className="text-[10px] text-muted-foreground/80 mt-0.5">
                         Última execução:{' '}
                         {formatDistanceToNow(new Date(lastRun.start_time), {
                           locale: ptBR,

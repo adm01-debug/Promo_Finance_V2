@@ -71,7 +71,7 @@ export function RelatoriosContabeisTributariosFiltros({
           <div className="space-y-2 min-w-48">
             <Label>Empresa</Label>
             <Select value={empresaId} onValueChange={setEmpresaId}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Empresa">
                 <SelectValue placeholder="Selecione a empresa" />
               </SelectTrigger>
               <SelectContent>
@@ -86,6 +86,7 @@ export function RelatoriosContabeisTributariosFiltros({
           <div className="space-y-2">
             <Label>Período Inicial</Label>
             <Input
+              aria-label="Período Inicial"
               type="month"
               value={periodoInicio}
               onChange={(e) => setPeriodoInicio(e.target.value)}
@@ -95,6 +96,7 @@ export function RelatoriosContabeisTributariosFiltros({
           <div className="space-y-2">
             <Label>Período Final</Label>
             <Input
+              aria-label="Período Final"
               type="month"
               value={periodoFim}
               onChange={(e) => setPeriodoFim(e.target.value)}

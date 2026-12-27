@@ -32,9 +32,10 @@ import { corsHeaders as CORS, corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { timingSafeEqual } from '../_shared/string-utils.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { RequestSchema } from './schema.ts';
 
 export type SqlClient = {
-  unsafe(query: string): Promise<unknown[]>;
+  unsafe(query: string, args?: unknown[], options?: { simple: boolean }): Promise<unknown[]>;
   begin<T>(callback: (transaction: SqlClient) => Promise<T>): Promise<T>;
 };
 
@@ -105,23 +106,6 @@ const ADMIN_ALLOWLIST: Array<{ method: string; pattern: RegExp }> = [
   { method: 'PUT', pattern: /^storage\/v1\/object\/[a-z0-9._-]+\/.+$/i },
   { method: 'DELETE', pattern: /^storage\/v1\/object\/[a-z0-9._-]+\/.+$/i },
 ];
-
-const RequestSchema = z
-  .object({
-    sql: z.string().optional(),
-    sql_b64: z.string().optional(),
-    stmts_b64: z.string().optional(),
-    limit: z.number().int().optional(),
-    allow_all_rows: z.boolean().optional(),
-    admin: z
-      .object({
-        path: z.string(),
-        method: z.string().optional(),
-        body: z.unknown().optional(),
-      })
-      .optional(),
-  })
-  .strict();
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -194,7 +178,7 @@ function escritaPermitida(override?: string | null): boolean {
 
 /** Ref do projeto Supabase a partir da própria URL da função. */
 /** Ref de produção do Finance — escrita nunca é liberada aqui. */
-const REF_PRODUCAO_FINANCE = 'bwwbeynolnnzppeuhgkcd';
+const REF_PRODUCAO_FINANCE = 'bwwbeyolnnzppeuhgkcd';
 
 /** Ref do projeto Supabase a partir da URL da própria função. */
 function refDoProjeto(): string | null {
@@ -284,7 +268,9 @@ function validarAdminPath(path: string): string | null {
   if (!ADMIN_PATH.test(path)) {
     return 'admin.path deve começar com storage/v1/ ou auth/v1/';
   }
-  if (path.includes('\\') || path.includes('%')) {
+  // O parser de URL do fetch descarta TAB/CR/LF e espaço final: `.<TAB>.` vira `..`.
+  const temControle = [...path].some((c) => c.charCodeAt(0) < 0x20) || path.endsWith(' ');
+  if (temControle || path.includes('\\') || path.includes('%')) {
     return 'admin.path contém caracteres não permitidos';
   }
 
@@ -350,14 +336,25 @@ async function executarConsultaComTimeouts(
   callback: (transaction: SqlClient) => Promise<unknown[]>,
   somenteLeitura: boolean
 ): Promise<unknown[]> {
-  return await client.begin(async (tx) => {
-    await tx.unsafe(`SET LOCAL statement_timeout = '${STATEMENT_TIMEOUT_MS}ms'`);
-    await tx.unsafe(`SET LOCAL lock_timeout = '${LOCK_TIMEOUT_MS}ms'`);
-    if (somenteLeitura) {
-      await tx.unsafe('SET TRANSACTION READ ONLY');
-    }
-    return await callback(tx);
-  });
+  // Leitura termina sempre em ROLLBACK: o que um SELECT ou DO mude na sessão ou
+  // no banco (inclusive religando a escrita) não sobrevive à requisição.
+  const desfazer = new Error('mcp_somente_leitura_rollback');
+  let linhas: unknown[] = [];
+  try {
+    return await client.begin(async (tx) => {
+      await tx.unsafe(`SET LOCAL statement_timeout = '${STATEMENT_TIMEOUT_MS}ms'`);
+      await tx.unsafe(`SET LOCAL lock_timeout = '${LOCK_TIMEOUT_MS}ms'`);
+      if (somenteLeitura) {
+        await tx.unsafe('SET TRANSACTION READ ONLY');
+      }
+      linhas = await callback(tx);
+      if (somenteLeitura) throw desfazer;
+      return linhas;
+    });
+  } catch (error) {
+    if (error === desfazer) return linhas;
+    throw error;
+  }
 }
 
 async function handleAdmin(
@@ -524,7 +521,8 @@ async function handleTransaction(
         for (const stmt of stmts) {
           const s = stmt.trim();
           if (!s) continue;
-          const rows = await tx.unsafe(s);
+          // Protocolo estendido: o próprio Postgres recusa mais de um comando.
+          const rows = await tx.unsafe(s, [], { simple: false });
           const lista = Array.isArray(rows) ? Array.from(rows) : [rows];
           res.push({ rows: lista, count: lista.length });
         }
@@ -668,7 +666,7 @@ export function createHandler(deps: RuntimeDeps = {}) {
       const client = sqlFactory(dbUrl);
       const rows = await executarConsultaComTimeouts(
         client,
-        (tx) => tx.unsafe(avaliacao.finalSql),
+        (tx) => tx.unsafe(avaliacao.finalSql, [], { simple: false }),
         avaliacao.somenteLeitura
       );
       const bruto2 = Array.isArray(rows) ? Array.from(rows) : [rows];

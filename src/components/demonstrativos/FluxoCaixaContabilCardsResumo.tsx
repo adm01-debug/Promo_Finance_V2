@@ -34,12 +34,12 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
               <div className="p-2.5 rounded-xl bg-card/5 text-muted-foreground group-hover:text-primary transition-colors">
                 <Wallet className="h-5 w-5" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
-                Initial Balance
+              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
+                Abertura
               </span>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+              <p className="text-[10px] font-bold text-muted-foreground/80 uppercase tracking-widest">
                 Saldo Inicial
               </p>
               <div className="text-2xl font-black tracking-tight">
@@ -61,12 +61,12 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
               <div className="p-2.5 rounded-xl bg-success/10 text-success">
                 <TrendingUp className="h-5 w-5" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
-                Operational
+              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
+                Atividades
               </span>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+              <p className="text-[10px] font-bold text-muted-foreground/80 uppercase tracking-widest">
                 Operacional
               </p>
               <div
@@ -93,12 +93,12 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
               <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-400">
                 <Building className="h-5 w-5" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40">
-                Investment
+              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/80">
+                Aplicações
               </span>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+              <p className="text-[10px] font-bold text-muted-foreground/80 uppercase tracking-widest">
                 Investimento
               </p>
               <div
@@ -126,11 +126,11 @@ export function FluxoCaixaContabilCardsResumo({ fluxo }: FluxoCaixaContabilCards
                 <Coins className="h-5 w-5" />
               </div>
               <span className="text-[10px] font-black uppercase tracking-widest text-primary/60">
-                Net Result
+                Fechamento
               </span>
             </div>
             <div className="space-y-1">
-              <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+              <p className="text-[10px] font-bold text-muted-foreground/80 uppercase tracking-widest">
                 Saldo Final
               </p>
               <div className="text-2xl font-black tracking-tight">

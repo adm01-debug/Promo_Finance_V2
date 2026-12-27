@@ -221,7 +221,7 @@ export function ContasReceberKPIs({
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
                         Inadimplência
                       </p>
                       {taxaInadimplencia > 10 && (
@@ -285,7 +285,7 @@ export function ContasReceberKPIs({
                       )}
                     />
                   </div>
-                  <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">
+                  <span className="text-[9px] font-bold text-muted-foreground/80 uppercase tracking-widest">
                     Taxa de inadimplência global
                   </span>
                 </div>

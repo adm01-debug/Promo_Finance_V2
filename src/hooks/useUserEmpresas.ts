@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Database, Json } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { useAuth } from './useAuth';
+import { validateCNPJ } from '@/lib/brazilian-validators/cnpj';
 import { logger } from '@/lib/logger';
 
 type AppRole = Extract<
@@ -17,6 +18,8 @@ interface EmpresaSummary {
   razao_social: string;
   nome_fantasia: string | null;
   cnpj: string;
+  /** Falso = empresa desativada; ausente quando a RLS esconde a empresa. */
+  ativo?: boolean | null;
 }
 
 interface UserEmpresaQueryRow {
@@ -89,6 +92,19 @@ function normalizeUserEmpresa(row: UserEmpresaQueryRow): UserEmpresaLink | null 
   };
 }
 
+/**
+ * Quem vem primeiro é a empresa em que a tela abre no primeiro acesso. Empresa ativa e com CNPJ
+ * válido passa à frente da de teste, mesmo que a de teste esteja marcada como padrão.
+ */
+export function ordenarEmpresas(vinculos: UserEmpresaLink[]): UserEmpresaLink[] {
+  const peso = (v: UserEmpresaLink) =>
+    (v.empresa.ativo === false ? 4 : 0) +
+    (validateCNPJ(v.empresa.cnpj ?? '') ? 0 : 2) +
+    (v.is_default ? 0 : 1);
+  const nome = (v: UserEmpresaLink) => v.empresa.nome_fantasia || v.empresa.razao_social;
+  return [...vinculos].sort((a, b) => peso(a) - peso(b) || nome(a).localeCompare(nome(b), 'pt-BR'));
+}
+
 export function useUserEmpresas() {
   const { user } = useAuth();
   return useQuery({
@@ -98,7 +114,7 @@ export function useUserEmpresas() {
       const { data, error } = await supabase
         .from('user_empresas')
         .select(
-          'id, empresa_id, role, is_default, provisioned_via, ativo, empresa:empresas(id,razao_social,nome_fantasia,cnpj)'
+          'id, empresa_id, role, is_default, provisioned_via, ativo, empresa:empresas(id,razao_social,nome_fantasia,cnpj,ativo)'
         )
         .eq('user_id', user.id)
         .eq('ativo', true)
@@ -111,9 +127,11 @@ export function useUserEmpresas() {
         throw error;
       }
 
-      return ((data ?? []) as UserEmpresaQueryRow[])
-        .map(normalizeUserEmpresa)
-        .filter((link): link is UserEmpresaLink => link !== null);
+      return ordenarEmpresas(
+        ((data ?? []) as UserEmpresaQueryRow[])
+          .map(normalizeUserEmpresa)
+          .filter((link): link is UserEmpresaLink => link !== null)
+      );
     },
     enabled: !!user,
     retry: 1,

@@ -143,6 +143,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         {/* Clear button */}
         {showClear && value && !isLoading && (
           <button
+            aria-label="Limpar busca"
             type="button"
             onClick={handleClear}
             className={cn(

@@ -5,6 +5,7 @@ export interface NivelGarantia {
   atual: string | null;
   proximo: string | null;
   carregando: boolean;
+  falhou: boolean;
 }
 
 /**
@@ -19,18 +20,20 @@ export function useNivelGarantia() {
     atual: null,
     proximo: null,
     carregando: true,
+    falhou: false,
   });
 
   const recarregar = useCallback(async () => {
     const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if (error || !data) {
-      setNivel({ atual: null, proximo: null, carregando: false });
+      setNivel({ atual: null, proximo: null, carregando: false, falhou: true });
       return;
     }
     setNivel({
       atual: data.currentLevel ?? null,
       proximo: data.nextLevel ?? null,
       carregando: false,
+      falhou: false,
     });
   }, []);
 

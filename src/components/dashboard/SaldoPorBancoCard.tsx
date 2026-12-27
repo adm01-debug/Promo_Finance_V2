@@ -45,7 +45,7 @@ export function SaldoPorBancoCard({
             </div>
             <span className="truncate">Liquidity Distribution Node</span>
           </CardTitle>
-          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
             Saldos Bancários em Tempo Real
           </CardDescription>
         </CardHeader>

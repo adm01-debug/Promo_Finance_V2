@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import type jsPDF from 'jspdf';
 import { carregarJsPDF } from '@/lib/jspdf-lazy';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
 
 interface AgingItem {
   cliente: string;
@@ -110,6 +110,13 @@ export function ExportRelatorioAvancadoPDF({
     aging: 'Relatório de Aging de Inadimplência',
   };
 
+  const rotuloBotao: Record<ReportType, string> = {
+    dre: 'DRE',
+    balanco: 'Balanço',
+    fluxo: 'Fluxo de Caixa',
+    aging: 'Inadimplência',
+  };
+
   const exportPDF = async () => {
     setExporting(true);
     try {
@@ -194,7 +201,7 @@ export function ExportRelatorioAvancadoPDF({
           startY,
           head: [['Data', 'Receitas', 'Despesas', 'Saldo Projetado']],
           body: fluxoCaixa.map((f) => [
-            new Date(f.data).toLocaleDateString('pt-BR'),
+            parseDateOnly(f.data).toLocaleDateString('pt-BR'),
             formatCurrency(f.receitas),
             formatCurrency(f.despesas),
             formatCurrency(f.saldo),
@@ -231,7 +238,7 @@ export function ExportRelatorioAvancadoPDF({
   return (
     <Button variant="outline" size="sm" onClick={exportPDF} disabled={exporting} className="gap-2">
       {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-      PDF Corporativo
+      PDF {rotuloBotao[tipo]}
     </Button>
   );
 }

@@ -48,11 +48,11 @@ export const PageHeader = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
       className={cn(
-        'flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4 mb-8',
+        'flex flex-col lg:flex-row lg:flex-wrap lg:items-end justify-between gap-8 pt-4 mb-8',
         className
       )}
     >
-      <div className="space-y-4">
+      <div className="min-w-0 lg:min-w-64 lg:flex-1 space-y-4">
         {badge && (
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-caption animate-fade-in">
             <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
@@ -91,13 +91,13 @@ export const PageHeader = ({
           </h1>
         </div>
         {subtitle && (
-          <p className="text-xl text-muted-foreground/70 max-w-2xl leading-relaxed font-medium italic">
+          <p className="text-xl text-muted-foreground/80 max-w-2xl leading-relaxed font-medium italic">
             {subtitle}
           </p>
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-3 bg-background/40 p-2 rounded-2xl md:rounded-[2rem] border border-line-2 backdrop-blur-2xl shadow-2xl ring-1 ring-line-2">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-3 min-w-0 max-w-full bg-background/40 p-2 rounded-2xl md:rounded-[2rem] border border-line-2 backdrop-blur-2xl shadow-2xl ring-1 ring-line-2">
         {showEmpresaSwitcher && (
           <div className="hidden lg:flex items-center gap-3 pr-3 border-r border-line-2">
             <EmpresaScopeBar />
@@ -105,7 +105,7 @@ export const PageHeader = ({
         )}
         {showUxValidator && <LazyVisualValidator />}
         {children}
-        {actions && <div className="flex items-center gap-3">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-3 min-w-0">{actions}</div>}
       </div>
     </motion.div>
   );

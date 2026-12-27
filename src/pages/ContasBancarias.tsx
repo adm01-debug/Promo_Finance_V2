@@ -29,6 +29,7 @@ import { useContasBancarias, useEmpresas, ContaBancaria } from '@/hooks/useFinan
 import { EmptyState } from '@/components/ui/micro-interactions';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { LoadingSkeleton } from '@/components/ui/loading-skeleton';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import { supabase } from '@/integrations/supabase/client';
 import { importarExtratoParaBanco } from '@/lib/conciliacao/importar-extrato-banco';
 import { useQueryClient } from '@tanstack/react-query';
@@ -63,13 +64,15 @@ const bancoLogos: Record<string, { icon: typeof Landmark; color: string }> = {
 };
 
 export default function ContasBancarias() {
-  const { data: contas = [], isLoading } = useContasBancarias();
+  const contasQuery = useContasBancarias();
+  const { data: contas = [], isLoading } = contasQuery;
   const { data: empresas = [] } = useEmpresas();
   const [showSaldos, setShowSaldos] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedEmpresa, setSelectedEmpresa] = useState<string>('all');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingConta, setDeletingConta] = useState<ContaBancaria | null>(null);
+  const [contaEmEdicao, setContaEmEdicao] = useState<ContaBancaria | null>(null);
   const [isDeleting] = useState(false);
   const [transferenciaOpen, setTransferenciaOpen] = useState(false);
   const [regrasOpen, setRegrasOpen] = useState(false);
@@ -121,6 +124,15 @@ export default function ContasBancarias() {
       },
     });
   };
+
+  if (contasQuery.error) {
+    return (
+      <QueryErrorState
+        queries={contasQuery}
+        title="Não foi possível carregar as contas bancárias"
+      />
+    );
+  }
 
   if (isLoading) {
     return (
@@ -209,7 +221,7 @@ export default function ContasBancarias() {
       <div className="flex items-center gap-4">
         <Label>Filtrar por empresa:</Label>
         <Select value={selectedEmpresa} onValueChange={setSelectedEmpresa}>
-          <SelectTrigger className="w-[250px]">
+          <SelectTrigger aria-label="Filtrar por empresa" className="w-[250px]">
             <SelectValue placeholder="Todas as empresas" />
           </SelectTrigger>
           <SelectContent>
@@ -283,6 +295,7 @@ export default function ContasBancarias() {
                 bancoIcon={info.icon}
                 bancoColor={info.color}
                 onDelete={handleOpenDeleteDialog}
+                onEdit={setContaEmEdicao}
               />
             );
           })
@@ -323,6 +336,17 @@ export default function ContasBancarias() {
         isLoading={isDeleting}
         onConfirm={handleDeleteConta}
       />
+
+      {contaEmEdicao && (
+        <NovaContaDialog
+          key={contaEmEdicao.id}
+          open
+          onOpenChange={(aberto) => !aberto && setContaEmEdicao(null)}
+          empresas={empresas}
+          bancos={Object.keys(bancoLogos)}
+          contaEmEdicao={contaEmEdicao}
+        />
+      )}
 
       <TransferenciaDialog open={transferenciaOpen} onOpenChange={setTransferenciaOpen} />
       <RegrasConciliacaoDialog open={regrasOpen} onOpenChange={setRegrasOpen} />

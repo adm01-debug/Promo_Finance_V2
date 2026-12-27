@@ -188,7 +188,7 @@ function PreviewHoverCard({
           {description && (
             <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{description}</p>
           )}
-          {meta && <p className="text-xs text-muted-foreground/70 mt-2">{meta}</p>}
+          {meta && <p className="text-xs text-muted-foreground/80 mt-2">{meta}</p>}
         </div>
       </HoverCardContent>
     </HoverCard>

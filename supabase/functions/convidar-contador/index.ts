@@ -3,23 +3,17 @@
 // Gera token assinado para acesso read-only e envia e-mail via Resend
 // ============================================
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'npm:zod@3.23.8';
 import { create as createJwt, getNumericDate } from 'https://deno.land/x/djwt@v3.0.2/mod.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { corsHeaders, corsHeadersPara } from '../_shared/cors.ts';
 import { problem } from '../_shared/http-errors.ts';
-
+import { RequestSchema } from './schema.ts';
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
 import { resolverChaveAssinatura } from '../_shared/contador/assinatura.ts';
-const BodySchema = z.object({
-  empresa_id: z.string().uuid(),
-  email: z.string().trim().email().max(255),
-  nome: z.string().trim().max(120).optional(),
-  origin: z.string().url().optional(),
-});
+import { escaparHtml } from '../_shared/obrigacoes/digest.ts';
 
 async function sha256Hex(input: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
@@ -100,7 +94,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         corsHeaders
       );
     }
-    const parsed = BodySchema.safeParse(rawBody);
+    const parsed = RequestSchema.safeParse(rawBody);
     if (!parsed.success) {
       log.warn('invalid_body', {
         context: { errors: parsed.error.flatten().fieldErrors },
@@ -114,14 +108,19 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     // Sem esta checagem, qualquer usuário autenticado do sistema (mesmo de
     // outra empresa) podia convidar um "contador" com acesso read-only de
     // 30 dias para QUALQUER empresa, bastando informar o empresa_id (IDOR).
-    const { data: vinculo } = await admin
-      .from('user_empresas')
-      .select('role')
-      .eq('user_id', userId)
-      .eq('empresa_id', empresa_id)
-      .eq('ativo', true)
-      .maybeSingle();
-    if (!vinculo || !['admin', 'financeiro'].includes(vinculo.role)) {
+    // Mesmo critério da RLS de convites_contador e da tela: vínculo ativo com a
+    // empresa + papel global admin/financeiro (o papel do vínculo não conta).
+    const [{ data: vinculo }, { data: temPapel }] = await Promise.all([
+      admin
+        .from('user_empresas')
+        .select('empresa_id')
+        .eq('user_id', userId)
+        .eq('empresa_id', empresa_id)
+        .eq('ativo', true)
+        .maybeSingle(),
+      admin.rpc('has_any_role', { _user_id: userId, _roles: ['admin', 'financeiro'] }),
+    ]);
+    if (!vinculo || !temPapel) {
       log.warn('forbidden_empresa_access', { context: { empresa_id } });
       return res(
         {
@@ -187,8 +186,8 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         const html = `
         <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#0f172a">
           <h2 style="margin:0 0 12px">Acesso de contador concedido</h2>
-          <p>Olá${nome ? `, ${nome}` : ''}.</p>
-          <p>Você recebeu acesso de leitura ao painel tributário desta empresa. O link abaixo é válido por 7 dias e pode ser revogado pela empresa a qualquer momento.</p>
+          <p>Olá${nome ? `, ${escaparHtml(nome)}` : ''}.</p>
+          <p>Você recebeu acesso de leitura aos dados cadastrais desta empresa. O link abaixo é válido por 7 dias e pode ser revogado pela empresa a qualquer momento.</p>
           <p style="margin:24px 0">
             <a href="${link}" style="background:#2563eb;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600">Acessar painel</a>
           </p>
@@ -206,7 +205,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
           body: JSON.stringify({
             from: deps.env('RESEND_FROM') ?? 'PromoFinance <onboarding@resend.dev>',
             to: [email],
-            subject: 'Seu acesso ao painel tributário',
+            subject: 'Seu acesso de contador',
             html,
           }),
         });

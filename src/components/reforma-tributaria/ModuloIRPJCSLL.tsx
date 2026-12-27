@@ -1,6 +1,8 @@
 // COMPONENTE: MÓDULO IRPJ/CSLL LUCRO REAL
 // Apuração trimestral/anual completa
 
+import { EmpresaDaOperacao } from '@/components/empresa/EscolhaDaEmpresa';
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState, useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -31,16 +33,16 @@ import { IRPJCSLLLalurTab } from './irpj-csll/IRPJCSLLLalurTab';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Calculator, Plus } from 'lucide-react';
 import { useIRPJCSLL } from '@/hooks/useIRPJCSLL';
-import { useAllEmpresas } from '@/hooks/useEmpresas';
 
 interface ModuloIRPJCSLLProps {
   empresaId?: string;
 }
 
 export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps = {}) {
-  const { data: empresas } = useAllEmpresas();
   // A empresa do relatorio/painel manda; sem filtro, mantem a primeira da lista.
-  const empresaId = empresaIdProp || empresas?.[0]?.id;
+  // Filtro em "Todas": vale a empresa que a pessoa está usando, nunca a primeira da lista.
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
+  const empresaId = empresaIdProp || empresaEmUso?.id;
 
   const {
     apuracoes,
@@ -164,7 +166,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
             value={String(anoSelecionado)}
             onValueChange={(v) => setAnoSelecionado(Number(v))}
           >
-            <SelectTrigger className="w-[100px]">
+            <SelectTrigger aria-label="Ano" className="w-[100px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -188,6 +190,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                 <DialogDescription>Selecione o tipo e período</DialogDescription>
               </DialogHeader>
               <div className="grid gap-4 py-4">
+                <EmpresaDaOperacao empresaId={empresaId} />
                 <div>
                   <Label>Tipo de Apuração</Label>
                   <Select
@@ -196,7 +199,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                       setNovaApuracao((p) => ({ ...p, tipo: v }))
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Tipo de Apuração">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -212,7 +215,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                       value={String(novaApuracao.ano)}
                       onValueChange={(v) => setNovaApuracao((p) => ({ ...p, ano: Number(v) }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger aria-label="Ano">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -233,7 +236,7 @@ export function ModuloIRPJCSLL({ empresaId: empresaIdProp }: ModuloIRPJCSLLProps
                           setNovaApuracao((p) => ({ ...p, trimestre: Number(v) }))
                         }
                       >
-                        <SelectTrigger>
+                        <SelectTrigger aria-label="Trimestre">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

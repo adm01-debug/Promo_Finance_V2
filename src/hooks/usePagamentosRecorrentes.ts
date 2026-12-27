@@ -6,13 +6,7 @@ import { logger } from '@/lib/logger';
 import type { Database } from '@/integrations/supabase/types';
 
 export type FrequenciaPagamento =
-  | 'semanal'
-  | 'quinzenal'
-  | 'mensal'
-  | 'bimestral'
-  | 'trimestral'
-  | 'semestral'
-  | 'anual';
+  'semanal' | 'quinzenal' | 'mensal' | 'bimestral' | 'trimestral' | 'semestral' | 'anual';
 type TipoCobranca = Database['public']['Enums']['tipo_cobranca'];
 
 export interface PagamentoRecorrente {
@@ -63,6 +57,7 @@ export function usePagamentosRecorrentes() {
     data: pagamentosRecorrentes = [],
     isLoading,
     error,
+    refetch,
   } = useQuery({
     queryKey: ['pagamentos-recorrentes'],
     queryFn: async () => {
@@ -235,6 +230,7 @@ export function usePagamentosRecorrentes() {
     pagamentosRecorrentes,
     isLoading,
     error,
+    refetch,
     stats,
     createPagamentoRecorrente: createMutation.mutate,
     updatePagamentoRecorrente: updateMutation.mutate,

@@ -48,7 +48,7 @@ export function StandardFilterSection({
         <div className="flex flex-col lg:flex-row items-center gap-6 p-4 rounded-[2rem] bg-black/20 border border-line backdrop-blur-md">
           <div className="flex items-center gap-3 pl-4 border-r border-line-2 pr-4 h-8 hidden lg:flex">
             <SlidersHorizontal className="h-4 w-4 text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/80">
               {badge}
             </span>
           </div>

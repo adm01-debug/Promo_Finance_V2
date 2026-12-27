@@ -1,6 +1,5 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { exigirAdminOuVinculo, exigirInternaOuUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -10,11 +9,9 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
-const log = createLogger('gerar-acoes-recomendadas');
+import { RequestSchema } from './schema.ts';
 
-const AcoesRecomendadasBodySchema = z.object({
-  empresa_id: z.string().uuid().optional(),
-});
+const log = createLogger('gerar-acoes-recomendadas');
 
 interface AcaoIA {
   titulo: string;
@@ -58,7 +55,7 @@ serve(
         }
 
         const rawBody = await req.json().catch(() => ({}));
-        const validation = await validateContract(AcoesRecomendadasBodySchema, rawBody, req);
+        const validation = await validateContract(RequestSchema, rawBody, req);
         if (!validation.success) return validation.response;
         const empresaIdFilter: string | undefined = validation.data.empresa_id;
 

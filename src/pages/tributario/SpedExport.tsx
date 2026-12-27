@@ -14,7 +14,7 @@ export default function SpedExportPage() {
         <PageHeader
           title="Exportação SPED"
           subtitle="Geração de arquivos magnéticos para SPED Fiscal, Contribuições e Contábil."
-          badge="Compliance Legal"
+          badge="Conformidade legal"
           icon={BookOpen}
           gradientFrom="from-blue-700"
           gradientVia="via-primary"

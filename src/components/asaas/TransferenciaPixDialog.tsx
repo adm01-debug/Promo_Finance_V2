@@ -21,6 +21,8 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
 import { Loader2, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { EmpresaDaOperacao } from '@/components/empresa/EscolhaDaEmpresa';
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useAsaas } from '@/hooks/useAsaas';
 import { toast } from 'sonner';
 import { validateCPF, validateCNPJ } from '@/lib/validators'; // Assumed to exist or I will create it
@@ -33,6 +35,8 @@ interface Props {
 
 export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props) {
   const { transferirPix } = useAsaas(empresaId);
+  const { opcoes, temEscolha } = useEmpresaEmUso();
+  const empresaNome = temEscolha ? opcoes.find((o) => o.id === empresaId)?.nome : undefined;
 
   const [valor, setValor] = useState('');
   const [chavePix, setChavePix] = useState('');
@@ -113,10 +117,13 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
             <DialogDescription>Envie um Pix diretamente da conta ASAAS</DialogDescription>
           </DialogHeader>
 
+          <EmpresaDaOperacao empresaId={empresaId} />
+
           <div className="space-y-4 mt-2">
             <div className="space-y-2">
               <Label>Valor (R$) *</Label>
               <Input
+                aria-label="Valor (R$)"
                 type="number"
                 step="0.01"
                 min="0.01"
@@ -129,7 +136,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
               <div className="col-span-1 space-y-2">
                 <Label>Tipo</Label>
                 <Select value={tipoChave} onValueChange={setTipoChave}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Tipo">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -168,6 +175,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
             <div className="space-y-2">
               <Label>Descrição</Label>
               <Textarea
+                aria-label="Descrição"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
                 placeholder="Descrição da transferência..."
@@ -197,7 +205,7 @@ export function TransferenciaPixDialog({ open, onOpenChange, empresaId }: Props)
         isOpen={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         title="Confirmar Transferência Pix"
-        message={`Tem certeza que deseja transferir R$ ${parseFloat(valor || '0').toFixed(2)} para a chave ${chavePix}? Esta ação não pode ser desfeita.`}
+        message={`Tem certeza que deseja transferir R$ ${parseFloat(valor || '0').toFixed(2)} para a chave ${chavePix}${empresaNome ? `, saindo da conta de ${empresaNome}` : ''}? Esta ação não pode ser desfeita.`}
         type="danger"
         confirmText="Sim, Transferir"
         onConfirm={handleTransferir}

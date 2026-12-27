@@ -100,7 +100,7 @@ export function CobrancasTab({
             />
           </div>
           <Select value={filterStatus} onValueChange={setFilterStatus}>
-            <SelectTrigger className="w-full md:w-[200px]">
+            <SelectTrigger aria-label="Status" className="w-full md:w-[200px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -114,12 +114,14 @@ export function CobrancasTab({
           </Select>
           <div className="flex gap-2">
             <Input
+              aria-label="Data inicial"
               type="date"
               className="w-full md:w-[150px]"
               value={filterDateStart}
               onChange={(e) => setFilterDateStart(e.target.value)}
             />
             <Input
+              aria-label="Data final"
               type="date"
               className="w-full md:w-[150px]"
               value={filterDateEnd}

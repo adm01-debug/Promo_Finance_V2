@@ -87,13 +87,13 @@ export function ContasReceberTableRow({
       {showDiasAtraso && <DiasAtrasoCell conta={contaNormalizada} />}
       <StatusCell conta={contaNormalizada} />
       <TableCell className="p-6">
-        <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 leading-tight">
+        <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/80 leading-tight">
           {conta.contas_bancarias?.banco || '-'}
         </p>
       </TableCell>
       {showEmpresa && (
         <TableCell className="p-6">
-          <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/60 leading-tight">
+          <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground/80 leading-tight">
             {conta.empresas?.nome_fantasia || conta.empresas?.razao_social || 'GLOBAL'}
           </p>
         </TableCell>

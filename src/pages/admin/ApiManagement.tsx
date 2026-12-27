@@ -293,6 +293,7 @@ export default function ApiManagement() {
               <div className="space-y-2">
                 <Label>Nome da Chave</Label>
                 <Input
+                  aria-label="Nome da Chave"
                   value={newKeyName}
                   onChange={(e) => setNewKeyName(e.target.value)}
                   placeholder="Ex: Integração ERP"

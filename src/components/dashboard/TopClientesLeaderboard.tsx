@@ -41,7 +41,7 @@ export function TopClientesLeaderboard({ topClientesReceita }: TopClientesLeader
             </div>
             Elite Entity Leaderboard
           </CardTitle>
-          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+          <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/80">
             Top 10 Performance de Receita
           </CardDescription>
         </CardHeader>

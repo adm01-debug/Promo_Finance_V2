@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useSolicitacoesAprovacao, SolicitacaoAprovacao } from '@/hooks/useAprovacoes';
 import { formatCurrency, formatDateTime } from '@/lib/formatters';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const getStatusConfig = (status: SolicitacaoAprovacao['status']) => {
   switch (status) {
@@ -30,7 +31,17 @@ const getStatusConfig = (status: SolicitacaoAprovacao['status']) => {
 };
 
 export const HistoricoAprovacoes = () => {
-  const { data: solicitacoes, isLoading } = useSolicitacoesAprovacao();
+  const consulta = useSolicitacoesAprovacao();
+  const { data: solicitacoes, isLoading } = consulta;
+
+  if (consulta.error) {
+    return (
+      <QueryErrorState
+        queries={consulta}
+        title="Não foi possível carregar o histórico de aprovações"
+      />
+    );
+  }
 
   if (isLoading) {
     return (

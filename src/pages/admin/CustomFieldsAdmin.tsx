@@ -134,7 +134,7 @@ export default function CustomFieldsAdmin() {
           <PageHeader
             title="Campos Customizados"
             subtitle="Adicione campos extras aos seus registros sem a necessidade de desenvolvedores."
-            badge="Personalização Enterprise"
+            badge="Personalização"
             icon={Settings2}
             gradientFrom="from-purple-600"
             gradientVia="via-primary"
@@ -269,7 +269,7 @@ export default function CustomFieldsAdmin() {
                 value={formData.entity_type}
                 onValueChange={(val: EntityType) => setFormData({ ...formData, entity_type: val })}
               >
-                <SelectTrigger className="bg-card/5 border-border">
+                <SelectTrigger aria-label="Entidade de Destino" className="bg-card/5 border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-border text-foreground">
@@ -286,6 +286,7 @@ export default function CustomFieldsAdmin() {
               <div className="space-y-2">
                 <Label>Label (Exibição)</Label>
                 <Input
+                  aria-label="Label (Exibição)"
                   value={formData.label}
                   onChange={(e) => setFormData({ ...formData, label: e.target.value })}
                   placeholder="Ex: Cor Favorita"
@@ -295,6 +296,7 @@ export default function CustomFieldsAdmin() {
               <div className="space-y-2">
                 <Label>Nome Técnico (DB)</Label>
                 <Input
+                  aria-label="Nome Técnico (DB)"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Ex: cor_favorita"
@@ -310,7 +312,7 @@ export default function CustomFieldsAdmin() {
                 value={formData.field_type}
                 onValueChange={(val: FieldType) => setFormData({ ...formData, field_type: val })}
               >
-                <SelectTrigger className="bg-card/5 border-border">
+                <SelectTrigger aria-label="Tipo de Dado" className="bg-card/5 border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-border text-foreground">
@@ -327,6 +329,7 @@ export default function CustomFieldsAdmin() {
               <div className="space-y-2">
                 <Label>Opções (separadas por vírgula)</Label>
                 <Input
+                  aria-label="Opções (separadas por vírgula)"
                   value={formData.options}
                   onChange={(e) => setFormData({ ...formData, options: e.target.value })}
                   placeholder="Azul, Verde, Vermelho"
@@ -338,6 +341,7 @@ export default function CustomFieldsAdmin() {
             <div className="space-y-2">
               <Label>Placeholder / Dica</Label>
               <Input
+                aria-label="Placeholder / Dica"
                 value={formData.placeholder}
                 onChange={(e) => setFormData({ ...formData, placeholder: e.target.value })}
                 placeholder="Dica para o usuário"

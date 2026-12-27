@@ -51,7 +51,7 @@ export function ConciliacaoTributariaPanel({ empresaId }: Props) {
         </div>
         <div className="flex items-center gap-3">
           <Select value={String(mes)} onValueChange={(v) => setMes(Number(v))}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger aria-label="Mês" className="w-[140px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -63,7 +63,7 @@ export function ConciliacaoTributariaPanel({ empresaId }: Props) {
             </SelectContent>
           </Select>
           <Select value={String(ano)} onValueChange={(v) => setAno(Number(v))}>
-            <SelectTrigger className="w-[100px]">
+            <SelectTrigger aria-label="Ano" className="w-[100px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

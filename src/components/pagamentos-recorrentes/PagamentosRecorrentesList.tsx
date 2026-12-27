@@ -36,7 +36,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePagamentosRecorrentes, PagamentoRecorrente } from '@/hooks/usePagamentosRecorrentes';
-import { formatCurrency } from '@/lib/formatters';
+import { formatCurrency, parseDateOnly } from '@/lib/formatters';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const frequenciaLabels: Record<string, string> = {
   semanal: 'Semanal',
@@ -52,6 +53,8 @@ export function PagamentosRecorrentesList() {
   const {
     pagamentosRecorrentes,
     isLoading,
+    error,
+    refetch,
     stats,
     toggleAtivo,
     deletePagamentoRecorrente,
@@ -67,6 +70,15 @@ export function PagamentosRecorrentesList() {
       setDeleteId(null);
     }
   };
+
+  if (error) {
+    return (
+      <QueryErrorState
+        queries={{ error, refetch }}
+        title="Não foi possível carregar os pagamentos recorrentes"
+      />
+    );
+  }
 
   if (isLoading) {
     return (
@@ -244,7 +256,9 @@ function PagamentoRecorrenteCard({
                   <Clock className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground flex-shrink-0" />
                   <span className="truncate">
                     {pagamento.proxima_geracao
-                      ? format(new Date(pagamento.proxima_geracao), 'dd/MM/yy', { locale: ptBR })
+                      ? format(parseDateOnly(pagamento.proxima_geracao), 'dd/MM/yy', {
+                          locale: ptBR,
+                        })
                       : 'N/A'}
                   </span>
                 </div>

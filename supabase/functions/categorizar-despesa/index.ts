@@ -1,10 +1,10 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import {
-  CategorizarDespesaSchema,
   corsHeaders,
   validatePayload,
   createErrorResponse,
+  parseJsonBody,
 } from '../_shared/validation.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { exigirUsuario } from '../_shared/auth-guard.ts';
@@ -15,13 +15,9 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
-const log = createLogger('categorizar-despesa');
+import { RequestSchema } from './schema.ts';
 
-// E-157: lista vazia é falha de schema (422 com `fields`), não checagem manual
-// depois do parse.
-const CategorizarDespesaNaoVazia = CategorizarDespesaSchema.extend({
-  despesas: CategorizarDespesaSchema.shape.despesas.min(1, 'Nenhuma despesa fornecida'),
-});
+const log = createLogger('categorizar-despesa');
 
 interface Despesa {
   id?: string;
@@ -66,13 +62,10 @@ export const handler = async (req: Request): Promise<Response> => {
       if (!rl.allowed) return rateLimitResponse(rl, corsHeaders);
     }
 
-    const rawBody = await req.json();
-    const validation = validatePayload(
-      CategorizarDespesaNaoVazia,
-      rawBody,
-      'categorizar-despesa',
-      req
-    );
+    const corpo = await parseJsonBody(req, 'categorizar-despesa');
+    if (!corpo.success) return corpo.response;
+    const rawBody = corpo.data;
+    const validation = validatePayload(RequestSchema, rawBody, 'categorizar-despesa', req);
     if (!validation.success) {
       return validation.response;
     }

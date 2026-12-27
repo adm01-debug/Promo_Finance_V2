@@ -235,7 +235,7 @@ export function ConciliacaoAuditPanel() {
                 <User className="h-3 w-3" /> Usuário
               </label>
               <Select value={userFilter} onValueChange={setUserFilter}>
-                <SelectTrigger className="bg-background">
+                <SelectTrigger aria-label="Todos os usuários" className="bg-background">
                   <SelectValue placeholder="Todos os usuários" />
                 </SelectTrigger>
                 <SelectContent>
@@ -253,7 +253,7 @@ export function ConciliacaoAuditPanel() {
                 <Shield className="h-3 w-3" /> Classificação
               </label>
               <Select value={classFilter} onValueChange={setClassFilter}>
-                <SelectTrigger className="bg-background">
+                <SelectTrigger aria-label="Todas as regras" className="bg-background">
                   <SelectValue placeholder="Todas as regras" />
                 </SelectTrigger>
                 <SelectContent>
@@ -269,7 +269,7 @@ export function ConciliacaoAuditPanel() {
                 <Zap className="h-3 w-3" /> Conta Bancária
               </label>
               <Select value={accountFilter} onValueChange={setAccountFilter}>
-                <SelectTrigger className="bg-background">
+                <SelectTrigger aria-label="Todas as contas" className="bg-background">
                   <SelectValue placeholder="Todas as contas" />
                 </SelectTrigger>
                 <SelectContent>
@@ -290,6 +290,7 @@ export function ConciliacaoAuditPanel() {
                   <Clock className="h-3 w-3" /> De
                 </label>
                 <Input
+                  aria-label="De"
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
@@ -301,6 +302,7 @@ export function ConciliacaoAuditPanel() {
                   <Clock className="h-3 w-3" /> Até
                 </label>
                 <Input
+                  aria-label="Até"
                   type="date"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}

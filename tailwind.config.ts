@@ -18,6 +18,20 @@ export default {
       },
     },
     extend: {
+      textColor: {
+        primary: {
+          DEFAULT: 'hsl(var(--primary-text))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
+        secondary: {
+          DEFAULT: 'hsl(var(--muted-foreground))',
+          foreground: 'hsl(var(--secondary-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--primary-text))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+      },
       fontFamily: {
         sans: ['var(--font-body)', 'Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         heading: ['var(--font-heading)', 'Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],

@@ -362,6 +362,7 @@ export function ContingenciaNFe() {
                     </div>
                   </div>
                   <Switch
+                    aria-label="Monitoramento automático"
                     checked={semIntegracao ? false : autoCheck}
                     onCheckedChange={setAutoCheck}
                     disabled={semIntegracao}

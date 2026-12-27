@@ -2,19 +2,12 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { createLogger } from '../_shared/observability.ts';
 import { validateContract } from '../_shared/contract-validator.ts';
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 
 import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
+import { RequestSchema } from './schema.ts';
 import { problem } from '../_shared/http-errors.ts';
-const _ConfFiscalSchema = z.object({
-  empresa_id: z.string().uuid(),
-  periodo: z
-    .string()
-    .regex(/^\d{4}-\d{2}$/)
-    .optional(),
-});
 
 interface CheckResult {
   id: string;
@@ -66,16 +59,11 @@ Deno.serve(
       }
 
       const _raw = await req.json().catch(() => ({}));
-      const _v = await validateContract(_ConfFiscalSchema, _raw, req);
+      const _v = await validateContract(RequestSchema, _raw, req);
       if (!_v.success) return _v.response;
       const body = _v.data;
-      const empresa_id = body.empresa_id as string | undefined;
+      const { empresa_id } = body;
       const periodo = (body.periodo as string) ?? new Date().toISOString().slice(0, 7);
-
-      if (!empresa_id) {
-        await logger.flush();
-        return problem(req, 'VALIDATION_ERROR', 'empresa_id obrigatório');
-      }
 
       // user_roles é global (não por empresa) — sem esta checagem, qualquer
       // usuário autenticado com role admin/financeiro/visualizador em UMA

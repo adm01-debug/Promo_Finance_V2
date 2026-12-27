@@ -22,7 +22,7 @@ export function MfaChallenge() {
   const confirmar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (codigo.length !== 6) {
-      setErro('Digite o c?digo de 6 d?gitos.');
+      setErro('Digite o código de 6 dígitos.');
       return;
     }
     setEnviando(true);
@@ -31,8 +31,8 @@ export function MfaChallenge() {
       await verifyCode(codigo);
       // O onAuthStateChange do useNivelGarantia rel? o aal e libera o gate.
     } catch (err) {
-      logger.error('[MfaChallenge] falha ao verificar c?digo', err);
-      setErro('C?digo inv?lido ou expirado. Tente novamente.');
+      logger.error('[MfaChallenge] falha ao verificar código', err);
+      setErro('Código inválido ou expirado. Tente novamente.');
       setCodigo('');
     } finally {
       setEnviando(false);
@@ -51,15 +51,15 @@ export function MfaChallenge() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             <ShieldCheck className="h-6 w-6 text-primary" />
           </div>
-          <CardTitle>Verifica??o em duas etapas</CardTitle>
+          <CardTitle>Verificação em duas etapas</CardTitle>
           <CardDescription>
-            Sua conta exige um c?digo do aplicativo autenticador para continuar.
+            Sua conta exige um código do aplicativo autenticador para continuar.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={confirmar} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="mfa-codigo">C?digo de 6 d?gitos</Label>
+              <Label htmlFor="mfa-codigo">Código de 6 dígitos</Label>
               <Input
                 id="mfa-codigo"
                 inputMode="numeric"
@@ -78,7 +78,7 @@ export function MfaChallenge() {
               </p>
             )}
             <Button type="submit" className="w-full" disabled={enviando}>
-              {enviando ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Confirmar c?digo'}
+              {enviando ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Confirmar código'}
             </Button>
             <Button
               type="button"
