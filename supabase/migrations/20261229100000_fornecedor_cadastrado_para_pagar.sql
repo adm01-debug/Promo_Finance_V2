@@ -8,8 +8,8 @@
 --   * fornecedor digitado passa pela mesma alçada do cadastrado: até o limite aprova o analista;
 --   * tributo, salário e devolução ao cliente também: a dispensa é só do cadastro;
 --   * tarifa bancária é a única sem aprovação até o limite, porque o banco já debitou. Fica
---     registrada, aparece no painel e, acima do limite, segue com a Diretora. Trocar uma conta
---     para ela depois de lançada pede aprovação;
+--     registrada, aparece no painel e, quando as tarifas do dia passam do limite, segue com a
+--     Diretora. Em nome de fornecedor cadastrado, ou trocada depois de lançada, pede aprovação;
 --   * o bloqueio existe e nasce desligado.
 --
 -- O que muda:
@@ -192,10 +192,31 @@ AS $function$
                     ORDER BY r.id DESC LIMIT 1), false)
 $function$;
 
+CREATE OR REPLACE FUNCTION private.categoria_dispensada(p_categoria_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p_categoria_id IS NOT NULL AND private.exigencia_fornecedor_ligada('isencao', p_categoria_id)
+$function$;
+
+-- Tarifa bancária: a migration marca, e nenhuma tela muda. Vale enquanto for dispensada do cadastro.
+CREATE OR REPLACE FUNCTION private.categoria_sem_aprovacao(p_categoria_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT private.categoria_dispensada(p_categoria_id)
+     AND private.exigencia_fornecedor_ligada('sem_aprovacao', p_categoria_id)
+$function$;
+
 -- Por onde duas contas são reconhecidas como do mesmo recebedor: cadastro, documento ou nome.
 -- O que foi digitado traz junto as chaves do cadastro correspondente: uma conta com o nome e
--- outra com o CNPJ do mesmo fornecedor se encontram. Sem nada disso, juntam-se as dispensadas
--- da mesma categoria e, à parte, todas as sem identificação.
+-- outra com o CNPJ do mesmo fornecedor se encontram. As tarifas bancárias do dia somam todas
+-- juntas, seja qual for o nome. Sem nada disso, juntam-se as dispensadas da mesma categoria e,
+-- à parte, todas as sem identificação.
 CREATE OR REPLACE FUNCTION private.chaves_do_recebedor(
   p_fornecedor_id uuid, p_nome text, p_documento text, p_categoria_id uuid)
 RETURNS text[]
@@ -220,6 +241,8 @@ AS $function$
     SELECT 'forn:' || x.id FROM cadastros x
     UNION
     SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id
+    UNION
+    SELECT 'tarifa-bancaria' WHERE private.categoria_sem_aprovacao(p_categoria_id)
   )
   SELECT COALESCE(
     (SELECT array_agg(chave ORDER BY chave) FROM k),
@@ -271,26 +294,6 @@ CREATE TABLE IF NOT EXISTS private.contas_dispensadas_depois (
 ALTER TABLE private.contas_dispensadas_depois ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON private.contas_dispensadas_depois FROM PUBLIC, anon, authenticated, service_role;
 
-CREATE OR REPLACE FUNCTION private.categoria_dispensada(p_categoria_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE SECURITY DEFINER
-SET search_path TO ''
-AS $function$
-  SELECT p_categoria_id IS NOT NULL AND private.exigencia_fornecedor_ligada('isencao', p_categoria_id)
-$function$;
-
--- Tarifa bancária: a migration marca, e nenhuma tela muda. Vale enquanto for dispensada do cadastro.
-CREATE OR REPLACE FUNCTION private.categoria_sem_aprovacao(p_categoria_id uuid)
-RETURNS boolean
-LANGUAGE sql
-STABLE SECURITY DEFINER
-SET search_path TO ''
-AS $function$
-  SELECT private.categoria_dispensada(p_categoria_id)
-     AND private.exigencia_fornecedor_ligada('sem_aprovacao', p_categoria_id)
-$function$;
-
 -- A troca de categoria tira alguma exigência da conta?
 CREATE OR REPLACE FUNCTION private.troca_para_dispensada(p_de uuid, p_para uuid)
 RETURNS boolean
@@ -316,6 +319,10 @@ AS $function$
      AND private.categoria_sem_aprovacao(p_categoria_id)
      AND NOT EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id)
      AND NOT EXISTS (SELECT 1 FROM private.contas_dispensadas_depois x WHERE x.conta_pagar_id = p_conta_pagar_id)
+     -- Nome ou documento de fornecedor cadastrado: é pagamento a fornecedor, não tarifa.
+     AND NOT EXISTS (SELECT 1 FROM public.contas_pagar c,
+                            unnest(private.chaves_do_recebedor(NULL, c.fornecedor_nome, c.fornecedor_documento, NULL)) k
+                      WHERE c.id = p_conta_pagar_id AND k LIKE 'forn:%')
 $function$;
 REVOKE ALL ON FUNCTION private.categoria_dispensada(uuid), private.categoria_sem_aprovacao(uuid),
   private.troca_para_dispensada(uuid, uuid), private.dispensa_aprovacao(uuid, uuid, uuid)

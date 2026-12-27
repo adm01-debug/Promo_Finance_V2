@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(96);
+SELECT plan(98);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -215,6 +215,10 @@ SELECT pg_temp.conta('tb2', 3000, 'Banco Inter', NULL, '2031-02-21', tarifa) FRO
 SELECT is(pg_temp.paga('tb1'), 'ok 1', 'tarifa bancária é paga sem aprovação');
 SELECT is((SELECT situacao || '/' || sem_aprovacao FROM public.pagamentos_sem_cadastro WHERE conta_pagar_id = pg_temp.id('tb1')), 'isento/true', 'e fica registrada como paga sem aprovação');
 SELECT is(pg_temp.paga('tb2'), :acima, 'acima do limite, na soma do dia, segue com a Diretora');
+SELECT pg_temp.conta('td' || n, 4900, 'Tarifa ' || chr(64 + n), NULL, '2031-02-24', tarifa) FROM _fx, generate_series(1, 4) n;
+SELECT is((SELECT string_agg(pg_temp.paga('td' || n), '|' ORDER BY n) FROM generate_series(1, 4) n), array_to_string(array_fill(:acima::text, ARRAY[4]), '|'), 'dividir em nomes não livra: as tarifas do dia somam juntas');
+SELECT pg_temp.conta('te1', 900, 'Tintas Boa Vista', NULL, '2031-02-25', tarifa), pg_temp.conta('te2', 900, 'Banco Qualquer', '33.000.167/0001-01', '2031-02-26', tarifa) FROM _fx;
+SELECT is(pg_temp.paga('te1') || pg_temp.paga('te2'), :exige::text || :exige::text, 'tarifa com o nome ou o CNPJ de fornecedor cadastrado pede aprovação');
 SELECT pg_temp.conta('tb3', 900, 'Prefeitura Velha', NULL, '2031-02-22', imposto) FROM _fx;
 SELECT is(pg_temp.muda('lanca', 'tb3', format('categoria_id = %L', tarifa)) || pg_temp.paga('tb3'), 'ok 1' || :exige, 'trocar de imposto para tarifa depois de lançar não livra da aprovação') FROM _fx;
 SELECT pg_temp.conta('tb4', 900, NULL, NULL, '2031-02-23', tarifa, forn) FROM _fx;
