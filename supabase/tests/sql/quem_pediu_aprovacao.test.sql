@@ -5,9 +5,9 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(12);
+SELECT plan(18);
 
-CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS fora, gen_random_uuid() AS carla,
+CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS fora, gen_random_uuid() AS carla, gen_random_uuid() AS rita,
   gen_random_uuid() AS empresa, gen_random_uuid() AS outra;
 CREATE TEMP TABLE _p AS SELECT e.key AS nome, e.value::uuid AS id FROM _fx f, jsonb_each_text(to_jsonb(f) - 'empresa' - 'outra') e;
 INSERT INTO auth.users (id, email) SELECT id, nome || '@teste.invalid' FROM _p;
@@ -45,6 +45,16 @@ SELECT is(pg_temp.ve('fora'), 'nada', 'aprovador de outra empresa não vê');
 SELECT is(pg_temp.ve('anon'), 'permission denied for function quem_pediu_aprovacao', 'sem login, a função não abre');
 SELECT is(pg_temp.api('dora', format('SELECT count(*)::text FROM public.profiles WHERE id = %L', (SELECT carla FROM _fx))), '0', 'e o cadastro da pessoa continua fechado');
 SELECT is(pg_temp.api('dora', 'SELECT count(*)::text FROM public.quem_pediu_aprovacao(NULL)'), '0', 'sem lista, nada volta');
+-- O substituto só vê o pedido em que está substituindo (20261229180100).
+UPDATE public.papeis_alcada_pagamento SET ativo = false WHERE user_id = (SELECT fora FROM _fx);
+INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT otto, 'substituto_diretora' FROM _fx UNION ALL SELECT ana, 'substituto_diretora' FROM _fx UNION ALL SELECT rita, 'substituto_reserva' FROM _fx;
+SELECT is(pg_temp.ve('otto'), 'nada', 'com a Diretora em serviço, o substituto não vê');
+SELECT is(pg_temp.ve('ana'), 'pequena _t carla', 'nem a analista passa a ver o pedido grande por também ser substituta');
+SELECT is(pg_temp.api('dora', 'SELECT (public.marcar_ausencia_alcada((now() AT TIME ZONE ''America/Sao_Paulo'')::date, (now() AT TIME ZONE ''America/Sao_Paulo'')::date, ''consulta'') IS NOT NULL)::text'), 'true', 'a Diretora marca que está fora hoje');
+SELECT is(pg_temp.ve('otto'), 'grande _t carla, pequena _t carla', 'com ela fora, o substituto vê quem pediu');
+SELECT is(pg_temp.ve('rita'), 'nada', 'a reserva, que não foi chamada, não vê');
+SELECT pg_temp.api('dora', 'SELECT public.encerrar_ausencia_alcada((SELECT id FROM public.ausencias_alcada WHERE encerrada_em IS NULL LIMIT 1))');
+SELECT is(pg_temp.ve('otto'), 'nada', 'ela voltou: o substituto deixa de ver');
 UPDATE public.user_roles SET is_active = false WHERE user_id = (SELECT dora FROM _fx);
 SELECT is(pg_temp.ve('dora'), 'nada', 'quem perdeu o acesso ao Financeiro deixa de ver, mesmo ainda na alçada');
 UPDATE public.user_roles SET is_active = true WHERE user_id = (SELECT dora FROM _fx);
