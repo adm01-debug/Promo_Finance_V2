@@ -1,6 +1,6 @@
 // Edge `tarefas-api` do sistema dono das tarefas. Deploy com verify_jwt = false
 // (a autenticação é a assinatura HMAC). Segredo: PROMO_TAREFAS_WEBHOOK_SECRETS.
-import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
+import { createClient } from 'npm:@supabase/supabase-js@2';
 import { lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
 import { criarBancoSupabase } from '../_shared/promo-tarefas/bancoSupabase.ts';
 import { criarHandlerApi } from '../_shared/promo-tarefas/api.ts';
