@@ -1,3 +1,4 @@
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
@@ -67,16 +68,15 @@ type Periodo = 3 | 6 | 12;
 
 export default function DashboardTributario() {
   const { data: empresas = [] } = useAllEmpresas();
+  const { empresa: empresaEmUso } = useEmpresaEmUso();
   const [empresaId, setEmpresaId] = useState<string | undefined>();
   const [periodo, setPeriodo] = useState<Periodo>(12);
   const [relatorioOpen, setRelatorioOpen] = useState(false);
   const [anoRelatorio, setAnoRelatorio] = useState<number>(new Date().getFullYear());
 
   useEffect(() => {
-    if (!empresaId && empresas.length > 0) {
-      setEmpresaId(empresas[0].id);
-    }
-  }, [empresas, empresaId]);
+    if (!empresaId && empresaEmUso) setEmpresaId(empresaEmUso.id);
+  }, [empresaEmUso, empresaId]);
 
   const empresaSelecionada = empresas.find((e) => e.id === empresaId);
   const { kpis, serie, simulacao, oportunidades, vencimentos, alertas, isLoading } =
