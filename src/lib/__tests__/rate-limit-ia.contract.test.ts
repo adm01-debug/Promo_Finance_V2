@@ -19,9 +19,10 @@ import { join } from 'node:path';
  * chamador único e confiável).
  */
 const DIR = join(process.cwd(), 'supabase/functions');
-// DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
-  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
+  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com/;
+// Nome do provider no `_shared/ia.ts` (URL importada, não literal na edge).
+const PROVIDER_COMPARTILHADO = /IA_CHAT_URL|IA_OCR_URL/;
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
@@ -30,7 +31,7 @@ function edgesQueChamamIA() {
     .map((entrada) => ({
       nome: entrada.name,
       // A edge pode importar o URL de `_shared` (ex.: `ia.ts` com o provider
-      // atual); varre tamb?m os m?dulos locais para n?o deixar de ver a chamada.
+      // atual); varre também os módulos locais para n?o deixar de ver a chamada.
       fonte:
         readFileSync(join(DIR, entrada.name, 'index.ts'), 'utf8') +
         readdirSync(join(DIR, entrada.name))
