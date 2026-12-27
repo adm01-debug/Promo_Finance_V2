@@ -5,6 +5,7 @@
 
 import { redigirTexto } from './observability.ts';
 import { framesDo, segundoPlano } from './edge-observability.ts';
+import { limparEvento } from './sentry-mascara.ts';
 
 const SENTRY_ENVIRONMENT = Deno.env.get('SENTRY_ENVIRONMENT') ?? 'production';
 
@@ -77,7 +78,7 @@ export function captureException(error: unknown, context?: Record<string, string
       'X-Sentry-Auth': `Sentry sentry_version=7,sentry_key=${target.publicKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(limparEvento(payload)),
   })
     .then((res) => {
       // Sem esta checagem um 4xx/5xx do Sentry passava como sucesso silencioso.

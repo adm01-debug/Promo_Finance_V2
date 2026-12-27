@@ -12,6 +12,7 @@
 // direto na tabela edge_function_logs.
 
 import { createLogger, redigirTexto } from './observability.ts';
+import { limparEvento } from './sentry-mascara.ts';
 
 type Handler = (req: Request, ctx?: ObservabilityContext) => Promise<Response> | Response;
 
@@ -100,7 +101,7 @@ export function capturarExcecaoSentry(
   const corpo = [
     JSON.stringify({ event_id: eventId }),
     JSON.stringify({ type: 'event' }),
-    JSON.stringify(evento),
+    JSON.stringify(limparEvento(evento)),
   ].join('\n');
   return fetch(target.url, {
     method: 'POST',
