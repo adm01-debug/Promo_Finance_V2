@@ -1,5 +1,5 @@
 -- ============================================================
--- pgTAP: saldo do fabricado só com a compra completa (migration 20261229160200)
+-- pgTAP: saldo do fabricado só com a compra completa (migration 20261229170200)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/saldo_so_com_compra_completa.test.sql
 -- Tudo entra pela caixa de entrada, como em produção. Dentro de BEGIN/ROLLBACK.
 -- ============================================================

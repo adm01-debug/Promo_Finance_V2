@@ -1,5 +1,5 @@
 -- ============================================================
--- pgTAP: desfazer pagamento manual (migration 20261229160300, parte A)
+-- pgTAP: desfazer pagamento manual (migration 20261229170300, parte A)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/desfazer_pagamento.test.sql
 -- Tudo com o papel da API. Postgres descartável, dentro de BEGIN/ROLLBACK.
 -- ============================================================

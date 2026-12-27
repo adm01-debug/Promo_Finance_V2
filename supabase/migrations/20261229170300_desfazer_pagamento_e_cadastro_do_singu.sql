@@ -96,7 +96,7 @@ AS $function$
 $function$;
 REVOKE ALL ON FUNCTION private.dia_do_lancamento(timestamptz) FROM PUBLIC, anon, authenticated;
 
--- Soma do dia: a da 20261229160060, contando também o pagamento que outra conta desfez.
+-- Soma do dia: a da 20261229100000, contando também o pagamento que outra conta desfez.
 CREATE OR REPLACE FUNCTION private.valor_para_alcada(
   p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL)
 RETURNS numeric
