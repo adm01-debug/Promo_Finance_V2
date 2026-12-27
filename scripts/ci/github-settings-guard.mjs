@@ -413,6 +413,41 @@ async function checarSelectedActions() {
   return divergencias;
 }
 
+/**
+ * Regras que precisam existir pelo nome, ligadas, no ramo certo e com a verificacao dentro.
+ * Contar so a quantidade nao acusaria alguem desligar a regra sem apaga-la.
+ */
+async function conferirRulesetsObrigatorios(rulesets) {
+  const divergencias = [];
+  for (const exigida of baseline.rulesets_obrigatorios ?? []) {
+    const campo = `rulesets["${exigida.nome}"]`;
+    const resumo = rulesets.find((r) => r?.name === exigida.nome);
+    if (!resumo) {
+      divergencias.push({ campo, esperado: 'existe', encontrado: '(ausente)', restauravel: false });
+      continue;
+    }
+    // A lista da API nao traz ramos nem verificacoes: so o detalhe traz.
+    const caminho = `/repos/${OWNER}/${REPO_NAME}/rulesets/${resumo.id}`;
+    const regra = await ghAdmin('GET', caminho);
+    if (!regra || typeof regra !== 'object' || !regra.enforcement) {
+      throw new NaoVerificavel(caminho, 200, 'resposta sem o detalhe da regra');
+    }
+    const ramos = regra.conditions?.ref_name?.include ?? [];
+    const verificacoes = (regra.rules ?? [])
+      .flatMap((r) => r.parameters?.required_status_checks ?? [])
+      .map((v) => v.context);
+    if (regra.enforcement !== exigida.situacao) {
+      divergencias.push({ campo: `${campo}.situacao`, esperado: exigida.situacao, encontrado: regra.enforcement, restauravel: false });
+    }
+    for (const [nome, esperados, lidos] of [['ramos', exigida.ramos, ramos], ['verificacoes', exigida.verificacoes, verificacoes]]) {
+      if (!esperados.every((e) => lidos.includes(e))) {
+        divergencias.push({ campo: `${campo}.${nome}`, esperado: esperados.join(', '), encontrado: lidos.join(', ') || '(nenhum)', restauravel: false });
+      }
+    }
+  }
+  return divergencias;
+}
+
 async function checarRulesets() {
   const rulesets = await ghAdmin('GET', `/repos/${OWNER}/${REPO_NAME}/rulesets`);
   // `null`/objeto NAO e "0 rulesets": contava como 0 e aprovava o baseline `rulesets_count: 0`.
@@ -425,7 +460,7 @@ async function checarRulesets() {
   if (encontrado !== esperado) {
     divergencias.push({ campo: 'rulesets.count', esperado, encontrado, restauravel: false });
   }
-  return divergencias;
+  return [...divergencias, ...(await conferirRulesetsObrigatorios(rulesets))];
 }
 
 async function checarEnvironments() {
@@ -644,6 +679,11 @@ export function validarBaseline(bl) {
   if (bl.workflow_permissions !== undefined && !ehObjeto(bl.workflow_permissions)) erros.push('workflow_permissions nao e objeto');
   if (bl.security_and_analysis !== undefined && !ehObjeto(bl.security_and_analysis)) erros.push('security_and_analysis nao e objeto');
   if (bl.rulesets_count !== undefined && !(Number.isInteger(bl.rulesets_count) && bl.rulesets_count >= 0)) erros.push('rulesets_count deve ser inteiro >= 0');
+  const listaDeTextos = (v) => Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === 'string' && x !== '');
+  if (bl.rulesets_obrigatorios !== undefined && !(Array.isArray(bl.rulesets_obrigatorios) && bl.rulesets_obrigatorios.every(
+    (r) => ehObjeto(r) && listaDeTextos([r.nome, r.situacao]) && listaDeTextos(r.ramos) && listaDeTextos(r.verificacoes)))) {
+    erros.push('rulesets_obrigatorios deve ser lista de { nome, situacao, ramos, verificacoes }');
+  }
   if (!Array.isArray(bl.environments) || !bl.environments.every((e) => typeof e === 'string' && e !== '')) {
     erros.push('environments deve ser lista de nomes');
   }

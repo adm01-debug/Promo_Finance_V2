@@ -136,7 +136,8 @@ function stub(
     "  if (p.endsWith('/actions/permissions/workflow')) return " + workflowPerms + ';',
     "  if (p.endsWith('/actions/permissions/selected-actions')) return " + selected + ';',
     "  if (p.indexOf('/actions/permissions') !== -1) return " + actions + ';',
-    "  if (method === 'GET' && p.endsWith('/rulesets')) return send([]);",
+    "  if (method === 'GET' && p.endsWith('/rulesets')) return send(" + JSON.stringify([travaOk()]) + ');',
+    "  if (method === 'GET' && p.endsWith('/rulesets/7')) return send(" + JSON.stringify(travaOk()) + ');',
     "  if (p.indexOf('/environments') !== -1) return " + envs + ';',
     "  if (method === 'GET' && p === '/repos/o/r') return " + repo + ';',
     "  if (method === 'GET') return send({});",
@@ -489,6 +490,18 @@ const repoOk = () => ({
   delete_branch_on_merge: true, squash_merge_commit_message: 'COMMIT_MESSAGES', squash_merge_commit_title: 'COMMIT_OR_PR_TITLE',
   security_and_analysis: { secret_scanning: { status: 'enabled' }, secret_scanning_push_protection: { status: 'enabled' } },
 });
+// A trava de banco como a API devolve no detalhe da regra, conforme o baseline.
+function travaOk(extra = {}) {
+  const [exigida] = BASELINE.rulesets_obrigatorios;
+  return {
+    id: 7,
+    name: exigida.nome,
+    enforcement: 'active',
+    conditions: { ref_name: { include: exigida.ramos, exclude: [] } },
+    rules: [{ type: 'required_status_checks', parameters: { required_status_checks: exigida.verificacoes.map((context) => ({ context })) } }],
+    ...extra,
+  };
+}
 const envsOk = () => ({ total_count: 4, environments: BASELINE.environments.map((name) => ({ name })) });
 
 // Respostas "tudo conforme"; `over` troca rotas por objeto de resposta ou funcao (req) => resposta.
@@ -504,6 +517,7 @@ function roteador(over = {}) {
       if (method === 'GET' && caminho.endsWith('/actions/permissions/selected-actions')) return 'selected';
       if (method === 'GET' && caminho.endsWith('/actions/permissions')) return 'actions';
       if (method === 'GET' && caminho.endsWith('/rulesets')) return 'rulesets';
+      if (method === 'GET' && caminho.endsWith('/rulesets/7')) return 'trava';
       if (method === 'GET' && caminho.endsWith('/environments')) return 'environments';
       if (method === 'GET' && caminho === '/repos/o/r/issues') return 'issues';
       if (method === 'GET' && caminho.endsWith('/issues/42/comments')) return 'comments';
@@ -521,7 +535,8 @@ function roteador(over = {}) {
       case 'actions': return json({ enabled: true, allowed_actions: 'all', sha_pinning_required: false });
       case 'workflow': return json({ default_workflow_permissions: 'read', can_approve_pull_request_reviews: false });
       case 'selected': return json({ message: 'All actions and workflows are allowed' }, 409);
-      case 'rulesets': return json([]);
+      case 'rulesets': return json([travaOk()]);
+      case 'trava': return json(travaOk());
       case 'environments': return json(envsOk());
       case 'issues': return json([]);
       case 'comments': return json([]);
@@ -620,9 +635,28 @@ describe('settings-guard (HTTP local): falso OK em protecao removida e respostas
   });
 
   it('rulesets: um ruleset inesperado e divergencia', async () => {
-    const r = await rodarReal(roteador({ rulesets: json([{ id: 1 }]) }));
+    const r = await rodarReal(roteador({ rulesets: json([travaOk(), { id: 1 }]) }));
     assert.equal(r.code, 1, r.out);
     assert.ok(r.out.includes('rulesets.count'), r.out);
+  });
+
+  it('trava de banco: acusa quando some, e desligada, troca de ramo ou perde a verificacao', async () => {
+    const casos = [
+      ['apagada', { rulesets: json([{ id: 1, name: 'outra' }]) }, ']'],
+      ['desligada', { trava: json(travaOk({ enforcement: 'disabled' })) }, '].situacao'],
+      ['outro ramo', { trava: json(travaOk({ conditions: { ref_name: { include: ['refs/heads/x'] } } })) }, '].ramos'],
+      ['sem a verificacao', { trava: json(travaOk({ rules: [] })) }, '].verificacoes'],
+    ];
+    for (const [nome, over, fim] of casos) {
+      const r = await rodarReal(roteador(over));
+      assert.equal(r.code, 1, `${nome}\n${r.out}`);
+      assert.ok(r.out.includes(`rulesets["${travaOk().name}"${fim}`), `${nome}\n${r.out}`);
+    }
+  });
+
+  it('trava de banco: detalhe ilegivel nao conta como conferida', async () => {
+    const r = await rodarReal(roteador({ trava: json({}) }));
+    assert.ok(r.out.includes('rulesets: NAO VERIFICAVEL'), r.out);
   });
 
   it('GET /repos com campo de merge explicitamente false diverge; ausente continua ponto cego', async () => {
@@ -707,7 +741,7 @@ describe('settings-guard (HTTP local): falso OK em protecao removida e respostas
 describe('settings-guard (HTTP local): erros de API, retry, timeout e paginacao', () => {
   it('5xx transitorio em GET e re-tentado e o guard conclui OK', async () => {
     let n = 0;
-    const r = await rodarReal(roteador({ rulesets: () => (++n < 3 ? { status: 502, raw: 'bad gateway' } : json([])) }));
+    const r = await rodarReal(roteador({ rulesets: () => (++n < 3 ? { status: 502, raw: 'bad gateway' } : json([travaOk()])) }));
     assert.equal(r.code, 0, r.out);
     assert.ok(r.out.includes('Perimetro OK'), r.out);
     assert.equal(postadas(r, 'rulesets').length, 3);
@@ -823,7 +857,7 @@ describe('settings-guard (HTTP local): restauracao nao pode causar dano', () => 
 
 describe('settings-guard (HTTP local): issue, log e saida', () => {
   it('divergencia abre a issue com label e corpo, e sai 1', async () => {
-    const r = await rodarReal(roteador({ rulesets: json([{ id: 1 }]) }));
+    const r = await rodarReal(roteador({ rulesets: json([travaOk(), { id: 1 }]) }));
     assert.equal(r.code, 1, r.out);
     const novas = postadas(r, 'novaIssue');
     assert.equal(novas.length, 1);

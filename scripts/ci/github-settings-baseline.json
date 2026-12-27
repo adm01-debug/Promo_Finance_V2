@@ -52,7 +52,19 @@
     "secret_scanning": "enabled",
     "secret_scanning_push_protection": "enabled"
   },
-  "rulesets_count": 0,
+  "rulesets_count": 1,
+  "rulesets_obrigatorios": [
+    {
+      "nome": "NAO DESLIGAR - ordem do dono 27-12 - trava de banco - pedir rotulo ao joaquim-x na Promo_Ecossistema 200",
+      "situacao": "active",
+      "ramos": [
+        "~DEFAULT_BRANCH"
+      ],
+      "verificacoes": [
+        "Liberacao de banco"
+      ]
+    }
+  ],
   "environments": [
     "copilot",
     "Preview",

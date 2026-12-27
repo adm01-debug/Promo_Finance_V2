@@ -1,6 +1,6 @@
 # docs:
-#   gatilho: fim de qualquer run dos workflows que rodam na main (workflow_run) e deployment_status com state failure/error/success
-#   prova: toda reprovação na main vira issue aberta no GitHub, com link do run, commit, autor e job que falhou
+#   gatilho: fim do CI Pipeline, dos testes das edge functions, do linter do banco e do Schema drift na main (workflow_run)
+#   prova: reprovação de um desses quatro na main vira issue aberta no GitHub, com link do run, commit, autor e job que falhou
 #   falha: o job fica vermelho e a reprovação original continua sem aviso (a issue não é aberta)
 #   avisa: issue com a label `ci-vermelha` — uma por workflow, reaproveitada por comentário e fechada sozinha quando volta a passar
 # nao-e-bug:
@@ -8,7 +8,7 @@
 #   - sem-issue-nova: segunda falha do mesmo workflow vira comentário na issue aberta, não issue nova
 #   - sem-comentario-repetido: rerun do mesmo commit não comenta de novo (dedupe pelo sha no marcador HTML)
 #   - deploy-fora-da-main: deployment_status cujo commit não é da main é ignorado (compare contra a default branch)
-#   - lista-de-nomes: workflow novo ou renomeado só vira aviso depois de entrar na lista `workflows:` deste arquivo
+#   - lista-de-nomes: só os quatro workflows da lista `workflows:` viram aviso; em 25/12/2026 a lista de 16 gerou 1.313 runs em um dia
 name: Aviso de CI vermelha na main
 
 # Por que existe: a main fica vermelha e ninguém fica sabendo. Não há canal de notificação de CI
@@ -23,8 +23,9 @@ name: Aviso de CI vermelha na main
 #      com um comentário, nunca duplicada;
 #   4. um comentário por commit (marcador HTML com o sha) => rerun não vira ruído.
 #
-# `workflows:` lista os workflows que rodam na main por conta própria (push/schedule). Workflow só
-# de workflow_dispatch fica de fora: ali o dono está olhando o resultado na hora.
+# `workflows:` lista só o que protege código e banco na main. Com os 16 workflows de antes o aviso
+# somou 1.313 runs em 25/12 e 761 em 26/12 e foi desligado à mão. Com estes quatro, os mesmos dias
+# dariam 56 e 61. Mapas, inventários e conferências semanais ficam na lista diária da coordenação.
 
 # workflow_run é perigoso quando o workflow faz checkout do código do run que o disparou e
 # executa esse código com o token privilegiado. Aqui não há checkout nem execução: só leitura
@@ -35,19 +36,7 @@ on: # zizmor: ignore[dangerous-triggers]
       - 'CI Pipeline'
       - 'Deno Edge Function Tests'
       - 'Supabase Linter (RLS/GRANT gate)'
-      - 'Workflow Linter (actionlint + zizmor)'
-      - 'CodeQL Analysis'
-      - 'Automação local'
-      - 'Contexto para agentes de IA (10 min)'
-      - 'Inventário do estado real (semanal)'
-      - 'Estado real (CI e edge functions)'
-      - 'Graphify — mapas privados'
-      - 'Grafo do Graphify (diario)'
       - 'Schema drift (types + migrations)'
-      - 'Settings Guard'
-      - 'Branch Hygiene Audit'
-      - 'Vigilância de versões RFB (upstream watch)'
-      - 'Auto Update PR Branches'
     # Filtro ANTES de enfileirar: sem ele o run consumia slot de runner para depois ser
     # descartado pelo 'if' do job. Medido em 26/12: 30 runs na main + 17 de deployment_status
     # em branches de PR competindo com o CI real, com ~2 slots no plano.
@@ -74,12 +63,14 @@ jobs:
     name: Abrir ou fechar o aviso de main vermelha
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Porteiro barato: branch default e nunca PR. O script repete a checagem.
+    # Porteiro barato: branch default, nunca PR e nunca run cancelado (não é falha nem conserto; sem
+    # isto ele ocupava um runner só para sair). O script repete a checagem.
     if: >-
       (github.event_name == 'workflow_run'
         && github.event.workflow_run.head_branch == github.event.repository.default_branch
         && github.event.workflow_run.event != 'pull_request'
-        && github.event.workflow_run.event != 'pull_request_target')
+        && github.event.workflow_run.event != 'pull_request_target'
+        && github.event.workflow_run.conclusion != 'cancelled')
       || (github.event_name == 'deployment_status'
         && contains(fromJSON('["failure","error","success"]'), github.event.deployment_status.state))
     permissions:
