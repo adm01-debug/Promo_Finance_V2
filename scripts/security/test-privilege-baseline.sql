@@ -89,6 +89,11 @@ INSERT INTO _allow VALUES
   ('public.resolve_sso_providers_for_domain(p_domain text)',       'anon',          'SsoLoginButtons pré-login; metadados não sensíveis'),
   ('public.resolve_sso_providers_for_domain(p_domain text)',       'authenticated', 'SsoLoginButtons pré-login; metadados não sensíveis');
 
+-- (e) Leitura "estou vivo" do vigia que mora fora do Finance. Sem parâmetro; devolve só horas
+--     (banco, último disparo do agendador, última ronda do vigia interno).
+INSERT INTO _allow VALUES
+  ('public.pulso()',                                              'anon',          'função health; só horas, nenhum dado do negócio');
+
 -- ----------------------------------------------------------------------------
 -- Estado real do banco
 -- ----------------------------------------------------------------------------
@@ -694,7 +699,9 @@ DECLARE
     -- Descoberta de provedor SSO pré-login: exposição a `anon` é intencional.
     -- Contrapartida obrigatória verificada em 20c: a projeção não pode devolver
     -- `allowed_domains` (enumeração da carteira de clientes — Gap #31b).
-    'resolve_sso_providers_for_domain'
+    'resolve_sso_providers_for_domain',
+    -- Leitura "estou vivo": sem parâmetro e sem dado de inquilino, só horas.
+    'pulso'
   ];
   v_txt text;
 

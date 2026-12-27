@@ -314,6 +314,27 @@ export async function inserirAlerta(
   return { inserido: true, deveNotificar };
 }
 
+/** Marca a ronda em `cron_job_logs`: o vigia de fora lê por ela se este aqui parou. */
+export async function registrarRonda(
+  db: SupabaseClient,
+  inicio: number,
+  success: boolean,
+  result: Record<string, unknown>,
+  erro: string | null = null
+): Promise<void> {
+  const fim = Date.now();
+  const { error } = await db.from('cron_job_logs').insert({
+    job_name: 'monitor-health',
+    executed_at: new Date(inicio).toISOString(),
+    completed_at: new Date(fim).toISOString(),
+    duration_ms: fim - inicio,
+    success,
+    result,
+    error_message: erro,
+  });
+  if (error) log.error('Falha ao registrar a ronda', { context: { error: error.message } });
+}
+
 // ─── Handler principal ───────────────────────────────────────────────────────
 
 // Guarda igual a notify-performance-alert:201 — permite importar o módulo no teste
@@ -338,6 +359,7 @@ if (!Deno.env.get('DENO_TESTING')) {
       const auth = await exigirChamadaInterna(req, 'monitor_health_cron');
       if (!auth.ok) return auth.resposta;
 
+      const inicio = Date.now();
       try {
         const db = clientDeServico();
         const status: StatusMonitor = {
@@ -390,6 +412,7 @@ if (!Deno.env.get('DENO_TESTING')) {
         }
 
         log.info('monitor-health concluído', { context: { status } });
+        await registrarRonda(db, inicio, true, { alertas: status.alertas_inseridos });
 
         return new Response(JSON.stringify({ ok: true, status }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -397,6 +420,7 @@ if (!Deno.env.get('DENO_TESTING')) {
       } catch (err) {
         const mensagem = err instanceof Error ? err.message : 'erro desconhecido no monitor-health';
         log.error('Erro inesperado no monitor-health', { context: { error: mensagem } });
+        await registrarRonda(clientDeServico(), inicio, false, {}, mensagem).catch(() => {});
         return new Response(JSON.stringify({ ok: false, error: 'falha interna' }), {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },

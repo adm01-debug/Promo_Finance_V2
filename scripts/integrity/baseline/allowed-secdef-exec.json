@@ -1,5 +1,5 @@
 {
-  "anon": ["is_user_locked", "resolve_sso_providers_for_domain"],
+  "anon": ["is_user_locked", "pulso", "resolve_sso_providers_for_domain"],
   "authenticated": [
     "admin_backfill_empresa_id",
     "admin_drop_old_partitions",

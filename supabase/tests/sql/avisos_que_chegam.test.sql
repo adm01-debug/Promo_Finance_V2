@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(34);
+SELECT plan(38);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS a, gen_random_uuid() AS b, gen_random_uuid() AS ca, gen_random_uuid() AS cb;
 DELETE FROM public.alertas; DELETE FROM public.performance_alerts; DELETE FROM public.integrity_alerts; DELETE FROM public.sefaz_dfe_cursor;
@@ -104,6 +104,14 @@ SELECT is(pg_temp.api('adm', 'SELECT public.avisos_externos_situacao() ->> ''sai
 
 SELECT has_column('public', 'relatorios_tributarios_agendados', 'motivo_inativo', 'agendamento desligado guarda o motivo');
 SELECT is((SELECT count(*)::int FROM public.relatorios_tributarios_agendados WHERE empresa_id = '610db558-22b8-45e9-821f-f203cca01c3a' AND ativo), 0, 'nenhum agendamento da empresa de teste ligado');
+
+-- Leitura "estou vivo", para o vigia de fora
+DELETE FROM public.cron_job_logs WHERE job_name = 'monitor-health';
+SELECT is(pg_temp.api('nenhum', 'SELECT (SELECT string_agg(r ->> ''nome'' || '' '' || (r ->> ''limite_minutos''), '', '' ORDER BY r ->> ''nome'') FROM jsonb_array_elements(p -> ''rotinas'') r) FROM public.pulso() p', 'anon'), 'agendador 10, vigia_interno 90', 'o visitante lê as duas rotinas essenciais');
+SELECT is(pg_temp.api('nenhum', 'SELECT p #>> ''{rotinas,1,ultima_boa}'' FROM public.pulso() p', 'anon'), NULL, 'antes da primeira ronda, sem hora');
+INSERT INTO public.cron_job_logs (job_name, executed_at, success) VALUES ('monitor-health', '2026-12-27 10:00+00', true), ('monitor-health', '2026-12-27 10:30+00', false);
+SELECT is(pg_temp.api('nenhum', 'SELECT ((p #>> ''{rotinas,1,ultima_boa}'')::timestamptz = ''2026-12-27 10:00+00'') || '' '' || ((p #>> ''{rotinas,1,ultima_tentativa}'')::timestamptz = ''2026-12-27 10:30+00'') FROM public.pulso() p', 'anon'), 'true true', 'a ronda que falhou não conta como boa');
+SELECT is((SELECT string_agg(DISTINCT k, ', ' ORDER BY k) FROM public.pulso() p, jsonb_array_elements(p -> 'rotinas') r, jsonb_object_keys(r) k), 'limite_minutos, nome, pausada, ultima_boa, ultima_tentativa', 'só nome, limite e horas');
 
 SELECT * FROM finish();
 ROLLBACK;

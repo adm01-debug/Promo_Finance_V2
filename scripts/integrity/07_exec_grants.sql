@@ -46,7 +46,8 @@ sem_guard AS (
     -- helpers de identidade e gatilhos são intencionalmente sem guard
     -- `is_user_locked` é pré-login por desenho: responde apenas "este e-mail
     -- está bloqueado?" e não devolve dado de conta nem identidade.
-    AND s.fn NOT IN ('has_role', 'empresa_padrao_id', 'resolve_sso_providers_for_domain', 'is_user_locked')
+    -- `pulso` é a leitura "estou vivo" do vigia de fora: devolve só horas.
+    AND s.fn NOT IN ('has_role', 'empresa_padrao_id', 'resolve_sso_providers_for_domain', 'is_user_locked', 'pulso')
     AND pg_get_function_result(s.oid) <> 'trigger'
 ),
 -- Funções de gatilho não devem ter EXECUTE concedido a roles do app.
