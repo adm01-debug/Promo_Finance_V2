@@ -296,11 +296,7 @@ export function useBulkActions<T extends { id: string }>({
               variant: 'destructive' as const,
               confirm: {
                 title: 'Confirmar arquivamento',
-<<<<<<< HEAD
                 description: `Deseja arquivar ${selectionCount} item(s) selecionado(s)? Eles saem da lista, mas o histórico é preservado.`,
-=======
-                description: `Deseja arquivar ${selectionCount} item(s) selecionado(s)? Eles saem da lista, mas o hist?rico ? preservado.`,
->>>>>>> 9540ce9d0 (feat(seg): absorve as PRs #1242, #1220, #1201, #1165, #1249 e #1236)
               },
               handler: async (selectedItems: T[]) => {
                 // FIN-16: so tabela de negocio chega aqui, e apenas arquivando.
