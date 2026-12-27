@@ -75,6 +75,7 @@
   ],
   "src/App.tsx": [
    "src/components/accessibility/RouteAnnouncer.tsx",
+   "src/components/auth/ProtectedRoute.tsx",
    "src/components/command-palette/CommandPalette.tsx",
    "src/components/common/StartupDiagnostic.tsx",
    "src/components/copilot/CopilotGlobalFloat.tsx",
@@ -1600,7 +1601,8 @@
    "src/components/ui/card.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useNivelGarantia.ts",
-   "src/lib/papel-efetivo.ts"
+   "src/lib/papel-efetivo.ts",
+   "src/lib/suporte.ts"
   ],
   "src/components/auth/SloFailureBanner.tsx": [
    "src/components/ui/alert.tsx",
@@ -2563,6 +2565,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
    "src/hooks/useConciliacaoAudit.ts",
    "src/hooks/useDivergenciasConciliacao.ts",
    "src/lib/formatters.ts"
@@ -4839,6 +4842,7 @@
    "src/components/ui/card.tsx",
    "src/lib/error-tracking.ts",
    "src/lib/open-external.ts",
+   "src/lib/suporte.ts",
    "src/lib/telemetry.ts"
   ],
   "src/components/expert/DocumentAnalyzer.tsx": [
@@ -8027,6 +8031,7 @@
    "src/hooks/financial/views.types.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/contaDuplicada.ts",
    "src/lib/logger.ts",
    "src/lib/optimistic-lock.ts",
    "src/lib/postgrest-filtros.ts",
@@ -9436,6 +9441,10 @@
    "src/integrations/supabase/types.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useUsuarioTarefasId.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useValidacoesIpGeo.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -9896,6 +9905,10 @@
   ],
   "src/lib/sw-nav.ts": [
    "src/lib/navigation.ts"
+  ],
+  "src/lib/tarefas/registrarTarefas.ts": [
+   "src/hooks/useUsuarioTarefasId.ts",
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/task-funnel.ts": [
    "src/integrations/supabase/client.ts",
@@ -11617,6 +11630,9 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx"
   ],
+  "src/pages/Tarefas.tsx": [
+   "src/lib/tarefas/registrarTarefas.ts"
+  ],
   "src/pages/Tesouraria.tsx": [
    "src/components/financeiro/TransferenciaDialog.tsx",
    "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
@@ -13177,6 +13193,7 @@
    "src/pages/Fornecedores.tsx",
    "src/pages/MetasFinanceiras.tsx",
    "src/pages/PagamentosRecorrentes.tsx",
+   "src/pages/Tarefas.tsx",
    "src/pages/Tesouraria.tsx",
    "src/pages/clientes/AnaliseCredito.tsx",
    "src/pages/clientes/PortalTokens.tsx",
@@ -13379,7 +13396,8 @@
   ],
   "supabase/functions/_shared/promo-tarefas/api.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
    "supabase/functions/_shared/promo-tarefas/banco.ts"
@@ -13388,16 +13406,21 @@
    "supabase/functions/_shared/promo-tarefas/contrato.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/contrato.ts": [
-   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/envelope.ts": [
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/eventos.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/validacao.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/_shared/promo-tarefas/http.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
@@ -13405,8 +13428,14 @@
   "supabase/functions/_shared/promo-tarefas/inbox.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts": [
+   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
   ],
   "supabase/functions/_shared/proxy-audit.ts": [
    "supabase/functions/_shared/correlation.ts",
@@ -14036,7 +14065,8 @@
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/executar-analise-preditiva/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
@@ -14956,7 +14986,10 @@
   "supabase/functions/tarefas-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-   "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/inbox.ts",
+   "supabase/functions/_shared/promo-tarefas/versionamento.ts"
   ],
   "supabase/functions/upload-anexo/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",

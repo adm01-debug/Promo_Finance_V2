@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee5939e988` · branch `main` · 2026-12-27 16:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa45a84cc7` · branch `main` · 2026-12-27 19:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -10,7 +10,7 @@
 | `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_contas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `_f` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_k` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_r` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_rep` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -97,13 +97,13 @@
 | `configuracoes_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conformidade_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `contas_bancarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 43 colunas | migration |
+| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 44 colunas | migration |
 | `contas_receber` | _(sem COMMENT ON TABLE — significado não documentado)_ | 49 colunas | migration |
 | `contratos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `convites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `convites_contador` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `creditos_tributarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
+| `creditos_tributarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cron.job_run_details` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `cron_job_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -135,7 +135,7 @@
 | `estrategias_elisao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `estrategias_elisao_catalogo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `eventos_contabilizacao_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -206,7 +206,7 @@
 | `new_device_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `nfe_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `nfe_recebidas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
-| `notas_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
+| `notas_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `notas_fiscais_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
 | `notas_fiscais_ocr` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notification_history` | Histórico unificado de notificações enviadas ao usuário (in-app/push/e-mail), com status e metadata para auditoria e UI de "central de notificações" | 12 colunas | migration |
@@ -259,7 +259,7 @@
 | `regras_contabilizacao_automatica` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `regras_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `regras_roteamento_financeiro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `regua_cobranca` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `regua_cobranca_etapas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `regua_cobranca_status` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -304,10 +304,10 @@
 | `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `tarefa_ferias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| … +418 linhas — lista completa em `context.json` | | | |
+| … +421 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -346,7 +346,6 @@
 | status | valor `analyzing` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx`<br>`escreve:src/components/expert/DocumentAnalyzer.tsx` |
 | status | valor `complete` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/comprovantes/ComprovanteOCR.tsx`<br>`compara:src/components/expert/DocumentAnalyzer.tsx`<br>`escreve:src/components/comprovantes/ComprovanteOCR.tsx`<br>`escreve:src/components/expert/DocumentAnalyzer.tsx` |
 | status | valor `conciliada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/conciliacao/ConciliacaoExport.tsx` |
-| status | valor `corrigido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/conciliacao/DivergenciasConciliacaoPanel.tsx` |
 | status | valor `warn` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contabilidade/SpedChecklistRow.tsx`<br>`compara:src/components/contabilidade/SpedEcdPreviewDialog.tsx`<br>`compara:supabase/functions/gerar-sped-ecd/index.ts`<br>`compara:supabase/functions/gerar-sped-ecf/index.ts` |
 | status | valor `quitado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contas-receber/DrawerDetailsTab.tsx`<br>`compara:src/hooks/useAcordosParcelamento.ts`<br>`escreve:src/hooks/useAcordosParcelamento.ts` |
 | status | valor `sem_telefone` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contas-receber/EnviarCobrancaDialog.tsx`<br>`escreve:supabase/functions/enviar-sms-cobranca/index.ts` |
@@ -418,6 +417,7 @@
 | tabela | tabela `companies` usada no código não existe nas migrations/types do repo | `supabase/functions/external-data/index.ts` |
 | tabela | tabela `contas` usada no código não existe nas migrations/types do repo | `supabase/functions/_shared/testing/contract-harness_test.ts` |
 | tabela | tabela `t` usada no código não existe nas migrations/types do repo | `supabase/functions/_shared/contract-coverage_test.ts` |
+| rls | `auditoria_tributaria`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoTributaria.ts`<br>`src/hooks/useDivergenciasConciliacao.ts` |
 | rls | `incentivos_fiscais`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useIncentivosFiscais.ts` |
 | rls | `logs_conciliacao_retroativa`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoRetroativa.ts` |
 | rls | `operacoes_tributaveis`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useOperacoesTributaveis.ts` |
@@ -574,7 +574,8 @@
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 316/339 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 317/340 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

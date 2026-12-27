@@ -4,7 +4,7 @@
 |---|---|
 | nome | portal-cliente |
 | status | ACTIVE |
-| versão | 1 |
+| versão | 3 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Finance_V2/Promo_Finance_V2/supabase/functions/portal-cliente/index.ts |
 | import_map |  |

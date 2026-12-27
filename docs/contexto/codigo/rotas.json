@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 137,
+  "urls": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "lazy": 136
+  "lazy": 137
  },
  "urls": [
   {
@@ -234,6 +234,7 @@
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
     "asaas_customers",
+    "auditoria_tributaria",
     "bling_sync_logs",
     "bling_webhook_events",
     "bloqueios_duplicidade",
@@ -304,7 +305,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 175
   },
   {
    "protegida": false,
@@ -612,7 +613,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -1836,7 +1837,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -2965,7 +2966,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -3109,7 +3110,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 72
   },
   {
    "protegida": true,
@@ -3714,7 +3715,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,
@@ -3895,7 +3896,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "protegida": true,
@@ -4441,6 +4442,7 @@
    ],
    "tabelas": [
     "alertas",
+    "auditoria_tributaria",
     "boletos",
     "centros_custo",
     "clientes",
@@ -4503,7 +4505,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 198
+   "arquivos_puxados": 199
   },
   {
    "protegida": true,
@@ -5206,7 +5208,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 290
   },
   {
    "protegida": false,
@@ -5382,7 +5384,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -5643,7 +5645,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 186
   },
   {
    "protegida": true,
@@ -5959,7 +5961,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 217
+   "arquivos_puxados": 218
   },
   {
    "protegida": true,
@@ -6306,6 +6308,7 @@
     "aliquotas_interestaduais",
     "aliquotas_iss_municipal",
     "asaas_customers",
+    "auditoria_tributaria",
     "bling_sync_logs",
     "bling_webhook_events",
     "bloqueios_duplicidade",
@@ -6376,7 +6379,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 175
   },
   {
    "protegida": true,
@@ -6482,7 +6485,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -6602,7 +6605,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -6723,7 +6726,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 70
   },
   {
    "protegida": false,
@@ -7020,7 +7023,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -7199,7 +7202,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -7479,7 +7482,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -8014,7 +8017,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 157
   },
   {
    "protegida": true,
@@ -8489,7 +8492,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": false,
@@ -8637,6 +8640,7 @@
     "aliquotas_iss_municipal",
     "apuracoes_irpj_csll",
     "apuracoes_tributarias",
+    "auditoria_tributaria",
     "catalogo_cclasstrib",
     "catalogo_fundamentacao",
     "catalogo_ncm",
@@ -8804,6 +8808,7 @@
     "aliquotas_iss_municipal",
     "apuracoes_irpj_csll",
     "apuracoes_tributarias",
+    "auditoria_tributaria",
     "catalogo_cclasstrib",
     "catalogo_fundamentacao",
     "catalogo_ncm",
@@ -8999,7 +9004,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 111
   },
   {
    "protegida": false,
@@ -9217,8 +9222,10 @@
    "arquivos_puxados": 29
   },
   {
-   "protegida": false,
-   "wrappers": [],
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
    "pai": null,
    "indice": false,
    "lazy": true,
@@ -9292,6 +9299,42 @@
     "button"
    ],
    "arquivos_puxados": 9
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/tarefas",
+   "componente": "Tarefas",
+   "arquivo": "src/pages/Tarefas.tsx",
+   "definida_em": "src/routes/financeiroRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useContext",
+    "useQuery",
+    "useUsuarioTarefasId"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useUsuarioTarefasId"
+   ],
+   "tabelas": [
+    "acesso_usuario",
+    "frontend_error_logs",
+    "frontend_performance_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 11
   },
   {
    "protegida": true,
@@ -9396,7 +9439,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": false,
@@ -10360,6 +10403,7 @@
    ],
    "tabelas": [
     "apuracoes_tributarias",
+    "auditoria_tributaria",
     "creditos_tributarios",
     "empresas",
     "frontend_error_logs",
@@ -12971,7 +13015,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 49
   }
  ],
  "rotas_http_backend": [
@@ -13836,6 +13880,7 @@
   "SsoEvents": "src/pages/admin/SsoEvents.tsx",
   "StatusPage": "src/pages/StatusPage.tsx",
   "StyleGuide": "src/pages/StyleGuide.tsx",
+  "Tarefas": "src/pages/Tarefas.tsx",
   "Tesouraria": "src/pages/Tesouraria.tsx",
   "ThemeDiagnostics": "src/pages/ThemeDiagnostics.tsx",
   "Usuarios": "src/pages/Usuarios.tsx",

@@ -217,7 +217,7 @@
   {
    "arquivo": "scripts/ci/check-chave-invalidada.mjs",
    "descricao": "Etapa 169: uma mutation que invalida uma chave-raiz sem nenhum leitor nunca atualiza a tela — o usuário salva e continua vendo o dado anterior. Este",
-   "linhas": 192,
+   "linhas": 201,
    "env": [],
    "npm_scripts": [],
    "workflows": [

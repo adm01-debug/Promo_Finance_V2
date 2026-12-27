@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 357,
+ "total": 358,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -998,7 +998,7 @@
     "useDeleteContaPagar",
     "useUpdateContaPagar"
    ],
-   "linhas": 285,
+   "linhas": 290,
    "dominio": "hooks/financial",
    "tabelas": [
     "contas_pagar",
@@ -2280,7 +2280,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -3435,10 +3435,11 @@
    "hooks_exportados": [
     "useConciliacaoTributaria"
    ],
-   "linhas": 236,
+   "linhas": 284,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
+    "auditoria_tributaria",
     "creditos_tributarios",
     "notas_fiscais",
     "operacoes_tributaveis"
@@ -4011,7 +4012,7 @@
    "hooks_exportados": [
     "useDashboardMetrics"
    ],
-   "linhas": 379,
+   "linhas": 383,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4289,9 +4290,11 @@
    "hooks_exportados": [
     "useDivergenciasConciliacao"
    ],
-   "linhas": 54,
+   "linhas": 134,
    "dominio": "hooks",
    "tabelas": [
+    "auditoria_tributaria",
+    "contas_bancarias",
     "divergencias_conciliacao"
    ],
    "rpcs": [],
@@ -4307,7 +4310,7 @@
     "src/components/conciliacao/DivergenciasConciliacaoPanel.tsx",
     "src/hooks/useDashboardMetrics.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDRETributaria.ts",
@@ -8930,6 +8933,29 @@
     "src/pages/tributario/ComparativoConformidade.tsx"
    ],
    "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/hooks/useUsuarioTarefasId.ts",
+   "hooks_exportados": [
+    "useUsuarioTarefasId"
+   ],
+   "linhas": 46,
+   "dominio": "hooks",
+   "tabelas": [
+    "acesso_usuario"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/lib/tarefas/registrarTarefas.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useValidacoesIpGeo.ts",

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 370,
+ "total": 373,
  "por_camada": {
   "config": 2,
   "contexts": 2,
   "integrations": 3,
-  "lib": 348,
+  "lib": 351,
   "python": 15
  },
  "arquivos": [
@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 387,
+   "usado_por": 389,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -890,6 +890,7 @@
     "lib/financeiro",
     "lib/seguranca",
     "lib/sso",
+    "lib/tarefas",
     "lib/tributario",
     "pages",
     "pages/admin",
@@ -915,7 +916,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 22477,
+   "linhas": 22489,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2572,6 +2573,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/contaDuplicada.ts",
+   "camada": "lib",
+   "exports": [
+    "mensagemContaDuplicada"
+   ],
+   "export_default": null,
+   "linhas": 8,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/financial"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/correlation-id.ts",
    "camada": "lib",
    "exports": [
@@ -4071,7 +4095,7 @@
     "subscribeNavStack"
    ],
    "export_default": null,
-   "linhas": 469,
+   "linhas": 470,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6828,6 +6852,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/suporte.ts",
+   "camada": "lib",
+   "exports": [
+    "ASSUNTO_SUPORTE",
+    "EMAIL_SUPORTE",
+    "mailtoSuporte"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/auth",
+    "components/error"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/sw-nav.ts",
    "camada": "lib",
    "exports": [
@@ -6846,6 +6896,30 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/providers"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tarefas/registrarTarefas.ts",
+   "camada": "lib",
+   "exports": [
+    "SISTEMA_TAREFAS",
+    "registrarTarefasDoFinance"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

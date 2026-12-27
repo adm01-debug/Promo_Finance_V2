@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3437)",
-   "SQL (1392)",
-   "Markdown (273)",
+   "TypeScript (3450)",
+   "SQL (1399)",
+   "Markdown (274)",
    "JSON (117)",
    "JavaScript (109)",
    "Python (46)",
@@ -103,7 +103,7 @@
    "type-check:test": "tsc -p tsconfig.test.json",
    "typecheck": "tsc --noEmit"
   },
-  "dependencias": 75,
+  "dependencias": 76,
   "dev_dependencias": 39,
   "principais": {
    "@supabase/supabase-js": "^2.38.4",
@@ -1501,6 +1501,10 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/api",
    "arquivos_md": 1
   },
@@ -1514,10 +1518,6 @@
   },
   {
    "pasta": "docs/ops",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/plano-execucao-2026-12-25",
    "arquivos_md": 1
   },
   {
@@ -1638,7 +1638,11 @@
    "PROMO_EVENTOS_CONTRATO",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_ENVELOPE",
+   "PROMO_EVENTOS_ENVELOPE_SUNSET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+   "PROMO_TAREFAS_CONTRATO",
+   "PROMO_TAREFAS_ENVELOPE",
+   "PROMO_TAREFAS_ENVELOPE_SUNSET",
    "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "PUBLIC_APP_URL",
    "REGUA_CRON_SECRET",
@@ -2530,7 +2534,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 54
+    "ocorrencias": 55
    },
    {
     "papel": "alert",
@@ -2707,6 +2711,10 @@
    {
     "papel": "treeitem",
     "ocorrencias": 1
+   },
+   {
+    "papel": "usuario",
+    "ocorrencias": 1
    }
   ],
   "enums_de_papel": [
@@ -2757,7 +2765,7 @@
    "src/components/navigation/UnsavedGuardProvider.tsx",
    "src/routes/layoutRoutes.tsx"
   ],
-  "rotas_protegidas": 126,
+  "rotas_protegidas": 128,
   "rotas_publicas": [
    "/__especimes",
    "/*",
@@ -2768,7 +2776,6 @@
    "/design-system-debug",
    "/portal/:token",
    "/reset-password",
-   "/status",
    "/theme-diagnostics"
   ],
   "menu_com_papeis": [],

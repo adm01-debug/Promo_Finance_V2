@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1110,
+ "total": 1111,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -162,7 +162,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 178,
+   "linhas": 187,
    "dominio": null,
    "hooks_locais": [
     "useIsMobile",
@@ -2748,7 +2748,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 182,
    "dominio": "components/auth",
    "hooks_locais": [
     "useAuth",
@@ -2756,7 +2756,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -4411,7 +4411,7 @@
     "DivergenciasConciliacaoPanel"
    ],
    "export_default": null,
-   "linhas": 139,
+   "linhas": 173,
    "dominio": "components/conciliacao",
    "hooks_locais": [
     "useConciliacaoAudit",
@@ -8000,7 +8000,7 @@
     "ErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 214,
    "dominio": "components/error",
    "hooks_locais": [],
    "tabelas": [],
@@ -13216,7 +13216,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 148,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -13420,7 +13420,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -16587,6 +16587,20 @@
    ],
    "export_default": "StyleGuide",
    "linhas": 259,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/Tarefas.tsx",
+   "exports": [
+    "Tarefas"
+   ],
+   "export_default": "Tarefas",
+   "linhas": 13,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

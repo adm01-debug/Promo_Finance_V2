@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee5939e988` · branch `main` · 2026-12-27 16:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa45a84cc7` · branch `main` · 2026-12-27 19:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -10,7 +10,7 @@
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`, `sso_role_mappings`
 - Colunas de perfil: `profiles.role` (TEXT DEFAULT 'visualizador'), `user_roles.role` (public.app_role NOT NULL DEFAULT 'visualizador'::public.app_role), `expert_messages.role` (TEXT NOT NULL), `role_permissions.role` (app_role NOT NULL), `user_empresas.role` (public.app_role NOT NULL DEFAULT 'visualizador'), `protocolos_st_ufs.papel` (text NOT NULL DEFAULT 'AMBOS'), `espelho_empresas.papel` (TEXT NOT NULL DEFAULT 'cliente' CHECK (papel IN ('cliente', 'fornecedor', 'transportadora', 'prospect'))), `papeis_alcada_pagamento.papel` (text NOT NULL CONSTRAINT papeis_alcada_pagamento_papel_check), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `email`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `can_access_saved_filter`, `empresa_acessivel`, `empresa_da_entidade_financeira`, `empresa_do_anexo_financeiro`, `empresa_membro_ativo`, `has_any_role`, `has_role`, `is_org_membro`, `is_org_responsavel`, `profile_sensitive_fields_unchanged`, `solicitacao_aprovacao_visivel`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `can_access_saved_filter`, `empresa_acessivel`, `empresa_da_entidade_financeira`, `empresa_do_anexo_financeiro`, `empresa_membro_ativo`, `has_any_role`, `has_role`, `is_org_membro`, `is_org_responsavel`, `profile_sensitive_fields_unchanged`, `solicitacao_aprovacao_visivel`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -26,7 +26,7 @@
 | `acesso_auditoria` | enabled | authenticated: false | — | — | — |
 | `acesso_delegacao` | enabled | authenticated: para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id() | — | — | — |
 | `acesso_papeis` | enabled | authenticated: colaborador_id = public.acesso_meu_colaborador_id() | — | — | — |
-| `acesso_usuario` | enabled | authenticated: user_id = auth.uid() or auth_user_id = auth.uid()<br>authenticated: time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_ … | — | authenticated: user_id = auth.uid() or auth_user_id = auth.uid() | — |
+| `acesso_usuario` | enabled | authenticated: user_id = auth.uid() or auth_user_id = auth.uid()<br>authenticated: time_id is not null and time_id = public.acesso_meu_time_id() | — | authenticated: user_id = auth.uid() or auth_user_id = auth.uid() | — |
 | `acessos_suspeitos` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) AND public.empresa_acessivel(empresa_id) | — | — | — |
 | `acoes_recomendadas` | enabled | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) |
 | `acordos_parcelamento` | enabled | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) AND has_any_role((SELECT auth.uid()), ARRAY['admin','financei … | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) |
@@ -313,10 +313,10 @@
 | `tarefa_config` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
 | `tarefa_eventos` | enabled | authenticated: public.tarefas_pode_na_tarefa('ler', tarefa_id) | — | — | — |
 | `tarefa_feriados` | enabled | authenticated: removido_em is null | — | — | — |
+| `tarefa_ferias` | enabled | — | — | — | — |
 | `tarefa_inbox` | enabled | — | — | — | — |
 | `tarefa_modelos_aviso` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
-| `tarefa_motivos_cancelamento` | enabled | authenticated: case when quadro_id is null then public.tarefas_meu_colaborador_id() is not null else public.tarefas_pode_ver_quadro(quadro_i … | — | — | — |
-| … +39 linhas — lista completa em `context.json` | | | | | |
+| … +40 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = tabela só conhecida pelo types.ts (sem migration no repo): RLS e políticas NÃO VERIFICADOS, confira no banco real.
 
@@ -329,9 +329,9 @@
 >
 > Tabelas afetadas: `active_tracking`, `alert_configurations`, `alerts`, `alerts_sent`, `apuracoes_irpj_csll`, `apuracoes_tributarias`, `asaas_audit_trail`, `asaas_config`, `asaas_customers`, `asaas_payments`, `asaas_reconciliation_suggestions`, `asaas_sync_queue`, `asaas_transfers`, `auth_logs`, `bitrix24_activities`, `bitrix24_stage_mappings`, `blocked_ips`, `creditos_tributarios`, `darfs`, `drivers`, `faturamento_mensal`, `fechamentos_tributarios`, `fluxos_aprovacao_niveis`, `folha_pagamento`, `frontend_error_logs_2026_05`, `frontend_error_logs_2026_06`, `frontend_error_logs_2026_07`, `frontend_error_logs_2026_08`, `frontend_error_logs_2026_09`, `frontend_error_logs_2026_10`, `geo_blocks`, `historico_cobrancas_boletos`, `incentivos_fiscais`, `ip_whitelist`, `lalamove_orders`, `lalur_lancamentos`, `login_attempts`, `logs_conciliacao_retroativa`, `movimentacoes`, `n8n_dispatch_logs`, `n8n_workflow_configs`, `notas_fiscais_ocr`, `operacoes_tributaveis`, `overlay_rejeicoes_auditoria`, `parcelas_acordo`, `partidas_contabeis`, `password_reset_requests`, `per_dcomp`, `prejuizos_fiscais`, `query_telemetry`, `rate_limit_logs`, `regimes_especiais_empresa`, `regua_cobranca_status`, `retencoes_fonte`, `risk_rules`, `runtime_error_logs`, `split_payment_transacoes`, `verificacoes_conformidade`, `webhook_events`
 >
-> Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`, `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql`, `supabase/migrations/20261221115000_promo_tarefas_modelo.sql`, `supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql`, `supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql`, `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql`, `supabase/promo-tarefas/promo_tarefas_modelo.sql`
+> Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`, `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql`, `supabase/migrations/20261221115000_promo_tarefas_modelo.sql`, `supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql`, `supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql`, `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql`, `supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql`, `supabase/promo-tarefas/promo_tarefas_modelo.sql`
 
-## Onde o RLS é IGNORADO (service_role) — 515 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 519 arquivo(s)
 
 - `db/functions/observability/capture_slow_queries.sql`
 - `db/functions/retention/cleanup_log_tables.sql`
@@ -483,13 +483,14 @@
 - `supabase/functions/gerar-sped-ecf/index.ts`
 - `supabase/functions/guardar-xml-nfe-autorizada/index.ts`
 - `supabase/functions/health/index.ts`
-- … +365 (lista completa em `context.json`)
+- … +369 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
 - `acesso_auditar`
 - `acesso_chefe_id`
 - `acesso_meu_colaborador_id`
+- `acesso_meu_time_id`
 - `acesso_meus_papeis`
 - `acesso_minha_conta_id`
 - `acesso_pode`
@@ -559,6 +560,7 @@
 - `contas_receber_transicao_status`
 - `definir_empresa_padrao`
 - `delete_cron_job`
+- `descreve_conta_pagar`
 - `desfazer_conciliacao`
 - `desfazer_conciliacao_manual`
 - `detect_query_regressions`
@@ -595,6 +597,7 @@
 - `eventos_reenfileirar`
 - `eventos_reenviar_janela`
 - `eventos_reprocessar_entrada`
+- `eventos_reprocessar_sem_tratador`
 - `eventos_republicar_sem_destino`
 - `eventos_reservar_lote`
 - `eventos_rota_testar`
@@ -768,6 +771,7 @@
 - `tarefas_aplicar_acesso`
 - `tarefas_aplicar_carteira`
 - `tarefas_aplicar_colaborador`
+- `tarefas_aplicar_ferias`
 - `tarefas_avaliar_condicao`
 - `tarefas_avaliar_folha`
 - `tarefas_condicao_data`
@@ -794,12 +798,15 @@
 - `tarefas_pode_na_tarefa`
 - `tarefas_pode_no_anexo`
 - `tarefas_pode_ver_quadro`
+- `tarefas_prazo_da_regra`
 - `tarefas_prazo_horas_uteis`
 - `tarefas_processar_evento`
 - `tarefas_publicar_ponte`
 - `tarefas_registrar_evento`
 - `tarefas_regra_remover`
 - `tarefas_regra_salvar`
+- `tarefas_regras_ligar`
+- `tarefas_regras_semear`
 - `tarefas_resolver_responsavel`
 - `tarefas_robo_acao`
 - `tarefas_robo_antes_de_gravar`
@@ -813,6 +820,7 @@
 - `tarefas_robos_reprocessar`
 - `tarefas_robos_rodar`
 - `tarefas_rodizio_escolher`
+- `tarefas_trata_tipo`
 - `tarefas_varrer_atrasos`
 - `toggle_cron_job`
 - `transferencia_falha_abre_nao_realizado`
@@ -1018,7 +1026,10 @@
 | /relatorios | ProtectedRoute |  | `src/routes/analiseRoutes.tsx` |
 | /seguranca | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |
 | /simulador-antecipacao | ProtectedRoute |  | `src/routes/geralRoutes.tsx` |
+| /status | ProtectedRoute |  | `src/App.tsx` |
+| /status | ProtectedRoute |  | `src/routes/__tests__/status-protegida.test.tsx` |
 | /style-guide | ProtectedRoute |  | `src/routes/geralRoutes.tsx` |
+| /tarefas | ProtectedRoute |  | `src/routes/financeiroRoutes.tsx` |
 | /tesouraria | ProtectedRoute |  | `src/routes/financeiroRoutes.tsx` |
 | /tributario | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
 | /tributario/arquitetura | ProtectedRoute |  | `src/routes/tributarioRoutes.tsx` |
@@ -1086,9 +1097,9 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | execute | `registrar_evento_receber`, `processar_regua_cobranca`, `confirmar_envio_cobranca`, `gerar_numero_acordo`, `registrar_auditoria_config`, `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `reprocess_dlq`, `get_table_bloat`, `get_bloat_history`, `get_bloat_snapshots`, `get_performance_alerts`, `compare_pg_stat_baseline` … +49 |
 | grant | authenticated | insert | `frontend_error_logs`, `fornecedor_creditos` |
 | grant | authenticated | insert, update, delete | `ufs` |
-| grant | authenticated | select | `vw_fluxo_caixa_diario`, `vw_metricas_cobranca`, `vw_saldos_contas`, `vw_webhooks_recentes`, `vw_contas_receber_painel`, `vw_contas_pagar_painel`, `slow_query_alerts`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_dispatch_logs`, `integrity_alerts`, `sefaz_dfe_cursor`, `nfe_eventos` … +70 |
+| grant | authenticated | select | `vw_fluxo_caixa_diario`, `vw_metricas_cobranca`, `vw_saldos_contas`, `vw_webhooks_recentes`, `vw_contas_receber_painel`, `vw_contas_pagar_painel`, `slow_query_alerts`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_dispatch_logs`, `integrity_alerts`, `sefaz_dfe_cursor`, `nfe_eventos` … +75 |
 | grant | authenticated | select, delete | `api_keys` |
-| grant | authenticated | select, insert | `audit_log`, `audit_logs`, `bling_sync_logs`, `audit_logs`, `audit_logs`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
+| grant | authenticated | select, insert | `audit_log`, `audit_logs`, `bling_sync_logs`, `audit_logs`, `audit_logs`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist` … +2 |
 | grant | authenticated | select, insert, delete | `sso_sandbox_runs` |
 | grant | authenticated | select, insert, update | `fechamentos_tributarios` |
 | grant | authenticated | select, insert, update, delete | `user_empresas`, `scim_tokens`, `user_onboarding_progress`, `darfs`, `n8n_workflow_configs`, `empresas_certificados`, `plano_contas`, `lancamentos_contabeis`, `partidas_contabeis`, `entregas_obrigacoes`, `conformidade_snapshots`, `user_digest_preferences`, `aliquotas_interestaduais`, `aliquotas_internas_uf`, `cnaes` … +48 |
@@ -1096,18 +1107,18 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | usage, select | `public` |
 | grant | authenticated, anon | execute | `registrar_tentativa_sso` |
 | grant | authenticated, anon | insert | `frontend_error_logs` |
-| grant | authenticated, service_role | execute | `profile_sensitive_fields_unchanged`, `profile_sensitive_fields_unchanged`, `get_performance_alerts_weekly`, `get_asaas_payment_stats`, `export_asaas_audit_csv`, `registrar_evento_receber`, `registrar_evento_cobranca`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `log_rpc_observability_call`, `run_observability_rpc`, `webhook_replay`, `fn_norm_conta_codigo` … +183 |
+| grant | authenticated, service_role | execute | `profile_sensitive_fields_unchanged`, `profile_sensitive_fields_unchanged`, `get_performance_alerts_weekly`, `get_asaas_payment_stats`, `export_asaas_audit_csv`, `registrar_evento_receber`, `registrar_evento_cobranca`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `log_rpc_observability_call`, `run_observability_rpc`, `webhook_replay`, `fn_norm_conta_codigo` … +217 |
 | grant | authenticated, service_role | select | `v_sefaz_observability`, `vw_edge_health`, `vw_tributario_dashboard`, `vw_contas_receber_painel`, `vw_edge_health`, `registros_arquivados`, `analises_credito_historico`, `_fx` |
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `notify_performance_alert_trigger`, `internal_job_secret`, `private.solicitacao_aprovacao_empresa_id` |
 | grant | public | execute | `is_ip_allowed_for_login`, `is_country_allowed_for_login` |
-| grant | service_role | all | `user_empresas`, `scim_tokens`, `user_onboarding_progress`, `darfs`, `slow_query_alerts`, `webhook_dlq`, `audit_logs`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_workflow_configs`, `n8n_dispatch_logs`, `integrity_alerts`, `empresas_certificados` … +155 |
-| grant | service_role | execute | `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `capture_slow_queries`, `enqueue_webhook_retry`, `cleanup_log_tables`, `ensure_monthly_partitions`, `maintain_monthly_partitions`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `capture_pg_stat_statements_baseline`, `check_integrity_invariants`, `certificado_upsert` … +188 |
-| grant | service_role | select | `mv_benchmark_setorial`, `v_table_bloat`, `mv_performance_alerts_weekly`, `estrategias_elisao_catalogo`, `mv_benchmark_setorial`, `vw_edge_health`, `vw_transferencias_painel`, `vw_auditoria_tributaria_recente`, `vw_transferencias_painel`, `estrategias_elisao_catalogo`, `vw_webhooks_recentes`, `vw_frontend_performance_24h`, `evento_fila_saude`, `vw_navegacao_7d`, `vw_navegacao_voltar_7d` … +9 |
+| grant | service_role | all | `user_empresas`, `scim_tokens`, `user_onboarding_progress`, `darfs`, `slow_query_alerts`, `webhook_dlq`, `audit_logs`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_workflow_configs`, `n8n_dispatch_logs`, `integrity_alerts`, `empresas_certificados` … +159 |
+| grant | service_role | execute | `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `capture_slow_queries`, `enqueue_webhook_retry`, `cleanup_log_tables`, `ensure_monthly_partitions`, `maintain_monthly_partitions`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `capture_pg_stat_statements_baseline`, `check_integrity_invariants`, `certificado_upsert` … +227 |
+| grant | service_role | select | `mv_benchmark_setorial`, `v_table_bloat`, `mv_performance_alerts_weekly`, `estrategias_elisao_catalogo`, `mv_benchmark_setorial`, `vw_edge_health`, `vw_transferencias_painel`, `vw_auditoria_tributaria_recente`, `vw_transferencias_painel`, `estrategias_elisao_catalogo`, `vw_webhooks_recentes`, `vw_frontend_performance_24h`, `evento_fila_saude`, `vw_navegacao_7d`, `vw_navegacao_voltar_7d` … +17 |
 | grant | service_role | select, insert | `competencias_arquivadas` |
 | grant | service_role | select, insert, delete | `webhook_nonce` |
-| grant | service_role | select, insert, update | `contratos_produzidos`, `contratos_produzidos` |
-| grant | service_role | usage | `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq` |
+| grant | service_role | select, insert, update | `contratos_produzidos`, `contratos_produzidos`, `contratos_produzidos` |
+| grant | service_role | usage | `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role | usage, select | `rpc_observability_metrics_id_seq` |
 | grant | service_role, authenticated | execute | `sefaz_cursor_advance` |
 | grant | service_role, postgres | execute | `refresh_performance_alerts_weekly` |
@@ -1115,7 +1126,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | execute | `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `cleanup_expired_tokens`, `cleanup_old_login_attempts`, `cleanup_old_cron_logs`, `get_cron_jobs`, `get_cron_run_history`, `get_cron_run_history`, `clear_login_attempts`, `reset_failed_attempts`, `increment_failed_attempts`, `registrar_auditoria_config`, `log_audit`, `export_asaas_audit_csv`, `confirmar_conciliacao_manual` … +8 |
 | revoke | PUBLIC, anon | all | `get_table_bloat`, `get_bloat_history`, `get_bloat_snapshots`, `get_performance_alerts`, `get_performance_alerts_weekly`, `get_integrity_alerts`, `sefaz_cursor_advance`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `fn_balancete`, `fn_livro_razao`, `fn_norm_conta_codigo`, `fn_indices_contabeis` … +106 |
 | revoke | PUBLIC, anon | execute | `registrar_evento_receber`, `get_asaas_payment_stats`, `export_asaas_audit_csv`, `registrar_evento_receber`, `registrar_evento_cobranca`, `capture_pg_stat_statements_baseline`, `capture_slow_queries`, `monitor_table_bloat`, `snapshot_table_bloat`, `refresh_performance_alerts_weekly`, `sefaz_run_observability_checks`, `log_rpc_observability_call`, `run_observability_rpc`, `cleanup_rpc_observability_metrics`, `webhook_replay` … +15 |
-| revoke | PUBLIC, anon, authenticated | all | `v_table_bloat`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `notify_performance_alert_trigger`, `mv_performance_alerts_weekly`, `refresh_performance_alerts_weekly`, `check_integrity_invariants`, `certificado_upsert`, `certificado_get_password`, `sefaz_process_batch`, `nfe_apply_manifestacao`, `sefaz_detect_nsu_gaps`, `sefaz_detect_stuck_cursors`, `sefaz_run_observability_checks` … +124 |
+| revoke | PUBLIC, anon, authenticated | all | `v_table_bloat`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `notify_performance_alert_trigger`, `mv_performance_alerts_weekly`, `refresh_performance_alerts_weekly`, `check_integrity_invariants`, `certificado_upsert`, `certificado_get_password`, `sefaz_process_batch`, `nfe_apply_manifestacao`, `sefaz_detect_nsu_gaps`, `sefaz_detect_stuck_cursors`, `sefaz_run_observability_checks` … +125 |
 | revoke | PUBLIC, anon, authenticated | execute | `webhook_claim`, `webhook_mark_success`, `webhook_mark_failure`, `webhook_dequeue_retries`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `confirmar_conciliacao_manual`, `desfazer_conciliacao_manual`, `generate_reconciliation_suggestions`, `lancamento_contabil_before_insert`, `lancamento_contabil_before_update`, `validar_partidas_dobradas`, `normalizar_tipo_partida` … +14 |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `registros_arquivados`, `analises_credito_historico` |
 | revoke | anon | all | `catalogos_tributarios_health_history`, `cnpja_cache`, `overlay_rejeicoes_auditoria`, `is_org_membro`, `is_org_responsavel`, `public`, `public`, `public`, `refresh_mv_benchmark_setorial`, `reprocessar_creditos_nfe`, `asaas_credit_risk_analysis`, `asaas_transfers`, `elisao_simulacoes_regime`, `elisao_tarefas_acionaveis`, `notas_fiscais_itens` … +6 |
@@ -1123,7 +1134,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | insert | `frontend_error_logs`, `frontend_error_logs` |
 | revoke | anon | insert, update, delete, truncate | `audit_logs` |
 | revoke | anon, PUBLIC | execute | `reprocess_dlq`, `cleanup_pgss_baseline`, `compare_pg_stat_baseline` |
-| revoke | anon, authenticated | all | `mv_benchmark_setorial`, `integration_secrets`, `mv_benchmark_setorial`, `sync_regime_tributario_empresa`, `pix_template_sync_legacy`, `bling_tokens`, `bitrix_oauth_tokens`, `frontend_error_alert_state`, `tax_audit_trail`, `regime_decision_cache`, `analises_credito`, `webauthn_challenges`, `evento_publicacao_falha`, `evento_publicacao_falha_id_seq`, `registrar_comprovante_pagamento_pix` … +12 |
+| revoke | anon, authenticated | all | `mv_benchmark_setorial`, `integration_secrets`, `mv_benchmark_setorial`, `sync_regime_tributario_empresa`, `pix_template_sync_legacy`, `bling_tokens`, `bitrix_oauth_tokens`, `frontend_error_alert_state`, `tax_audit_trail`, `regime_decision_cache`, `analises_credito`, `webauthn_challenges`, `evento_publicacao_falha`, `evento_publicacao_falha_id_seq`, `registrar_comprovante_pagamento_pix` … +18 |
 | revoke | anon, authenticated | execute | `capture_pg_stat_statements_baseline`, `detect_query_regressions`, `refresh_performance_alerts_weekly`, `capture_slow_queries`, `maintain_monthly_partitions`, `cleanup_old_cron_logs`, `cleanup_expired_tokens`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `enqueue_webhook_retry`, `cleanup_pgss_baseline`, `check_nfe_xml_path_invariants`, `sync_regime_tributario_empresa` |
 | revoke | anon, authenticated | insert | `frontend_error_logs` |
 | revoke | anon, authenticated | insert, update, delete, truncate, references, trigger | `frontend_error_silence_digest_log` |
@@ -1137,18 +1148,19 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | select | `empresas_certificados` |
 | revoke | authenticated | select, insert, update, delete | `cnpja_cache` |
 | revoke | authenticated | truncate, trigger, references | `public` |
-| revoke | authenticated | update | `elisao_creditos_auditoria`, `asaas_audit_trail`, `acesso_usuario`, `acesso_usuario` |
+| revoke | authenticated | update | `elisao_creditos_auditoria`, `asaas_audit_trail`, `acesso_usuario`, `acesso_usuario`, `acesso_usuario` |
 | revoke | authenticated | update, delete | `logs_baixa_automatica`, `logs_conciliacao_retroativa` |
 | revoke | authenticated | update, delete, truncate | `audit_logs`, `audit_logs`, `frontend_error_logs` |
 | revoke | authenticated, anon | execute | `rate_limit_check` |
-| revoke | public | all | `registrar_tentativa_sso`, `gerar_alertas_pendencias_conciliacao`, `registrar_comprovante_pagamento_pix`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar`, `tarefas_modelo_aviso_aprovar`, `tarefas_modelo_aviso_ligar`, `tarefas_pode_configurar`, `tarefas_regra_salvar` … +18 |
-| revoke | public, anon | all | `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis`, `tarefas_somar_dias_uteis`, `tarefas_subtrair_dias_uteis`, `tarefas_dias_uteis_entre`, `tarefas_somar_horas_uteis` … +53 |
-| revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos`, `tarefas_config`, `tarefas_disponivel` … +132 |
+| revoke | public | all | `registrar_tentativa_sso`, `gerar_alertas_pendencias_conciliacao`, `registrar_comprovante_pagamento_pix`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar`, `tarefas_modelo_aviso_aprovar`, `tarefas_modelo_aviso_ligar`, `tarefas_pode_configurar`, `tarefas_regra_salvar` … +28 |
+| revoke | public, anon | all | `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis`, `tarefas_somar_dias_uteis`, `tarefas_subtrair_dias_uteis`, `tarefas_dias_uteis_entre`, `tarefas_somar_horas_uteis` … +77 |
+| revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos`, `tarefas_config`, `tarefas_disponivel` … +202 |
 
 ## Riscos de acesso detectados
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
+| `auditoria_tributaria` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoTributaria.ts`<br>`src/hooks/useDivergenciasConciliacao.ts` |
 | `incentivos_fiscais` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useIncentivosFiscais.ts` |
 | `logs_conciliacao_retroativa` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoRetroativa.ts` |
 | `operacoes_tributaveis` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useOperacoesTributaveis.ts` |
@@ -1256,7 +1268,7 @@ Middleware matcher (Next.js): nenhum
 | `contas_bancarias` | `created_at`, `updated_at` |
 | `centros_custo` | `created_at`, `updated_at` |
 | `transacoes_bancarias` | `created_at` |
-| `notas_fiscais` | `created_at` |
+| `notas_fiscais` | `created_at`, `updated_at` |
 | `alertas` | `created_at` |
 | `configuracoes_aprovacao` | `created_at`, `updated_at` |
 | `solicitacoes_aprovacao` | `created_at` |
@@ -1300,7 +1312,7 @@ Middleware matcher (Next.js): nenhum
 | `webauthn_credentials` | `created_at` |
 | `allowed_countries` | `created_at` |
 | `apuracoes_tributarias` | `created_at`, `created_by`, `updated_at` |
-| `creditos_tributarios` | `created_at` |
+| `creditos_tributarios` | `created_at`, `updated_at` |
 | `operacoes_tributaveis` | `created_at`, `updated_at` |
 | `split_payment_transacoes` | `created_at`, `updated_at` |
 | `regimes_especiais_empresa` | `created_at` |
@@ -1539,12 +1551,12 @@ Middleware matcher (Next.js): nenhum
 | `analises_credito_historico` | `criado_em` |
 | `devolucoes_sinal` | `criado_em`, `criado_por` |
 | `devolucoes_sinal_historico` | `criado_em` |
+| `tarefa_ferias` | `atualizado_em` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
 | `frontend_error_logs_2026_01` | `created_at` |
 | `frontend_error_logs_2026_02` | `created_at` |
-| `frontend_error_logs_2026_03` | `created_at` |
-| … +1 linhas — lista completa em `context.json` | |
+| … +2 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

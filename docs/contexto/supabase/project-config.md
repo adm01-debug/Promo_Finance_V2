@@ -20,18 +20,18 @@
   },
   "branches": [
     {
-      "git_branch": "claude/fix-conta-asaas-por-empresa-261227-1155",
-      "id": "7f8c75a4-6bc4-40c7-bb55-ee0c16f3cb3f",
-      "is_default": false,
-      "name": "claude/fix-conta-asaas-por-empresa-261227-1155",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
       "git_branch": "claude/fix-entrada-contada-no-servidor-261227-0951",
       "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",
       "is_default": false,
       "name": "claude/fix-entrada-contada-no-servidor-261227-0951",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
+    {
+      "git_branch": "claude/fix-estorno-transferencia-261227-1846",
+      "id": "5eb06d88-3543-4e95-a1fc-2ef02e32815b",
+      "is_default": false,
+      "name": "claude/fix-estorno-transferencia-261227-1846",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },

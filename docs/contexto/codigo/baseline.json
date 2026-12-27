@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee5939e98834114a9b83999e282e32324b7930d3",
+  "commit": "aa45a84cc7bb3f749021e2c92524e3048ef6503b",
   "branch": "main",
-  "data_commit": "2026-12-27T15:44:34Z",
+  "data_commit": "2026-12-27T13:49:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa45a84",
+    "data": "2026-12-27",
+    "assunto": "fix: funções do banco param de usar colunas que não existem [DDL] (#1436)"
+   },
+   {
+    "sha": "8aa6acc",
+    "data": "2026-12-27",
+    "assunto": "feat: kit de integração 0.23.0, tela de Tarefas e lote de 6 entregas [DDL] (#1431)"
+   },
    {
     "sha": "ee5939e",
     "data": "2026-12-27",
@@ -121,27 +131,21 @@
     "sha": "46ab7a6",
     "data": "2026-12-26",
     "assunto": "feat: liga a edição de conta bancária (o item \"Editar\" não fazia nada) (#1415)"
-   },
-   {
-    "sha": "422cac9",
-    "data": "2026-12-26",
-    "assunto": "feat: liga a edição de contrato e corrige o cadastro recusado por falta de empresa (#1416)"
-   },
-   {
-    "sha": "6a70fd6",
-    "data": "2026-12-26",
-    "assunto": "fix(ferramentas): auxiliar de busca aponta para programa que existe (#1413)"
    }
   ],
-  "arquivos_mudados_7d": 997,
+  "arquivos_mudados_7d": 1229,
   "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 277
+   },
    {
     "pasta": "src/lib/tributario",
     "mudancas": 265
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 265
+    "pasta": "src/vendor/promo-tarefas",
+    "mudancas": 200
    },
    {
     "pasta": "src/components/admin",
@@ -157,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 168
+    "mudancas": 170
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -173,7 +177,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 134
+    "mudancas": 135
    },
    {
     "pasta": "src/components/contas-receber",
@@ -181,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 64
+    "mudancas": 66
    },
    {
     "pasta": "src/components/dashboard",
@@ -190,10 +194,6 @@
    {
     "pasta": "src/components/nfe",
     "mudancas": 62
-   },
-   {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -215,14 +215,10 @@
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 10
    },
    {
@@ -234,19 +230,31 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 9
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/lib/navigation.ts",
     "mudancas": 7
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/expected-crons.json",
     "mudancas": 6
    }
   ],
@@ -322,24 +322,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5506,
-  "arquivos_codigo": 3589,
-  "linhas_codigo": 601472,
-  "rotas": 137,
+  "arquivos_total": 5527,
+  "arquivos_codigo": 3602,
+  "linhas_codigo": 604548,
+  "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 145,
-  "componentes": 1110,
-  "hooks": 357,
+  "modulos": 146,
+  "componentes": 1111,
+  "hooks": 358,
   "edge_functions": 126,
-  "tabelas": 374,
-  "migrations": 1282,
+  "tabelas": 375,
+  "migrations": 1286,
   "cron_jobs": 42,
-  "testes": 1089,
+  "testes": 1097,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 273
+  "docs_md": 274
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -508,7 +508,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 354
+   "linhas": 356
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -572,7 +572,7 @@
   },
   "scripts/ci": {
    "arquivos": 36,
-   "linhas": 9587
+   "linhas": 9604
   },
   "scripts/data": {
    "arquivos": 3,
@@ -708,15 +708,15 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 178
+   "linhas": 187
   },
   "src/__tests__": {
    "arquivos": 3,
-   "linhas": 190
+   "linhas": 204
   },
   "src/components": {
    "arquivos": 1295,
-   "linhas": 211888
+   "linhas": 211939
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1206
   },
   "src/hooks": {
-   "arquivos": 501,
-   "linhas": 70938
+   "arquivos": 503,
+   "linhas": 71269
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -736,23 +736,23 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22613
+   "linhas": 22625
   },
   "src/lib": {
-   "arquivos": 634,
-   "linhas": 87187
+   "arquivos": 639,
+   "linhas": 87528
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 334,
-   "linhas": 54798
+   "arquivos": 335,
+   "linhas": 54811
   },
   "src/routes": {
-   "arquivos": 19,
-   "linhas": 1735
+   "arquivos": 20,
+   "linhas": 1843
   },
   "src/test": {
    "arquivos": 28,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 526,
-   "linhas": 85749
+   "arquivos": 530,
+   "linhas": 87922
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -780,13 +780,13 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 94
   }
  },
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22477
+   "linhas": 22489
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -803,6 +803,10 @@
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",
    "linhas": 1408
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 1308
   },
   {
    "arquivo": "supabase/functions/sso-callback/index.ts",
@@ -853,10 +857,6 @@
    "linhas": 860
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 847
-  },
-  {
    "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
    "linhas": 846
   },
@@ -886,7 +886,7 @@
   }
  ],
  "qualidade": {
-  "any": 417,
+  "any": 418,
   "console_log": 259,
   "ts_ignore": 2,
   "eslint_disable": 1,
@@ -1066,6 +1066,7 @@
    "email_verifications",
    "empresas",
    "evento_destinos",
+   "evento_inbox",
    "evento_publicacao_falha",
    "eventos_contabilizacao_log",
    "evidencias_pacotes",

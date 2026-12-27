@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1282,
+ "migrations": 1286,
  "seeds": [],
  "avisos": [
-  "236 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "242 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -285,6 +285,7 @@
   "drivers_safe_view",
   "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_inbox_sem_tratador",
   "evento_rota_entrada",
   "evento_rota_saude",
   "extratos_bancarios_importados",
@@ -292,6 +293,7 @@
   "orders_operator_view",
   "orders_safe_view",
   "public",
+  "tarefa_inbox_sem_tratador",
   "v_sefaz_observability",
   "v_table_bloat",
   "vw_auditoria_tributaria_recente",
@@ -320,6 +322,7 @@
   "acesso_auditar",
   "acesso_chefe_id",
   "acesso_meu_colaborador_id",
+  "acesso_meu_time_id",
   "acesso_meus_papeis",
   "acesso_minha_conta_id",
   "acesso_pode",
@@ -419,6 +422,7 @@
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
+  "eventos_reprocessar_sem_tratador",
   "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
   "eventos_rota_testar",
@@ -621,6 +625,7 @@
   "tarefas_aplicar_acesso",
   "tarefas_aplicar_carteira",
   "tarefas_aplicar_colaborador",
+  "tarefas_aplicar_ferias",
   "tarefas_avaliar_condicao",
   "tarefas_avaliar_folha",
   "tarefas_condicao_data",
@@ -630,6 +635,7 @@
   "tarefas_conferir_fechamento",
   "tarefas_config",
   "tarefas_cronometro",
+  "tarefas_dados_por_item",
   "tarefas_dia_util",
   "tarefas_dias_uteis_entre",
   "tarefas_disponivel",
@@ -651,6 +657,7 @@
   "tarefas_pode_na_tarefa",
   "tarefas_pode_no_anexo",
   "tarefas_pode_ver_quadro",
+  "tarefas_prazo_da_regra",
   "tarefas_prazo_horas_uteis",
   "tarefas_preencher_modelo",
   "tarefas_processar_evento",
@@ -659,6 +666,9 @@
   "tarefas_registrar_evento",
   "tarefas_regra_remover",
   "tarefas_regra_salvar",
+  "tarefas_regras_ligar",
+  "tarefas_regras_semear",
+  "tarefas_regras_semente",
   "tarefas_resolver_responsavel",
   "tarefas_responsavel_valido",
   "tarefas_robo_acao",
@@ -678,6 +688,7 @@
   "tarefas_somar_horas_uteis",
   "tarefas_status_publicacao",
   "tarefas_subtrair_dias_uteis",
+  "tarefas_trata_tipo",
   "tarefas_ultimo_dia_util_ate",
   "tarefas_valor",
   "tarefas_varrer_atrasos",
@@ -4335,7 +4346,7 @@
     "chefe_id->acesso_usuario"
    ],
    "criada_em": "20261221115000_promo_tarefas_modelo.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "credito-analise"
    ],
@@ -11644,7 +11655,7 @@
      "updated_at"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "processar-solicitacao-lgpd"
    ],
@@ -17627,7 +17638,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 20,
+   "usada_no_front": 21,
    "usada_em_edges": [
     "analise-preditiva",
     "calcular-health-score-operacional",
@@ -18288,6 +18299,7 @@
     "categoria_nome": "string | null",
     "centro_custo_id": "string | null",
     "centro_resultado": "string | null",
+    "codigo_barras": "string | null",
     "conta_bancaria_id": "string | null",
     "created_at": "string | null",
     "data_emissao": "string | null",
@@ -18322,7 +18334,6 @@
    },
    "drift": {
     "so_na_migration": [
-     "codigo_barras",
      "frequencia_recorrencia",
      "bitrix_deal_id",
      "aprovado_em",
@@ -19865,7 +19876,7 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -19955,6 +19966,7 @@
     "status": "string | null",
     "tipo_credito": "string | null",
     "tipo_tributo": "string",
+    "updated_at": "string",
     "valor_base": "number | null",
     "valor_credito": "number | null",
     "valor_utilizado": "number | null"
@@ -19962,7 +19974,6 @@
    "drift": {
     "so_na_migration": [
      "documento_serie",
-     "updated_at",
      "created_by"
     ],
     "so_no_types": []
@@ -24648,6 +24659,13 @@
      "default": "'{}'::jsonb",
      "ref": null
     },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "ocorrido_em": {
      "tipo": "timestamptz",
      "nn": false,
@@ -24688,6 +24706,11 @@
    "policies": [],
    "indices": [
     {
+     "nome": "evento_inbox_motivo_idx",
+     "colunas": "motivo, tipo, recebido_em",
+     "unico": false
+    },
+    {
      "nome": "evento_inbox_tipo_idx",
      "colunas": "tipo, recebido_em",
      "unico": false
@@ -24706,7 +24729,9 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "motivo"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -32889,8 +32914,8 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
+     "tipo": "timestamptz",
+     "nn": true,
      "pk": false,
      "default": "now()",
      "ref": null
@@ -32953,13 +32978,13 @@
     "mes": "number",
     "tipo": "string",
     "titulo": "string",
+    "updated_at": "string",
     "user_id": "string | null",
     "valor_meta": "number"
    },
    "drift": {
     "so_na_migration": [
-     "created_by",
-     "updated_at"
+     "created_by"
     ],
     "so_no_types": []
    },
@@ -35263,6 +35288,7 @@
     "numero": "string | null",
     "serie": "string | null",
     "status": "string | null",
+    "updated_at": "string",
     "v_bc_ibscbs": "number | null",
     "v_cbs": "number | null",
     "v_ibs": "number | null",
@@ -35287,7 +35313,6 @@
      "motivo_cancelamento",
      "xml_nfe",
      "created_by",
-     "updated_at",
      "tipo",
      "descricao_servico",
      "valor",
@@ -44148,6 +44173,13 @@
      "default": "'[]'::jsonb",
      "ref": null
     },
+    "condicao_conclusao": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
     "criado_em": {
      "tipo": "timestamptz",
      "nn": true,
@@ -44190,8 +44222,29 @@
      "default": null,
      "ref": null
     },
+    "para_cada": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "prazo_campo": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_dias_uteis": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_horas_corridas": {
+     "tipo": "numeric",
      "nn": false,
      "pk": false,
      "default": null,
@@ -51187,6 +51240,75 @@
    ],
    "fks": [],
    "criada_em": "20261221115000_promo_tarefas_modelo.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_ferias": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dp_ferias_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "fim": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "inicio": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "tarefa_ferias_colaborador_idx",
+     "colunas": "colaborador_id, inicio, fim",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261228170000_kit_0230_barramento_e_tarefas.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
