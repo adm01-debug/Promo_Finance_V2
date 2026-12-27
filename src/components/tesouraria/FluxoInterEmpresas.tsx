@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useEmpresas, useContasBancarias } from '@/hooks/useFinancialData';
 import { formatCurrency } from '@/lib/formatters';
@@ -9,17 +9,12 @@ import { ArrowRight, Building2, AlertCircle, Lightbulb } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { QueryErrorState } from '@/components/ui/query-boundary';
-import { Button } from '@/components/ui/button';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { useCancelTransferencia } from '@/hooks/useFinancialOperations';
 
 export function FluxoInterEmpresas() {
   const empresasQuery = useEmpresas();
   const { data: empresas = [], isLoading: le } = empresasQuery;
   const contasQuery = useContasBancarias();
   const { data: contas = [], isLoading: lc } = contasQuery;
-  const cancelar = useCancelTransferencia();
-  const [aCancelar, setACancelar] = useState<{ id: string; rotulo: string } | null>(null);
 
   // Fetch transferências inter-empresas
   const transferenciasQuery = useQuery({
@@ -212,23 +207,7 @@ export function FluxoInterEmpresas() {
                       >
                         {formatCurrency(t.valor || 0)}
                       </span>
-                      {t.status === 'cancelado' ? (
-                        <Badge variant="outline">Cancelada</Badge>
-                      ) : (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-destructive"
-                          onClick={() =>
-                            setACancelar({
-                              id: t.id,
-                              rotulo: `${t.descricao || 'Transferência'} (${formatCurrency(t.valor || 0)})`,
-                            })
-                          }
-                        >
-                          Cancelar
-                        </Button>
-                      )}
+                      {t.status === 'cancelado' && <Badge variant="outline">Cancelada</Badge>}
                     </div>
                   </div>
                 );
@@ -237,20 +216,6 @@ export function FluxoInterEmpresas() {
           )}
         </CardContent>
       </Card>
-
-      <ConfirmDialog
-        open={!!aCancelar}
-        onOpenChange={(aberto) => !aberto && setACancelar(null)}
-        title="Cancelar transferência"
-        description={`Cancelar "${aCancelar?.rotulo}"? O lançamento é estornado e o saldo das contas volta. Isto não devolve Pix ou TED já enviados no banco.`}
-        confirmLabel="Cancelar transferência"
-        cancelLabel="Voltar"
-        variant="danger"
-        isLoading={cancelar.isPending}
-        onConfirm={() => {
-          if (aCancelar) cancelar.mutate(aCancelar.id, { onSettled: () => setACancelar(null) });
-        }}
-      />
     </div>
   );
 }
