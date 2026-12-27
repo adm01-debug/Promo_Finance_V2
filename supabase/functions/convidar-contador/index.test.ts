@@ -125,8 +125,8 @@ async function convidar(papeis: { global: string; vinculo: string }) {
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input);
     if (url.includes('/auth/v1/')) return json({ id: 'u-1', aud: 'authenticated' });
-    if (url.includes('/rpc/has_role')) {
-      return json(JSON.parse(String(init?.body))._role === papeis.global);
+    if (url.includes('/rpc/has_any_role')) {
+      return json(JSON.parse(String(init?.body))._roles.includes(papeis.global));
     }
     if (url.includes('/user_empresas')) {
       return json([{ empresa_id: EMPRESA, role: papeis.vinculo }]);

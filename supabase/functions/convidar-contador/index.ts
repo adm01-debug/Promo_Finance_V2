@@ -110,7 +110,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     // 30 dias para QUALQUER empresa, bastando informar o empresa_id (IDOR).
     // Mesmo critério da RLS de convites_contador e da tela: vínculo ativo com a
     // empresa + papel global admin/financeiro (o papel do vínculo não conta).
-    const [{ data: vinculo }, { data: isAdmin }, { data: isFinanceiro }] = await Promise.all([
+    const [{ data: vinculo }, { data: temPapel }] = await Promise.all([
       admin
         .from('user_empresas')
         .select('empresa_id')
@@ -118,10 +118,9 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         .eq('empresa_id', empresa_id)
         .eq('ativo', true)
         .maybeSingle(),
-      admin.rpc('has_role', { _user_id: userId, _role: 'admin' }),
-      admin.rpc('has_role', { _user_id: userId, _role: 'financeiro' }),
+      admin.rpc('has_any_role', { _user_id: userId, _roles: ['admin', 'financeiro'] }),
     ]);
-    if (!vinculo || !(isAdmin || isFinanceiro)) {
+    if (!vinculo || !temPapel) {
       log.warn('forbidden_empresa_access', { context: { empresa_id } });
       return res(
         {
