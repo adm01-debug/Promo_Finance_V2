@@ -1,5 +1,5 @@
 /** Contrato do corpo de `registro-operacional` (E-162: schema fora do index.ts). */
-import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { z } from '../_shared/zod.ts';
 
 export const TIPOS = [
   'tributario.analise',
