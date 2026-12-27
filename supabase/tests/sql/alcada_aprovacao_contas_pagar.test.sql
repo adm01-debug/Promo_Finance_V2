@@ -24,7 +24,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(21);
+SELECT plan(22);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -158,8 +158,9 @@ SELECT throws_ok(
 
 -- status 'aprovado' gravado direto na solicitação por outra pessoa, sem assinatura da RPC
 SELECT pg_temp.como((SELECT u2 FROM _fx));
-UPDATE public.solicitacoes_aprovacao SET status = 'aprovado'
- WHERE id = (SELECT sol_pendente FROM _fx);
+SELECT throws_ok(
+  $$UPDATE public.solicitacoes_aprovacao SET status = 'aprovado' WHERE id = (SELECT sol_pendente FROM _fx)$$,
+  '42501', 'O pagamento é aprovado pela tela de aprovações', 'ninguém grava "aprovado" fora da função de aprovar');
 SELECT pg_temp.como((SELECT u1 FROM _fx));
 
 SELECT throws_ok(

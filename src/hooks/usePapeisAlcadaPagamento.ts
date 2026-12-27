@@ -3,7 +3,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
 export type PapelAlcada =
-  'analista_financeiro' | 'diretora_financeira' | 'substituto_diretora' | 'substituto_reserva';
+  | 'analista_financeiro'
+  | 'diretora_financeira'
+  | 'socio'
+  | 'substituto_diretora'
+  | 'substituto_reserva';
 
 export interface PapelAlcadaPagamento {
   id: string;

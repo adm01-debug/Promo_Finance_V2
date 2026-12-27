@@ -5,55 +5,63 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  useAusenciasDaAlcada,
   useEncerrarAusencia,
   useMarcarAusencia,
-  useMinhaAusencia,
 } from '@/hooks/useAusenciaAlcada';
 import { formatDate, todayISOLocal } from '@/lib/formatters';
 
+const EU = 'eu';
+
 /** Só aparece para quem tem papel na alçada. */
-export function MinhaAusenciaCard() {
-  const { data, isError, refetch } = useMinhaAusencia();
+export function AusenciasDaAlcadaCard() {
+  const { data, isError, refetch } = useAusenciasDaAlcada();
   const marcar = useMarcarAusencia();
   const encerrar = useEncerrarAusencia();
   const hoje = todayISOLocal();
+  const [quem, setQuem] = useState(EU);
   const [inicio, setInicio] = useState(hoje);
   const [fim, setFim] = useState('');
   const [motivo, setMotivo] = useState('');
 
-  if (!isError && !data?.papeis.length) return null;
-  const aprovaSozinho = data?.papeis.includes('diretora_financeira');
+  if (!isError && !data?.naAlcada) return null;
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <CalendarOff className="h-5 w-5" /> Vou estar fora
+          <CalendarOff className="h-5 w-5" /> Quem vai estar fora
         </CardTitle>
         <CardDescription>
-          {aprovaSozinho
-            ? 'Nesses dias, dois substitutos também podem liberar juntos o que é da sua alçada.'
-            : 'Nesses dias você não é chamado para assinar.'}{' '}
-          As férias do Departamento Pessoal já contam: marque aqui só o resto.
+          Com a Diretora Financeira fora, um sócio aprova, ou dois substitutos assinam juntos. As
+          férias do Departamento Pessoal já contam: marque aqui só o resto.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {isError ? (
           <div className="flex items-center gap-3 text-sm text-destructive">
-            Não foi possível ler as suas ausências.
+            Não foi possível ler as ausências.
             <Button size="sm" variant="outline" onClick={() => void refetch()}>
               Tentar novamente
             </Button>
           </div>
         ) : (
           <form
-            className="grid gap-3 sm:grid-cols-[auto_auto_1fr_auto] sm:items-end"
+            className="flex flex-wrap items-end gap-3"
             onSubmit={(e) => {
               e.preventDefault();
               marcar.mutate(
-                { inicio, fim, motivo },
+                { inicio, fim, motivo, userId: quem === EU ? undefined : quem },
                 {
                   onSuccess: () => {
+                    setQuem(EU);
                     setFim('');
                     setMotivo('');
                   },
@@ -61,6 +69,24 @@ export function MinhaAusenciaCard() {
               );
             }}
           >
+            {data?.registraOutros && (
+              <div className="min-w-40">
+                <Label id="ausencia-quem">Quem</Label>
+                <Select value={quem} onValueChange={setQuem}>
+                  <SelectTrigger aria-labelledby="ausencia-quem">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={EU}>Eu</SelectItem>
+                    {data.outros.map((p) => (
+                      <SelectItem key={p.user_id} value={p.user_id}>
+                        {p.nome}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
             <div>
               <Label htmlFor="ausencia-inicio">De</Label>
               <Input
@@ -83,7 +109,7 @@ export function MinhaAusenciaCard() {
                 onChange={(e) => setFim(e.target.value)}
               />
             </div>
-            <div>
+            <div className="min-w-48 flex-1">
               <Label htmlFor="ausencia-motivo">Motivo (opcional)</Label>
               <Input
                 id="ausencia-motivo"
@@ -103,17 +129,19 @@ export function MinhaAusenciaCard() {
             className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm"
           >
             <span>
-              De {formatDate(a.inicio)} a {formatDate(a.fim)}
+              {a.minha ? 'Você' : a.nome}: de {formatDate(a.inicio)} a {formatDate(a.fim)}
               {a.motivo && `, ${a.motivo}`}
             </span>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={encerrar.isPending}
-              onClick={() => encerrar.mutate(a.id)}
-            >
-              {a.inicio <= hoje ? 'Já voltei' : 'Cancelar'}
-            </Button>
+            {(a.minha || data.titular) && (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={encerrar.isPending}
+                onClick={() => encerrar.mutate(a.id)}
+              >
+                {a.inicio <= hoje ? 'Já voltou' : 'Cancelar'}
+              </Button>
+            )}
           </div>
         ))}
       </CardContent>

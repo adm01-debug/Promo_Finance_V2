@@ -5,8 +5,17 @@ const juntar = (nomes: string[]) =>
   nomes.length < 2 ? (nomes[0] ?? '') : `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}`;
 
 /** Quem pode assinar este pagamento e quem já assinou. Sem nada a dizer, não aparece. */
-export function QuemAssina({ contaId, pendente }: { contaId?: string; pendente: boolean }) {
-  const { data } = useSituacaoAprovacaoConta(contaId, undefined, true);
+export function QuemAssina({
+  contaId,
+  pendente,
+  dia,
+}: {
+  contaId?: string;
+  pendente: boolean;
+  /** O mesmo dia que a tela já consultou, para não perguntar duas vezes. */
+  dia?: string;
+}) {
+  const { data } = useSituacaoAprovacaoConta(contaId, dia, true);
   if (!data) return null;
   const { eu_pedi: euPedi, titular_ausente: fora, substitutos, assinaturas = [] } = data;
   const linhas: { texto: string; erro?: boolean }[] = [];
@@ -35,6 +44,11 @@ export function QuemAssina({ contaId, pendente }: { contaId?: string; pendente: 
     for (const a of assinaturas) {
       linhas.push({ texto: `Assinou: ${a.nome}, em ${formatDateTime(a.em)}.` });
     }
+  }
+  if (!pendente && data.libera_em && new Date(data.libera_em) > new Date()) {
+    linhas.push({
+      texto: `Sai depois de ${formatDateTime(data.libera_em)}. Até lá, um titular pode cancelar.`,
+    });
   }
   if (linhas.length === 0) return null;
   return (

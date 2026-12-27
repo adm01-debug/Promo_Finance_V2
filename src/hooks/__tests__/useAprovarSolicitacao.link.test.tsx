@@ -7,11 +7,16 @@ import type { ReactNode } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-const mocks = vi.hoisted(() => ({ toastApprovalSuccess: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  toastApprovalSuccess: vi.fn(),
+  ok: vi.fn(),
+  resposta: { ok: true } as Record<string, unknown>,
+}));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: vi.fn(() => Promise.resolve({ data: { ok: true }, error: null })) },
+  supabase: { rpc: vi.fn(() => Promise.resolve({ data: mocks.resposta, error: null })) },
 }));
+vi.mock('@/lib/notify', () => ({ notify: { ok: mocks.ok, err: vi.fn() } }));
 vi.mock('@/lib/toast-confetti', () => ({ toastApprovalSuccess: mocks.toastApprovalSuccess }));
 
 import { useAprovarSolicitacao } from '../useAprovacoes';
@@ -33,5 +38,21 @@ describe('useAprovarSolicitacao — link no toast (N-077)', () => {
       label: 'Ver conta',
       to: '/contas-pagar?highlight=cp-9',
     });
+  });
+
+  it('primeira de duas assinaturas: não diz que o pagamento foi liberado', async () => {
+    mocks.toastApprovalSuccess.mockClear();
+    mocks.resposta = { status: 'pendente', assinaturas: 1, quorum: 2 };
+    const qc = new QueryClient();
+    const { result } = renderHook(() => useAprovarSolicitacao(), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+      ),
+    });
+    await act(async () => {
+      await result.current.mutateAsync('s1');
+    });
+    expect(mocks.toastApprovalSuccess).not.toHaveBeenCalled();
+    expect(mocks.ok).toHaveBeenCalledWith('Assinatura registrada', expect.anything());
   });
 });
