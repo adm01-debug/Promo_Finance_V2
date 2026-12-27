@@ -11,6 +11,7 @@ const originalEnvGet = Deno.env.get;
 function setupMockEnv() {
   Deno.env.get = (key: string) => {
     if (key === 'ASAAS_API_KEY') return 'test-key';
+    if (key === 'ASAAS_EMPRESA_ID') return 'emp-1';
     if (key === 'SUPABASE_URL') return 'https://test.supabase.co';
     if (key === 'SUPABASE_ANON_KEY') return 'test-anon-key';
     if (key === 'SUPABASE_SERVICE_ROLE_KEY') return 'test-service-key';
@@ -103,6 +104,12 @@ Deno.test({
       if (urlStr.includes('/rest/v1/user_roles')) {
         return new Response(JSON.stringify([{ role: 'admin' }]), { status: 200 });
       }
+      if (urlStr.includes('/rest/v1/empresas')) {
+        return new Response(JSON.stringify([{ ativo: true }]), { status: 200 });
+      }
+      if (urlStr.includes('/rest/v1/user_empresas')) {
+        return new Response(JSON.stringify([{ empresa_id: 'emp-1' }]), { status: 200 });
+      }
       if (urlStr.includes('/finance/balance')) {
         return new Response(JSON.stringify({ balance: 1500.5 }), {
           status: 200,
@@ -171,6 +178,9 @@ function montarFetchPix(opcoes: {
 
     if (urlStr.includes('/auth/v1/user')) {
       return new Response(JSON.stringify({ user: { id: 'test-user' } }), { status: 200 });
+    }
+    if (urlStr.includes('/rest/v1/empresas')) {
+      return new Response(JSON.stringify([{ ativo: true }]), { status: 200 });
     }
     if (urlStr.includes('/rest/v1/user_empresas')) {
       return new Response(JSON.stringify([{ empresa_id: 'emp-1' }]), { status: 200 });

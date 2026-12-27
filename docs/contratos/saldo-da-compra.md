@@ -8,8 +8,11 @@
 
 O Finance só libera a parcela do saldo quando a compra está completa:
 
-1. o último aviso é inteiro: `triagem.ok` com `liberacao = total`, ou `recebimento.conferido` com `com_divergencia = false`;
-2. a soma das peças dos avisos cobre a quantidade comprada.
+1. a soma das peças dos avisos cobre a quantidade comprada: as aprovadas, no `triagem.ok`; as recebidas, no `recebimento.conferido`;
+2. no recebimento, o último aviso não tem divergência (`com_divergencia = false`);
+3. na triagem, nenhum lote soma mais peças aprovadas do que recebeu.
+
+Triagem "parcial" não segura quando as aprovadas cobrem a compra: "liberada" é o que segue para a personalização.
 
 Compra que fecha com menos peças é encerrada por Compras, no Supply. O Finance paga as peças aceitas e mostra a diferença à Diretora Financeira. Sem isso, a parcela fica retida, com o motivo.
 
@@ -57,8 +60,8 @@ Sem preço nenhum, o Finance usa o total da compra dividido pela quantidade.
 ### O que o Finance faz
 
 - **A pagar** = total da compra menos o preço das peças que faltaram. Sem frete nem desconto, é o preço unitário vezes as aceitas.
-- O ajuste sai das parcelas do saldo ainda não pagas. Parcela que fica em zero é cancelada.
-- O que já foi pago além das peças aceitas fica em `valor_a_recuperar`.
+- O ajuste sai das parcelas ainda não pagas, inclusive a entrada. Parcela que fica em zero é cancelada.
+- O que já foi pago além das peças aceitas fica em `valor_a_recuperar`, e o Financeiro é avisado.
 - O saldo só é liberado quando chegam avisos que somam a quantidade final.
 - A ordem dos eventos não importa.
 
@@ -73,10 +76,12 @@ Sem preço nenhum, o Finance usa o total da compra dividido pela quantidade.
 
 | Evento | Campo usado | Mesmo aviso reenviado |
 |---|---|---|
-| `triagem.ok` | `liberacao`, `quantidade_aprovada`, `quantidade_liberada` | reconhecido por `estoki_triagem_id`, ou lote e hora |
+| `triagem.ok` | `quantidade_aprovada`, `quantidade_recebida`, `estoki_lote_id`, `triagem_origem_id`, `liberacao` | reconhecido por `estoki_triagem_id`, ou lote e hora |
 | `recebimento.conferido` | `com_divergencia`, `quantidade_recebida` | reconhecido por `estoki_recebimento_id` |
 
 `quantidade_recebida` é opcional no contrato atual do Estoki. Sem ela, o recebimento conta como zero peças e o saldo fica retido.
+
+Parcela liberada que volta a esperar perde a aprovação já dada: quem aprova confere de novo.
 
 ## 4. Motivos de retenção
 
@@ -84,7 +89,8 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 
 | Código | O que falta |
 |---|---|
-| `triagem_parcial` | a última triagem não é total |
+| `triagem_parcial` | a última triagem não é total, e as aprovadas ainda não cobrem a compra |
+| `triagem_repetida` | um lote soma mais peças aprovadas do que recebeu: foi triado duas vezes |
 | `recebimento_com_divergencia` | o último recebimento tem divergência |
 | `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total` |
 | `compra_incompleta` | as peças ainda não cobrem a compra |

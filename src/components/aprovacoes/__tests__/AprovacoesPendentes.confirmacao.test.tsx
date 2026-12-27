@@ -7,7 +7,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 
-const mocks = vi.hoisted(() => ({ aprovar: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  aprovar: vi.fn(),
+  nomes: ['Ana Compras'],
+  pediu: [] as [string, string][],
+}));
 
 vi.mock('@/hooks/useSituacaoAprovacaoConta', () => ({
   useSituacaoAprovacaoConta: () => ({ data: undefined }),
@@ -54,6 +58,13 @@ vi.mock('@/hooks/useAprovacoes', () => ({
   useComentariosAprovacao: () => ({ data: [] }),
   useAdicionarComentario: () => ({ mutate: vi.fn(), isPending: false }),
 }));
+vi.mock('@/hooks/useProfilesByIds', async (original) => ({
+  ...(await original<typeof import('@/hooks/useProfilesByIds')>()),
+  useProfilesByIds: () => ({
+    data: new Map(mocks.nomes.map((nome) => ['u1', { id: 'u1', email: null, full_name: nome }])),
+  }),
+}));
+vi.mock('@/hooks/useQuemPediu', () => ({ useQuemPediu: () => ({ data: new Map(mocks.pediu) }) }));
 vi.mock('@/hooks/useUserEmpresas', () => ({
   useUserEmpresas: () => ({
     data: [
@@ -84,5 +95,24 @@ describe('AprovacoesPendentes — confirmação de aprovação (N-133)', () => {
     const botoes = screen.getAllByRole('button', { name: 'Aprovar' });
     await userEvent.click(botoes[botoes.length - 1]);
     expect(mocks.aprovar).toHaveBeenCalledWith('s1', expect.anything());
+  });
+
+  it('mostra o valor inteiro e o nome de quem pediu', () => {
+    render(<AprovacoesPendentes />);
+    expect(screen.getByText(/R\$\s?12\.480,00/)).toBeVisible();
+    expect(screen.getByText('Ana Compras')).toBeVisible();
+  });
+
+  it('diz quando quem aprova não tem acesso ao nome', () => {
+    mocks.nomes = [];
+    render(<AprovacoesPendentes />);
+    expect(screen.getByText('Nome não visível para você')).toBeVisible();
+  });
+
+  it('quem pode aprovar vê o nome, mesmo sem acesso ao cadastro da pessoa', () => {
+    mocks.nomes = [];
+    mocks.pediu = [['s1', 'Carla Compras']];
+    render(<AprovacoesPendentes />);
+    expect(screen.getByText('Carla Compras')).toBeVisible();
   });
 });

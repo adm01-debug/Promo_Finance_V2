@@ -47,6 +47,15 @@ export function formatProfileLabel(p: ProfileMini | undefined | null): string {
   return '—';
 }
 
+/** O nome da pessoa, ou o aviso de que quem olha não tem acesso a ele. */
+export function nomeDe(
+  nomes: Map<string, ProfileMini> | undefined,
+  id: string | null | undefined
+): string {
+  const p = id ? nomes?.get(id) : undefined;
+  return p ? formatProfileLabel(p) : 'Nome não visível para você';
+}
+
 /** Mascara email para exibição: "jo***@dominio.com". */
 export function maskEmail(email: string | null | undefined): string {
   if (!email) return '—';

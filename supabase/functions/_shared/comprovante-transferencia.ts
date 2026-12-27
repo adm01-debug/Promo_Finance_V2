@@ -30,6 +30,8 @@ export type ResultadoComprovante =
 export interface OpcoesComprovante {
   /** Chave do Asaas: com ela o Finance confere o status e a data efetiva no retorno do banco. */
   apiKey?: string;
+  /** Só anuncia o pagamento depois de confirmar com o Asaas. */
+  exigirConsulta?: boolean;
   /** Retorno de `GET /transfers/{id}` que o chamador já tem (evita a segunda consulta). */
   consultaAsaas?: Record<string, unknown> | null;
   fetchFn?: typeof fetch;
@@ -136,6 +138,10 @@ export async function confirmarComprovantePix(
 
   // 3. Retorno do banco/Asaas: status e data efetiva (e o link do comprovante, se faltar).
   let info = opcoes.consultaAsaas ?? null;
+  // Sem a conta da empresa não dá para confirmar com o Asaas: volta à fila, não anuncia.
+  if (!info && opcoes.exigirConsulta && !opcoes.apiKey) {
+    return falha(true, 'empresa_sem_conta_asaas');
+  }
   if (!info && opcoes.apiKey && t.asaas_id) {
     try {
       info = await consultarTransferencia(t.asaas_id, opcoes.apiKey, fetchFn);
