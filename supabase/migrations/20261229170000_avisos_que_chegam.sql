@@ -1,0 +1,338 @@
+-- Avisos que chegam e não se repetem (E156).
+--
+-- 1. O aviso leva a empresa da conta, não a do cadastro de quem recebe.
+-- 2. O mesmo aviso não se repete enquanto a pessoa não leu; conta resolvida sai da lista.
+-- 3. Problema que continua é um aviso só, atualizado, e não um novo por hora.
+-- 4. O painel diário conta as rotinas de verdade.
+-- 5. O administrador vê quando os avisos por e-mail não estão saindo.
+
+-- 1. Empresa da conta -----------------------------------------------------------------------------
+-- O nome vem antes de `trg_alertas_set_empresa`, que fica para o aviso sem conta.
+CREATE OR REPLACE FUNCTION private.alerta_empresa_da_conta()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  NEW.empresa_id := COALESCE(NEW.empresa_id, private.empresa_da_entidade_financeira(NEW.entidade_tipo, NEW.entidade_id));
+  RETURN NEW;
+END
+$function$;
+REVOKE ALL ON FUNCTION private.alerta_empresa_da_conta() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_alertas_empresa_da_conta ON public.alertas;
+CREATE TRIGGER trg_alertas_empresa_da_conta BEFORE INSERT ON public.alertas
+  FOR EACH ROW EXECUTE FUNCTION private.alerta_empresa_da_conta();
+
+-- 2. Vencimento ---------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.gerar_alertas_vencimento()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_inseridos integer := 0;
+BEGIN
+  -- Conta resolvida: o aviso dela deixa de ficar pendente.
+  UPDATE public.alertas a
+     SET lido = true
+   WHERE a.tipo = 'vencimento' AND a.lido IS NOT TRUE
+     AND (EXISTS (SELECT 1 FROM public.contas_pagar c
+                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('pago', 'cancelado')))
+       OR EXISTS (SELECT 1 FROM public.contas_receber c
+                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('recebido', 'pago', 'cancelado'))));
+
+  WITH preferencias AS (
+    SELECT up.user_id,
+           CASE
+             WHEN up.payload->>'alertasVencimento' ~ '^[0-9]+$'
+               THEN LEAST(7, GREATEST(1, (up.payload->>'alertasVencimento')::integer))
+             ELSE 7
+           END AS janela
+    FROM public.user_preferences up
+    WHERE up.key = 'configuracoes.sistema'
+  ), titulos AS (
+    SELECT cp.id, cp.empresa_id, cp.descricao AS titulo_desc, cp.valor,
+           cp.data_vencimento, 'conta_pagar'::text AS entidade_tipo
+    FROM public.contas_pagar cp
+    WHERE cp.deleted_at IS NULL
+      AND COALESCE(cp.status,'pendente') NOT IN ('pago','cancelado')
+      AND cp.data_vencimento <= CURRENT_DATE + 60
+    UNION ALL
+    SELECT cr.id, cr.empresa_id, COALESCE(cr.numero_documento, 'Título a receber'), cr.valor,
+           cr.data_vencimento, 'conta_receber'
+    FROM public.contas_receber cr
+    WHERE cr.deleted_at IS NULL
+      AND COALESCE(cr.status,'pendente') NOT IN ('recebido','pago','cancelado')
+      AND cr.data_vencimento <= CURRENT_DATE + 60
+  ), destinos AS (
+    SELECT t.*, ue.user_id,
+      COALESCE(p.janela, 7) AS janela,
+      CASE
+        WHEN t.data_vencimento < CURRENT_DATE THEN 'critica'
+        WHEN t.data_vencimento <= CURRENT_DATE + LEAST(3, COALESCE(p.janela, 7)) THEN 'alta'
+        ELSE 'media'
+      END AS prioridade
+    FROM titulos t
+    JOIN public.user_empresas ue
+      ON ue.empresa_id = t.empresa_id AND COALESCE(ue.ativo, true)
+    LEFT JOIN preferencias p ON p.user_id = ue.user_id
+    WHERE t.data_vencimento <= CURRENT_DATE + COALESCE(p.janela, 7)
+  ), novos AS (
+    INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
+    SELECT d.user_id,
+           d.empresa_id,
+           'vencimento',
+           CASE WHEN d.data_vencimento < CURRENT_DATE
+                THEN 'Título vencido' ELSE 'Vencimento próximo' END,
+           format('%s - R$ %s com vencimento em %s',
+                  COALESCE(d.titulo_desc, 'Título'),
+                  to_char(COALESCE(d.valor, 0), 'FM999G999G990D00'),
+                  to_char(d.data_vencimento, 'DD/MM/YYYY')),
+           d.prioridade,
+           d.id,
+           d.entidade_tipo,
+           CASE WHEN d.entidade_tipo = 'conta_pagar' THEN '/contas-pagar' ELSE '/contas-receber' END
+    FROM destinos d
+    WHERE NOT EXISTS (
+      SELECT 1 FROM public.alertas a
+      WHERE a.user_id = d.user_id
+        AND a.entidade_id = d.id
+        AND a.tipo = 'vencimento'
+        AND (a.created_at > now() - INTERVAL '24 hours'
+             -- Ainda não lido e com a mesma gravidade: não repete. Venceu, avisa de novo.
+             OR (a.lido IS NOT TRUE AND (a.prioridade = d.prioridade OR a.prioridade = 'critica')))
+    )
+    RETURNING 1
+  )
+  SELECT count(*)::integer INTO v_inseridos FROM novos;
+
+  RETURN v_inseridos;
+END;
+$function$;
+
+-- 3. Um aviso por problema -------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.sefaz_detect_stuck_cursors()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+  v_hour  timestamptz := date_trunc('hour', now());
+  v_count integer := 0;
+BEGIN
+  WITH stuck AS (
+    SELECT
+      id, cnpj, ambiente::text AS ambiente, ultima_consulta,
+      ultimo_status, circuit_open, retry_count
+    FROM public.sefaz_dfe_cursor
+    WHERE (ultima_consulta IS NULL OR ultima_consulta < now() - interval '6 hours')
+       OR (circuit_open = true AND updated_at < now() - interval '2 hours')
+  ),
+  agregado AS (
+    SELECT
+      COALESCE(circuit_open, false)          AS circuito,
+      count(*)::bigint                       AS total,
+      (array_agg(id ORDER BY ultima_consulta NULLS FIRST))[1:5] AS amostras,
+      jsonb_agg(jsonb_build_object(
+        'cnpj', cnpj, 'ambiente', ambiente,
+        'ultima_consulta', ultima_consulta,
+        'ultimo_status', ultimo_status,
+        'retry_count', retry_count
+      )) AS detalhes
+    FROM stuck
+    GROUP BY COALESCE(circuit_open, false)
+  )  , repetidos AS (
+    -- Mesmo aviso ainda aberto: atualiza em vez de abrir outro a cada hora.
+    UPDATE public.integrity_alerts x
+       SET affected_count = a.total, sample_ids = a.amostras,
+           metadata = jsonb_build_object('circuit_open', a.circuito, 'cursores', a.detalhes, 'visto_em', now())
+      FROM agregado a
+     WHERE x.domain = 'nfe_sefaz' AND x.resolved_at IS NULL
+       AND x.invariant = CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END
+    RETURNING x.invariant
+  ),
+  normalizados AS (
+    UPDATE public.integrity_alerts x
+       SET resolved_at = now(), resolved_reason = 'A consulta à Receita voltou ao normal'
+     WHERE x.domain = 'nfe_sefaz' AND x.resolved_at IS NULL AND x.invariant IN ('cursor_circuit_open', 'cursor_stalled')
+       AND NOT EXISTS (SELECT 1 FROM agregado a
+                        WHERE x.invariant = CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END)
+  )
+  INSERT INTO public.integrity_alerts
+    (domain, invariant, severity, alert_hour, affected_count, reason, sample_ids, metadata)
+  SELECT
+    'nfe_sefaz',
+    CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END,
+    CASE WHEN a.circuito THEN 'critical' ELSE 'warning' END,
+    v_hour,
+    a.total,
+    format('%s cursor(es) SEFAZ %s', a.total,
+           CASE WHEN a.circuito THEN 'com circuito aberto ha mais de 2h'
+                ELSE 'sem consulta ha mais de 6h' END),
+    a.amostras,
+    jsonb_build_object('circuit_open', a.circuito, 'cursores', a.detalhes)
+  FROM agregado a
+  WHERE NOT EXISTS (SELECT 1 FROM repetidos r
+                     WHERE r.invariant = CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END)
+  ON CONFLICT (domain, invariant, alert_hour) DO NOTHING;
+
+  GET DIAGNOSTICS v_count = ROW_COUNT;
+  RETURN v_count;
+END;
+$function$;
+
+-- Vale para todas as rotinas que gravam aqui. Mais grave que o aberto, ou aberto há mais de sete
+-- dias: entra um novo, e o administrador é avisado de novo.
+CREATE OR REPLACE FUNCTION private.aviso_de_desempenho_sem_repetir()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  c_peso constant jsonb := '{"info": 1, "warning": 2, "critical": 3}';
+BEGIN
+  UPDATE public.performance_alerts a
+     SET current_value = COALESCE(NEW.current_value, a.current_value), ratio = COALESCE(NEW.ratio, a.ratio),
+         sample_count = COALESCE(NEW.sample_count, a.sample_count), reason = NEW.reason,
+         metadata = COALESCE(a.metadata, '{}'::jsonb) || COALESCE(NEW.metadata, '{}'::jsonb)
+                    || jsonb_build_object('visto_em', now(), 'vezes', COALESCE((a.metadata ->> 'vezes')::int, 1) + 1)
+   WHERE a.id = (SELECT x.id FROM public.performance_alerts x
+                  WHERE x.source = NEW.source AND x.alert_key = NEW.alert_key AND x.resolved_at IS NULL
+                    AND x.created_at > now() - interval '7 days'
+                    AND (c_peso ->> x.severity)::int >= (c_peso ->> NEW.severity)::int
+                  ORDER BY x.created_at DESC LIMIT 1);
+  IF FOUND THEN
+    RETURN NULL;
+  END IF;
+  RETURN NEW;
+END
+$function$;
+REVOKE ALL ON FUNCTION private.aviso_de_desempenho_sem_repetir() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_aviso_de_desempenho_sem_repetir ON public.performance_alerts;
+CREATE TRIGGER trg_aviso_de_desempenho_sem_repetir BEFORE INSERT ON public.performance_alerts
+  FOR EACH ROW EXECUTE FUNCTION private.aviso_de_desempenho_sem_repetir();
+CREATE INDEX IF NOT EXISTS performance_alerts_aberto_por_chave
+  ON public.performance_alerts (source, alert_key, created_at DESC) WHERE resolved_at IS NULL;
+
+-- As repetições já gravadas ficam no histórico, encerradas; a mais nova de cada uma segue aberta.
+UPDATE public.integrity_alerts a SET resolved_at = now(), resolved_reason = 'Repetição do mesmo aviso'
+ WHERE a.resolved_at IS NULL AND EXISTS (SELECT 1 FROM public.integrity_alerts n
+         WHERE n.domain = a.domain AND n.invariant = a.invariant AND n.resolved_at IS NULL AND n.created_at > a.created_at);
+UPDATE public.performance_alerts a SET resolved_at = now(), resolved_reason = 'Repetição do mesmo aviso'
+ WHERE a.resolved_at IS NULL AND EXISTS (SELECT 1 FROM public.performance_alerts n
+         WHERE n.source = a.source AND n.alert_key = a.alert_key AND n.resolved_at IS NULL AND n.created_at > a.created_at);
+
+-- 4. Rotinas automáticas ------------------------------------------------------------------------------
+-- O servidor também consulta: antes era recusado, e o painel mostrava zero rotinas.
+CREATE OR REPLACE FUNCTION public.get_cron_run_history(p_job_name text DEFAULT NULL::text, p_limit integer DEFAULT 100)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+DECLARE
+  runs jsonb;
+  v_limit integer := LEAST(GREATEST(COALESCE(p_limit, 100), 1), 1000);
+BEGIN
+  IF COALESCE(auth.role(), '') <> 'service_role'
+     AND NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar execuções agendadas.';
+  END IF;
+
+  SELECT jsonb_agg(t) INTO runs
+  FROM (
+    SELECT r.jobid, j.jobname, r.runid, r.status,
+           r.return_message, r.start_time, r.end_time
+    FROM cron.job_run_details r
+    JOIN cron.job j ON r.jobid = j.jobid
+    WHERE (p_job_name IS NULL OR j.jobname = p_job_name)
+    ORDER BY r.start_time DESC
+    LIMIT v_limit
+  ) t;
+
+  RETURN COALESCE(runs, '[]'::jsonb);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.rotinas_do_dia()
+RETURNS jsonb
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT jsonb_build_object('sucesso', count(*) FILTER (WHERE d.status = 'succeeded'),
+                            'falha', count(*) FILTER (WHERE d.status = 'failed'))
+    FROM cron.job_run_details d
+   WHERE d.start_time > now() - interval '24 hours'
+$function$;
+REVOKE ALL ON FUNCTION public.rotinas_do_dia() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.rotinas_do_dia() TO service_role;
+
+-- 5. Os avisos estão saindo do sistema? --------------------------------------------------------------
+-- Conta as tentativas depois do último envio que deu certo.
+CREATE OR REPLACE FUNCTION public.avisos_externos_situacao()
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_ultimo_ok timestamptz;
+  v_desde timestamptz;
+  v_n integer;
+BEGIN
+  IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'Apenas administradores' USING ERRCODE = '42501';
+  END IF;
+  SELECT max(a.notified_at) INTO v_ultimo_ok FROM public.performance_alerts a;
+  SELECT min(a.created_at), count(*) INTO v_desde, v_n
+    FROM public.performance_alerts a
+   WHERE a.notified_channels IS NOT NULL AND a.notified_at IS NULL
+     AND (v_ultimo_ok IS NULL OR a.created_at > v_ultimo_ok);
+  RETURN jsonb_build_object('saindo', COALESCE(v_n, 0) = 0, 'sem_sair_desde', v_desde,
+                            'tentativas', COALESCE(v_n, 0), 'ultimo_que_saiu', v_ultimo_ok);
+END
+$function$;
+REVOKE ALL ON FUNCTION public.avisos_externos_situacao() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.avisos_externos_situacao() TO authenticated;
+
+-- "Testar agora": grava um aviso de teste, que sai pelo mesmo caminho dos de verdade.
+CREATE OR REPLACE FUNCTION public.testar_aviso_externo()
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_id uuid;
+BEGIN
+  IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'Apenas administradores' USING ERRCODE = '42501';
+  END IF;
+  PERFORM pg_advisory_xact_lock(hashtextextended('testar_aviso_externo', 0));
+  IF EXISTS (SELECT 1 FROM public.performance_alerts a
+              WHERE a.alert_key LIKE 'teste:%' AND a.created_at > now() - interval '1 minute') THEN
+    RAISE EXCEPTION 'Espere um minuto para testar de novo' USING ERRCODE = '22023';
+  END IF;
+  INSERT INTO public.performance_alerts (source, alert_key, severity, reason, current_value, resolved_at, resolved_reason)
+  VALUES ('cron', 'teste:' || extract(epoch FROM clock_timestamp())::bigint, 'warning',
+          'Teste do aviso por e-mail, pedido na tela', 0, now(), 'Teste')
+  RETURNING id INTO v_id;
+  RETURN v_id;
+END
+$function$;
+REVOKE ALL ON FUNCTION public.testar_aviso_externo() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.testar_aviso_externo() TO authenticated;
+
+-- 6. Agendamentos fiscais da empresa de teste ----------------------------------------------------------
+-- Tentavam sair a cada hora. Ficam desligados, com o motivo; nada é apagado.
+ALTER TABLE public.relatorios_tributarios_agendados ADD COLUMN IF NOT EXISTS motivo_inativo text;
+COMMENT ON COLUMN public.relatorios_tributarios_agendados.motivo_inativo IS 'Por que o agendamento foi desligado.';
+UPDATE public.relatorios_tributarios_agendados
+   SET ativo = false, motivo_inativo = 'Empresa de teste: agendamento de demonstração, desligado em 27/12/2026 por decisão da coordenação.'
+ WHERE id IN ('ac2efd0e-045a-4fa2-a86a-586e38a19378', '33083ac2-c23b-4d87-b5ba-6eaa7e4ed048')
+   AND empresa_id = '610db558-22b8-45e9-821f-f203cca01c3a' AND ativo;

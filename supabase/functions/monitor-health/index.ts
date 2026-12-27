@@ -17,6 +17,7 @@ import { exigirChamadaInterna, clientDeServico } from '../_shared/auth-guard.ts'
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
 
 const log = createLogger('monitor-health');
 
@@ -178,6 +179,14 @@ async function notificarAlerta(titulo: string, mensagem: string): Promise<Record
     } catch (err) {
       canais.email = { ok: false, error: err instanceof Error ? err.message : 'falha no envio' };
     }
+  }
+
+  const confirmou = Object.values(canais).some(
+    (c) => typeof c === 'object' && c !== null && (c as { ok?: boolean }).ok === true
+  );
+  if (!confirmou) {
+    const resultado = await enviarRecadoZapp({ texto: `${titulo}\n\n${mensagem}` });
+    canais.zapp = { ok: resultado === 'enviado', resultado };
   }
 
   if (!slackUrl && !(resendKey && emailTo)) {
