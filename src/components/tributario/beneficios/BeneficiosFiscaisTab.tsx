@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { QueryErrorState } from '@/components/ui/query-boundary';
 import {
   Select,
   SelectContent,
@@ -64,7 +65,8 @@ export function BeneficiosFiscaisTab() {
   const [emEdicao, setEmEdicao] = useState<BeneficioFiscal | null>(null);
   const [filtros, setFiltros] = useState<FiltrosBeneficio>(FILTROS_PADRAO);
 
-  const { data: itens = [], isLoading, isError, error } = useBeneficiosFiscais();
+  const consulta = useBeneficiosFiscais();
+  const { data: itens = [], isLoading, isError } = consulta;
   const criar = useCriarBeneficioFiscal();
   const atualizar = useAtualizarBeneficioFiscal();
   const excluir = useExcluirBeneficioFiscal();
@@ -199,10 +201,10 @@ export function BeneficiosFiscaisTab() {
               ))}
             </div>
           ) : isError ? (
-            <p className="py-8 text-center text-sm text-destructive">
-              Não foi possível carregar os benefícios fiscais
-              {error instanceof Error && error.message ? `: ${error.message}` : '.'}
-            </p>
+            <QueryErrorState
+              queries={consulta}
+              title="Não foi possível carregar os benefícios fiscais"
+            />
           ) : itens.length === 0 ? (
             <div className="py-12 text-center">
               <p className="text-muted-foreground font-medium">
