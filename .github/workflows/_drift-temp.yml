@@ -1,0 +1,33 @@
+name: _diag drift temp
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/fix-bitrix1326-timestamps-261226-1400
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client jq
+      - name: gate
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set +e
+          bash scripts/ci/check-baseline-drift.sh > /tmp/out.txt 2>&1
+          echo "EXIT=$?"
+          cat /tmp/out.txt
+      - name: detalhes
+        if: always()
+        env:
+          PROD_DB_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          echo "=== contagens reais"
+          psql "$PROD_DB_URL" -A -t -F, -c "SELECT 'tables',count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' UNION ALL SELECT 'views',count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='v' UNION ALL SELECT 'indexes',count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='i' UNION ALL SELECT 'functions',count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' UNION ALL SELECT 'policies',count(*) FROM pg_policies WHERE schemaname='public'"
+          echo "=== diff policies"
+          psql "$PROD_DB_URL" -A -t -c "SELECT COALESCE(jsonb_object_agg(tablename,cnt),'{}'::jsonb)::text FROM (SELECT tablename,count(*) cnt FROM pg_policies WHERE schemaname='public' GROUP BY tablename) t;" > /tmp/live.json
+          jq -n --slurpfile b scripts/integrity/baseline/expected-policies.json --slurpfile l /tmp/live.json '($b[0]) as $bb|($l[0]) as $ll|{added:[($ll|keys[]) as $k|select(($bb|has($k))|not)|$k],removed:[($bb|keys[]) as $k|select(($ll|has($k))|not)|$k],changed:[($bb|keys[]) as $k|select(($ll|has($k)) and $ll[$k]!=$bb[$k])|"\($k): \($bb[$k]) -> \($ll[$k])"]}'
+          echo "=== rls off"
+          psql "$PROD_DB_URL" -A -t -c "SELECT COALESCE(string_agg(c.relname,','),'') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND NOT c.c relrowsecurity;" 2>/dev/null || psql "$PROD_DB_URL" -A -t -c "SELECT COALESCE(string_agg(c.relname,','),'') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND NOT c.relrowsecurity;"
+          echo "=== views sem security_invoker"
+          psql "$PROD_DB_URL" -A -t -c "SELECT COALESCE(string_agg(c.relname,','),'') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='v' AND COALESCE((SELECT option_value FROM pg_options_to_table(c.reloptions) WHERE option_name='security_invoker'),'off') NOT IN ('on','true');"
