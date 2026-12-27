@@ -234,6 +234,7 @@ $function$;
 
 -- Para a tela: a aprovação que existe ainda cobre o pagamento? Outra conta do mesmo
 -- fornecedor pode ter chegado depois e levado a soma para a faixa de cima.
+-- `liberada` é nulo em conta sem fornecedor: nela vale só a faixa da empresa.
 CREATE OR REPLACE FUNCTION public.situacao_aprovacao_conta(p_conta_pagar_id uuid, p_dia date DEFAULT NULL)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -248,7 +249,8 @@ BEGIN
     RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
   RETURN jsonb_build_object(
-    'liberada', private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia),
+    'liberada', CASE WHEN v_conta.fornecedor_id IS NOT NULL
+                     THEN private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia) END,
     'valor_na_alcada', private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia),
     'limite_analista', private.alcada_limite_analista());
 END
@@ -419,7 +421,6 @@ DECLARE
   v_saida numeric;          -- o que terá sido pago com esta gravação
   v_dia date;
   v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
-  v_valor numeric;          -- o valor da conta depois desta gravação
   v_montante numeric;       -- o valor que precisa estar aprovado
   v_pix numeric;
   v_limite numeric;
@@ -458,10 +459,6 @@ BEGIN
     PERFORM private.trava_fornecedor(NEW.fornecedor_id);
   END IF;
 
-  -- valor e valor_original andam juntos (fn_sync_valor_cp, que roda depois daqui).
-  v_valor := GREATEST(NEW.valor, CASE WHEN NEW.valor_original IS DISTINCT FROM OLD.valor_original
-                                      THEN NEW.valor_original END);
-
   SELECT COALESCE(sum(m.valor), 0),
          (array_agg(m.data_movimentacao::date ORDER BY m.created_at DESC, m.id DESC))[1],
          COALESCE(bool_or(m.origem = 'conciliacao'), false)
@@ -474,10 +471,10 @@ BEGIN
     - CASE WHEN v_caixa > 0 THEN abs(COALESCE(NEW.valor_ajuste_conciliacao, 0)) ELSE 0 END);
 
   -- Juros e multa entram pela conciliação com o extrato; fora dela, só até o saldo.
-  IF NOT v_conciliada AND v_saida > v_valor + 0.01 THEN
+  IF NOT v_conciliada AND v_saida > NEW.valor + 0.01 THEN
     RAISE EXCEPTION 'Pagamento maior que o saldo da conta'
       USING ERRCODE = '42501',
-            DETAIL = format('conta_pagar %s: valor %s, pagamento %s', NEW.id, v_valor, v_saida);
+            DETAIL = format('conta_pagar %s: valor %s, pagamento %s', NEW.id, NEW.valor, v_saida);
   END IF;
 
   v_dia := COALESCE(v_dia_caixa,
@@ -487,7 +484,7 @@ BEGIN
     RAISE EXCEPTION 'A data do pagamento não pode ser futura' USING ERRCODE = '42501';
   END IF;
   NEW.data_pagamento := COALESCE(NEW.data_pagamento, v_dia);
-  v_montante := GREATEST(OLD.valor, v_valor, v_saida);
+  v_montante := GREATEST(OLD.valor, NEW.valor, v_saida);
 
   -- PIX reservado já passou pela alçada em reservar_pix_fornecedor. A baixa que o
   -- servidor registra depois vale até o valor enviado.
@@ -496,7 +493,7 @@ BEGIN
       FROM public.asaas_transfers t
      WHERE t.conta_pagar_id = NEW.id AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED');
     IF v_pix > 0
-       AND v_pix + 0.01 >= (CASE WHEN NEW.status = 'pago' THEN GREATEST(v_valor, v_saida) ELSE v_saida END) THEN
+       AND v_pix + 0.01 >= (CASE WHEN NEW.status = 'pago' THEN GREATEST(NEW.valor, v_saida) ELSE v_saida END) THEN
       RETURN NEW;
     END IF;
   END IF;
@@ -625,9 +622,7 @@ BEGIN
       RAISE EXCEPTION 'O fornecedor de conta com pagamento não muda' USING ERRCODE = '42501';
     END IF;
   END IF;
-  IF OLD.status = 'pago'
-     AND (NEW.valor > OLD.valor OR (NEW.valor_original IS DISTINCT FROM OLD.valor_original
-                                    AND NEW.valor_original > OLD.valor)) THEN
+  IF OLD.status = 'pago' AND NEW.valor > OLD.valor THEN
     RAISE EXCEPTION 'Conta paga não aumenta de valor'
       USING ERRCODE = '42501', HINT = 'Lance a diferença em outra conta.';
   END IF;
@@ -660,7 +655,7 @@ BEGIN
               AND (OLD.status IN ('pago', 'parcial') OR COALESCE(OLD.valor_pago, 0) > 0))) THEN
     RAISE EXCEPTION 'Pagamento feito não se edita na conta'
       USING ERRCODE = '42501',
-            HINT = 'Estorne o lançamento no caixa ou desfaça a conciliação.';
+            HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.';
   END IF;
   RETURN NEW;
 END
@@ -673,7 +668,7 @@ CREATE TRIGGER trg_contas_pagar_campos_do_banco
   FOR EACH ROW EXECUTE FUNCTION private.contas_pagar_campos_do_banco();
 
 -- O lançamento que pagou uma conta é a prova do pagamento: pela API ele pode ir para a
--- lixeira (estorno), mas não muda de valor, de data nem de conta. Também INVOKER: o RPC
+-- lixeira enquanto a conta não estiver toda paga, mas não muda de valor, de data nem de conta. Também INVOKER: o RPC
 -- de pagamento e a conciliação seguem gravando.
 CREATE OR REPLACE FUNCTION private.movimentacao_de_pagamento()
 RETURNS trigger
@@ -689,7 +684,7 @@ BEGIN
   IF TG_OP <> 'INSERT' AND OLD.conta_pagar_id IS NOT NULL AND OLD.tipo = 'saida' THEN
     IF TG_OP = 'DELETE' THEN
       RAISE EXCEPTION 'Lançamento de pagamento não se altera'
-        USING ERRCODE = '42501', HINT = 'Estorne o lançamento e registre o pagamento de novo.';
+        USING ERRCODE = '42501', HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.';
     END IF;
     IF NEW.valor IS DISTINCT FROM OLD.valor
        OR NEW.data_movimentacao IS DISTINCT FROM OLD.data_movimentacao
@@ -698,7 +693,7 @@ BEGIN
        OR NEW.origem IS DISTINCT FROM OLD.origem
        OR (OLD.origem = 'conciliacao' AND NEW.deleted_at IS DISTINCT FROM OLD.deleted_at) THEN
       RAISE EXCEPTION 'Lançamento de pagamento não se altera'
-        USING ERRCODE = '42501', HINT = 'Estorne o lançamento e registre o pagamento de novo.';
+        USING ERRCODE = '42501', HINT = 'Se o pagamento veio do extrato, desfaça a conciliação na tela Conciliação.';
     END IF;
     RETURN NEW;
   END IF;

@@ -149,8 +149,8 @@ describe('RegistrarPagamentoDialog — empresa da alcada', () => {
       mockRpc.mockResolvedValue({ data: { liberada: true }, error: null });
       abrirAprovada();
 
-      expect(await screen.findByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
-      expect(screen.getByText('Pagamento Aprovado')).toBeInTheDocument();
+      expect(await screen.findByText('Pagamento Aprovado')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Confirmar Pagamento' })).toBeEnabled();
       expect(mockRpc).toHaveBeenCalledWith(
         'situacao_aprovacao_conta',
         expect.objectContaining({ p_conta_pagar_id: 'c1' })
