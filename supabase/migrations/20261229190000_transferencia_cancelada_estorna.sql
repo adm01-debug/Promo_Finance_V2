@@ -1,7 +1,9 @@
 -- Cancelar transferência passa a ESTORNAR (lançamento contrário) em vez de
 -- apagar as movimentações. Só o ramo de cancelamento muda; o de criação é
--- idêntico ao de 20261027120000. Aplicar em produção antes de a tela voltar a
--- oferecer o botão "Cancelar".
+-- idêntico ao de 20261027120000. Como os originais passam a ficar na trilha,
+-- o usuário deixa de poder alterar ou excluir lançamento de transferência
+-- (gatilho no fim): sem isso o saldo seria revertido duas vezes.
+-- Aplicar em produção antes de a tela voltar a oferecer o botão "Cancelar".
 
 CREATE OR REPLACE FUNCTION public.fn_transferencia_movimentacao()
 RETURNS TRIGGER
@@ -105,23 +107,62 @@ BEGIN
        AND status IS DISTINCT FROM 'cancelado';
     -- Estorno por lançamento contrário: o original fica na trilha e o par
     -- inverso devolve o saldo (trg_saldo_movimentacao, no INSERT).
-    -- ref_origem liga o estorno ao original e impede estornar duas vezes.
+    -- ref_origem liga o estorno ao original; estorno não se estorna nem se repete.
+    -- Data: o dia em São Paulo, sem hora (como os originais) e nunca antes deles.
     -- movimentacao_id continua apontando a saída original.
-    INSERT INTO movimentacoes (empresa_id, conta_bancaria_id, tipo, descricao, valor, data_movimentacao, transferencia_id, created_by, origem, ref_origem)
+    INSERT INTO movimentacoes (empresa_id, conta_bancaria_id, tipo, descricao, valor, data_movimentacao, transferencia_id, created_by, origem, ref_origem, categoria_id, centro_custo_id)
     SELECT m.empresa_id, m.conta_bancaria_id,
            CASE m.tipo WHEN 'saida' THEN 'entrada' ELSE 'saida' END,
            'Estorno: ' || COALESCE(m.descricao, 'transferência'),
-           m.valor, now(), NEW.id, COALESCE(auth.uid(), v_autor), m.origem,
-           'estorno:' || m.id
+           m.valor,
+           GREATEST((now() AT TIME ZONE 'America/Sao_Paulo')::date::timestamptz, m.data_movimentacao),
+           NEW.id, COALESCE(auth.uid(), v_autor), m.origem,
+           'estorno:' || m.id, m.categoria_id, m.centro_custo_id
       FROM movimentacoes m
      WHERE m.transferencia_id = NEW.id
        AND m.deleted_at IS NULL
-       AND COALESCE(m.ref_origem, '') NOT LIKE 'estorno:%'
        AND NOT EXISTS (
-         SELECT 1 FROM movimentacoes e WHERE e.ref_origem = 'estorno:' || m.id
-       );
+         SELECT 1 FROM movimentacoes o
+          WHERE o.transferencia_id = NEW.id AND m.ref_origem = 'estorno:' || o.id
+       )
+       AND NOT EXISTS (
+         SELECT 1 FROM movimentacoes e
+          WHERE e.transferencia_id = NEW.id AND e.ref_origem = 'estorno:' || m.id
+       )
+       FOR UPDATE OF m;
   END IF;
 
   RETURN NEW;
 END;
 $$;
+
+-- Lançamento de transferência é do sistema: pela API não se apaga, não se
+-- altera o que move saldo, não se liga a título nem se forja ref_origem.
+-- Descrição, categoria, centro de custo e observações continuam editáveis.
+CREATE OR REPLACE FUNCTION public.fn_movimentacao_transferencia_protegida()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO 'public'
+AS $function$
+BEGIN
+  IF current_user IN ('authenticated', 'anon') AND OLD.transferencia_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Lançamento de transferência não é alterado nem excluído: cancele a transferência'
+      USING ERRCODE = '42501';
+  END IF;
+  IF TG_OP = 'DELETE' THEN
+    RETURN OLD;
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_movimentacao_transferencia_protegida ON public.movimentacoes;
+CREATE TRIGGER trg_movimentacao_transferencia_protegida
+  BEFORE DELETE OR UPDATE OF empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao,
+    deleted_at, conta_pagar_id, conta_receber_id, ref_origem
+  ON public.movimentacoes
+  FOR EACH ROW EXECUTE FUNCTION public.fn_movimentacao_transferencia_protegida();
+
+-- Apagar o registro soltaria o vínculo (ON DELETE SET NULL) e desligaria a
+-- proteção acima. Transferência se cancela; nenhuma tela exclui.
+REVOKE DELETE ON public.transferencias FROM authenticated, anon;
