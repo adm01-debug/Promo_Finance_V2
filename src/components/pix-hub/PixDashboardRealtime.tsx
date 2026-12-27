@@ -29,6 +29,7 @@ export function PixDashboardRealtime() {
         .from('transferencias')
         .select('*')
         .gte('data_transferencia', hoje)
+        .neq('status', 'cancelado')
         .order('created_at', { ascending: false });
       if (error) throw error;
       return data || [];

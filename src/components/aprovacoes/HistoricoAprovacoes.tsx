@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useSolicitacoesAprovacao, SolicitacaoAprovacao } from '@/hooks/useAprovacoes';
 import { formatCurrency, formatDateTime } from '@/lib/formatters';
+import { nomeDe, useProfilesByIds } from '@/hooks/useProfilesByIds';
 import { QueryErrorState } from '@/components/ui/query-boundary';
 
 const getStatusConfig = (status: SolicitacaoAprovacao['status']) => {
@@ -33,6 +34,7 @@ const getStatusConfig = (status: SolicitacaoAprovacao['status']) => {
 export const HistoricoAprovacoes = () => {
   const consulta = useSolicitacoesAprovacao();
   const { data: solicitacoes, isLoading } = consulta;
+  const { data: nomes } = useProfilesByIds((solicitacoes ?? []).map((s) => s.aprovado_por));
 
   if (consulta.error) {
     return (
@@ -120,9 +122,9 @@ export const HistoricoAprovacoes = () => {
                     </span>
                     <span className="flex items-center gap-1">
                       <User className="h-3.5 w-3.5" />
-                      {solicitacao.aprovador?.full_name ||
-                        solicitacao.aprovador?.email ||
-                        'Sistema'}
+                      {solicitacao.aprovado_por
+                        ? nomeDe(nomes, solicitacao.aprovado_por)
+                        : 'Sistema'}
                     </span>
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5" />
