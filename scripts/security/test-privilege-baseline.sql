@@ -79,6 +79,8 @@ INSERT INTO _allow VALUES
   ('public.silenciar_alerta_erro_frontend(p_assinatura text, p_horas integer, p_motivo text)', 'authenticated', 'AlertasProativosErros; exige has_role admin e audita em audit_logs'),
   ('public.get_silenciamentos_expirando(p_horas integer)', 'authenticated', 'SilenciamentosExpirando (Gap #28); exige has_role admin, somente leitura, clamp de 720h'),
   ('public.empresa_membro_ativo(_empresa_id uuid)', 'authenticated', 'Predicado de RLS de public.clientes (Gap #29); só responde sobre o vínculo do PRÓPRIO auth.uid(), não vaza nada de terceiros'),
+  ('public.avisos_externos_situacao()', 'authenticated', 'AvisoAlertasSemSair; exige has_role admin no corpo'),
+  ('public.testar_aviso_externo()', 'authenticated', 'Testar agora em AvisoAlertasSemSair; exige has_role admin e um teste por minuto'),
   ('public.resolver_bloqueio_duplicidade(p_bloqueio_id uuid, p_acao text, p_observacao text)', 'authenticated', 'ResolverBloqueioPanel (Cofre de Integridade); exige admin/financeiro da empresa e empresa_acessivel no corpo');
 
 

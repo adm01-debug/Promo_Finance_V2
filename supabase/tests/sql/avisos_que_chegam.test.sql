@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(38);
+SELECT plan(51);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS a, gen_random_uuid() AS b, gen_random_uuid() AS ca, gen_random_uuid() AS cb;
 DELETE FROM public.alertas; DELETE FROM public.performance_alerts; DELETE FROM public.integrity_alerts; DELETE FROM public.sefaz_dfe_cursor;
@@ -77,10 +77,66 @@ SELECT pg_temp.lento('critical', 3);
 SELECT is((SELECT count(*)::int FROM public.performance_alerts), 2, 'ficou mais grave: aviso novo');
 UPDATE public.performance_alerts SET created_at = created_at - interval '8 days';
 SELECT pg_temp.lento('critical', 4);
-SELECT is((SELECT count(*)::int FROM public.performance_alerts), 3, 'uma semana aberto: lembra de novo');
+SELECT is((SELECT count(*)::int FROM public.performance_alerts WHERE resolved_at IS NULL), 1, 'dias depois sem sinal, volta como aviso novo; o antigo se encerra');
 UPDATE public.performance_alerts SET resolved_at = now();
 SELECT pg_temp.lento('warning', 5);
 SELECT is((SELECT count(*)::int FROM public.performance_alerts), 4, 'resolvido e voltou: aviso novo');
+
+-- Quatro jeitos de o aviso se calar com o problema em curso
+CREATE TEMP TABLE _envios (id uuid);
+CREATE OR REPLACE FUNCTION net.http_post(url text, body jsonb DEFAULT '{}'::jsonb, params jsonb DEFAULT '{}'::jsonb, headers jsonb DEFAULT '{"Content-Type": "application/json"}'::jsonb, timeout_milliseconds integer DEFAULT 5000)
+ RETURNS bigint LANGUAGE plpgsql AS $$ BEGIN INSERT INTO pg_temp._envios VALUES ((body #>> '{alert,id}')::uuid); RETURN 1; END $$;
+INSERT INTO public.integration_secrets (chave, valor) SELECT 'internal_jobs', '_t' WHERE NOT EXISTS (SELECT 1 FROM public.integration_secrets WHERE chave = 'internal_jobs');
+CREATE FUNCTION pg_temp.aviso(p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL) RETURNS void LANGUAGE plpgsql AS $$ BEGIN
+  INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at)
+  VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas));
+  UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)),
+         metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave;
+  DELETE FROM _envios; END $$;
+CREATE FUNCTION pg_temp.repete(p_chave text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN
+  INSERT INTO public.performance_alerts (source, alert_key, severity, reason, current_value) VALUES ('cron', p_chave, 'critical', 'agora', 2) ON CONFLICT (source, alert_key, alert_hour) DO NOTHING;
+  RETURN (SELECT count(*) FROM _envios) || ' envio(s), ' || (SELECT count(*) FROM public.performance_alerts WHERE alert_key = p_chave AND resolved_at IS NULL) || ' aberto(s)'; END $$;
+SELECT pg_temp.aviso('_nao_saiu', 73, false);
+SELECT is(pg_temp.repete('_nao_saiu'), '1 envio(s), 1 aberto(s)', 'crítico que não conseguiu sair: o mesmo aviso tenta de novo');
+SELECT is(pg_temp.repete('_nao_saiu'), '1 envio(s), 1 aberto(s)', 'na mesma hora, uma tentativa só');
+UPDATE public.performance_alerts SET metadata = metadata || jsonb_build_object('tentou_em', now() - interval '1 hour') WHERE alert_key = '_nao_saiu';
+DELETE FROM _envios;
+SELECT is(pg_temp.repete('_nao_saiu'), '1 envio(s), 1 aberto(s)', 'uma hora depois, outra');
+UPDATE public.performance_alerts SET notified_at = now(), metadata = metadata || jsonb_build_object('tentou_em', now() - interval '1 hour') WHERE alert_key = '_nao_saiu';
+DELETE FROM _envios;
+SELECT is(pg_temp.repete('_nao_saiu'), '0 envio(s), 1 aberto(s)', 'depois que saiu, não repete');
+SELECT pg_temp.aviso('_sumiu', 120, true, 72);
+SELECT is(pg_temp.repete('_sumiu'), '1 envio(s), 1 aberto(s)', 'sumiu por três dias e voltou: aviso novo, e o antigo se encerra');
+SELECT pg_temp.aviso('_semana', 169, true);
+SELECT is(pg_temp.repete('_semana'), '1 envio(s), 1 aberto(s)', 'sete dias depois de sair, lembra de novo');
+SELECT pg_temp.aviso('_tres_dias', 73, true), pg_temp.repete('_tres_dias');
+SELECT is(pg_temp.api('adm', 'SELECT count(*)::text FROM public.get_performance_alerts(p_days => 1, p_incluir_resolvidos => false) WHERE alert_key = ''_tres_dias'''), '1', 'o painel de um dia mostra o problema de três dias que continua');
+SELECT is((SELECT count(*)::int FROM pg_proc WHERE proname = 'get_performance_alerts' AND prosrc LIKE '%visto_em%'), 2, 'nas duas versões da função');
+
+INSERT INTO cron.job (jobid, schedule, command, nodename, nodeport, database, username, active, jobname) VALUES (999901, '0 * * * *', 'select 1', 'localhost', 5432, 'postgres', 'postgres', true, '_t_rotina');
+INSERT INTO cron.job_run_details (jobid, runid, status, start_time, end_time, return_message) SELECT 999901, 990000000 - h, CASE WHEN h IN (100, 99) THEN 'failed' ELSE 'succeeded' END, now() - make_interval(hours => h, mins => 5), now() - make_interval(hours => h, mins => 4), 'm' FROM generate_series(1, 110) h;
+SELECT pg_temp.aviso('job_failed:_t_rotina', 100, true, 98);
+SELECT public.watch_cron_failures(90, 36);
+SELECT matches((SELECT resolved_reason FROM public.performance_alerts WHERE alert_key = 'job_failed:_t_rotina'), 'executou com sucesso', 'falhou duas vezes e voltou ao normal: o aviso fecha');
+DELETE FROM _envios;
+INSERT INTO cron.job_run_details (jobid, runid, status, start_time, end_time, return_message) VALUES (999901, 990000001, 'failed', now() - interval '5 min', now() - interval '4 min', 'nova');
+SELECT public.watch_cron_failures(90, 36);
+SELECT is((SELECT count(*)::int FROM _envios e JOIN public.performance_alerts p USING (id) WHERE p.alert_key = 'job_failed:_t_rotina' AND p.resolved_at IS NULL), 1, 'falhou de novo dias depois: aviso novo, enviado');
+
+DELETE FROM public.alertas;
+SET LOCAL session_replication_role = replica;
+UPDATE public.contas_pagar SET data_vencimento = CURRENT_DATE - 1, status = 'pendente' WHERE id = (SELECT cb FROM _fx);
+SET LOCAL session_replication_role = origin;
+SELECT public.gerar_alertas_vencimento();
+UPDATE public.alertas SET created_at = created_at - interval '30 days';
+SET LOCAL session_replication_role = replica;
+UPDATE public.contas_pagar SET data_vencimento = CURRENT_DATE + 2 WHERE id = (SELECT cb FROM _fx);
+SET LOCAL session_replication_role = origin;
+SELECT ok(public.gerar_alertas_vencimento() > 0, 'vencimento adiado, aviso antigo não lido: avisa na data nova');
+SELECT is((SELECT count(*)::int FROM public.alertas WHERE lido IS NOT TRUE AND mensagem NOT LIKE '%' || to_char(CURRENT_DATE + 2, 'DD/MM/YYYY')), 0, 'e o aviso da data antiga deixa de ficar pendente');
+UPDATE public.alertas SET created_at = created_at - interval '3 days';
+SELECT is(public.gerar_alertas_vencimento(), 0, 'sem outra mudança, não repete');
+DELETE FROM public.performance_alerts;
 
 -- 3. Rotinas e avisos para fora -------------------------------------------------------------------------
 SELECT ok(pg_temp.api('nenhum', 'SELECT jsonb_typeof(public.get_cron_run_history(NULL, 5))', 'service_role') = 'array', 'o servidor lê o histórico das rotinas');

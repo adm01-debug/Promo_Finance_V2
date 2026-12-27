@@ -12,7 +12,7 @@ export interface Pulso {
   banco: StatusServico;
   agora: string | null;
   rotinas: Rotina[];
-  /** Alguma rotina passou do limite dela. Sem primeira ronda, ainda não há o que cobrar. */
+  /** Alguma rotina passou do limite dela. Sem nenhuma tentativa, ainda não há o que cobrar. */
   atrasada: boolean;
 }
 
@@ -43,10 +43,10 @@ export async function lerPulso(
       return sem(res.status >= 500 ? 'outage' : 'degraded');
     }
     const { agora, rotinas } = (await res.json()) as { agora: string; rotinas: Rotina[] };
+    const idade = (hora: string) => (Date.parse(agora) - Date.parse(hora)) / 60_000;
+    // Tentou e nunca deu certo também é problema; sem nenhuma tentativa, ainda não começou.
     const passou = (r: Rotina) =>
-      !r.pausada &&
-      !!r.ultima_boa &&
-      Date.parse(agora) - Date.parse(r.ultima_boa) > r.limite_minutos * 60_000;
+      !r.pausada && (r.ultima_boa ? idade(r.ultima_boa) > r.limite_minutos : !!r.ultima_tentativa);
     return { banco: 'operational', agora, rotinas, atrasada: rotinas.some(passou) };
   } catch {
     return sem('outage');

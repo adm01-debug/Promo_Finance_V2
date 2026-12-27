@@ -2,7 +2,8 @@
 --
 -- 1. O aviso leva a empresa da conta, não a do cadastro de quem recebe.
 -- 2. O mesmo aviso não se repete enquanto a pessoa não leu; conta resolvida sai da lista.
--- 3. Problema que continua é um aviso só, atualizado, e não um novo por hora.
+-- 3. Problema que continua é um aviso só, atualizado, e não um novo por hora. Se não conseguiu sair,
+--    tenta de novo a cada hora.
 -- 4. O painel diário conta as rotinas de verdade.
 -- 5. O administrador vê quando os avisos por e-mail não estão saindo.
 
@@ -34,14 +35,18 @@ AS $function$
 DECLARE
   v_inseridos integer := 0;
 BEGIN
-  -- Conta resolvida: o aviso dela deixa de ficar pendente.
+  -- Conta resolvida, ou com o vencimento mudado: o aviso dela deixa de ficar pendente.
   UPDATE public.alertas a
      SET lido = true
    WHERE a.tipo = 'vencimento' AND a.lido IS NOT TRUE
      AND (EXISTS (SELECT 1 FROM public.contas_pagar c
-                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('pago', 'cancelado')))
+                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('pago', 'cancelado')
+                         OR (a.mensagem LIKE '%com vencimento em __/__/____'
+                             AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY'))))
        OR EXISTS (SELECT 1 FROM public.contas_receber c
-                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('recebido', 'pago', 'cancelado'))));
+                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('recebido', 'pago', 'cancelado')
+                         OR (a.mensagem LIKE '%com vencimento em __/__/____'
+                             AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY')))));
 
   WITH preferencias AS (
     SELECT up.user_id,
@@ -184,8 +189,12 @@ BEGIN
 END;
 $function$;
 
--- Vale para todas as rotinas que gravam aqui. Mais grave que o aberto, ou aberto há mais de sete
--- dias: entra um novo, e o administrador é avisado de novo.
+-- Vale para todas as rotinas que gravam aqui. O problema que continua atualiza o aviso aberto; entra
+-- um novo, e o administrador é avisado de novo, quando:
+--   * ficou mais grave;
+--   * já faz sete dias que o aviso saiu;
+--   * ele tinha sumido por dois dias e voltou.
+-- O novo encerra o antigo. O aviso que ainda não conseguiu sair tenta de novo a cada hora.
 CREATE OR REPLACE FUNCTION private.aviso_de_desempenho_sem_repetir()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -200,14 +209,21 @@ BEGIN
          sample_count = COALESCE(NEW.sample_count, a.sample_count), reason = NEW.reason,
          metadata = COALESCE(a.metadata, '{}'::jsonb) || COALESCE(NEW.metadata, '{}'::jsonb)
                     || jsonb_build_object('visto_em', now(), 'vezes', COALESCE((a.metadata ->> 'vezes')::int, 1) + 1)
+                    || CASE WHEN a.notified_at IS NULL AND a.severity <> 'info'
+                             AND COALESCE((a.metadata ->> 'tentou_em')::timestamptz, a.created_at) < now() - interval '50 minutes'
+                            THEN jsonb_build_object('tentou_em', now()) ELSE '{}'::jsonb END
    WHERE a.id = (SELECT x.id FROM public.performance_alerts x
                   WHERE x.source = NEW.source AND x.alert_key = NEW.alert_key AND x.resolved_at IS NULL
-                    AND x.created_at > now() - interval '7 days'
+                    AND COALESCE(x.notified_at, now()) > now() - interval '7 days'
+                    AND COALESCE((x.metadata ->> 'visto_em')::timestamptz, x.created_at) > now() - interval '2 days'
                     AND (c_peso ->> x.severity)::int >= (c_peso ->> NEW.severity)::int
                   ORDER BY x.created_at DESC LIMIT 1);
   IF FOUND THEN
     RETURN NULL;
   END IF;
+  UPDATE public.performance_alerts x SET resolved_at = now(), resolved_reason = 'Substituído por um aviso mais novo'
+   WHERE x.source = NEW.source AND x.alert_key = NEW.alert_key AND x.resolved_at IS NULL
+     AND x.alert_hour IS DISTINCT FROM NEW.alert_hour;
   RETURN NEW;
 END
 $function$;
@@ -215,8 +231,242 @@ REVOKE ALL ON FUNCTION private.aviso_de_desempenho_sem_repetir() FROM PUBLIC, an
 DROP TRIGGER IF EXISTS trg_aviso_de_desempenho_sem_repetir ON public.performance_alerts;
 CREATE TRIGGER trg_aviso_de_desempenho_sem_repetir BEFORE INSERT ON public.performance_alerts
   FOR EACH ROW EXECUTE FUNCTION private.aviso_de_desempenho_sem_repetir();
+-- Nova tentativa do mesmo aviso, pelo mesmo caminho da primeira.
+DROP TRIGGER IF EXISTS trg_aviso_de_desempenho_tenta_de_novo ON public.performance_alerts;
+CREATE TRIGGER trg_aviso_de_desempenho_tenta_de_novo AFTER UPDATE OF metadata ON public.performance_alerts
+  FOR EACH ROW WHEN (NEW.resolved_at IS NULL AND NEW.notified_at IS NULL
+                     AND NEW.metadata ->> 'tentou_em' IS DISTINCT FROM OLD.metadata ->> 'tentou_em')
+  EXECUTE FUNCTION public.notify_performance_alert_trigger();
 CREATE INDEX IF NOT EXISTS performance_alerts_aberto_por_chave
   ON public.performance_alerts (source, alert_key, created_at DESC) WHERE resolved_at IS NULL;
+
+-- O painel mostra pelo último sinal, e não pela abertura: problema de dias atrás que continua aparece.
+CREATE OR REPLACE FUNCTION public.get_performance_alerts(p_days integer DEFAULT 7, p_severity text DEFAULT NULL::text, p_source text DEFAULT NULL::text)
+ RETURNS TABLE(id uuid, source text, alert_key text, alert_hour timestamp with time zone, severity text, reason text, current_value numeric, baseline_value numeric, ratio numeric, sample_count integer, query_snippet text, metadata jsonb, created_at timestamp with time zone)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar alertas de performance.';
+  END IF;
+
+  RETURN QUERY
+  SELECT a.id, a.source, a.alert_key, a.alert_hour, a.severity, a.reason,
+         a.current_value, a.baseline_value, a.ratio, a.sample_count,
+         a.query_snippet, a.metadata, a.created_at
+  FROM public.performance_alerts a
+  WHERE COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) > now() - make_interval(days => GREATEST(p_days, 1))
+    AND (p_severity IS NULL OR a.severity = p_severity)
+    AND (p_source IS NULL OR a.source = p_source)
+  ORDER BY
+    CASE a.severity WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END,
+    a.created_at DESC
+  LIMIT 500;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.get_performance_alerts(p_days integer DEFAULT 7, p_severity text DEFAULT NULL::text, p_source text DEFAULT NULL::text, p_incluir_resolvidos boolean DEFAULT false)
+ RETURNS TABLE(id uuid, source text, alert_key text, alert_hour timestamp with time zone, severity text, reason text, current_value numeric, baseline_value numeric, ratio numeric, sample_count integer, query_snippet text, metadata jsonb, created_at timestamp with time zone, resolved_at timestamp with time zone, resolved_reason text)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public', 'pg_catalog'
+AS $function$
+BEGIN
+  IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar alertas de performance.';
+  END IF;
+
+  RETURN QUERY
+  SELECT a.id, a.source, a.alert_key, a.alert_hour, a.severity, a.reason,
+         a.current_value, a.baseline_value, a.ratio, a.sample_count,
+         a.query_snippet, a.metadata, a.created_at, a.resolved_at, a.resolved_reason
+  FROM public.performance_alerts a
+  WHERE COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) > now() - make_interval(days => GREATEST(p_days, 1))
+    AND (p_severity IS NULL OR a.severity = p_severity)
+    AND (p_source IS NULL OR a.source = p_source)
+    AND (COALESCE(p_incluir_resolvidos, false) OR a.resolved_at IS NULL)
+  ORDER BY
+    CASE WHEN a.resolved_at IS NULL THEN 0 ELSE 1 END,
+    CASE a.severity WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END,
+    a.created_at DESC
+  LIMIT 500;
+END;
+$function$;
+
+-- A rotina que voltou ao normal depois da última falha vista encerra o aviso dela.
+CREATE OR REPLACE FUNCTION public.watch_cron_failures(p_lookback_minutes integer DEFAULT 90, p_stale_hours integer DEFAULT 36)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'cron', 'pg_catalog'
+AS $function$
+DECLARE
+  v_lookback integer := LEAST(GREATEST(COALESCE(p_lookback_minutes, 90), 5), 10080);
+  v_stale    integer := LEAST(GREATEST(COALESCE(p_stale_hours, 36), 2), 720);
+  v_fail     integer := 0;
+  v_stalled  integer := 0;
+  v_nunca    integer := 0;
+  v_resolv   integer := 0;
+  v_started  timestamptz := clock_timestamp();
+BEGIN
+  -- 1) Falhas recentes, agregadas por job.
+  WITH falhas AS (
+    SELECT
+      j.jobname,
+      count(*)::numeric AS total,
+      max(d.end_time)   AS ultima,
+      (array_agg(d.return_message ORDER BY d.start_time DESC))[1] AS msg
+    FROM cron.job_run_details d
+    JOIN cron.job j ON j.jobid = d.jobid
+    WHERE d.status = 'failed'
+      AND d.start_time >= now() - make_interval(mins => v_lookback)
+    GROUP BY j.jobname
+  ), ins AS (
+    INSERT INTO public.performance_alerts
+      (source, alert_key, severity, reason, current_value, sample_count, metadata)
+    SELECT
+      'cron',
+      'job_failed:' || f.jobname,
+      'critical',
+      format('Automação "%s" falhou %s vez(es) nos últimos %s min', f.jobname, f.total, v_lookback),
+      f.total,
+      f.total::int,
+      jsonb_build_object(
+        'jobname', f.jobname,
+        'last_failure_at', f.ultima,
+        'return_message', left(coalesce(f.msg, ''), 500)
+      )
+    FROM falhas f
+    ON CONFLICT (source, alert_key, alert_hour) DO NOTHING
+    RETURNING 1
+  )
+  SELECT count(*)::int INTO v_fail FROM ins;
+
+  -- 2) Jobs sem execução, com tolerância derivada da expressão cron.
+  WITH base AS (
+    SELECT
+      j.jobname,
+      j.schedule,
+      max(d.start_time) AS ultima,
+      CASE
+        WHEN split_part(j.schedule, ' ', 3) <> '*' THEN 24 * 35
+        WHEN split_part(j.schedule, ' ', 5) <> '*' THEN 24 * 8
+        WHEN split_part(j.schedule, ' ', 2) <> '*' THEN v_stale
+        ELSE 3
+      END AS tolerancia_h
+    FROM cron.job j
+    LEFT JOIN cron.job_run_details d ON d.jobid = j.jobid
+    WHERE j.active
+    GROUP BY j.jobname, j.schedule
+  ),
+  ins2 AS (
+    INSERT INTO public.performance_alerts
+      (source, alert_key, severity, reason, current_value, metadata)
+    SELECT
+      'cron',
+      'job_stale:' || b.jobname,
+      'warning',
+      format('Automação "%s" (%s) sem execução há mais de %s h',
+             b.jobname, b.schedule, b.tolerancia_h),
+      round(EXTRACT(epoch FROM (now() - b.ultima)) / 3600.0, 2),
+      jsonb_build_object(
+        'jobname', b.jobname, 'schedule', b.schedule,
+        'last_run_at', b.ultima, 'tolerancia_horas', b.tolerancia_h
+      )
+    FROM base b
+    WHERE b.ultima IS NOT NULL
+      AND b.ultima < now() - make_interval(hours => b.tolerancia_h)
+    ON CONFLICT (source, alert_key, alert_hour) DO NOTHING
+    RETURNING 1
+  ),
+  ins3 AS (
+    INSERT INTO public.performance_alerts
+      (source, alert_key, severity, reason, current_value, metadata)
+    SELECT
+      'cron',
+      'job_never_ran:' || b.jobname,
+      'info',
+      format('Automação "%s" (%s) ainda não possui execução registrada',
+             b.jobname, b.schedule),
+      0,
+      jsonb_build_object(
+        'jobname', b.jobname, 'schedule', b.schedule,
+        'tolerancia_horas', b.tolerancia_h
+      )
+    FROM base b
+    WHERE b.ultima IS NULL
+    ON CONFLICT (source, alert_key, alert_hour) DO NOTHING
+    RETURNING 1
+  )
+  SELECT
+    (SELECT count(*)::int FROM ins2),
+    (SELECT count(*)::int FROM ins3)
+  INTO v_stalled, v_nunca;
+
+  -- 3) Encerramento automático: o alerta só existe enquanto o sintoma existir.
+  --    Um job que voltou a rodar com sucesso depois do alerta deixa de ser incidente.
+  WITH ultimo_ok AS (
+    -- E-215: o sucesso precisa vir DEPOIS da última falha do job. Sem isso um
+    -- sucesso antigo fecha o alerta de uma falha nova (o INSERT do passo 1 grava
+    -- a hora atual em alert_hour; a falha real fica no passado).
+    -- Agregado de uma varredura só (a subconsulta por linha varria
+    -- cron.job_run_details inteira e estourava statement_timeout em produção).
+    SELECT jobname, max(end_time) AS ok_em
+    FROM (
+      SELECT j.jobname, d.end_time, d.status,
+             max(d.end_time) FILTER (WHERE d.status = 'failed')
+               OVER (PARTITION BY j.jobid) AS ultima_falha
+      FROM cron.job_run_details d
+      JOIN cron.job j ON j.jobid = d.jobid
+      WHERE d.status IN ('succeeded', 'failed')
+    ) x
+    WHERE status = 'succeeded'
+      AND (ultima_falha IS NULL OR end_time >= ultima_falha)
+    GROUP BY jobname
+  ), fechados AS (
+    UPDATE public.performance_alerts a
+    SET resolved_at = now(),
+        resolved_reason = format('Automação "%s" executou com sucesso em %s',
+                                 u.jobname, to_char(u.ok_em, 'DD/MM/YYYY HH24:MI'))
+    FROM ultimo_ok u
+    WHERE a.source = 'cron'
+      AND a.resolved_at IS NULL
+      AND a.alert_key IN ('job_failed:' || u.jobname,
+                          'job_stale:' || u.jobname,
+                          'job_never_ran:' || u.jobname)
+      AND u.ok_em > COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at)
+      -- E-215: o alerta não pode nascer resolvido. Dentro da transação, now() é
+      -- o mesmo valor que preencheu created_at, então esta condição é falsa para
+      -- a linha recém-inserida: o alerta sobrevive pelo menos uma rodada.
+      AND COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) < now() - interval '1 minute'
+      -- E-215: e não fecha se houve falha nova DEPOIS de ele ter sido levantado —
+      -- é o que mantém visível a falha intermitente de job de alta frequência.
+      AND NOT EXISTS (
+        SELECT 1
+        FROM cron.job_run_details d2
+        JOIN cron.job j2 ON j2.jobid = d2.jobid
+        WHERE j2.jobname = u.jobname
+          AND d2.status = 'failed'
+          AND d2.end_time > COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at)
+      )
+    RETURNING 1
+  )
+  SELECT count(*)::int INTO v_resolv FROM fechados;
+
+  RETURN jsonb_build_object(
+    'ok', true,
+    'lookback_minutes', v_lookback,
+    'stale_hours_default', v_stale,
+    'novos_alertas_falha', v_fail,
+    'novos_alertas_sem_execucao', v_stalled,
+    'novos_alertas_nunca_executou', v_nunca,
+    'alertas_encerrados', v_resolv,
+    'duration_ms', round(EXTRACT(epoch FROM (clock_timestamp() - v_started)) * 1000)
+  );
+END;
+$function$;
 
 -- As repetições já gravadas ficam no histórico, encerradas; a mais nova de cada uma segue aberta.
 UPDATE public.integrity_alerts a SET resolved_at = now(), resolved_reason = 'Repetição do mesmo aviso'
@@ -282,7 +532,8 @@ SET search_path TO ''
 AS $function$
   SELECT jsonb_build_object('agora', now(), 'rotinas', jsonb_build_array(
     jsonb_build_object('nome', 'agendador', 'limite_minutos', 10, 'pausada', false,
-      'ultima_boa', (SELECT d.start_time FROM cron.job_run_details d ORDER BY d.runid DESC LIMIT 1)),
+      'ultima_boa', (SELECT d.start_time FROM cron.job_run_details d
+                      WHERE d.start_time IS NOT NULL AND d.status <> 'failed' ORDER BY d.runid DESC LIMIT 1)),
     jsonb_build_object('nome', 'vigia_interno', 'limite_minutos', 90,
       'pausada', NOT EXISTS (SELECT 1 FROM cron.job j WHERE j.jobname = 'monitor-health-check' AND j.active),
       'ultima_boa', (SELECT l.executed_at FROM public.cron_job_logs l WHERE l.job_name = 'monitor-health' AND l.success

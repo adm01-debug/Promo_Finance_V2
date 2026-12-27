@@ -27,6 +27,7 @@ Deno.test(
     assertEquals(await atrasada(rotina('2026-12-27T14:49:00Z')), true);
     assertEquals(await atrasada(rotina('2026-12-27T14:49:00Z', true)), false);
     assertEquals(await atrasada(rotina(null)), false);
+    assertEquals(await atrasada({ ...rotina(null), ultima_tentativa: AGORA }), true);
   }
 );
 

@@ -185,7 +185,9 @@ async function notificarAlerta(titulo: string, mensagem: string): Promise<Record
     (c) => typeof c === 'object' && c !== null && (c as { ok?: boolean }).ok === true
   );
   if (!confirmou) {
-    const resultado = await enviarRecadoZapp({ texto: `${titulo}\n\n${mensagem}` });
+    // O texto do erro do banco pode ter dado de pessoa: no Zapp ele não vai.
+    const semErro = mensagem.replace(/\n?Erro: [\s\S]*$/, '\nO erro está no painel do Finance.');
+    const resultado = await enviarRecadoZapp({ texto: `${titulo}\n\n${semErro}` });
     canais.zapp = { ok: resultado === 'enviado', resultado };
   }
 
