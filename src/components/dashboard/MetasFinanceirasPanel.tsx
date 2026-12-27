@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Target, Plus, Lightbulb, Loader2, Sparkles, Trash2, CheckCircle2 } from 'lucide-react';
+import {
+  Target,
+  Plus,
+  Lightbulb,
+  Loader2,
+  Sparkles,
+  Trash2,
+  CheckCircle2,
+  Pencil,
+} from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -24,6 +33,7 @@ import {
   useMetasFinanceiras,
   useCreateMeta,
   useDeleteMeta,
+  useUpdateMeta,
   useHistoricoScoreSaude,
   useRecomendacoesIA,
 } from '@/hooks/useMetasFinanceiras';
@@ -40,6 +50,7 @@ import { motion as m, AnimatePresence } from 'framer-motion';
 
 const currentYear = new Date().getFullYear();
 const currentMonth = new Date().getMonth() + 1;
+const FORM_VAZIO = { titulo: '', tipo: 'receita', valor_meta: '', mes: String(currentMonth) };
 
 export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
   const { data: metas, isLoading } = useMetasFinanceiras(currentYear);
@@ -51,30 +62,41 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
   const { data: recomendacoes } = useRecomendacoesIA();
   const createMeta = useCreateMeta();
   const deleteMeta = useDeleteMeta();
+  const updateMeta = useUpdateMeta();
   const [formOpen, setFormOpen] = useState(false);
-  const [form, setForm] = useState({
-    titulo: '',
-    tipo: 'receita',
-    valor_meta: '',
-    mes: String(currentMonth),
-  });
+  const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [form, setForm] = useState(FORM_VAZIO);
+  const salvando = createMeta.isPending || updateMeta.isPending;
 
-  const handleCreate = () => {
-    createMeta.mutate(
-      {
-        titulo: form.titulo,
-        tipo: form.tipo,
-        valor_meta: Number(form.valor_meta),
-        ano: currentYear,
-        mes: Number(form.mes),
-      },
-      {
-        onSuccess: () => {
-          setFormOpen(false);
-          setForm({ titulo: '', tipo: 'receita', valor_meta: '', mes: String(currentMonth) });
-        },
-      }
-    );
+  const alterarDialogo = (aberto: boolean) => {
+    setFormOpen(aberto);
+    if (!aberto) {
+      setEditandoId(null);
+      setForm(FORM_VAZIO);
+    }
+  };
+
+  const abrirEdicao = (meta: MetaFinanceira) => {
+    setEditandoId(meta.id);
+    setForm({
+      titulo: meta.titulo,
+      tipo: meta.tipo,
+      valor_meta: String(meta.valor_meta),
+      mes: String(meta.mes),
+    });
+    setFormOpen(true);
+  };
+
+  const handleSubmit = () => {
+    const opcoes = { onSuccess: () => alterarDialogo(false) };
+    const campos = {
+      titulo: form.titulo,
+      tipo: form.tipo,
+      valor_meta: Number(form.valor_meta),
+      mes: Number(form.mes),
+    };
+    if (editandoId) updateMeta.mutate({ id: editandoId, ...campos }, opcoes);
+    else createMeta.mutate({ ...campos, ano: currentYear }, opcoes);
   };
 
   const latestScore = scoreHistory?.[0];
@@ -151,7 +173,7 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                 </CardDescription>
               </div>
             </div>
-            <Dialog open={formOpen} onOpenChange={setFormOpen}>
+            <Dialog open={formOpen} onOpenChange={alterarDialogo}>
               <DialogTrigger asChild>
                 <Button
                   size="sm"
@@ -163,7 +185,9 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
               </DialogTrigger>
               <DialogContent aria-describedby={undefined} className="rounded-xl p-6 max-w-sm">
                 <DialogHeader className="mb-4">
-                  <DialogTitle className="text-xl font-bold">Nova Meta</DialogTitle>
+                  <DialogTitle className="text-xl font-bold">
+                    {editandoId ? 'Editar Meta' : 'Nova Meta'}
+                  </DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="space-y-1.5">
@@ -224,16 +248,16 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                     />
                   </div>
                   <Button
-                    onClick={handleCreate}
-                    disabled={createMeta.isPending || !form.titulo || !form.valor_meta}
+                    onClick={handleSubmit}
+                    disabled={salvando || !form.titulo || !form.valor_meta}
                     className="w-full h-11 rounded-lg bg-primary text-primary-foreground font-bold gap-2 mt-2"
                   >
-                    {createMeta.isPending ? (
+                    {salvando ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
                       <Sparkles className="h-4 w-4" />
                     )}
-                    Definir Objetivo
+                    {editandoId ? 'Salvar Alterações' : 'Definir Objetivo'}
                   </Button>
                 </div>
               </DialogContent>
@@ -291,6 +315,15 @@ export function MetasFinanceirasPanel(_props: { defaultExpanded?: boolean }) {
                       loading={loadingRealizado}
                     />
                     <div className="flex items-center justify-end">
+                      <Button
+                        aria-label="Editar meta"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => abrirEdicao(meta)}
+                        className="h-6 w-6 text-muted-foreground hover:text-primary rounded-md opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </Button>
                       <Button
                         aria-label="Excluir meta"
                         variant="ghost"
