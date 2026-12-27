@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1076,
+ "total": 1077,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 964
+  "unit": 965
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 165
+   "arquivos": 166
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1323,12 +1323,12 @@
   {
    "arquivo": "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 123,
+   "linhas": 156,
    "testa": [
     "src/components/clientes/AnaliseCreditoPanel.tsx",
     "src/hooks/useAnalisesCredito.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/components/clientes/__tests__/cadastros.guarda.test.tsx",
@@ -8345,12 +8345,12 @@
   {
    "arquivo": "supabase/functions/_shared/credito/regras_test.ts",
    "tipo": "unit",
-   "linhas": 321,
+   "linhas": 356,
    "testa": [
     "supabase/functions/_shared/credito/regras.ts",
     "supabase/functions/_shared/credito/schemas.ts"
    ],
-   "casos": 16
+   "casos": 19
   },
   {
    "arquivo": "supabase/functions/_shared/destinatarios-internos_test.ts",
@@ -8977,6 +8977,13 @@
     "supabase/functions/convidar-usuario/index.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/credito-analise/vendedor_test.ts",
+   "tipo": "unit",
+   "linhas": 156,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/credito-solicitacao/compat_test.ts",
@@ -11107,7 +11114,6 @@
    "conciliacao-ia",
    "copilot-global",
    "copilot-tributario",
-   "credito-analise",
    "detectar-anomalias-financeiras",
    "digest-silenciamentos-erro",
    "enviar-bitrix24-tributario",

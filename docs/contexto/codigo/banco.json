@@ -4272,10 +4272,12 @@
    ],
    "criada_em": "20261221115000_promo_tarefas_modelo.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "credito-analise"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "acessos_suspeitos": {
    "colunas": {

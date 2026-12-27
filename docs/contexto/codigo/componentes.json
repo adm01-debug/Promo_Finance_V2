@@ -3481,9 +3481,11 @@
     "ModoDialogo"
    ],
    "export_default": null,
-   "linhas": 350,
+   "linhas": 381,
    "dominio": "components/clientes",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

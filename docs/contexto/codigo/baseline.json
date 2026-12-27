@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74afe2730ee49b0e92ad4d0939b0f70eb595e151",
+  "commit": "fec684b735027ccb45b6b57deb9b13da18bc6b7c",
   "branch": "main",
-  "data_commit": "2026-12-26T20:21:20Z",
+  "data_commit": "2026-12-27T09:09:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fec684b",
+    "data": "2026-12-27",
+    "assunto": "fix: quem vendeu o pedido não decide o próprio crédito (#1435)"
+   },
    {
     "sha": "74afe27",
     "data": "2026-12-26",
@@ -126,22 +131,17 @@
     "sha": "0c32c75",
     "data": "2026-12-26",
     "assunto": "ci(fila): limita testes de PRs que só receberam a main (#1387)"
-   },
-   {
-    "sha": "05d852b",
-    "data": "2026-12-25",
-    "assunto": "fix: volta a permitir só a admin configurar destinos do n8n (FIN-17) [DDL] (#1395)"
    }
   ],
-  "arquivos_mudados_7d": 917,
+  "arquivos_mudados_7d": 918,
   "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 266
+   },
    {
     "pasta": "src/lib/tributario",
     "mudancas": 264
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 261
    },
    {
     "pasta": "src/components/admin",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5487,
-  "arquivos_codigo": 3581,
-  "linhas_codigo": 600280,
+  "arquivos_total": 5488,
+  "arquivos_codigo": 3582,
+  "linhas_codigo": 600607,
   "rotas": 137,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 374,
   "migrations": 1276,
   "cron_jobs": 42,
-  "testes": 1076,
+  "testes": 1077,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 272
@@ -716,7 +716,7 @@
   },
   "src/components": {
    "arquivos": 1301,
-   "linhas": 211833
+   "linhas": 211897
   },
   "src/config": {
    "arquivos": 3,
@@ -728,7 +728,7 @@
   },
   "src/hooks": {
    "arquivos": 494,
-   "linhas": 70445
+   "linhas": 70454
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 524,
-   "linhas": 85274
+   "arquivos": 525,
+   "linhas": 85528
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -849,6 +849,10 @@
    "linhas": 933
   },
   {
+   "arquivo": "supabase/functions/credito-analise/index.ts",
+   "linhas": 860
+  },
+  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
    "linhas": 847
   },
@@ -859,10 +863,6 @@
   {
    "arquivo": "scripts/ci/github-settings-guard.mjs",
    "linhas": 829
-  },
-  {
-   "arquivo": "supabase/functions/credito-analise/index.ts",
-   "linhas": 825
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

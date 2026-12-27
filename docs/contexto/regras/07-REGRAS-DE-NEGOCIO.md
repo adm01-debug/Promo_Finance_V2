@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74afe2730e` · branch `main` · 2026-12-26 21:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fec684b735` · branch `main` · 2026-12-27 12:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1638,7 +1638,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `pago` | compara, escreve, filtra | `src/components/analytics/BenchmarkingSetorial.tsx`<br>`src/components/bi/BIDrillDown.tsx`<br>`src/components/bitrix/BitrixDealsTab.tsx`<br>`src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +47 |
 | `status` | `parcial` | compara, escreve | `src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>`src/components/devolucoes/DevolucoesSinalPanel.tsx`<br>`src/components/fornecedores/FornecedorDetailDialog.tsx`<br>… +2 |
 | `status` | `partial` | compara, escreve | `src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
-| `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +67 |
+| `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +68 |
 | `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts` |
 | `status` | `pending` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>`src/components/ui/ux-validator/helpers.tsx`<br>… +2 |
 | `status` | `pior` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
@@ -5473,7 +5473,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `ALIQUOTA_IRPJ_BASICA` | `0.15` | `src/lib/tributario/elisao/types.ts` |
 | `REDUCAO_IRPJ_REGIONAL` | `0.75` | `src/lib/tributario/elisao/types.ts` |
 | `CUSTO_OPORTUNIDADE_ANUAL` | `0.12` | `src/lib/tributario/elisao/types.ts` |
-| … +243 linhas — lista completa em `context.json` | | |
+| … +245 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6209,6 +6209,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Empresa não selecionada | `src/components/clientes/ClienteForm.tsx` |
 | Erro ao atualizar cliente | `src/components/clientes/ClienteForm.tsx` |
 | Erro ao cadastrar cliente | `src/components/clientes/ClienteForm.tsx` |
+|  className= | `src/components/clientes/DialogoAnaliseCredito.tsx` |
 | Erro ao gerar propostas | `src/components/cobranca/NegociacaoIA.tsx` |
 |            className= | `src/components/cobranca/PrevisaoInadimplencia.tsx` |
 | ; import { Badge } from  | `src/components/cobranca/ReguaEtapasSimulacao.tsx` |
@@ -6244,8 +6245,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
-| Erro ao atualizar job | `src/components/configuracoes/CronJobsPanel.tsx` |
-| … +1044 linhas — lista completa em `context.json` | |
+| … +1045 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6331,7 +6331,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `admin` | `supabase/migrations/20261214110100_regras_duplicidade_motor_e_resolucao.sql` |
 
-## K. Testes como especificação (8026 testes em 833 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8028 testes em 833 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3429)",
+   "TypeScript (3430)",
    "SQL (1383)",
    "Markdown (272)",
    "JSON (117)",
@@ -2280,6 +2280,10 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.test",
+    "arquivos": 1
+   },
+   {
     "host": "promo-finance-v2.vercel.app",
     "arquivos": 1
    },
@@ -2530,7 +2534,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 46
+    "ocorrencias": 47
    },
    {
     "papel": "status",
@@ -2542,7 +2546,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 19
+    "ocorrencias": 20
    },
    {
     "papel": "system",

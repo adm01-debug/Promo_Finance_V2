@@ -1597,7 +1597,7 @@
    "hooks_exportados": [
     "useAnalisesCredito"
    ],
-   "linhas": 304,
+   "linhas": 313,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2296,7 +2296,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 175,
+   "usado_por": 176,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/CronJobsStatus.tsx",
@@ -2315,6 +2315,7 @@
     "src/components/auth/ProtectedRoute.tsx",
     "src/components/categorias/CategoriaForm.tsx",
     "src/components/clientes/ClienteForm.tsx",
+    "src/components/clientes/DialogoAnaliseCredito.tsx",
     "src/components/clientes/RiscoCreditoCard.tsx",
     "src/components/cobranca/FilaCobrancasPanel.tsx",
     "src/components/cobranca/NegativacoesProtestosPanel.tsx",
@@ -2326,8 +2327,7 @@
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
     "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
     "src/components/conciliacao/RegrasConciliacaoPanel.tsx",
-    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx",
-    "src/components/conciliacao/SessoesConciliacaoPanel.tsx"
+    "src/components/conciliacao/SessoesConciliacaoHistorico.tsx"
    ],
    "coberto_por_testes": 5
   },

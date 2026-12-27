@@ -1431,13 +1431,14 @@
    "nome": "credito-analise",
    "entrada": "supabase/functions/credito-analise/index.ts",
    "arquivos": 2,
-   "linhas": 827,
+   "linhas": 862,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
+    "acesso_usuario",
     "analises_credito",
     "analises_credito_historico",
     "clientes",
@@ -1471,7 +1472,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "credito-solicitacao",

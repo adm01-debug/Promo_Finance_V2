@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (728)",
-   "outro (165)",
+   "outro (166)",
    "co-localizado (*.test) (120)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: quem vendeu o pedido não decide o próprio crédito (#1435)",
    "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)",
    "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)",
    "fix: calculadora tributária usa dados reais corretos e soma o Simples completo (#1417)",
-   "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)",
-   "feat: mostra o fluxo de caixa realizado dia a dia (#1426)"
+   "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
