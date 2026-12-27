@@ -5,13 +5,15 @@
 --   * tributos, salários e tarifas bancárias ficam fora do aviso, por categoria: quem recebe
 --     já é conhecido (governo, colaborador e banco). O administrador muda a lista na tela, e
 --     fica gravado quem mudou e quando;
---   * dispensa do cadastro não é dispensa da soma do dia nem da alçada de aprovação;
+--   * fornecedor digitado passa pela mesma alçada do cadastrado: até o limite aprova o analista;
+--   * categoria dispensada segue sem aprovação até o limite, mas não escapa da soma do dia nem
+--     da Diretora acima dele. Trocar para categoria dispensada depois de lançar pede aprovação;
 --   * o bloqueio existe e nasce desligado.
 --
 -- O que muda:
---   1. a soma do dia junta também as contas com o mesmo nome ou documento digitado;
---   2. acima do limite do analista, conta sem cadastro também é aprovada pela Diretora
---      Financeira;
+--   1. a soma do dia junta também as contas com o mesmo nome ou documento digitado, e o que foi
+--      digitado com o cadastro correspondente;
+--   2. conta com fornecedor digitado também pede aprovação;
 --   3. pagamento sem cadastro fica registrado; com o bloqueio ligado, é recusado.
 --
 -- Nada é apagado e nenhuma conta existente muda.
@@ -80,17 +82,20 @@ CREATE POLICY pagamentos_sem_cadastro_ler ON public.pagamentos_sem_cadastro
          AND public.empresa_acessivel(empresa_id));
 
 -- 2. Quem recebe -----------------------------------------------------------------------
--- Compara nomes sem acento, pontuação, caixa e tipo de empresa ("Gráfica X Ltda." = "GRAFICA X").
+-- Compara nomes sem acento, pontuação, espaço, caixa e tipo de empresa: "Gráfica Boa Vista Ltda."
+-- = "GRAFICA BOAVISTA", "J.B. Silva" = "JB Silva". O acento pode vir solto da letra, como no
+-- texto copiado de PDF.
 CREATE OR REPLACE FUNCTION private.nome_normalizado(p_nome text)
 RETURNS text
 LANGUAGE sql
 IMMUTABLE
 SET search_path TO ''
 AS $function$
-  SELECT NULLIF(btrim(regexp_replace(
-    btrim(regexp_replace(translate(lower(COALESCE(p_nome, '')),
-      'áàâãäåéèêëíìîïóòôõöúùûüçñ', 'aaaaaaeeeeiiiiooooouuuucn'), '[^a-z0-9]+', ' ', 'g')),
-    '( (ltda|limitada|me|epp|eireli|mei|sa|s a|cia))+$', '')), '')
+  SELECT NULLIF(replace(regexp_replace(
+    btrim(regexp_replace(
+      regexp_replace(normalize(lower(COALESCE(p_nome, '')), NFKD), '[\u0300-\u036f]', '', 'g'),
+      '[^a-z0-9]+', ' ', 'g')),
+    '( (ltda|limitada|me|epp|eireli|mei|sa|s a|cia))+$', ''), ' ', ''), '')
 $function$;
 
 -- Só letras e números: o CNPJ pode ter letras desde julho de 2026.
@@ -114,15 +119,63 @@ AS $function$
       || COALESCE(private.documento_normalizado(p_documento), '')
 $function$;
 
+-- Planilha perde o zero da frente: 12 ou 13 números são um CNPJ; 9 ou 10, um CPF.
 CREATE OR REPLACE FUNCTION private.chave_documento(p_documento text)
 RETURNS text
 LANGUAGE sql
 IMMUTABLE
 SET search_path TO ''
 AS $function$
-  SELECT CASE WHEN length(d) IN (11, 14) THEN 'doc:' || d END
+  SELECT CASE WHEN d ~ '^[0-9]{12,13}$' THEN 'doc:' || lpad(d, 14, '0')
+              WHEN d ~ '^[0-9]{9,10}$' THEN 'doc:' || lpad(d, 11, '0')
+              WHEN length(d) IN (11, 14) THEN 'doc:' || d END
     FROM (SELECT private.documento_normalizado(p_documento)) x(d)
 $function$;
+
+-- Por quais nomes e documentos cada fornecedor cadastrado é reconhecido.
+CREATE TABLE IF NOT EXISTS private.fornecedor_chaves (
+  chave text NOT NULL,
+  fornecedor_id uuid NOT NULL REFERENCES public.fornecedores(id) ON DELETE CASCADE,
+  PRIMARY KEY (chave, fornecedor_id)
+);
+CREATE INDEX IF NOT EXISTS fornecedor_chaves_fornecedor ON private.fornecedor_chaves (fornecedor_id);
+ALTER TABLE private.fornecedor_chaves ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON private.fornecedor_chaves FROM PUBLIC, anon, authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION private.chaves_do_cadastro(f public.fornecedores)
+RETURNS SETOF text
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO ''
+AS $function$
+  SELECT DISTINCT v.chave
+    FROM (VALUES (private.chave_documento(f.cnpj)), (private.chave_documento(f.cnpj_cpf)),
+                 ('nome:' || private.nome_normalizado(f.razao_social)),
+                 ('nome:' || private.nome_normalizado(f.nome_fantasia)),
+                 ('nome:' || private.nome_normalizado(f.nome))) v(chave)
+   WHERE v.chave IS NOT NULL
+$function$;
+
+CREATE OR REPLACE FUNCTION private.fornecedor_guarda_chaves()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  DELETE FROM private.fornecedor_chaves c WHERE c.fornecedor_id = NEW.id;
+  INSERT INTO private.fornecedor_chaves (chave, fornecedor_id)
+  SELECT k, NEW.id FROM private.chaves_do_cadastro(NEW) k;
+  RETURN NULL;
+END
+$function$;
+DROP TRIGGER IF EXISTS trg_fornecedor_guarda_chaves ON public.fornecedores;
+CREATE TRIGGER trg_fornecedor_guarda_chaves
+  AFTER INSERT OR UPDATE OF razao_social, nome_fantasia, nome, cnpj, cnpj_cpf ON public.fornecedores
+  FOR EACH ROW EXECUTE FUNCTION private.fornecedor_guarda_chaves();
+INSERT INTO private.fornecedor_chaves (chave, fornecedor_id)
+SELECT k, f.id FROM public.fornecedores f, LATERAL private.chaves_do_cadastro(f) k
+ON CONFLICT DO NOTHING;
 
 -- Última mudança de cada chave; sem registro, desligado.
 CREATE OR REPLACE FUNCTION private.exigencia_fornecedor_ligada(p_tipo text, p_categoria_id uuid DEFAULT NULL)
@@ -136,9 +189,10 @@ AS $function$
                     ORDER BY r.id DESC LIMIT 1), false)
 $function$;
 
--- Por onde duas contas são reconhecidas como do mesmo recebedor: cadastro, documento ou
--- nome, cadastrado ou digitado. Sem nada disso, juntam-se as dispensadas da mesma
--- categoria e, à parte, todas as sem identificação.
+-- Por onde duas contas são reconhecidas como do mesmo recebedor: cadastro, documento ou nome.
+-- O que foi digitado traz junto as chaves do cadastro correspondente: uma conta com o nome e
+-- outra com o CNPJ do mesmo fornecedor se encontram. Sem nada disso, juntam-se as dispensadas
+-- da mesma categoria e, à parte, todas as sem identificação.
 CREATE OR REPLACE FUNCTION private.chaves_do_recebedor(
   p_fornecedor_id uuid, p_nome text, p_documento text, p_categoria_id uuid)
 RETURNS text[]
@@ -146,20 +200,26 @@ LANGUAGE sql
 STABLE SECURITY DEFINER
 SET search_path TO ''
 AS $function$
-  WITH k AS (
-    SELECT v.chave
-      FROM public.fornecedores f,
-           LATERAL (VALUES ('forn:' || f.id), (private.chave_documento(COALESCE(f.cnpj, f.cnpj_cpf))),
-                           ('nome:' || private.nome_normalizado(f.razao_social)),
-                           ('nome:' || private.nome_normalizado(f.nome_fantasia))) v(chave)
-     WHERE f.id = p_fornecedor_id
-    UNION
+  WITH digitadas AS (
     SELECT v.chave
       FROM (VALUES (private.chave_documento(p_documento)),
                    ('nome:' || private.nome_normalizado(p_nome))) v(chave)
+     WHERE v.chave IS NOT NULL
+  ),
+  cadastros AS (
+    SELECT p_fornecedor_id AS id WHERE p_fornecedor_id IS NOT NULL
+    UNION
+    SELECT c.fornecedor_id FROM digitadas d JOIN private.fornecedor_chaves c ON c.chave = d.chave
+  ),
+  k AS (
+    SELECT chave FROM digitadas
+    UNION
+    SELECT 'forn:' || x.id FROM cadastros x
+    UNION
+    SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id
   )
   SELECT COALESCE(
-    (SELECT array_agg(chave ORDER BY chave) FROM k WHERE chave IS NOT NULL),
+    (SELECT array_agg(chave ORDER BY chave) FROM k),
     ARRAY[CASE WHEN p_categoria_id IS NOT NULL AND private.exigencia_fornecedor_ligada('isencao', p_categoria_id)
                THEN 'categoria:' || p_categoria_id ELSE 'sem-identificacao' END])
 $function$;
@@ -194,8 +254,47 @@ REVOKE ALL ON FUNCTION private.nome_normalizado(text), private.documento_normali
   private.recebedor_digitado(text, text),
   private.chave_documento(text), private.exigencia_fornecedor_ligada(text, uuid),
   private.chaves_do_recebedor(uuid, text, text, uuid), private.trava_chaves(text[]),
-  private.trava_fornecedor(uuid)
+  private.trava_fornecedor(uuid), private.chaves_do_cadastro(public.fornecedores),
+  private.fornecedor_guarda_chaves()
   FROM PUBLIC, anon, authenticated;
+
+-- Conta que virou de categoria dispensada depois de lançada: não perde a aprovação.
+CREATE TABLE IF NOT EXISTS private.contas_dispensadas_depois (
+  conta_pagar_id uuid PRIMARY KEY REFERENCES public.contas_pagar(id) ON DELETE CASCADE,
+  categoria_id uuid NOT NULL,
+  trocada_por uuid,
+  trocada_em timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE private.contas_dispensadas_depois ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON private.contas_dispensadas_depois FROM PUBLIC, anon, authenticated, service_role;
+
+CREATE OR REPLACE FUNCTION private.categoria_dispensada(p_categoria_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p_categoria_id IS NOT NULL AND private.exigencia_fornecedor_ligada('isencao', p_categoria_id)
+$function$;
+
+-- Até o limite do analista, quem paga sem aprovação: devolução ao cliente e categoria dispensada
+-- desde o lançamento. Todo o resto passa pela alçada, com fornecedor cadastrado ou digitado.
+CREATE OR REPLACE FUNCTION private.dispensa_aprovacao(
+  p_conta_pagar_id uuid, p_fornecedor_id uuid, p_categoria_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT p_fornecedor_id IS NULL
+     AND (EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id)
+          OR (private.categoria_dispensada(p_categoria_id)
+              AND NOT EXISTS (SELECT 1 FROM private.contas_dispensadas_depois x
+                               WHERE x.conta_pagar_id = p_conta_pagar_id)))
+$function$;
+REVOKE ALL ON FUNCTION private.categoria_dispensada(uuid), private.dispensa_aprovacao(uuid, uuid, uuid)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.dispensa_aprovacao(uuid, uuid, uuid) TO authenticated;
 
 -- 3. Soma do dia e alçada, agora também para quem não tem cadastro -------------------------
 -- Mesma regra da 20261228160400; muda só como o recebedor é reconhecido.
@@ -279,7 +378,7 @@ AS $function$
   SELECT CASE
     WHEN p_fornecedor_id IS NOT NULL
       OR EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id) THEN 'ok'
-    WHEN p_categoria_id IS NOT NULL AND private.exigencia_fornecedor_ligada('isencao', p_categoria_id) THEN 'isento'
+    WHEN private.categoria_dispensada(p_categoria_id) THEN 'isento'
     WHEN private.exigencia_fornecedor_ligada('bloqueio') THEN 'bloquear'
     ELSE 'avisar'
   END
@@ -303,7 +402,8 @@ BEGIN
     RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
   v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia);
-  v_exige := v_conta.fornecedor_id IS NOT NULL OR v_na_alcada > private.alcada_limite_analista();
+  v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id)
+          OR v_na_alcada > private.alcada_limite_analista();
   RETURN jsonb_build_object(
     'exige', v_exige,
     'liberada', CASE WHEN v_exige THEN private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia) END,
@@ -324,6 +424,7 @@ DECLARE
   v_empresa_id uuid;
   v_solicitante_id uuid;
   v_fornecedor_id uuid;
+  v_categoria_id uuid;
   v_valor numeric;
   v_lancador_id uuid;
   v_valor_alcada numeric;
@@ -337,8 +438,8 @@ BEGIN
   END IF;
 
   -- FOR UPDATE serializa aprovações concorrentes da mesma solicitação.
-  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor, cp.user_id
-    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor, v_lancador_id
+  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id
+    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id
   FROM public.solicitacoes_aprovacao s
   LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id
   WHERE s.id = p_solicitacao_id
@@ -362,9 +463,10 @@ BEGIN
   -- acima, só a Diretora Financeira, sem teto. O valor que conta é o maior entre
   -- a conta, o total da ordem de compra e a soma do dia para quem recebe.
   v_valor_alcada := private.valor_para_alcada(v_conta_pagar_id, v_valor);
-  -- Conta sem fornecedor cadastrado segue a mesma faixa: tributo, salário e tarifa
-  -- dispensam o cadastro, não a aprovação.
-  IF (v_fornecedor_id IS NOT NULL OR v_valor_alcada > private.alcada_limite_analista())
+  -- Fornecedor digitado segue a mesma faixa. Tributo, salário e tarifa só dispensam a
+  -- aprovação até o limite.
+  IF (NOT private.dispensa_aprovacao(v_conta_pagar_id, v_fornecedor_id, v_categoria_id)
+      OR v_valor_alcada > private.alcada_limite_analista())
      AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
     RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
       DETAIL = format(
@@ -448,6 +550,7 @@ DECLARE
   v_pix numeric;
   v_limite numeric;
   v_quorum integer;
+  v_dispensa boolean;
   v_solicitacao_id uuid;
   v_solicitacao_status text;
   v_assinaturas integer;
@@ -479,6 +582,11 @@ BEGIN
          AND private.recebedor_digitado(NEW.fornecedor_nome, NEW.fornecedor_documento)
              IS DISTINCT FROM private.recebedor_digitado(OLD.fornecedor_nome, OLD.fornecedor_documento)) THEN
     RAISE EXCEPTION 'O fornecedor muda antes do pagamento, com nova aprovação'
+      USING ERRCODE = '42501';
+  END IF;
+  IF NEW.categoria_id IS DISTINCT FROM OLD.categoria_id AND NEW.fornecedor_id IS NULL
+     AND private.categoria_dispensada(NEW.categoria_id) AND NOT private.categoria_dispensada(OLD.categoria_id) THEN
+    RAISE EXCEPTION 'A categoria muda antes do pagamento, com nova aprovação'
       USING ERRCODE = '42501';
   END IF;
   PERFORM private.trava_chaves(private.chaves_do_recebedor(
@@ -523,12 +631,13 @@ BEGIN
     END IF;
   END IF;
 
-  -- Sem fornecedor cadastrado, a aprovação passa a ser exigida quando a conta ou a soma do
-  -- dia para o mesmo nome ou documento passa do limite do analista.
-  IF (NEW.fornecedor_id IS NOT NULL
+  -- Fornecedor cadastrado ou digitado sempre passa pela alçada. Conta dispensada (tributo,
+  -- salário, tarifa, devolução ao cliente) só quando ela ou a soma do dia passa do limite.
+  v_dispensa := private.dispensa_aprovacao(NEW.id, NEW.fornecedor_id, NEW.categoria_id);
+  IF (NOT v_dispensa
       OR private.valor_para_alcada(NEW.id, v_montante, v_dia) > private.alcada_limite_analista())
      AND NOT private.pagamento_na_alcada(NEW.id, v_montante, v_dia) THEN
-    RAISE EXCEPTION '%', CASE WHEN NEW.fornecedor_id IS NOT NULL
+    RAISE EXCEPTION '%', CASE WHEN NOT v_dispensa
                               THEN 'Pagamento a fornecedor exige aprovação na alçada'
                               ELSE 'Pagamento acima da alçada exige aprovação' END
       USING ERRCODE = '42501',
@@ -656,6 +765,11 @@ BEGIN
          IS DISTINCT FROM private.recebedor_digitado(OLD.fornecedor_nome, OLD.fornecedor_documento) THEN
     RAISE EXCEPTION 'O fornecedor de conta com pagamento não muda' USING ERRCODE = '42501';
   END IF;
+  IF NEW.categoria_id IS DISTINCT FROM OLD.categoria_id
+     AND private.categoria_dispensada(NEW.categoria_id) AND NOT private.categoria_dispensada(OLD.categoria_id) THEN
+    INSERT INTO private.contas_dispensadas_depois (conta_pagar_id, categoria_id, trocada_por)
+    VALUES (NEW.id, NEW.categoria_id, v_uid) ON CONFLICT (conta_pagar_id) DO NOTHING;
+  END IF;
   IF OLD.status = 'pago' AND NEW.valor > OLD.valor THEN
     RAISE EXCEPTION 'Conta paga não aumenta de valor'
       USING ERRCODE = '42501', HINT = 'Lance a diferença em outra conta.';
@@ -669,13 +783,24 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
 AS $function$
+DECLARE
+  v_recebedor boolean := NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id
+    OR (NEW.fornecedor_id IS NULL
+        AND (NEW.fornecedor_nome IS DISTINCT FROM OLD.fornecedor_nome
+             OR NEW.fornecedor_documento IS DISTINCT FROM OLD.fornecedor_documento));
 BEGIN
+  -- Mudou só a categoria: interessa quando ela passa a ser uma das dispensadas.
+  IF NOT NEW.valor > OLD.valor AND NOT v_recebedor
+     AND (private.categoria_dispensada(OLD.categoria_id) OR NOT private.categoria_dispensada(NEW.categoria_id)) THEN
+    RETURN NULL;
+  END IF;
   UPDATE public.solicitacoes_aprovacao s
      SET status = 'rejeitado',
          aprovado_por = NULL,   -- ninguém recusou; quem assinou segue em aprovacao_assinaturas
          motivo_rejeicao = CASE
            WHEN NOT NEW.valor > OLD.valor
-             THEN 'O fornecedor da conta mudou depois do pedido de aprovação: peça nova aprovação.'
+             THEN CASE WHEN v_recebedor THEN 'O fornecedor' ELSE 'A categoria' END
+                  || ' da conta mudou depois do pedido de aprovação: peça nova aprovação.'
            ELSE format('O valor passou de R$ %s para R$ %s depois do pedido de aprovação: peça nova aprovação.',
                        OLD.valor, NEW.valor)
          END
@@ -693,7 +818,8 @@ CREATE TRIGGER trg_contas_pagar_reabre_alcada
         AND (NEW.valor > OLD.valor OR NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id
              OR (NEW.fornecedor_id IS NULL
                  AND (NEW.fornecedor_nome IS DISTINCT FROM OLD.fornecedor_nome
-                      OR NEW.fornecedor_documento IS DISTINCT FROM OLD.fornecedor_documento))))
+                      OR NEW.fornecedor_documento IS DISTINCT FROM OLD.fornecedor_documento
+                      OR NEW.categoria_id IS DISTINCT FROM OLD.categoria_id))))
   EXECUTE FUNCTION private.contas_pagar_reabre_alcada();
 
 -- 4. Aviso, registro e bloqueio ----------------------------------------------------------
@@ -772,6 +898,28 @@ $function$;
 REVOKE ALL ON FUNCTION public.definir_exigencia_fornecedor(text, boolean, uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.definir_exigencia_fornecedor(text, boolean, uuid, text) TO authenticated;
 
+-- O nome da categoria dispensada é o que a pessoa lê ao escolher: só o administrador muda.
+CREATE OR REPLACE FUNCTION private.categoria_dispensada_so_admin()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  IF private.sessao_da_api() AND private.categoria_dispensada(OLD.id)
+     AND (NEW.nome, NEW.tipo, NEW.empresa_id) IS DISTINCT FROM (OLD.nome, OLD.tipo, OLD.empresa_id)
+     AND NOT COALESCE(public.has_role(auth.uid(), 'admin'), false) THEN
+    RAISE EXCEPTION 'Só o administrador muda categoria dispensada de fornecedor' USING ERRCODE = '42501';
+  END IF;
+  RETURN NEW;
+END
+$function$;
+REVOKE ALL ON FUNCTION private.categoria_dispensada_so_admin() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_categoria_dispensada_so_admin ON public.categorias;
+CREATE TRIGGER trg_categoria_dispensada_so_admin
+  BEFORE UPDATE ON public.categorias
+  FOR EACH ROW EXECUTE FUNCTION private.categoria_dispensada_so_admin();
+
 -- 6. Escolher o fornecedor que veio do Singu ----------------------------------------------------
 -- Lê o espelho que já existe (espelho_empresas, ADR-0004). `recebido` = false: a lista do
 -- Singu ainda não chegou.
@@ -832,18 +980,22 @@ BEGIN
     RAISE EXCEPTION 'Fornecedor não encontrado na lista do Singu' USING ERRCODE = 'P0002';
   END IF;
   v_documento := private.documento_normalizado(e.cnpj_cpf);
-  PERFORM pg_advisory_xact_lock(hashtextextended('fornecedor_singu:' || p_empresa_id || p_singu_empresa_id, 0));
+  PERFORM pg_advisory_xact_lock(hashtextextended('fornecedor_singu:' || p_empresa_id, 0));
 
+  -- O mesmo fornecedor, pelo vínculo ou pelo CNPJ. O que está na lixeira volta a valer, com o
+  -- histórico dele, em vez de nascer outro.
   SELECT f.id INTO v_id FROM public.fornecedores f
-   WHERE f.empresa_id = p_empresa_id AND f.deleted_at IS NULL
+   WHERE f.empresa_id = p_empresa_id
      AND (f.singu_empresa_id = p_singu_empresa_id
-          OR (f.singu_empresa_id IS NULL AND v_documento IS NOT NULL
-              AND private.documento_normalizado(COALESCE(f.cnpj, f.cnpj_cpf)) = v_documento))
-   ORDER BY (f.singu_empresa_id = p_singu_empresa_id) DESC NULLS LAST, f.created_at
+          OR private.chave_documento(COALESCE(f.cnpj, f.cnpj_cpf)) = private.chave_documento(e.cnpj_cpf))
+   ORDER BY (f.deleted_at IS NULL) DESC, (f.singu_empresa_id = p_singu_empresa_id) DESC NULLS LAST, f.created_at
    LIMIT 1;
   IF v_id IS NOT NULL THEN
-    UPDATE public.fornecedores SET singu_empresa_id = p_singu_empresa_id
-     WHERE id = v_id AND singu_empresa_id IS NULL;
+    UPDATE public.fornecedores f
+       SET deleted_at = NULL,
+           ativo = CASE WHEN f.deleted_at IS NULL THEN f.ativo ELSE true END,
+           singu_empresa_id = COALESCE(f.singu_empresa_id, p_singu_empresa_id)
+     WHERE f.id = v_id AND (f.deleted_at IS NOT NULL OR f.singu_empresa_id IS NULL);
     RETURN v_id;
   END IF;
 
@@ -869,6 +1021,6 @@ INSERT INTO public.exigencia_fornecedor_registro (tipo, categoria_id, ligado, mo
 SELECT 'isencao', c.id, true, 'Regra inicial: quem recebe já é conhecido (governo, colaborador ou banco)'
   FROM public.categorias c
  WHERE c.tipo = 'despesa'
-   AND private.nome_normalizado(c.nome) IN ('impostos e taxas', 'folha de pagamento', 'tarifas bancarias')
+   AND private.nome_normalizado(c.nome) IN ('impostosetaxas', 'folhadepagamento', 'tarifasbancarias')
    AND NOT EXISTS (SELECT 1 FROM public.exigencia_fornecedor_registro r
                     WHERE r.tipo = 'isencao' AND r.categoria_id = c.id);
