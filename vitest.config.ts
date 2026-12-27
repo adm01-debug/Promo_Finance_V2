@@ -46,7 +46,10 @@ export default defineConfig({
       VITE_SUPABASE_PROJECT_ID: 'test-project-fixture',
     },
     include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}'],
-    exclude: ['node_modules', 'dist', 'e2e'],
+    // src/vendor/promo-tarefas é cópia literal do kit (pino em .promo-tarefas.lock,
+    // conferido por scripts/check-promo-tarefas.mjs): os testes de lá são do repo
+    // de origem e dependem de mocks que só existem nele.
+    exclude: ['node_modules', 'dist', 'e2e', 'src/vendor/**'],
     coverage: {
       provider: 'v8',
       // 'html' gera uma página por arquivo (1100+ arquivos) — lento e pesado
@@ -61,6 +64,8 @@ export default defineConfig({
         '**/index.ts',
         'src/main.tsx',
         'src/vite-env.d.ts',
+        // Cópia do kit: os testes dela não rodam aqui (ver `exclude` acima).
+        'src/vendor/**',
       ],
       // Trava de não-regressão calibrada à cobertura REAL medida em 2026-09-13:
       // 71,76% linhas / 70,58% statements / 63,57% funções / 64,70% branches.
