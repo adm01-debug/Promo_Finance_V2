@@ -33,7 +33,9 @@ describe('AvisoAlertasSemSair', () => {
   it('diz desde quando, quantos e o que fazer', () => {
     render(<AvisoAlertasSemSair />);
     expect(screen.getByText('Os avisos de falha não estão saindo do sistema')).toBeInTheDocument();
-    expect(screen.getByText(/Desde 14\/12\/2026, 1\.311 avisos foram recusados/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Desde 14\/12\/2026, 1\.311 avisos foram recusados/)
+    ).toBeInTheDocument();
   });
 
   it('testa agora, e não deixa clicar duas vezes', async () => {

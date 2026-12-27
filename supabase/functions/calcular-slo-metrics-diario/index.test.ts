@@ -40,9 +40,12 @@ Deno.test('payload do upsert preenche servico e todas as colunas obrigatorias', 
   assertEquals(payload.calculado_em, '2026-11-20T13:00:00.000Z');
 });
 
-Deno.test('coletarMetricas: conta as rotinas do dia e não chama agendador parado de 100%', async () => {
-  const cheio = await coletarMetricas([], { sucesso: 4990, falha: 10 });
-  assertEquals([cheio.cronOk, cheio.cronFail, cheio.uptime], [4990, 10, 99.8]);
-  const parado = await coletarMetricas([], { sucesso: 0, falha: 0 });
-  assertEquals(parado.uptime, 0);
-});
+Deno.test(
+  'coletarMetricas: conta as rotinas do dia e não chama agendador parado de 100%',
+  async () => {
+    const cheio = await coletarMetricas([], { sucesso: 4990, falha: 10 });
+    assertEquals([cheio.cronOk, cheio.cronFail, cheio.uptime], [4990, 10, 99.8]);
+    const parado = await coletarMetricas([], { sucesso: 0, falha: 0 });
+    assertEquals(parado.uptime, 0);
+  }
+);

@@ -299,36 +299,46 @@ const alertaLento = {
 };
 const envEmail = { RESEND_API_KEY: 'chave-recusada', ALERTS_EMAIL_TO: 'ops@empresa.com' };
 
-Deno.test('notify-performance-alert: e-mail recusado, o aviso sai pelo Zapp sem a consulta', async () => {
-  const { deps, entregas, recados } = makeDeps({
-    env: envEmail,
-    readJsonResult: alertaLento,
-    statusEnvio: 401,
-    zapp: 'enviado',
-  });
-  const payload = await (await createHandler(deps)(req())).json();
-  assertEquals(payload.entregue, true);
-  assertEquals(recados.length, 1);
-  assertEquals(recados[0].includes('mean_exec 4000ms'), true);
-  assertEquals(/select|cpf|52998224725/.test(recados[0]), false);
-  assertEquals(entregas[0].entregueEm, '2026-08-31T12:00:00.000Z');
-});
+Deno.test(
+  'notify-performance-alert: e-mail recusado, o aviso sai pelo Zapp sem a consulta',
+  async () => {
+    const { deps, entregas, recados } = makeDeps({
+      env: envEmail,
+      readJsonResult: alertaLento,
+      statusEnvio: 401,
+      zapp: 'enviado',
+    });
+    const payload = await (await createHandler(deps)(req())).json();
+    assertEquals(payload.entregue, true);
+    assertEquals(recados.length, 1);
+    assertEquals(recados[0].includes('mean_exec 4000ms'), true);
+    assertEquals(/select|cpf|52998224725/.test(recados[0]), false);
+    assertEquals(entregas[0].entregueEm, '2026-08-31T12:00:00.000Z');
+  }
+);
 
-Deno.test('notify-performance-alert: e-mail e Zapp fora, fica registrado que ninguém foi avisado', async () => {
-  const { deps, entregas } = makeDeps({
-    env: envEmail,
-    readJsonResult: alertaLento,
-    statusEnvio: 401,
-    zapp: 'desligado',
-  });
-  const payload = await (await createHandler(deps)(req())).json();
-  assertEquals(payload.entregue, false);
-  assertEquals(entregas[0].entregueEm, null);
-  assertEquals(entregas[0].canais.zapp, { ok: false, resultado: 'desligado' });
-});
+Deno.test(
+  'notify-performance-alert: e-mail e Zapp fora, fica registrado que ninguém foi avisado',
+  async () => {
+    const { deps, entregas } = makeDeps({
+      env: envEmail,
+      readJsonResult: alertaLento,
+      statusEnvio: 401,
+      zapp: 'desligado',
+    });
+    const payload = await (await createHandler(deps)(req())).json();
+    assertEquals(payload.entregue, false);
+    assertEquals(entregas[0].entregueEm, null);
+    assertEquals(entregas[0].canais.zapp, { ok: false, resultado: 'desligado' });
+  }
+);
 
 Deno.test('notify-performance-alert: e-mail saiu, o Zapp não é usado', async () => {
-  const { deps, recados } = makeDeps({ env: envEmail, readJsonResult: alertaLento, zapp: 'enviado' });
+  const { deps, recados } = makeDeps({
+    env: envEmail,
+    readJsonResult: alertaLento,
+    zapp: 'enviado',
+  });
   await createHandler(deps)(req());
   assertEquals(recados.length, 0);
 });
