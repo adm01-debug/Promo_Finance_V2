@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ShieldAlert } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useAuth } from '@/hooks/useAuth';
 import {
@@ -34,7 +33,6 @@ function Aviso({ comLink }: { comLink: boolean }) {
   if (!falta) return null;
   return (
     <Alert variant="error">
-      <ShieldAlert className="h-4 w-4" />
       <AlertTitle>Falta quem aprove pagamentos</AlertTitle>
       <AlertDescription>
         {falta}{' '}
