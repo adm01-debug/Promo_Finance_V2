@@ -22,14 +22,13 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { segredosIguais } from '../_shared/auth-guard.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
-import { validateVersionedContract } from '../_shared/versioned-contract.ts';
-import { contratoVenda } from '../_shared/venda/schemas.ts';
+import { VendaAprovadaSchema } from '../_shared/venda-volta/schemas.ts';
 import {
   chaveIdempotencia,
   dataVencimento,
   descricaoDoTitulo,
   valorDoTitulo,
-} from '../_shared/venda/regras.ts';
+} from '../_shared/venda-volta/regras.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -48,15 +47,10 @@ async function hmacHex(secret: string, body: string): Promise<string> {
     .join('');
 }
 
-function responder(
-  req: Request,
-  status: number,
-  body: unknown,
-  extras: Record<string, string> = {}
-): Response {
+function responder(req: Request, status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeadersPara(req), ...extras, 'Content-Type': 'application/json' },
+    headers: { ...corsHeadersPara(req), 'Content-Type': 'application/json' },
   });
 }
 
@@ -110,13 +104,20 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
     );
   }
 
-  // v1 (padrão, descontinuada) e v2; o resto da função só enxerga a v2.
-  const validation = validateVersionedContract(req, parsed, contratoVenda);
-  if (!validation.success) return validation.response;
-  const versao = validation.headers;
+  const validation = VendaAprovadaSchema.safeParse(parsed);
+  if (!validation.success) {
+    // E-165: envelope canonico de validacao (code VALIDATION_ERROR + fields).
+    return createValidationErrorResponse(
+      validation.error,
+      corsHeadersPara(req),
+      'Payload invalido'
+    );
+  }
 
   const { correlation_key, payload } = validation.data;
-  const idPedido = payload.os_id;
+  // Aceita as tres grafias do envelope (`os_id`, `pedido_id` e o `order_id`
+  // que o dispatcher do Champions enfileira).
+  const idPedido: string = payload.os_id ?? payload.pedido_id ?? payload.order_id ?? '';
   const numeroPedido = payload.os_number ?? payload.pedido_numero ?? payload.order_number ?? null;
   const referencia = chaveIdempotencia(idPedido, validation.data.event);
   const admin = deps.supabase();
@@ -132,7 +133,7 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   if (erroConsulta) {
     logger.error('consulta_falhou', { error_message: erroConsulta.message });
     await logger.flush();
-    return responder(req, 500, { ok: false, error: 'query_failed' }, versao);
+    return responder(req, 500, { ok: false, error: 'query_failed' });
   }
   if (existente) {
     // Reenvio legítimo: o pedido mudou de valor ou de vencimento antes do
@@ -149,36 +150,26 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         if (erroUpdate) {
           logger.error('update_falhou', { error_message: erroUpdate.message });
           await logger.flush();
-          return responder(req, 500, { ok: false, error: 'update_failed' }, versao);
+          return responder(req, 500, { ok: false, error: 'update_failed' });
         }
         logger.info('titulo_pendente_atualizado', { status_code: 200 });
         await logger.flush();
-        return responder(
-          req,
-          200,
-          {
-            ok: true,
-            status: 'updated',
-            conta_receber_id: existente.id,
-            correlation_key,
-          },
-          versao
-        );
+        return responder(req, 200, {
+          ok: true,
+          status: 'updated',
+          conta_receber_id: existente.id,
+          correlation_key,
+        });
       }
     }
     logger.info('idempotent_replay', { status_code: 200 });
     await logger.flush();
-    return responder(
-      req,
-      200,
-      {
-        ok: true,
-        status: 'idempotent_replay',
-        conta_receber_id: existente.id,
-        correlation_key,
-      },
-      versao
-    );
+    return responder(req, 200, {
+      ok: true,
+      status: 'idempotent_replay',
+      conta_receber_id: existente.id,
+      correlation_key,
+    });
   }
 
   // Vincula ao cadastro do Finance quando o CNPJ já existe lá. `empresa_id` vem
@@ -227,30 +218,20 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
         .select('id')
         .eq('referencia_externa', referencia)
         .maybeSingle();
-      return responder(
-        req,
-        200,
-        {
-          ok: true,
-          status: 'idempotent_replay',
-          conta_receber_id: concorrente?.id ?? null,
-          correlation_key,
-        },
-        versao
-      );
+      return responder(req, 200, {
+        ok: true,
+        status: 'idempotent_replay',
+        conta_receber_id: concorrente?.id ?? null,
+        correlation_key,
+      });
     }
     logger.error('insert_falhou', { error_message: insertError.message });
     await logger.flush();
-    return responder(
-      req,
-      500,
-      {
-        ok: false,
-        error: 'insert_failed',
-        detail: insertError.message,
-      },
-      versao
-    );
+    return responder(req, 500, {
+      ok: false,
+      error: 'insert_failed',
+      detail: insertError.message,
+    });
   }
 
   // Traço do recebimento (PR #770): qual pedido do Champions virou qual título.
@@ -272,20 +253,15 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   });
   await logger.flush();
 
-  return responder(
-    req,
-    201,
-    {
-      ok: true,
-      status: 'created',
-      conta_receber_id: criada.id,
-      valor,
-      data_vencimento: vencimento,
-      cliente_vinculado: clienteId !== null,
-      correlation_key,
-    },
-    versao
-  );
+  return responder(req, 201, {
+    ok: true,
+    status: 'created',
+    conta_receber_id: criada.id,
+    valor,
+    data_vencimento: vencimento,
+    cliente_vinculado: clienteId !== null,
+    correlation_key,
+  });
 }
 
 /** E-160: handler testável em memória (deps injetáveis). */

@@ -18,9 +18,9 @@ import { segredosIguais } from '../_shared/auth-guard.ts';
 import { type DepsServico, depsServicoPadrao } from '../_shared/handler-deps.ts';
 import { createValidationErrorResponse } from '../_shared/contract-response.ts';
 import { validateVersionedContract } from '../_shared/versioned-contract.ts';
-import { contratoSolicitacao } from '../_shared/credito/schemas.ts';
-import { consultarCnpjInterno } from '../_shared/credito/cnpja.ts';
-import { avaliarAlertas, filtroCnpjCliente, normalizarCnpj } from '../_shared/credito/regras.ts';
+import { contratoSolicitacao } from '../_shared/credito-volta/schemas.ts';
+import { consultarCnpjInterno } from '../_shared/credito-volta/cnpja.ts';
+import { avaliarAlertas, filtroCnpjCliente, normalizarCnpj } from '../_shared/credito-volta/regras.ts';
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -164,11 +164,6 @@ export function createHandler(deps: DepsServico = depsServicoPadrao) {
         vendedor_email: payload.vendedor_email ?? null,
         solicitado_em: payload.solicitado_em ?? new Date().toISOString(),
         alertas: avaliarAlertas(null, valorPedido),
-        cliente_novo: payload.cliente_novo ?? true,
-        modo_fiscal_sugerido: payload.modo_fiscal_sugerido ?? null,
-        margem_multiplo_custo: payload.margem?.multiplo_custo ?? null,
-        margem_abaixo_de_2x: payload.margem?.abaixo_de_2x ?? null,
-        aprovacao_comercial: payload.aprovacao_comercial ?? null,
       })
       .select('id')
       .single();
