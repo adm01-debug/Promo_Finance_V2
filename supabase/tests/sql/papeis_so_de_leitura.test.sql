@@ -63,7 +63,7 @@ SELECT ok(NOT has_table_privilege('authenticated', 'public.asaas_transfers', 'UP
 
 -- No projeto real o usuário logado já tem estas permissões; em banco montado do zero, não.
 DO $$ BEGIN IF NOT has_table_privilege('authenticated', 'storage.objects', 'UPDATE') OR NOT has_schema_privilege('authenticated', 'storage', 'USAGE') THEN
-  GRANT USAGE ON SCHEMA storage TO authenticated; GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO authenticated; END IF; END $$;
+  GRANT USAGE ON SCHEMA storage TO authenticated; GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO authenticated; ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY; END IF; END $$;
 INSERT INTO storage.objects (bucket_id, name) SELECT 'comprovantes-financeiro', e || '/2026/c.pdf' FROM _fx;
 SELECT is(pg_temp.api('fin', 'SELECT 1 FROM storage.objects WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 1', 'comprovante oficial do PIX: a empresa lê');
 SELECT is(pg_temp.api('adm', 'UPDATE storage.objects SET name = name WHERE bucket_id = ''comprovantes-financeiro'''), 'ok 0', 'ninguém troca pela tela');

@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(91);
+SELECT plan(90);
 
 -- adm, fin e ver são só da empresa A. "saiu" trabalhou na B e perdeu o acesso.
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS ver, gen_random_uuid() AS saiu, gen_random_uuid() AS outro,
@@ -105,11 +105,12 @@ SELECT is(pg_temp.api('ver', 'DELETE FROM public.elisao_regras_creditos WHERE nc
 SELECT is(pg_temp.api('ver', 'SELECT 1 FROM public.elisao_regras_creditos WHERE ncm = ''_t'''), 'ok 1', 'mas lê');
 
 -- 4. Funções ------------------------------------------------------------------------------------
-SELECT is(pg_temp.api('ver', format('SELECT 1 WHERE public.get_user_role(%L) IS NULL AND public.user_role_in_empresa(%L, %L) IS NULL', outro, outro, b)), 'ok 1', 'o papel de outra pessoa não é revelado') FROM _fx;
-SELECT is(pg_temp.api('ver', format('SELECT 1 WHERE public.get_user_role(%L) = ''visualizador'' AND public.user_role_in_empresa(%L, %L) = ''visualizador''', ver, ver, a)), 'ok 1', 'o próprio, sim') FROM _fx;
+SELECT is(pg_temp.api('ver', format('SELECT 1 WHERE public.user_role_in_empresa(%L, %L) IS NULL', outro, b)), 'ok 1', 'o papel de outra pessoa não é revelado') FROM _fx;
+SELECT is(pg_temp.api('ver', format('SELECT 1 WHERE public.user_role_in_empresa(%L, %L) = ''visualizador''', ver, a)), 'ok 1', 'o próprio, sim') FROM _fx;
 SELECT is(pg_temp.api('fin', format('UPDATE public.contas_receber SET descricao = ''_t2'', status = ''vencido'' WHERE id = %L', (SELECT cr FROM _m WHERE emp = 'A'))), 'ok 1', 'o título da própria empresa continua mudando');
-SELECT ok(NOT has_function_privilege('authenticated', f, 'EXECUTE') AND NOT has_function_privilege('anon', f, 'EXECUTE'), f || ': só o servidor chama')
-  FROM unnest(ARRAY['public.processar_regua_cobranca(uuid)', 'public.gerar_alertas_pendencias_conciliacao()', 'public.registrar_evento_receber(uuid,text,jsonb)']) f;
+SELECT is((SELECT count(*)::int FROM unnest(ARRAY['public.processar_regua_cobranca(uuid)', 'public.gerar_alertas_pendencias_conciliacao()', 'public.registrar_evento_receber(uuid,text,jsonb)', 'public.get_user_role(uuid)']) f
+            WHERE to_regprocedure(f) IS NOT NULL AND (has_function_privilege('authenticated', to_regprocedure(f), 'EXECUTE') OR has_function_privilege('anon', to_regprocedure(f), 'EXECUTE'))), 0, 'versões antigas: só o servidor chama');
+SELECT ok(NOT has_function_privilege('anon', 'public.user_role_in_empresa(uuid,uuid)', 'EXECUTE'), 'visitante sem login não pergunta papel');
 SELECT is(pg_temp.api('adm', format('SELECT 1 FROM public.budgets WHERE company_id = %L', b)), 'ok 1', 'o alcance do administrador não mudou aqui') FROM _fx;
 
 SELECT * FROM finish();
