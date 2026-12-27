@@ -91,16 +91,16 @@ Deno.test(
   }
 );
 
-Deno.test(
-  'entrar: endereço escrito pelo visitante não vale, e sem endereço ninguém espera',
-  async () => {
-    const r = await entrar({
-      login: ERRADA,
-      cabecalhos: { 'cf-connecting-ip': '', 'x-forwarded-for': '9.9.9.9', 'x-real-ip': '9.9.9.9' },
-    });
-    assertEquals([r.status, r.etapas], [401, []]);
-  }
-);
+Deno.test('entrar: usa o endereço da plataforma, e sem nenhum ninguém espera', async () => {
+  const outros = { 'x-real-ip': '9.9.9.9', 'x-forwarded-for': '8.8.8.8, 7.7.7.7' };
+  const ip = async (cabecalhos: Record<string, string>) =>
+    (await entrar({ login: ERRADA, cabecalhos })).etapas.map((e) => e.split(':')[2])[0];
+  assertEquals(await ip(outros), '200.1.1.1');
+  assertEquals(await ip({ ...outros, 'cf-connecting-ip': '' }), '9.9.9.9');
+  assertEquals(await ip({ ...outros, 'cf-connecting-ip': '', 'x-real-ip': '' }), '8.8.8.8');
+  const sem = await entrar({ login: ERRADA, cabecalhos: { 'cf-connecting-ip': '' } });
+  assertEquals([sem.status, sem.etapas], [401, []]);
+});
 
 Deno.test('entrar: contagem fora do ar não impede o login', async () => {
   const r = await entrar({

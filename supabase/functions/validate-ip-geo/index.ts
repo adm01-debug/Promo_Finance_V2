@@ -23,6 +23,7 @@ import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { ipDoCliente } from '../_shared/ip-cliente.ts';
 
 // max(254): limite prático de RFC 5321 — evita gravar strings arbitrariamente
 // grandes em auth_logs.metadata.email_informado (endpoint pré-login, sem auth).
@@ -31,17 +32,6 @@ interface GeoLookup {
   ip: string;
   country: string | null;
   source: 'ipapi' | 'ipwho' | 'none';
-}
-
-async function resolveClientIp(req: Request): Promise<string | null> {
-  // Prioridade: CF-Connecting-IP > X-Real-IP > primeiro IP em X-Forwarded-For
-  const cf = req.headers.get('cf-connecting-ip');
-  if (cf) return cf.trim();
-  const real = req.headers.get('x-real-ip');
-  if (real) return real.trim();
-  const xff = req.headers.get('x-forwarded-for');
-  if (xff) return xff.split(',')[0]?.trim() || null;
-  return null;
 }
 
 async function lookupGeo(ip: string): Promise<GeoLookup> {
@@ -104,7 +94,7 @@ Deno.serve(
     }
     const email = (body.email ?? '').toString().toLowerCase().trim() || null;
 
-    const ip = await resolveClientIp(req);
+    const ip = ipDoCliente(req);
 
     // E-012: registro do IP da sessão (pós-login). A escrita usa o JWT de quem
     // chamou (não o service_role): a RLS de user_sessions ("Users can update own
