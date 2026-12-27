@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-21T20:54:07.649Z",
+  "gerado": "2026-12-27T18:48:18.773Z",
   "funcoes": [
     {
       "funcao": "aceitar-convite",
@@ -47,13 +47,13 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
         "existe": true,
-        "cobremInvalidJson": "sem-teste",
+        "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
           "auth_test.ts"
         ]
@@ -404,8 +404,8 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
@@ -433,8 +433,8 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
@@ -574,8 +574,8 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
@@ -807,9 +807,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "vendedor_test.ts"
+        ]
       }
     },
     {
@@ -829,14 +831,16 @@
         "quantos": 0
       },
       "contrato": {
-        "usa422": false,
+        "usa422": true,
         "jsonMalformado": true,
-        "versionado": false
+        "versionado": true
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "compat_test.ts"
+        ]
       }
     },
     {
@@ -948,33 +952,6 @@
           "html.test.ts",
           "index.test.ts"
         ]
-      }
-    },
-    {
-      "funcao": "enviar-bitrix24-tributario",
-      "entradas": {
-        "body": true,
-        "queryOuUrl": false,
-        "header": true
-      },
-      "validacao": {
-        "declaraSchema": true,
-        "bodyCoberto": true,
-        "semBodyDetectavel": false
-      },
-      "auth": {
-        "guards": [],
-        "quantos": 0
-      },
-      "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
-        "versionado": false
-      },
-      "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
       }
     },
     {
@@ -1113,11 +1090,9 @@
         "versionado": false
       },
       "testes": {
-        "existe": true,
+        "existe": false,
         "cobremInvalidJson": "sem-teste",
-        "arquivos": [
-          "segredo-cron_test.ts"
-        ]
+        "arquivos": []
       }
     },
     {
@@ -1196,8 +1171,8 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
@@ -1895,33 +1870,6 @@
       }
     },
     {
-      "funcao": "log-sped-bitrix24",
-      "entradas": {
-        "body": true,
-        "queryOuUrl": false,
-        "header": true
-      },
-      "validacao": {
-        "declaraSchema": true,
-        "bodyCoberto": true,
-        "semBodyDetectavel": false
-      },
-      "auth": {
-        "guards": [],
-        "quantos": 0
-      },
-      "contrato": {
-        "usa422": true,
-        "jsonMalformado": true,
-        "versionado": false
-      },
-      "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
-      }
-    },
-    {
       "funcao": "mcp-query",
       "entradas": {
         "body": false,
@@ -2058,12 +2006,13 @@
       "contrato": {
         "usa422": true,
         "jsonMalformado": true,
-        "versionado": false
+        "versionado": true
       },
       "testes": {
         "existe": true,
         "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
+          "compat_test.ts",
           "create-task_test.ts",
           "index.test.ts"
         ]
@@ -2175,7 +2124,7 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
+        "usa422": true,
         "jsonMalformado": true,
         "versionado": false
       },
@@ -2262,13 +2211,13 @@
         "quantos": 1
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {
         "existe": true,
-        "cobremInvalidJson": "sem-teste",
+        "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
           "index_test.ts"
         ]
@@ -2287,8 +2236,10 @@
         "semBodyDetectavel": false
       },
       "auth": {
-        "guards": [],
-        "quantos": 0
+        "guards": [
+          "exigirVinculoEmpresa"
+        ],
+        "quantos": 1
       },
       "contrato": {
         "usa422": false,
@@ -2296,9 +2247,11 @@
         "versionado": false
       },
       "testes": {
-        "existe": false,
-        "cobremInvalidJson": "sem-teste",
-        "arquivos": []
+        "existe": true,
+        "cobremInvalidJson": "sem-evidencia",
+        "arquivos": [
+          "index.test.ts"
+        ]
       }
     },
     {
@@ -2486,12 +2439,13 @@
       "contrato": {
         "usa422": true,
         "jsonMalformado": true,
-        "versionado": false
+        "versionado": true
       },
       "testes": {
         "existe": true,
         "cobremInvalidJson": "sem-evidencia",
         "arquivos": [
+          "compat_test.ts",
           "contrato_champions_test.ts",
           "reenvio_test.ts"
         ]
@@ -2874,8 +2828,8 @@
         "quantos": 0
       },
       "contrato": {
-        "usa422": false,
-        "jsonMalformado": false,
+        "usa422": true,
+        "jsonMalformado": true,
         "versionado": false
       },
       "testes": {

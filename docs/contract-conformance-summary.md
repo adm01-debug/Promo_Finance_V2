@@ -3,14 +3,14 @@
 > Gerado por `node scripts/ci/gerar-matriz-conformidade-contratos.mjs` — não editar à mão.
 > Detalhe completo: `docs/contract-conformance.json`.
 
-**127 funções · 96 consomem body · 96 com validação (100%) · 70 com teste local (55.1%) · 36 tratam `invalid_json` · 3 com cobertura evidenciada de JSON malformado · 28 sem body detectável.**
+**125 funções · 94 consomem body · 94 com validação (100%) · 72 com teste local (57.6%) · 42 tratam `invalid_json` · 3 com cobertura evidenciada de JSON malformado · 28 sem body detectável.**
 
 ## Por função
 
 | Função | Body | Valida | 422 | invalid_json | Cobertura json inv. | Guard(s) | Teste |
 |---|---|---|---|---|---|---|---|
 | `aceitar-convite` | ✅ | ✅ | — | — | — | — | — |
-| `analise-fluxo-ia` | ✅ | ✅ | — | — | — | exigirUsuario | ✅ |
+| `analise-fluxo-ia` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
 | `analise-preditiva` | ✅ | ✅ | — | — | — | exigirUsuario | — |
 | `analyze-document` | ✅ | ✅ | ✅ | ✅ | — | exigirUsuario | — |
 | `api-keys-manage` | ✅ | ✅ | — | — | — | — | ✅ |
@@ -22,13 +22,13 @@
 | `bling-webhook` | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
 | `calcular-health-score-operacional` | ✅ | ✅ | — | — | — | — | — |
 | `calcular-slo-metrics-diario` | — | ✅ | — | — | — | — | ✅ |
-| `calculo-iva` | ✅ | ✅ | — | — | — | exigirUsuario | — |
-| `categorizar-despesa` | ✅ | ✅ | — | — | — | exigirUsuario | — |
+| `calculo-iva` | ✅ | ✅ | ✅ | ✅ | — | exigirUsuario | — |
+| `categorizar-despesa` | ✅ | ✅ | ✅ | ✅ | — | exigirUsuario | — |
 | `ci-security-gate-log` | ✅ | ✅ | — | ✅ | ? | authorizeSharedSecret | ✅ |
 | `cnpja-lookup` | ✅ | ✅ | — | — | — | — | — |
 | `comparar-benchmark-setorial` | ✅ | ✅ | — | — | — | — | — |
 | `compare-schemas` | — | ✅ | — | — | — | — | — |
-| `conciliacao-ia` | ✅ | ✅ | — | — | — | exigirUsuario | — |
+| `conciliacao-ia` | ✅ | ✅ | ✅ | ✅ | — | exigirUsuario | — |
 | `conciliacao-proxy` | ✅ | ✅ | — | ✅ | ✅ | — | ✅ |
 | `consulta-tributaria` | ✅ | ✅ | — | — | — | — | ✅ |
 | `contabilizar-evento` | ✅ | ✅ | — | — | — | — | ✅ |
@@ -36,21 +36,20 @@
 | `convidar-usuario` | ✅ | ✅ | — | — | — | — | ✅ |
 | `copilot-global` | ✅ | ✅ | — | — | — | — | — |
 | `copilot-tributario` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | — |
-| `credito-analise` | ✅ | ✅ | ✅ | ✅ | — | — | — |
-| `credito-solicitacao` | ✅ | ✅ | — | ✅ | — | — | — |
+| `credito-analise` | ✅ | ✅ | ✅ | ✅ | ? | — | ✅ |
+| `credito-solicitacao` | ✅ | ✅ | ✅ | ✅ | ? | — | ✅ |
 | `decidir-regime` | ✅ | ✅ | — | — | — | — | — |
 | `detectar-anomalias-financeiras` | ✅ | ✅ | — | — | — | — | — |
 | `digest-silenciamentos-erro` | ✅ | ✅ | ✅ | — | — | — | — |
 | `enviar-alerta-email` | ✅ | ✅ | ✅ | ✅ | ? | — | ✅ |
-| `enviar-bitrix24-tributario` | ✅ | ✅ | — | — | — | — | — |
 | `enviar-convite-organizacao` | ✅ | ✅ | — | — | — | — | — |
 | `enviar-digest-conformidade` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | — |
 | `enviar-relatorios-tributarios-agendados` | — | ✅ | — | — | — | — | — |
 | `enviar-sms-cobranca` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | ✅ |
-| `eventos-despachante` | — | ✅ | — | — | — | — | ✅ |
+| `eventos-despachante` | — | ✅ | — | — | — | — | — |
 | `eventos-inbox` | — | ✅ | — | — | — | — | — |
 | `executar-analise-preditiva` | — | ✅ | — | — | — | — | ✅ |
-| `executar-fechamento-tributario` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | — |
+| `executar-fechamento-tributario` | ✅ | ✅ | ✅ | ✅ | — | exigirVinculoEmpresa | — |
 | `executar-regua-cobranca` | ✅ | ✅ | — | — | — | — | ✅ |
 | `executar-relatorios` | ✅ | ✅ | — | — | — | — | — |
 | `expert-agent` | ✅ | ✅ | — | — | — | exigirUsuario | — |
@@ -75,7 +74,6 @@
 | `guardar-xml-nfe-autorizada` | ✅ | ✅ | — | — | — | exigirUsuario | ✅ |
 | `health` | — | ✅ | — | — | — | exigirUsuario | ✅ |
 | `insights-relatorio` | ✅ | ✅ | — | — | — | exigirUsuario | — |
-| `log-sped-bitrix24` | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `mcp-query` | — | ✅ | — | — | — | — | ✅ |
 | `mfa-sessoes` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
 | `monitor-health` | — | ✅ | — | — | — | — | ✅ |
@@ -84,11 +82,11 @@
 | `n8n-dispatch` | ✅ | ✅ | ✅ | ✅ | ? | — | ✅ |
 | `nfe-upload-certificado` | ✅ | ✅ | ✅ | ✅ | — | exigirVinculoEmpresa | — |
 | `nfe-vinculo-proxy` | ✅ | ✅ | — | ✅ | ? | — | ✅ |
-| `notify-performance-alert` | ✅ | ✅ | — | ✅ | ? | guardInternal | ✅ |
+| `notify-performance-alert` | ✅ | ✅ | ✅ | ✅ | ? | guardInternal | ✅ |
 | `notify-saved-filter` | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `observabilidade-banco` | ✅ | ✅ | — | — | — | — | ✅ |
-| `open-finance` | ✅ | ✅ | — | — | — | exigirVinculoEmpresa | ✅ |
-| `overlay-rejeicoes-auditoria` | ✅ | ✅ | — | ✅ | — | — | — |
+| `open-finance` | ✅ | ✅ | ✅ | ✅ | ? | exigirVinculoEmpresa | ✅ |
+| `overlay-rejeicoes-auditoria` | ✅ | ✅ | — | ✅ | ? | exigirVinculoEmpresa | ✅ |
 | `portal-cliente` | ✅ | ✅ | — | — | — | — | ✅ |
 | `prever-carga-tributaria` | ✅ | ✅ | — | — | — | — | — |
 | `processar-fila-cobrancas` | — | ✅ | — | — | — | — | — |
@@ -108,7 +106,7 @@
 | `simular-presumido` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
 | `simular-real` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
 | `simular-simples` | ✅ | ✅ | ✅ | ✅ | ? | exigirUsuario | ✅ |
-| `sincronizar-anomalia-bitrix24` | ✅ | ✅ | — | — | — | — | — |
+| `sincronizar-anomalia-bitrix24` | ✅ | ✅ | ✅ | ✅ | — | — | — |
 | `sincronizar-elisao-tarefa` | ✅ | ✅ | — | — | — | — | — |
 | `sincronizar-espelho-fontes` | — | ✅ | — | — | — | — | ✅ |
 | `sso-callback` | — | ✅ | — | — | — | — | ✅ |
