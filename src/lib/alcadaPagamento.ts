@@ -18,7 +18,7 @@ export function exigeAprovacao(
 
 const MOTIVOS: Record<string, string> = {
   alcada_insuficiente:
-    'Este pagamento passa do limite do analista financeiro: aprova a Diretora Financeira ou um sócio. Contam o total da ordem de compra e a soma do dia para o fornecedor.',
+    'Este pagamento passa do limite do analista financeiro: aprova a Diretora Financeira ou um sócio. Contam o total da ordem de compra e o que soma para quem recebe, no dia e em sete dias.',
   ja_assinou: 'Você já assinou este pagamento. Falta a assinatura da outra pessoa.',
   autoaprovacao_nao_permitida: 'Quem lançou ou pediu o pagamento não pode aprová-lo.',
 };

@@ -61,8 +61,8 @@ export function PagamentoApprovalAlert({
         <ShieldAlert className="h-4 w-4" />
         <AlertTitle>A aprovação não cobre mais este pagamento</AlertTitle>
         <AlertDescription>
-          O valor ou a soma do dia para quem recebe mudou depois da assinatura. Peça nova aprovação:
-          acima de R$ 5.000 quem assina é a Diretora Financeira ou um sócio.
+          O valor ou a soma para quem recebe mudou depois da assinatura. Peça nova aprovação: acima
+          de R$ 5.000 quem assina é a Diretora Financeira ou um sócio.
         </AlertDescription>
       </Alert>
     );
@@ -100,7 +100,7 @@ export function PagamentoApprovalAlert({
 
   let motivo = `Pagamentos acima de ${formatCurrency(valorMinimoAprovacao || 0)} requerem aprovação prévia.`;
   if (passouNaSoma) {
-    motivo = `Com as outras contas do dia para quem recebe, são ${formatCurrency(somaDoDia)}: acima de ${formatCurrency(limiteAnalista)} aprova a Diretora Financeira.`;
+    motivo = `Com as outras contas para quem recebe, no dia e em sete dias, são ${formatCurrency(somaDoDia)}: acima de ${formatCurrency(limiteAnalista)} aprova a Diretora Financeira ou um sócio.`;
   } else if (aFornecedor || cadastro) {
     // Sem fornecedor cadastrado: `ok` é devolução ao cliente e `isento`, tributo, salário ou tarifa.
     const quem = aFornecedor || (cadastro !== 'ok' && cadastro !== 'isento') ? ' a fornecedor' : '';

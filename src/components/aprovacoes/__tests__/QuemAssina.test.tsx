@@ -30,6 +30,20 @@ describe('QuemAssina', () => {
     expect(tela({})).toBeEmptyDOMElement();
   });
 
+  it('mostra as contas que somam com esta', () => {
+    const conta = { valor: 4900, vencimento: '2027-01-12', pago: false };
+    tela({
+      valor_na_alcada: 14700,
+      somam: [
+        { ...conta, descricao: 'Nota 1' },
+        { ...conta, descricao: 'Nota 2', pago: true },
+      ],
+    });
+    expect(screen.getByTestId('quem-assina').textContent?.replace(/\u00a0/g, ' ')).toBe(
+      'Para a aprovação contam R$ 14.700,00, com outras contas de quem recebe: Nota 1, R$ 4.900,00, vence em 12/01/2027; Nota 2, R$ 4.900,00, já paga.'
+    );
+  });
+
   it('com a titular fora, diz quem pode assinar e quem já assinou', () => {
     tela({
       titular_ausente: fora,
