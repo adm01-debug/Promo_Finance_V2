@@ -36,10 +36,11 @@ export function CalculadoraWidget() {
     const cenarios = (Array.isArray(data.cenarios)
       ? data.cenarios
       : []) as unknown as CenarioResumo[];
-    const ativo = cenarios.find((c) => c.regime === data.regime_atual) ?? cenarios[0];
+    // Empresa sem regime simulado (não informado, MEI, arbitrado): não emprestar a carga de outro.
+    const ativo = cenarios.find((c) => c.regime === data.regime_atual);
     return {
       regime: data.regime_atual ?? '—',
-      cargaEfetiva: ativo?.cargaEfetiva ?? 0,
+      cargaEfetiva: ativo?.cargaEfetiva,
       economia: data.economia_anual_estimada ?? 0,
     };
   }, [data]);
@@ -60,7 +61,9 @@ export function CalculadoraWidget() {
             </div>
             <div>
               <p className="text-[10px] text-muted-foreground uppercase">Carga efetiva</p>
-              <p className="text-sm font-semibold">{stats.cargaEfetiva.toFixed(2)}%</p>
+              <p className="text-sm font-semibold">
+                {stats.cargaEfetiva === undefined ? '—' : `${stats.cargaEfetiva.toFixed(2)}%`}
+              </p>
             </div>
             <div>
               <p className="text-[10px] text-muted-foreground uppercase">Economia/ano</p>
