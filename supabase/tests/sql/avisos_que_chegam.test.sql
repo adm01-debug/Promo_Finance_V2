@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(32);
+SELECT plan(34);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS adm, gen_random_uuid() AS fin, gen_random_uuid() AS a, gen_random_uuid() AS b, gen_random_uuid() AS ca, gen_random_uuid() AS cb;
 DELETE FROM public.alertas; DELETE FROM public.performance_alerts; DELETE FROM public.integrity_alerts; DELETE FROM public.sefaz_dfe_cursor;
@@ -101,6 +101,9 @@ SELECT is(pg_temp.api('adm', 'SELECT public.testar_aviso_externo()::text'), 'ERR
 SELECT is(pg_temp.api('fin', 'SELECT public.testar_aviso_externo()::text'), 'ERRO Apenas administradores', 'os outros, não');
 UPDATE public.performance_alerts SET notified_at = now(), notified_channels = '{"email": {"ok": true, "status": 200}}' WHERE alert_key LIKE 'teste:%';
 SELECT is(pg_temp.api('adm', 'SELECT public.avisos_externos_situacao() ->> ''saindo'''), 'true', 'o teste que sai encerra o aviso da tela');
+
+SELECT has_column('public', 'relatorios_tributarios_agendados', 'motivo_inativo', 'agendamento desligado guarda o motivo');
+SELECT is((SELECT count(*)::int FROM public.relatorios_tributarios_agendados WHERE empresa_id = '610db558-22b8-45e9-821f-f203cca01c3a' AND ativo), 0, 'nenhum agendamento da empresa de teste ligado');
 
 SELECT * FROM finish();
 ROLLBACK;

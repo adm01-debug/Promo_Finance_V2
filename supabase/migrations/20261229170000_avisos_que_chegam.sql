@@ -327,3 +327,12 @@ END
 $function$;
 REVOKE ALL ON FUNCTION public.testar_aviso_externo() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.testar_aviso_externo() TO authenticated;
+
+-- 6. Agendamentos fiscais da empresa de teste ----------------------------------------------------------
+-- Tentavam sair a cada hora. Ficam desligados, com o motivo; nada é apagado.
+ALTER TABLE public.relatorios_tributarios_agendados ADD COLUMN IF NOT EXISTS motivo_inativo text;
+COMMENT ON COLUMN public.relatorios_tributarios_agendados.motivo_inativo IS 'Por que o agendamento foi desligado.';
+UPDATE public.relatorios_tributarios_agendados
+   SET ativo = false, motivo_inativo = 'Empresa de teste: agendamento de demonstração, desligado em 27/12/2026 por decisão da coordenação.'
+ WHERE id IN ('ac2efd0e-045a-4fa2-a86a-586e38a19378', '33083ac2-c23b-4d87-b5ba-6eaa7e4ed048')
+   AND empresa_id = '610db558-22b8-45e9-821f-f203cca01c3a' AND ativo;
