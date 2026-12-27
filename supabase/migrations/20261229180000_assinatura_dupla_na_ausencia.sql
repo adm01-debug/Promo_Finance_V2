@@ -143,6 +143,99 @@ REVOKE ALL ON FUNCTION private.ausencia_de(uuid, date), private.titular_ausente(
 REVOKE ALL ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION private.substituto_vale(uuid, uuid), private.conta_assinaturas(uuid, boolean) TO authenticated;
 
+-- Avisos, para quem tem estes papéis na alçada.
+CREATE OR REPLACE FUNCTION private.avisa_alcada(p_quem uuid[], p_titulo text, p_mensagem text, p_conta_pagar_id uuid DEFAULT NULL)
+RETURNS void
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
+  SELECT q.id, (SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id), 'alcada', p_titulo, p_mensagem, 'alta',
+         p_conta_pagar_id, CASE WHEN p_conta_pagar_id IS NOT NULL THEN 'conta_pagar' END,
+         CASE WHEN p_conta_pagar_id IS NOT NULL THEN '/aprovacoes' ELSE '/admin/alcada-pagamento' END
+    FROM (SELECT DISTINCT x AS id FROM unnest(p_quem) x WHERE x IS NOT NULL) q
+$function$;
+
+-- Quem aprova sozinho vai estar fora: todos da alçada ficam sabendo.
+CREATE OR REPLACE FUNCTION private.avisa_ausencia(p_user_id uuid, p_inicio date, p_fim date)
+RETURNS void
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT private.avisa_alcada(
+           ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.user_id <> p_user_id),
+           format('%s fora de %s a %s', COALESCE((SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = p_user_id), 'Quem aprova'),
+                  to_char(p_inicio, 'DD/MM'), to_char(p_fim, 'DD/MM/YYYY')),
+           'Nesses dias, dois substitutos também podem liberar juntos os pagamentos acima do limite.')
+   WHERE EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND p.papel = 'diretora_financeira')
+$function$;
+
+CREATE OR REPLACE FUNCTION private.ferias_avisa_alcada()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  IF NEW.situacao = 'marcada' AND NEW.fim >= CURRENT_DATE
+     AND (TG_OP = 'INSERT' OR (NEW.inicio, NEW.fim, NEW.situacao) IS DISTINCT FROM (OLD.inicio, OLD.fim, OLD.situacao)) THEN
+    PERFORM private.avisa_ausencia(COALESCE(u.auth_user_id, u.user_id), NEW.inicio, NEW.fim)
+       FROM public.acesso_usuario u WHERE NEW.colaborador_id IN (u.colaborador_id, u.dp_colaborador_id);
+  END IF;
+  RETURN NEW;
+END
+$function$;
+DROP TRIGGER IF EXISTS trg_ferias_avisa_alcada ON public.tarefa_ferias;
+CREATE TRIGGER trg_ferias_avisa_alcada AFTER INSERT OR UPDATE ON public.tarefa_ferias
+  FOR EACH ROW EXECUTE FUNCTION private.ferias_avisa_alcada();
+
+-- Pedido novo, ou primeira assinatura dada: quem ainda pode assinar é chamado. Liberado pelos dois:
+-- os titulares ficam sabendo.
+CREATE OR REPLACE FUNCTION private.dupla_avisa()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_solicitacao uuid := CASE WHEN TG_TABLE_NAME = 'aprovacao_assinaturas' THEN (to_jsonb(NEW) ->> 'solicitacao_id')::uuid ELSE (to_jsonb(NEW) ->> 'id')::uuid END;
+  v_conta uuid;
+  v_status text;
+  v_texto text;
+  v_assinaram uuid[];
+  v_nomes text;
+BEGIN
+  SELECT s.conta_pagar_id, s.status, format('R$ %s, %s', translate(to_char(c.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(c.fornecedor_nome, c.descricao, 'conta a pagar'))
+    INTO v_conta, v_status, v_texto
+    FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = v_solicitacao;
+  IF NOT FOUND THEN
+    RETURN NEW;
+  END IF;
+  SELECT array_agg(a.user_id), string_agg(COALESCE(p.full_name, p.email), ' e ' ORDER BY a.assinado_em) INTO v_assinaram, v_nomes
+    FROM public.aprovacao_assinaturas a LEFT JOIN public.profiles p ON p.id = a.user_id
+   WHERE a.solicitacao_id = v_solicitacao AND a.como = 'substituto';
+  IF v_status = 'aprovado' AND cardinality(v_assinaram) >= 2 THEN
+    PERFORM private.avisa_alcada(ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel = 'diretora_financeira'),
+                                 'Pagamento liberado por dois substitutos', v_texto || '. Assinaram ' || v_nomes || '.', v_conta);
+  ELSIF v_status = 'pendente' AND cardinality(COALESCE(v_assinaram, '{}')) < 2
+        AND private.valor_para_alcada(v_conta, (SELECT c.valor FROM public.contas_pagar c WHERE c.id = v_conta)) > private.alcada_limite_analista() THEN
+    PERFORM private.avisa_alcada(ARRAY(SELECT x FROM private.substitutos_da_conta(v_conta) x WHERE x <> ALL (COALESCE(v_assinaram, '{}'))),
+                                 'Pagamento espera a sua assinatura', v_texto || COALESCE('. Já assinou: ' || v_nomes, '') || '.', v_conta);
+  END IF;
+  RETURN NEW;
+END
+$function$;
+DROP TRIGGER IF EXISTS trg_dupla_avisa ON public.solicitacoes_aprovacao;
+CREATE TRIGGER trg_dupla_avisa AFTER INSERT OR UPDATE OF status ON public.solicitacoes_aprovacao
+  FOR EACH ROW EXECUTE FUNCTION private.dupla_avisa();
+DROP TRIGGER IF EXISTS trg_dupla_avisa ON public.aprovacao_assinaturas;
+CREATE TRIGGER trg_dupla_avisa AFTER INSERT ON public.aprovacao_assinaturas
+  FOR EACH ROW WHEN (NEW.como = 'substituto') EXECUTE FUNCTION private.dupla_avisa();
+REVOKE ALL ON FUNCTION private.avisa_alcada(uuid[], text, text, uuid), private.avisa_ausencia(uuid, date, date),
+  private.ferias_avisa_alcada(), private.dupla_avisa() FROM PUBLIC, anon, authenticated;
+
 -- 2. A própria pessoa marca e encerra a ausência --------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.marcar_ausencia_alcada(p_inicio date, p_fim date, p_motivo text DEFAULT NULL)
 RETURNS uuid
@@ -168,6 +261,7 @@ BEGIN
   END IF;
   INSERT INTO public.ausencias_alcada (user_id, inicio, fim, motivo)
   VALUES (v_uid, p_inicio, p_fim, NULLIF(btrim(p_motivo), '')) RETURNING id INTO v_id;
+  PERFORM private.avisa_ausencia(v_uid, p_inicio, p_fim);
   RETURN v_id;
 END
 $function$;
@@ -716,6 +810,28 @@ BEGIN
   END IF;
 
   RETURN jsonb_build_object('liberado', true, 'nova', true, 'reserva', to_jsonb(v_reserva));
+END
+$function$;
+
+CREATE OR REPLACE FUNCTION private.assinatura_devolucao_na_alcada()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  v_valor numeric;
+  v_conta uuid;
+BEGIN
+  SELECT d.valor, d.conta_pagar_id INTO v_valor, v_conta
+    FROM public.solicitacoes_aprovacao s
+    JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id
+   WHERE s.id = NEW.solicitacao_id;
+  IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) AND NOT private.substituto_vale(NEW.user_id, v_conta) THEN
+    RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
+      DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.';
+  END IF;
+  RETURN NEW;
 END
 $function$;
 

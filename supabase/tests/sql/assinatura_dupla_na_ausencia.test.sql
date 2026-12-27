@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(58);
+SELECT plan(65);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS compras, gen_random_uuid() AS ana, gen_random_uuid() AS beto, gen_random_uuid() AS rita,
   gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
@@ -100,6 +100,14 @@ SELECT is((SELECT count(*)::int FROM public.aprovacao_assinaturas a JOIN public.
 SELECT is(pg_temp.paga('f1', 'compras'), 'Quem pediu o pagamento não pode pagar', 'quem pediu continua sem pagar');
 SELECT is(pg_temp.paga('f1', 'otto'), 'pago', 'e o pagamento sai');
 
+CREATE FUNCTION pg_temp.avisados(p_titulo text, p_conta text DEFAULT NULL) RETURNS text LANGUAGE sql AS $$
+  SELECT COALESCE(string_agg(DISTINCT p.nome, ', ' ORDER BY p.nome), 'ninguém') FROM public.alertas a JOIN _p p ON p.id = a.user_id
+   WHERE a.titulo LIKE p_titulo AND a.entidade_id IS NOT DISTINCT FROM CASE WHEN p_conta IS NOT NULL THEN pg_temp.id(p_conta) END $$;
+SELECT is(pg_temp.avisados('dora fora de %'), 'ana, beto, rita', 'a ausência é avisada a todos da alçada');
+SELECT is(pg_temp.avisados('Pagamento liberado por dois substitutos', 'f1'), 'dora', 'e a Diretora sabe o que a dupla liberou');
+SELECT is((SELECT mensagem FROM public.alertas WHERE entidade_id = pg_temp.id('f1') AND titulo = 'Pagamento liberado por dois substitutos'), 'R$ 8.000,00, _t f1. Assinaram ana e beto.', 'com valor, para quem e quem assinou');
+SELECT is(pg_temp.avisados('Pagamento espera a sua assinatura', 'f1'), 'beto', 'depois da primeira assinatura, a outra pessoa é chamada');
+
 -- 4. Quem pediu não assina: entra a reserva ------------------------------------------------------------------
 SELECT is(pg_temp.conta('r1', 9000, 'ana'), 'ok ok', 'a substituta lança e pede');
 SELECT is(pg_temp.podem('r1'), 'beto, rita', 'entra a reserva no lugar dela');
@@ -113,6 +121,9 @@ SELECT is(pg_temp.marca('beto', 0, 2), 'marcada', 'um substituto também sai');
 SELECT is(pg_temp.podem('r1'), 'rita', 'pedida por uma e com o outro fora, sobra uma pessoa');
 SELECT is(pg_temp.assina('r2', 'rita') || ' ' || pg_temp.assina('r2', 'beto'), 'pendente 1/2 autoaprovacao_nao_permitida', 'uma pessoa só nunca libera');
 SELECT is(pg_temp.assina('r2', 'ana'), 'aprovado 2/2', 'com a segunda, libera');
+
+SELECT is(pg_temp.avisados('Pagamento espera a sua assinatura', 'r1'), 'beto, rita', 'pedido novo chama só quem pode assinar');
+SELECT is(pg_temp.avisados('Pagamento espera a sua assinatura', 'n1'), 'ninguém', 'com a Diretora em serviço, ninguém é chamado');
 
 -- 5. A volta da Diretora -----------------------------------------------------------------------------------------
 SELECT is(pg_temp.conta('v1', 12000) || ' ' || pg_temp.assina('v1', 'ana'), 'ok ok pendente 1/2', 'uma assinou');
@@ -128,6 +139,7 @@ SELECT is(pg_temp.paga('v1', 'otto') || ' ' || pg_temp.paga('r2', 'otto'), 'pago
 -- 6. Férias que vêm do Departamento Pessoal ---------------------------------------------------------------------------
 INSERT INTO public.acesso_usuario (colaborador_id, auth_user_id, email, ativo) SELECT '00000000-0000-4000-8000-0000000000d0', dora, 'dora@teste.invalid', true FROM _fx;
 INSERT INTO public.tarefa_ferias (dp_ferias_id, colaborador_id, inicio, fim, situacao, ocorrido_em) SELECT '_t', '00000000-0000-4000-8000-0000000000d0', hoje - 3, hoje, 'marcada', now() FROM _fx;
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx WHERE a.titulo LIKE 'dora fora de %' AND a.user_id = ana), 3, 'as férias do DP também são avisadas');
 SELECT is(pg_temp.conta('d1', 7000) || ' ' || pg_temp.podem('d1'), 'ok ok ana, rita', 'de férias até hoje: a dupla vale (o outro substituto segue fora)');
 SELECT is(pg_temp.assina('d1', 'ana') || ' ' || pg_temp.assina('d1', 'rita'), 'pendente 1/2 aprovado 2/2', 'e assina');
 UPDATE public.papeis_alcada_pagamento SET ativo = false WHERE user_id = (SELECT rita FROM _fx);
