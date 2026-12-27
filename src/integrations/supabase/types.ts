@@ -6398,9 +6398,7 @@ export type Database = {
           cnae_principal: string | null
           cnpj: string | null
           credito_icms: number | null
-          codigo_fpas: string | null
           cor_hex: string | null
-          credito_icms: number | null
           created_at: string
           email: string | null
           endereco: string | null
