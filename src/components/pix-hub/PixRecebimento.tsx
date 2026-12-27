@@ -8,13 +8,13 @@ import { formatCurrency, formatDate } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { QrCode, Copy, RefreshCw, Clock, CheckCircle2 } from 'lucide-react';
 import { useAsaas } from '@/hooks/useAsaas';
-import { useEmpresas } from '@/hooks/useFinancialData';
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { PixQrCodeDialog } from '@/components/asaas/PixQrCodeDialog';
 import { toast } from 'sonner';
 
 export function PixRecebimento() {
-  const { data: empresas = [] } = useEmpresas();
-  const empresaId = empresas?.[0]?.id;
+  const { empresa } = useEmpresaEmUso();
+  const empresaId = empresa?.id;
   const { payments, loadingPayments } = useAsaas(empresaId);
 
   const [qrDialog, setQrDialog] = useState<{

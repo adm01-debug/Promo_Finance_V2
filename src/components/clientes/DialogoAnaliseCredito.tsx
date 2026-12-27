@@ -1,3 +1,4 @@
+import { useAuth } from '@/hooks/useAuth';
 import { useState } from 'react';
 import { Unlink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -105,6 +106,12 @@ export function DialogoAnalise({
   const [modoFiscal, setModoFiscal] = useState<ModoFiscal | ''>('');
   const [alinhado, setAlinhado] = useState(false);
   const [motivoRecusa, setMotivoRecusa] = useState<MotivoRecusa | ''>('');
+  const { user } = useAuth();
+  const vendedor = analise.vendedor_email?.trim().toLowerCase() ?? '';
+  const decide = modo !== 'dados';
+  const vendeu = decide && !!vendedor && vendedor === user?.email?.trim().toLowerCase();
+  const semVendedor = decide && !vendedor;
+  const [naoVendi, setNaoVendi] = useState(false);
   const [cnpj, setCnpj] = useState<string>(analise.cnpj ?? '');
   const [escavador, setEscavador] = useState<string>(analise.dados_escavador?.resumo ?? '');
   const [consulta, setConsulta] = useState<string>(analise.dados_consulta_financeira?.resumo ?? '');
@@ -143,7 +150,12 @@ export function DialogoAnalise({
     }
     if (modo === 'modo_fiscal') {
       if (modoFiscal) {
-        onAlterarModoFiscal({ analiseId: analise.id, modoFiscal, motivo: parecer.trim() });
+        onAlterarModoFiscal({
+          analiseId: analise.id,
+          modoFiscal,
+          motivo: parecer.trim(),
+          declaroNaoSerVendedor: semVendedor && naoVendi,
+        });
       }
       return;
     }
@@ -159,6 +171,7 @@ export function DialogoAnalise({
       modoFiscal: modoFiscal || null,
       modoFiscalAlinhado: alinhado,
       motivoRecusa: motivoRecusa || null,
+      declaroNaoSerVendedor: semVendedor && naoVendi,
     });
   };
 
@@ -323,13 +336,31 @@ export function DialogoAnalise({
           </div>
         )}
 
+        {vendeu && (
+          <p role="alert" className="text-sm text-destructive">
+            Você vendeu este pedido: outra pessoa do Financeiro precisa decidir.
+          </p>
+        )}
+        {semVendedor && (
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="credito-nao-vendi"
+              checked={naoVendi}
+              onChange={(e) => setNaoVendi(e.target.checked)}
+            />
+            <Label htmlFor="credito-nao-vendi">
+              O pedido chegou sem o vendedor: confirmo que não fui eu que vendi
+            </Label>
+          </div>
+        )}
+
         <DialogFooter>
           <Button variant="outline" onClick={onFechar} disabled={ocupado}>
             Cancelar
           </Button>
           <Button
             onClick={confirmar}
-            disabled={ocupado || incompleto}
+            disabled={ocupado || incompleto || vendeu || (semVendedor && !naoVendi)}
             variant={modo === 'reprovar' ? 'destructive' : 'default'}
           >
             {ocupado ? 'Enviando…' : titulo}

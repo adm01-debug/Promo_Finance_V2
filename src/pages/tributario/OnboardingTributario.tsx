@@ -33,7 +33,7 @@ import {
   StepIndicator,
   type Step,
 } from './OnboardingTributario.parts';
-import { passoComApoio, regimeLabel } from './OnboardingTributario.helpers';
+import { passoComApoio, regimeLabel, regimeParaCadastro } from './OnboardingTributario.helpers';
 
 /**
  * N-137: o rascunho era uma chave única por navegador, sem usuário. Em máquina
@@ -92,13 +92,20 @@ export default function OnboardingTributario() {
   const passo = passoComApoio(step, !!cnpjData, !!empresaSelecionadaId);
 
   const lookup = useCnpjaLookup();
-  const empresasQuery = useAllEmpresas();
+  // Com as inativas: CNPJ de empresa desativada também não pode ser recriado.
+  const empresasQuery = useAllEmpresas({ includeInactive: true });
   const { data: empresas = [] } = empresasQuery;
+  const empresasAtivas = (empresas || []).filter((e) => e.ativo !== false);
   const criarEmpresa = useCriarEmpresa();
 
-  const empresaExistente = (empresas || []).find(
-    (e) => (e.cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '') === (cnpjData?.cnpj || '')
-  );
+  const buscarPorCnpj = (cnpj: string) => {
+    const mesmas = (empresas || []).filter(
+      (e) => (e.cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '') === cnpj
+    );
+    return mesmas.find((e) => e.ativo !== false) ?? mesmas[0];
+  };
+  const empresaExistente = buscarPorCnpj(cnpjData?.cnpj || '');
+  const empresaDesativada = empresaExistente?.ativo === false;
 
   /** CNAE retornado pelo CNPJá validado contra o catálogo fiscal interno. */
   const resolucaoCnae = useResolucaoCnae(cnpjData?.cnaePrincipal?.codigo ?? null);
@@ -121,16 +128,24 @@ export default function OnboardingTributario() {
     }
   }, [chaveRascunho, passo, cnpjInput, empresaSelecionadaId, cnpjData]);
 
-  const handleBuscar = async () => {
-    const result = await lookup.mutateAsync(cnpjInput);
+  /** `manterSelecao` só na retomada do rascunho: é a mesma empresa de antes. */
+  const handleBuscar = async (manterSelecao = false) => {
+    // Resultado e empresa da busca anterior não valem para a nova.
+    setCnpjData(null);
+    setCached(null);
+    if (!manterSelecao) setEmpresaSelecionadaId('');
+    let result;
+    try {
+      result = await lookup.mutateAsync(cnpjInput);
+    } catch {
+      return; // useCnpjaLookup já avisa o erro
+    }
     const data = result?.data;
     setCnpjData(data);
     setCached(result?.cached ? { at: result.cachedAt } : null);
     if (data) {
-      const existente = (empresas || []).find(
-        (e) => (e.cnpj || '').toUpperCase().replace(/[^0-9A-Z]/g, '') === data.cnpj
-      );
-      if (existente) setEmpresaSelecionadaId(existente.id);
+      const existente = buscarPorCnpj(data.cnpj);
+      if (existente && existente.ativo !== false) setEmpresaSelecionadaId(existente.id);
     }
   };
 
@@ -143,9 +158,7 @@ export default function OnboardingTributario() {
       !draft.cnpjData &&
       cnpjInput.toUpperCase().replace(/[^0-9A-Z]/g, '').length === 14
     ) {
-      handleBuscar().catch(() => {
-        /* useCnpjaLookup já avisa o erro; o usuário segue no passo 1 */
-      });
+      void handleBuscar(true);
     }
     // Só na montagem: retomada do rascunho.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -171,6 +184,7 @@ export default function OnboardingTributario() {
         cidade: cnpjData.endereco?.cidade || null,
         estado: cnpjData.endereco?.uf || null,
         cep: cnpjData.endereco?.cep || null,
+        regime_tributario: regimeParaCadastro(cnpjData.regimeAtual),
         ativo: true,
       });
       setEmpresaSelecionadaId(nova.id);
@@ -197,7 +211,7 @@ export default function OnboardingTributario() {
     } catch {
       /* ignore */
     }
-    navigate('/tributario/recomendacao');
+    navigate(`/tributario/recomendacao?empresa=${empresaSelecionadaId}`);
   };
 
   return (
@@ -250,7 +264,7 @@ export default function OnboardingTributario() {
                       className="font-mono flex-1 min-w-[200px]"
                     />
                     <Button
-                      onClick={handleBuscar}
+                      onClick={() => void handleBuscar()}
                       disabled={
                         lookup.isPending ||
                         cnpjInput.toUpperCase().replace(/[^0-9A-Z]/g, '').length !== 14
@@ -335,7 +349,7 @@ export default function OnboardingTributario() {
                       />
                     </SelectTrigger>
                     <SelectContent>
-                      {(empresas || []).map((e) => (
+                      {empresasAtivas.map((e) => (
                         <SelectItem key={e.id} value={e.id}>
                           {e.razao_social} {e.cnpj ? `— ${e.cnpj}` : ''}
                         </SelectItem>
@@ -362,7 +376,12 @@ export default function OnboardingTributario() {
                   <Button
                     variant="outline"
                     onClick={handleCriarEmpresa}
-                    disabled={criarEmpresa.isPending || !!empresaExistente}
+                    disabled={
+                      criarEmpresa.isPending ||
+                      empresasQuery.isLoading ||
+                      empresasQuery.isError ||
+                      !!empresaExistente
+                    }
                   >
                     {criarEmpresa.isPending ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -371,6 +390,12 @@ export default function OnboardingTributario() {
                     )}
                     {empresaExistente ? 'Empresa já cadastrada' : 'Criar empresa'}
                   </Button>
+                  {empresaDesativada && (
+                    <p className="text-xs text-warning">
+                      Este CNPJ pertence a uma empresa desativada. Reative-a em Empresas antes de
+                      continuar.
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex justify-between pt-2">
@@ -390,6 +415,7 @@ export default function OnboardingTributario() {
         {passo === 3 && (
           <StepImportarHistorico
             key="step-3"
+            empresaId={empresaSelecionadaId}
             onVoltar={() => setStep(2)}
             onAvancar={() => setStep(4)}
             onPular={() => setStep(4)}
