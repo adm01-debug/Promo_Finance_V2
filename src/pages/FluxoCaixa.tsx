@@ -14,6 +14,7 @@ import { FluxoCaixaHeader } from '@/components/fluxo-caixa/FluxoCaixaHeader';
 import { FluxoCaixaKPIs } from '@/components/fluxo-caixa/FluxoCaixaKPIs';
 import { FluxoCaixaBarChart } from '@/components/fluxo-caixa/FluxoCaixaBarChart';
 import { ProjecaoDiariaGrid } from '@/components/fluxo-caixa/ProjecaoDiariaGrid';
+import { RealizadoDiario } from '@/components/fluxo-caixa/RealizadoDiario';
 import { useFluxoCaixaPage } from '@/hooks/useFluxoCaixaPage';
 import { QueryErrorState } from '@/components/ui/query-boundary';
 
@@ -158,6 +159,10 @@ export default function FluxoCaixa() {
         cenarioAtivo={cenarioAtivo}
         isLoading={isLoading}
       />
+
+      <motion.div variants={itemVariants}>
+        <RealizadoDiario />
+      </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
         <motion.div variants={itemVariants} className="lg:col-span-1">

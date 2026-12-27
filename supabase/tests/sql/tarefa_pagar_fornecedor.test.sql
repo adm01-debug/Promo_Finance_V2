@@ -95,7 +95,7 @@ CREATE FUNCTION pg_temp.evento_supply(
   p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_parcelas jsonb
 ) RETURNS jsonb LANGUAGE sql AS $fn$
   SELECT jsonb_build_object(
-    'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'),
+    'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
     'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(),
                                      'cnpj', p_cnpj_forn, 'razao_social', p_razao),
     'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', (SELECT cnpj_emp FROM _fx),
@@ -186,7 +186,7 @@ SELECT is((SELECT count(*)::int FROM public.tarefas t, _fx WHERE t.tipo = 'pagar
 -- 3. Triagem aprovada libera o saldo: o cartão sai de "Futuras" sozinho
 -- ---------------------------------------------------------------------------
 SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada',
-  jsonb_build_object('compra', jsonb_build_object('id', oc1)), 'estoki'), 'triagem.aprovada recebida') FROM _fx;
+  jsonb_build_object('compra', jsonb_build_object('id', oc1), 'liberacao', 'total', 'quantidade_aprovada', 100), 'estoki'), 'triagem.aprovada recebida') FROM _fx;
 SELECT is((SELECT pg_temp.coluna(pg_temp.tarefa(oc1, 2)) FROM _fx),
   'Pedidos de pagamento', 'parcela liberada: cartão movido para "Pedidos de pagamento"');
 SELECT is((SELECT (pg_temp.tarefa(oc1, 2)).status FROM _fx), 'backlog', 'segue aberta, esperando o pagamento');

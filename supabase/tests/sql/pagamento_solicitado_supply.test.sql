@@ -57,7 +57,7 @@ CREATE FUNCTION pg_temp.evento_supply(
   p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'
 ) RETURNS jsonb LANGUAGE sql AS $fn$
   SELECT jsonb_build_object(
-    'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'),
+    'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
     'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(),
                                      'cnpj', p_cnpj_forn, 'razao_social', p_razao),
     'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_emp,
@@ -156,7 +156,7 @@ SELECT lives_ok(
          (SELECT oc1 FROM _fx)),
   'a entrada (liberada) pode ser paga');
 
-SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', jsonb_build_object('compra', jsonb_build_object('id', oc1)), 'estoki'),
+SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', jsonb_build_object('compra', jsonb_build_object('id', oc1), 'liberacao', 'total', 'quantidade_aprovada', 100), 'estoki'),
   'triagem.aprovada recebida') FROM _fx;
 SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc1 AND p.parcela = 2),
   'liberada', 'triagem.aprovada libera o saldo (DD-48)');
@@ -211,7 +211,7 @@ SELECT matches((SELECT erro FROM public.evento_inbox_erros, _fx WHERE evento_id 
 
 -- Corrigido o cadastro, reprocessa; o recebimento conferido que chegou ANTES
 -- já libera a parcela do liso na criação.
-SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3)), 'promo_supply'),
+SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3), 'com_divergencia', false, 'quantidade_recebida', 100), 'promo_supply'),
   'recebimento.conferido chega antes da conta existir') FROM _fx;
 INSERT INTO auth.users (id, email)
 SELECT dono2, dono2::text || '@teste.invalid' FROM _fx ON CONFLICT (id) DO NOTHING;

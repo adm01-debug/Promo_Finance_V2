@@ -104,6 +104,8 @@ export const CreditoAnaliseSchema = z.discriminatedUnion('action', [
       modo_fiscal: modoFiscal.optional().nullable(),
       modo_fiscal_alinhado: z.boolean().optional(),
       motivo_recusa: z.enum(['credito', 'margem', 'outro']).optional().nullable(),
+      // Só quando o pedido vem sem vendedor: ver `conflitoComVendedor`.
+      declaro_nao_ser_vendedor: z.boolean().optional(),
     })
     .strict(),
   z
@@ -112,6 +114,7 @@ export const CreditoAnaliseSchema = z.discriminatedUnion('action', [
       analise_id: uuid,
       modo_fiscal: modoFiscal,
       motivo: z.string().trim().min(1).max(2000),
+      declaro_nao_ser_vendedor: z.boolean().optional(),
     })
     .strict(),
   z

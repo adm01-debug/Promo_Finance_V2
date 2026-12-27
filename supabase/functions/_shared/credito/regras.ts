@@ -233,3 +233,28 @@ export function valorDoSinal(
   const centavos = Math.round(valorPedido * 100);
   return Math.round((centavos * Math.round(percentual * 100)) / 10_000) / 100;
 }
+
+/**
+ * Quem vendeu não decide o crédito do próprio pedido. O Champions identifica o vendedor
+ * pelo e-mail; quando ele não vem, ou quem decide não tem e-mail para comparar, a pessoa
+ * precisa declarar que não vendeu.
+ */
+export function conflitoComVendedor(params: {
+  emailVendedor: string | null | undefined;
+  emailsDeQuemDecide: Array<string | null | undefined>;
+  declarouNaoVender?: boolean;
+}): 'vendedor_nao_decide' | 'vendedor_nao_identificado' | null {
+  const normalizar = (email: string | null | undefined) => (email ?? '').trim().toLowerCase();
+  const vendedor = normalizar(params.emailVendedor);
+  const decisor = params.emailsDeQuemDecide.map(normalizar).filter(Boolean);
+  if (vendedor && decisor.includes(vendedor)) return 'vendedor_nao_decide';
+  if (vendedor && decisor.length > 0) return null;
+  return params.declarouNaoVender ? null : 'vendedor_nao_identificado';
+}
+
+/** Deixa no texto da decisão que a pessoa declarou não ter vendido. */
+export function comDeclaracao(texto: string | null, declarou: boolean): string | null {
+  if (!declarou) return texto;
+  const nota = '[Vendedor não identificado: quem decidiu declarou que não vendeu este pedido]';
+  return texto?.trim() ? `${texto.trim()}\n${nota}` : nota;
+}
