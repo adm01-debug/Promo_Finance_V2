@@ -17,7 +17,7 @@ import { exigirChamadaInterna, clientDeServico } from '../_shared/auth-guard.ts'
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
-import { enviarRecadoZapp } from '../_shared/zapp-notify.ts';
+import { avisarNoZapp } from '../_shared/zapp-aviso.ts';
 
 const log = createLogger('monitor-health');
 
@@ -185,9 +185,12 @@ async function notificarAlerta(titulo: string, mensagem: string): Promise<Record
     (c) => typeof c === 'object' && c !== null && (c as { ok?: boolean }).ok === true
   );
   if (!confirmou) {
-    // O texto do erro do banco pode ter dado de pessoa: no Zapp ele não vai.
-    const semErro = mensagem.replace(/\n?Erro: [\s\S]*$/, '\nO erro está no painel do Finance.');
-    const resultado = await enviarRecadoZapp({ texto: `${titulo}\n\n${semErro}` });
+    // Só o nome do problema: a mensagem leva o erro do banco, que pode ter dado de pessoa.
+    const resultado = await avisarNoZapp({
+      titulo: `Finance: ${titulo.replace('[MONITOR] ', '')}`,
+      texto: 'Veja em Administração, Telemetria, no Finance. O e-mail de aviso não saiu.',
+      problema: `monitor:${titulo}`,
+    });
     canais.zapp = { ok: resultado === 'enviado', resultado };
   }
 

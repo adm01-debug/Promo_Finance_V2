@@ -62,8 +62,8 @@ function makeDeps(
       },
       nowIso: () => '2026-08-31T12:00:00.000Z',
       ...(options.zapp && {
-        enviarZapp: (texto: string) => {
-          recados.push(texto);
+        enviarZapp: (aviso: { titulo: string; texto: string; problema: string }) => {
+          recados.push(`${aviso.titulo}\n${aviso.texto}\n${aviso.problema}`);
           return Promise.resolve(options.zapp!);
         },
       }),

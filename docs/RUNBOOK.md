@@ -106,6 +106,7 @@ Secrets em produção **não** vivem em arquivos `.env` — ficam no vault do Lo
 | `ASAAS_WEBHOOK_TOKEN` | HMAC do webhook Asaas | 90 dias ou incidente | Gerar UUID v4 → configurar no painel Asaas → `update_secret` no mesmo turno |
 | `BLING_WEBHOOK_SECRET` | HMAC do webhook Bling | 90 dias ou incidente | Idem Asaas, no painel Bling |
 | `BITRIX24_WEBHOOK_TOKEN` | HMAC do webhook Bitrix24 | 90 dias ou incidente | Idem, no painel Bitrix24 |
+| `ZAPP_AVISO_SEGREDO` | HMAC do aviso de falha no chat interno do Zapp | 180 dias ou incidente | Gerar valor novo → gravar aqui e em `AVISO_SISTEMA_SEGREDO_FINANCE` no Zapp no mesmo turno → usar "Testar agora" na tela inicial do administrador |
 | `ZAPP_MENSAGENS_SECRET` | Autentica o recado da máquina (`x-cron-secret`) na porta única de mensagens do Zapp Web V2 | 180 dias ou incidente | Gerar novo valor no Zapp (`EXTERNAL_SEND_SECRET`) → `update_secret` aqui e lá no mesmo turno → confirmar um recado de teste → revogar o antigo |
 
 **Procedimento padrão de rotação**:
