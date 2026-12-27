@@ -4901,6 +4901,7 @@ export type Database = {
           categoria_nome: string | null
           centro_custo_id: string | null
           centro_resultado: string | null
+          codigo_barras: string | null
           conta_bancaria_id: string | null
           created_at: string | null
           data_emissao: string | null
@@ -4949,6 +4950,7 @@ export type Database = {
           categoria_nome?: string | null
           centro_custo_id?: string | null
           centro_resultado?: string | null
+          codigo_barras?: string | null
           conta_bancaria_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
@@ -4990,6 +4992,7 @@ export type Database = {
           categoria_nome?: string | null
           centro_custo_id?: string | null
           centro_resultado?: string | null
+          codigo_barras?: string | null
           conta_bancaria_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
@@ -5586,6 +5589,7 @@ export type Database = {
           status: string | null
           tipo_credito: string | null
           tipo_tributo: string
+          updated_at: string
           valor_base: number | null
           valor_credito: number | null
           valor_utilizado: number | null
@@ -5615,6 +5619,7 @@ export type Database = {
           status?: string | null
           tipo_credito?: string | null
           tipo_tributo: string
+          updated_at?: string
           valor_base?: number | null
           valor_credito?: number | null
           valor_utilizado?: number | null
@@ -5643,6 +5648,7 @@ export type Database = {
           status?: string | null
           tipo_credito?: string | null
           tipo_tributo?: string
+          updated_at?: string
           valor_base?: number | null
           valor_credito?: number | null
           valor_utilizado?: number | null
@@ -11122,6 +11128,7 @@ export type Database = {
           mes: number
           tipo: string
           titulo: string
+          updated_at: string
           user_id: string | null
           valor_meta: number
         }
@@ -11135,6 +11142,7 @@ export type Database = {
           mes: number
           tipo: string
           titulo: string
+          updated_at?: string
           user_id?: string | null
           valor_meta: number
         }
@@ -11147,6 +11155,7 @@ export type Database = {
           mes?: number
           tipo?: string
           titulo?: string
+          updated_at?: string
           user_id?: string | null
           valor_meta?: number
         }
@@ -11854,6 +11863,7 @@ export type Database = {
           numero: string | null
           serie: string | null
           status: string | null
+          updated_at: string
           v_bc_ibscbs: number | null
           v_cbs: number | null
           v_ibs: number | null
@@ -11880,6 +11890,7 @@ export type Database = {
           numero?: string | null
           serie?: string | null
           status?: string | null
+          updated_at?: string
           v_bc_ibscbs?: number | null
           v_cbs?: number | null
           v_ibs?: number | null
@@ -11905,6 +11916,7 @@ export type Database = {
           numero?: string | null
           serie?: string | null
           status?: string | null
+          updated_at?: string
           v_bc_ibscbs?: number | null
           v_cbs?: number | null
           v_ibs?: number | null

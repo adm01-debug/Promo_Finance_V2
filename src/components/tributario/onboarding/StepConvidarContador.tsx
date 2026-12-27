@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Loader2, Mail, SkipForward, UserPlus, CheckCircle2 } from 'lucide-react';
+import { Loader2, Mail, SkipForward, UserPlus, CheckCircle2, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
+import { normalizeEdgeError } from '@/lib/edge-function-error';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { useQueryClient } from '@tanstack/react-query';
@@ -26,7 +27,8 @@ export function StepConvidarContador({ empresaId, onConcluir, onPular }: Props) 
   const [email, setEmail] = useState('');
   const [nome, setNome] = useState('');
   const [enviando, setEnviando] = useState(false);
-  const [enviado, setEnviado] = useState(false);
+  const [convite, setConvite] = useState<{ emailEnviado: boolean; link: string } | null>(null);
+  const enviado = convite !== null;
   const queryClient = useQueryClient();
 
   const handleEnviar = async () => {
@@ -45,17 +47,25 @@ export function StepConvidarContador({ empresaId, onConcluir, onPular }: Props) 
           origin: window.location.origin,
         },
       });
-      if (error) throw error;
+      if (error) throw await normalizeEdgeError('convidar-contador', error);
       if (!data?.success) throw new Error(data?.error || 'Falha ao convidar');
-      setEnviado(true);
+      setConvite({ emailEnviado: !!data.email_sent, link: data.link ?? '' });
       void queryClient.invalidateQueries({ queryKey: [CONVITES_CONTADOR_KEY] });
-      toast.success(
-        data.email_sent ? 'Convite enviado por e-mail' : 'Convite criado (e-mail não enviado)'
-      );
+      if (data.email_sent) toast.success('Convite enviado por e-mail');
+      else toast.warning('Convite criado, mas o e-mail não foi enviado');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Erro ao enviar convite');
     } finally {
       setEnviando(false);
+    }
+  };
+
+  const copiarLink = async () => {
+    try {
+      await navigator.clipboard.writeText(convite?.link ?? '');
+      toast.success('Link copiado');
+    } catch {
+      toast.error('Não foi possível copiar. Selecione o link e copie manualmente.');
     }
   };
 
@@ -68,9 +78,9 @@ export function StepConvidarContador({ empresaId, onConcluir, onPular }: Props) 
             4. Convidar contador (opcional)
           </CardTitle>
           <CardDescription>
-            Envie um link de acesso somente leitura para o seu contador acompanhar a empresa.
-            Validade de 7 dias. O contador usa o mesmo link durante esse prazo; revogue para cortar
-            o acesso antes.
+            Envie um link de acesso somente leitura para o seu contador consultar os dados
+            cadastrais da empresa. Validade de 7 dias. O contador usa o mesmo link durante esse
+            prazo; revogue para cortar o acesso antes.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -98,15 +108,34 @@ export function StepConvidarContador({ empresaId, onConcluir, onPular }: Props) 
             </div>
           </div>
 
-          {enviado && (
+          {convite?.emailEnviado && (
             <div className="rounded-md border border-success/30 bg-success/10 p-3 text-sm flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-success mt-0.5" />
               <div>
                 <p className="font-medium text-success">Convite enviado</p>
                 <p className="text-muted-foreground text-xs">
-                  O contador receberá o link em {email}. Você pode revogar o acesso depois em
-                  Configurações.
+                  O contador receberá o link em {email}. Para revogar depois, volte a este passo do
+                  onboarding, na lista “Convites enviados”.
                 </p>
+              </div>
+            </div>
+          )}
+
+          {convite && !convite.emailEnviado && (
+            <div
+              role="alert"
+              className="rounded-md border border-warning/30 bg-warning/10 p-3 text-sm space-y-2"
+            >
+              <p className="font-medium text-warning">E-mail não enviado</p>
+              <p className="text-muted-foreground text-xs">
+                O convite foi criado, mas {email} não recebeu nada. Copie o link abaixo e envie ao
+                contador.
+              </p>
+              <div className="flex gap-2">
+                <Input readOnly value={convite.link} aria-label="Link do convite" />
+                <Button variant="outline" onClick={() => void copiarLink()}>
+                  <Copy className="h-4 w-4" /> Copiar link
+                </Button>
               </div>
             </div>
           )}

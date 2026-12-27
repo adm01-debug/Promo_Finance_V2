@@ -88,3 +88,10 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 | `recebimento_com_divergencia` | o último recebimento tem divergência |
 | `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total` |
 | `compra_incompleta` | as peças ainda não cobrem a compra |
+| `encerramento_com_outra_quantidade` | o encerramento chegou antes do pedido de pagamento e fala de outra quantidade; o valor não muda até o Supply mandar o encerramento certo |
+| `quantidade_mudou_no_supply` | o Supply reenviou o pedido com outra quantidade; não segura o pagamento, só avisa |
+
+## A quantidade muda no Supply depois do pedido
+
+Valor e parcelas seguem o pedido que as criou, e a quantidade também. O reenvio não muda nenhum dos três: as parcelas ganham o aviso `quantidade_mudou_no_supply` e o saldo continua retido até chegar a quantidade original. Quem compra resolve de um destes jeitos: encerra a compra com a quantidade aceita (`compra.encerrada`) ou cancela e refaz o pedido de pagamento.
+

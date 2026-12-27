@@ -60,6 +60,7 @@ COMMENT ON TABLE public.compras_encerradas IS
   'Compra encerrada pelo Supply com menos peças: o que se paga, a diferença e o que já saiu a mais. Só o servidor grava.';
 COMMENT ON COLUMN public.compras_encerradas.valor_a_recuperar IS
   'Já pago ou abatido além das peças aceitas: a cobrar do fornecedor.';
+CREATE INDEX IF NOT EXISTS compras_encerradas_empresa ON public.compras_encerradas (empresa_id);
 ALTER TABLE public.compras_encerradas ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.compras_encerradas FROM PUBLIC, anon, authenticated, service_role;
 GRANT SELECT ON public.compras_encerradas TO authenticated, service_role;
@@ -68,6 +69,27 @@ CREATE POLICY compras_encerradas_ler ON public.compras_encerradas
   FOR SELECT TO authenticated
   USING (public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])
          AND public.empresa_acessivel(empresa_id));
+
+-- Quantas peças a compra tem. Nulo = o Supply não informou.
+CREATE OR REPLACE FUNCTION private.quantidade_da_compra(p_oc uuid, p_compra jsonb DEFAULT NULL)
+RETURNS numeric
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT COALESCE((
+    -- Vale o pedido que criou as parcelas: o valor a pagar é o dele.
+    SELECT NULLIF(private.numero_ou_zero(i.dados #>> '{compra,quantidade_total}'), 0)
+      FROM public.pagamento_solicitado_parcelas p JOIN public.evento_inbox i ON i.evento_id = p.evento_id
+     WHERE p.supply_pedido_compra_id = p_oc ORDER BY p.parcela LIMIT 1),
+    private.numero_ou_zero(COALESCE(p_compra ->> 'quantidade_total', (
+    SELECT i.dados #>> '{compra,quantidade_total}' FROM public.evento_inbox i
+     WHERE i.tipo = 'pagamento.solicitado' AND private.oc_do_evento(i.ids, i.dados) = p_oc
+       AND i.origem IN ('supply', 'promo_supply')
+       -- Pedido recusado também fica na caixa de entrada; esse não vale.
+       AND NOT EXISTS (SELECT 1 FROM public.evento_inbox_erros e WHERE e.evento_id = i.evento_id AND e.resolvido_em IS NULL)
+     ORDER BY i.ocorrido_em DESC, i.recebido_em DESC LIMIT 1))))
+$function$;
 
 -- Por que a parcela continua retida; nulo = pode liberar.
 CREATE OR REPLACE FUNCTION private.saldo_retido(p_oc uuid, p_gatilho text, p_compra jsonb DEFAULT NULL)
@@ -103,16 +125,16 @@ AS $function$
       FROM avisos
   ),
   compra AS (
-    SELECT (SELECT e.quantidade_final FROM public.compras_encerradas e WHERE e.supply_pedido_compra_id = p_oc) AS encerrada_com,
-           private.numero_ou_zero(COALESCE(p_compra ->> 'quantidade_total', (
-             SELECT i.dados #>> '{compra,quantidade_total}' FROM public.evento_inbox i
-              WHERE i.tipo = 'pagamento.solicitado' AND private.oc_do_evento(i.ids, i.dados) = p_oc
-                AND i.origem IN ('supply', 'promo_supply')
-              ORDER BY i.ocorrido_em DESC, i.recebido_em DESC LIMIT 1))) AS quantidade
+    SELECT q.quantidade, e.quantidade_final AS encerrada_com,
+           -- Encerramento que chegou antes do pedido, falando de outra quantidade.
+           COALESCE(q.quantidade, 0) > 0 AND e.quantidade_total <> q.quantidade AS divergente
+      FROM (SELECT private.quantidade_da_compra(p_oc, p_compra) AS quantidade) q
+      LEFT JOIN public.compras_encerradas e ON e.supply_pedido_compra_id = p_oc
   )
   SELECT CASE
     WHEN p_gatilho IS NULL OR p_gatilho NOT IN ('triagem_aprovada', 'recebimento_conferido') THEN NULL
     WHEN r.n = 0 THEN 'sem_aviso'
+    WHEN c.divergente THEN 'encerramento_com_outra_quantidade'
     -- Encerrada por Compras: basta ter chegado e sido aprovado o que ela aceitou.
     WHEN c.encerrada_com IS NOT NULL
       THEN CASE WHEN r.pecas < c.encerrada_com THEN 'compra_incompleta' END
@@ -158,8 +180,8 @@ DECLARE
 BEGIN
   SELECT * INTO e FROM public.compras_encerradas x
    WHERE x.supply_pedido_compra_id = p_oc AND x.aplicada_em IS NULL FOR UPDATE;
-  IF NOT FOUND THEN
-    RETURN;
+  IF NOT FOUND OR e.quantidade_total <> COALESCE(NULLIF(private.quantidade_da_compra(p_oc), 0), e.quantidade_total) THEN
+    RETURN;   -- quantidade diferente da do pedido: não mexe em valor; `saldo_retido` segura e diz por quê
   END IF;
   -- Ninguém paga enquanto o valor muda.
   PERFORM 1 FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
@@ -251,11 +273,20 @@ BEGIN
     v_faltante := (v_total - v_final) * (i.dados ->> 'preco_unitario')::numeric;
   END IF;
 
+  IF COALESCE(private.quantidade_da_compra(p_oc), 0) > 0 AND private.quantidade_da_compra(p_oc) <> v_total THEN
+    RAISE EXCEPTION 'compra.encerrada fala de % peças, e o pedido de pagamento desta compra, de %',
+      v_total, private.quantidade_da_compra(p_oc);
+  END IF;
+
   INSERT INTO public.compras_encerradas
     (supply_pedido_compra_id, evento_id, compra_numero, quantidade_total, quantidade_final, motivo, valor_faltante, encerrada_em)
   VALUES (p_oc, p_evento_id, NULLIF(btrim(i.dados ->> 'compra_numero'), ''), v_total, v_final,
           btrim(i.dados ->> 'motivo'), round(v_faltante, 2), COALESCE(i.ocorrido_em, now()))
-  ON CONFLICT (supply_pedido_compra_id) DO NOTHING;
+  -- Encerramento que ainda não mexeu em valor pode ser corrigido por um mais novo.
+  ON CONFLICT (supply_pedido_compra_id) DO UPDATE SET evento_id = excluded.evento_id, compra_numero = excluded.compra_numero,
+    quantidade_total = excluded.quantidade_total, quantidade_final = excluded.quantidade_final, motivo = excluded.motivo,
+    valor_faltante = excluded.valor_faltante, encerrada_em = excluded.encerrada_em
+    WHERE compras_encerradas.aplicada_em IS NULL AND excluded.encerrada_em >= compras_encerradas.encerrada_em;
   IF NOT FOUND THEN
     SELECT * INTO v_antes FROM public.compras_encerradas x WHERE x.supply_pedido_compra_id = p_oc;
     IF (v_antes.quantidade_total, v_antes.quantidade_final) IS DISTINCT FROM (v_total, v_final) THEN
@@ -278,7 +309,8 @@ DECLARE
   n integer := 0;
   v_retido text;
   c_motivos constant text[] := ARRAY['triagem_parcial', 'recebimento_com_divergencia',
-                                     'quantidade_da_compra_nao_informada', 'compra_incompleta'];
+                                     'quantidade_da_compra_nao_informada', 'compra_incompleta',
+                                     'encerramento_com_outra_quantidade'];
 BEGIN
   IF p_gatilho = 'compra_encerrada' THEN
     PERFORM private.encerrar_compra(p_evento_id, p_oc);
@@ -349,7 +381,7 @@ BEGIN
 END
 $function$;
 REVOKE ALL ON FUNCTION private.numero_ou_zero(text), private.gatilho_do_evento(text),
-  private.saldo_retido(uuid, text, jsonb), private.aplica_encerramento(uuid),
+  private.quantidade_da_compra(uuid, jsonb), private.saldo_retido(uuid, text, jsonb), private.aplica_encerramento(uuid),
   private.saldo_ajustavel(public.pagamento_solicitado_parcelas, public.contas_pagar),
   private.encerrar_compra(uuid, uuid), private.liberar_parcelas(uuid, uuid, text)
   FROM PUBLIC, anon, authenticated;
@@ -667,6 +699,13 @@ BEGIN
     v_criadas := v_criadas + 1;
   END LOOP;
 
+  -- O Supply reenviou o pedido com outra quantidade. Valor e parcelas seguem os do primeiro;
+  -- quem cuida do pagamento precisa ver.
+  IF v_ja_existiam > 0 AND private.numero_ou_zero(v_compra ->> 'quantidade_total') <> private.quantidade_da_compra(v_oc) THEN
+    UPDATE public.pagamento_solicitado_parcelas p
+       SET pendencias = array_append(array_remove(p.pendencias, 'quantidade_mudou_no_supply'), 'quantidade_mudou_no_supply')
+     WHERE p.supply_pedido_compra_id = v_oc;
+  END IF;
   -- Compra encerrada antes deste pedido: as parcelas nascem e já são ajustadas.
   PERFORM private.aplica_encerramento(v_oc);
   RETURN jsonb_build_object('oc', v_oc, 'criadas', v_criadas, 'ja_existiam', v_ja_existiam);
