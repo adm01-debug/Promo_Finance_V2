@@ -58,7 +58,7 @@ CREATE FUNCTION pg_temp.chave(p_tipo text, p_emp uuid, p_chave uuid, p_extra jso
 CREATE FUNCTION pg_temp.espelho(p uuid) RETURNS text LANGUAGE sql AS $$
   SELECT string_agg(papel || ':' || nome || ':' || ativo, ',' ORDER BY papel) FROM public.espelho_empresas WHERE source_id = p $$;
 CREATE FUNCTION pg_temp.pix(p_forn uuid) RETURNS text LANGUAGE sql AS $$
-  SELECT string_agg(status || ':' || chave_pix, ',' ORDER BY status DESC, cadastrada_em) FROM public.fornecedor_chaves_pix WHERE fornecedor_id = p_forn $$;
+  SELECT string_agg(status || ':' || chave_pix, ',' ORDER BY status DESC, cadastrada_em, chave_pix) FROM public.fornecedor_chaves_pix WHERE fornecedor_id = p_forn $$;
 
 -- 1. Cadastro de empresa ----------------------------------------------------------------------------
 SELECT is(pg_temp.empresa(s1, 1, 'Tintas Alfa', '{}', 'empresa.criada'), 'ok', 'empresa criada é recebida') FROM _fx;
