@@ -517,6 +517,16 @@ BEGIN
   -- Serializa os pedidos da mesma OC (dois eventos ao mesmo tempo).
   PERFORM pg_advisory_xact_lock(hashtextextended('pagamento.solicitado:' || v_oc::text, 0));
 
+  -- Pedido reenviado: valor e parcelas são os do primeiro. Parcela a mais criaria uma conta além do
+  -- valor da compra; o Supply cancela e refaz.
+  IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = v_oc)
+     AND EXISTS (SELECT 1 FROM jsonb_array_elements(v_parcelas) x
+                  WHERE NOT EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
+                                     WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = (x.value ->> 'parcela')::int)) THEN
+    RAISE EXCEPTION 'OC %: já existe pedido de pagamento com % parcela(s) e chegou outro com %', v_oc,
+      (SELECT count(*) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = v_oc), v_n;
+  END IF;
+
   -- Favorecido por referência ao cadastro: fornecedor do Finance pelo CNPJ (da
   -- empresa pagadora ou sem empresa); ausente → cadastrado aqui, sem chave PIX
   -- (a chave só vale depois de validada, PR #772).
@@ -577,6 +587,10 @@ BEGIN
     IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
                 WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k) THEN
       v_ja_existiam := v_ja_existiam + 1;   -- nunca duas contas para a mesma parcela
+      -- O valor também é o do primeiro; se veio outro, quem cuida do pagamento precisa ver.
+      UPDATE public.pagamento_solicitado_parcelas p
+         SET pendencias = array_append(array_remove(p.pendencias, 'valor_mudou_no_supply'), 'valor_mudou_no_supply')
+       WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k AND p.valor_solicitado <> v_valor;
       CONTINUE;
     END IF;
 

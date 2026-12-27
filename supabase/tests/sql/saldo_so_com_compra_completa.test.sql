@@ -1,11 +1,11 @@
 -- ============================================================
--- pgTAP: saldo do fabricado só com a compra completa (migration 20261229140000)
+-- pgTAP: saldo do fabricado só com a compra completa (migration 20261229170200)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/saldo_so_com_compra_completa.test.sql
 -- Tudo entra pela caixa de entrada, como em produção. Dentro de BEGIN/ROLLBACK.
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(71);
+SELECT plan(78);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -225,6 +225,25 @@ SELECT pg_temp.triagem('R5', 'r5', 60, 'total', 2);
 SELECT is(pg_temp.saldo('R5'), 'aguardando_gatilho compra_incompleta', 'aviso atrasado, com data antiga e quantidade menor, não solta o saldo');
 SELECT pg_temp.triagem('R5', 'r5b', 40, 'total', 3);
 SELECT is(pg_temp.saldo('R5'), 'liberada', 'e libera quando chegam as 40 que faltavam');
+-- 9. O pedido volta com outras parcelas ou outro valor -------------------------------------------
+CREATE FUNCTION pg_temp.reenvia(p text, p_total numeric, p_valores numeric[], p_quantidade numeric, p_min int) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE v uuid := gen_random_uuid(); o uuid := pg_temp.oc(p); d jsonb := (SELECT i.dados FROM public.evento_inbox i WHERE i.tipo = 'pagamento.solicitado' LIMIT 1); BEGIN
+  PERFORM public.eventos_receber(v, 'pagamento.solicitado', 'supply', now() + make_interval(mins => p_min), jsonb_build_object('supply_pedido_compra_id', o::text),
+    d || jsonb_build_object('compra', jsonb_build_object('id', o, 'numero', p, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', p_quantidade),
+      'parcelas', (SELECT jsonb_agg(jsonb_build_object('parcela', n, 'idempotency_key', o || ':' || n, 'pagamento_id', gen_random_uuid(), 'numero', p || n, 'percentual', round(100 * x / p_total),
+        'valor', x, 'gatilho', CASE WHEN n = 1 AND cardinality(p_valores) > 1 THEN 'entrada' ELSE 'triagem_aprovada' END, 'vencimento', CURRENT_DATE + 30)) FROM unnest(p_valores) WITH ORDINALITY u(x, n))));
+  RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok');
+END $$;
+CREATE FUNCTION pg_temp.contas(p text) RETURNS text LANGUAGE sql AS $$
+  SELECT count(*) || ' conta(s) de ' || sum(c.valor)::numeric(12, 2) FROM public.contas_pagar c JOIN public.pagamento_solicitado_parcelas k ON k.conta_pagar_id = c.id WHERE k.supply_pedido_compra_id = pg_temp.oc($1) $$;
+SELECT is(pg_temp.reenvia('S1', 1000, '{1000}', 60, 0), 'ok', 'pedido de uma parcela, 60 peças');
+SELECT matches(pg_temp.reenvia('S1', 1000, '{500,500}', 100, 1), 'já existe pedido de pagamento com 1 parcela', 'volta em duas parcelas: recusado, com o motivo');
+SELECT is(pg_temp.contas('S1'), '1 conta(s) de 1000.00', 'e a compra continua com uma conta de R$ 1.000');
+SELECT is(pg_temp.reenvia('S1', 1000, '{1000}', 60, 2), 'ok', 'reenvio idêntico continua aceito');
+SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('S1') AND pendencias && '{valor_mudou_no_supply,quantidade_mudou_no_supply}'), 0, 'sem aviso, porque nada mudou');
+SELECT is(pg_temp.reenvia('S1', 800, '{800}', 60, 3), 'ok', 'volta com valor menor');
+SELECT is(pg_temp.contas('S1') || (SELECT ' ' || ('valor_mudou_no_supply' = ANY (pendencias)) FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('S1')), '1 conta(s) de 1000.00 true', 'vale o valor do primeiro, com aviso');
+
 SET LOCAL ROLE authenticated;
 SELECT throws_ok($$ UPDATE public.compras_encerradas SET valor_a_recuperar = 0 $$, '42501', NULL, 'ninguém altera o encerramento pela API');
 RESET ROLE;
