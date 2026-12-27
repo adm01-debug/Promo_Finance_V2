@@ -8,28 +8,28 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { useEmpresaScope } from '@/contexts/useEmpresaScope';
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 
 /**
- * Pergunta em qual empresa gravar. Com uma empresa só, responde sem perguntar; com mais de
+ * Pergunta em qual empresa ativa gravar. Com uma empresa só, responde sem perguntar; com mais de
  * uma, só a pessoa decide. Fechar sem escolher devolve nulo.
  */
 export function usePerguntarEmpresa() {
-  const { availableEmpresas } = useEmpresaScope();
+  const { opcoes } = useEmpresaEmUso();
   const [assunto, setAssunto] = useState<string | null>(null);
   const responder = useRef<((empresaId: string | null) => void) | null>(null);
 
   const perguntarEmpresa = useCallback(
     (sobre: string): Promise<string | null> => {
-      if (availableEmpresas.length <= 1) {
-        return Promise.resolve(availableEmpresas[0]?.empresa_id ?? null);
+      if (opcoes.length <= 1) {
+        return Promise.resolve(opcoes[0]?.id ?? null);
       }
       return new Promise((resolve) => {
         responder.current = resolve;
         setAssunto(sobre);
       });
     },
-    [availableEmpresas]
+    [opcoes]
   );
 
   const fechar = (empresaId: string | null) => {
@@ -46,20 +46,18 @@ export function usePerguntarEmpresa() {
           <DialogDescription>{assunto}</DialogDescription>
         </DialogHeader>
         <div className="space-y-2">
-          {availableEmpresas.map((v) => (
+          {opcoes.map((v) => (
             <Button
-              key={v.empresa_id}
+              key={v.id}
               type="button"
               variant="outline"
               className="h-auto w-full justify-start gap-3 py-3 text-left"
-              onClick={() => fechar(v.empresa_id)}
+              onClick={() => fechar(v.id)}
             >
               <Building2 className="h-4 w-4 shrink-0" />
               <span className="min-w-0">
-                <span className="block truncate font-medium">
-                  {v.empresa.nome_fantasia || v.empresa.razao_social || 'Empresa sem nome visível'}
-                </span>
-                <span className="block text-xs text-muted-foreground">{v.empresa.cnpj}</span>
+                <span className="block truncate font-medium">{v.nome}</span>
+                <span className="block text-xs text-muted-foreground">{v.cnpj}</span>
               </span>
             </Button>
           ))}
