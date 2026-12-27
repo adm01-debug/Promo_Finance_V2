@@ -38,7 +38,7 @@ import {
 
 const PAPEL_LABEL: Record<PapelAlcada, string> = {
   analista_financeiro: 'Analista financeiro (até R$ 5.000)',
-  coordenador_financeiro: 'Coordenador financeiro (sem teto)',
+  diretora_financeira: 'Diretora Financeira (sem teto)',
 };
 
 export default function AlcadaPagamentoAdmin() {
@@ -69,7 +69,7 @@ export default function AlcadaPagamentoAdmin() {
         <div className="container mx-auto p-6 relative z-10 space-y-8">
           <PageHeader
             title="Alçada de Pagamento a Fornecedor"
-            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima só o coordenador financeiro, sem teto."
+            subtitle="Quem aprova pagamento a fornecedor: até R$ 5.000 o analista financeiro, acima só a Diretora Financeira, sem teto. Contam o total da ordem de compra e a soma do dia para o fornecedor."
             badge="RB-010 / RB-228"
             icon={ShieldCheck}
             gradientFrom="from-purple-600"
@@ -130,7 +130,7 @@ export default function AlcadaPagamentoAdmin() {
                             <Badge
                               variant="outline"
                               className={
-                                p.papel === 'coordenador_financeiro'
+                                p.papel === 'diretora_financeira'
                                   ? 'bg-destructive/10 text-destructive border-destructive/20'
                                   : 'bg-primary/10 text-primary border-primary/20'
                               }
@@ -196,8 +196,8 @@ export default function AlcadaPagamentoAdmin() {
                   <SelectItem value="analista_financeiro">
                     {PAPEL_LABEL.analista_financeiro}
                   </SelectItem>
-                  <SelectItem value="coordenador_financeiro">
-                    {PAPEL_LABEL.coordenador_financeiro}
+                  <SelectItem value="diretora_financeira">
+                    {PAPEL_LABEL.diretora_financeira}
                   </SelectItem>
                 </SelectContent>
               </Select>

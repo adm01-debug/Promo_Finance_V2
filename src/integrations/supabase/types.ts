@@ -1421,22 +1421,28 @@ export type Database = {
       aprovacao_assinaturas: {
         Row: {
           assinado_em: string
+          fornecedor_assinado: string | null
           id: string
           solicitacao_id: string
           user_id: string
+          valor_assinado: number | null
         }
         ComputedFields: never
         Insert: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id: string
           user_id: string
+          valor_assinado?: number | null
         }
         Update: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id?: string
           user_id?: string
+          valor_assinado?: number | null
         }
         Relationships: [
           {
@@ -4525,6 +4531,7 @@ export type Database = {
           categoria_nome: string | null
           centro_custo_id: string | null
           centro_resultado: string | null
+          codigo_barras: string | null
           conta_bancaria_id: string | null
           created_at: string | null
           data_emissao: string | null
@@ -4572,6 +4579,7 @@ export type Database = {
           categoria_nome?: string | null
           centro_custo_id?: string | null
           centro_resultado?: string | null
+          codigo_barras?: string | null
           conta_bancaria_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
@@ -4612,6 +4620,7 @@ export type Database = {
           categoria_nome?: string | null
           centro_custo_id?: string | null
           centro_resultado?: string | null
+          codigo_barras?: string | null
           conta_bancaria_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
@@ -5201,6 +5210,7 @@ export type Database = {
           status: string | null
           tipo_credito: string | null
           tipo_tributo: string
+          updated_at: string
           valor_base: number | null
           valor_credito: number | null
           valor_utilizado: number | null
@@ -5230,6 +5240,7 @@ export type Database = {
           status?: string | null
           tipo_credito?: string | null
           tipo_tributo: string
+          updated_at?: string
           valor_base?: number | null
           valor_credito?: number | null
           valor_utilizado?: number | null
@@ -5258,6 +5269,7 @@ export type Database = {
           status?: string | null
           tipo_credito?: string | null
           tipo_tributo?: string
+          updated_at?: string
           valor_base?: number | null
           valor_credito?: number | null
           valor_utilizado?: number | null
@@ -10682,6 +10694,7 @@ export type Database = {
           mes: number
           tipo: string
           titulo: string
+          updated_at: string
           user_id: string | null
           valor_meta: number
         }
@@ -10695,6 +10708,7 @@ export type Database = {
           mes: number
           tipo: string
           titulo: string
+          updated_at?: string
           user_id?: string | null
           valor_meta: number
         }
@@ -10707,6 +10721,7 @@ export type Database = {
           mes?: number
           tipo?: string
           titulo?: string
+          updated_at?: string
           user_id?: string | null
           valor_meta?: number
         }
@@ -11408,6 +11423,7 @@ export type Database = {
           numero: string | null
           serie: string | null
           status: string | null
+          updated_at: string
           v_bc_ibscbs: number | null
           v_cbs: number | null
           v_ibs: number | null
@@ -11434,6 +11450,7 @@ export type Database = {
           numero?: string | null
           serie?: string | null
           status?: string | null
+          updated_at?: string
           v_bc_ibscbs?: number | null
           v_cbs?: number | null
           v_ibs?: number | null
@@ -11459,6 +11476,7 @@ export type Database = {
           numero?: string | null
           serie?: string | null
           status?: string | null
+          updated_at?: string
           v_bc_ibscbs?: number | null
           v_cbs?: number | null
           v_ibs?: number | null
@@ -21675,6 +21693,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      situacao_aprovacao_conta: {
+        Args: { p_conta_pagar_id: string; p_dia?: string }
+        Returns: Json
       }
       snapshot_table_bloat: { Args: Record<PropertyKey, never>; Returns: Json }
       solicitacao_aprovacao_visivel: {

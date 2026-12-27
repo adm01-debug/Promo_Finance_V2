@@ -23,6 +23,7 @@ import {
   AnaliseCreditoPage,
   DevolucoesSinalPage,
   Compras,
+  Tarefas,
   RegistroOperacional,
 } from './financeiroPages';
 
@@ -34,6 +35,14 @@ export function financeiroRoutes() {
         element={
           <ProtectedRoute>
             <ContasPagar />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/tarefas"
+        element={
+          <ProtectedRoute>
+            <Tarefas />
           </ProtectedRoute>
         }
       />
