@@ -10,6 +10,7 @@ Cada empresa do grupo cobra e paga pela própria conta Asaas. A chave fica só n
 | `ASAAS_EMPRESA_ID` | id da empresa dona da chave antiga, `ASAAS_API_KEY`. Só enquanto essa chave existir |
 
 Empresa sem conta configurada é recusada com `409` e `motivo: "empresa_sem_conta_asaas"`. Nada é enviado ao Asaas.
+Empresa desligada no cadastro também é recusada, com `motivo: "empresa_inativa"`, mesmo com a chave guardada. O aviso de pagamento que chega do Asaas continua sendo registrado.
 
 ## O que muda em cada ação
 

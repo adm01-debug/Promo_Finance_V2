@@ -2,7 +2,7 @@
  * Assinatura no Asaas com mais de uma empresa: a tela inteira, da escolha da empresa ao envio.
  * Escrito na conferência da #1437.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import * as React from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor, fireEvent, act, cleanup } from '@testing-library/react';
@@ -11,7 +11,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 const h = vi.hoisted(() => ({
   vinculos: [] as unknown[],
-  edge: null as unknown as ReturnType<typeof vi.fn>,
+  edge: null as unknown as Mock<(...a: unknown[]) => unknown>,
   lento: 0,
 }));
 vi.mock('@/lib/edge-function-error', async (o) => ({

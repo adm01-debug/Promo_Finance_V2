@@ -4,6 +4,7 @@ import { notify } from '@/lib/notify';
 import { toastApprovalSuccess } from '@/lib/toast-confetti';
 import { mustSucceed } from '@/lib/supabase-write';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
+import { mensagemErroAprovacao } from '@/lib/alcadaPagamento';
 
 export interface ConfiguracaoAprovacao {
   id: string;
@@ -509,7 +510,7 @@ export const useAprovarSolicitacao = () => {
       );
     },
     onError: (error) => {
-      notify.err('Erro ao aprovar', { description: error.message });
+      notify.err('Não foi possível aprovar', { description: mensagemErroAprovacao(error) });
     },
   });
 };

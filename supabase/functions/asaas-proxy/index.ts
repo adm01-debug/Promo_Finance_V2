@@ -25,7 +25,11 @@ import {
   pareceIdClienteAsaas,
   resolverEncargo,
 } from '../_shared/asaas-config.ts';
-import { chaveAsaasDaEmpresa, MENSAGEM_SEM_CONTA_ASAAS } from '../_shared/asaas-conta.ts';
+import {
+  chaveAsaasDaEmpresa,
+  MENSAGEM_EMPRESA_INATIVA,
+  MENSAGEM_SEM_CONTA_ASAAS,
+} from '../_shared/asaas-conta.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
@@ -243,9 +247,21 @@ export const handler = async (req: Request) => {
       return link?.empresa_id ?? null;
     };
     /** Escolhe a conta Asaas da empresa. Sem conta própria, recusa: nunca usa a de outra. */
-    const usarContaDaEmpresa = (empresaId: string): Response | null => {
+    const usarContaDaEmpresa = async (empresaId: string): Promise<Response | null> => {
       if (empresaDaConta && empresaDaConta !== empresaId) {
         return err('Os dados são de empresas diferentes. Nada foi enviado.', 422, ['empresa_id']);
+      }
+      // Empresa desligada no cadastro não cobra nem paga, mesmo com a chave guardada.
+      const { data: empresa, error: erroEmpresa } = await supabase
+        .from('empresas')
+        .select('ativo')
+        .eq('id', empresaId)
+        .maybeSingle();
+      if (erroEmpresa) throw new Error(`empresas: ${erroEmpresa.message}`);
+      if (empresa?.ativo === false) {
+        return problem(req, 'CONFLICT', MENSAGEM_EMPRESA_INATIVA, undefined, {
+          motivo: 'empresa_inativa',
+        });
       }
       const chave = chaveAsaasDaEmpresa(empresaId, (nome) => Deno.env.get(nome));
       if (!chave) {
@@ -263,7 +279,9 @@ export const handler = async (req: Request) => {
       const vinculo = await exigirVinculoEmpresa(user.id, empresaId, req);
       if (!vinculo.ok) return vinculo.resposta;
       if (!checaSwitch) return null;
-      return respostaIntegracaoDesativada('asaas', corsHeaders) ?? usarContaDaEmpresa(empresaId);
+      return (
+        respostaIntegracaoDesativada('asaas', corsHeaders) ?? (await usarContaDaEmpresa(empresaId))
+      );
     };
 
     let result: any;
@@ -369,7 +387,7 @@ export const handler = async (req: Request) => {
         if (!escopoListarClientes.ok) return escopoListarClientes.resposta;
         const inativaClientes = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaClientes) return inativaClientes;
-        const semConta = usarContaDaEmpresa(escopoListarClientes.dados.empresaId);
+        const semConta = await usarContaDaEmpresa(escopoListarClientes.dados.empresaId);
         if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.offset) params.set('offset', data.offset);
@@ -730,7 +748,7 @@ export const handler = async (req: Request) => {
           if (!escopoListarAssinaturas.ok) return escopoListarAssinaturas.resposta;
           const inativaAssinaturas = respostaIntegracaoDesativada('asaas', corsHeaders);
           if (inativaAssinaturas) return inativaAssinaturas;
-          const semConta = usarContaDaEmpresa(escopoListarAssinaturas.dados.empresaId);
+          const semConta = await usarContaDaEmpresa(escopoListarAssinaturas.dados.empresaId);
           if (semConta) return semConta;
         }
         const params = new URLSearchParams();
@@ -771,7 +789,7 @@ export const handler = async (req: Request) => {
         // A assinatura só existe na conta da empresa dela: a pessoa diz qual é.
         const escopoCancelar = await exigirVinculoEmpresa(user.id, data?.empresa_id, req);
         if (!escopoCancelar.ok) return escopoCancelar.resposta;
-        const semConta = usarContaDaEmpresa(escopoCancelar.dados.empresaId);
+        const semConta = await usarContaDaEmpresa(escopoCancelar.dados.empresaId);
         if (semConta) return semConta;
         const assinaturaCancelar = await asaasFetch(
           `/subscriptions/${data.asaas_id}`,
@@ -949,7 +967,7 @@ export const handler = async (req: Request) => {
         if (!guardSaldo.ok) return guardSaldo.resposta;
         const escopoSaldo = await exigirVinculoEmpresa(user.id, data?.empresa_id, req);
         if (!escopoSaldo.ok) return escopoSaldo.resposta;
-        const semConta = usarContaDaEmpresa(escopoSaldo.dados.empresaId);
+        const semConta = await usarContaDaEmpresa(escopoSaldo.dados.empresaId);
         if (semConta) return semConta;
         result = await asaasFetch('/finance/balance', ASAAS_API_KEY);
         break;
@@ -960,7 +978,7 @@ export const handler = async (req: Request) => {
         if (!escopoExtrato.ok) return escopoExtrato.resposta;
         const inativaExtrato = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaExtrato) return inativaExtrato;
-        const semConta = usarContaDaEmpresa(escopoExtrato.dados.empresaId);
+        const semConta = await usarContaDaEmpresa(escopoExtrato.dados.empresaId);
         if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.startDate) params.set('startDate', data.startDate);
@@ -1055,7 +1073,7 @@ export const handler = async (req: Request) => {
         if (!escopoListarLinks.ok) return escopoListarLinks.resposta;
         const inativaLinks = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaLinks) return inativaLinks;
-        const semConta = usarContaDaEmpresa(escopoListarLinks.dados.empresaId);
+        const semConta = await usarContaDaEmpresa(escopoListarLinks.dados.empresaId);
         if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.offset) params.set('offset', data.offset || '0');
@@ -1142,7 +1160,7 @@ export const handler = async (req: Request) => {
         if (!escopoListarAntecipacoes.ok) return escopoListarAntecipacoes.resposta;
         const inativaAntecipacoes = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaAntecipacoes) return inativaAntecipacoes;
-        const semConta = usarContaDaEmpresa(escopoListarAntecipacoes.dados.empresaId);
+        const semConta = await usarContaDaEmpresa(escopoListarAntecipacoes.dados.empresaId);
         if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.status) params.set('status', data.status);

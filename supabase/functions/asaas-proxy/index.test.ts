@@ -104,6 +104,9 @@ Deno.test({
       if (urlStr.includes('/rest/v1/user_roles')) {
         return new Response(JSON.stringify([{ role: 'admin' }]), { status: 200 });
       }
+      if (urlStr.includes('/rest/v1/empresas')) {
+        return new Response(JSON.stringify([{ ativo: true }]), { status: 200 });
+      }
       if (urlStr.includes('/rest/v1/user_empresas')) {
         return new Response(JSON.stringify([{ empresa_id: 'emp-1' }]), { status: 200 });
       }
@@ -175,6 +178,9 @@ function montarFetchPix(opcoes: {
 
     if (urlStr.includes('/auth/v1/user')) {
       return new Response(JSON.stringify({ user: { id: 'test-user' } }), { status: 200 });
+    }
+    if (urlStr.includes('/rest/v1/empresas')) {
+      return new Response(JSON.stringify([{ ativo: true }]), { status: 200 });
     }
     if (urlStr.includes('/rest/v1/user_empresas')) {
       return new Response(JSON.stringify([{ empresa_id: 'emp-1' }]), { status: 200 });
