@@ -25,6 +25,7 @@ import {
   pareceIdClienteAsaas,
   resolverEncargo,
 } from '../_shared/asaas-config.ts';
+import { chaveAsaasDaEmpresa, MENSAGEM_SEM_CONTA_ASAAS } from '../_shared/asaas-conta.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
@@ -48,6 +49,7 @@ const asaasCB = createCircuitBreaker('asaas');
 const ASAAS_FETCH_TIMEOUT_MS = 10000;
 
 async function asaasFetch(path: string, apiKey: string, options: RequestInit = {}) {
+  if (!apiKey) throw new Error('Chamada ao Asaas sem escolher a conta da empresa');
   return await asaasCB.run(async () => {
     return await withRetry(async () => {
       const response = await withTimeout(
@@ -169,10 +171,9 @@ export const handler = async (req: Request) => {
       if (inativaGlobal) return inativaGlobal;
     }
 
-    const ASAAS_API_KEY = Deno.env.get('ASAAS_API_KEY') ?? '';
-    if (!ASAAS_API_KEY && checaSwitch) {
-      throw new Error('Integração ASAAS indisponível');
-    }
+    // A chave só existe depois que a ação diz de qual empresa é: ver `usarContaDaEmpresa`.
+    let ASAAS_API_KEY = '';
+    let empresaDaConta: string | null = null;
 
     const ok = (result: any) =>
       new Response(JSON.stringify(result), {
@@ -241,11 +242,28 @@ export const handler = async (req: Request) => {
         .maybeSingle();
       return link?.empresa_id ?? null;
     };
+    /** Escolhe a conta Asaas da empresa. Sem conta própria, recusa: nunca usa a de outra. */
+    const usarContaDaEmpresa = (empresaId: string): Response | null => {
+      if (empresaDaConta && empresaDaConta !== empresaId) {
+        return err('Os dados são de empresas diferentes. Nada foi enviado.', 422, ['empresa_id']);
+      }
+      const chave = chaveAsaasDaEmpresa(empresaId, (nome) => Deno.env.get(nome));
+      if (!chave) {
+        log.warn(`Empresa ${empresaId} sem conta Asaas configurada (${action})`);
+        return problem(req, 'CONFLICT', MENSAGEM_SEM_CONTA_ASAAS, undefined, {
+          motivo: 'empresa_sem_conta_asaas',
+        });
+      }
+      ASAAS_API_KEY = chave;
+      empresaDaConta = empresaId;
+      return null;
+    };
     const exigirEmpresaDoRecurso = async (empresaId: string | null): Promise<Response | null> => {
       if (!empresaId) return err('Recurso não encontrado', 404);
       const vinculo = await exigirVinculoEmpresa(user.id, empresaId, req);
       if (!vinculo.ok) return vinculo.resposta;
-      return checaSwitch ? respostaIntegracaoDesativada('asaas', corsHeaders) : null;
+      if (!checaSwitch) return null;
+      return respostaIntegracaoDesativada('asaas', corsHeaders) ?? usarContaDaEmpresa(empresaId);
     };
 
     let result: any;
@@ -351,6 +369,8 @@ export const handler = async (req: Request) => {
         if (!escopoListarClientes.ok) return escopoListarClientes.resposta;
         const inativaClientes = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaClientes) return inativaClientes;
+        const semConta = usarContaDaEmpresa(escopoListarClientes.dados.empresaId);
+        if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.offset) params.set('offset', data.offset);
         if (data?.limit) params.set('limit', data.limit || '20');
@@ -664,6 +684,10 @@ export const handler = async (req: Request) => {
             'ciclo',
           ]);
 
+        if (data.empresa_id) {
+          const vinculoErrEmpresaAssinatura = await exigirEmpresaDoRecurso(data.empresa_id);
+          if (vinculoErrEmpresaAssinatura) return vinculoErrEmpresaAssinatura;
+        }
         const vinculoErrCriarAssinatura = await exigirEmpresaDoRecurso(
           await empresaDoClienteAsaas(data.asaas_customer_id)
         );
@@ -706,6 +730,8 @@ export const handler = async (req: Request) => {
           if (!escopoListarAssinaturas.ok) return escopoListarAssinaturas.resposta;
           const inativaAssinaturas = respostaIntegracaoDesativada('asaas', corsHeaders);
           if (inativaAssinaturas) return inativaAssinaturas;
+          const semConta = usarContaDaEmpresa(escopoListarAssinaturas.dados.empresaId);
+          if (semConta) return semConta;
         }
         const params = new URLSearchParams();
         if (data?.customer) params.set('customer', data.customer);
@@ -742,6 +768,11 @@ export const handler = async (req: Request) => {
 
       case 'cancelar_assinatura': {
         if (!data?.asaas_id) return err('asaas_id é obrigatório', 400, ['asaas_id']);
+        // A assinatura só existe na conta da empresa dela: a pessoa diz qual é.
+        const escopoCancelar = await exigirVinculoEmpresa(user.id, data?.empresa_id, req);
+        if (!escopoCancelar.ok) return escopoCancelar.resposta;
+        const semConta = usarContaDaEmpresa(escopoCancelar.dados.empresaId);
+        if (semConta) return semConta;
         const assinaturaCancelar = await asaasFetch(
           `/subscriptions/${data.asaas_id}`,
           ASAAS_API_KEY
@@ -916,6 +947,10 @@ export const handler = async (req: Request) => {
       case 'consultar_saldo': {
         const guardSaldo = await exigirPapel(req, ['admin', 'financeiro']);
         if (!guardSaldo.ok) return guardSaldo.resposta;
+        const escopoSaldo = await exigirVinculoEmpresa(user.id, data?.empresa_id, req);
+        if (!escopoSaldo.ok) return escopoSaldo.resposta;
+        const semConta = usarContaDaEmpresa(escopoSaldo.dados.empresaId);
+        if (semConta) return semConta;
         result = await asaasFetch('/finance/balance', ASAAS_API_KEY);
         break;
       }
@@ -925,6 +960,8 @@ export const handler = async (req: Request) => {
         if (!escopoExtrato.ok) return escopoExtrato.resposta;
         const inativaExtrato = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaExtrato) return inativaExtrato;
+        const semConta = usarContaDaEmpresa(escopoExtrato.dados.empresaId);
+        if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.startDate) params.set('startDate', data.startDate);
         if (data?.finishDate) params.set('finishDate', data.finishDate);
@@ -1018,6 +1055,8 @@ export const handler = async (req: Request) => {
         if (!escopoListarLinks.ok) return escopoListarLinks.resposta;
         const inativaLinks = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaLinks) return inativaLinks;
+        const semConta = usarContaDaEmpresa(escopoListarLinks.dados.empresaId);
+        if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.offset) params.set('offset', data.offset || '0');
         if (data?.limit) params.set('limit', data.limit || '20');
@@ -1103,6 +1142,8 @@ export const handler = async (req: Request) => {
         if (!escopoListarAntecipacoes.ok) return escopoListarAntecipacoes.resposta;
         const inativaAntecipacoes = respostaIntegracaoDesativada('asaas', corsHeaders);
         if (inativaAntecipacoes) return inativaAntecipacoes;
+        const semConta = usarContaDaEmpresa(escopoListarAntecipacoes.dados.empresaId);
+        if (semConta) return semConta;
         const params = new URLSearchParams();
         if (data?.status) params.set('status', data.status);
         if (data?.offset) params.set('offset', data.offset || '0');
@@ -1226,7 +1267,11 @@ export const handler = async (req: Request) => {
             const paymentId = (item.asaas_payments as any)?.id;
             if (!asaasId) throw new Error('Pagamento sem ID Asaas');
 
-            const asaasData = await asaasFetch(`/payments/${asaasId}`, ASAAS_API_KEY);
+            const chave = chaveAsaasDaEmpresa((item.asaas_payments as any)?.empresa_id, (nome) =>
+              Deno.env.get(nome)
+            );
+            if (!chave) throw new Error(MENSAGEM_SEM_CONTA_ASAAS);
+            const asaasData = await asaasFetch(`/payments/${asaasId}`, chave);
 
             await supabase
               .from('asaas_payments')

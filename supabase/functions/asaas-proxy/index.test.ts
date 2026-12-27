@@ -11,6 +11,7 @@ const originalEnvGet = Deno.env.get;
 function setupMockEnv() {
   Deno.env.get = (key: string) => {
     if (key === 'ASAAS_API_KEY') return 'test-key';
+    if (key === 'ASAAS_EMPRESA_ID') return 'emp-1';
     if (key === 'SUPABASE_URL') return 'https://test.supabase.co';
     if (key === 'SUPABASE_ANON_KEY') return 'test-anon-key';
     if (key === 'SUPABASE_SERVICE_ROLE_KEY') return 'test-service-key';
@@ -102,6 +103,9 @@ Deno.test({
       }
       if (urlStr.includes('/rest/v1/user_roles')) {
         return new Response(JSON.stringify([{ role: 'admin' }]), { status: 200 });
+      }
+      if (urlStr.includes('/rest/v1/user_empresas')) {
+        return new Response(JSON.stringify([{ empresa_id: 'emp-1' }]), { status: 200 });
       }
       if (urlStr.includes('/finance/balance')) {
         return new Response(JSON.stringify({ balance: 1500.5 }), {
