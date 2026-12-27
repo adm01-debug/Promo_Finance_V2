@@ -10,6 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { UserPlus } from 'lucide-react';
+import { EmpresaDaOperacao } from '@/components/empresa/EscolhaDaEmpresa';
+import { useConfirmarPorEmpresa } from '@/hooks/useConfirmarPorEmpresa';
+import { formatCurrency, formatDate } from '@/lib/formatters';
 import { useAsaas } from '@/hooks/useAsaas';
 import type { AsaasBillingType } from '@/hooks/useAsaas.types';
 import { toast } from 'sonner';
@@ -19,6 +22,7 @@ import { NovaCobrancaDialogVincularContaReceber } from './NovaCobrancaDialogVinc
 
 export function NovaCobrancaDialog({ open, onOpenChange, empresaId }: Props) {
   const { customers, criarCliente, criarCobranca } = useAsaas(empresaId);
+  const { confirmarPorEmpresa, confirmDialog } = useConfirmarPorEmpresa(empresaId);
 
   const [tab, setTab] = useState<'cobranca' | 'cliente'>('cobranca');
 
@@ -96,6 +100,7 @@ export function NovaCobrancaDialog({ open, onOpenChange, empresaId }: Props) {
     setValor('');
     setVencimento('');
     setDescricao('');
+    setContaReceberId('');
     setParcelas('');
     setJuros('');
     setMulta('');
@@ -188,6 +193,15 @@ export function NovaCobrancaDialog({ open, onOpenChange, empresaId }: Props) {
       }
     }
 
+    confirmarPorEmpresa(
+      'Emitir a cobrança',
+      `${formatCurrency(valorNum)}, com vencimento em ${formatDate(vencimento)}.`,
+      () => emitir(valorNum, parcelasNum)
+    );
+  };
+
+  const emitir = async (valorNum: number, parcelasNum: number | undefined) => {
+    if (!empresaId) return;
     try {
       await criarCobranca.mutateAsync({
         empresa_id: empresaId,
@@ -237,101 +251,106 @@ export function NovaCobrancaDialog({ open, onOpenChange, empresaId }: Props) {
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(v) => {
-        onOpenChange(v);
-        if (!v) resetForm();
-      }}
-    >
-      <DialogContent className="sm:max-w-[520px] max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>Nova Cobrança ASAAS</DialogTitle>
-          <DialogDescription>
-            Emita uma cobrança real por Boleto, Pix ou Cartão de Crédito
-          </DialogDescription>
-        </DialogHeader>
+    <>
+      <Dialog
+        open={open}
+        onOpenChange={(v) => {
+          onOpenChange(v);
+          if (!v) resetForm();
+        }}
+      >
+        <DialogContent className="sm:max-w-[520px] max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Nova Cobrança ASAAS</DialogTitle>
+            <DialogDescription>
+              Emita uma cobrança real por Boleto, Pix ou Cartão de Crédito
+            </DialogDescription>
+          </DialogHeader>
 
-        <Tabs value={tab} onValueChange={(v) => setTab(v as 'cobranca' | 'cliente')}>
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="cobranca">Cobrança</TabsTrigger>
-            <TabsTrigger value="cliente">
-              <UserPlus className="h-3.5 w-3.5 mr-1" /> Novo Cliente
-            </TabsTrigger>
-          </TabsList>
+          <EmpresaDaOperacao empresaId={empresaId} />
 
-          <NovaCobrancaDialogVincularContaReceber
-            tipo={tipo}
-            setTipo={setTipo}
-            contaReceberId={contaReceberId}
-            handleSelectPendencia={handleSelectPendencia}
-            pendencias={pendencias}
-            customers={customers}
-            setTab={setTab}
-            customerId={customerId}
-            setCustomerId={setCustomerId}
-            valor={valor}
-            setValor={setValor}
-            vencimento={vencimento}
-            setVencimento={setVencimento}
-            parcelas={parcelas}
-            setParcelas={setParcelas}
-            cardHolderName={cardHolderName}
-            setCardHolderName={setCardHolderName}
-            cardNumber={cardNumber}
-            setCardNumber={setCardNumber}
-            cardExpiryMonth={cardExpiryMonth}
-            setCardExpiryMonth={setCardExpiryMonth}
-            cardExpiryYear={cardExpiryYear}
-            setCardExpiryYear={setCardExpiryYear}
-            cardCcv={cardCcv}
-            setCardCcv={setCardCcv}
-            cardEmail={cardEmail}
-            setCardEmail={setCardEmail}
-            cardCpfCnpj={cardCpfCnpj}
-            setCardCpfCnpj={setCardCpfCnpj}
-            cardCep={cardCep}
-            setCardCep={setCardCep}
-            cardPhone={cardPhone}
-            setCardPhone={setCardPhone}
-            descricao={descricao}
-            setDescricao={setDescricao}
-            showAdvanced={showAdvanced}
-            setShowAdvanced={setShowAdvanced}
-            juros={juros}
-            setJuros={setJuros}
-            multa={multa}
-            setMulta={setMulta}
-            descontoValor={descontoValor}
-            setDescontoValor={setDescontoValor}
-            descontoDias={descontoDias}
-            setDescontoDias={setDescontoDias}
-            showSplit={showSplit}
-            setShowSplit={setShowSplit}
-            splitWalletId={splitWalletId}
-            setSplitWalletId={setSplitWalletId}
-            splitPercent={splitPercent}
-            setSplitPercent={setSplitPercent}
-            handleCriarCobranca={handleCriarCobranca}
-            criarCobranca={criarCobranca}
-          />
+          <Tabs value={tab} onValueChange={(v) => setTab(v as 'cobranca' | 'cliente')}>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="cobranca">Cobrança</TabsTrigger>
+              <TabsTrigger value="cliente">
+                <UserPlus className="h-3.5 w-3.5 mr-1" /> Novo Cliente
+              </TabsTrigger>
+            </TabsList>
 
-          <TabsContent value="cliente">
-            <NovoClienteAsaasForm
-              nomeCliente={nomeCliente}
-              setNomeCliente={setNomeCliente}
-              cpfCnpj={cpfCnpj}
-              setCpfCnpj={setCpfCnpj}
-              emailCliente={emailCliente}
-              setEmailCliente={setEmailCliente}
-              telefoneCliente={telefoneCliente}
-              setTelefoneCliente={setTelefoneCliente}
-              isPending={criarCliente.isPending}
-              onCreate={handleCriarCliente}
+            <NovaCobrancaDialogVincularContaReceber
+              tipo={tipo}
+              setTipo={setTipo}
+              contaReceberId={contaReceberId}
+              handleSelectPendencia={handleSelectPendencia}
+              pendencias={pendencias}
+              customers={customers}
+              setTab={setTab}
+              customerId={customerId}
+              setCustomerId={setCustomerId}
+              valor={valor}
+              setValor={setValor}
+              vencimento={vencimento}
+              setVencimento={setVencimento}
+              parcelas={parcelas}
+              setParcelas={setParcelas}
+              cardHolderName={cardHolderName}
+              setCardHolderName={setCardHolderName}
+              cardNumber={cardNumber}
+              setCardNumber={setCardNumber}
+              cardExpiryMonth={cardExpiryMonth}
+              setCardExpiryMonth={setCardExpiryMonth}
+              cardExpiryYear={cardExpiryYear}
+              setCardExpiryYear={setCardExpiryYear}
+              cardCcv={cardCcv}
+              setCardCcv={setCardCcv}
+              cardEmail={cardEmail}
+              setCardEmail={setCardEmail}
+              cardCpfCnpj={cardCpfCnpj}
+              setCardCpfCnpj={setCardCpfCnpj}
+              cardCep={cardCep}
+              setCardCep={setCardCep}
+              cardPhone={cardPhone}
+              setCardPhone={setCardPhone}
+              descricao={descricao}
+              setDescricao={setDescricao}
+              showAdvanced={showAdvanced}
+              setShowAdvanced={setShowAdvanced}
+              juros={juros}
+              setJuros={setJuros}
+              multa={multa}
+              setMulta={setMulta}
+              descontoValor={descontoValor}
+              setDescontoValor={setDescontoValor}
+              descontoDias={descontoDias}
+              setDescontoDias={setDescontoDias}
+              showSplit={showSplit}
+              setShowSplit={setShowSplit}
+              splitWalletId={splitWalletId}
+              setSplitWalletId={setSplitWalletId}
+              splitPercent={splitPercent}
+              setSplitPercent={setSplitPercent}
+              handleCriarCobranca={handleCriarCobranca}
+              criarCobranca={criarCobranca}
             />
-          </TabsContent>
-        </Tabs>
-      </DialogContent>
-    </Dialog>
+
+            <TabsContent value="cliente">
+              <NovoClienteAsaasForm
+                nomeCliente={nomeCliente}
+                setNomeCliente={setNomeCliente}
+                cpfCnpj={cpfCnpj}
+                setCpfCnpj={setCpfCnpj}
+                emailCliente={emailCliente}
+                setEmailCliente={setEmailCliente}
+                telefoneCliente={telefoneCliente}
+                setTelefoneCliente={setTelefoneCliente}
+                isPending={criarCliente.isPending}
+                onCreate={handleCriarCliente}
+              />
+            </TabsContent>
+          </Tabs>
+        </DialogContent>
+      </Dialog>
+      {confirmDialog}
+    </>
   );
 }
