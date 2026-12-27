@@ -65,7 +65,7 @@
   "user_empresas": 2,
   "user_passkeys": 5,
   "user_sessions": 1,
-  "acesso_usuario": 1,
+  "acesso_usuario": 3,
   "asaas_payments": 2,
   "contas_receber": 2,
   "elisao_alertas": 1,
@@ -305,5 +305,12 @@
   "regras_contabilizacao_automatica": 2,
   "relatorios_tributarios_agendados": 4,
   "frontend_error_silence_digest_log": 1,
-  "catalogos_tributarios_health_history": 1
+  "catalogos_tributarios_health_history": 1,
+  "acesso_auditoria": 1,
+  "acesso_delegacao": 1,
+  "analises_credito_historico": 1,
+  "devolucoes_sinal": 1,
+  "devolucoes_sinal_historico": 1,
+  "devolucoes_sinal_titulos": 1,
+  "registros_arquivados": 1
 }
