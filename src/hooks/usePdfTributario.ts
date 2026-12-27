@@ -55,15 +55,29 @@ interface EnviarAnaliseParams {
 interface EnvioAnaliseResponse {
   success: boolean;
   registroId: string | null;
-  /** `zapp` = recado entregue ao time; `interno` = só o registro no histórico saiu. */
-  canal: 'zapp' | 'interno';
+  /** `zapp` = recado entregue ao time; `bitrix24` = legado; `interno`/`registro_interno` = só o registro no histórico saiu. */
+  canal: 'zapp' | 'bitrix24' | 'interno' | 'registro_interno';
 }
 
 export function useEnviarAnaliseTributaria() {
   return useMutation<EnvioAnaliseResponse, Error, EnviarAnaliseParams>({
     mutationFn: async (params) => {
-      const { data, error } = await supabase.functions.invoke('enviar-bitrix24-tributario', {
-        body: params,
+      const { data, error } = await supabase.functions.invoke('registro-operacional', {
+        body: {
+          action: 'registrar',
+          tipo: 'tributario.analise',
+          empresaId: params.empresaId,
+          titulo: `Análise tributária — ${params.periodo}`,
+          resumo: `Regime recomendado: ${params.regimeRecomendado} (${params.empresaNome})`,
+          valor: params.economiaAnual,
+          dados: {
+            empresaNome: params.empresaNome,
+            periodo: params.periodo,
+            regimeRecomendado: params.regimeRecomendado,
+            economiaAnual: params.economiaAnual,
+            signedUrl: params.signedUrl,
+          },
+        },
       });
       if (error) throw error;
       if (!(data as { success?: boolean } | null)?.success)
