@@ -176,6 +176,8 @@ const autoProvided = new Set([
 // Vars com fallback no código — ausência é estado válido, não config incompleta.
 const opcionais = new Set([
   'ALLOWED_ORIGINS',
+  // _shared/asaas-conta.ts: dono da ASAAS_API_KEY; sem ele, cada empresa usa a própria chave
+  'ASAAS_EMPRESA_ID',
   // fallback 'alerts@resend.dev' em notify-performance-alert
   'ALERTS_EMAIL_FROM',
   'BLING_WEBHOOK_SECRET',
@@ -268,22 +270,18 @@ const SECRETS_CI_OPT_IN = new Set([
   // emite as duas assercoes como `unverified` quando ausente (linhas 83 e 91).
   'TEST_ADMIN_JWT',
 ]);
-const ci = [...ciSet]
-  .sort(porNome)
-  .map((name) => ({
-    name,
-    scope: 'ci',
-    required: !SECRETS_CI_OPT_IN.has(name),
-    dest: 'github_actions',
-  }));
-const ciVars = [...ciVarSet]
-  .sort(porNome)
-  .map((name) => ({
-    name,
-    scope: 'ci',
-    required: !VARS_OPT_IN.has(name),
-    dest: 'github_actions_vars',
-  }));
+const ci = [...ciSet].sort(porNome).map((name) => ({
+  name,
+  scope: 'ci',
+  required: !SECRETS_CI_OPT_IN.has(name),
+  dest: 'github_actions',
+}));
+const ciVars = [...ciVarSet].sort(porNome).map((name) => ({
+  name,
+  scope: 'ci',
+  required: !VARS_OPT_IN.has(name),
+  dest: 'github_actions_vars',
+}));
 
 const freshVars = [...frontend, ...edge, ...ci, ...ciVars];
 
