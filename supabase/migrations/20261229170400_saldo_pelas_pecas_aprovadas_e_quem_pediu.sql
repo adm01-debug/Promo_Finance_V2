@@ -333,9 +333,8 @@ BEGIN
     FROM public.pagamento_solicitado_parcelas p JOIN public.contas_pagar c ON c.id = p.conta_pagar_id
    WHERE p.supply_pedido_compra_id = v_oc;
   IF v_outras + p_total_da_conta > v_devido + 0.01 THEN
-    RAISE EXCEPTION 'Este pagamento passa do devido: a compra foi encerrada com menos peças'
-      USING ERRCODE = '42501',
-            HINT = format('Nesta conta ainda cabem R$ %s.', translate(to_char(GREATEST(v_devido - v_outras, 0), 'FM999,999,999,990.00'), ',.', '.,'));
+    RAISE EXCEPTION 'Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ %',
+      translate(to_char(GREATEST(v_devido - v_outras, 0), 'FM999,999,999,990.00'), ',.', '.,') USING ERRCODE = '42501';
   END IF;
 END
 $function$;
