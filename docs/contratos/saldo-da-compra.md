@@ -112,6 +112,8 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 - **`devolucao` sem valor:** espera a `compra.encerrada`, que traz a quantidade sem as peças devolvidas.
 - **Resolver não aprova peça:** a soma das peças continua valendo. Peça com defeito aceita com desconto só conta quando o Estoque a aprova numa nova triagem.
 - **`reposicao` sem valor:** solta direto.
+- **Quantidade considerada:** toda `ocorrencia.resolvida` diz em `dados.quantidade_considerada` (número ou nulo) a `quantidade_divergente` da abertura mais nova que o Supply já tinha recebido, como veio. Se não for a da abertura mais nova, a ocorrência volta a ficar aberta até vir resolução nova. Nulo e zero valem o mesmo. Resolução sem o campo: reabre a correção que chegar depois dela com outra quantidade; uma abertura só, mesmo atrasada, não reabre.
+- **A ordem de chegada não muda o valor:** devido = total, menos o que faltou (`compra.encerrada`), menos o desconto vigente de cada ocorrência. Cada peça sai por um aviso só: a que não foi aprovada, pela quantidade; `valor_abatimento` é o desconto líquido das que são pagas.
 - **Na hora de pagar, confere de novo:** com ocorrência sem solução, o pagamento é recusado mesmo que o aviso dela tenha chegado com erro e a parcela ainda conste como liberada. O valor de cada parcela só muda pelos avisos.
 - **Coleta com ocorrência aberta:** Compras pode soltar com `compra.coleta_autorizada` mais nova que a abertura, com `dados.apesar_da_ocorrencia = true` e `dados.motivo_codigo`. Ocorrência nova depois disso segura de novo.
 - **Recusada, com erro visível:** resolução sem `resolvida_em` válida, com desfecho desconhecido ou desconto inválido. Recusada não solta. Abertura que falhou ao ser processada segura mesmo assim.
