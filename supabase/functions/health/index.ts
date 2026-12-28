@@ -1,7 +1,8 @@
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { clientDeServico, exigirUsuario } from '../_shared/auth-guard.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
-import { pingRealtime, type StatusServico } from './realtime-probe.ts';
+import { lerPulso } from './pulso.ts';
+import { pingRealtime } from './realtime-probe.ts';
 
 /**
  * Liveness probe público e mínimo; probe profundo para usuário autenticado.
@@ -38,23 +39,8 @@ Deno.serve(
           return 'outage';
         }
       };
-      // Probe público lê o root do PostgREST com a chave ANÔNIMA: responde 200
-      // quando PostgREST + banco estão de pé e 503 quando o banco cai. Não usa
-      // service_role — visitante anônimo não pode acionar credencial que ignora
-      // RLS, nem uma query que atravesse dados de todas as empresas.
-      const pingBanco = async (): Promise<StatusServico> => {
-        try {
-          const res = await fetch(`${url}/rest/v1/`, {
-            headers: { apikey: anonKey },
-            signal: AbortSignal.timeout(3000),
-          });
-          return res.ok ? 'operational' : res.status >= 500 ? 'outage' : 'degraded';
-        } catch {
-          return 'outage';
-        }
-      };
-      const [banco, asaasRes, blingRes, realtime] = await Promise.all([
-        pingBanco(),
+      const [pulso, asaasRes, blingRes, realtime] = await Promise.all([
+        lerPulso(url, anonKey),
         ping('https://api.asaas.com/v3/ping'),
         ping('https://api.bling.com.br/Api/v3/ping'),
         pingRealtime(url, anonKey),
@@ -62,10 +48,11 @@ Deno.serve(
       // Banco fora = app fora ('outage'). Integração externa sem resposta 2xx
       // (ex.: ping sem credencial) só degrada — não derruba o status geral.
       const externaDegradada = asaasRes !== 'operational' || blingRes !== 'operational';
+      const banco = pulso.banco;
       const statusGeral =
         banco === 'outage'
           ? 'outage'
-          : externaDegradada || banco !== 'operational'
+          : externaDegradada || banco !== 'operational' || pulso.atrasada
             ? 'degraded'
             : 'ok';
       // Semântica de liveness: 503 só quando o app não consegue servir (banco
@@ -86,6 +73,9 @@ Deno.serve(
               bling: { status: blingRes },
             },
           },
+          // Para o vigia de fora: a hora da última ronda boa de cada rotina essencial.
+          agora: pulso.agora,
+          rotinas: pulso.rotinas,
         },
         banco === 'outage' ? 503 : 200
       );
