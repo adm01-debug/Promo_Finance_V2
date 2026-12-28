@@ -12,5 +12,6 @@ AS $function$
      AND public.empresa_acessivel(c.empresa_id)
      AND NULLIF(btrim(p.full_name), '') IS NOT NULL
      AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])
-     AND private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor))
+     AND (private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor))
+          OR private.substituto_vale((SELECT auth.uid()), c.id))
 $function$

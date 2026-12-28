@@ -118,6 +118,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_dupla_avisa | AFTER | INSERT OR UPDATE | ROW | enabled | private.dupla_avisa |
 | trg_solicitacao_registro_da_alcada | BEFORE | INSERT OR UPDATE | ROW | enabled | private.solicitacao_registro_da_alcada |
 
 

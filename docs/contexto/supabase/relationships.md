@@ -47,6 +47,9 @@
 | public.asaas_transfers | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.asaas_transfers | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.auditoria_tributaria | empresa_id | public.empresas | id | SET NULL | NO ACTION |
+| public.ausencias_alcada | encerrada_por | auth.users | id | SET NULL | NO ACTION |
+| public.ausencias_alcada | registrada_por | auth.users | id | SET NULL | NO ACTION |
+| public.ausencias_alcada | user_id | auth.users | id | RESTRICT | NO ACTION |
 | public.bitrix_field_mappings | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.bitrix_sync_logs | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.bloqueios_duplicidade | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -235,6 +238,7 @@
 | public.pagamentos_sem_cadastro | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.pagamentos_sem_cadastro | pago_por | auth.users | id | SET NULL | NO ACTION |
 | public.papeis_alcada_pagamento | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.parametros_pagamento | definido_por | auth.users | id | SET NULL | NO ACTION |
 | public.parcelas_acordo | acordo_id | public.acordos_parcelamento | id | CASCADE | NO ACTION |
 | public.partidas_contabeis | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.partidas_contabeis | conta_contabil_id | public.plano_contas | id | RESTRICT | NO ACTION |

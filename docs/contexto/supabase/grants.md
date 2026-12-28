@@ -90,6 +90,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.auditoria_financeira | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auditoria_tributaria | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auditoria_tributaria | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ausencias_alcada | authenticated | SELECT |
+| public.ausencias_alcada | service_role | SELECT |
 | public.auth_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auth_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.benchmarks_setoriais | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -422,6 +424,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.pagamentos_sem_cadastro | service_role | SELECT |
 | public.papeis_alcada_pagamento | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.papeis_alcada_pagamento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.parametros_pagamento | authenticated | SELECT |
+| public.parametros_pagamento | service_role | SELECT |
 | public.parcelas_acordo | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.parcelas_acordo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.partidas_contabeis | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -796,6 +800,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.pagamentos_sem_cadastro_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.pagamentos_sem_cadastro_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.pagamentos_sem_cadastro_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.parametros_pagamento_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.parametros_pagamento_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.parametros_pagamento_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | service_role | USAGE, SELECT, UPDATE |

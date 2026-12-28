@@ -7172,6 +7172,32 @@
         "type": "uuid"
       },
       {
+        "comment": "titular = tinha alçada para o valor; substituto = assinou com a titular ausente.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "como",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "aprovacao_assinaturas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titular_ausente",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "aprovacao_assinaturas",
+        "type": "jsonb"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.aprovacao_comentarios. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -10628,6 +10654,123 @@
         "schema": "public",
         "table": "auditoria_tributaria",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "inicio",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fim",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "marcada_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registrada_por",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_por",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "uuid"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.auth_logs. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -40296,6 +40439,84 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "definido_por",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "definido_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.parcelas_acordo. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -64277,6 +64498,23 @@
       },
       {
         "columns": [
+          "como"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (como = ANY (ARRAY['titular'::text, 'substituto'::text]))",
+        "name": "aprovacao_assinaturas_como_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "aprovacao_assinaturas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -65150,6 +65388,98 @@
         "schema": "public",
         "table": "auditoria_tributaria",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fim",
+          "inicio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fim >= inicio)",
+        "name": "ausencias_alcada_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "encerrada_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (encerrada_por) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "ausencias_alcada_encerrada_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ausencias_alcada_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "registrada_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (registrada_por) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "ausencias_alcada_registrada_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+        "name": "ausencias_alcada_user_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -75973,7 +76303,7 @@
           "papel"
         ],
         "deferrable": false,
-        "definition": "CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'diretora_financeira'::text]))",
+        "definition": "CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'diretora_financeira'::text, 'socio'::text, 'substituto_diretora'::text, 'substituto_reserva'::text]))",
         "name": "papeis_alcada_pagamento_papel_check",
         "on_delete": null,
         "on_update": null,
@@ -76037,6 +76367,42 @@
         "schema": "public",
         "table": "papeis_alcada_pagamento",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "definido_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (definido_por) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "parametros_pagamento_definido_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "parametros_pagamento_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -84206,13 +84572,18 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 9
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
             "private.contas_pagar_alcada_aprovacao",
+            "private.quem_aprova",
             "public.aprovar_solicitacao_pagamento",
             "public.decidir_desfazer_pagamento",
             "public.reservar_pix_fornecedor",
@@ -84501,12 +84872,21 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
+            "private.assinatura_grava_valor_visto",
             "private.pagamento_na_alcada",
             "public.aprovar_solicitacao_pagamento",
             "public.decidir_desfazer_pagamento",
@@ -84520,7 +84900,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "c4d77ccac8c58a42",
+        "definition_sha": "5171195161270dcf",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -84557,7 +84937,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "068ca0db0ea44420",
+        "definition_sha": "b3c7dede8938fe9a",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -84594,7 +84974,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "8e5461cc98d8077d",
+        "definition_sha": "5e882c3014a0ec98",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -84641,6 +85021,121 @@
         "name": "atribui_empresa_do_anexo",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_dia date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.livre_para_assinar",
+            "private.titulares_fora"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1cef232ad857def4",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ausencia_de",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_quem uuid[], p_titulo text, p_mensagem text, p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.avisa_ausencia",
+            "private.dupla_avisa",
+            "public.marcar_ausencia_alcada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "af74e44e0463e85e",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "avisa_alcada",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_inicio date, p_fim date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.ferias_avisa_alcada",
+            "public.marcar_ausencia_alcada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ba63dabaef18a0e5",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "avisa_ausencia",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "private",
         "security_definer": true,
         "strict": false,
@@ -84965,9 +85460,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -85036,6 +85535,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_solicitacao_id uuid, p_dupla boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.aprovar_solicitacao_pagamento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a7d4fb678a3f6778",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "conta_assinaturas",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -85098,7 +85634,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "fd0219a17ce5eba0",
+        "definition_sha": "89c137db19e73955",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -85534,9 +86070,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -85612,6 +86152,84 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.aprovacao_assinaturas.trg_dupla_avisa",
+            "public.solicitacoes_aprovacao.trg_dupla_avisa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d1fa13dc9e8a83d3",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dupla_avisa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_solicitacao_id uuid, p_valor_na_alcada numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.dupla_avisa",
+            "private.pagamento_na_alcada",
+            "public.liberados_pela_dupla",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ae2c3718b2ea6c35",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "dupla_libera_em",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "_tipo text, _entidade uuid",
@@ -85736,6 +86354,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.aprovar_solicitacao_pagamento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "267bada3e223be97",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "eu_pedi_a_conta",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "query text",
         "callers": {
           "code": [
@@ -85823,6 +86478,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.tarefa_ferias.trg_ferias_avisa_alcada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "472d4bbda03bf6a4",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ferias_avisa_alcada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -86223,6 +86915,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_user_id uuid, p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.quem_aprova",
+            "private.substitutos_da_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "56ab94ee40ee11e2",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "livre_para_assinar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -86351,9 +87081,13 @@
             {
               "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.reservar_pix_fornecedor"
@@ -86592,9 +87326,13 @@
             {
               "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "private.contas_pagar_protege_devolucao",
@@ -86671,9 +87409,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -86689,7 +87431,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "d36396757778d79c",
+        "definition_sha": "9d1114afc1eafeb4",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86740,6 +87482,123 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_chave text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.dupla_libera_em"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1e1709c9b0246963",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "parametro_pagamento",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conta_pagar_id uuid, p_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.eu_pedi_a_conta",
+            "private.livre_para_assinar",
+            "private.pagamento_na_alcada",
+            "private.pediu_e_quer_pagar",
+            "private.titulares_fora"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1bcd8ea3944211e3",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "pediu_a_conta",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conta_pagar_id uuid, p_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.contas_pagar_alcada_aprovacao",
+            "public.reservar_pix_fornecedor",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e0308e37688e78b6",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "pediu_e_quer_pagar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_evento_id uuid",
@@ -86880,6 +87739,80 @@
         "volatility": "stable"
       },
       {
+        "args": "p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.dupla_avisa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "587e05f33a466478",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "quem_aprova",
+        "owner": "postgres",
+        "returns": "SETOF uuid",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.pediu_e_quer_pagar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b1911e91195178ac",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "quem_pede_nao_paga",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_empresa_id uuid, p_valor numeric",
         "callers": {
           "code": [
@@ -86894,9 +87827,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -86932,9 +87869,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87096,9 +88037,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.categoria_dispensada_so_admin",
@@ -87250,9 +88195,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87341,7 +88290,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b54d7d993819720d",
+        "definition_sha": "2e54c24c99f5933a",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -87355,6 +88304,90 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "private.assinatura_devolucao_na_alcada",
+            "private.assinatura_grava_valor_visto",
+            "public.aprovar_solicitacao_pagamento",
+            "public.quem_pediu_aprovacao"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0c41906dea8e3792",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "substituto_vale",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.dupla_avisa",
+            "private.quem_aprova",
+            "private.substituto_vale",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a2b20d2d7b81fb27",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "substitutos_da_conta",
+        "owner": "postgres",
+        "returns": "SETOF uuid",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_ids jsonb, p_dados jsonb",
@@ -87386,6 +88419,45 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "tarefas_contexto_pagamento",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.assinatura_grava_valor_visto",
+            "private.substitutos_da_conta",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0c15f05433b119f4",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "titulares_fora",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "private",
@@ -87474,9 +88546,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87512,9 +88588,13 @@
             {
               "file": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.reservar_pix_fornecedor"
@@ -87549,9 +88629,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87638,15 +88722,27 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
+            "private.assinatura_grava_valor_visto",
             "private.contas_pagar_alcada_aprovacao",
+            "private.dupla_avisa",
             "private.pagamento_na_alcada",
+            "private.quem_aprova",
             "public.aprovar_solicitacao_pagamento",
             "public.decidir_desfazer_pagamento",
+            "public.liberados_pela_dupla",
             "public.quem_pediu_aprovacao",
             "public.situacao_aprovacao_conta"
           ],
@@ -88305,7 +89401,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "0091a8933c78d534",
+        "definition_sha": "e8228fb0bf0ad01c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -88900,6 +89996,41 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_conta_pagar_id uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useAusenciaAlcada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "663690062ca9c578",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "cancelar_liberacao_dupla",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_nota_id uuid, p_protocolo text, p_chave_acesso text, p_sefaz_confirmado boolean",
@@ -91372,7 +92503,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 128,
+          "code_total_files": 130,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -91380,6 +92511,7 @@
             "public.arquivar_competencia_financeira",
             "public.buscar_fornecedor_do_singu",
             "public.cadastrar_chave_pix_fornecedor",
+            "public.cancelar_liberacao_dupla",
             "public.cancelar_nfe_estornar_xml_destacado",
             "public.certificado_get_password",
             "public.contabilizar_movimentacao_registro",
@@ -91396,6 +92528,7 @@
             "public.get_acessos_suspeitos",
             "public.get_asaas_payment_stats",
             "public.get_retencoes_pendentes_count",
+            "public.liberados_pela_dupla",
             "public.nfe_create_conta_pagar_from_nfe",
             "public.nfe_link_conta_pagar",
             "public.nfe_suggest_contas_pagar",
@@ -91654,6 +92787,41 @@
         "name": "empresas_unica_padrao",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useAusenciaAlcada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d500912b3a931d76",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "encerrar_ausencia_alcada",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -95929,7 +97097,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 70,
+          "code_total_files": 72,
           "cron": [],
           "db": [
             "public.alterar_modo_fiscal_pedido",
@@ -97139,6 +98307,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useAusenciaAlcada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3eb69645e774a75e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "liberados_pela_dupla",
+        "owner": "postgres",
+        "returns": "TABLE(conta_pagar_id uuid, descricao text, fornecedor_nome text, valor numeric, assinaram text, libera_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_limite integer",
         "callers": {
           "code": [
@@ -97432,6 +98635,41 @@
         "name": "maintain_monthly_partitions",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_inicio date, p_fim date, p_motivo text, p_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useAusenciaAlcada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ce05ae3434972b9b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "marcar_ausencia_alcada",
+        "owner": "postgres",
+        "returns": "uuid",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -98075,6 +99313,41 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useAusenciaAlcada.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ac94da9170d12f05",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "pessoas_da_alcada",
+        "owner": "postgres",
+        "returns": "TABLE(user_id uuid, nome text, papeis text[])",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260728162329_b9e88578-46ee-4d4c-845f-751733c42746.sql",
               "hits": 1
             },
@@ -98668,7 +99941,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2998cbb502a585bf",
+        "definition_sha": "d38ffdc4c0001e02",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -99758,7 +101031,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "161d89fec3053fc7",
+        "definition_sha": "10ae437dc4dea37c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -100978,7 +102251,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "77bc148400b691e1",
+        "definition_sha": "6082fcdaff1beb1c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -106486,6 +107759,24 @@
           "grantee": "anon",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
+          "sequence": "parametros_pagamento_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "parametros_pagamento_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "parametros_pagamento_id_seq"
+        },
+        {
+          "grantee": "anon",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
           "sequence": "registros_arquivados_id_seq"
         },
         {
@@ -107053,6 +108344,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "auditoria_tributaria"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ausencias_alcada"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ausencias_alcada"
         },
         {
           "grantee": "authenticated",
@@ -109045,6 +110348,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "papeis_alcada_pagamento"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "parametros_pagamento"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "parametros_pagamento"
         },
         {
           "grantee": "authenticated",
@@ -112870,6 +114185,64 @@
         "predicate": null,
         "schema": "public",
         "table": "auditoria_tributaria"
+      },
+      {
+        "columns": [
+          "encerrada_por"
+        ],
+        "definition": "CREATE INDEX ausencias_alcada_encerrada_por ON public.ausencias_alcada USING btree (encerrada_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ausencias_alcada_encerrada_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "ausencias_alcada"
+      },
+      {
+        "columns": [
+          "user_id",
+          "inicio",
+          "fim"
+        ],
+        "definition": "CREATE INDEX ausencias_alcada_pessoa ON public.ausencias_alcada USING btree (user_id, inicio, fim)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ausencias_alcada_pessoa",
+        "predicate": null,
+        "schema": "public",
+        "table": "ausencias_alcada"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ausencias_alcada_pkey ON public.ausencias_alcada USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ausencias_alcada_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ausencias_alcada"
+      },
+      {
+        "columns": [
+          "registrada_por"
+        ],
+        "definition": "CREATE INDEX ausencias_alcada_registrada_por ON public.ausencias_alcada USING btree (registrada_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ausencias_alcada_registrada_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "ausencias_alcada"
       },
       {
         "columns": [
@@ -120434,6 +121807,49 @@
         "predicate": null,
         "schema": "public",
         "table": "papeis_alcada_pagamento"
+      },
+      {
+        "columns": [
+          "chave",
+          "id"
+        ],
+        "definition": "CREATE INDEX parametros_pagamento_chave ON public.parametros_pagamento USING btree (chave, id DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "parametros_pagamento_chave",
+        "predicate": null,
+        "schema": "public",
+        "table": "parametros_pagamento"
+      },
+      {
+        "columns": [
+          "definido_por"
+        ],
+        "definition": "CREATE INDEX parametros_pagamento_definido_por ON public.parametros_pagamento USING btree (definido_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "parametros_pagamento_definido_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "parametros_pagamento"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX parametros_pagamento_pkey ON public.parametros_pagamento USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "parametros_pagamento_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "parametros_pagamento"
       },
       {
         "columns": [
@@ -133633,6 +135049,18 @@
         "statements": 21,
         "statements_sha": "f254e9d73a6df0a3",
         "version": "20261229170400"
+      },
+      {
+        "name": "assinatura_dupla_na_ausencia",
+        "statements": 67,
+        "statements_sha": "9653b0d35e6b770e",
+        "version": "20261229180000"
+      },
+      {
+        "name": "quem_pediu_para_quem_assina",
+        "statements": 3,
+        "statements_sha": "6b98bbfc51f25e31",
+        "version": "20261229180100"
       }
     ],
     "policies": [
@@ -134990,6 +136418,18 @@
         "schema": "public",
         "table": "auditoria_tributaria",
         "using": "(has_role(( SELECT ( SELECT auth.uid() AS uid) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ausencias_alcada_ler",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ausencias_alcada",
+        "using": "has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role])",
         "with_check": null
       },
       {
@@ -139843,6 +141283,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "parametros_pagamento_ler",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "parametros_pagamento",
+        "using": "has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role])",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "parcelas_acordo_empresa_select",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -144305,6 +145757,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "parametros_pagamento_id_seq",
+        "owned_by": "public.parametros_pagamento.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "registros_arquivados_id_seq",
         "owned_by": "public.registros_arquivados.id",
         "schema": "public",
@@ -145093,6 +146554,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "auditoria_tributaria",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ausencias_alcada",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -147593,6 +149069,21 @@
         "schema": "public"
       },
       {
+        "comment": "Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "parametros_pagamento",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dicionário estrutural de public.parcelas_acordo (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: FOREIGN KEY (acordo_id) REFERENCES acordos_parcelamento(id) ON DELETE CASCADE; PRIMARY KEY (id). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
         "from_extension": false,
         "is_partition": false,
@@ -149737,6 +151228,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_dupla_avisa AFTER INSERT ON aprovacao_assinaturas FOR EACH ROW WHEN (new.como = 'substituto'::text) EXECUTE FUNCTION private.dupla_avisa()",
+        "events": "INSERT",
+        "function": "private.dupla_avisa",
+        "level": "ROW",
+        "name": "trg_dupla_avisa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "aprovacao_assinaturas",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_414e25aed7d9071a4748 BEFORE UPDATE ON apuracoes_tributarias FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -151750,6 +153252,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_dupla_avisa AFTER INSERT OR UPDATE OF status ON solicitacoes_aprovacao FOR EACH ROW EXECUTE FUNCTION private.dupla_avisa()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.dupla_avisa",
+        "level": "ROW",
+        "name": "trg_dupla_avisa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes_aprovacao",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_solicitacao_registro_da_alcada BEFORE INSERT OR UPDATE ON solicitacoes_aprovacao FOR EACH ROW EXECUTE FUNCTION private.solicitacao_registro_da_alcada()",
         "events": "INSERT OR UPDATE",
         "function": "private.solicitacao_registro_da_alcada",
@@ -151868,6 +153381,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "tarefa_comentarios",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_ferias_avisa_alcada AFTER INSERT OR UPDATE ON tarefa_ferias FOR EACH ROW EXECUTE FUNCTION private.ferias_avisa_alcada()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.ferias_avisa_alcada",
+        "level": "ROW",
+        "name": "trg_ferias_avisa_alcada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "tarefa_ferias",
         "timing": "AFTER"
       },
       {

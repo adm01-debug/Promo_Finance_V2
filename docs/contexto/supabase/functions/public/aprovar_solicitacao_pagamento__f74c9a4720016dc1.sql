@@ -17,6 +17,7 @@ DECLARE
   v_linhas integer;
   v_assinaturas integer;
   v_quorum integer;
+  v_substituto boolean := false;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
@@ -39,8 +40,8 @@ BEGIN
     RAISE EXCEPTION 'solicitacao_sem_conta_pagar' USING ERRCODE = '22023';
   END IF;
 
-  -- Segregação de função: quem solicitou ou lançou a conta nunca a aprova.
-  IF v_uid = v_solicitante_id OR v_uid = v_lancador_id THEN
+  -- Segregação de função: quem lançou ou pediu a conta, alguma vez, nunca a aprova.
+  IF v_uid = v_solicitante_id OR v_uid = v_lancador_id OR private.eu_pedi_a_conta(v_conta_pagar_id) THEN
     RAISE EXCEPTION 'autoaprovacao_nao_permitida' USING ERRCODE = '42501';
   END IF;
 
@@ -52,23 +53,32 @@ BEGIN
   IF (NOT private.dispensa_aprovacao(v_conta_pagar_id, v_fornecedor_id, v_categoria_id)
       OR v_valor_alcada > private.alcada_limite_analista())
      AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
-    RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
-      DETAIL = format(
-        'Pagamento de R$ %s (R$ %s na alçada, com a ordem de compra e a soma do dia): até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira.',
-        v_valor, v_valor_alcada, private.alcada_limite_analista()
-      );
+    -- Titular fora: valem dois substitutos, juntos.
+    v_substituto := private.substituto_vale(v_uid, v_conta_pagar_id);
+    IF NOT v_substituto THEN
+      RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
+        DETAIL = format(
+          'Pagamento de R$ %s (R$ %s na alçada, com a ordem de compra e a soma do dia): até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira.',
+          v_valor, v_valor_alcada, private.alcada_limite_analista()
+        );
+    END IF;
+    IF EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND a.user_id = v_uid) THEN
+      RAISE EXCEPTION 'ja_assinou' USING ERRCODE = '22023',
+        DETAIL = 'Você já assinou este pagamento. Falta a assinatura da outra pessoa.';
+    END IF;
   END IF;
 
   v_quorum := private.quorum_aprovacao(v_empresa_id, v_valor);
+  IF v_substituto THEN
+    v_quorum := GREATEST(v_quorum, 2);
+  END IF;
 
   INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
   VALUES (p_solicitacao_id, v_uid)
   ON CONFLICT (solicitacao_id, user_id) DO NOTHING;
 
-  SELECT COUNT(DISTINCT user_id)::int
-    INTO v_assinaturas
-  FROM public.aprovacao_assinaturas
-  WHERE solicitacao_id = p_solicitacao_id;
+  -- Quem aprova só lê a própria assinatura; a contagem é do banco.
+  v_assinaturas := private.conta_assinaturas(p_solicitacao_id, v_substituto);
 
   IF v_assinaturas < v_quorum THEN
     RETURN jsonb_build_object(
@@ -88,7 +98,6 @@ BEGIN
   RETURNING fornecedor_nome INTO v_fornecedor;
 
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
-  PERFORM set_config('app.aprovacao_rpc', 'off', true);
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
@@ -100,6 +109,7 @@ BEGIN
    WHERE id = p_solicitacao_id;
 
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'solicitacao_inacessivel' USING ERRCODE = '42501';
   END IF;

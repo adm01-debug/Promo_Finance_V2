@@ -17,6 +17,7 @@ DECLARE
   v_limite numeric;
   v_quorum integer;
   v_dispensa boolean;
+  v_do_extrato numeric;     -- o que saiu pela conciliação com o extrato
   v_solicitacao_id uuid;
   v_solicitacao_status text;
   v_assinaturas integer;
@@ -59,8 +60,9 @@ BEGIN
 
   SELECT COALESCE(sum(m.valor), 0),
          (array_agg(m.data_movimentacao::date ORDER BY m.created_at DESC, m.id DESC))[1],
-         COALESCE(bool_or(m.origem = 'conciliacao'), false)
-    INTO v_caixa, v_dia_caixa, v_conciliada
+         COALESCE(bool_or(m.origem = 'conciliacao'), false),
+         COALESCE(sum(m.valor) FILTER (WHERE m.origem = 'conciliacao'), 0)
+    INTO v_caixa, v_dia_caixa, v_conciliada, v_do_extrato
     FROM public.movimentacoes m
    WHERE m.conta_pagar_id = NEW.id AND m.tipo = 'saida' AND m.deleted_at IS NULL;
 
@@ -113,6 +115,16 @@ BEGIN
               'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só a Diretora Financeira (contam a ordem de compra e a soma do dia)',
               NEW.id, v_montante, private.alcada_limite_analista()),
             HINT = 'Peça nova aprovação: o valor, o fornecedor ou a soma do dia mudou. Com juros ou multa, corrija antes o valor da conta.';
+  END IF;
+
+  -- Quem pediu não registra a saída do dinheiro. A conciliação só confirma o que o extrato mostra, e
+  -- só até o valor dele. "Pago" sem dizer o valor é a conta inteira.
+  IF NOT v_dispensa
+     AND NOT (v_do_extrato > 0 AND v_do_extrato + 0.01 >= GREATEST(v_saida,
+              CASE WHEN NEW.status = 'pago' THEN NEW.valor - abs(COALESCE(NEW.valor_ajuste_conciliacao, 0)) ELSE 0 END))
+     AND private.pediu_e_quer_pagar(NEW.id, v_uid) THEN
+    RAISE EXCEPTION 'Quem pediu o pagamento não pode pagar'
+      USING ERRCODE = '42501', HINT = 'Outra pessoa do Financeiro registra este pagamento.';
   END IF;
 
   -- Mesma faixa da RPC: a mais alta cujo piso <= valor (empresa antes da

@@ -50,7 +50,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_ferias_avisa_alcada | AFTER | INSERT OR UPDATE | ROW | enabled | private.ferias_avisa_alcada |
 
 
 ## Grants

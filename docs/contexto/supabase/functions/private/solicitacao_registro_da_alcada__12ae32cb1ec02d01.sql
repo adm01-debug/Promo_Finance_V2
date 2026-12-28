@@ -30,6 +30,15 @@ BEGIN
      OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN
     RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501';
   END IF;
+  -- "Aprovado" só sai da função de aprovar, que confere a alçada e conta as assinaturas; e pedido
+  -- encerrado não volta a ficar em aberto. Recusar e cancelar o pedido continuam livres.
+  IF NEW.conta_pagar_id IS NOT NULL AND NEW.status IS DISTINCT FROM OLD.status AND NEW.status NOT IN ('rejeitado', 'cancelado')
+     AND current_setting('app.aprovacao_rpc', true) IS DISTINCT FROM 'on' THEN
+    RAISE EXCEPTION 'O pagamento é aprovado pela tela de aprovações' USING ERRCODE = '42501';
+  END IF;
+  IF NEW.aprovado_em IS DISTINCT FROM OLD.aprovado_em AND NEW.aprovado_em IS NOT NULL THEN
+    NEW.aprovado_em := now();
+  END IF;
   RETURN NEW;
 END
 $function$

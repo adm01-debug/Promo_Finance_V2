@@ -31,7 +31,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| papeis_alcada_pagamento_papel_check | CHECK | `CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'diretora_financeira'::text]))` |  |  | sim |
+| papeis_alcada_pagamento_papel_check | CHECK | `CHECK (papel = ANY (ARRAY['analista_financeiro'::text, 'diretora_financeira'::text, 'socio'::text, 'substituto_diretora'::text, 'substituto_reserva'::text]))` |  |  | sim |
 | papeis_alcada_pagamento_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | papeis_alcada_pagamento_unico | UNIQUE | `UNIQUE (user_id, papel)` |  |  | sim |
 | papeis_alcada_pagamento_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |

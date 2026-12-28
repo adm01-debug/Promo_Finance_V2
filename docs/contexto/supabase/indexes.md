@@ -146,6 +146,10 @@ Uso e tamanho em `stats.md`.
 | public.auditoria_tributaria | auditoria_tributaria_pkey | btree | id | sim | sim |  |
 | public.auditoria_tributaria | idx_auditoria_trib_criado | btree | criado_em | não | sim |  |
 | public.auditoria_tributaria | idx_auditoria_tributaria_empresa_id | btree | empresa_id | não | sim |  |
+| public.ausencias_alcada | ausencias_alcada_encerrada_por | btree | encerrada_por | não | sim |  |
+| public.ausencias_alcada | ausencias_alcada_pessoa | btree | user_id, inicio, fim | não | sim |  |
+| public.ausencias_alcada | ausencias_alcada_pkey | btree | id | sim | sim |  |
+| public.ausencias_alcada | ausencias_alcada_registrada_por | btree | registrada_por | não | sim |  |
 | public.auth_logs | auth_logs_pkey | btree | id | sim | sim |  |
 | public.benchmarks_setoriais | benchmark_unico | btree | cnae_prefix, regime, vigencia_inicio | sim | sim |  |
 | public.benchmarks_setoriais | benchmarks_setoriais_pkey | btree | id | sim | sim |  |
@@ -677,6 +681,9 @@ Uso e tamanho em `stats.md`.
 | public.pagamentos_sem_cadastro | pagamentos_sem_cadastro_pkey | btree | id | sim | sim |  |
 | public.papeis_alcada_pagamento | papeis_alcada_pagamento_pkey | btree | id | sim | sim |  |
 | public.papeis_alcada_pagamento | papeis_alcada_pagamento_unico | btree | user_id, papel | sim | sim |  |
+| public.parametros_pagamento | parametros_pagamento_chave | btree | chave, id | não | sim |  |
+| public.parametros_pagamento | parametros_pagamento_definido_por | btree | definido_por | não | sim |  |
+| public.parametros_pagamento | parametros_pagamento_pkey | btree | id | sim | sim |  |
 | public.parcelas_acordo | idx_parcelas_acordo_acordo_id_fk | btree | acordo_id | não | sim |  |
 | public.parcelas_acordo | parcelas_acordo_pkey | btree | id | sim | sim |  |
 | public.partidas_contabeis | idx_partidas_conta | btree | conta_id | não | sim |  |

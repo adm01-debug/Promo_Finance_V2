@@ -1298,3 +1298,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229170200 | [saldo_so_com_compra_completa](migrations/20261229170200_saldo_so_com_compra_completa.sql) | 19 |
 | 20261229170300 | [desfazer_pagamento_e_cadastro_do_singu](migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql) | 68 |
 | 20261229170400 | [saldo_pelas_pecas_aprovadas_e_quem_pediu](migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql) | 21 |
+| 20261229180000 | [assinatura_dupla_na_ausencia](migrations/20261229180000_assinatura_dupla_na_ausencia.sql) | 67 |
+| 20261229180100 | [quem_pediu_para_quem_assina](migrations/20261229180100_quem_pediu_para_quem_assina.sql) | 3 |

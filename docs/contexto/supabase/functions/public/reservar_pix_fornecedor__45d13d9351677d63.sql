@@ -31,7 +31,8 @@ BEGIN
   SELECT cp.id, cp.empresa_id, cp.fornecedor_id, cp.valor, cp.valor_pago, cp.status, cp.deleted_at
     INTO v_conta
     FROM public.contas_pagar cp
-   WHERE cp.id = p_conta_pagar_id;
+   WHERE cp.id = p_conta_pagar_id
+     FOR UPDATE;   -- quem cancela a liberação espera, e o PIX lê a aprovação já decidida
 
   IF NOT FOUND OR v_conta.deleted_at IS NOT NULL OR v_conta.empresa_id IS DISTINCT FROM p_empresa_id THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'conta_nao_encontrada',
@@ -107,6 +108,11 @@ BEGIN
          IS DISTINCT FROM private.normalizar_chave_pix(v_chave.chave_pix, v_chave.tipo_chave) THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'chave_diferente_do_cadastro',
       'mensagem', 'A chave informada não é a chave cadastrada e validada do fornecedor.');
+  END IF;
+
+  IF private.pediu_e_quer_pagar(v_conta.id, p_user_id) THEN
+    RETURN jsonb_build_object('liberado', false, 'codigo', 'quem_pediu_nao_paga',
+      'mensagem', 'Quem pediu o pagamento não pode pagar. Outra pessoa do Financeiro envia este PIX.');
   END IF;
 
   IF NOT private.pagamento_fornecedor_aprovado(v_conta.id, GREATEST(v_conta.valor, p_valor)) THEN
