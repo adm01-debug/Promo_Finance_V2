@@ -86,7 +86,8 @@ BEGIN
     SELECT m.id INTO v_par FROM public.movimentacoes m
      WHERE m.conta_bancaria_id = NEW.conta_bancaria_id AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL
        AND m.origem <> 'conciliacao' AND private.lancado_pelo_asaas(m.ref_origem, m.estorno_de)
-       AND m.tipo = CASE WHEN NEW.tipo IN ('debito', 'saida', 'despesa') OR NEW.valor < 0 THEN 'saida' ELSE 'entrada' END
+       -- `tipo` do extrato é texto no banco em uso e enum na montagem do zero: a conversão serve aos dois.
+       AND m.tipo = CASE WHEN NEW.tipo::text IN ('debito', 'saida', 'despesa') OR NEW.valor < 0 THEN 'saida' ELSE 'entrada' END
        AND abs(m.valor - abs(NEW.valor)) <= 0.01 AND abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data) <= 5
      ORDER BY abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data), m.created_at LIMIT 1;
     IF FOUND THEN
@@ -95,7 +96,7 @@ BEGIN
   ELSIF private.lancado_pelo_asaas(NEW.ref_origem, NEW.estorno_de) THEN
     SELECT t.id INTO v_par FROM public.transacoes_bancarias t
      WHERE t.conta_bancaria_id = NEW.conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
-       AND NEW.tipo = CASE WHEN t.tipo IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
+       AND NEW.tipo = CASE WHEN t.tipo::text IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
        AND abs(NEW.valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data) <= 5
      ORDER BY abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE;
     IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN

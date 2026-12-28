@@ -65,7 +65,9 @@ CREATE FUNCTION pg_temp.avisos(p text) RETURNS text LANGUAGE sql AS $$ SELECT CO
 -- Conta a receber com uma cobrança do Asaas.
 CREATE FUNCTION pg_temp.cobra(p text, p_valor numeric, p_liquido numeric DEFAULT NULL, p_empresa uuid DEFAULT NULL) RETURNS void LANGUAGE plpgsql AS $$ DECLARE c _c%ROWTYPE; BEGIN
   INSERT INTO _c (nome) VALUES (p) RETURNING * INTO c;
+  PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', (SELECT otto FROM _fx), 'role', 'authenticated')::text, true);   -- a conta nasce por uma pessoa
   INSERT INTO public.contas_receber (id, descricao, valor, data_vencimento, status, empresa_id, cliente_nome, user_id) SELECT c.id, '_t ' || p, p_valor, hoje, 'pendente', COALESCE(p_empresa, empresa), '_t Cliente', otto FROM _fx;
+  PERFORM set_config('request.jwt.claims', '', true);
   INSERT INTO public.asaas_payments (empresa_id, asaas_id, conta_receber_id, tipo, valor, valor_liquido, data_vencimento, status, descricao) SELECT COALESCE(p_empresa, empresa), 'pay_' || c.id, c.id, 'boleto', p_valor, p_liquido, hoje, 'PENDING', '_t ' || p FROM _fx; END $$;
 CREATE FUNCTION pg_temp.cobranca(p text, p_status text) RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.api('servidor', format('UPDATE public.asaas_payments SET status = %L WHERE conta_receber_id = %L RETURNING status', p_status, pg_temp.id(p))) $$;
 CREATE FUNCTION pg_temp.recebida(p text) RETURNS text LANGUAGE sql AS $$ SELECT status || ' ' || COALESCE(valor_recebido, 0)::numeric(12, 2) || ' ' || CASE WHEN data_recebimento IS NULL THEN 'sem data' ELSE 'com data' END FROM public.contas_receber WHERE id = pg_temp.id(p) $$;
