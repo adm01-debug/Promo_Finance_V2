@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(27);
+SELECT plan(38);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, gen_random_uuid() AS semconta,
   gen_random_uuid() AS asaas, gen_random_uuid() AS itau, gen_random_uuid() AS forn, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
@@ -72,6 +72,10 @@ SELECT is(pg_temp.caixa('b') || ' ' || pg_temp.saldo(), 'saida 200.00 pix, saida
 SELECT is(pg_temp.banco('b300', 'CANCELLED') || ' ' || pg_temp.caixa('b'), 'CANCELLED saida 200.00 pix, saida 300.00 pix, entrada 300.00 estorno', 'só uma vez');
 SELECT is(pg_temp.banco('b300', 'DONE') || ' ' || pg_temp.situacao('b') || ' ' || pg_temp.saldo(), 'DONE parcial 500.00 8500.00 500.00', 'e se o banco confirmar de novo, entra de novo');
 SELECT pg_temp.conta('c', 100);
+SELECT is((SELECT c.data_pagamento = hoje FROM public.contas_pagar c, _fx WHERE c.id = pg_temp.id('b')), true, 'com a data do pagamento');
+SELECT is(pg_temp.banco('b300', 'FAILED') || ' ' || pg_temp.banco('b200', 'FAILED') || ' ' || pg_temp.situacao('b'), 'FAILED FAILED pendente 0.00', 'tudo devolvido: a conta reabre');
+SELECT is((SELECT data_pagamento FROM public.contas_pagar WHERE id = pg_temp.id('b')), NULL, 'sem data de pagamento');
+SELECT is(pg_temp.banco('b200', 'DONE') || ' ' || pg_temp.banco('b300', 'DONE') || ' ' || pg_temp.situacao('b') || ' ' || pg_temp.saldo(), 'DONE DONE parcial 500.00 8500.00 500.00', 'confirmados de novo');
 SELECT is(pg_temp.pix('c', 100) || ' ' || pg_temp.banco('c100', 'FAILED') || ' ' || pg_temp.caixa('c'), 'ok FAILED nada', 'PIX que falhou sem confirmar não mexe no caixa');
 
 -- 4. Sem conta Asaas, e quando não dá para lançar ----------------------------------------------------------------------
@@ -92,6 +96,19 @@ SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET valor 
 SELECT ok(pg_temp.api('otto', format('UPDATE public.movimentacoes SET deleted_at = now() WHERE conta_pagar_id = %L RETURNING ''mudou''', pg_temp.id('a'))) ~ 'não muda nem se exclui|não se altera', 'nem some');
 SELECT is(pg_temp.api('otto', format('UPDATE public.movimentacoes SET observacoes = ''_t'' WHERE conta_pagar_id = %L RETURNING ''ok''', pg_temp.id('a'))), 'ok', 'a observação muda');
 SELECT is(private.impedimento_desfazer((SELECT m.id FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id('a'))) ->> 'codigo', 'pix_enviado', 'e PIX que saiu não se desfaz à mão');
+
+-- Entrou sem conta bancária: liga uma vez à conta certa, e só isso.
+CREATE TEMP TABLE _nova AS SELECT gen_random_uuid() AS id;
+INSERT INTO public.contas_bancarias (id, empresa_id, banco, codigo_banco, nome, agencia, conta, tipo_conta, saldo_atual) SELECT n.id, semconta, 'Asaas', '461', '_t Asaas 2', '1', '9', 'corrente', 1000 FROM _fx, _nova n;
+SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L, valor = 1 WHERE conta_pagar_id = %L RETURNING ''mudou''', (SELECT id FROM _nova), pg_temp.id('d'))), 'Lançamento de PIX confirmado não muda nem se exclui', 'com o valor junto, não');
+SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L WHERE conta_pagar_id = %L RETURNING ''ligou''', (SELECT id FROM _nova), pg_temp.id('d'))) || ' ' || (SELECT saldo_atual::numeric(12, 2) FROM public.contas_bancarias b, _nova n WHERE b.id = n.id), 'ligou 1000.00', 'só a conta bancária, sim');
+SELECT is((SELECT saldo_atual::numeric(12, 2) FROM public.contas_bancarias b, _nova n WHERE b.id = n.id), 950.00, 'e o saldo dela passa a contar a saída');
+SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L WHERE conta_pagar_id = %L RETURNING ''mudou''', (SELECT itau FROM _fx), pg_temp.id('d'))), 'Lançamento de PIX confirmado não muda nem se exclui', 'uma vez só');
+SELECT pg_temp.conta('x', 70);
+SELECT is(pg_temp.pix('x', 70), 'ok', 'PIX a caminho');
+UPDATE public.contas_pagar SET status = 'cancelado' WHERE id = pg_temp.id('x');
+SELECT is(pg_temp.banco('x70', 'DONE') || ' ' || pg_temp.caixa('x'), 'DONE saida 70.00 pix', 'conta cancelada com o PIX a caminho: o dinheiro saiu, e entra no caixa');
+SELECT is((SELECT entidade_tipo || ' ' || acao_url FROM public.alertas a, _fx WHERE a.titulo = 'PIX saiu de uma conta cancelada' AND a.user_id = otto), 'conta_pagar /contas-pagar', 'com aviso ao Financeiro');
 
 SELECT * FROM finish();
 ROLLBACK;
