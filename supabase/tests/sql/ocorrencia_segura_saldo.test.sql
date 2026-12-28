@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(80);
+SELECT plan(86);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -225,6 +225,30 @@ SELECT is(pg_temp.coleta('Y', 3) || ' ' || pg_temp.saldo('Y') || ' ' || pg_temp.
 SELECT is(pg_temp.coleta('Y', 4, '{"apesar_da_ocorrencia": true, "motivo_codigo": "defeito_leve"}') || ' ' || pg_temp.saldo('Y'), 'ok liberada', 'com o motivo, Compras solta');
 SELECT is(pg_temp.abre('Y', 'y2', 5) || ' ' || pg_temp.saldo('Y') || ' ' || pg_temp.resolve('Y', 'y2', 6, 'reposicao') || ' ' || pg_temp.saldo('Y'), 'ok aguardando_gatilho ocorrencia_aberta ok liberada', 'ocorrência nova segura de novo, e resolvida solta');
 SELECT is(pg_temp.abre('YY', 'yy', 1) || ' ' || pg_temp.coleta('YY', 2) || ' ' || pg_temp.pedido('YY', 100, 'coleta_liberada')::text || ' ' || pg_temp.saldo('YY'), 'ok ok true aguardando_gatilho ocorrencia_aberta', 'pedido que chega por último nasce esperando');
+
+-- 15. Aviso que chegou com erro ----------------------------------------------------------------------------------------------------------------
+-- O que `eventos_receber` deixa quando o tratador falha: o aviso guardado e o erro aberto.
+CREATE FUNCTION pg_temp.falhou(p text, p_id text, p_min int) RETURNS uuid LANGUAGE plpgsql AS $$ DECLARE v uuid := gen_random_uuid(); BEGIN
+  PERFORM set_config('session_replication_role', 'replica', true);   -- o tratador não rodou
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (v, 'ocorrencia.aberta', 'estoki', now() + make_interval(mins => p_min),
+    jsonb_build_object('supply_pedido_compra_id', pg_temp.oc(p)::text), jsonb_build_object('ocorrencia_id', p_id, 'quantidade_divergente', 5, 'motivo', 'defeito'));
+  INSERT INTO public.evento_inbox_erros (evento_id, tipo, erro) VALUES (v, 'ocorrencia.aberta', 'tempo esgotado');
+  PERFORM set_config('session_replication_role', 'origin', true);
+  RETURN v; END $$;
+CREATE FUNCTION pg_temp.servidor(p_sql text, OUT r text) LANGUAGE plpgsql AS $$ BEGIN
+  PERFORM set_config('request.jwt.claim.role', 'service_role', true), set_config('request.jwt.claims', '{"role": "service_role"}', true);
+  SET LOCAL ROLE service_role; EXECUTE p_sql INTO r; RESET ROLE;
+  PERFORM set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+EXCEPTION WHEN OTHERS THEN PERFORM set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); r := SQLERRM; END $$;
+CREATE TEMP TABLE _falho AS SELECT pg_temp.compra('X1') AS antes, pg_temp.falhou('X1', 'x1', 1) AS evento;
+SELECT is((SELECT antes FROM _falho) || ' ' || pg_temp.saldo('X1') || ' ' || pg_temp.paga('X1'), 'liberada liberada Há uma ocorrência sem solução nesta compra: o pagamento espera Compras resolver', 'aviso com erro: a parcela consta liberada, mas não se paga');
+SELECT is(pg_temp.sai('X1', 500), 'ok', 'a entrada não depende da ocorrência');
+SELECT is(pg_temp.servidor(format('SELECT public.eventos_reprocessar_entrada(%L)::text', (SELECT evento FROM _falho))) || ' ' || pg_temp.erro((SELECT evento FROM _falho)) || ' ' || pg_temp.saldo('X1'), 'true ok aguardando_gatilho ocorrencia_aberta', 'reprocessado, vale igual ao original');
+SELECT is(pg_temp.resolve('X1', 'x1', 2, 'abatimento', '100') || ' ' || pg_temp.saldo('X1') || ' ' || pg_temp.valor('X1') || ' ' || pg_temp.paga('X1'), 'ok liberada 400.00 pendente pagou', 'resolvida com desconto: solta e paga o valor certo');
+
+-- 16. O valor devido não muda por fora ---------------------------------------------------------------------------------------------------------
+SELECT is(pg_temp.compra('X2') || ' ' || pg_temp.servidor(format('UPDATE public.pagamento_solicitado_parcelas SET valor_solicitado = 9000 WHERE supply_pedido_compra_id = %L RETURNING ''mudou''', pg_temp.oc('X2'))), 'liberada permission denied for table pagamento_solicitado_parcelas', 'nem o servidor muda o valor da parcela');
+SELECT is(pg_temp.servidor(format('DELETE FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = %L RETURNING ''apagou''', pg_temp.oc('X2'))), 'permission denied for table pagamento_solicitado_parcelas', 'nem a solta da compra');
 
 SELECT is((SELECT has_table_privilege('authenticated', 'public.compras_ajustes', 'INSERT,UPDATE,DELETE')::text || ' ' || has_function_privilege('authenticated', 'private.processa_ocorrencia(uuid)', 'EXECUTE')::text), 'false false', 'ninguém grava o ajuste pela API');
 SELECT is((SELECT count(*)::int FROM public.evento_inbox_erros e WHERE e.resolvido_em IS NULL AND e.erro ~ 'tipo_nao_tratado'), 0, 'nenhum aviso ficou sem tratamento');

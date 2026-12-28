@@ -33,6 +33,8 @@ INSERT INTO public.compras_ajustes (supply_pedido_compra_id, empresa_id, compra_
 SELECT e.supply_pedido_compra_id, e.empresa_id, e.compra_numero, e.valor_total, COALESCE(e.valor_faltante, 0), e.valor_a_pagar, e.valor_a_recuperar, e.aplicada_em
   FROM public.compras_encerradas e WHERE e.aplicada_em IS NOT NULL AND e.empresa_id IS NOT NULL AND e.valor_total IS NOT NULL
 ON CONFLICT DO NOTHING;
+-- O valor de cada parcela também só muda pelos avisos: a API lê, e quem grava são as funções do banco.
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.pagamento_solicitado_parcelas FROM anon, authenticated, service_role;
 
 -- 2. As ocorrências de uma compra, em qualquer ordem de chegada -------------------------------------------------
 -- Aberta: o último aviso de abertura é mais novo que o último de resolução. Sem quantidade, ou com zero, segura igual.
@@ -464,6 +466,12 @@ DECLARE
   v_devido numeric;
   v_outras numeric;
 BEGIN
+  -- Vale na hora de pagar, mesmo que o aviso da ocorrência tenha chegado com erro e a parcela ainda conste como liberada.
+  IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
+              WHERE p.conta_pagar_id = p_conta_pagar_id AND p.liberacao_status = 'liberada'
+                AND private.saldo_retido(p.supply_pedido_compra_id, p.gatilho) LIKE 'ocorrencia%') THEN
+    RAISE EXCEPTION 'Há uma ocorrência sem solução nesta compra: o pagamento espera Compras resolver' USING ERRCODE = '42501';
+  END IF;
   SELECT x.supply_pedido_compra_id, x.valor_a_pagar INTO v_oc, v_devido
     FROM public.pagamento_solicitado_parcelas p
     JOIN public.compras_ajustes x ON x.supply_pedido_compra_id = p.supply_pedido_compra_id
