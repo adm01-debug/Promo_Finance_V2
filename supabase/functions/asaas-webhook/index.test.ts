@@ -89,13 +89,21 @@ Deno.test(
       body: {
         id: 'evt_1',
         event: 'PAYMENT_RECEIVED',
-        payment: { id: 'pay_123', status: 'RECEIVED' },
+        payment: {
+          id: 'pay_123',
+          status: 'RECEIVED',
+          netValue: 98.01,
+          paymentDate: '2026-12-09',
+          creditDate: '2026-12-10',
+        },
       },
       headers: headersAsaas(),
     });
     assertEquals(r.status, 200);
     assertEquals(r.corpo, { success: true });
     assertEquals(banco.tabelas.asaas_payments[0].status, 'RECEIVED');
+    assertEquals(banco.tabelas.asaas_payments[0].valor_liquido, 98.01);
+    assertEquals(banco.tabelas.asaas_payments[0].data_pagamento, '2026-12-10');
     assertEquals(banco.tabelas.contas_receber[0].status, 'pago');
     assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
   }

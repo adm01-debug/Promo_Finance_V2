@@ -17,6 +17,7 @@ import { exigirChamadaInterna, clientDeServico } from '../_shared/auth-guard.ts'
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
+import { avisarNoZapp } from '../_shared/zapp-aviso.ts';
 
 const log = createLogger('monitor-health');
 
@@ -180,6 +181,19 @@ async function notificarAlerta(titulo: string, mensagem: string): Promise<Record
     }
   }
 
+  const confirmou = Object.values(canais).some(
+    (c) => typeof c === 'object' && c !== null && (c as { ok?: boolean }).ok === true
+  );
+  if (!confirmou) {
+    // Só o nome do problema: a mensagem leva o erro do banco, que pode ter dado de pessoa.
+    const resultado = await avisarNoZapp({
+      titulo: `Finance: ${titulo.replace('[MONITOR] ', '')}`,
+      texto: 'Veja em Administração, Telemetria, no Finance. O e-mail de aviso não saiu.',
+      problema: `monitor:${titulo}`,
+    });
+    canais.zapp = { ok: resultado === 'enviado', resultado };
+  }
+
   if (!slackUrl && !(resendKey && emailTo)) {
     canais.nenhum_canal = true;
     log.warn('Alerta gravado sem canal de notificação configurado no vault', {
@@ -305,6 +319,27 @@ export async function inserirAlerta(
   return { inserido: true, deveNotificar };
 }
 
+/** Marca a ronda em `cron_job_logs`: o vigia de fora lê por ela se este aqui parou. */
+export async function registrarRonda(
+  db: SupabaseClient,
+  inicio: number,
+  success: boolean,
+  result: Record<string, unknown>,
+  erro: string | null = null
+): Promise<void> {
+  const fim = Date.now();
+  const { error } = await db.from('cron_job_logs').insert({
+    job_name: 'monitor-health',
+    executed_at: new Date(inicio).toISOString(),
+    completed_at: new Date(fim).toISOString(),
+    duration_ms: fim - inicio,
+    success,
+    result,
+    error_message: erro,
+  });
+  if (error) log.error('Falha ao registrar a ronda', { context: { error: error.message } });
+}
+
 // ─── Handler principal ───────────────────────────────────────────────────────
 
 // Guarda igual a notify-performance-alert:201 — permite importar o módulo no teste
@@ -329,6 +364,7 @@ if (!Deno.env.get('DENO_TESTING')) {
       const auth = await exigirChamadaInterna(req, 'monitor_health_cron');
       if (!auth.ok) return auth.resposta;
 
+      const inicio = Date.now();
       try {
         const db = clientDeServico();
         const status: StatusMonitor = {
@@ -381,6 +417,7 @@ if (!Deno.env.get('DENO_TESTING')) {
         }
 
         log.info('monitor-health concluído', { context: { status } });
+        await registrarRonda(db, inicio, true, { alertas: status.alertas_inseridos });
 
         return new Response(JSON.stringify({ ok: true, status }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -388,6 +425,7 @@ if (!Deno.env.get('DENO_TESTING')) {
       } catch (err) {
         const mensagem = err instanceof Error ? err.message : 'erro desconhecido no monitor-health';
         log.error('Erro inesperado no monitor-health', { context: { error: mensagem } });
+        await registrarRonda(clientDeServico(), inicio, false, {}, mensagem).catch(() => {});
         return new Response(JSON.stringify({ ok: false, error: 'falha interna' }), {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
