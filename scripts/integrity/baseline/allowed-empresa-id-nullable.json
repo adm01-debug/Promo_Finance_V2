@@ -152,6 +152,11 @@
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
     },
     {
+      "tabela": "compras_encerradas",
+      "dimensao": "not_null",
+      "motivo": "o encerramento da compra pode chegar antes do pedido de pagamento; a empresa entra quando as parcelas nascem. Sem empresa, nenhum usuário lê a linha (20261229170200)"
+    },
+    {
       "tabela": "conciliacoes",
       "dimensao": "not_null",
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
@@ -200,6 +205,11 @@
       "tabela": "entregas_obrigacoes",
       "dimensao": "fk_empresas",
       "motivo": "empresa_id sem FK para public.empresas — lacuna de integridade já existente, não coberta pelas etapas 109-110 do plano de QA (que tratam só de NOT NULL); ratchet: sair desta lista quando a FK for criada"
+    },
+    {
+      "tabela": "espelho_empresas",
+      "dimensao": "not_null",
+      "motivo": "o cadastro do Singu vale para as empresas do grupo e chega sem dona; a coluna deixou de ser obrigatória em 20261229170300"
     },
     {
       "tabela": "eventos_contabilizacao_log",

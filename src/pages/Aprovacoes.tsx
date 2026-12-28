@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck } from 'lucide-react';
 import { AprovacoesPendentes } from '@/components/aprovacoes/AprovacoesPendentes';
+import { ComprasEncerradasCard } from '@/components/aprovacoes/ComprasEncerradasCard';
+import { AusenciasDaAlcadaCard } from '@/components/aprovacoes/AusenciasDaAlcadaCard';
+import { LiberadosPelaDuplaCard } from '@/components/aprovacoes/LiberadosPelaDuplaCard';
+import { PedidosDesfazerPagamento } from '@/components/aprovacoes/PedidosDesfazerPagamento';
 import { ConfiguracaoAprovacaoCard } from '@/components/aprovacoes/ConfiguracaoAprovacaoCard';
 import { HistoricoAprovacoes } from '@/components/aprovacoes/HistoricoAprovacoes';
 import { PasswordResetApprovals } from '@/components/aprovacoes/PasswordResetApprovals';
@@ -60,6 +64,11 @@ const Aprovacoes = () => {
           </motion.div>
         </>
       )}
+
+      <LiberadosPelaDuplaCard />
+      <PedidosDesfazerPagamento />
+      <ComprasEncerradasCard />
+      <AusenciasDaAlcadaCard />
 
       {/* Grid Principal */}
       <div className="grid gap-6 lg:grid-cols-2">

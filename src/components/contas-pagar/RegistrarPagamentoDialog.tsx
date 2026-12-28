@@ -13,8 +13,10 @@ import { sounds } from '@/lib/sound-feedback';
 import { haptic } from '@/lib/haptic-feedback';
 import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
+import { QuemAssina } from '@/components/aprovacoes/QuemAssina';
 import { useSituacaoAprovacaoConta } from '@/hooks/useSituacaoAprovacaoConta';
 import { exigeAprovacao } from '@/lib/alcadaPagamento';
+import { updateComLockOtimista } from '@/lib/optimistic-lock';
 import {
   Dialog,
   DialogContent,
@@ -42,6 +44,10 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+import { EscolherFornecedorDialog, type FornecedorEscolhido } from './EscolherFornecedorDialog';
+import { useParcelaEmEspera } from '@/hooks/useParcelaEmEspera';
+import { AvisoFornecedorCadastro } from './registrar-pagamento/AvisoFornecedorCadastro';
+import { AvisoParcelaEmEspera } from './registrar-pagamento/AvisoParcelaEmEspera';
 import { PagamentoApprovalAlert } from './registrar-pagamento/PagamentoApprovalAlert';
 import { PagamentoSummary } from './registrar-pagamento/PagamentoSummary';
 import type {
@@ -50,6 +56,7 @@ import type {
 } from './RegistrarPagamentoDialog.types';
 import {
   MSG_ALCADA_NAO_LIDA,
+  MSG_EXIGE_CADASTRO,
   MSG_FALTA_COMPROVANTE,
   MSG_REQUER_APROVACAO,
   pagamentoSchema,
@@ -79,11 +86,23 @@ export function RegistrarPagamentoDialog({
   const saldoRestante = conta ? conta.valor - (conta.valor_pago || 0) : 0;
   const percentualPago = conta ? ((conta.valor_pago || 0) / conta.valor) * 100 : 0;
 
-  // Check if this payment requires approval
-  const requerAprovacao = useMemo(
-    () => !!conta && exigeAprovacao(conta, configAprovacao),
-    [conta, configAprovacao]
-  );
+  const form = useForm<PagamentoFormData>({
+    resolver: zodResolver(pagamentoSchema),
+    defaultValues: {
+      valor_pago: saldoRestante,
+      data_pagamento: todayISOLocal(),
+      observacoes: '',
+    },
+  });
+
+  // O banco diz se a conta precisa de aprovação (a soma do dia conta mesmo sem cadastro) e
+  // se quem recebe tem fornecedor cadastrado.
+  const situacao = useSituacaoAprovacaoConta(conta?.id, form.watch('data_pagamento'), open);
+  const situacaoNaoResolvida = situacao.isPending || situacao.isError;
+  const requerAprovacao =
+    !!conta && (exigeAprovacao(conta, configAprovacao) || situacao.data?.exige === true);
+  const espera = useParcelaEmEspera(conta?.id, open);
+  const [escolhendoFornecedor, setEscolhendoFornecedor] = useState(false);
 
   // Check if there's a pending approval request
   const {
@@ -132,27 +151,17 @@ export function RegistrarPagamentoDialog({
   const temSolicitacaoPendente = solicitacaoPendente?.status === 'pendente';
   const solicitacaoRejeitada = solicitacaoPendente?.status === 'rejeitado';
 
-  const form = useForm<PagamentoFormData>({
-    resolver: zodResolver(pagamentoSchema),
-    defaultValues: {
-      valor_pago: saldoRestante,
-      data_pagamento: todayISOLocal(),
-      observacoes: '',
-    },
-  });
-
-  // Aprovada, mas ainda vale? Outra conta do mesmo fornecedor pode ter levado a soma do
-  // dia para a faixa de cima. Quem responde é o banco; enquanto não responde, não paga.
-  const confereSituacao = requerAprovacao && pedidoAprovado && !!conta?.fornecedor_id;
-  const situacao = useSituacaoAprovacaoConta(
-    conta?.id,
-    form.watch('data_pagamento'),
-    open && confereSituacao
-  );
-  const aprovacaoVencida = confereSituacao && situacao.data?.liberada === false;
-  const situacaoNaoResolvida = confereSituacao && (situacao.isPending || situacao.isError);
-  const estaAprovado = pedidoAprovado && !aprovacaoVencida && !situacaoNaoResolvida;
-  const aprovacaoBloqueada = alcadaNaoResolvida || (requerAprovacao && !estaAprovado);
+  // Aprovada, mas ainda vale? Outra conta para a mesma pessoa pode ter levado a soma do dia
+  // para a faixa de cima. Quem responde é o banco; enquanto não responde, não paga.
+  const esperandoPrazo =
+    pedidoAprovado && !!situacao.data?.libera_em && new Date(situacao.data.libera_em) > new Date();
+  const aprovacaoVencida =
+    requerAprovacao && pedidoAprovado && situacao.data?.liberada === false && !esperandoPrazo;
+  const estaAprovado =
+    pedidoAprovado && !aprovacaoVencida && !esperandoPrazo && !situacaoNaoResolvida;
+  const semCadastroBloqueia = situacao.data?.cadastro === 'bloquear';
+  const aprovacaoBloqueada =
+    alcadaNaoResolvida || situacaoNaoResolvida || (requerAprovacao && !estaAprovado);
 
   // RB-011: pagamento manual só fecha com comprovante. O banco recusa sem ele;
   // aqui o arquivo sobe antes (edge upload-anexo, que confere os magic bytes).
@@ -256,11 +265,48 @@ export function RegistrarPagamentoDialog({
     );
   };
 
+  // Trocar quem recebe derruba a aprovação: o diálogo fecha e a conta volta para a lista,
+  // já com o fornecedor certo, para pedir a aprovação.
+  const usarFornecedor = useMutation({
+    mutationFn: async (fornecedor: FornecedorEscolhido) => {
+      if (!conta) throw new Error('Conta não encontrada');
+      await updateComLockOtimista('contas_pagar', conta.id, conta.updated_at ?? null, {
+        fornecedor_id: fornecedor.id,
+        fornecedor_nome: fornecedor.nome,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['contas-pagar'] });
+      queryClient.invalidateQueries({ queryKey: ['situacao-aprovacao-conta', conta?.id] });
+      toast({
+        title: 'Fornecedor escolhido',
+        description: 'Agora peça a aprovação do pagamento.',
+      });
+      onOpenChange(false);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: 'Não foi possível trocar o fornecedor',
+        description: error.message,
+        variant: 'destructive',
+      });
+    },
+  });
+
   const onSubmit = (data: PagamentoFormData) => {
     if (aprovacaoBloqueada) {
       toast({
         title: alcadaNaoResolvida ? 'Alçada não verificada' : 'Aprovação necessária',
         description: alcadaNaoResolvida ? MSG_ALCADA_NAO_LIDA : MSG_REQUER_APROVACAO,
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (semCadastroBloqueia) {
+      toast({
+        title: 'Fornecedor sem cadastro',
+        description: MSG_EXIGE_CADASTRO,
         variant: 'destructive',
       });
       return;
@@ -316,15 +362,37 @@ export function RegistrarPagamentoDialog({
           <div className="space-y-3">
             <PagamentoApprovalAlert
               estaAprovado={estaAprovado}
+              esperandoPrazo={esperandoPrazo}
               aprovacaoVencida={aprovacaoVencida}
               temSolicitacaoPendente={temSolicitacaoPendente}
               solicitacaoRejeitada={solicitacaoRejeitada}
               motivoRejeicao={solicitacaoPendente?.motivo_rejeicao}
               valorMinimoAprovacao={configAprovacao?.valor_minimo_aprovacao}
               aFornecedor={!!conta.fornecedor_id}
+              cadastro={situacao.data?.cadastro}
+              somaDoDia={situacao.data?.valor_na_alcada}
+              limiteAnalista={situacao.data?.limite_analista}
+            />
+            <QuemAssina
+              contaId={conta.id}
+              pendente={temSolicitacaoPendente}
+              dia={form.watch('data_pagamento')}
             />
           </div>
         )}
+        <AvisoParcelaEmEspera motivo={espera.data} />
+        <AvisoFornecedorCadastro
+          cadastro={situacao.data?.cadastro}
+          onEscolher={() => setEscolhendoFornecedor(true)}
+        />
+        <EscolherFornecedorDialog
+          open={escolhendoFornecedor}
+          onOpenChange={setEscolhendoFornecedor}
+          empresaId={conta.empresa_id ?? empresaId}
+          nomeSugerido={conta.fornecedor_nome}
+          documentoSugerido={conta.fornecedor_documento}
+          onEscolher={(fornecedor) => usarFornecedor.mutate(fornecedor)}
+        />
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
@@ -490,6 +558,7 @@ export function RegistrarPagamentoDialog({
               ) : aprovacaoBloqueada &&
                 !alcadaNaoResolvida &&
                 !temSolicitacaoPendente &&
+                !esperandoPrazo &&
                 !consultaSolicitacaoNaoResolvida &&
                 !situacaoNaoResolvida ? (
                 <Button
@@ -507,13 +576,21 @@ export function RegistrarPagamentoDialog({
               ) : (
                 <Button
                   type="submit"
-                  disabled={updateMutation.isPending || aprovacaoBloqueada}
+                  disabled={
+                    updateMutation.isPending ||
+                    aprovacaoBloqueada ||
+                    semCadastroBloqueia ||
+                    situacao.data?.eu_pedi === true ||
+                    !!espera.data
+                  }
                   className="gap-2 bg-gradient-to-r from-success to-success/80 shadow-lg shadow-success/25 text-success-foreground"
                 >
-                  {(updateMutation.isPending || alcada.isPending) && (
+                  {(updateMutation.isPending || alcada.isPending || situacao.isPending) && (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   )}
-                  {alcada.isPending ? 'Verificando alçada…' : 'Confirmar Pagamento'}
+                  {alcada.isPending || situacao.isPending
+                    ? 'Verificando alçada…'
+                    : 'Confirmar Pagamento'}
                 </Button>
               )}
             </div>

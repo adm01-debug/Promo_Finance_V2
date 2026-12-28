@@ -6,6 +6,8 @@ CREATE EXTENSION IF NOT EXISTS pgtap;
 -- O replay local não concede o que a Supabase concede por padrão.
 GRANT USAGE ON SCHEMA public TO authenticated;
 SELECT plan(30);
+-- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
+CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS fin, gen_random_uuid() AS coord, gen_random_uuid() AS analista,
@@ -61,6 +63,8 @@ DO $$ BEGIN
       ALTER COLUMN campos_validacao TYPE jsonb USING to_jsonb(campos_validacao);
   END IF;
 END $$;
+-- Devolução é para o cliente: o bloqueio de fornecedor sem cadastro não a alcança.
+INSERT INTO public.exigencia_fornecedor_registro (tipo, ligado) VALUES ('bloqueio', true);
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT coord, 'diretora_financeira' FROM _fx UNION ALL SELECT analista, 'analista_financeiro' FROM _fx;
 
