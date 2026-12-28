@@ -33,6 +33,7 @@
 | 13 | `revogada_por` | `uuid` | sim |  |  |  |
 | 14 | `revogada_em` | `timestamp with time zone` | sim |  |  |  |
 | 15 | `motivo_revogacao` | `text` | sim |  |  |  |
+| 16 | `singu_chave_pix_id` | `uuid` | sim |  |  | Chave que veio validada do Singu. |
 
 
 ## Constraints
@@ -45,7 +46,7 @@
 | fornecedor_chaves_pix_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | fornecedor_chaves_pix_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'validada'::text, 'revogada'::text]))` |  |  | sim |
 | fornecedor_chaves_pix_tipo_chave_check | CHECK | `CHECK (tipo_chave = ANY (ARRAY['CPF'::text, 'CNPJ'::text, 'EMAIL'::text, 'PHONE'::text, 'EVP'::text]))` |  |  | sim |
-| fornecedor_chaves_pix_titular_documento_check | CHECK | `CHECK (titular_documento ~ '^[0-9]{11}$\|^[0-9]{14}$'::text)` |  |  | sim |
+| fornecedor_chaves_pix_titular_documento_check | CHECK | `CHECK (titular_documento ~ '^[0-9]{11}$\|^[0-9A-Z]{12}[0-9]{2}$'::text)` |  |  | sim |
 | fornecedor_chaves_pix_validacao_completa | CHECK | `CHECK (status <> 'validada'::text OR length(btrim(COALESCE(video_validacao_ref, ''::text))) > 0 AND validada_por IS NOT NULL AND validada_em IS NOT NULL)` |  |  | sim |
 
 
@@ -80,7 +81,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_chave_pix_do_singu | BEFORE | INSERT | ROW | enabled | private.chave_pix_do_singu |
 
 
 ## Grants

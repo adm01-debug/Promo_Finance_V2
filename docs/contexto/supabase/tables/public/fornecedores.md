@@ -41,6 +41,7 @@
 | 20 | `telefone` | `text` | sim |  |  | Dicionário estrutural da coluna telefone em public.fornecedores. Papel funcional indicado pelo identificador: telefone; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 21 | `empresa_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna empresa_id em public.fornecedores. Papel funcional indicado pelo identificador: empresa_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (empresa_id) REFERENCES empresas(id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 22 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico de compras. |
+| 23 | `singu_empresa_id` | `uuid` | sim |  |  | Empresa correspondente no Singu, que é o dono do cadastro. |
 
 
 ## Constraints
@@ -56,6 +57,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| private.fornecedor_chaves | fornecedor_chaves_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.asaas_transfers | asaas_transfers_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.contas_pagar | contas_pagar_fornecedor_id_fkey | fornecedor_id | SET NULL |
 | public.contratos | contratos_fornecedor_id_fkey | fornecedor_id | SET NULL |
@@ -72,6 +74,7 @@
 |---|---|---|---|---|---|---|
 | fornecedores_empresa_cnpj_key | btree | cnpj | sim | sim |  | `CREATE UNIQUE INDEX fornecedores_empresa_cnpj_key ON public.fornecedores USING btree (COALESCE(empresa_id, '00000000-0000-0000-0000-000000000000'::uuid), cnpj)` |
 | fornecedores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX fornecedores_pkey ON public.fornecedores USING btree (id)` |
+| fornecedores_singu_empresa_key | btree | empresa_id, singu_empresa_id | sim | sim | `(singu_empresa_id IS NOT NULL)` | `CREATE UNIQUE INDEX fornecedores_singu_empresa_key ON public.fornecedores USING btree (empresa_id, singu_empresa_id) WHERE (singu_empresa_id IS NOT NULL)` |
 | idx_fornecedores_ativo | btree | ativo | não | sim |  | `CREATE INDEX idx_fornecedores_ativo ON public.fornecedores USING btree (ativo)` |
 | idx_fornecedores_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_fornecedores_ativos ON public.fornecedores USING btree (empresa_id) WHERE (deleted_at IS NULL)` |
 | idx_fornecedores_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_fornecedores_empresa_id ON public.fornecedores USING btree (empresa_id)` |
@@ -107,6 +110,10 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_d05a1e8f4af4f67d1bb5 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_fornecedor_do_singu_nao_se_edita | BEFORE | INSERT OR UPDATE | ROW | enabled | private.fornecedor_do_singu_nao_se_edita |
+| trg_fornecedor_guarda_chaves | AFTER | INSERT OR UPDATE | ROW | enabled | private.fornecedor_guarda_chaves |
+| trg_fornecedor_recebe_chave_singu_i | AFTER | INSERT | ROW | enabled | private.fornecedor_recebe_chave_singu |
+| trg_fornecedor_recebe_chave_singu_u | AFTER | UPDATE | ROW | enabled | private.fornecedor_recebe_chave_singu |
 
 
 ## Grants

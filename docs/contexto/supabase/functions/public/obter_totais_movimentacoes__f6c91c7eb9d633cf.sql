@@ -10,6 +10,7 @@ AS $function$
   FROM movimentacoes
   WHERE deleted_at IS NULL
     AND origem IS DISTINCT FROM 'transferencia'
+    AND estorno_de IS NULL AND conta_pagar_desfeita_id IS NULL
     AND data_movimentacao >= p_start
     AND data_movimentacao <= p_end
     AND (p_tipo IS NULL OR p_tipo = 'all' OR tipo = p_tipo)

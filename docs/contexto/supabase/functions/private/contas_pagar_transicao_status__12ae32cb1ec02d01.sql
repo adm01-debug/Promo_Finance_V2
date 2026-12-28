@@ -15,6 +15,12 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- Pagamento desfeito com confirmação: a conta volta a ficar em aberto.
+  IF current_setting('app.desfazer_pagamento', true) = NEW.id::text
+     AND OLD.status IN ('pago', 'parcial') AND NEW.status IN ('pendente', 'vencido', 'parcial') THEN
+    RETURN NEW;
+  END IF;
+
   v_permitidos := CASE OLD.status
     WHEN 'pendente' THEN ARRAY['pago','parcial','cancelado','vencido']
     WHEN 'vencido'  THEN ARRAY['pago','parcial','cancelado','pendente']

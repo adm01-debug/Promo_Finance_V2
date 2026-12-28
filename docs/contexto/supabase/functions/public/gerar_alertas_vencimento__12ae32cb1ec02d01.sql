@@ -7,6 +7,19 @@ AS $function$
 DECLARE
   v_inseridos integer := 0;
 BEGIN
+  -- Conta resolvida, ou com o vencimento mudado: o aviso dela deixa de ficar pendente.
+  UPDATE public.alertas a
+     SET lido = true
+   WHERE a.tipo = 'vencimento' AND a.lido IS NOT TRUE
+     AND (EXISTS (SELECT 1 FROM public.contas_pagar c
+                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('pago', 'cancelado')
+                         OR (a.mensagem LIKE '%com vencimento em __/__/____'
+                             AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY'))))
+       OR EXISTS (SELECT 1 FROM public.contas_receber c
+                   WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('recebido', 'pago', 'cancelado')
+                         OR (a.mensagem LIKE '%com vencimento em __/__/____'
+                             AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY')))));
+
   WITH preferencias AS (
     SELECT up.user_id,
            CASE
@@ -44,8 +57,9 @@ BEGIN
     LEFT JOIN preferencias p ON p.user_id = ue.user_id
     WHERE t.data_vencimento <= CURRENT_DATE + COALESCE(p.janela, 7)
   ), novos AS (
-    INSERT INTO public.alertas (user_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
+    INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
     SELECT d.user_id,
+           d.empresa_id,
            'vencimento',
            CASE WHEN d.data_vencimento < CURRENT_DATE
                 THEN 'Título vencido' ELSE 'Vencimento próximo' END,
@@ -63,7 +77,9 @@ BEGIN
       WHERE a.user_id = d.user_id
         AND a.entidade_id = d.id
         AND a.tipo = 'vencimento'
-        AND a.created_at > now() - INTERVAL '24 hours'
+        AND (a.created_at > now() - INTERVAL '24 hours'
+             -- Ainda não lido e com a mesma gravidade: não repete. Venceu, avisa de novo.
+             OR (a.lido IS NOT TRUE AND (a.prioridade = d.prioridade OR a.prioridade = 'critica')))
     )
     RETURNING 1
   )

@@ -49,6 +49,7 @@
 |---|---|---|---|---|---|---|
 | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` | `CREATE INDEX evento_inbox_motivo_idx ON public.evento_inbox USING btree (motivo, tipo, recebido_em) WHERE (motivo IS NOT NULL)` |
 | evento_inbox_pkey | btree | evento_id | sim | sim |  | `CREATE UNIQUE INDEX evento_inbox_pkey ON public.evento_inbox USING btree (evento_id)` |
+| evento_inbox_singu_empresa | btree |  | não | sim | `(tipo = ANY (ARRAY['empresa.criada'::text, 'empresa.atualizada'::text]))` | `CREATE INDEX evento_inbox_singu_empresa ON public.evento_inbox USING btree (((ids ->> 'singu_empresa_id'::text))) WHERE (tipo = ANY (ARRAY['empresa.criada'::text, 'empresa.atualizada'::text]))` |
 | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  | `CREATE INDEX evento_inbox_tipo_idx ON public.evento_inbox USING btree (tipo, recebido_em)` |
 
 

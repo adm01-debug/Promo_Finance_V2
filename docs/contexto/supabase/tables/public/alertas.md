@@ -87,6 +87,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_alertas_empresa_da_conta | BEFORE | INSERT | ROW | enabled | private.alerta_empresa_da_conta |
 | trg_alertas_set_empresa | BEFORE | INSERT | ROW | enabled | public.set_empresa_id_from_profile |
 | trg_notificar_alerta_critico_push | AFTER | INSERT | ROW | enabled | public.fn_notificar_alerta_critico_push |
 

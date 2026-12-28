@@ -55,6 +55,15 @@ BEGIN
       RAISE EXCEPTION 'O fornecedor de conta com pagamento não muda' USING ERRCODE = '42501';
     END IF;
   END IF;
+  IF v_com_pagamento AND NEW.fornecedor_id IS NULL
+     AND private.recebedor_digitado(NEW.fornecedor_nome, NEW.fornecedor_documento)
+         IS DISTINCT FROM private.recebedor_digitado(OLD.fornecedor_nome, OLD.fornecedor_documento) THEN
+    RAISE EXCEPTION 'O fornecedor de conta com pagamento não muda' USING ERRCODE = '42501';
+  END IF;
+  IF private.troca_para_dispensada(OLD.categoria_id, NEW.categoria_id) THEN
+    INSERT INTO private.contas_dispensadas_depois (conta_pagar_id, categoria_id, trocada_por)
+    VALUES (NEW.id, NEW.categoria_id, v_uid) ON CONFLICT (conta_pagar_id) DO NOTHING;
+  END IF;
   IF OLD.status = 'pago' AND NEW.valor > OLD.valor THEN
     RAISE EXCEPTION 'Conta paga não aumenta de valor'
       USING ERRCODE = '42501', HINT = 'Lance a diferença em outra conta.';

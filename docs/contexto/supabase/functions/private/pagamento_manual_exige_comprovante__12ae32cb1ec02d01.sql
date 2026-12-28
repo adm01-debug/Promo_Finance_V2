@@ -20,7 +20,7 @@ BEGIN
 
   SELECT max(m.created_at) INTO v_ultimo_pagamento
     FROM public.movimentacoes m
-   WHERE m.conta_pagar_id = NEW.conta_pagar_id
+   WHERE (m.conta_pagar_id = NEW.conta_pagar_id OR m.conta_pagar_desfeita_id = NEW.conta_pagar_id)
      AND m.tipo = 'saida'
      AND m.origem = 'manual'
      AND m.deleted_at IS NULL

@@ -29,6 +29,22 @@ BEGIN
       )) AS detalhes
     FROM stuck
     GROUP BY COALESCE(circuit_open, false)
+  )  , repetidos AS (
+    -- Mesmo aviso ainda aberto: atualiza em vez de abrir outro a cada hora.
+    UPDATE public.integrity_alerts x
+       SET affected_count = a.total, sample_ids = a.amostras,
+           metadata = jsonb_build_object('circuit_open', a.circuito, 'cursores', a.detalhes, 'visto_em', now())
+      FROM agregado a
+     WHERE x.domain = 'nfe_sefaz' AND x.resolved_at IS NULL
+       AND x.invariant = CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END
+    RETURNING x.invariant
+  ),
+  normalizados AS (
+    UPDATE public.integrity_alerts x
+       SET resolved_at = now(), resolved_reason = 'A consulta à Receita voltou ao normal'
+     WHERE x.domain = 'nfe_sefaz' AND x.resolved_at IS NULL AND x.invariant IN ('cursor_circuit_open', 'cursor_stalled')
+       AND NOT EXISTS (SELECT 1 FROM agregado a
+                        WHERE x.invariant = CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END)
   )
   INSERT INTO public.integrity_alerts
     (domain, invariant, severity, alert_hour, affected_count, reason, sample_ids, metadata)
@@ -44,6 +60,8 @@ BEGIN
     a.amostras,
     jsonb_build_object('circuit_open', a.circuito, 'cursores', a.detalhes)
   FROM agregado a
+  WHERE NOT EXISTS (SELECT 1 FROM repetidos r
+                     WHERE r.invariant = CASE WHEN a.circuito THEN 'cursor_circuit_open' ELSE 'cursor_stalled' END)
   ON CONFLICT (domain, invariant, alert_hour) DO NOTHING;
 
   GET DIAGNOSTICS v_count = ROW_COUNT;

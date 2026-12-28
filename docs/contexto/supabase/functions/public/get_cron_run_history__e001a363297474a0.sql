@@ -8,7 +8,8 @@ DECLARE
   runs jsonb;
   v_limit integer := LEAST(GREATEST(COALESCE(p_limit, 100), 1), 1000);
 BEGIN
-  IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN
+  IF COALESCE(auth.role(), '') <> 'service_role'
+     AND NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN
     RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar execuções agendadas.';
   END IF;
 

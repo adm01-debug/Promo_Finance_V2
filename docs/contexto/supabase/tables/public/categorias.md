@@ -46,6 +46,7 @@
 |---|---|---|---|
 | public.contas_pagar | contas_pagar_categoria_id_fkey | categoria_id | SET NULL |
 | public.contas_receber | contas_receber_categoria_id_fkey | categoria_id | SET NULL |
+| public.exigencia_fornecedor_registro | exigencia_fornecedor_registro_categoria_id_fkey | categoria_id | NO ACTION |
 | public.movimentacoes | movimentacoes_categoria_id_fkey | categoria_id | SET NULL |
 | public.transacoes_bancarias | fk_transacoes_bancarias_categoria | categoria_id | SET NULL |
 
@@ -118,6 +119,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_18e8b04fb0e329ecb61f | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_categoria_dispensada_so_admin | BEFORE | UPDATE | ROW | enabled | private.categoria_dispensada_so_admin |
 
 
 ## Grants

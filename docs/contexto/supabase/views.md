@@ -656,7 +656,7 @@ SELECT md5(empresa_id::text || dia::text)::uuid AS id,
             COALESCE(sum(movimentacoes.valor) FILTER (WHERE movimentacoes.tipo = 'entrada'::text), 0::numeric) AS entradas_reais,
             COALESCE(sum(movimentacoes.valor) FILTER (WHERE movimentacoes.tipo = 'saida'::text), 0::numeric) AS saidas_reais
            FROM movimentacoes
-          WHERE movimentacoes.deleted_at IS NULL AND movimentacoes.origem IS DISTINCT FROM 'transferencia'::text
+          WHERE movimentacoes.deleted_at IS NULL AND movimentacoes.origem IS DISTINCT FROM 'transferencia'::text AND movimentacoes.estorno_de IS NULL AND movimentacoes.conta_pagar_desfeita_id IS NULL
           GROUP BY movimentacoes.empresa_id, (movimentacoes.data_movimentacao::date)) m;
 ```
 

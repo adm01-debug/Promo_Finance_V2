@@ -83,6 +83,7 @@
 | public.categorias | categorias_empresa_id_fkey | empresa_id | NO ACTION |
 | public.clientes | fk_clientes_empresa | empresa_id | CASCADE |
 | public.competencias_arquivadas | competencias_arquivadas_empresa_id_fkey | empresa_id | NO ACTION |
+| public.compras_encerradas | compras_encerradas_empresa_id_fkey | empresa_id | CASCADE |
 | public.conciliacoes | fk_conciliacoes_empresa | empresa_id | CASCADE |
 | public.configuracoes_aprovacao | configuracoes_aprovacao_empresa_id_fkey | empresa_id | NO ACTION |
 | public.conformidade_snapshots | conformidade_snapshots_empresa_id_fkey | empresa_id | CASCADE |
@@ -135,8 +136,10 @@
 | public.operacoes_tributaveis | operacoes_tributaveis_empresa_id_fkey | empresa_id | NO ACTION |
 | public.oportunidades_elisao | oportunidades_elisao_empresa_id_fkey | empresa_id | CASCADE |
 | public.pagamento_solicitado_parcelas | pagamento_solicitado_parcelas_empresa_id_fkey | empresa_id | NO ACTION |
+| public.pagamentos_desfeitos | pagamentos_desfeitos_empresa_id_fkey | empresa_id | CASCADE |
 | public.pagamentos_nao_realizados | pagamentos_nao_realizados_empresa_id_fkey | empresa_id | NO ACTION |
 | public.pagamentos_recorrentes | pagamentos_recorrentes_empresa_id_fkey | empresa_id | CASCADE |
+| public.pagamentos_sem_cadastro | pagamentos_sem_cadastro_empresa_id_fkey | empresa_id | CASCADE |
 | public.partidas_contabeis | fk_partidas_contabeis_empresa | empresa_id | CASCADE |
 | public.partidas_contabeis | partidas_contabeis_empresa_id_fkey | empresa_id | NO ACTION |
 | public.per_dcomp | per_dcomp_empresa_id_fkey | empresa_id | CASCADE |

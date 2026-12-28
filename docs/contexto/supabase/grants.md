@@ -156,6 +156,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cnpja_rate_limit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencias_arquivadas | authenticated | SELECT |
 | public.competencias_arquivadas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.compras_encerradas | authenticated | SELECT |
+| public.compras_encerradas | service_role | SELECT |
 | public.conciliacoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.conciliacoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.conciliacoes_parciais | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -227,7 +229,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.espelho_colaboradores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.espelho_contatos | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.espelho_contatos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.espelho_empresas | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.espelho_empresas | authenticated | SELECT |
 | public.espelho_empresas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.espelho_produtos | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.espelho_produtos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -252,6 +254,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.execucoes_cobranca | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.execucoes_regua_cobranca | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.execucoes_regua_cobranca | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.exigencia_fornecedor_registro | authenticated | SELECT |
+| public.exigencia_fornecedor_registro | service_role | SELECT |
 | public.expert_conversations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.expert_conversations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.expert_messages | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -408,10 +412,14 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.pagamento_nao_realizado_motivos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pagamento_solicitado_parcelas | authenticated | SELECT |
 | public.pagamento_solicitado_parcelas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.pagamentos_desfeitos | authenticated | SELECT |
+| public.pagamentos_desfeitos | service_role | SELECT |
 | public.pagamentos_nao_realizados | authenticated | SELECT |
 | public.pagamentos_nao_realizados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pagamentos_recorrentes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.pagamentos_recorrentes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.pagamentos_sem_cadastro | authenticated | SELECT |
+| public.pagamentos_sem_cadastro | service_role | SELECT |
 | public.papeis_alcada_pagamento | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.papeis_alcada_pagamento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.parcelas_acordo | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -782,6 +790,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.driver_locations_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.driver_locations_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.exigencia_fornecedor_registro_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.exigencia_fornecedor_registro_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.exigencia_fornecedor_registro_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.pagamentos_sem_cadastro_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.pagamentos_sem_cadastro_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.pagamentos_sem_cadastro_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | service_role | USAGE, SELECT, UPDATE |

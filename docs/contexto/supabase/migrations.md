@@ -1293,3 +1293,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229160000 | [escopo_de_empresa_nas_regras](migrations/20261229160000_escopo_de_empresa_nas_regras.sql) | 36 |
 | 20261229160050 | [papeis_so_de_leitura](migrations/20261229160050_papeis_so_de_leitura.sql) | 10 |
 | 20261229160100 | [escopo_do_administrador](migrations/20261229160100_escopo_do_administrador.sql) | 43 |
+| 20261229170000 | [avisos_que_chegam](migrations/20261229170000_avisos_que_chegam.sql) | 34 |
+| 20261229170100 | [fornecedor_cadastrado_para_pagar](migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql) | 78 |
+| 20261229170200 | [saldo_so_com_compra_completa](migrations/20261229170200_saldo_so_com_compra_completa.sql) | 19 |
+| 20261229170300 | [desfazer_pagamento_e_cadastro_do_singu](migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql) | 68 |
+| 20261229170400 | [saldo_pelas_pecas_aprovadas_e_quem_pediu](migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql) | 21 |

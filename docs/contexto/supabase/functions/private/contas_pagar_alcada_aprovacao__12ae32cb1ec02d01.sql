@@ -16,6 +16,7 @@ DECLARE
   v_pix numeric;
   v_limite numeric;
   v_quorum integer;
+  v_dispensa boolean;
   v_solicitacao_id uuid;
   v_solicitacao_status text;
   v_assinaturas integer;
@@ -42,13 +43,19 @@ BEGIN
     RETURN NEW;
   END IF;
 
-  IF NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id THEN
+  IF NEW.fornecedor_id IS DISTINCT FROM OLD.fornecedor_id
+     OR (NEW.fornecedor_id IS NULL
+         AND private.recebedor_digitado(NEW.fornecedor_nome, NEW.fornecedor_documento)
+             IS DISTINCT FROM private.recebedor_digitado(OLD.fornecedor_nome, OLD.fornecedor_documento)) THEN
     RAISE EXCEPTION 'O fornecedor muda antes do pagamento, com nova aprovação'
       USING ERRCODE = '42501';
   END IF;
-  IF NEW.fornecedor_id IS NOT NULL THEN
-    PERFORM private.trava_fornecedor(NEW.fornecedor_id);
+  IF NEW.fornecedor_id IS NULL AND private.troca_para_dispensada(OLD.categoria_id, NEW.categoria_id) THEN
+    RAISE EXCEPTION 'A categoria muda antes do pagamento, com nova aprovação'
+      USING ERRCODE = '42501';
   END IF;
+  PERFORM private.trava_chaves(private.chaves_do_recebedor(
+    NEW.fornecedor_id, NEW.fornecedor_nome, NEW.fornecedor_documento, NEW.categoria_id));
 
   SELECT COALESCE(sum(m.valor), 0),
          (array_agg(m.data_movimentacao::date ORDER BY m.created_at DESC, m.id DESC))[1],
@@ -89,9 +96,18 @@ BEGIN
     END IF;
   END IF;
 
-  IF NEW.fornecedor_id IS NOT NULL
+  -- Todo pagamento passa pela alçada. A tarifa bancária, só quando ela ou a soma do dia passa
+  -- do limite.
+  v_dispensa := private.dispensa_aprovacao(NEW.id, NEW.fornecedor_id, NEW.categoria_id);
+  IF (NOT v_dispensa
+      OR private.valor_para_alcada(NEW.id, v_montante, v_dia) > private.alcada_limite_analista())
      AND NOT private.pagamento_na_alcada(NEW.id, v_montante, v_dia) THEN
-    RAISE EXCEPTION 'Pagamento a fornecedor exige aprovação na alçada'
+    RAISE EXCEPTION '%', CASE
+        WHEN v_dispensa THEN 'Pagamento acima da alçada exige aprovação'
+        WHEN NEW.fornecedor_id IS NULL
+         AND private.situacao_do_cadastro(NEW.id, NULL, NEW.categoria_id) IN ('ok', 'isento')
+          THEN 'Pagamento exige aprovação na alçada'
+        ELSE 'Pagamento a fornecedor exige aprovação na alçada' END
       USING ERRCODE = '42501',
             DETAIL = format(
               'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só a Diretora Financeira (contam a ordem de compra e a soma do dia)',

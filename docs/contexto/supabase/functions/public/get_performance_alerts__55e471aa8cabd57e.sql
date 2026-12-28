@@ -14,7 +14,7 @@ BEGIN
          a.current_value, a.baseline_value, a.ratio, a.sample_count,
          a.query_snippet, a.metadata, a.created_at, a.resolved_at, a.resolved_reason
   FROM public.performance_alerts a
-  WHERE a.created_at > now() - make_interval(days => GREATEST(p_days, 1))
+  WHERE COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) > now() - make_interval(days => GREATEST(p_days, 1))
     AND (p_severity IS NULL OR a.severity = p_severity)
     AND (p_source IS NULL OR a.source = p_source)
     AND (COALESCE(p_incluir_resolvidos, false) OR a.resolved_at IS NULL)

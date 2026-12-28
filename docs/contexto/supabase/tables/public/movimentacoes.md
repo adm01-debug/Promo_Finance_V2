@@ -37,6 +37,8 @@
 | 16 | `observacoes` | `text` | sim |  |  | Dicionário estrutural da coluna observacoes em public.movimentacoes. Papel funcional indicado pelo identificador: observacoes; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 17 | `centro_custo_id` | `uuid` | sim |  |  | Dicionário estrutural da coluna centro_custo_id em public.movimentacoes. Papel funcional indicado pelo identificador: centro_custo_id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 18 | `ref_origem` | `text` | sim |  |  |  |
+| 19 | `conta_pagar_desfeita_id` | `uuid` | sim |  |  | Conta que este pagamento quitava antes de ser desfeito. |
+| 20 | `estorno_de` | `uuid` | sim |  |  | Lançamento contrário: aponta o pagamento desfeito. |
 
 
 ## Constraints
@@ -50,7 +52,9 @@
 | movimentacoes_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_centro_custo_id_fkey | FOREIGN KEY | `FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_conta_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)` | NO ACTION | NO ACTION | sim |
+| movimentacoes_conta_pagar_desfeita_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_pagar_desfeita_id) REFERENCES contas_pagar(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | movimentacoes_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| movimentacoes_estorno_de_fkey | FOREIGN KEY | `FOREIGN KEY (estorno_de) REFERENCES movimentacoes(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | movimentacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | movimentacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['entrada'::text, 'saida'::text]))` |  |  | sim |
 | movimentacoes_valor_positivo | CHECK | `CHECK (valor > 0::numeric)` |  |  | sim |
@@ -60,6 +64,9 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.movimentacoes | movimentacoes_estorno_de_fkey | estorno_de | RESTRICT |
+| public.pagamentos_desfeitos | pagamentos_desfeitos_estorno_id_fkey | estorno_id | RESTRICT |
+| public.pagamentos_desfeitos | pagamentos_desfeitos_movimentacao_id_fkey | movimentacao_id | RESTRICT |
 | public.transferencias | fk_transferencias_movimentacao | movimentacao_id | SET NULL |
 
 
@@ -81,6 +88,8 @@
 | idx_movimentacoes_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_movimentacoes_empresa_id ON public.movimentacoes USING btree (empresa_id)` |
 | idx_movimentacoes_ref_origem | btree | ref_origem | não | sim | `(ref_origem IS NOT NULL)` | `CREATE INDEX idx_movimentacoes_ref_origem ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem IS NOT NULL)` |
 | idx_movimentacoes_transferencia_id_fk | btree | transferencia_id | não | sim |  | `CREATE INDEX idx_movimentacoes_transferencia_id_fk ON public.movimentacoes USING btree (transferencia_id)` |
+| movimentacoes_conta_desfeita | btree | conta_pagar_desfeita_id | não | sim | `(conta_pagar_desfeita_id IS NOT NULL)` | `CREATE INDEX movimentacoes_conta_desfeita ON public.movimentacoes USING btree (conta_pagar_desfeita_id) WHERE (conta_pagar_desfeita_id IS NOT NULL)` |
+| movimentacoes_estorno_unico | btree | estorno_de | sim | sim | `(estorno_de IS NOT NULL)` | `CREATE UNIQUE INDEX movimentacoes_estorno_unico ON public.movimentacoes USING btree (estorno_de) WHERE (estorno_de IS NOT NULL)` |
 | movimentacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX movimentacoes_pkey ON public.movimentacoes USING btree (id)` |
 
 
@@ -134,6 +143,7 @@
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_contabilizar_movimentacao | AFTER | INSERT | ROW | enabled | public.contabilizar_movimentacao |
 | trg_movimentacao_de_pagamento | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_de_pagamento |
+| trg_movimentacao_desfeita_protegida | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_desfeita_protegida |
 | trg_movimentacao_origem_guard | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_movimentacao_origem_guard |
 | trg_pagamento_manual_exige_comprovante | BEFORE | INSERT OR UPDATE | ROW | enabled | private.pagamento_manual_exige_comprovante |
 | trg_saldo_movimentacao | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_saldo_movimentacao |

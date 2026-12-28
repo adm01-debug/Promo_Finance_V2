@@ -24,6 +24,15 @@ begin
     return jsonb_build_object('tratador', 'finance', 'tipo', e.tipo, 'resultado', v_ret);
   end if;
 
+  -- Cadastro de empresa e chave PIX: o dono é o Singu.
+  if e.tipo in ('empresa.criada', 'empresa.atualizada', 'fornecedor.chave_pix.validada', 'fornecedor.chave_pix.bloqueada') then
+    if coalesce(e.origem, '') not in ('singu', 'promo_singu') then
+      raise exception '% de origem não aceita: %', e.tipo, coalesce(e.origem, '(vazia)');
+    end if;
+    v_ret := case when e.tipo like 'empresa.%' then private.singu_empresa(e.evento_id) else private.singu_chave_pix(e.evento_id) end;
+    return jsonb_build_object('tratador', 'finance', 'tipo', e.tipo, 'resultado', v_ret);
+  end if;
+
   v_gatilho := private.gatilho_do_evento(e.tipo);
   if v_gatilho is not null then
     v_oc := private.oc_do_evento(e.ids, e.dados);

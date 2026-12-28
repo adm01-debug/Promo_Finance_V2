@@ -3,6 +3,8 @@
 
 | de | colunas | para | colunas | on delete | on update |
 |---|---|---|---|---|---|
+| private.contas_dispensadas_depois | conta_pagar_id | public.contas_pagar | id | CASCADE | NO ACTION |
+| private.fornecedor_chaves | fornecedor_id | public.fornecedores | id | CASCADE | NO ACTION |
 | public.acoes_recomendadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | created_by | auth.users | id | NO ACTION | NO ACTION |
@@ -64,6 +66,7 @@
 | public.clientes | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.clientes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.competencias_arquivadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.compras_encerradas | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.conciliacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.conciliacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.configuracoes_aprovacao | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -132,6 +135,8 @@
 | public.execucoes_cobranca | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.execucoes_regua_cobranca | conta_receber_id | public.contas_receber | id | CASCADE | NO ACTION |
 | public.execucoes_regua_cobranca | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.exigencia_fornecedor_registro | alterado_por | auth.users | id | SET NULL | NO ACTION |
+| public.exigencia_fornecedor_registro | categoria_id | public.categorias | id | NO ACTION | NO ACTION |
 | public.expert_conversations | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.expert_conversations | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.expert_messages | conversation_id | public.expert_conversations | id | CASCADE | NO ACTION |
@@ -189,7 +194,9 @@
 | public.movimentacoes | categoria_id | public.categorias | id | SET NULL | NO ACTION |
 | public.movimentacoes | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.movimentacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
+| public.movimentacoes | conta_pagar_desfeita_id | public.contas_pagar | id | RESTRICT | NO ACTION |
 | public.movimentacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.movimentacoes | estorno_de | public.movimentacoes | id | RESTRICT | NO ACTION |
 | public.n8n_dispatch_logs | config_id | public.n8n_workflow_configs | id | SET NULL | NO ACTION |
 | public.n8n_workflow_configs | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.negativacoes | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
@@ -216,10 +223,17 @@
 | public.pagamento_solicitado_parcelas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.pagamento_solicitado_parcelas | evento_id | public.evento_inbox | evento_id | NO ACTION | NO ACTION |
 | public.pagamento_solicitado_parcelas | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
+| public.pagamentos_desfeitos | conta_pagar_id | public.contas_pagar | id | RESTRICT | NO ACTION |
+| public.pagamentos_desfeitos | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.pagamentos_desfeitos | estorno_id | public.movimentacoes | id | RESTRICT | NO ACTION |
+| public.pagamentos_desfeitos | movimentacao_id | public.movimentacoes | id | RESTRICT | NO ACTION |
 | public.pagamentos_nao_realizados | conta_pagar_id | public.contas_pagar | id | NO ACTION | NO ACTION |
 | public.pagamentos_nao_realizados | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.pagamentos_nao_realizados | motivo | public.pagamento_nao_realizado_motivos | codigo | NO ACTION | NO ACTION |
 | public.pagamentos_recorrentes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.pagamentos_sem_cadastro | conta_pagar_id | public.contas_pagar | id | CASCADE | NO ACTION |
+| public.pagamentos_sem_cadastro | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.pagamentos_sem_cadastro | pago_por | auth.users | id | SET NULL | NO ACTION |
 | public.papeis_alcada_pagamento | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.parcelas_acordo | acordo_id | public.acordos_parcelamento | id | CASCADE | NO ACTION |
 | public.partidas_contabeis | empresa_id | public.empresas | id | CASCADE | NO ACTION |

@@ -118,7 +118,9 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_750f942dec954ad99332 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_transferencia_dentro_do_devido | BEFORE | INSERT | ROW | enabled | private.pagamento_dentro_do_devido |
 | trg_transferencia_falha_nao_realizado | AFTER | UPDATE | ROW | enabled | private.transferencia_falha_abre_nao_realizado |
+| trg_transferencia_refaz_encerramento | AFTER | UPDATE | ROW | enabled | private.refaz_encerramento |
 | trg_transferencia_so_pelo_servidor | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.transferencia_so_pelo_servidor |
 
 

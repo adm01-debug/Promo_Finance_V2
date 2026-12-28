@@ -9,6 +9,7 @@ DECLARE
   v_empresa_id uuid;
   v_solicitante_id uuid;
   v_fornecedor_id uuid;
+  v_categoria_id uuid;
   v_valor numeric;
   v_lancador_id uuid;
   v_valor_alcada numeric;
@@ -22,8 +23,8 @@ BEGIN
   END IF;
 
   -- FOR UPDATE serializa aprovações concorrentes da mesma solicitação.
-  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.valor, cp.user_id
-    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_valor, v_lancador_id
+  SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id
+    INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id
   FROM public.solicitacoes_aprovacao s
   LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id
   WHERE s.id = p_solicitacao_id
@@ -45,12 +46,15 @@ BEGIN
 
   -- Alçada por papel (A9 / DD-43): até o limite aprova o analista financeiro;
   -- acima, só a Diretora Financeira, sem teto. O valor que conta é o maior entre
-  -- a conta, o total da ordem de compra e a soma do dia para o fornecedor.
+  -- a conta, o total da ordem de compra e a soma do dia para quem recebe.
   v_valor_alcada := private.valor_para_alcada(v_conta_pagar_id, v_valor);
-  IF v_fornecedor_id IS NOT NULL AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
+  -- Sem fornecedor cadastrado, a faixa é a mesma. A tarifa só dispensa aprovação até o limite.
+  IF (NOT private.dispensa_aprovacao(v_conta_pagar_id, v_fornecedor_id, v_categoria_id)
+      OR v_valor_alcada > private.alcada_limite_analista())
+     AND NOT private.aprovador_na_alcada(v_uid, v_valor_alcada) THEN
     RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
       DETAIL = format(
-        'Pagamento a fornecedor de R$ %s (R$ %s na alçada, com a ordem de compra e a soma do dia): até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira.',
+        'Pagamento de R$ %s (R$ %s na alçada, com a ordem de compra e a soma do dia): até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira.',
         v_valor, v_valor_alcada, private.alcada_limite_analista()
       );
   END IF;

@@ -53,6 +53,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_perf_alerts_created_severity | btree | created_at, severity | não | sim |  | `CREATE INDEX idx_perf_alerts_created_severity ON public.performance_alerts USING btree (created_at DESC, severity)` |
+| performance_alerts_aberto_por_chave | btree | source, alert_key, created_at | não | sim | `(resolved_at IS NULL)` | `CREATE INDEX performance_alerts_aberto_por_chave ON public.performance_alerts USING btree (source, alert_key, created_at DESC) WHERE (resolved_at IS NULL)` |
 | performance_alerts_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX performance_alerts_pkey ON public.performance_alerts USING btree (id)` |
 | performance_alerts_source_alert_key_alert_hour_key | btree | source, alert_key, alert_hour | sim | sim |  | `CREATE UNIQUE INDEX performance_alerts_source_alert_key_alert_hour_key ON public.performance_alerts USING btree (source, alert_key, alert_hour)` |
 
@@ -75,6 +76,8 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | performance_alerts_notify_trigger | AFTER | INSERT | ROW | enabled | public.notify_performance_alert_trigger |
+| trg_aviso_de_desempenho_sem_repetir | BEFORE | INSERT | ROW | enabled | private.aviso_de_desempenho_sem_repetir |
+| trg_aviso_de_desempenho_tenta_de_novo | AFTER | UPDATE | ROW | enabled | public.notify_performance_alert_trigger |
 
 
 ## Grants

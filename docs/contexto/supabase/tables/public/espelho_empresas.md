@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -19,7 +19,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
-| 2 | `empresa_id` | `uuid` | não |  |  |  |
+| 2 | `empresa_id` | `uuid` | sim |  |  |  |
 | 3 | `source` | `text` | não | `'singu.companies'::text` |  |  |
 | 4 | `source_id` | `uuid` | não |  |  |  |
 | 5 | `papel` | `text` | não | `'cliente'::text` |  |  |
@@ -37,6 +37,7 @@
 | 17 | `synced_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 18 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 19 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 20 | `versao_registro` | `bigint` | sim |  |  |  |
 
 
 ## Constraints
@@ -60,6 +61,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| espelho_empresas_do_grupo | btree | source, source_id, papel | sim | sim | `(empresa_id IS NULL)` | `CREATE UNIQUE INDEX espelho_empresas_do_grupo ON public.espelho_empresas USING btree (source, source_id, papel) WHERE (empresa_id IS NULL)` |
 | espelho_empresas_empresa_id_source_source_id_papel_key | btree | empresa_id, source, source_id, papel | sim | sim |  | `CREATE UNIQUE INDEX espelho_empresas_empresa_id_source_source_id_papel_key ON public.espelho_empresas USING btree (empresa_id, source, source_id, papel)` |
 | espelho_empresas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX espelho_empresas_pkey ON public.espelho_empresas USING btree (id)` |
 | idx_espelho_empresas_cnpj | btree | cnpj_cpf | não | sim |  | `CREATE INDEX idx_espelho_empresas_cnpj ON public.espelho_empresas USING btree (cnpj_cpf)` |
@@ -68,16 +70,6 @@
 
 
 ## Policies (RLS)
-
-### `espelho_empresas escrita admin`
-
-| campo | valor |
-|---|---|
-| comando | ALL |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND empresa_acessivel(empresa_id))` |
 
 ### `espelho_empresas leitura autenticada`
 
@@ -101,5 +93,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

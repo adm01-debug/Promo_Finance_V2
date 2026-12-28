@@ -138,11 +138,11 @@ BEGIN
       AND a.alert_key IN ('job_failed:' || u.jobname,
                           'job_stale:' || u.jobname,
                           'job_never_ran:' || u.jobname)
-      AND u.ok_em > a.created_at
+      AND u.ok_em > COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at)
       -- E-215: o alerta não pode nascer resolvido. Dentro da transação, now() é
       -- o mesmo valor que preencheu created_at, então esta condição é falsa para
       -- a linha recém-inserida: o alerta sobrevive pelo menos uma rodada.
-      AND a.created_at < now() - interval '1 minute'
+      AND COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) < now() - interval '1 minute'
       -- E-215: e não fecha se houve falha nova DEPOIS de ele ter sido levantado —
       -- é o que mantém visível a falha intermitente de job de alta frequência.
       AND NOT EXISTS (
@@ -151,7 +151,7 @@ BEGIN
         JOIN cron.job j2 ON j2.jobid = d2.jobid
         WHERE j2.jobname = u.jobname
           AND d2.status = 'failed'
-          AND d2.end_time > a.created_at
+          AND d2.end_time > COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at)
       )
     RETURNING 1
   )

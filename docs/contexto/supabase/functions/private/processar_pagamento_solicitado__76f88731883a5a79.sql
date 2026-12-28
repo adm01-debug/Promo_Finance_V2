@@ -46,6 +46,7 @@ DECLARE
   v_max           integer;
   v_residuo       numeric;
   v_evento_liberador uuid;
+  v_retido        text;
 BEGIN
   -- Checagem de dados completos: o que falta aqui recusa o evento inteiro.
   IF v_oc IS NULL THEN
@@ -126,6 +127,16 @@ BEGIN
   -- Serializa os pedidos da mesma OC (dois eventos ao mesmo tempo).
   PERFORM pg_advisory_xact_lock(hashtextextended('pagamento.solicitado:' || v_oc::text, 0));
 
+  -- Pedido reenviado: valor e parcelas são os do primeiro. Parcela a mais criaria uma conta além do
+  -- valor da compra; o Supply cancela e refaz.
+  IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = v_oc)
+     AND EXISTS (SELECT 1 FROM jsonb_array_elements(v_parcelas) x
+                  WHERE NOT EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
+                                     WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = (x.value ->> 'parcela')::int)) THEN
+    RAISE EXCEPTION 'OC %: já existe pedido de pagamento com % parcela(s) e chegou outro com %', v_oc,
+      (SELECT count(*) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = v_oc), v_n;
+  END IF;
+
   -- Favorecido por referência ao cadastro: fornecedor do Finance pelo CNPJ (da
   -- empresa pagadora ou sem empresa); ausente → cadastrado aqui, sem chave PIX
   -- (a chave só vale depois de validada, PR #772).
@@ -186,6 +197,10 @@ BEGIN
     IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
                 WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k) THEN
       v_ja_existiam := v_ja_existiam + 1;   -- nunca duas contas para a mesma parcela
+      -- O valor também é o do primeiro; se veio outro, quem cuida do pagamento precisa ver.
+      UPDATE public.pagamento_solicitado_parcelas p
+         SET pendencias = array_append(array_remove(p.pendencias, 'valor_mudou_no_supply'), 'valor_mudou_no_supply')
+       WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k AND p.valor_solicitado <> v_valor;
       CONTINUE;
     END IF;
 
@@ -194,16 +209,20 @@ BEGIN
     -- `liberar_parcelas` não volta nela (só mexe em 'aguardando_gatilho'), então
     -- sem isso a trilha de auditoria da liberação ficaria vazia para sempre.
     v_evento_liberador := NULL;
-    IF v_gatilho <> 'entrada' THEN
+    v_retido := private.saldo_retido(v_oc, v_gatilho, v_compra);
+    IF v_gatilho <> 'entrada' AND v_retido IS NULL THEN
       SELECT i.evento_id INTO v_evento_liberador
         FROM public.evento_inbox i
        WHERE private.gatilho_do_evento(i.tipo) = v_gatilho
          AND private.oc_do_evento(i.ids, i.dados) = v_oc
-       ORDER BY i.recebido_em
+       ORDER BY i.recebido_em DESC
        LIMIT 1;
     END IF;
     v_liberada := v_gatilho = 'entrada' OR v_evento_liberador IS NOT NULL;
     v_pend := v_pend_base;
+    IF v_retido <> 'sem_aviso' THEN
+      v_pend := v_pend || v_retido;
+    END IF;
     v_conta_id := gen_random_uuid();
 
     -- Crédito do fornecedor (B7): FIFO, mesma empresa pagadora. Calculado antes
@@ -305,6 +324,15 @@ BEGIN
     v_criadas := v_criadas + 1;
   END LOOP;
 
+  -- O Supply reenviou o pedido com outra quantidade. Valor e parcelas seguem os do primeiro;
+  -- quem cuida do pagamento precisa ver.
+  IF v_ja_existiam > 0 AND private.numero_ou_zero(v_compra ->> 'quantidade_total') <> private.quantidade_da_compra(v_oc) THEN
+    UPDATE public.pagamento_solicitado_parcelas p
+       SET pendencias = array_append(array_remove(p.pendencias, 'quantidade_mudou_no_supply'), 'quantidade_mudou_no_supply')
+     WHERE p.supply_pedido_compra_id = v_oc;
+  END IF;
+  -- Compra encerrada antes deste pedido: as parcelas nascem e já são ajustadas.
+  PERFORM private.aplica_encerramento(v_oc);
   RETURN jsonb_build_object('oc', v_oc, 'criadas', v_criadas, 'ja_existiam', v_ja_existiam);
 END
 $function$
