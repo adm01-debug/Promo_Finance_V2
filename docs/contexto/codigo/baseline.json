@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c278672b58ac319a8173edb72e12afae7199d94",
+  "commit": "1784ca5e4e812179f221c1f34e16e311b9f30f7b",
   "branch": "main",
-  "data_commit": "2026-12-28T21:34:20Z",
+  "data_commit": "2026-12-28T21:48:55Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1784ca5",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)"
+   },
+   {
+    "sha": "c3f70d5",
+    "data": "2026-12-28",
+    "assunto": "chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)"
+   },
+   {
+    "sha": "744e39b",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump the radix-ui group with 25 updates (#1462)"
+   },
    {
     "sha": "4c27867",
     "data": "2026-12-28",
@@ -116,21 +131,6 @@
     "sha": "6406240",
     "data": "2026-12-27",
     "assunto": "fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)"
-   },
-   {
-    "sha": "7e22395",
-    "data": "2026-12-27",
-    "assunto": "fix: avisos e valor anual na recomendação tributária; alertas do PDF sem sobreposição (#1418)"
-   },
-   {
-    "sha": "a8ddfb3",
-    "data": "2026-12-27",
-    "assunto": "chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)"
-   },
-   {
-    "sha": "beea246",
-    "data": "2026-12-27",
-    "assunto": "fix: portal do cliente copia o link completo, não só o token (#1441)"
    }
   ],
   "arquivos_mudados_7d": 1317,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 174
+    "mudancas": 173
    },
    {
     "pasta": "src/components/contabilidade",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 158
+    "mudancas": 157
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/dashboard",
@@ -206,20 +206,20 @@
     "mudancas": 16
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 15
+   },
+   {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 15
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 13
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/lib/navigation.ts",
     "mudancas": 7
    },
    {
@@ -296,23 +292,27 @@
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/navigation.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 375
+    "commits": 372
    },
    {
     "autor": "Copilot",
     "commits": 65
    },
    {
-    "autor": "Copilot App",
-    "commits": 6
+    "autor": "dependabot[bot]",
+    "commits": 9
    },
    {
-    "autor": "dependabot[bot]",
+    "autor": "Copilot App",
     "commits": 6
    },
    {

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)",
+   "chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)",
+   "chore(deps): bump the radix-ui group with 25 updates (#1462)",
    "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)",
-   "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)",
-   "chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)",
-   "chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)",
-   "chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)"
+   "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
