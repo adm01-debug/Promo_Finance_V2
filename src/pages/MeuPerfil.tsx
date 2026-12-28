@@ -68,7 +68,7 @@ export default function MeuPerfil() {
       // Ele é best-effort: a falha dele não invalida o save.
       try {
         await invokeEdge(
-          'sync-profile-to-bitrix',
+          'perfil-sincronizar',
           { telefone: telefone.trim() || null, avatar_url: avatarUrl.trim() || null },
           { silent: true, signOutOn401: false }
         );

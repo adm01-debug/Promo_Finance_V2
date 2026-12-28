@@ -12,7 +12,7 @@ import { withEdgeObservability, segundoPlano } from '../_shared/edge-observabili
  * para nao quebrar o app publicado). Persiste telefone normalizado, avatar e
  * nome em `public.profiles` e registra a alteracao em `audit_logs`.
  */
-const log = createLogger('sync-profile-to-bitrix');
+const log = createLogger('perfil-sincronizar');
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -43,7 +43,7 @@ function normalizePhone(v: unknown): string | null {
 }
 
 Deno.serve(
-  withEdgeObservability('sync-profile-to-bitrix', async (req) => {
+  withEdgeObservability('perfil-sincronizar', async (req) => {
     const _t0 = Date.now();
     try {
       const cors = corsHeadersPara(req);
@@ -90,7 +90,7 @@ Deno.serve(
         .eq('id', user.id)
         .maybeSingle();
       if (profileErr) {
-        log.error('[sync-profile-to-bitrix] leitura do perfil falhou:', {
+        log.error('[perfil-sincronizar] leitura do perfil falhou:', {
           error_message: mensagemErro(profileErr),
         });
         return res({ ok: false, error: 'profile_read_failed' }, 500);
@@ -131,7 +131,7 @@ Deno.serve(
           details: 'Sincronizacao nativa do perfil (telefone/avatar)',
         });
         if (auditError) {
-          log.error('[sync-profile-to-bitrix] audit insert falhou:', {
+          log.error('[perfil-sincronizar] audit insert falhou:', {
             error_message: mensagemErro(auditError),
           });
         }
@@ -148,7 +148,7 @@ Deno.serve(
         });
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
-        log.error('[sync-profile-to-bitrix] error', {
+        log.error('[perfil-sincronizar] error', {
           error_message: mensagemErro(msg),
           context: contextoErro(msg),
         });
@@ -165,12 +165,12 @@ Deno.serve(
             details: 'Falha ao salvar o perfil',
           });
           if (auditError) {
-            log.error('[sync-profile-to-bitrix] audit insert falhou:', {
+            log.error('[perfil-sincronizar] audit insert falhou:', {
               error_message: mensagemErro(auditError),
             });
           }
         } catch (auditErr) {
-          log.error('[sync-profile-to-bitrix] audit insert falhou:', {
+          log.error('[perfil-sincronizar] audit insert falhou:', {
             error_message: mensagemErro(auditErr),
           });
         }

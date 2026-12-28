@@ -157,7 +157,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['simular-presumido', 'json', 'jwt', true],
   ['simular-real', 'json', 'jwt', true],
   ['simular-simples', 'json', 'jwt', true],
-  ['sincronizar-anomalia-bitrix24', 'json', 'jwt', true],
+  ['anomalia-registrar', 'json', 'jwt', true],
   ['sincronizar-elisao-tarefa', 'json', 'jwt', false],
   ['sincronizar-espelho-fontes', 'json', 'secret', false],
   ['sso-callback', 'form', 'jwt', false],
@@ -170,7 +170,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['sync-catalogo-cclasstrib', 'none', 'secret', false],
   ['sync-catalogo-ncm-nbs', 'none', 'secret', false],
   ['sync-fundamentacao-legal', 'none', 'secret', false],
-  ['sync-profile-to-bitrix', 'text', 'jwt', true],
+  ['perfil-sincronizar', 'text', 'jwt', true],
   ['tarefas-api', 'json', 'secret', false], // API do sistema dono das tarefas; HMAC pelo segredo do kit
   ['tarefas-inbox', 'text', 'hmac', false], // recebedor do dono das tarefas; HMAC sobre x-timestamp + corpo
   ['upload-anexo', 'form', 'jwt', true],

@@ -3,7 +3,7 @@
  *
  * `profiles.telefone` e `profiles.avatar_url` existem em produção e estavam
  * sempre nulos (0 de 3 perfis com telefone) porque a tela só editava o nome.
- * A edge function `sync-profile-to-bitrix` espelha exatamente esses dois
+ * A edge function `perfil-sincronizar` espelha exatamente esses dois
  * campos e devolvia `nothing_to_sync`. Estes testes cobrem: salvar os campos
  * novos, disparar o espelho e não derrubar o save quando a integração falha.
  */
@@ -90,7 +90,7 @@ describe('MeuPerfil — telefone e espelho no CRM', () => {
 
     await waitFor(() =>
       expect(mocks.invokeEdge).toHaveBeenCalledWith(
-        'sync-profile-to-bitrix',
+        'perfil-sincronizar',
         { telefone: '+55 11 99999-0000', avatar_url: 'https://cdn.exemplo.com/ana.png' },
         { silent: true, signOutOn401: false }
       )
