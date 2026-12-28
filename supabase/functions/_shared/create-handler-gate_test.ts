@@ -70,7 +70,6 @@ const PENDENTES_CREATE_HANDLER: readonly string[] = [
   'simular-presumido',
   'simular-real',
   'simular-simples',
-  'anomalia-registrar',
   'sso-callback',
   'sso-generate-metadata',
   'sso-initiate',

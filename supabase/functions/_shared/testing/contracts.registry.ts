@@ -157,7 +157,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['simular-presumido', 'json', 'jwt', true],
   ['simular-real', 'json', 'jwt', true],
   ['simular-simples', 'json', 'jwt', true],
-  ['anomalia-registrar', 'json', 'jwt', true],
   ['sincronizar-elisao-tarefa', 'json', 'jwt', false],
   ['sincronizar-espelho-fontes', 'json', 'secret', false],
   ['sso-callback', 'form', 'jwt', false],
