@@ -91,8 +91,8 @@ SELECT matches((SELECT string_agg(DISTINCT a.mensagem, ' | ') FROM public.alerta
 SELECT is(private.ja_saiu(pg_temp.id('e'), 0)::numeric(12, 2), 80.00, 'e continua contando como dinheiro que saiu');
 
 -- 5. Ninguém escreve por fora ----------------------------------------------------------------------------------------------
-SELECT is(pg_temp.api('otto', format('INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, descricao, ref_origem) VALUES (%L, ''saida'', 1, now(), ''_t'', ''pix:%s'') RETURNING ''entrou''', (SELECT empresa FROM _fx), gen_random_uuid())), 'Lançamento de PIX nasce com a confirmação do banco', 'lançamento de PIX não se forja');
-SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET valor = 1 WHERE conta_pagar_id = %L RETURNING ''mudou''', pg_temp.id('a'))), 'Lançamento de PIX confirmado não muda nem se exclui', 'nem muda, nem pelo servidor');
+SELECT is(pg_temp.api('otto', format('INSERT INTO public.movimentacoes (empresa_id, tipo, valor, data_movimentacao, descricao, ref_origem) VALUES (%L, ''saida'', 1, now(), ''_t'', ''pix:%s'') RETURNING ''entrou''', (SELECT empresa FROM _fx), gen_random_uuid())), 'Este lançamento nasce com a confirmação do Asaas', 'lançamento de PIX não se forja');
+SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET valor = 1 WHERE conta_pagar_id = %L RETURNING ''mudou''', pg_temp.id('a'))), 'Lançamento confirmado pelo Asaas não muda nem se exclui', 'nem muda, nem pelo servidor');
 SELECT ok(pg_temp.api('otto', format('UPDATE public.movimentacoes SET deleted_at = now() WHERE conta_pagar_id = %L RETURNING ''mudou''', pg_temp.id('a'))) ~ 'não muda nem se exclui|não se altera', 'nem some');
 SELECT is(pg_temp.api('otto', format('UPDATE public.movimentacoes SET observacoes = ''_t'' WHERE conta_pagar_id = %L RETURNING ''ok''', pg_temp.id('a'))), 'ok', 'a observação muda');
 SELECT is(private.impedimento_desfazer((SELECT m.id FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id('a'))) ->> 'codigo', 'pix_enviado', 'e PIX que saiu não se desfaz à mão');
@@ -100,10 +100,10 @@ SELECT is(private.impedimento_desfazer((SELECT m.id FROM public.movimentacoes m 
 -- Entrou sem conta bancária: liga uma vez à conta certa, e só isso.
 CREATE TEMP TABLE _nova AS SELECT gen_random_uuid() AS id;
 INSERT INTO public.contas_bancarias (id, empresa_id, banco, codigo_banco, nome, agencia, conta, tipo_conta, saldo_atual) SELECT n.id, semconta, 'Asaas', '461', '_t Asaas 2', '1', '9', 'corrente', 1000 FROM _fx, _nova n;
-SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L, valor = 1 WHERE conta_pagar_id = %L RETURNING ''mudou''', (SELECT id FROM _nova), pg_temp.id('d'))), 'Lançamento de PIX confirmado não muda nem se exclui', 'com o valor junto, não');
+SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L, valor = 1 WHERE conta_pagar_id = %L RETURNING ''mudou''', (SELECT id FROM _nova), pg_temp.id('d'))), 'Lançamento confirmado pelo Asaas não muda nem se exclui', 'com o valor junto, não');
 SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L WHERE conta_pagar_id = %L RETURNING ''ligou''', (SELECT id FROM _nova), pg_temp.id('d'))) || ' ' || (SELECT saldo_atual::numeric(12, 2) FROM public.contas_bancarias b, _nova n WHERE b.id = n.id), 'ligou 1000.00', 'só a conta bancária, sim');
 SELECT is((SELECT saldo_atual::numeric(12, 2) FROM public.contas_bancarias b, _nova n WHERE b.id = n.id), 950.00, 'e o saldo dela passa a contar a saída');
-SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L WHERE conta_pagar_id = %L RETURNING ''mudou''', (SELECT itau FROM _fx), pg_temp.id('d'))), 'Lançamento de PIX confirmado não muda nem se exclui', 'uma vez só');
+SELECT is(pg_temp.api('servidor', format('UPDATE public.movimentacoes SET conta_bancaria_id = %L WHERE conta_pagar_id = %L RETURNING ''mudou''', (SELECT itau FROM _fx), pg_temp.id('d'))), 'Lançamento confirmado pelo Asaas não muda nem se exclui', 'uma vez só');
 SELECT pg_temp.conta('x', 70);
 SELECT is(pg_temp.pix('x', 70), 'ok', 'PIX a caminho');
 UPDATE public.contas_pagar SET status = 'cancelado' WHERE id = pg_temp.id('x');

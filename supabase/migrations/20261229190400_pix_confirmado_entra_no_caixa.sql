@@ -20,10 +20,10 @@ BEGIN
       RETURN NEW;
     END IF;
     IF TG_OP <> 'INSERT' AND OLD.ref_origem LIKE 'pix:%' THEN
-      RAISE EXCEPTION 'Lançamento de PIX confirmado não muda nem se exclui' USING ERRCODE = '42501';
+      RAISE EXCEPTION 'Lançamento confirmado pelo Asaas não muda nem se exclui' USING ERRCODE = '42501';
     END IF;
     IF TG_OP <> 'DELETE' AND NEW.ref_origem LIKE 'pix:%' THEN
-      RAISE EXCEPTION 'Lançamento de PIX nasce com a confirmação do banco' USING ERRCODE = '42501';
+      RAISE EXCEPTION 'Este lançamento nasce com a confirmação do Asaas' USING ERRCODE = '42501';
     END IF;
   END IF;
   RETURN COALESCE(NEW, OLD);
