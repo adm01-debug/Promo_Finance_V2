@@ -2756,6 +2756,43 @@ export type Database = {
         }
         Relationships: []
       }
+      ausencias_alcada: {
+        Row: {
+          encerrada_em: string | null
+          encerrada_por: string | null
+          fim: string
+          id: string
+          inicio: string
+          marcada_em: string
+          motivo: string | null
+          registrada_por: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          fim: string
+          id?: string
+          inicio: string
+          marcada_em?: string
+          motivo?: string | null
+          registrada_por?: string | null
+          user_id: string
+        }
+        Update: {
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          fim?: string
+          id?: string
+          inicio?: string
+          marcada_em?: string
+          motivo?: string | null
+          registrada_por?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       bling_sync_logs: {
         Row: {
           created_at: string
