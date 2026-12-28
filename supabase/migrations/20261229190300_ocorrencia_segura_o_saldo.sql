@@ -421,13 +421,10 @@ BEGIN
                'valor_do_ajuste', v_conta,
                'compra_encerrada_evento_id', e.evento_id)
        WHERE c.id = r.conta_pagar_id;
-      -- Já saiu tudo o que era devido nela: a conta fecha. Sem aprovação valendo, fica como parcial, sem nada a pagar.
+      -- Já saiu tudo o que era devido nela: sem aprovação valendo, fica como parcial, sem nada a pagar.
+      -- Esta função roda como dona da tabela (a trava de status não a barra); a conta fecha sempre.
       IF v_conta > 0 AND v_conta <= r.conta_paga THEN
-        BEGIN
-          UPDATE public.contas_pagar c SET status = 'pago' WHERE c.id = r.conta_pagar_id;
-        EXCEPTION WHEN insufficient_privilege THEN
-          NULL;
-        END;
+        UPDATE public.contas_pagar c SET status = 'pago' WHERE c.id = r.conta_pagar_id;
       END IF;
     END IF;
   END LOOP;
