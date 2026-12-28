@@ -33,10 +33,10 @@ export interface MetricasSLO {
   calculadoEm: string;
 }
 
-/** Agrega vw_edge_health + cron history em MetricasSLO. */
-async function coletarMetricas(
+/** Agrega vw_edge_health + contagem das rotinas em MetricasSLO. */
+export async function coletarMetricas(
   edgesBrutos: readonly any[],
-  cronRecent: readonly any[]
+  rotinas: { sucesso: number; falha: number }
 ): Promise<MetricasSLO> {
   const edges = edgesBrutos as any[];
   const totalReq = edges.reduce((s, r) => s + Number(r.total_calls || 0), 0);
@@ -46,10 +46,11 @@ async function coletarMetricas(
   const p50 = percentile(latencias, 50);
   const p95 = percentile(latencias, 95);
   const p99 = percentile(latencias, 99);
-  const cronOk = cronRecent.filter((r) => r.status === 'succeeded').length;
-  const cronFail = cronRecent.filter((r) => r.status === 'failed').length;
-  const uptime =
-    cronRecent.length > 0 ? Number(((cronOk / cronRecent.length) * 100).toFixed(2)) : 100;
+  const cronOk = rotinas.sucesso;
+  const cronFail = rotinas.falha;
+  const totalRotinas = cronOk + cronFail;
+  // Nenhuma rotina em 24 h não é "100% no ar": é o agendador parado.
+  const uptime = totalRotinas > 0 ? Number(((cronOk / totalRotinas) * 100).toFixed(2)) : 0;
 
   const edgesHealth: Record<string, any> = {};
   for (const r of edges) {
@@ -102,19 +103,18 @@ export const handler = async (req: Request) => {
 
   try {
     const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-
     // Edge health view (já existe)
     const { data: edgeHealth } = await sb.from('vw_edge_health' as never).select('*');
     const edges = (edgeHealth ?? []) as any[];
 
-    // Cron history últimas 24h
-    const { data: cronHist } = await (sb as any).rpc('get_cron_run_history', { p_limit: 500 });
-    const cronRecent = ((cronHist ?? []) as any[]).filter(
-      (r) => r.start_time && new Date(r.start_time).toISOString() >= since
-    );
+    // Rotinas das últimas 24 h, contadas no banco: são milhares por dia.
+    const { data: rotinas, error: erroRotinas } = await (sb as any).rpc('rotinas_do_dia');
+    if (erroRotinas) throw new Error(`rotinas_do_dia: ${erroRotinas.message}`);
 
-    const metricas = await coletarMetricas(edges, cronRecent);
+    const metricas = await coletarMetricas(edges, {
+      sucesso: Number(rotinas?.sucesso ?? 0),
+      falha: Number(rotinas?.falha ?? 0),
+    });
     const { p95, totalReq, taxaErro, uptime } = metricas;
     const hoje = metricas.hoje;
 

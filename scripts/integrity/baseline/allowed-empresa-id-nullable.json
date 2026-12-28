@@ -212,6 +212,11 @@
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
     },
     {
+      "tabela": "expert_conversations",
+      "dimensao": "not_null",
+      "motivo": "a coluna já existe em produção e aceita vazio (conversa sem empresa escolhida); entrou na montagem do zero em 20261229160000. A linha sem empresa segue visível só para o dono dela"
+    },
+    {
       "tabela": "extrato_bancario",
       "dimensao": "not_null",
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
@@ -505,6 +510,16 @@
       "tabela": "sso_providers",
       "dimensao": "not_null",
       "motivo": "tabela já é notavelmente tenant-aware e preencher empresa_id em todas as linhas não é possível sem decisão de produto; ratchet: sair desta lista quando o backfill + NOT NULL da etapa 110 for estendido a esta tabela"
+    },
+    {
+      "tabela": "sso_role_mappings",
+      "dimensao": "fk_empresas",
+      "motivo": "a coluna já existe em produção sem chave para empresas; entrou na montagem do zero em 20261229160100, igual ao banco real"
+    },
+    {
+      "tabela": "sso_role_mappings",
+      "dimensao": "not_null",
+      "motivo": "a coluna já existe em produção e aceita vazio (regra que vale para todas as empresas do provedor); entrou na montagem do zero em 20261229160100"
     },
     {
       "tabela": "templates_cobranca",
