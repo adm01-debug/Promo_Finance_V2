@@ -2,15 +2,17 @@ import { assertEquals } from 'https://deno.land/x/std@0.208.0/assert/mod.ts';
 import { createHandler, hashChave, type Dependencias } from './index.ts';
 
 const respostaValida = {
-    contrato_versao: '1.4',
-    fonte: 'finance',
-    gerado_em: '2026-12-29T09:00:00-03:00',
-    sinal_de_vida: '2026-12-29T09:00:00-03:00',
-    data_de_estreia: '2027-01-05',
-    itens: [],
-    cadastros: {
-      empresas: [{ chave: '65e722b9-0000-4000-8000-000000000000', nome: 'Brasil Marcas', ativo: true }],
-    },
+  contrato_versao: '1.4',
+  fonte: 'finance',
+  gerado_em: '2026-12-29T09:00:00-03:00',
+  sinal_de_vida: '2026-12-29T09:00:00-03:00',
+  data_de_estreia: '2027-01-05',
+  itens: [],
+  cadastros: {
+    empresas: [
+      { chave: '65e722b9-0000-4000-8000-000000000000', nome: 'Brasil Marcas', ativo: true },
+    ],
+  },
 };
 
 function depsDeTeste(erro: { message?: string; code?: string } | null = null) {

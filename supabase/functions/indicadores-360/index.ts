@@ -32,7 +32,10 @@ export async function hashChave(chave: string): Promise<string> {
 
 export interface Dependencias {
   clientDeServico: () => {
-    rpc: (fn: string, params: Record<string, unknown>) => Promise<{
+    rpc: (
+      fn: string,
+      params: Record<string, unknown>
+    ) => Promise<{
       data: unknown;
       error: { message?: string; code?: string } | null;
     }>;
@@ -48,7 +51,10 @@ export function createHandler(deps: Dependencias): (req: Request) => Promise<Res
 
     const chave = (req.headers.get(CABECALHO_DA_CHAVE) ?? '').trim();
     if (!chave) {
-      return json({ error: 'credencial_ausente', message: 'Cabeçalho X-Indicadores-Chave obrigatório.' }, 401);
+      return json(
+        { error: 'credencial_ausente', message: 'Cabeçalho X-Indicadores-Chave obrigatório.' },
+        401
+      );
     }
 
     const { data, error } = await deps.clientDeServico().rpc('indicadores_360_finance', {
@@ -57,14 +63,24 @@ export function createHandler(deps: Dependencias): (req: Request) => Promise<Res
 
     if (error) {
       if (error.message?.includes('chave_invalida') || error.code === 'P0001') {
-        return json({ error: 'credencial_recusada', message: 'Chave de leitura inválida ou revogada.' }, 401);
+        return json(
+          { error: 'credencial_recusada', message: 'Chave de leitura inválida ou revogada.' },
+          401
+        );
       }
-      return json({ error: 'erro_interno', message: 'Não foi possível calcular os indicadores.' }, 500);
+      return json(
+        { error: 'erro_interno', message: 'Não foi possível calcular os indicadores.' },
+        500
+      );
     }
 
     return new Response(JSON.stringify(data), {
       status: 200,
-      headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+      headers: {
+        ...CORS,
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      },
     });
   };
 }

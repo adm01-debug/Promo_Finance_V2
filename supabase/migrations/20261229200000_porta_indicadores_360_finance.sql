@@ -169,8 +169,10 @@ BEGIN
     ) AS j
     FROM public.contas_receber cr
     WHERE cr.status = 'pago'
+      AND COALESCE(cr.valor_recebido, cr.valor) > 0
       AND COALESCE(cr.data_recebimento, cr.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_agora)::date)
     GROUP BY cr.empresa_id
+    HAVING SUM(COALESCE(cr.valor_recebido, cr.valor)) > 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
   -- ---- P04.F5: contas a pagar (pedido 119, item 3) ----
@@ -230,8 +232,10 @@ BEGIN
     ) AS j
     FROM public.contas_pagar cp
     WHERE cp.status = 'pago'
+      AND COALESCE(cp.valor_pago, cp.valor) > 0
       AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_agora)::date)
     GROUP BY cp.empresa_id
+    HAVING SUM(COALESCE(cp.valor_pago, cp.valor)) > 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
   -- ---- P04.F3: saldo por conta e ultima conciliacao (item 4) ----
@@ -251,6 +255,7 @@ BEGIN
     FROM public.contas_bancarias cb
     WHERE cb.ativo
     GROUP BY cb.empresa_id
+    HAVING SUM(cb.saldo_atual) <> 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
   -- ---- P04.F6: impostos apurados por tributo e empresa (item 5) ----
@@ -303,8 +308,8 @@ BEGIN
   RETURN jsonb_build_object(
     'contrato_versao', '1.4',
     'fonte', 'finance',
-    'gerado_em', to_char(v_agora AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SSOF'),
-    'sinal_de_vida', to_char(v_agora AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SSOF'),
+    'gerado_em', to_char(v_agora AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SS') || '-03:00',
+    'sinal_de_vida', to_char(v_agora AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SS') || '-03:00',
     'data_de_estreia', to_char(v_estreia, 'YYYY-MM-DD'),
     'itens', v_itens,
     'cadastros', jsonb_build_object('empresas', v_empresas)
