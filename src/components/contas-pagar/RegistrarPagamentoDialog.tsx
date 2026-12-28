@@ -13,6 +13,7 @@ import { sounds } from '@/lib/sound-feedback';
 import { haptic } from '@/lib/haptic-feedback';
 import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
+import { QuemAssina } from '@/components/aprovacoes/QuemAssina';
 import { useSituacaoAprovacaoConta } from '@/hooks/useSituacaoAprovacaoConta';
 import { exigeAprovacao } from '@/lib/alcadaPagamento';
 import { updateComLockOtimista } from '@/lib/optimistic-lock';
@@ -152,8 +153,12 @@ export function RegistrarPagamentoDialog({
 
   // Aprovada, mas ainda vale? Outra conta para a mesma pessoa pode ter levado a soma do dia
   // para a faixa de cima. Quem responde é o banco; enquanto não responde, não paga.
-  const aprovacaoVencida = requerAprovacao && pedidoAprovado && situacao.data?.liberada === false;
-  const estaAprovado = pedidoAprovado && !aprovacaoVencida && !situacaoNaoResolvida;
+  const esperandoPrazo =
+    pedidoAprovado && !!situacao.data?.libera_em && new Date(situacao.data.libera_em) > new Date();
+  const aprovacaoVencida =
+    requerAprovacao && pedidoAprovado && situacao.data?.liberada === false && !esperandoPrazo;
+  const estaAprovado =
+    pedidoAprovado && !aprovacaoVencida && !esperandoPrazo && !situacaoNaoResolvida;
   const semCadastroBloqueia = situacao.data?.cadastro === 'bloquear';
   const aprovacaoBloqueada =
     alcadaNaoResolvida || situacaoNaoResolvida || (requerAprovacao && !estaAprovado);
@@ -357,6 +362,7 @@ export function RegistrarPagamentoDialog({
           <div className="space-y-3">
             <PagamentoApprovalAlert
               estaAprovado={estaAprovado}
+              esperandoPrazo={esperandoPrazo}
               aprovacaoVencida={aprovacaoVencida}
               temSolicitacaoPendente={temSolicitacaoPendente}
               solicitacaoRejeitada={solicitacaoRejeitada}
@@ -366,6 +372,11 @@ export function RegistrarPagamentoDialog({
               cadastro={situacao.data?.cadastro}
               somaDoDia={situacao.data?.valor_na_alcada}
               limiteAnalista={situacao.data?.limite_analista}
+            />
+            <QuemAssina
+              contaId={conta.id}
+              pendente={temSolicitacaoPendente}
+              dia={form.watch('data_pagamento')}
             />
           </div>
         )}
@@ -547,6 +558,7 @@ export function RegistrarPagamentoDialog({
               ) : aprovacaoBloqueada &&
                 !alcadaNaoResolvida &&
                 !temSolicitacaoPendente &&
+                !esperandoPrazo &&
                 !consultaSolicitacaoNaoResolvida &&
                 !situacaoNaoResolvida ? (
                 <Button
@@ -568,6 +580,7 @@ export function RegistrarPagamentoDialog({
                     updateMutation.isPending ||
                     aprovacaoBloqueada ||
                     semCadastroBloqueia ||
+                    situacao.data?.eu_pedi === true ||
                     !!espera.data
                   }
                   className="gap-2 bg-gradient-to-r from-success to-success/80 shadow-lg shadow-success/25 text-success-foreground"

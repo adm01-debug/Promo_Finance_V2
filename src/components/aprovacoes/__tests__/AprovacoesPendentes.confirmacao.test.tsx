@@ -13,6 +13,9 @@ const mocks = vi.hoisted(() => ({
   pediu: [] as [string, string][],
 }));
 
+vi.mock('@/hooks/useSituacaoAprovacaoConta', () => ({
+  useSituacaoAprovacaoConta: () => ({ data: undefined }),
+}));
 vi.mock('framer-motion', () => ({
   motion: new Proxy(
     {},

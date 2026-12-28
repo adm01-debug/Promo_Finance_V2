@@ -1430,26 +1430,32 @@ export type Database = {
       aprovacao_assinaturas: {
         Row: {
           assinado_em: string
+          como: string | null
           fornecedor_assinado: string | null
           id: string
           solicitacao_id: string
+          titular_ausente: Json | null
           user_id: string
           valor_assinado: number | null
         }
         ComputedFields: never
         Insert: {
           assinado_em?: string
+          como?: string | null
           fornecedor_assinado?: string | null
           id?: string
           solicitacao_id: string
+          titular_ausente?: Json | null
           user_id: string
           valor_assinado?: number | null
         }
         Update: {
           assinado_em?: string
+          como?: string | null
           fornecedor_assinado?: string | null
           id?: string
           solicitacao_id?: string
+          titular_ausente?: Json | null
           user_id?: string
           valor_assinado?: number | null
         }
@@ -3054,6 +3060,43 @@ export type Database = {
           id?: string
           refresh_token?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      ausencias_alcada: {
+        Row: {
+          encerrada_em: string | null
+          encerrada_por: string | null
+          fim: string
+          id: string
+          inicio: string
+          marcada_em: string
+          motivo: string | null
+          registrada_por: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          fim: string
+          id?: string
+          inicio: string
+          marcada_em?: string
+          motivo?: string | null
+          registrada_por?: string | null
+          user_id: string
+        }
+        Update: {
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          fim?: string
+          id?: string
+          inicio?: string
+          marcada_em?: string
+          motivo?: string | null
+          registrada_por?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -20505,6 +20548,10 @@ export type Database = {
         Args: { p_filter_id: string; p_user_id: string }
         Returns: boolean
       }
+      cancelar_liberacao_dupla: {
+        Args: { p_conta_pagar_id: string; p_motivo: string }
+        Returns: undefined
+      }
       cancelar_nfe_estornar_xml_destacado: {
         Args: {
           p_chave_acesso?: string
@@ -20836,6 +20883,7 @@ export type Database = {
       empresa_acessivel: { Args: { _empresa_id: string }; Returns: boolean }
       empresa_membro_ativo: { Args: { _empresa_id: string }; Returns: boolean }
       empresa_padrao_id: { Args: Record<PropertyKey, never>; Returns: string }
+      encerrar_ausencia_alcada: { Args: { p_id: string }; Returns: undefined }
       enqueue_webhook_retry: {
         Args: {
           p_error: string
@@ -21574,6 +21622,17 @@ export type Database = {
       }
       is_user_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_user_locked: { Args: { _email: string }; Returns: boolean }
+      liberados_pela_dupla: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assinaram: string
+          conta_pagar_id: string
+          descricao: string
+          fornecedor_nome: string | null
+          libera_em: string | null
+          valor: number
+        }[]
+      }
       listar_auditoria_reset_senha: {
         Args: { p_limite?: number }
         Returns: {
@@ -21623,6 +21682,10 @@ export type Database = {
       maintain_monthly_partitions: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      marcar_ausencia_alcada: {
+        Args: { p_fim: string; p_inicio: string; p_motivo?: string; p_user_id?: string }
+        Returns: string
       }
       marcar_contas_vencidas: {
         Args: Record<PropertyKey, never>
@@ -21722,6 +21785,10 @@ export type Database = {
       pedir_desfazer_pagamento: {
         Args: { p_motivo: string; p_movimentacao_id: string }
         Returns: string
+      }
+      pessoas_da_alcada: {
+        Args: Record<PropertyKey, never>
+        Returns: { nome: string; papeis: string[]; user_id: string }[]
       }
       pode_ver_dado_sensivel: {
         Args: Record<PropertyKey, never>

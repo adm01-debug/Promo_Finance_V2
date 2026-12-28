@@ -37,6 +37,7 @@ import { formatCurrency, formatDate, formatDateTime } from '@/lib/formatters';
 import { EmptyState } from '@/components/ui/micro-interactions';
 import { useCelebrations } from '@/components/wrappers/CelebrationActions';
 import { AprovacoesPendentesConteudo } from './AprovacoesPendentesConteudo';
+import { QuemAssina } from './QuemAssina';
 import { nomeDe, useProfilesByIds } from '@/hooks/useProfilesByIds';
 import { useQuemPediu } from '@/hooks/useQuemPediu';
 import { useUserEmpresas } from '@/hooks/useUserEmpresas';
@@ -95,7 +96,8 @@ export const AprovacoesPendentes = () => {
 
   const handleAprovar = (solicitacaoId: string, descricao?: string) => {
     aprovarMutation.mutate(solicitacaoId, {
-      onSuccess: () => {
+      onSuccess: (data) => {
+        if ((data as { status?: string } | null)?.status === 'pendente') return;
         concluirTarefa('aprovacao');
         celebrateApproval(descricao);
         if (detailsDialog.open) setDetailsDialog({ open: false, solicitacao: null });
@@ -261,6 +263,7 @@ export const AprovacoesPendentes = () => {
                           </div>
                         </div>
                       </div>
+                      <QuemAssina contaId={solicitacao.conta_pagar_id} pendente />
                     </div>
 
                     <div className="flex gap-2 lg:flex-col shrink-0 lg:w-40">

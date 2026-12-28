@@ -6,6 +6,8 @@ import type { SituacaoCadastro } from '@/hooks/useSituacaoAprovacaoConta';
 
 interface PagamentoApprovalAlertProps {
   estaAprovado: boolean;
+  /** Liberado por dois substitutos, à espera do prazo para sair. */
+  esperandoPrazo?: boolean;
   /** Aprovada antes, mas a soma do dia passou do limite de quem assinou. */
   aprovacaoVencida?: boolean;
   temSolicitacaoPendente: boolean;
@@ -21,6 +23,7 @@ interface PagamentoApprovalAlertProps {
 
 export function PagamentoApprovalAlert({
   estaAprovado,
+  esperandoPrazo,
   aprovacaoVencida,
   temSolicitacaoPendente,
   solicitacaoRejeitada,
@@ -41,6 +44,17 @@ export function PagamentoApprovalAlert({
     );
   }
 
+  if (esperandoPrazo) {
+    return (
+      <Alert className="border-warning/50 bg-warning/10">
+        <AlertTitle className="text-warning">Liberado, à espera do prazo</AlertTitle>
+        <AlertDescription>
+          Dois substitutos assinaram. Pelo valor, o pagamento só sai algumas horas depois.
+        </AlertDescription>
+      </Alert>
+    );
+  }
+
   if (aprovacaoVencida) {
     return (
       <Alert variant="error">
@@ -48,7 +62,7 @@ export function PagamentoApprovalAlert({
         <AlertTitle>A aprovação não cobre mais este pagamento</AlertTitle>
         <AlertDescription>
           O valor ou a soma do dia para quem recebe mudou depois da assinatura. Peça nova aprovação:
-          acima de R$ 5.000 quem assina é a Diretora Financeira.
+          acima de R$ 5.000 quem assina é a Diretora Financeira ou um sócio.
         </AlertDescription>
       </Alert>
     );
