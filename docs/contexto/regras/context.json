@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1784ca5e4e812179f221c1f34e16e311b9f30f7b",
+  "sha": "adc91973113973eacb0f3f67b78ae10623c84aff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-28 22:34 UTC",
+  "generated_at": "2026-12-28 23:36 UTC",
   "files_total": 5623,
   "code_files": 5063,
   "code_lines": 737502
@@ -358652,10 +358652,19 @@
   }
  },
  "git": {
-  "sha": "1784ca5e4e812179f221c1f34e16e311b9f30f7b",
+  "sha": "adc91973113973eacb0f3f67b78ae10623c84aff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "adc9197",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)",
+    "files": [
+     "vercel.json"
+    ]
+   },
    {
     "sha": "1784ca5",
     "date": "2026-12-28",
@@ -359406,15 +359415,6 @@
      "src/hooks/usePrefetchRoutes.tsx",
      "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
      "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx"
-    ]
-   },
-   {
-    "sha": "fca4d26",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: criador da empresa ganha vínculo em user_empresas (#1422)",
-    "files": [
-     "supabase/migrations/20261228143000_vincula_criador_da_empresa.sql"
     ]
    }
   ],

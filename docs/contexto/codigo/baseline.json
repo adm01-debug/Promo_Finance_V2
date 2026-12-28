@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1784ca5e4e812179f221c1f34e16e311b9f30f7b",
+  "commit": "adc91973113973eacb0f3f67b78ae10623c84aff",
   "branch": "main",
-  "data_commit": "2026-12-28T21:48:55Z",
+  "data_commit": "2026-12-28T22:43:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "adc9197",
+    "data": "2026-12-28",
+    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)"
+   },
    {
     "sha": "1784ca5",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "ceb567f",
     "data": "2026-12-27",
     "assunto": "feat: alçada da Diretora Financeira, soma do dia e empresa pagadora do Supply [DDL] (#1430)"
-   },
-   {
-    "sha": "6406240",
-    "data": "2026-12-27",
-    "assunto": "fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)"
    }
   ],
   "arquivos_mudados_7d": 1317,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 271
+    "mudancas": 270
    },
    {
     "pasta": "src/lib/tributario",
@@ -226,11 +226,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 10
+    "arquivo": ".env.example",
+    "mudancas": 9
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 9
    },
    {
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/lib/navigation.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
     "mudancas": 6
    }
   ],
