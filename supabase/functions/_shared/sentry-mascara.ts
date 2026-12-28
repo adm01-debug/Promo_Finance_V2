@@ -52,9 +52,10 @@ export function mascararValor(valor: unknown, profundidade = 0): unknown {
   if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) };
   const saida: Record<string, unknown> = {};
   for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) {
-    saida[chave] = CHAVES_SECRETAS.test(chave) || CHAVES_DE_PESSOA.test(chave)
-      ? '[oculto]'
-      : mascararValor(item, profundidade + 1);
+    saida[chave] =
+      CHAVES_SECRETAS.test(chave) || CHAVES_DE_PESSOA.test(chave)
+        ? '[oculto]'
+        : mascararValor(item, profundidade + 1);
   }
   return saida;
 }
