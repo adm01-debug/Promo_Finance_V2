@@ -563,6 +563,8 @@
 | `BITRIX24_CLIENT_ID` | Client ID OAuth |
 | `BITRIX24_CLIENT_SECRET` | Client Secret |
 | `BITRIX24_REFRESH_TOKEN` | Refresh token |
+| `ZAPP_AVISO_SEGREDO` | Assina o aviso de falha do sistema que vai ao chat interno do Zapp (`aviso-sistema`). Mesmo valor de `AVISO_SISTEMA_SEGREDO_FINANCE` no Zapp. Opcional: sem ele o canal fica desligado |
+| `ZAPP_AVISO_EMAIL` | Quem recebe o aviso de falha, pelo e-mail de entrada no Zapp. Opcional: sem ele o canal fica desligado |
 | `ZAPP_MENSAGENS_URL` | URL da porta única de mensagens do Zapp Web V2 (`/functions/v1/external-send-message`) — canal dos recados a colaborador (tributário/SPED). Opcional: sem ela o recado fica desligado e nada quebra |
 | `ZAPP_MENSAGENS_SECRET` | Segredo `x-cron-secret` da porta única do Zapp (`EXTERNAL_SEND_SECRET` do lado do Zapp) |
 | `ZAPP_MENSAGENS_TO` | Destino padrão do recado: telefone (55+DDD+número) ou JID de grupo `...@g.us` |

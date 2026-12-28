@@ -86,9 +86,9 @@ AS $function$
       SELECT upper(regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '[^0-9A-Za-z]', '', 'g'))
         FROM cadastros x JOIN public.fornecedores f ON f.id = x.id) d
      WHERE length(d.doc) = 14
-    UNION   -- outro cadastro com a mesma chave PIX
+    UNION   -- outro cadastro com a mesma chave PIX; a revogada continua dizendo quem recebia por ela
     SELECT 'pix:' || private.normalizar_chave_pix(c.chave_pix, c.tipo_chave)
-      FROM cadastros x JOIN public.fornecedor_chaves_pix c ON c.fornecedor_id = x.id AND c.status <> 'revogada'
+      FROM cadastros x JOIN public.fornecedor_chaves_pix c ON c.fornecedor_id = x.id
     UNION
     SELECT 'tarifa-bancaria' WHERE private.categoria_sem_aprovacao(p_categoria_id)
   )
@@ -134,7 +134,7 @@ AS $function$
     SELECT s.conta_pagar_id FROM conta k JOIN private.saidas_registradas s
         ON s.registrado_em >= ((k.hoje - k.n)::timestamp AT TIME ZONE 'America/Sao_Paulo')
     UNION
-    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_pagamento BETWEEN k.dia - k.n AND k.hoje
+    SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_pagamento BETWEEN k.hoje - k.n AND k.hoje OR o.data_pagamento BETWEEN k.dia - k.n AND k.dia
     UNION
     SELECT COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) FROM conta k JOIN public.movimentacoes x
         ON x.data_movimentacao >= k.dia - k.n - 1 AND x.data_movimentacao < k.hoje + 2 AND x.tipo = 'saida'
@@ -142,6 +142,15 @@ AS $function$
     UNION
     SELECT x.conta_pagar_id FROM conta k JOIN public.asaas_transfers x
         ON x.created_at >= ((k.hoje - k.n)::timestamp AT TIME ZONE 'America/Sao_Paulo') AND x.conta_pagar_id IS NOT NULL
+  ),
+  -- Quem recebe é descoberto uma vez por recebedor, não por conta.
+  recebedores AS MATERIALIZED (
+    SELECT DISTINCT o.fornecedor_id, o.fornecedor_nome, o.fornecedor_documento, o.categoria_id
+      FROM candidatas x JOIN public.contas_pagar o ON o.id = x.id
+  ),
+  mesmos AS MATERIALIZED (
+    SELECT r.* FROM recebedores r, conta k
+     WHERE private.chaves_do_recebedor(r.fornecedor_id, r.fornecedor_nome, r.fornecedor_documento, r.categoria_id) && k.chaves
   ),
   outras AS (
     SELECT o.id, k.vence, k.dia, k.hoje, k.lastro, k.n, o.data_vencimento,
@@ -155,7 +164,8 @@ AS $function$
       FROM conta k
       JOIN public.contas_pagar o
         ON o.id <> k.id AND o.id IN (SELECT id FROM candidatas)
-       AND private.chaves_do_recebedor(o.fornecedor_id, o.fornecedor_nome, o.fornecedor_documento, o.categoria_id) && k.chaves
+      JOIN mesmos r ON r.fornecedor_id IS NOT DISTINCT FROM o.fornecedor_id AND r.fornecedor_nome IS NOT DISTINCT FROM o.fornecedor_nome
+       AND r.fornecedor_documento IS NOT DISTINCT FROM o.fornecedor_documento AND r.categoria_id IS NOT DISTINCT FROM o.categoria_id
       LEFT JOIN LATERAL (
         SELECT GREATEST(sum(x.valor) FILTER (WHERE x.deleted_at IS NULL), max(x.valor)) AS total,
                array_agg(private.dia_do_lancamento(x.data_movimentacao)) AS dias
@@ -172,7 +182,7 @@ AS $function$
            (o.dias && ARRAY[o.dia, o.hoje]) OR (o.data_vencimento = o.vence AND (o.em_uso OR o.saiu)) AS no_dia,
            NOT o.lastro AND NOT private.tem_lastro(o.id)
              AND ((o.em_uso AND o.data_vencimento BETWEEN o.vence - o.n AND o.vence + o.n)
-                  OR EXISTS (SELECT 1 FROM unnest(o.dias) d WHERE d BETWEEN o.dia - o.n AND o.hoje)) AS na_semana
+                  OR EXISTS (SELECT 1 FROM unnest(o.dias) d WHERE d BETWEEN o.hoje - o.n AND o.hoje OR d BETWEEN o.dia - o.n AND o.dia)) AS na_semana
       FROM outras o
   )
   SELECT q.id, q.valor, COALESCE(q.no_dia, false), COALESCE(q.na_semana, false) FROM marcadas q WHERE q.no_dia OR q.na_semana
@@ -443,7 +453,7 @@ BEGIN
 END
 $function$;
 
--- 5. Os textos e o que a tela mostra ------------------------------------------------------------------------------
+-- 5. Os textos, o que a tela mostra e o saldo livre para o PIX (o que já foi pago mais o PIX a caminho) ------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.aprovar_solicitacao_pagamento(p_solicitacao_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -638,9 +648,7 @@ BEGIN
   END IF;
 
   IF p_valor IS NULL OR p_valor <= 0
-     OR p_valor > v_conta.valor - GREATEST(coalesce(v_conta.valor_pago, 0), (
-          SELECT coalesce(sum(t.valor), 0) FROM public.asaas_transfers t
-           WHERE t.conta_pagar_id = v_conta.id AND coalesce(t.status, '') NOT IN ('FAILED', 'CANCELLED'))) THEN
+     OR p_valor > v_conta.valor - private.ja_saiu(v_conta.id, v_conta.valor_pago) THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'valor_invalido',
       'mensagem', 'O valor precisa ser positivo e no máximo o saldo da conta.');
   END IF;
@@ -779,8 +787,3 @@ BEGIN
        WHERE a.solicitacao_id = v_solicitacao), '[]'::jsonb));
 END
 $function$;
-
--- 6. Conta de teste não aprova pagamento de verdade ---------------------------------------------------------------
--- Fica cadastrada, com o papel desligado. `.invalid` é domínio reservado: nenhuma pessoa tem e-mail nele.
-UPDATE public.papeis_alcada_pagamento p SET ativo = false
-  FROM auth.users u WHERE u.id = p.user_id AND p.ativo AND u.email ILIKE '%.invalid';
