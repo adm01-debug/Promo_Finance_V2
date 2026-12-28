@@ -45,7 +45,7 @@ SELECT is(pg_temp.ve('fora'), 'nada', 'aprovador de outra empresa não vê');
 SELECT is(pg_temp.ve('anon'), 'permission denied for function quem_pediu_aprovacao', 'sem login, a função não abre');
 SELECT is(pg_temp.api('dora', format('SELECT count(*)::text FROM public.profiles WHERE id = %L', (SELECT carla FROM _fx))), '0', 'e o cadastro da pessoa continua fechado');
 SELECT is(pg_temp.api('dora', 'SELECT count(*)::text FROM public.quem_pediu_aprovacao(NULL)'), '0', 'sem lista, nada volta');
--- O substituto só vê o pedido em que está substituindo (20261229193100).
+-- O substituto só vê o pedido em que está substituindo (20261229180100).
 UPDATE public.papeis_alcada_pagamento SET ativo = false WHERE user_id = (SELECT fora FROM _fx);
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT otto, 'substituto_diretora' FROM _fx UNION ALL SELECT ana, 'substituto_diretora' FROM _fx UNION ALL SELECT rita, 'substituto_reserva' FROM _fx;
 SELECT is(pg_temp.ve('otto'), 'nada', 'com a Diretora em serviço, o substituto não vê');
