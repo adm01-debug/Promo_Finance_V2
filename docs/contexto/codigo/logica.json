@@ -3848,7 +3848,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -6797,7 +6797,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "usado_por_modulos": [
     "components/admin",
     "components/compliance",

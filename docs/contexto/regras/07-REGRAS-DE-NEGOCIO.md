@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `324e11ff3c` · branch `main` · 2026-12-27 22:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc159b97de` · branch `main` · 2026-12-28 19:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +41 linhas — lista completa em `context.json` | | | | |
+| … +44 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -957,11 +957,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_bloat_snapshots` | Acesso negado: apenas administradores podem consultar snapshots de bloat. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_catalogos_tributarios_history` | acesso negado: requer papel admin | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_cobertura_fiscal_uf` | Acesso restrito a administradores | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `get_cron_run_history` | Acesso negado: apenas administradores podem consultar execuções agendadas. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_frontend_error_groups` | acesso negado | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_frontend_error_occurrences` | acesso negado | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_integrity_alerts` | access denied: admin role required | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
-| `get_performance_alerts` | Acesso negado: apenas administradores podem consultar alertas de performance. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_performance_alerts_weekly` | Acesso negado: apenas administradores podem consultar tendências. | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_retencoes_pendentes_count` | Empresa nao informada | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
 | `get_retencoes_pendentes_count` | Acesso negado a empresa informada | `supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql` |
@@ -1229,7 +1227,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contas_pagar_protege_devolucao` | devolucao_nao_se_exclui | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | `contas_pagar_protege_devolucao` | devolucao_integral_nao_muda | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | `contas_pagar_protege_devolucao` | devolucao_incompleta | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
-| … +104 linhas — lista completa em `context.json` | | |
+| `contas_pagar_protege_devolucao` | Devolução de sinal exige aprovação na alçada | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
+| `situacao_aprovacao_conta` | conta_pagar_inacessivel | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1600,7 +1600,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `excluido` | escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | `status` | `expirado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx`<br>`src/lib/seguranca/tokens-conta.ts` |
 | `status` | `extra` | compara, escreve | `src/components/compliance/verificar-integridade/LinhaResultado.tsx`<br>`src/components/compliance/verificar-integridade/types.ts`<br>`src/components/compliance/verificar-integridade/useIntegridadeVerifier.ts` |
-| `status` | `failed` | compara, escreve | `src/components/admin/CronJobsStatus.tsx`<br>`src/components/admin/WebhookSimulator.tsx`<br>`src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/components/asaas/WebhooksLogPanel.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>… +4 |
+| `status` | `failed` | compara, escreve | `src/components/admin/CronJobsStatus.tsx`<br>`src/components/admin/WebhookSimulator.tsx`<br>`src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`src/components/asaas/WebhooksLogPanel.tsx`<br>`src/hooks/useAnomaliaDetectionRun.ts`<br>… +3 |
 | `status` | `falha` | compara | `src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/hooks/useFinancialAlerts.tsx` |
 | `status` | `falhou` | escreve | `supabase/functions/enviar-sms-cobranca/index.ts`<br>`supabase/functions/processar-fila-cobrancas/index.ts` |
 | `status` | `falso_positivo` | compara, escreve | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>`src/hooks/useAnomaliasDetectadas.ts`<br>`supabase/functions/relatorio-diario-anomalias/index.ts` |
@@ -5272,6 +5272,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TOAST_DURACAO_DEFAULT` | `12` | `src/hooks/useAnomaliaPreferences.ts` |
 | `RECONNECT_DELAY_MS` | `5000` | `src/hooks/useAprovacoesPendentesCount.ts` |
 | `PAGINA` | `1000` | `src/hooks/useApuracoesTributarias.ts` |
+| `ESPERA_TESTE_MS` | `15` | `src/hooks/useAvisosExternos.ts` |
 | `LIMITE_LINHAS` | `400` | `src/hooks/useBloatSnapshots.ts` |
 | `FUNCAO` | `'calculo-iva'` | `src/hooks/useCalculoIva.ts` |
 | `TTL_CATALOGO_MS` | `30` | `src/hooks/useCatalogoCclasstrib.ts` |
@@ -5504,8 +5505,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `TETO_SIMPLES` | `4` | `src/lib/tributario/elisao/types.ts` |
 | `TETO_DIVIDENDOS_IRPFM` | `600` | `src/lib/tributario/elisao/types.ts` |
 | `ALIQUOTA_IRRF_DIVIDENDOS` | `0.1` | `src/lib/tributario/elisao/types.ts` |
-| `ANOS_PRESCRICAO_CREDITO` | `5` | `src/lib/tributario/elisao/types.ts` |
-| … +253 linhas — lista completa em `context.json` | | |
+| … +256 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5702,7 +5702,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `'x-webhook-timestamp': String(Date.now() - 10 * 60 * 1000),` | `supabase/functions/_shared/webhook-auth_test.ts` |
 | `if (expiresAt.getTime() - now.getTime() > 5 * 60 * 1000) {` | `supabase/functions/bitrix24-sync/index.ts` |
 | `if (expiresAt.getTime() - now.getTime() < 30 * 60 * 1000) {` | `supabase/functions/bling-proxy/index.ts` |
-| `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/calcular-slo-metrics-diario/index.ts` |
 | `const expiresAt = new Date(fetchedAt.getTime() + CACHE_TTL_DAYS * 24 * 60 * 60 * 1000);` | `supabase/functions/cnpja-lookup/index.ts` |
 | `const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);` | `supabase/functions/convidar-contador/index.ts` |
 | `expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),` | `supabase/functions/decidir-regime/index.ts` |
@@ -5811,7 +5810,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +59 linhas — lista completa em `context.json` | |
+| `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
+| … +66 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6141,6 +6141,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Não foi possível copiar | `src/components/admin/AnomaliaDrillDownDrawer.tsx` |
 | Sem histórico para exportar | `src/components/admin/AnomaliaHistoricoSection.tsx` |
 | Falha: ${e instanceof Error ? e.message :  | `src/components/admin/AutomacoesTab.tsx` |
+| ; import { Button } from  | `src/components/admin/AvisoAlertasSemSair.tsx` |
 | ; import { useAuth } from  | `src/components/admin/AvisoFaixaSemAprovador.tsx` |
 | Erro ao carregar permissões | `src/components/admin/GerenciadorPermissoes.tsx` |
 | Erro ao salvar permissões | `src/components/admin/GerenciadorPermissoes.tsx` |
@@ -6275,8 +6276,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| Erro ao registrar rejeição | `src/components/conciliacao/SugestoesMatchIA.tsx` |
-| … +1054 linhas — lista completa em `context.json` | |
+| … +1057 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6366,7 +6366,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `admin` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 
-## K. Testes como especificação (8156 testes em 853 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8165 testes em 854 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6554,6 +6554,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/tributario/oportunidades-elisao/__tests__/CatalogoEstrategiasTab.test.tsx` | 13 | CatalogoEstrategiasTab · lista as estratégias com risco, economia e status · mostra a cobertura do motor: quantas estratégias ele avalia sozinho · marca em cada linha se o motor avalia sozinho ou se exige análise manual … |
 | `src/pages/tributario/oportunidades-elisao/__tests__/catalogo-schema.test.ts` | 13 | criarEstrategiaSchema · aceita um formulário válido e converte economia % para fração · rejeita código já existente (sem diferenciar caixa) · rejeita risco fora do enum, economia negativa/não numérica/acima de 100 … |
 | `supabase/functions/_shared/promo-tarefas/versionamento.test.ts` | 13 | lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho) · lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1 · cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem · registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia … |
+| `supabase/functions/notify-performance-alert/index.test.ts` | 13 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
 | `supabase/functions/sync-aliquota-referencia/__tests__/montar_test.ts` | 13 | paraFracao converte pontos percentuais em fracao de 4 casas · paraFracao recusa ausencia, valor invalido e o que nao cabe em numeric(5,4) · montarUniao grava CBS nacional sem ente · montarUniao devolve null quando a aliquota nao foi publicada … |
 | `src/components/configuracoes/__tests__/RegrasRiscoTab.test.tsx` | 12 | RegrasRiscoTab · mostra a regra real com impacto, condição e data em PT-BR · persiste o liga/desliga da regra · pede confirmação antes de excluir … |
 | `src/components/contas-receber/__tests__/ContasReceberKanban.test.tsx` | 12 | ContasReceberKanban · Gap #21 - Modo Kanban · renderiza 4 colunas: Pendente, Vencido, Parcial, Pago · agrupa contas por status corretamente … |
@@ -6633,7 +6634,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/pages/__tests__/erro-de-consulta.test.tsx` | 10 | erro de consulta não vira lista vazia (E-118) · Alertas · Financeiro (uma das três consultas falhando já bloqueia os KPIs) · Empresas … |
 | `src/pages/tributario/OnboardingTributario.retomada.test.tsx` | 10 | passoComApoio · recua para o passo que tem dado de apoio · OnboardingTributario - retomada do rascunho (N-121) · rascunho no passo 2 com cnpjData salvo retoma direto no passo 2 … |
 | `supabase/functions/convidar-usuario/index.test.ts` | 10 | convite de usuário: preflight não exige autenticação · convite de usuário: anônimo não alcança Auth nem banco · convite de usuário: payload inválido devolve 422 com os campos e não cria convite · convite de usuário: rate limit bloqueia antes de consultar ou convidar … |
-| `supabase/functions/notify-performance-alert/index.test.ts` | 10 | notify-performance-alert: OPTIONS responde 200 sem guard nem I/O · notify-performance-alert: 405 em método inválido · notify-performance-alert: preserva falha de misconfig do guard e não toca body/fetch/DB · notify-performance-alert: 401 do guard bloqueia efeitos antes do body … |
 | `supabase/functions/sso-callback/build-profile-sync-delta.test.ts` | 10 | idempotência: incoming idêntico ao current → changes/updates vazios · idempotência: espaços extras nas pontas (incoming) são ignorados · idempotência: espaços extras no current também são ignorados · idempotência: incoming vazio/whitespace-only nunca sobrescreve … |
 | `supabase/functions/webhook-retry-worker/index.test.ts` | 10 | webhook-retry-worker: 405 fora de POST (E-166) · webhook-retry-worker: sem credencial interna é 401 e não desenfileira · webhook-retry-worker: limit fora do contrato é 422 · webhook-retry-worker: reenvia o Asaas com o token e marca sucesso … |
 | `src/components/admin/telemetry/__tests__/FunilTarefasPanel.test.tsx` | 9 | percentil · devolve null sem amostra e o próprio valor com uma amostra · interpola linearmente entre os vizinhos · resumirFunil … |
@@ -6670,7 +6670,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
-| … +553 linhas — lista completa em `context.json` | | |
+| … +554 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6896,6 +6896,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify` | `supabase/functions/_shared/sql-write-guard.ts` |
 | `asaas` | `supabase/functions/_shared/validation.ts` |
 | `asaas` | `supabase/functions/_shared/validation_test.ts` |
+| `notify` | `supabase/functions/_shared/zapp-aviso.ts` |
 | `notify` | `supabase/functions/_shared/zapp-notify_test.ts` |
 | `enqueue(` | `supabase/functions/_shared/sefaz/__mocks__/soap-mock.ts` |
 | `asaas` | `supabase/functions/_shared/testing/contract-harness.ts` |
@@ -6987,8 +6988,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260712215738_9b315482-89ce-40b1-8d45-d8307a89edd9.sql` |
 | `notify_bitrix24_task` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_email` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| `notify_n8n_webhook` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +75 linhas — lista completa em `context.json` | |
+| … +77 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7294,4 +7294,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
 | Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
 | * Limite padrão de conexões simultâneas contra o backend. */ | `src/hooks/useLancamentosContabeis.ts` |
-| … +946 linhas — lista completa em `context.json` | |
+| … +947 linhas — lista completa em `context.json` | |

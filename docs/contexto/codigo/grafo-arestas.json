@@ -276,6 +276,12 @@
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/admin/AvisoAlertasSemSair.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useAvisosExternos.ts"
+  ],
   "src/components/admin/AvisoFaixaSemAprovador.tsx": [
    "src/components/ui/alert.tsx",
    "src/hooks/useAuth.tsx",
@@ -8295,6 +8301,10 @@
    "src/lib/logger.ts",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/hooks/useAvisosExternos.ts": [
+   "src/lib/logger.ts",
+   "src/lib/supabase-dynamic.ts"
+  ],
   "src/hooks/useBalancete.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/contabil/balancete-utils.ts"
@@ -11400,6 +11410,7 @@
    "src/pages/fornecedores/FornecedoresTableRow.tsx"
   ],
   "src/pages/Index.tsx": [
+   "src/components/admin/AvisoAlertasSemSair.tsx",
    "src/components/admin/AvisoFaixaSemAprovador.tsx",
    "src/components/dashboard/DashboardExecutivo.tsx"
   ],
@@ -13516,6 +13527,10 @@
    "supabase/functions/_shared/contract-response.ts",
    "supabase/functions/_shared/rate-limit.ts"
   ],
+  "supabase/functions/_shared/zapp-aviso.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/zapp-notify.ts"
+  ],
   "supabase/functions/_shared/zod-json-schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
@@ -14382,6 +14397,10 @@
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/health/pulso.ts",
+   "supabase/functions/health/realtime-probe.ts"
+  ],
+  "supabase/functions/health/pulso.ts": [
    "supabase/functions/health/realtime-probe.ts"
   ],
   "supabase/functions/insights-relatorio/index.ts": [
@@ -14447,7 +14466,8 @@
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/observability.ts"
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/zapp-aviso.ts"
   ],
   "supabase/functions/monitorar-erros-frontend/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
@@ -14529,6 +14549,8 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/zapp-aviso.ts",
+   "supabase/functions/_shared/zapp-notify.ts",
    "supabase/functions/_shared/zod.ts",
    "supabase/functions/notify-performance-alert/schema.ts"
   ],

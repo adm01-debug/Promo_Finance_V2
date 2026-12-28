@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `324e11ff3cdf4a9aaacf902a3b05c75e334d8171` (2026-12-27T21:46:42Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc159b97dece565c80a6c837104f20ad26dc9346` (2026-12-28T16:28:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3460), SQL (1405), Markdown (275), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3467), SQL (1407), Markdown (275), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5544 |
-| arquivos_codigo | 3612 |
-| linhas_codigo | 605543 |
+| arquivos_total | 5553 |
+| arquivos_codigo | 3619 |
+| linhas_codigo | 606054 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
 | itens_menu | 31 |
 | modulos | 146 |
-| componentes | 1112 |
-| hooks | 359 |
+| componentes | 1113 |
+| hooks | 360 |
 | edge_functions | 126 |
 | tabelas | 376 |
-| migrations | 1289 |
+| migrations | 1290 |
 | cron_jobs | 42 |
-| testes | 1107 |
+| testes | 1111 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 275 |
 
 ## Onde ficam as coisas
 - telas: src/pages (135)
-- componentes: src/components (880), src/pages (225), src/contexts (2)
-- hooks: src/hooks (319), src/components (28), src/pages (6)
+- componentes: src/components (881), src/pages (225), src/contexts (2)
+- hooks: src/hooks (320), src/components (28), src/pages (6)
 - servicos_logica: src/lib (351), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (746), outro (167), co-localizado (*.test) (123)
+- testes: co-localizado (__tests__) (747), outro (169), co-localizado (*.test) (123)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -69,7 +69,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/admin | 0 | 0 | 131 | 136 | 14 | 74 |
+| components/admin | 0 | 0 | 132 | 138 | 14 | 74 |
 | components/analytics | 0 | 0 | 6 | 14 | 0 | 14 |
 | components/aprovacoes | 0 | 0 | 7 | 23 | 0 | 10 |
 | components/asaas | 0 | 0 | 28 | 20 | 3 | 19 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 5 | 21 | 1 | 15 |
 | components/tributario | 0 | 0 | 79 | 71 | 13 | 52 |
 | components/ui | 0 | 0 | 94 | 18 | 0 | 5 |
-| hooks | 0 | 0 | 304 | 607 | 65 | 236 |
+| hooks | 0 | 0 | 305 | 609 | 65 | 236 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 100 | 17 | 4 | 13 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 137 | 0 | 0 | 14 |
-| pages | 11 | 67 | 113 | 478 | 55 | 213 |
+| pages | 11 | 67 | 113 | 480 | 55 | 213 |
 | pages/admin | 0 | 17 | 26 | 168 | 18 | 86 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 98 | 128 | 21 | 76 |
-| routes | 0 | 0 | 17 | 635 | 76 | 256 |
+| routes | 0 | 0 | 17 | 637 | 76 | 256 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -374,7 +374,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `log-sped-bitrix24` — tabelas: audit_logs; chamada por 1 arquivo(s) do front
 - `mcp-query` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `mfa-sessoes` — tabelas: mfa_sessions; chamada por 1 arquivo(s) do front
-- `monitor-health` (verify_jwt=false) — tabelas: alertas, profiles, webhooks_log; chamada por 0 arquivo(s) do front, por SQL/cron
+- `monitor-health` (verify_jwt=false) — tabelas: alertas, cron_job_logs, profiles, webhooks_log; chamada por 0 arquivo(s) do front, por SQL/cron
 - `monitorar-erros-frontend` (verify_jwt=false) — tabelas: profiles, user_roles; chamada por 0 arquivo(s) do front
 - `n8n-callback` (verify_jwt=false) — tabelas: empresas; chamada por 0 arquivo(s) do front
 - `n8n-dispatch` — tabelas: n8n_dispatch_logs, n8n_workflow_configs; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -492,11 +492,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_ambiguos: 0
 - menu_sem_destino: 20 — ex.: Apuração IBS/CBS -> apuracao, Auditoria -> auditoria, Calculadora -> calculadora
 - edges_orfas: 8 — ex.: calculo-iva, get-mapbox-token, n8n-dispatch
-- edges_chamadas_sem_pasta: 1 — ex.: receive-credit-decision
+- edges_chamadas_sem_pasta: 2 — ex.: aviso-sistema, receive-credit-decision
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 1 — ex.: companies
-- tabelas_com_drift_migration_vs_types: 157 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
-- rpcs_sem_definicao: 4 — ex.: get_cron_run_history, pg_try_advisory_lock, registrar_pagamento_titulo
+- tabelas_com_drift_migration_vs_types: 158 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
+- rpcs_sem_definicao: 3 — ex.: pg_try_advisory_lock, registrar_pagamento_titulo, registrar_recebimento_titulo
 - componentes_orfaos: 23 — ex.: src/components/compras/ConferenciaRecebimento.tsx, src/components/compras/PedidoCompraForm.tsx, src/components/nfe/SefazStatusPanel.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
@@ -508,7 +508,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (18)
+- env.manifest.json (19)
 - scripts/integrity/baseline/schema-counts.json (16)
 - src/integrations/supabase/types.ts (14)
 - .github/workflows/ci.yml (12)
@@ -522,7 +522,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/lib/navigation.ts (7)
 - supabase/config.toml (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (6)
-- docs/ci/kpi.json (6)
+- docs/RUNBOOK.md (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -661,7 +661,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/GRAPHIFY_PLANO_50_ETAPAS.md` — Graphify no Promo Finance V2 — implementação em 50 etapas (420 linhas)
 - `docs/GRAPHIFY_VALIDACAO_2026-09-11.md` — Validação Graphify e catálogo canônico — 11/09/2026 (202 linhas)
 - `docs/HEALTHCHECK.md` — Healthcheck pós-corte (68 linhas)
-- `docs/INVENTARIO_FUNCIONALIDADES.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (589 linhas)
+- `docs/INVENTARIO_FUNCIONALIDADES.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (591 linhas)
 - `docs/INVENTARIO_REPOSITORIO.md` — 📋 INVENTÁRIO COMPLETO DO PROJETO FINANCEIRO (181 linhas)
 - `docs/MATRIZ_PAPEIS.md` — Matriz papel × rota × acesso a dados (106 linhas)
 - `docs/MIGRATIONS_ADR.md` — ADR — Migrations Consolidadas (356 migrations) (79 linhas)
@@ -685,7 +685,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md` — Estratégia para 5 migrations só no remoto (43 linhas)
 - `docs/REVISAO_PLANO_IMPLEMENTACOES_2026-09-12.md` — Revisão do plano e das implementações — 12/09/2026 (579 linhas)
 - `docs/RLS_MATRIZ_NEGATIVA.md` — Matriz RLS negativa — o que o banco DEVE negar (137 linhas)
-- `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (235 linhas)
+- `docs/RUNBOOK.md` — Runbook Operacional — Promo Finance (236 linhas)
 - `docs/SCENARIOS.md` — Scenario Harness (102 linhas)
 - `docs/SECURITY.md` — Segurança (74 linhas)
 - `docs/SECURITY_DEFINER_ATTESTATION.md` — SECURITY DEFINER — Attestation & Justificativas (257 linhas)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-28 `fc159b9` feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)
 - 2026-12-27 `324e11f` ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)
 - 2026-12-27 `0c88d1f` fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)
 - 2026-12-27 `a0f2bba` fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `ceb567f` feat: alçada da Diretora Financeira, soma do dia e empresa pagadora do Supply [DDL] (#1430)
 - 2026-12-27 `6406240` fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)
 - 2026-12-27 `7e22395` fix: avisos e valor anual na recomendação tributária; alertas do PDF sem sobreposição (#1418)
-- 2026-12-27 `a8ddfb3` chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -253,6 +253,8 @@
   "supabase/functions/_shared/webhook-idempotency.ts",
   "supabase/functions/_shared/webhook-pipeline.ts",
   "supabase/functions/_shared/webhook-pipeline_test.ts",
+  "supabase/functions/_shared/zapp-aviso.ts",
+  "supabase/functions/_shared/zapp-aviso_test.ts",
   "supabase/functions/_shared/zapp-link.ts",
   "supabase/functions/_shared/zapp-link_test.ts",
   "supabase/functions/_shared/zapp-notify.ts",
@@ -853,7 +855,7 @@
     "vw_edge_health"
    ],
    "rpcs": [
-    "get_cron_run_history"
+    "rotinas_do_dia"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -3050,8 +3052,8 @@
   {
    "nome": "health",
    "entrada": "supabase/functions/health/index.ts",
-   "arquivos": 2,
-   "linhas": 225,
+   "arquivos": 3,
+   "linhas": 269,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3081,7 +3083,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "insights-relatorio",
@@ -3238,7 +3240,7 @@
    "nome": "monitor-health",
    "entrada": "supabase/functions/monitor-health/index.ts",
    "arquivos": 1,
-   "linhas": 398,
+   "linhas": 436,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -3246,6 +3248,7 @@
    ],
    "tabelas": [
     "alertas",
+    "cron_job_logs",
     "profiles",
     "webhooks_log"
    ],
@@ -3269,7 +3272,8 @@
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
-    "observability.ts"
+    "observability.ts",
+    "zapp-aviso.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3491,7 +3495,7 @@
    "nome": "notify-performance-alert",
    "entrada": "supabase/functions/notify-performance-alert/index.ts",
    "arquivos": 2,
-   "linhas": 316,
+   "linhas": 335,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3517,6 +3521,8 @@
     "edge-observability.ts",
     "resilience.ts",
     "validation.ts",
+    "zapp-aviso.ts",
+    "zapp-notify.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [],
@@ -5487,6 +5493,7 @@
   }
  ],
  "chamadas_sem_pasta": [
+  "aviso-sistema",
   "receive-credit-decision"
  ]
 }

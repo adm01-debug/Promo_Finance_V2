@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1112,
+ "total": 1113,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -558,6 +558,24 @@
    "linhas": 227,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/AvisoAlertasSemSair.tsx",
+   "exports": [
+    "AvisoAlertasSemSair"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAuth",
+    "useAvisosExternos",
+    "useTestarAvisoExterno"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12916,7 +12934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -13003,7 +13021,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 618,
+   "usado_por": 619,
    "orfao": false
   },
   {
@@ -16205,7 +16223,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 13,
+   "linhas": 15,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

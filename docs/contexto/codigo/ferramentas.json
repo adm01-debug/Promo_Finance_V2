@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3460)",
-   "SQL (1405)",
+   "TypeScript (3467)",
+   "SQL (1407)",
    "Markdown (275)",
    "JSON (117)",
    "JavaScript (109)",
@@ -1266,7 +1266,7 @@
   {
    "arquivo": "docs/INVENTARIO_FUNCIONALIDADES.md",
    "titulo": "📋 Inventário Completo de Funcionalidades e Ferramentas",
-   "linhas": 589
+   "linhas": 591
   },
   {
    "arquivo": "docs/INVENTARIO_REPOSITORIO.md",
@@ -1386,7 +1386,7 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "Runbook Operacional — Promo Finance",
-   "linhas": 235
+   "linhas": 236
   },
   {
    "arquivo": "docs/SCENARIOS.md",
@@ -1670,6 +1670,8 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "WEBHOOK_AUTH_LEGADO",
+   "ZAPP_AVISO_EMAIL",
+   "ZAPP_AVISO_SEGREDO",
    "ZAPP_MENSAGENS_SECRET",
    "ZAPP_MENSAGENS_TO",
    "ZAPP_MENSAGENS_URL",
@@ -2337,6 +2339,10 @@
    },
    {
     "host": "tarefas.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "tnnnlkbymytvtqngbbqh.supabase.co",
     "arquivos": 1
    },
    {

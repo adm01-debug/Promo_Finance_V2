@@ -30,6 +30,7 @@
     "useAprovacoesPendentesCount",
     "useAtribuirPapelAlcada",
     "useAuth",
+    "useAvisosExternos",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -125,6 +126,7 @@
     "useSpring",
     "useState",
     "useTemVinculoAtivo",
+    "useTestarAvisoExterno",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -144,6 +146,7 @@
     "useAprovacoesPendentesCount",
     "useAtribuirPapelAlcada",
     "useAuth",
+    "useAvisosExternos",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -227,6 +230,7 @@
     "useSincronizarPreferenciasRegionais",
     "useSoundFeedback",
     "useTemVinculoAtivo",
+    "useTestarAvisoExterno",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -288,9 +292,11 @@
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "avisos_externos_situacao",
     "cancelar_nfe_estornar_xml_destacado",
     "log_audit",
     "registrar_auditoria_config",
+    "testar_aviso_externo",
     "totais_contas_pagar",
     "totais_contas_receber"
    ],
@@ -320,7 +326,7 @@
     "diretora_financeira",
     "progressbar"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 182
   },
   {
    "protegida": false,
@@ -6155,6 +6161,7 @@
     "useAprovacoesPendentesCount",
     "useAtribuirPapelAlcada",
     "useAuth",
+    "useAvisosExternos",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -6250,6 +6257,7 @@
     "useSpring",
     "useState",
     "useTemVinculoAtivo",
+    "useTestarAvisoExterno",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -6269,6 +6277,7 @@
     "useAprovacoesPendentesCount",
     "useAtribuirPapelAlcada",
     "useAuth",
+    "useAvisosExternos",
     "useBlingBorderos",
     "useBlingCategoriasFinanceiras",
     "useBlingContasContabeis",
@@ -6352,6 +6361,7 @@
     "useSincronizarPreferenciasRegionais",
     "useSoundFeedback",
     "useTemVinculoAtivo",
+    "useTestarAvisoExterno",
     "useToast",
     "useTopDevedores",
     "useTotaisContasPagar",
@@ -6413,9 +6423,11 @@
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "avisos_externos_situacao",
     "cancelar_nfe_estornar_xml_destacado",
     "log_audit",
     "registrar_auditoria_config",
+    "testar_aviso_externo",
     "totais_contas_pagar",
     "totais_contas_receber"
    ],
@@ -6445,7 +6457,7 @@
     "diretora_financeira",
     "progressbar"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 182
   },
   {
    "protegida": true,

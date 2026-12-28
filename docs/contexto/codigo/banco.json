@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1289,
+ "migrations": 1290,
  "seeds": [],
  "avisos": [
   "244 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -345,6 +345,7 @@
   "auditar_acessos_cross_tenant",
   "auto_vincular_empresa_padrao",
   "avaliar_regras_duplicidade_pagar",
+  "avisos_externos_situacao",
   "backfill_empresa_id",
   "cadastrar_chave_pix_fornecedor",
   "calcular_potencial_elisao",
@@ -484,6 +485,7 @@
   "get_catalogos_tributarios_history",
   "get_cobertura_fiscal_uf",
   "get_cron_jobs",
+  "get_cron_run_history",
   "get_dashboard_stats",
   "get_db_gate_findings",
   "get_frontend_error_groups",
@@ -564,6 +566,7 @@
   "protocolo_st_ncm_autolink",
   "provisionar_usuario",
   "provisionar_usuario_atual",
+  "pulso",
   "r2top5_limpa_tentativas",
   "r2top5_registra_tentativa_falha",
   "rate_limit_check",
@@ -593,6 +596,7 @@
   "resolve_sso_providers_for_domain",
   "resolver_bloqueio_duplicidade",
   "resolver_pagamento_nao_realizado",
+  "rotinas_do_dia",
   "run_daily_cleanup",
   "run_daily_cleanup_with_logging",
   "run_integrity_cycle",
@@ -692,6 +696,7 @@
   "tarefas_ultimo_dia_util_ate",
   "tarefas_valor",
   "tarefas_varrer_atrasos",
+  "testar_aviso_externo",
   "tg_analises_credito_updated_at",
   "tg_touch_updated_at",
   "toggle_cron_job",
@@ -767,6 +772,13 @@
    "evento": "update",
    "tabela": "alert_configurations",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_alertas_empresa_da_conta",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "alertas",
+   "funcao": "private"
   },
   {
    "nome": "trg_alertas_set_empresa",
@@ -2270,6 +2282,20 @@
    "nome": "performance_alerts_notify_trigger",
    "quando": "after",
    "evento": "insert",
+   "tabela": "performance_alerts",
+   "funcao": "notify_performance_alert_trigger"
+  },
+  {
+   "nome": "trg_aviso_de_desempenho_sem_repetir",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "performance_alerts",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_aviso_de_desempenho_tenta_de_novo",
+   "quando": "after",
+   "evento": "update of metadata",
    "tabela": "performance_alerts",
    "funcao": "notify_performance_alert_trigger"
   },
@@ -5432,6 +5458,7 @@
     "send-push-notification"
    ],
    "triggers": [
+    "trg_alertas_empresa_da_conta",
     "trg_alertas_set_empresa",
     "trg_notificar_alerta_critico_push"
    ],
@@ -20298,6 +20325,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
+    "monitor-health",
     "sefaz-dfe-dispatcher"
    ],
    "triggers": [],
@@ -39847,6 +39875,11 @@
      "nome": "idx_perf_alerts_resolved_created",
      "colunas": "created_at",
      "unico": false
+    },
+    {
+     "nome": "performance_alerts_aberto_por_chave",
+     "colunas": "source, alert_key, created_at DESC",
+     "unico": false
     }
    ],
    "fks": [],
@@ -39879,7 +39912,9 @@
     "notify-performance-alert"
    ],
    "triggers": [
-    "performance_alerts_notify_trigger"
+    "performance_alerts_notify_trigger",
+    "trg_aviso_de_desempenho_sem_repetir",
+    "trg_aviso_de_desempenho_tenta_de_novo"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -45219,6 +45254,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "motivo_inativo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "proximo_envio_em": {
      "tipo": "timestamptz",
      "nn": false,
@@ -45299,7 +45341,9 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "motivo_inativo"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -57977,6 +58021,11 @@
    "usada_em": 1
   },
   {
+   "nome": "avisos_externos_situacao",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "cadastrar_chave_pix_fornecedor",
    "definida": true,
    "usada_em": 1
@@ -58218,8 +58267,8 @@
   },
   {
    "nome": "get_cron_run_history",
-   "definida": false,
-   "usada_em": 3
+   "definida": true,
+   "usada_em": 2
   },
   {
    "nome": "get_db_gate_findings",
@@ -58442,6 +58491,11 @@
    "usada_em": 1
   },
   {
+   "nome": "rotinas_do_dia",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "run_observability_rpc",
    "definida": true,
    "usada_em": 1
@@ -58478,6 +58532,11 @@
   },
   {
    "nome": "tarefas_processar_evento",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "testar_aviso_externo",
    "definida": true,
    "usada_em": 1
   },

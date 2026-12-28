@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "324e11ff3cdf4a9aaacf902a3b05c75e334d8171",
+  "sha": "fc159b97dece565c80a6c837104f20ad26dc9346",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-27 22:18 UTC",
-  "files_total": 5577,
-  "code_files": 5018,
-  "code_lines": 727853
+  "generated_at": "2026-12-28 19:29 UTC",
+  "files_total": 5586,
+  "code_files": 5027,
+  "code_lines": 729166
  },
  "version": "1.3.2",
- "facts_hash": "d519771857c3491e",
+ "facts_hash": "d27a54abe7e6854b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1922,
-   ".tsx": 1537,
-   ".sql": 1405,
+   ".ts": 1927,
+   ".tsx": 1539,
+   ".sql": 1407,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -12760,6 +12760,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260728163046_71e17e9c-fb61-4c88-a7d5-3fd2a8d4aa7d.sql"
+     },
+     {
+      "name": "motivo_inativo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
      }
     ],
     "constraints": [
@@ -34351,6 +34358,21 @@
     "comment": "",
     "origin": "migration"
    },
+   "_envios": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/avisos_que_chegam.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_r": {
     "columns": [
      {
@@ -46966,6 +46988,33 @@
     "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
    },
    {
+    "name": "trg_alertas_empresa_da_conta",
+    "when": "BEFORE INSERT",
+    "table": "alertas",
+    "function": "alerta_empresa_da_conta",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "name": "trg_aviso_de_desempenho_sem_repetir",
+    "when": "BEFORE INSERT",
+    "table": "performance_alerts",
+    "function": "aviso_de_desempenho_sem_repetir",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "name": "trg_aviso_de_desempenho_tenta_de_novo",
+    "when": "AFTER UPDATE OF METADATA",
+    "table": "performance_alerts",
+    "function": "notify_performance_alert_trigger",
+    "condition": "NEW.resolved_at IS NULL AND NEW.notified_at IS NULL AND NEW.metadata ->> 'tentou_em' IS DISTINCT FROM OLD.metadata ->> 'tentou_em'",
+    "each": "row",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -48837,7 +48886,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260826020000_fix_cron_source_check_e23_e24.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_hour timestamptz := date_trunc('hour', now()); v_count integer := 0; BEGIN WITH stuck AS ( SELECT id, cnpj, ambiente::text AS ambiente, ultima_consulta, ultimo_status, circuit_open, retry_count FROM public.sefaz_dfe_cursor WHERE (ultima_consulta IS NULL OR ultima_consulta < now() - interval '6 hours') OR (circuit_open = true AND updated_at < now() - interval '2 hours') ), agregado AS ( SELECT COALESCE(circuit_open, false) AS circuito, count(*)::bigint AS total, (array_agg(id ORDER BY ultima_consulta NULLS FIRST))[1:5] AS amostras, jsonb_agg(jsonb_build_object( 'cnpj', cnpj, 'ambiente', ambiente, 'ultima_consulta', ultima_consulta, 'ultimo_status', ultimo_status, 'retry_count', retr …",
@@ -48845,6 +48894,7 @@
     "tables": [
      "agregado",
      "integrity_alerts",
+     "repetidos",
      "sefaz_dfe_cursor",
      "stuck"
     ]
@@ -49169,10 +49219,10 @@
     "args": "p_job_name text DEFAULT NULL::text, p_limit integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE runs jsonb; v_limit integer := LEAST(GREATEST(COALESCE(p_limit, 100), 1), 1000); BEGIN IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar execuções agendadas.'; END IF; SELECT jsonb_agg(t) INTO runs FROM ( SELECT r.jobid, j.jobname, r.runid, r.status, r.return_message, r.start_time, r.end_time FROM cron.job_run_details r JOIN cron.job j ON r.jobid = j.jobid WHERE (p_job_name IS NULL OR j.jobname = p_job_name) ORDER BY r.start_time DESC LIMIT v_limit ) t; RETURN COALESCE(runs, '[]'::jsonb); END;",
+    "body": "DECLARE runs jsonb; v_limit integer := LEAST(GREATEST(COALESCE(p_limit, 100), 1), 1000); BEGIN IF COALESCE(auth.role(), '') <> 'service_role' AND NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar execuções agendadas.'; END IF; SELECT jsonb_agg(t) INTO runs FROM ( SELECT r.jobid, j.jobname, r.runid, r.status, r.return_message, r.start_time, r.end_time FROM cron.job_run_details r JOIN cron.job j ON r.jobid = j.jobid WHERE (p_job_name IS NULL OR j.jobname = p_job_name) ORDER BY r.start_time DESC LIMIT v_limit ) t; RETURN COALESCE(runs, '[]'::jsonb); END;",
     "raises": [
      "Acesso negado: apenas administradores podem consultar execuções agendadas."
     ],
@@ -49200,7 +49250,7 @@
     "args": "p_lookback_minutes integer DEFAULT 90, p_stale_hours integer DEFAULT 36",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_lookback integer := LEAST(GREATEST(COALESCE(p_lookback_minutes, 90), 5), 10080); v_stale integer := LEAST(GREATEST(COALESCE(p_stale_hours, 36), 2), 720); v_fail integer := 0; v_stalled integer := 0; v_nunca integer := 0; v_resolv integer := 0; v_started timestamptz := clock_timestamp(); BEGIN WITH falhas AS ( SELECT j.jobname, count(*)::numeric AS total, max(d.end_time) AS ultima, (array_agg(d.return_message ORDER BY d.start_time DESC))[1] AS msg FROM cron.job_run_details d JOIN cron.job j ON j.jobid = d.jobid WHERE d.status = 'failed' AND d.start_time >= now() - make_interval(mins => v_lookback) GROUP BY j.jobname ), ins AS ( INSERT INTO public.performance_alerts (source, alert_ke …",
@@ -49224,10 +49274,10 @@
     "args": "p_days integer DEFAULT 7, p_severity text DEFAULT NULL::text, p_source text DEFAULT NULL::text, p_incluir_resolvidos boolean DEFAULT false",
     "returns": "TABLE(id uuid, source text, alert_key text, alert_hour timestamp with time zone, severity text, reason text, current_value numeric, baseline_value numeric, ratio numeric, sample_count integer, query_snippet text, metadata jsonb, created_at timestamp with time zone, resolved_at timestamp with time zone, resolved_reason text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar alertas de performance.'; END IF; RETURN QUERY SELECT a.id, a.source, a.alert_key, a.alert_hour, a.severity, a.reason, a.current_value, a.baseline_value, a.ratio, a.sample_count, a.query_snippet, a.metadata, a.created_at, a.resolved_at, a.resolved_reason FROM public.performance_alerts a WHERE a.created_at > now() - make_interval(days => GREATEST(p_days, 1)) AND (p_severity IS NULL OR a.severity = p_severity) AND (p_source IS NULL OR a.source = p_source) AND (COALESCE(p_incluir_resolvidos, false) OR a.resolved_at IS NULL) ORDER BY CASE WHEN a.resolved_ …",
+    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar alertas de performance.'; END IF; RETURN QUERY SELECT a.id, a.source, a.alert_key, a.alert_hour, a.severity, a.reason, a.current_value, a.baseline_value, a.ratio, a.sample_count, a.query_snippet, a.metadata, a.created_at, a.resolved_at, a.resolved_reason FROM public.performance_alerts a WHERE COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) > now() - make_interval(days => GREATEST(p_days, 1)) AND (p_severity IS NULL OR a.severity = p_severity) AND (p_source IS NULL OR a.source = p_source) AND (COALESCE(p_incluir_resolvidos, false) OR a …",
     "raises": [
      "Acesso negado: apenas administradores podem consultar alertas de performance."
     ],
@@ -52116,10 +52166,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217130000_alerta_vencimento_respeita_preferencia.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_inseridos integer := 0; BEGIN WITH preferencias AS ( SELECT up.user_id, CASE WHEN up.payload->>'alertasVencimento' ~ '^[0-9]+$' THEN LEAST(7, GREATEST(1, (up.payload->>'alertasVencimento')::integer)) ELSE 7 END AS janela FROM public.user_preferences up WHERE up.key = 'configuracoes.sistema' ), titulos AS ( SELECT cp.id, cp.empresa_id, cp.descricao AS titulo_desc, cp.valor, cp.data_vencimento, 'conta_pagar'::text AS entidade_tipo FROM public.contas_pagar cp WHERE cp.deleted_at IS NULL AND COALESCE(cp.status,'pendente') NOT IN ('pago','cancelado') AND cp.data_vencimento <= CURRENT_DATE + 60 UNION ALL SELECT cr.id, cr.empresa_id, COALESCE(cr.numero_documento, 'Título a receber'), cr.v …",
+    "body": "DECLARE v_inseridos integer := 0; BEGIN UPDATE public.alertas a SET lido = true WHERE a.tipo = 'vencimento' AND a.lido IS NOT TRUE AND (EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('pago', 'cancelado') OR (a.mensagem LIKE '%com vencimento em __/__/____' AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY')))) OR EXISTS (SELECT 1 FROM public.contas_receber c WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('recebido', 'pago', 'cancelado') OR (a.mensagem LIKE '%com vencimento em __/__/____' AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY'))))); WITH preferencias A …",
     "raises": [],
     "tables": [
      "alertas",
@@ -54094,6 +54144,93 @@
      "contas_pagar"
     ]
    },
+   "alerta_empresa_da_conta": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN NEW.empresa_id := COALESCE(NEW.empresa_id, private.empresa_da_entidade_financeira(NEW.entidade_tipo, NEW.entidade_id)); RETURN NEW; END",
+    "raises": [],
+    "tables": []
+   },
+   "aviso_de_desempenho_sem_repetir": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_peso constant jsonb := '{\"info\": 1, \"warning\": 2, \"critical\": 3}'; BEGIN UPDATE public.performance_alerts a SET current_value = COALESCE(NEW.current_value, a.current_value), ratio = COALESCE(NEW.ratio, a.ratio), sample_count = COALESCE(NEW.sample_count, a.sample_count), reason = NEW.reason, metadata = COALESCE(a.metadata, '{}'::jsonb) || COALESCE(NEW.metadata, '{}'::jsonb) || jsonb_build_object('visto_em', now(), 'vezes', COALESCE((a.metadata ->> 'vezes')::int, 1) + 1) || CASE WHEN a.notified_at IS NULL AND a.severity <> 'info' AND COALESCE((a.metadata ->> 'tentou_em')::timestamptz, a.created_at) < now() - interval '50 minutes' THEN jsonb_build_object('tentou_em', now()) ELSE '{}': …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "performance_alerts"
+    ]
+   },
+   "rotinas_do_dia": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object('sucesso', count(*) FILTER (WHERE d.status = 'succeeded'), 'falha', count(*) FILTER (WHERE d.status = 'failed')) FROM cron.job_run_details d WHERE d.start_time > now() - interval '24 hours'",
+    "raises": [],
+    "tables": [
+     "cron"
+    ]
+   },
+   "pulso": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object('agora', now(), 'rotinas', jsonb_build_array( jsonb_build_object('nome', 'agendador', 'limite_minutos', 10, 'pausada', false, 'ultima_boa', (SELECT d.start_time FROM cron.job_run_details d WHERE d.start_time IS NOT NULL AND d.status <> 'failed' ORDER BY d.runid DESC LIMIT 1)), jsonb_build_object('nome', 'vigia_interno', 'limite_minutos', 90, 'pausada', NOT EXISTS (SELECT 1 FROM cron.job j WHERE j.jobname = 'monitor-health-check' AND j.active), 'ultima_boa', (SELECT l.executed_at FROM public.cron_job_logs l WHERE l.job_name = 'monitor-health' AND l.success ORDER BY l.executed_at DESC LIMIT 1), 'ultima_tentativa', (SELECT l.executed_at FROM public.cron_job_logs l WHER …",
+    "raises": [],
+    "tables": [
+     "cron",
+     "cron_job_logs"
+    ]
+   },
+   "avisos_externos_situacao": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ultimo_ok timestamptz; v_desde timestamptz; v_n integer; BEGIN IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Apenas administradores' USING ERRCODE = '42501'; END IF; SELECT max(a.notified_at) INTO v_ultimo_ok FROM public.performance_alerts a; SELECT min(a.created_at), count(*) INTO v_desde, v_n FROM public.performance_alerts a WHERE a.notified_channels IS NOT NULL AND a.notified_at IS NULL AND (v_ultimo_ok IS NULL OR a.created_at > v_ultimo_ok); RETURN jsonb_build_object('saindo', COALESCE(v_n, 0) = 0, 'sem_sair_desde', v_desde, 'tentativas', COALESCE(v_n, 0), 'ultimo_que_saiu', v_ultimo_ok); END",
+    "raises": [
+     "Apenas administradores"
+    ],
+    "tables": [
+     "performance_alerts",
+     "v_desde",
+     "v_ultimo_ok"
+    ]
+   },
+   "testar_aviso_externo": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; BEGIN IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Apenas administradores' USING ERRCODE = '42501'; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('testar_aviso_externo', 0)); IF EXISTS (SELECT 1 FROM public.performance_alerts a WHERE a.alert_key LIKE 'teste:%' AND a.created_at > now() - interval '1 minute') THEN RAISE EXCEPTION 'Espere um minuto para testar de novo' USING ERRCODE = '22023'; END IF; INSERT INTO public.performance_alerts (source, alert_key, severity, reason, current_value, resolved_at, resolved_reason) VALUES ('cron', 'teste:' || extract(epoch FROM clock_timestamp())::bigint, 'warning', 'Teste do aviso …",
+    "raises": [
+     "Apenas administradores",
+     "Espere um minuto para testar de novo"
+    ],
+    "tables": [
+     "clock_timestamp",
+     "performance_alerts",
+     "v_id"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -54398,6 +54535,61 @@
      "_b",
      "_fx",
      "transacoes_bancarias"
+    ]
+   },
+   "lento": {
+    "args": "p_grav text, p_hora int",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, sample_count) VALUES ('pg_stat_statements', '_t', date_trunc('hour', now()) + make_interval(hours => p_hora), p_grav, 'r' || p_hora, p_hora, 1) ON CONFLICT (source, alert_key, alert_hour) DO UPDATE SET reason = excluded.reason",
+    "raises": [],
+    "tables": [
+     "SET",
+     "performance_alerts"
+    ]
+   },
+   "http_post": {
+    "args": "url text, body jsonb DEFAULT '{}'::jsonb, params jsonb DEFAULT '{}'::jsonb, headers jsonb DEFAULT '{\"Content-Type\": \"application/json\"}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO pg_temp._envios VALUES ((body #>> '{alert,id}')::uuid); RETURN 1; END",
+    "raises": [],
+    "tables": [
+     "pg_temp"
+    ]
+   },
+   "aviso": {
+    "args": "p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at) VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas)); UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)), metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave; DELETE FROM _envios; END",
+    "raises": [],
+    "tables": [
+     "_envios",
+     "performance_alerts"
+    ]
+   },
+   "repete": {
+    "args": "p_chave text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, severity, reason, current_value) VALUES ('cron', p_chave, 'critical', 'agora', 2) ON CONFLICT (source, alert_key, alert_hour) DO NOTHING; RETURN (SELECT count(*) FROM _envios) || ' envio(s), ' || (SELECT count(*) FROM public.performance_alerts WHERE alert_key = p_chave AND resolved_at IS NULL) || ' aberto(s)'; END",
+    "raises": [],
+    "tables": [
+     "_envios",
+     "performance_alerts"
     ]
    },
    "oc_com_coleta": {
@@ -62936,6 +63128,14 @@
     "src": "supabase/migrations/20261229160100_escopo_do_administrador.sql"
    },
    {
+    "name": "performance_alerts_aberto_por_chave",
+    "table": "performance_alerts",
+    "columns": "source, alert_key, created_at DESC",
+    "unique": false,
+    "where": "WHERE resolved_at IS NULL",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -65089,6 +65289,7 @@
    "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
    "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
    "supabase/migrations/20261229160100_escopo_do_administrador.sql",
+   "supabase/migrations/20261229170000_avisos_que_chegam.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -65099,6 +65300,7 @@
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+   "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -79846,6 +80048,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.alerta_empresa_da_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.aviso_de_desempenho_sem_repetir",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rotinas_do_dia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rotinas_do_dia",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pulso",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, service_role",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pulso",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "avisos_externos_situacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "avisos_externos_situacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "testar_aviso_externo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "testar_aviso_externo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -81610,11 +81892,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "function": "get_cron_run_history",
-    "msg": "Acesso negado: apenas administradores podem consultar execuções agendadas.",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "function": "get_frontend_error_groups",
     "msg": "acesso negado",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
@@ -81627,11 +81904,6 @@
    {
     "function": "get_integrity_alerts",
     "msg": "access denied: admin role required",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "function": "get_performance_alerts",
-    "msg": "Acesso negado: apenas administradores podem consultar alertas de performance.",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -83190,6 +83462,31 @@
     "src": "supabase/migrations/20261229160100_escopo_do_administrador.sql"
    },
    {
+    "function": "get_performance_alerts",
+    "msg": "Acesso negado: apenas administradores podem consultar alertas de performance.",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "get_cron_run_history",
+    "msg": "Acesso negado: apenas administradores podem consultar execuções agendadas.",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "avisos_externos_situacao",
+    "msg": "Apenas administradores",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "testar_aviso_externo",
+    "msg": "Apenas administradores",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "testar_aviso_externo",
+    "msg": "Espere um minuto para testar de novo",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -83619,6 +83916,7 @@
    "column:aprovacao_assinaturas.valor_assinado": "Valor da conta no momento da assinatura, gravado pelo banco. Conta que passa deste valor exige nova aprovação.",
    "column:aprovacao_assinaturas.fornecedor_assinado": "Fornecedor da conta no momento da assinatura. Troca de fornecedor exige nova aprovação.",
    "column:contas_pagar.codigo_barras": "Código de barras ou linha digitável do boleto a pagar.",
+   "column:relatorios_tributarios_agendados.motivo_inativo": "Por que o agendamento foi desligado.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -84558,12 +84856,14 @@
      "send-push-notification"
     ],
     "rpc_transitive": [
+     "avisos_externos_situacao",
      "log_audit",
      "registrar_auditoria_config",
+     "testar_aviso_externo",
      "totais_contas_pagar",
      "totais_contas_receber"
     ],
-    "deps_count": 140
+    "deps_count": 143
    },
    {
     "path": "/admin/edge-health",
@@ -86485,7 +86785,9 @@
     "external": [],
     "invokes": [],
     "doc": "Edge: calcular-slo-metrics-diario Agrega métricas das últimas 24h e persiste snapshot em slo_metrics_diarias.",
-    "errors": [],
+    "errors": [
+     "rotinas_do_dia: ${erroRotinas.message}"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -88124,6 +88426,7 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "alertas",
+     "cron_job_logs",
      "edge_function_logs",
      "integration_secrets",
      "profiles",
@@ -88319,7 +88622,7 @@
      "https://api.resend.com/emails"
     ],
     "invokes": [],
-    "doc": "Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance. Chamado por automações internas autenticadas via service_role ou x-cron-secret.",
+    "doc": "Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance. Se nenhum dos dois confirmar, o recado sai pelo Zapp. Chamado por automações internas autenticadas via service_role ou x-cron-secret.",
     "errors": [],
     "side_effects": [
      "notify"
@@ -91502,7 +91805,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1303,
+  "components_count": 1305,
   "hooks": [
    {
     "name": "useContacts",
@@ -92191,6 +92494,14 @@
    {
     "name": "useAuthValidation",
     "file": "src/hooks/useAuthValidation.ts"
+   },
+   {
+    "name": "useAvisosExternos",
+    "file": "src/hooks/useAvisosExternos.ts"
+   },
+   {
+    "name": "useTestarAvisoExterno",
+    "file": "src/hooks/useAvisosExternos.ts"
    },
    {
     "name": "useBalancete",
@@ -95037,7 +95348,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 57229,
+   "lines": 57239,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -95347,8 +95658,8 @@
   },
   {
    "module": "src/components",
-   "files": 1300,
-   "lines": 213472,
+   "files": 1302,
+   "lines": 213573,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -95429,6 +95740,7 @@
     "AnomaliasReviewQueue.tsx: AnomaliasReviewQueue",
     "AuditoriaTributariaTab.tsx: AuditoriaTributariaTab",
     "AutomacoesTab.tsx: AutomacoesTab",
+    "AvisoAlertasSemSair.tsx: AvisoAlertasSemSair",
     "AvisoFaixaSemAprovador.tsx: faixaSemAprovador, AvisoFaixaSemAprovador",
     "BackfillEmpresaSection.tsx: BackfillEmpresaSection",
     "BloatTrendCard.tsx: BloatTrendCard",
@@ -95451,8 +95763,7 @@
     "VigiaSaudePanel.tsx: VigiaSaudePanel",
     "WebhookSimulator.tsx: WebhookSimulator",
     "anomaliaPreferencePresets.ts: AnomaliaPreferencePreset, ANOMALIA_PREFERENCE_PRESETS, presetMatches",
-    "useAnomaliasPanelDerivations.ts: UseAnomaliasPanelDerivationsInput, useAnomaliasPanelDerivations",
-    "AcoesSection.tsx: AcoesSection"
+    "useAnomaliasPanelDerivations.ts: UseAnomaliasPanelDerivationsInput, useAnomaliasPanelDerivations"
    ],
    "docs": [
     "GeoBlocksSection.test.tsx: Países bloqueados (geo_blocks): lista, criação, edição e remoção com confirmação para admin; somente leitura para os demais papéis.",
@@ -95520,6 +95831,7 @@
     "src/components/admin/AnomaliasReviewQueue.tsx",
     "src/components/admin/AuditoriaTributariaTab.tsx",
     "src/components/admin/AutomacoesTab.tsx",
+    "src/components/admin/AvisoAlertasSemSair.tsx",
     "src/components/admin/AvisoFaixaSemAprovador.tsx",
     "src/components/admin/BackfillEmpresaSection.tsx",
     "src/components/admin/BloatTrendCard.tsx",
@@ -95543,6 +95855,7 @@
     "src/components/admin/WebhookSimulator.tsx",
     "src/components/admin/anomaliaPreferencePresets.ts",
     "src/components/admin/useAnomaliasPanelDerivations.ts",
+    "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
     "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
     "src/components/admin/__tests__/BloatTrendCard.test.tsx",
     "src/components/admin/__tests__/DbGatesPanel.test.tsx",
@@ -95576,9 +95889,7 @@
     "src/components/admin/barramento/EntradaErrosBarramento.tsx",
     "src/components/admin/barramento/FilaSaidaBarramento.tsx",
     "src/components/admin/barramento/RotasBarramento.tsx",
-    "src/components/admin/barramento/barramentoUi.ts",
-    "src/components/admin/sso/CopyField.tsx",
-    "src/components/admin/sso/IdpPresets.ts"
+    "src/components/admin/barramento/barramentoUi.ts"
    ]
   },
   {
@@ -95646,8 +95957,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 504,
-   "lines": 71851,
+   "files": 505,
+   "lines": 71905,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -95975,6 +96286,7 @@
     "src/hooks/useAuditoriaLancamentos.ts",
     "src/hooks/useAuth.tsx",
     "src/hooks/useAuthValidation.ts",
+    "src/hooks/useAvisosExternos.ts",
     "src/hooks/useBalancete.ts",
     "src/hooks/useBankAccounts.ts",
     "src/hooks/useBenchmarkSetorial.ts",
@@ -96008,8 +96320,7 @@
     "src/hooks/useChavesPixFornecedor.ts",
     "src/hooks/useCnaes.ts",
     "src/hooks/useCnpjaLookup.ts",
-    "src/hooks/useCobrancas.ts",
-    "src/hooks/useComparativoConformidade.ts"
+    "src/hooks/useCobrancas.ts"
    ]
   },
   {
@@ -96253,7 +96564,7 @@
   {
    "module": "src/pages",
    "files": 336,
-   "lines": 55469,
+   "lines": 55471,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -96638,8 +96949,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 533,
-   "lines": 88821,
+   "files": 537,
+   "lines": 89182,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -96930,8 +97241,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1289,
-   "lines": 122923,
+   "files": 1290,
+   "lines": 123534,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -97054,8 +97365,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 35,
-   "lines": 7521,
+   "files": 36,
+   "lines": 7695,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97074,6 +97385,7 @@
     "supabase/tests/sql/alcada_pela_api.test.sql",
     "supabase/tests/sql/arquivar_linha_removida.test.sql",
     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    "supabase/tests/sql/avisos_que_chegam.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
     "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -98071,6 +98383,7 @@
      "src/hooks/useManutencaoBanco.ts"
     ],
     "insert": [
+     "supabase/functions/monitor-health/index.ts",
      "supabase/functions/sefaz-dfe-dispatcher/index.ts"
     ]
    },
@@ -102404,6 +102717,12 @@
    "WEBHOOK_AUTH_LEGADO": [
     "supabase/functions/_shared/webhook-auth.ts"
    ],
+   "ZAPP_AVISO_EMAIL": [
+    "supabase/functions/_shared/zapp-aviso.ts"
+   ],
+   "ZAPP_AVISO_SEGREDO": [
+    "supabase/functions/_shared/zapp-aviso.ts"
+   ],
    "ZAPP_MENSAGENS_SECRET": [
     "supabase/functions/_shared/zapp-notify.ts"
    ],
@@ -102437,6 +102756,9 @@
    ],
    "arquivar_competencia_financeira": [
     "src/hooks/useHistoricoFinanceiro.ts"
+   ],
+   "avisos_externos_situacao": [
+    "src/hooks/useAvisosExternos.ts"
    ],
    "cadastrar_chave_pix_fornecedor": [
     "src/hooks/useChavesPixFornecedor.ts"
@@ -102576,8 +102898,7 @@
    ],
    "get_cron_run_history": [
     "src/components/admin/AutomacoesTab.tsx",
-    "src/components/admin/CronJobsStatus.tsx",
-    "supabase/functions/calcular-slo-metrics-diario/index.ts"
+    "src/components/admin/CronJobsStatus.tsx"
    ],
    "get_frontend_error_groups": [
     "src/hooks/useFrontendErrorLogs.ts"
@@ -102713,6 +103034,9 @@
    "resolver_bloqueio_duplicidade": [
     "src/pages/bloqueios-duplicidade/useResolverBloqueio.ts"
    ],
+   "rotinas_do_dia": [
+    "supabase/functions/calcular-slo-metrics-diario/index.ts"
+   ],
    "run_observability_rpc": [
     "supabase/functions/observabilidade-banco/index.ts"
    ],
@@ -102736,6 +103060,9 @@
    ],
    "tarefas_processar_evento": [
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+   ],
+   "testar_aviso_externo": [
+    "src/hooks/useAvisosExternos.ts"
    ],
    "toggle_cron_job": [
     "src/components/configuracoes/CronJobsPanel.tsx"
@@ -103354,6 +103681,7 @@
   "tables_only_in_schema": [
    "_c",
    "_contas",
+   "_envios",
    "_f",
    "_fx",
    "_k",
@@ -108362,6 +108690,10 @@
     "msg": "Falha: ${e instanceof Error ? e.message : "
    },
    {
+    "file": "src/components/admin/AvisoAlertasSemSair.tsx",
+    "msg": ";\nimport { Button } from "
+   },
+   {
     "file": "src/components/admin/AvisoFaixaSemAprovador.tsx",
     "msg": ";\nimport { useAuth } from "
    },
@@ -110260,6 +110592,10 @@
    {
     "file": "src/hooks/useAuth.tsx",
     "msg": "useAuth must be used within an AuthProvider"
+   },
+   {
+    "file": "src/hooks/useAvisosExternos.ts",
+    "msg": "O aviso de teste não saiu. A chave ainda não vale."
    },
    {
     "file": "src/hooks/useBalancete.ts",
@@ -112652,6 +112988,10 @@
    {
     "file": "supabase/functions/bling-proxy/index.ts",
     "msg": "Bling API status ${res.status}: ${errText.substring(0, 500)}"
+   },
+   {
+    "file": "supabase/functions/calcular-slo-metrics-diario/index.ts",
+    "msg": "rotinas_do_dia: ${erroRotinas.message}"
    },
    {
     "file": "supabase/functions/categorizar-despesa/index.ts",
@@ -117907,11 +118247,15 @@
    },
    {
     "file": "supabase/functions/health/index.ts",
-    "text": "service_role — visitante anônimo não pode acionar credencial que ignora"
+    "text": "Ping externo com prazo: uma API que segura a conexão aberta não pode"
    },
    {
-    "file": "supabase/functions/health/index.ts",
-    "text": "Ping externo com prazo: uma API que segura a conexão aberta não pode"
+    "file": "supabase/functions/health/pulso.ts",
+    "text": "* Alguma rotina passou do limite dela. Sem nenhuma tentativa, ainda não há o que cobrar. */"
+   },
+   {
+    "file": "supabase/functions/health/pulso.ts",
+    "text": "* Pergunta a hora ao banco com a chave ANÔNIMA. Não usa service_role: visitante anônimo não pode"
    },
    {
     "file": "supabase/functions/health/realtime-probe.ts",
@@ -134732,6 +135076,11 @@
     "value": "1000"
    },
    {
+    "file": "src/hooks/useAvisosExternos.ts",
+    "name": "ESPERA_TESTE_MS",
+    "value": "15"
+   },
+   {
     "file": "src/hooks/useBloatSnapshots.ts",
     "name": "LIMITE_LINHAS",
     "value": "400"
@@ -136382,6 +136731,11 @@
     "value": "'x-webhook-nonce'"
    },
    {
+    "file": "supabase/functions/_shared/zapp-aviso.ts",
+    "name": "TIMEOUT_MS",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/_shared/zapp-link.ts",
     "name": "TEXTO_MAX",
     "value": "2000"
@@ -136720,6 +137074,11 @@
     "file": "supabase/functions/gerar-sped-ecf/index.ts",
     "name": "VALIDADE_DOWNLOAD_SEGUNDOS",
     "value": "10"
+   },
+   {
+    "file": "supabase/functions/health/pulso_test.ts",
+    "name": "AGORA",
+    "value": "'2026-12-27T15:00:00Z'"
    },
    {
     "file": "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
@@ -152165,18 +152524,6 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/calcular-slo-metrics-diario/index.ts",
-    "field": "status",
-    "value": "succeeded",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/calcular-slo-metrics-diario/index.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
     "file": "supabase/functions/categorizar-despesa/index.ts",
     "field": "role",
     "value": "system",
@@ -158087,10 +158434,6 @@
     "line": "if (expiresAt.getTime() - now.getTime() < 30 * 60 * 1000) {"
    },
    {
-    "file": "supabase/functions/calcular-slo-metrics-diario/index.ts",
-    "line": "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
     "file": "supabase/functions/cnpja-lookup/index.ts",
     "line": "const expiresAt = new Date(fetchedAt.getTime() + CACHE_TTL_DAYS * 24 * 60 * 60 * 1000);"
    },
@@ -158709,6 +159052,38 @@
    {
     "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "AND COALESCE((a.metadata ->> 'tentou_em')::timestamptz, a.created_at) < now() - interval '50 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "AND COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) < now() - interval '1 minute'"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "AND COALESCE((x.metadata ->> 'visto_em')::timestamptz, x.created_at) > now() - interval '2 days'"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "AND COALESCE(x.notified_at, now()) > now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "OR (circuit_open = true AND updated_at < now() - interval '2 hours')"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "WHERE (ultima_consulta IS NULL OR ultima_consulta < now() - interval '6 hours')"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "WHERE a.alert_key LIKE 'teste:%' AND a.created_at > now() - interval '1 minute') THEN"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "line": "WHERE d.start_time > now() - interval '24 hours'"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -161289,6 +161664,22 @@
    {
     "file": "src/components/accessibility/__tests__/RouteAnnouncer.test.tsx",
     "name": "não expõe token de rota sensível"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+    "name": "AvisoAlertasSemSair"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+    "name": "diz desde quando, quantos e o que fazer"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+    "name": "testa agora, e não deixa clicar duas vezes"
+   },
+   {
+    "file": "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+    "name": "não aparece quando %s"
    },
    {
     "file": "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
@@ -191771,6 +192162,10 @@
     "name": "payload do upsert preenche servico e todas as colunas obrigatorias"
    },
    {
+    "file": "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
+    "name": "coletarMetricas: conta as rotinas do dia e não chama agendador parado de 100%"
+   },
+   {
     "file": "supabase/functions/ci-security-gate-log/index.test.ts",
     "name": "ci-security-gate-log: OPTIONS responde 200 sem efeitos colaterais"
    },
@@ -192223,6 +192618,10 @@
     "name": "alerta recriado sem envio não grava marcador"
    },
    {
+    "file": "supabase/functions/monitor-health/index.test.ts",
+    "name": "cada ronda fica registrada, boa ou com falha"
+   },
+   {
     "file": "supabase/functions/n8n-callback/index.test.ts",
     "name": "n8n-callback: OPTIONS responde 200 sem tocar body ou DB"
    },
@@ -192329,6 +192728,18 @@
    {
     "file": "supabase/functions/notify-performance-alert/index.test.ts",
     "name": "notify-performance-alert: alerta ainda não avisado na janela segue avisando"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: e-mail recusado, o aviso sai pelo Zapp sem a consulta"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: e-mail e Zapp fora, fica registrado que ninguém foi avisado"
+   },
+   {
+    "file": "supabase/functions/notify-performance-alert/index.test.ts",
+    "name": "notify-performance-alert: e-mail saiu, o Zapp não é usado"
    },
    {
     "file": "supabase/functions/observabilidade-banco/index.test.ts",
@@ -194271,6 +194682,10 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/functions/_shared/zapp-aviso.ts",
+    "call": "notify"
+   },
+   {
     "file": "supabase/functions/_shared/zapp-notify_test.ts",
     "call": "notify"
    },
@@ -194937,6 +195352,10 @@
    {
     "file": "supabase/migrations/20261229160100_escopo_do_administrador.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "call": "notify_performance_alert_trigger"
    }
   ],
   "db_policies": [
@@ -207082,6 +207501,33 @@
     "src": "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql"
    },
    {
+    "name": "trg_alertas_empresa_da_conta",
+    "when": "BEFORE INSERT",
+    "table": "alertas",
+    "function": "alerta_empresa_da_conta",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "name": "trg_aviso_de_desempenho_sem_repetir",
+    "when": "BEFORE INSERT",
+    "table": "performance_alerts",
+    "function": "aviso_de_desempenho_sem_repetir",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "name": "trg_aviso_de_desempenho_tenta_de_novo",
+    "when": "AFTER UPDATE OF METADATA",
+    "table": "performance_alerts",
+    "function": "notify_performance_alert_trigger",
+    "condition": "NEW.resolved_at IS NULL AND NEW.notified_at IS NULL AND NEW.metadata ->> 'tentou_em' IS DISTINCT FROM OLD.metadata ->> 'tentou_em'",
+    "each": "row",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -208953,7 +209399,7 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260826020000_fix_cron_source_check_e23_e24.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_hour timestamptz := date_trunc('hour', now()); v_count integer := 0; BEGIN WITH stuck AS ( SELECT id, cnpj, ambiente::text AS ambiente, ultima_consulta, ultimo_status, circuit_open, retry_count FROM public.sefaz_dfe_cursor WHERE (ultima_consulta IS NULL OR ultima_consulta < now() - interval '6 hours') OR (circuit_open = true AND updated_at < now() - interval '2 hours') ), agregado AS ( SELECT COALESCE(circuit_open, false) AS circuito, count(*)::bigint AS total, (array_agg(id ORDER BY ultima_consulta NULLS FIRST))[1:5] AS amostras, jsonb_agg(jsonb_build_object( 'cnpj', cnpj, 'ambiente', ambiente, 'ultima_consulta', ultima_consulta, 'ultimo_status', ultimo_status, 'retry_count', retr …",
@@ -208961,6 +209407,7 @@
     "tables": [
      "agregado",
      "integrity_alerts",
+     "repetidos",
      "sefaz_dfe_cursor",
      "stuck"
     ]
@@ -209285,10 +209732,10 @@
     "args": "p_job_name text DEFAULT NULL::text, p_limit integer DEFAULT 100",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE runs jsonb; v_limit integer := LEAST(GREATEST(COALESCE(p_limit, 100), 1), 1000); BEGIN IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar execuções agendadas.'; END IF; SELECT jsonb_agg(t) INTO runs FROM ( SELECT r.jobid, j.jobname, r.runid, r.status, r.return_message, r.start_time, r.end_time FROM cron.job_run_details r JOIN cron.job j ON r.jobid = j.jobid WHERE (p_job_name IS NULL OR j.jobname = p_job_name) ORDER BY r.start_time DESC LIMIT v_limit ) t; RETURN COALESCE(runs, '[]'::jsonb); END;",
+    "body": "DECLARE runs jsonb; v_limit integer := LEAST(GREATEST(COALESCE(p_limit, 100), 1), 1000); BEGIN IF COALESCE(auth.role(), '') <> 'service_role' AND NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar execuções agendadas.'; END IF; SELECT jsonb_agg(t) INTO runs FROM ( SELECT r.jobid, j.jobname, r.runid, r.status, r.return_message, r.start_time, r.end_time FROM cron.job_run_details r JOIN cron.job j ON r.jobid = j.jobid WHERE (p_job_name IS NULL OR j.jobname = p_job_name) ORDER BY r.start_time DESC LIMIT v_limit ) t; RETURN COALESCE(runs, '[]'::jsonb); END;",
     "raises": [
      "Acesso negado: apenas administradores podem consultar execuções agendadas."
     ],
@@ -209316,7 +209763,7 @@
     "args": "p_lookback_minutes integer DEFAULT 90, p_stale_hours integer DEFAULT 36",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261208094000_fix_criterio_encerramento_watch_cron_failures.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_lookback integer := LEAST(GREATEST(COALESCE(p_lookback_minutes, 90), 5), 10080); v_stale integer := LEAST(GREATEST(COALESCE(p_stale_hours, 36), 2), 720); v_fail integer := 0; v_stalled integer := 0; v_nunca integer := 0; v_resolv integer := 0; v_started timestamptz := clock_timestamp(); BEGIN WITH falhas AS ( SELECT j.jobname, count(*)::numeric AS total, max(d.end_time) AS ultima, (array_agg(d.return_message ORDER BY d.start_time DESC))[1] AS msg FROM cron.job_run_details d JOIN cron.job j ON j.jobid = d.jobid WHERE d.status = 'failed' AND d.start_time >= now() - make_interval(mins => v_lookback) GROUP BY j.jobname ), ins AS ( INSERT INTO public.performance_alerts (source, alert_ke …",
@@ -209340,10 +209787,10 @@
     "args": "p_days integer DEFAULT 7, p_severity text DEFAULT NULL::text, p_source text DEFAULT NULL::text, p_incluir_resolvidos boolean DEFAULT false",
     "returns": "TABLE(id uuid, source text, alert_key text, alert_hour timestamp with time zone, severity text, reason text, current_value numeric, baseline_value numeric, ratio numeric, sample_count integer, query_snippet text, metadata jsonb, created_at timestamp with time zone, resolved_at timestamp with time zone, resolved_reason text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar alertas de performance.'; END IF; RETURN QUERY SELECT a.id, a.source, a.alert_key, a.alert_hour, a.severity, a.reason, a.current_value, a.baseline_value, a.ratio, a.sample_count, a.query_snippet, a.metadata, a.created_at, a.resolved_at, a.resolved_reason FROM public.performance_alerts a WHERE a.created_at > now() - make_interval(days => GREATEST(p_days, 1)) AND (p_severity IS NULL OR a.severity = p_severity) AND (p_source IS NULL OR a.source = p_source) AND (COALESCE(p_incluir_resolvidos, false) OR a.resolved_at IS NULL) ORDER BY CASE WHEN a.resolved_ …",
+    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Acesso negado: apenas administradores podem consultar alertas de performance.'; END IF; RETURN QUERY SELECT a.id, a.source, a.alert_key, a.alert_hour, a.severity, a.reason, a.current_value, a.baseline_value, a.ratio, a.sample_count, a.query_snippet, a.metadata, a.created_at, a.resolved_at, a.resolved_reason FROM public.performance_alerts a WHERE COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) > now() - make_interval(days => GREATEST(p_days, 1)) AND (p_severity IS NULL OR a.severity = p_severity) AND (p_source IS NULL OR a.source = p_source) AND (COALESCE(p_incluir_resolvidos, false) OR a …",
     "raises": [
      "Acesso negado: apenas administradores podem consultar alertas de performance."
     ],
@@ -212232,10 +212679,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217130000_alerta_vencimento_respeita_preferencia.sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_inseridos integer := 0; BEGIN WITH preferencias AS ( SELECT up.user_id, CASE WHEN up.payload->>'alertasVencimento' ~ '^[0-9]+$' THEN LEAST(7, GREATEST(1, (up.payload->>'alertasVencimento')::integer)) ELSE 7 END AS janela FROM public.user_preferences up WHERE up.key = 'configuracoes.sistema' ), titulos AS ( SELECT cp.id, cp.empresa_id, cp.descricao AS titulo_desc, cp.valor, cp.data_vencimento, 'conta_pagar'::text AS entidade_tipo FROM public.contas_pagar cp WHERE cp.deleted_at IS NULL AND COALESCE(cp.status,'pendente') NOT IN ('pago','cancelado') AND cp.data_vencimento <= CURRENT_DATE + 60 UNION ALL SELECT cr.id, cr.empresa_id, COALESCE(cr.numero_documento, 'Título a receber'), cr.v …",
+    "body": "DECLARE v_inseridos integer := 0; BEGIN UPDATE public.alertas a SET lido = true WHERE a.tipo = 'vencimento' AND a.lido IS NOT TRUE AND (EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('pago', 'cancelado') OR (a.mensagem LIKE '%com vencimento em __/__/____' AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY')))) OR EXISTS (SELECT 1 FROM public.contas_receber c WHERE c.id = a.entidade_id AND (c.deleted_at IS NOT NULL OR c.status IN ('recebido', 'pago', 'cancelado') OR (a.mensagem LIKE '%com vencimento em __/__/____' AND right(a.mensagem, 10) <> to_char(c.data_vencimento, 'DD/MM/YYYY'))))); WITH preferencias A …",
     "raises": [],
     "tables": [
      "alertas",
@@ -214210,6 +214657,93 @@
      "contas_pagar"
     ]
    },
+   "alerta_empresa_da_conta": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN NEW.empresa_id := COALESCE(NEW.empresa_id, private.empresa_da_entidade_financeira(NEW.entidade_tipo, NEW.entidade_id)); RETURN NEW; END",
+    "raises": [],
+    "tables": []
+   },
+   "aviso_de_desempenho_sem_repetir": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_peso constant jsonb := '{\"info\": 1, \"warning\": 2, \"critical\": 3}'; BEGIN UPDATE public.performance_alerts a SET current_value = COALESCE(NEW.current_value, a.current_value), ratio = COALESCE(NEW.ratio, a.ratio), sample_count = COALESCE(NEW.sample_count, a.sample_count), reason = NEW.reason, metadata = COALESCE(a.metadata, '{}'::jsonb) || COALESCE(NEW.metadata, '{}'::jsonb) || jsonb_build_object('visto_em', now(), 'vezes', COALESCE((a.metadata ->> 'vezes')::int, 1) + 1) || CASE WHEN a.notified_at IS NULL AND a.severity <> 'info' AND COALESCE((a.metadata ->> 'tentou_em')::timestamptz, a.created_at) < now() - interval '50 minutes' THEN jsonb_build_object('tentou_em', now()) ELSE '{}': …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "performance_alerts"
+    ]
+   },
+   "rotinas_do_dia": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object('sucesso', count(*) FILTER (WHERE d.status = 'succeeded'), 'falha', count(*) FILTER (WHERE d.status = 'failed')) FROM cron.job_run_details d WHERE d.start_time > now() - interval '24 hours'",
+    "raises": [],
+    "tables": [
+     "cron"
+    ]
+   },
+   "pulso": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object('agora', now(), 'rotinas', jsonb_build_array( jsonb_build_object('nome', 'agendador', 'limite_minutos', 10, 'pausada', false, 'ultima_boa', (SELECT d.start_time FROM cron.job_run_details d WHERE d.start_time IS NOT NULL AND d.status <> 'failed' ORDER BY d.runid DESC LIMIT 1)), jsonb_build_object('nome', 'vigia_interno', 'limite_minutos', 90, 'pausada', NOT EXISTS (SELECT 1 FROM cron.job j WHERE j.jobname = 'monitor-health-check' AND j.active), 'ultima_boa', (SELECT l.executed_at FROM public.cron_job_logs l WHERE l.job_name = 'monitor-health' AND l.success ORDER BY l.executed_at DESC LIMIT 1), 'ultima_tentativa', (SELECT l.executed_at FROM public.cron_job_logs l WHER …",
+    "raises": [],
+    "tables": [
+     "cron",
+     "cron_job_logs"
+    ]
+   },
+   "avisos_externos_situacao": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ultimo_ok timestamptz; v_desde timestamptz; v_n integer; BEGIN IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Apenas administradores' USING ERRCODE = '42501'; END IF; SELECT max(a.notified_at) INTO v_ultimo_ok FROM public.performance_alerts a; SELECT min(a.created_at), count(*) INTO v_desde, v_n FROM public.performance_alerts a WHERE a.notified_channels IS NOT NULL AND a.notified_at IS NULL AND (v_ultimo_ok IS NULL OR a.created_at > v_ultimo_ok); RETURN jsonb_build_object('saindo', COALESCE(v_n, 0) = 0, 'sem_sair_desde', v_desde, 'tentativas', COALESCE(v_n, 0), 'ultimo_que_saiu', v_ultimo_ok); END",
+    "raises": [
+     "Apenas administradores"
+    ],
+    "tables": [
+     "performance_alerts",
+     "v_desde",
+     "v_ultimo_ok"
+    ]
+   },
+   "testar_aviso_externo": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; BEGIN IF NOT public.has_role((SELECT auth.uid()), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Apenas administradores' USING ERRCODE = '42501'; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('testar_aviso_externo', 0)); IF EXISTS (SELECT 1 FROM public.performance_alerts a WHERE a.alert_key LIKE 'teste:%' AND a.created_at > now() - interval '1 minute') THEN RAISE EXCEPTION 'Espere um minuto para testar de novo' USING ERRCODE = '22023'; END IF; INSERT INTO public.performance_alerts (source, alert_key, severity, reason, current_value, resolved_at, resolved_reason) VALUES ('cron', 'teste:' || extract(epoch FROM clock_timestamp())::bigint, 'warning', 'Teste do aviso …",
+    "raises": [
+     "Apenas administradores",
+     "Espere um minuto para testar de novo"
+    ],
+    "tables": [
+     "clock_timestamp",
+     "performance_alerts",
+     "v_id"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -214514,6 +215048,61 @@
      "_b",
      "_fx",
      "transacoes_bancarias"
+    ]
+   },
+   "lento": {
+    "args": "p_grav text, p_hora int",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, sample_count) VALUES ('pg_stat_statements', '_t', date_trunc('hour', now()) + make_interval(hours => p_hora), p_grav, 'r' || p_hora, p_hora, 1) ON CONFLICT (source, alert_key, alert_hour) DO UPDATE SET reason = excluded.reason",
+    "raises": [],
+    "tables": [
+     "SET",
+     "performance_alerts"
+    ]
+   },
+   "http_post": {
+    "args": "url text, body jsonb DEFAULT '{}'::jsonb, params jsonb DEFAULT '{}'::jsonb, headers jsonb DEFAULT '{\"Content-Type\": \"application/json\"}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO pg_temp._envios VALUES ((body #>> '{alert,id}')::uuid); RETURN 1; END",
+    "raises": [],
+    "tables": [
+     "pg_temp"
+    ]
+   },
+   "aviso": {
+    "args": "p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at) VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas)); UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)), metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave; DELETE FROM _envios; END",
+    "raises": [],
+    "tables": [
+     "_envios",
+     "performance_alerts"
+    ]
+   },
+   "repete": {
+    "args": "p_chave text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, severity, reason, current_value) VALUES ('cron', p_chave, 'critical', 'agora', 2) ON CONFLICT (source, alert_key, alert_hour) DO NOTHING; RETURN (SELECT count(*) FROM _envios) || ' envio(s), ' || (SELECT count(*) FROM public.performance_alerts WHERE alert_key = p_chave AND resolved_at IS NULL) || ' aberto(s)'; END",
+    "raises": [],
+    "tables": [
+     "_envios",
+     "performance_alerts"
     ]
    },
    "oc_com_coleta": {
@@ -215288,11 +215877,6 @@
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
-    "function": "get_cron_run_history",
-    "msg": "Acesso negado: apenas administradores podem consultar execuções agendadas.",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
     "function": "get_frontend_error_groups",
     "msg": "acesso negado",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
@@ -215305,11 +215889,6 @@
    {
     "function": "get_integrity_alerts",
     "msg": "access denied: admin role required",
-    "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
-   },
-   {
-    "function": "get_performance_alerts",
-    "msg": "Acesso negado: apenas administradores podem consultar alertas de performance.",
     "src": "supabase/migrations/20260825110000_reconciliar_schema_v3_completo.sql"
    },
    {
@@ -216866,6 +217445,31 @@
     "function": "get_asaas_payment_stats",
     "msg": "Acesso negado: usuário sem vínculo com a empresa informada.",
     "src": "supabase/migrations/20261229160100_escopo_do_administrador.sql"
+   },
+   {
+    "function": "get_performance_alerts",
+    "msg": "Acesso negado: apenas administradores podem consultar alertas de performance.",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "get_cron_run_history",
+    "msg": "Acesso negado: apenas administradores podem consultar execuções agendadas.",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "avisos_externos_situacao",
+    "msg": "Apenas administradores",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "testar_aviso_externo",
+    "msg": "Apenas administradores",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "function": "testar_aviso_externo",
+    "msg": "Espere um minuto para testar de novo",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
    },
    {
     "function": "acesso_pode",
@@ -219848,8 +220452,7 @@
      ],
      "succeeded": [
       "compara:src/components/admin/AutomacoesTab.tsx",
-      "compara:src/components/admin/CronJobsStatus.tsx",
-      "compara:supabase/functions/calcular-slo-metrics-diario/index.ts"
+      "compara:src/components/admin/CronJobsStatus.tsx"
      ],
      "failed": [
       "compara:src/components/admin/CronJobsStatus.tsx",
@@ -219858,7 +220461,6 @@
       "compara:src/components/asaas/WebhooksLogPanel.tsx",
       "compara:src/hooks/useAnomaliaDetectionRun.ts",
       "compara:src/pages/configuracoes/HistoricoNotificacoes.tsx",
-      "compara:supabase/functions/calcular-slo-metrics-diario/index.ts",
       "compara:supabase/functions/monitor-health/index.ts",
       "escreve:supabase/functions/detectar-anomalias-financeiras/index.ts"
      ],
@@ -222497,6 +223099,13 @@
     "DELETE": []
    },
    "_contas": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_envios": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -227756,7 +228365,7 @@
    "supabase/functions/gerar-sped-ecd/index.ts",
    "supabase/functions/gerar-sped-ecf/index.ts",
    "supabase/functions/guardar-xml-nfe-autorizada/index.ts",
-   "supabase/functions/health/index.ts",
+   "supabase/functions/health/pulso.ts",
    "supabase/functions/insights-relatorio/index.ts",
    "supabase/functions/log-sped-bitrix24/index.ts",
    "supabase/functions/mcp-query/index.ts",
@@ -228106,6 +228715,7 @@
    "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
    "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
    "supabase/migrations/20261229160100_escopo_do_administrador.sql",
+   "supabase/migrations/20261229170000_avisos_que_chegam.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -228115,6 +228725,7 @@
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
+   "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
    "supabase/tests/sql/devolucao_sinal.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
@@ -228144,6 +228755,7 @@
    "admin_preview_drop_old_partitions",
    "admin_run_daily_cleanup",
    "admin_tabelas_particionadas",
+   "alerta_empresa_da_conta",
    "alterar_modo_fiscal_pedido",
    "analises_credito_exige_campos",
    "analises_credito_grava_historico",
@@ -228161,6 +228773,8 @@
    "auditar_acessos_cross_tenant",
    "auto_vincular_empresa_padrao",
    "avaliar_regras_duplicidade_pagar",
+   "aviso_de_desempenho_sem_repetir",
+   "avisos_externos_situacao",
    "backfill_empresa_id",
    "cadastrar_chave_pix_fornecedor",
    "cancelar_nfe_estornar_xml_destacado",
@@ -228361,6 +228975,7 @@
    "promo_tarefas_agenda_saude",
    "provisionar_usuario",
    "provisionar_usuario_atual",
+   "pulso",
    "quorum_aprovacao",
    "r2top5_limpa_tentativas",
    "r2top5_registra_tentativa_falha",
@@ -228389,6 +229004,7 @@
    "resolve_sso_providers_for_domain",
    "resolver_bloqueio_duplicidade",
    "resolver_pagamento_nao_realizado",
+   "rotinas_do_dia",
    "run_daily_cleanup_with_logging",
    "run_integrity_cycle",
    "run_observability_rpc",
@@ -228466,6 +229082,7 @@
    "tarefas_rodizio_escolher",
    "tarefas_trata_tipo",
    "tarefas_varrer_atrasos",
+   "testar_aviso_externo",
    "toggle_cron_job",
    "transferencia_falha_abre_nao_realizado",
    "trava_fornecedor",
@@ -242972,6 +243589,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.alerta_empresa_da_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.aviso_de_desempenho_sem_repetir",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rotinas_do_dia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rotinas_do_dia",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pulso",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, service_role",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pulso",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "avisos_externos_situacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "avisos_externos_situacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "testar_aviso_externo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "testar_aviso_externo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -247736,6 +248433,7 @@
    "_c": [],
    "_f": [],
    "_fx": [],
+   "_envios": [],
    "_r": [],
    "_m": [],
    "_t": [],
@@ -248887,8 +249585,7 @@
     "msg": "valor `succeeded` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/admin/AutomacoesTab.tsx",
-     "compara:src/components/admin/CronJobsStatus.tsx",
-     "compara:supabase/functions/calcular-slo-metrics-diario/index.ts"
+     "compara:src/components/admin/CronJobsStatus.tsx"
     ]
    },
    {
@@ -249970,7 +250667,7 @@
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "319/342 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "320/343 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -254650,7 +255347,7 @@
   },
   "scripts/integrity/07_exec_grants.sql": {
    "path": "scripts/integrity/07_exec_grants.sql",
-   "lines": 93
+   "lines": 94
   },
   "scripts/integrity/08_rpc_tenant_scope.sql": {
    "path": "scripts/integrity/08_rpc_tenant_scope.sql",
@@ -256030,7 +256727,7 @@
   },
   "scripts/security/test-privilege-baseline.sql": {
    "path": "scripts/security/test-privilege-baseline.sql",
-   "lines": 885,
+   "lines": 894,
    "rule_comments": [
     "28); exige has_role admin, somente leitura, clamp de 720h'),"
    ],
@@ -256948,6 +257645,16 @@
     "invoke("
    ]
   },
+  "src/components/admin/AvisoAlertasSemSair.tsx": {
+   "path": "src/components/admin/AvisoAlertasSemSair.tsx",
+   "lines": 38,
+   "exports": [
+    "function AvisoAlertasSemSair"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ]
+  },
   "src/components/admin/AvisoFaixaSemAprovador.tsx": {
    "path": "src/components/admin/AvisoFaixaSemAprovador.tsx",
    "lines": 48,
@@ -257405,6 +258112,17 @@
    "doc": "Hook de derivações para AnomaliasDetectadasPanel — extrai memos pesados para reduzir o tamanho do componente principal (modularização #4).",
    "hooks": [
     "useAnomaliasPanelDerivations"
+   ]
+  },
+  "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx": {
+   "path": "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "AvisoAlertasSemSair",
+    "diz desde quando, quantos e o que fazer",
+    "testa agora, e não deixa clicar duas vezes",
+    "não aparece quando %s"
    ]
   },
   "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx": {
@@ -282975,6 +283693,32 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/useAvisosExternos.ts": {
+   "path": "src/hooks/useAvisosExternos.ts",
+   "lines": 54,
+   "exports": [
+    "interface AvisosExternosSituacao",
+    "function useAvisosExternos",
+    "function useTestarAvisoExterno"
+   ],
+   "rpc": [
+    "avisos_externos_situacao",
+    "testar_aviso_externo"
+   ],
+   "errors": [
+    "O aviso de teste não saiu. A chave ainda não vale."
+   ],
+   "params": [
+    {
+     "name": "ESPERA_TESTE_MS",
+     "value": "15"
+    }
+   ],
+   "hooks": [
+    "useAvisosExternos",
+    "useTestarAvisoExterno"
    ]
   },
   "src/hooks/useBalancete.ts": {
@@ -318582,7 +319326,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 14,
+   "lines": 16,
    "exports": [
     "default Index"
    ]
@@ -327136,6 +327880,32 @@
    "path": "supabase/functions/_shared/webhook-pipeline_test.ts",
    "lines": 78
   },
+  "supabase/functions/_shared/zapp-aviso.ts": {
+   "path": "supabase/functions/_shared/zapp-aviso.ts",
+   "lines": 46,
+   "exports": [
+    "interface AvisoZapp",
+    "function avisarNoZapp"
+   ],
+   "env": [
+    "ZAPP_AVISO_EMAIL",
+    "ZAPP_AVISO_SEGREDO"
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_MS",
+     "value": "10"
+    }
+   ],
+   "doc": "Aviso do sistema a um colaborador, no chat interno do Zapp. Nunca pelo WhatsApp (decisão do dono, 25/12/2026). Porta: `POST /functions/v1/aviso-sistema` do Zapp, assinada como os eventos da malha. O texto não leva valor, dado de pessoa nem erro do banco: o detalhe fica no painel do Finance.",
+   "side_effects": [
+    "notify"
+   ]
+  },
+  "supabase/functions/_shared/zapp-aviso_test.ts": {
+   "path": "supabase/functions/_shared/zapp-aviso_test.ts",
+   "lines": 65
+  },
   "supabase/functions/_shared/zapp-link.ts": {
    "path": "supabase/functions/_shared/zapp-link.ts",
    "lines": 68,
@@ -331751,11 +332521,12 @@
   },
   "supabase/functions/calcular-slo-metrics-diario/index.test.ts": {
    "path": "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
-   "lines": 42,
+   "lines": 52,
    "is_test": true,
    "doc": "Regressão: o upsert em slo_metrics_diarias precisa preencher `servico` (TEXT NOT NULL sem default, versionado em migrations/20261120130000_add_servico_slo_metrics_diarias.sql). Sem o fix o handler montava o payload sem a coluna e o banco retornava \"null value in column servico violates not-null cons …",
    "tests": [
-    "payload do upsert preenche servico e todas as colunas obrigatorias"
+    "payload do upsert preenche servico e todas as colunas obrigatorias",
+    "coletarMetricas: conta as rotinas do dia e não chama agendador parado de 100%"
    ]
   },
   "supabase/functions/calcular-slo-metrics-diario/index.ts": {
@@ -331763,32 +332534,21 @@
    "lines": 177,
    "exports": [
     "interface MetricasSLO",
+    "function coletarMetricas",
     "function montarUpsertSLO",
     "const handler"
    ],
    "rpc": [
-    "get_cron_run_history"
+    "rotinas_do_dia"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "succeeded",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    }
+   "errors": [
+    "rotinas_do_dia: ${erroRotinas.message}"
    ],
    "doc": "Edge: calcular-slo-metrics-diario Agrega métricas das últimas 24h e persiste snapshot em slo_metrics_diarias.",
-   "temporal": [
-    "const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();"
-   ],
    "uses_service_role": true
   },
   "supabase/functions/calculo-iva/index.ts": {
@@ -337392,7 +338152,7 @@
   },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
-   "lines": 156,
+   "lines": 146,
    "tables": [
     {
      "table": "asaas_config",
@@ -337457,7 +338217,6 @@
    ],
    "rule_comments": [
     "* Liveness probe público e mínimo; probe profundo para usuário autenticado.",
-    "service_role — visitante anônimo não pode acionar credencial que ignora",
     "Ping externo com prazo: uma API que segura a conexão aberta não pode"
    ],
    "side_effects": [
@@ -337465,8 +338224,31 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "supabase/functions/health/pulso.ts": {
+   "path": "supabase/functions/health/pulso.ts",
+   "lines": 55,
+   "exports": [
+    "interface Rotina",
+    "interface Pulso",
+    "function lerPulso"
+   ],
+   "rule_comments": [
+    "* Alguma rotina passou do limite dela. Sem nenhuma tentativa, ainda não há o que cobrar. */",
+    "* Pergunta a hora ao banco com a chave ANÔNIMA. Não usa service_role: visitante anônimo não pode"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/health/pulso_test.ts": {
+   "path": "supabase/functions/health/pulso_test.ts",
+   "lines": 52,
+   "params": [
+    {
+     "name": "AGORA",
+     "value": "'2026-12-27T15:00:00Z'"
+    }
+   ]
   },
   "supabase/functions/health/realtime-probe.ts": {
    "path": "supabase/functions/health/realtime-probe.ts",
@@ -337861,7 +338643,7 @@
   },
   "supabase/functions/monitor-health/index.test.ts": {
    "path": "supabase/functions/monitor-health/index.test.ts",
-   "lines": 138,
+   "lines": 159,
    "is_test": true,
    "rule_comments": [
     "Mock mínimo do query builder do supabase-js, só com a cadeia que o módulo usa.",
@@ -337873,7 +338655,8 @@
     "alerta não lido das últimas 2h: não grava e não notifica",
     "alerta já marcado como lido e incidente persistindo: grava de novo, mas NÃO notifica",
     "recriações sem envio não renovam o cooldown: passadas 2h do envio, o lembrete volta",
-    "alerta recriado sem envio não grava marcador"
+    "alerta recriado sem envio não grava marcador",
+    "cada ronda fica registrada, boa ou com falha"
    ],
    "pagination": [
     "1"
@@ -337881,12 +338664,13 @@
   },
   "supabase/functions/monitor-health/index.ts": {
    "path": "supabase/functions/monitor-health/index.ts",
-   "lines": 399,
+   "lines": 437,
    "exports": [
     "const CHAVE_NOTIFICADO",
     "function existeNotificacaoRecente",
     "interface ResultadoAlerta",
-    "function inserirAlerta"
+    "function inserirAlerta",
+    "function registrarRonda"
    ],
    "tables": [
     {
@@ -337907,6 +338691,10 @@
     },
     {
      "table": "alertas",
+     "op": "insert"
+    },
+    {
+     "table": "cron_job_logs",
      "op": "insert"
     }
    ],
@@ -338388,7 +339176,7 @@
   },
   "supabase/functions/notify-performance-alert/index.test.ts": {
    "path": "supabase/functions/notify-performance-alert/index.test.ts",
-   "lines": 280,
+   "lines": 345,
    "is_test": true,
    "errors": [
     ", {\n    method,\n    headers: {\n      "
@@ -338403,7 +339191,10 @@
     "notify-performance-alert: sem canal configurado registra entrega nula, sem I/O",
     "notify-performance-alert: falha ao gravar a trilha não derruba a resposta",
     "notify-performance-alert: mesmo alerta já avisado na janela não gera novo aviso",
-    "notify-performance-alert: alerta ainda não avisado na janela segue avisando"
+    "notify-performance-alert: alerta ainda não avisado na janela segue avisando",
+    "notify-performance-alert: e-mail recusado, o aviso sai pelo Zapp sem a consulta",
+    "notify-performance-alert: e-mail e Zapp fora, fica registrado que ninguém foi avisado",
+    "notify-performance-alert: e-mail saiu, o Zapp não é usado"
    ],
    "side_effects": [
     "notify",
@@ -338413,7 +339204,7 @@
   },
   "supabase/functions/notify-performance-alert/index.ts": {
    "path": "supabase/functions/notify-performance-alert/index.ts",
-   "lines": 292,
+   "lines": 311,
    "exports": [
     "interface HandlerDeps",
     "function createHandler"
@@ -338455,7 +339246,7 @@
    "rule_comments": [
     "Falha na consulta não pode calar alerta: na dúvida, avisa."
    ],
-   "doc": "Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance. Chamado por automações internas autenticadas via service_role ou x-cron-secret.",
+   "doc": "Envia notificação (Slack e/ou e-mail via Resend) para alertas críticos de performance. Se nenhum dos dois confirmar, o recado sai pelo Zapp. Chamado por automações internas autenticadas via service_role ou x-cron-secret.",
    "temporal": [
     "const JANELA_REAVISO_MS = 24 * 60 * 60 * 1000;"
    ],
@@ -350173,6 +350964,24 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261229170000_avisos_que_chegam.sql": {
+   "path": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+   "lines": 611,
+   "temporal": [
+    "AND COALESCE((a.metadata ->> 'tentou_em')::timestamptz, a.created_at) < now() - interval '50 minutes'",
+    "AND COALESCE((a.metadata ->> 'visto_em')::timestamptz, a.created_at) < now() - interval '1 minute'",
+    "AND COALESCE((x.metadata ->> 'visto_em')::timestamptz, x.created_at) > now() - interval '2 days'",
+    "AND COALESCE(x.notified_at, now()) > now() - interval '7 days'",
+    "OR (circuit_open = true AND updated_at < now() - interval '2 hours')",
+    "WHERE (ultima_consulta IS NULL OR ultima_consulta < now() - interval '6 hours')",
+    "WHERE a.alert_key LIKE 'teste:%' AND a.created_at > now() - interval '1 minute') THEN",
+    "WHERE d.start_time > now() - interval '24 hours'"
+   ],
+   "side_effects": [
+    "notify_performance_alert_trigger"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -350312,6 +351121,27 @@
    "path": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "lines": 47,
    "is_test": true
+  },
+  "supabase/tests/sql/avisos_que_chegam.test.sql": {
+   "path": "supabase/tests/sql/avisos_que_chegam.test.sql",
+   "lines": 174,
+   "is_test": true,
+   "temporal": [
+    "('cron', 'a', now() - interval '3 days', 'warning', '_t', 1, now() - interval '3 days', now() - interval '3 days', '{\"email\": {\"ok\": true, \"status\": 200}}'),",
+    "('cron', 'b', now() - interval '2 days', 'warning', '_t', 1, now() - interval '2 days', NULL, '{\"email\": {\"ok\": false, \"status\": 401}}'),",
+    "('cron', 'c', now() - interval '1 day', 'warning', '_t', 1, now() - interval '1 day', NULL, '{\"email\": {\"ok\": false, \"status\": 401}}');",
+    "INSERT INTO cron.job_run_details (jobid, runid, status, start_time, end_time, return_message) VALUES (999901, 990000001, 'failed', now() - interval '5 min', now …",
+    "INSERT INTO public.sefaz_dfe_cursor (cnpj, ambiente, ultima_consulta) VALUES ('11444777000161', 'producao', now() - interval '1 day');",
+    "UPDATE public.alertas SET created_at = created_at - interval '2 days';",
+    "UPDATE public.alertas SET created_at = created_at - interval '3 days';",
+    "UPDATE public.alertas SET created_at = created_at - interval '30 days';",
+    "UPDATE public.integrity_alerts SET alert_hour = alert_hour - interval '3 hours', created_at = created_at - interval '3 hours';",
+    "UPDATE public.performance_alerts SET created_at = created_at - interval '8 days';",
+    "UPDATE public.performance_alerts SET metadata = metadata || jsonb_build_object('tentou_em', now() - interval '1 hour') WHERE alert_key = '_nao_saiu';",
+    "UPDATE public.performance_alerts SET notified_at = now(), metadata = metadata || jsonb_build_object('tentou_em', now() - interval '1 hour') WHERE alert_key = '_ …",
+    "UPDATE public.sefaz_dfe_cursor SET ultima_consulta = now() - interval '1 day';"
+   ],
+   "uses_service_role": true
   },
   "supabase/tests/sql/catalogos_tributarios.test.sql": {
    "path": "supabase/tests/sql/catalogos_tributarios.test.sql",
@@ -350548,10 +351378,41 @@
   }
  },
  "git": {
-  "sha": "324e11ff3cdf4a9aaacf902a3b05c75e334d8171",
+  "sha": "fc159b97dece565c80a6c837104f20ad26dc9346",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "fc159b9",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)",
+    "files": [
+     "docs/INVENTARIO_FUNCIONALIDADES.md",
+     "docs/RUNBOOK.md",
+     "env.manifest.json",
+     "scripts/integrity/07_exec_grants.sql",
+     "scripts/integrity/baseline/allowed-secdef-exec.json",
+     "scripts/security/test-privilege-baseline.sql",
+     "src/components/admin/AvisoAlertasSemSair.tsx",
+     "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+     "src/hooks/useAvisosExternos.ts",
+     "src/pages/Index.tsx",
+     "supabase/functions/_shared/zapp-aviso.ts",
+     "supabase/functions/_shared/zapp-aviso_test.ts",
+     "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
+     "supabase/functions/calcular-slo-metrics-diario/index.ts",
+     "supabase/functions/health/index.ts",
+     "supabase/functions/health/pulso.ts",
+     "supabase/functions/health/pulso_test.ts",
+     "supabase/functions/monitor-health/index.test.ts",
+     "supabase/functions/monitor-health/index.ts",
+     "supabase/functions/notify-performance-alert/index.test.ts",
+     "supabase/functions/notify-performance-alert/index.ts",
+     "supabase/migrations/20261229170000_avisos_que_chegam.sql",
+     "supabase/tests/sql/avisos_que_chegam.test.sql"
+    ]
+   },
    {
     "sha": "324e11f",
     "date": "2026-12-27",
@@ -351263,20 +352124,17 @@
      "src/components/fluxo-caixa/__tests__/RealizadoDiario.test.tsx",
      "src/pages/FluxoCaixa.tsx"
     ]
-   },
-   {
-    "sha": "4825c45",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat: liga a edição de meta e corrige a criação recusada por falta de empresa (#1424)",
-    "files": [
-     "src/components/dashboard/MetasFinanceirasPanel.tsx",
-     "src/components/dashboard/__tests__/MetasFinanceirasPanel.editar.test.tsx",
-     "src/hooks/useMetasFinanceiras.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "env.manifest.json",
+    3
+   ],
+   [
+    "src/pages/Index.tsx",
+    2
+   ],
    [
     "scripts/integrity/16_isolamento_empresa.sql",
     2
@@ -351303,10 +352161,6 @@
    ],
    [
     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    2
-   ],
-   [
-    "env.manifest.json",
     2
    ],
    [
@@ -351346,15 +352200,11 @@
     2
    ],
    [
-    ".github/workflows/aviso-ci-vermelha.yml",
+    "docs/INVENTARIO_FUNCIONALIDADES.md",
     1
    ],
    [
-    ".github/workflows/settings-guard.yml",
-    1
-   ],
-   [
-    "docs/ci/README.md",
+    "docs/RUNBOOK.md",
     1
    ]
   ]

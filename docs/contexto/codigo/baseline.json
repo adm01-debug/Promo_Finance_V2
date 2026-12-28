@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "324e11ff3cdf4a9aaacf902a3b05c75e334d8171",
+  "commit": "fc159b97dece565c80a6c837104f20ad26dc9346",
   "branch": "main",
-  "data_commit": "2026-12-27T21:46:42Z",
+  "data_commit": "2026-12-28T16:28:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fc159b9",
+    "data": "2026-12-28",
+    "assunto": "feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)"
+   },
    {
     "sha": "324e11f",
     "data": "2026-12-27",
@@ -126,18 +131,13 @@
     "sha": "fec684b",
     "data": "2026-12-27",
     "assunto": "fix: quem vendeu o pedido não decide o próprio crédito (#1435)"
-   },
-   {
-    "sha": "74afe27",
-    "data": "2026-12-26",
-    "assunto": "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)"
    }
   ],
-  "arquivos_mudados_7d": 1268,
+  "arquivos_mudados_7d": 1280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 269
+    "mudancas": 271
    },
    {
     "pasta": "src/lib/tributario",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 182
+    "mudancas": 184
    },
    {
     "pasta": "src/pages/tributario",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -254,6 +254,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/RUNBOOK.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/ci/kpi.json",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/Configuracoes.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -322,21 +322,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5544,
-  "arquivos_codigo": 3612,
-  "linhas_codigo": 605543,
+  "arquivos_total": 5553,
+  "arquivos_codigo": 3619,
+  "linhas_codigo": 606054,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 146,
-  "componentes": 1112,
-  "hooks": 359,
+  "componentes": 1113,
+  "hooks": 360,
   "edge_functions": 126,
   "tabelas": 376,
-  "migrations": 1289,
+  "migrations": 1290,
   "cron_jobs": 42,
-  "testes": 1107,
+  "testes": 1111,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 275
@@ -715,8 +715,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1300,
-   "linhas": 212172
+   "arquivos": 1302,
+   "linhas": 212271
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 504,
-   "linhas": 71347
+   "arquivos": 505,
+   "linhas": 71400
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 336,
-   "linhas": 55133
+   "linhas": 55135
   },
   "src/routes": {
    "arquivos": 20,
@@ -763,8 +763,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 533,
-   "linhas": 88288
+   "arquivos": 537,
+   "linhas": 88645
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -886,7 +886,7 @@
   }
  ],
  "qualidade": {
-  "any": 419,
+  "any": 418,
   "console_log": 258,
   "ts_ignore": 2,
   "eslint_disable": 1,
@@ -997,6 +997,7 @@
    "simular-simples"
   ],
   "edges_chamadas_sem_pasta": [
+   "aviso-sistema",
    "receive-credit-decision"
   ],
   "tabelas_sem_rls": [],
@@ -1133,6 +1134,7 @@
    "regras_roteamento_financeiro",
    "regua_cobranca",
    "regua_cobranca_status",
+   "relatorios_tributarios_agendados",
    "resumos_executivos_semanais",
    "retencoes_fonte",
    "saved_filter_subscriptions",
@@ -1163,7 +1165,6 @@
    "whatsapp_conversas"
   ],
   "rpcs_sem_definicao": [
-   "get_cron_run_history",
    "pg_try_advisory_lock",
    "registrar_pagamento_titulo",
    "registrar_recebimento_titulo"

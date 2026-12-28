@@ -876,7 +876,7 @@
   {
    "arquivo": "scripts/integrity/07_exec_grants.sql",
    "descricao": null,
-   "linhas": 92,
+   "linhas": 93,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -1373,7 +1373,7 @@
   {
    "arquivo": "scripts/security/test-privilege-baseline.sql",
    "descricao": null,
-   "linhas": 884,
+   "linhas": 893,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 359,
+ "total": 360,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2299,9 +2299,10 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 178,
+   "usado_por": 179,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
+    "src/components/admin/AvisoAlertasSemSair.tsx",
     "src/components/admin/AvisoFaixaSemAprovador.tsx",
     "src/components/admin/CronJobsStatus.tsx",
     "src/components/admin/DbGatesPanel.tsx",
@@ -2329,8 +2330,7 @@
     "src/components/command-palette/commandPaletteNavigation.ts",
     "src/components/compliance/EvidenciasTab.tsx",
     "src/components/conciliacao/ExtratoPreviewStep.tsx",
-    "src/components/conciliacao/PendenciasConciliacaoCard.tsx",
-    "src/components/conciliacao/RegrasConciliacaoPanel.tsx"
+    "src/components/conciliacao/PendenciasConciliacaoCard.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -2361,6 +2361,32 @@
     "src/pages/Auth.hooks.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useAvisosExternos.ts",
+   "hooks_exportados": [
+    "useAvisosExternos",
+    "useTestarAvisoExterno"
+   ],
+   "linhas": 53,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "avisos_externos_situacao",
+    "testar_aviso_externo"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/AvisoAlertasSemSair.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useBalancete.ts",

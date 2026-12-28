@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1107,
+ "total": 1111,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 987
+  "unit": 990
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 746
+   "arquivos": 747
   },
   {
    "padrao": "outro",
-   "arquivos": 167
+   "arquivos": 169
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -945,6 +945,15 @@
    "testa": [
     "src/components/accessibility/RouteAnnouncer.tsx",
     "src/lib/navigation.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/admin/__tests__/AvisoAlertasSemSair.test.tsx",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/components/admin/AvisoAlertasSemSair.tsx"
    ],
    "casos": 3
   },
@@ -8971,6 +8980,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/zapp-aviso_test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/zapp-aviso.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/zapp-link_test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -9142,11 +9161,11 @@
   {
    "arquivo": "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 51,
    "testa": [
     "supabase/functions/calcular-slo-metrics-diario/index.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/ci-security-gate-log/index.test.ts",
@@ -9453,6 +9472,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/health/pulso_test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "supabase/functions/health/pulso.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/health/realtime-probe_test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -9502,11 +9530,11 @@
   {
    "arquivo": "supabase/functions/monitor-health/index.test.ts",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 158,
    "testa": [
     "supabase/functions/monitor-health/index.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/n8n-callback/compat_test.ts",
@@ -9557,11 +9585,11 @@
   {
    "arquivo": "supabase/functions/notify-performance-alert/index.test.ts",
    "tipo": "unit",
-   "linhas": 279,
+   "linhas": 344,
    "testa": [
     "supabase/functions/notify-performance-alert/index.ts"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/observabilidade-banco/index.test.ts",
@@ -10058,6 +10086,7 @@
   "supabase/tests/sql/alcada_pela_api.test.sql",
   "supabase/tests/sql/arquivar_linha_removida.test.sql",
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+  "supabase/tests/sql/avisos_que_chegam.test.sql",
   "supabase/tests/sql/catalogos_tributarios.test.sql",
   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
   "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -10135,6 +10164,7 @@
   "src/App.tsx": 1,
   "src/components/accessibility/RouteAnnouncer.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
+  "src/components/admin/AvisoAlertasSemSair.tsx": 1,
   "src/components/admin/AvisoFaixaSemAprovador.tsx": 1,
   "src/components/admin/BloatTrendCard.tsx": 1,
   "src/components/admin/DbGatesPanel.tsx": 1,
@@ -10932,7 +10962,7 @@
   "supabase/functions/_shared/obrigacoes/conformidade.ts": 1,
   "supabase/functions/_shared/previsao-carga.ts": 1,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 8,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 9,
   "supabase/functions/_shared/promo-tarefas/banco.ts": 3,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 2,
@@ -10968,6 +10998,7 @@
   "supabase/functions/_shared/webhook-auth.ts": 3,
   "supabase/functions/_shared/webhook-idempotency.ts": 1,
   "supabase/functions/_shared/webhook-pipeline.ts": 1,
+  "supabase/functions/_shared/zapp-aviso.ts": 1,
   "supabase/functions/_shared/zapp-link.ts": 1,
   "supabase/functions/_shared/zapp-notify.ts": 1,
   "supabase/functions/_shared/zod-json-schema.ts": 1,
@@ -11009,6 +11040,7 @@
   "supabase/functions/gerar-sped-ecd/layout.ts": 2,
   "supabase/functions/gerar-sped-ecf/layout.ts": 2,
   "supabase/functions/guardar-xml-nfe-autorizada/index.ts": 1,
+  "supabase/functions/health/pulso.ts": 1,
   "supabase/functions/health/realtime-probe.ts": 1,
   "supabase/functions/insights-relatorio/index.ts": 1,
   "supabase/functions/mcp-query/index.ts": 2,
@@ -11212,6 +11244,7 @@
    "src/hooks/useAsaas.types.ts",
    "src/hooks/useAsaasWebhookReplay.ts",
    "src/hooks/useAuditoriaCFC.ts",
+   "src/hooks/useAvisosExternos.ts",
    "src/hooks/useBalancete.ts",
    "src/hooks/useBankAccounts.ts",
    "src/hooks/useBenchmarkSetorial.ts",

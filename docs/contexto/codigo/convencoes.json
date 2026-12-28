@@ -6,12 +6,12 @@
    "src/pages (135)"
   ],
   "componentes": [
-   "src/components (880)",
+   "src/components (881)",
    "src/pages (225)",
    "src/contexts (2)"
   ],
   "hooks": [
-   "src/hooks (319)",
+   "src/hooks (320)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,8 +21,8 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (746)",
-   "outro (167)",
+   "co-localizado (__tests__) (747)",
+   "outro (169)",
    "co-localizado (*.test) (123)"
   ],
   "edge_functions": "supabase/functions",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1112)"
+  ".tsx (1113)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)",
    "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)",
    "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)",
    "fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)",
-   "fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)",
-   "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)"
+   "fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

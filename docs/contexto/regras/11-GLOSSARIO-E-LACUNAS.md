@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `324e11ff3c` · branch `main` · 2026-12-27 22:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc159b97de` · branch `main` · 2026-12-28 19:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -9,6 +9,7 @@
 |---|---|---|---|
 | `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_contas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `_envios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `_f` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_k` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
@@ -266,7 +267,7 @@
 | `regua_cobranca_etapas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `regua_cobranca_status` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `relatorios_agendados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
-| `relatorios_tributarios_agendados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `relatorios_tributarios_agendados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `resumos_executivos_semanais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `retencao_politicas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `retencoes_fonte` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
@@ -306,8 +307,7 @@
 | `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `tarefa_ferias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| … +423 linhas — lista completa em `context.json` | | | |
+| … +424 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -325,7 +325,7 @@
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `todas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/AnomaliasDetectadasPanel.tsx`<br>`compara:src/hooks/saved-filter-alerts/matchers.ts` |
-| status | valor `succeeded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/AutomacoesTab.tsx`<br>`compara:src/components/admin/CronJobsStatus.tsx`<br>`compara:supabase/functions/calcular-slo-metrics-diario/index.ts` |
+| status | valor `succeeded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/AutomacoesTab.tsx`<br>`compara:src/components/admin/CronJobsStatus.tsx` |
 | status | valor `completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/WebhookSimulator.tsx`<br>`compara:src/hooks/useAnomaliaDetectionRun.ts`<br>`escreve:supabase/functions/asaas-proxy/index.ts`<br>`escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/PerformanceAlertsPanel.tsx`<br>`compara:src/hooks/useAprovacoesPendentesCount.ts` |
 | status | valor `delivered` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/regras-alerta/HistoricoEnviosTab.tsx`<br>`compara:supabase/functions/whatsapp-webhook/index.ts` |
@@ -575,7 +575,7 @@
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 319/342 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 320/343 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
