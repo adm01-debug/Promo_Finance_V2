@@ -171,9 +171,9 @@ describe('ROUTE_META × título da página (N-082)', () => {
  * menu. Sem isso, painel pronto só é acessado digitando a URL.
  */
 describe('cobertura do menu', () => {
-  // Apelidos e página pública: `/dashboard` é apelido de `/`; `/tributario` e
+  // Apelidos e telas fora do menu: `/dashboard` é apelido de `/`; `/tributario` e
   // `/reforma-tributaria` abrem telas que já estão no menu (`/tributario/dashboard`
-  // e `/reforma-tributaria/visao-geral`); `/status` é a página pública de status;
+  // e `/reforma-tributaria/visao-geral`); `/status` é de administrador e abre pela paleta;
   // `/compras` — tela desligada por decisão de produto (RB-017), nenhum sistema
   // deve apontar para ela pelo menu.
   const SEM_MENU_PENDENTE = [

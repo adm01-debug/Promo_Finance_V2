@@ -7,8 +7,8 @@ name: Settings Guard
 
 # Portado de Zapp_Web_V2 (scripts/ci/github-settings-guard.mjs, testado em
 # github-settings-guard.unit.mjs). Política esperada: scripts/ci/github-settings-baseline.json
-# (medido ao vivo via API em 2026-11-08). Regressão: restaura via PATCH o que sabe restaurar
-# e abre/atualiza a issue [settings-guard]. OK: fecha a issue se estiver aberta.
+# (medido ao vivo via API em 2026-11-08). Regressão: abre/atualiza a issue
+# [settings-guard]; nunca escreve em configuração. OK: fecha a issue se estiver aberta.
 #
 # Campo que o GITHUB_TOKEN padrão não consegue ler (403, ou 200 com o campo omitido) é PONTO
 # CEGO, não divergência — job verde com ::warning:: e 1 comentário por assinatura a cada 7
@@ -47,14 +47,14 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Verificar e restaurar configurações
+      - name: Verificar configurações
         run: node scripts/ci/github-settings-guard.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # PAT fine-grained (administration:read, só este repo) para eliminar o ponto cego de
           # branch protection/actions/merge (403 com GITHUB_TOKEN). Secret opcional — sem ele o
           # guard roda do mesmo jeito (campos administrativos = NAO VERIFICAVEL), nunca quebra.
-          # Só LEITURA usa este token; issue e PATCH seguem com o GITHUB_TOKEN.
+          # Só LEITURA usa este token; as issues seguem com o GITHUB_TOKEN.
           ADMIN_READ_TOKEN: ${{ secrets.SETTINGS_GUARD_TOKEN || github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}

@@ -198,9 +198,17 @@ export function FluxoInterEmpresas() {
                         </p>
                       </div>
                     </div>
-                    <span className="font-bold tabular-nums text-sm">
-                      {formatCurrency(t.valor || 0)}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={cn(
+                          'font-bold tabular-nums text-sm',
+                          t.status === 'cancelado' && 'line-through text-muted-foreground'
+                        )}
+                      >
+                        {formatCurrency(t.valor || 0)}
+                      </span>
+                      {t.status === 'cancelado' && <Badge variant="outline">Cancelada</Badge>}
+                    </div>
                   </div>
                 );
               })}

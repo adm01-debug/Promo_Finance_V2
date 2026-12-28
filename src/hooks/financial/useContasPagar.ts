@@ -5,6 +5,7 @@ import type { Database } from '@/integrations/supabase/types';
 import { STALE_TIMES, manterPaginaAnterior } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
 import { toast } from 'sonner';
+import { mensagemContaDuplicada } from '@/lib/contaDuplicada';
 import { logger } from '@/lib/logger';
 import { sounds } from '@/lib/sound-feedback';
 import { ConflitoVersaoError, updateComLockOtimista } from '@/lib/optimistic-lock';
@@ -220,7 +221,9 @@ export function useCreateContaPagar() {
     },
     onError: (error: Error) => {
       logger.error('Error creating conta pagar:', error);
-      toast.error('Erro ao salvar conta a pagar');
+      const duplicada = mensagemContaDuplicada(error);
+      if (duplicada) toast.error('Conta não salva: já existe', { description: duplicada });
+      else toast.error('Erro ao salvar conta a pagar');
       sounds.error();
     },
   });
@@ -250,7 +253,9 @@ export function useUpdateContaPagar() {
         toast.error('Esta conta foi alterada por outra pessoa. Revise e salve novamente.');
         queryClient.invalidateQueries({ queryKey: queryKeys.contasPagar.all() });
       } else {
-        toast.error(error.message || 'Erro ao salvar conta a pagar');
+        const duplicada = mensagemContaDuplicada(error);
+        if (duplicada) toast.error('Conta não salva: já existe', { description: duplicada });
+        else toast.error(error.message || 'Erro ao salvar conta a pagar');
       }
       sounds.error();
     },

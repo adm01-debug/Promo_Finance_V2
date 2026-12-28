@@ -19,6 +19,7 @@ import { useTableOptimization } from '@/hooks/useTableOptimization';
 import { useBulkActions } from '@/hooks/useBulkActions';
 import { useQuickDateFilter } from '@/components/ui/quick-date-filters.hooks';
 import { supabase } from '@/integrations/supabase/client';
+import { exigeAprovacao, type ContaDaAlcada } from '@/lib/alcadaPagamento';
 import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
@@ -185,10 +186,7 @@ export function useContasPagarLogic() {
   );
 
   // KPIs, filtragem e ordenação: funções puras em useContasPagarLogic.calculos.ts
-  const requerAprovacao = (valor: number) => {
-    if (!configuracao?.ativo) return false;
-    return valor >= configuracao.valor_minimo_aprovacao;
-  };
+  const requerAprovacao = (conta: ContaDaAlcada) => exigeAprovacao(conta, configuracao);
 
   const {
     totalPagar,
@@ -345,6 +343,7 @@ export function useContasPagarLogic() {
     valor: number | null;
     status: string | null;
     aprovado_por: string | null;
+    fornecedor_id: string | null;
   };
   const snapshotSelecionadas = (): Map<string, ContaSelecionada> => {
     const selecionadas = new Map<string, ContaSelecionada>();
@@ -363,6 +362,7 @@ export function useContasPagarLogic() {
         valor: local.valor,
         status: local.status,
         aprovado_por: local.aprovado_por,
+        fornecedor_id: local.fornecedor_id ?? null,
       });
     }
     return selecionadas;

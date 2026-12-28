@@ -167,9 +167,9 @@ describe('useDashboardMetrics', () => {
     });
     mockDivergencias.mockReturnValue({
       divergencias: [
-        { id: 'd1', conta_bancaria_id: 'b1', status: 'pendente' },
-        { id: 'd2', conta_bancaria_id: 'b2', status: 'pendente' },
-        { id: 'd3', conta_bancaria_id: 'b1', status: 'corrigido' },
+        { id: 'd1', conta_bancaria_id: 'b1', resolvida: false },
+        { id: 'd2', conta_bancaria_id: 'b2', resolvida: false },
+        { id: 'd3', conta_bancaria_id: 'b1', resolvida: true },
       ],
     });
 
