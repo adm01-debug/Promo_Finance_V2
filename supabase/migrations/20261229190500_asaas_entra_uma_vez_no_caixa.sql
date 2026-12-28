@@ -15,7 +15,27 @@ CREATE UNIQUE INDEX IF NOT EXISTS movimentacoes_do_extrato ON public.movimentaco
 CREATE UNIQUE INDEX IF NOT EXISTS movimentacoes_cobranca_unica ON public.movimentacoes (ref_origem) WHERE ref_origem LIKE 'cobranca%';
 
 -- 1. O extrato e o Asaas falam do mesmo dinheiro ---------------------------------------------------------------------
--- Já conciliado antes da confirmação: o lançamento da conciliação passa a ser o do Asaas.
+CREATE OR REPLACE FUNCTION private.e_conta_asaas(p_conta uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT EXISTS (SELECT 1 FROM public.contas_bancarias b WHERE b.id = p_conta AND (b.codigo_banco = '461' OR concat_ws(' ', b.banco, b.nome) ILIKE '%asaas%'))
+$function$;
+
+-- Lançamento que o Asaas fez, ou o contrário dele.
+CREATE OR REPLACE FUNCTION private.lancado_pelo_asaas(p_ref text, p_estorno_de uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+  SELECT COALESCE(p_ref ~ '^(pix|cobranca|cobranca_tarifa):', false)
+      OR EXISTS (SELECT 1 FROM public.movimentacoes o WHERE o.id = p_estorno_de AND o.ref_origem ~ '^(pix|cobranca):')
+$function$;
+
+-- Já conciliado antes da confirmação: o lançamento da conciliação passa a ser o do Asaas. Saída de outro banco é outro dinheiro.
 CREATE OR REPLACE FUNCTION private.extrato_ja_lancou(p_conta_pagar uuid, p_conta_receber uuid, p_valor numeric, p_ref text)
 RETURNS boolean
 LANGUAGE plpgsql
@@ -27,7 +47,7 @@ BEGIN
    WHERE m.id = (SELECT x.id FROM public.movimentacoes x
                   WHERE (x.conta_pagar_id = p_conta_pagar OR x.conta_receber_id = p_conta_receber) AND x.origem = 'conciliacao'
                     AND x.tipo = CASE WHEN p_conta_pagar IS NOT NULL THEN 'saida' ELSE 'entrada' END
-                    AND x.ref_origem IS NULL AND x.deleted_at IS NULL AND abs(x.valor - p_valor) <= 0.01
+                    AND x.ref_origem IS NULL AND x.deleted_at IS NULL AND abs(x.valor - p_valor) <= 0.01 AND private.e_conta_asaas(x.conta_bancaria_id)
                   ORDER BY x.created_at LIMIT 1 FOR UPDATE);
   RETURN FOUND;
 END
@@ -54,27 +74,31 @@ SET search_path TO ''
 AS $function$
 DECLARE
   v_par uuid;
+  v_empresa uuid;
 BEGIN
   IF TG_TABLE_NAME = 'transacoes_bancarias' THEN
-    IF COALESCE(NEW.conciliada, false) OR NEW.deleted_at IS NOT NULL THEN
+    IF COALESCE(NEW.conciliada, false) OR NEW.deleted_at IS NOT NULL OR NOT private.e_conta_asaas(NEW.conta_bancaria_id) THEN
       RETURN NULL;
     END IF;
+    -- Extrato e aviso do banco ao mesmo tempo: um espera o outro, e o segundo encontra o primeiro.
+    SELECT b.empresa_id INTO v_empresa FROM public.contas_bancarias b WHERE b.id = NEW.conta_bancaria_id;
+    PERFORM pg_advisory_xact_lock(hashtextextended('caixa_asaas:' || v_empresa, 0));
     SELECT m.id INTO v_par FROM public.movimentacoes m
      WHERE m.conta_bancaria_id = NEW.conta_bancaria_id AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL
-       AND (m.ref_origem LIKE 'pix:%' OR m.ref_origem LIKE 'cobranca%') AND m.origem <> 'conciliacao'
-       AND m.tipo = CASE WHEN NEW.tipo IN ('debito', 'saida') OR NEW.valor < 0 THEN 'saida' ELSE 'entrada' END
+       AND m.origem <> 'conciliacao' AND private.lancado_pelo_asaas(m.ref_origem, m.estorno_de)
+       AND m.tipo = CASE WHEN NEW.tipo IN ('debito', 'saida', 'despesa') OR NEW.valor < 0 THEN 'saida' ELSE 'entrada' END
        AND abs(m.valor - abs(NEW.valor)) <= 0.01 AND abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data) <= 5
-     ORDER BY abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data), m.created_at LIMIT 1 FOR UPDATE SKIP LOCKED;
+     ORDER BY abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data), m.created_at LIMIT 1;
     IF FOUND THEN
       PERFORM private.liga_ao_extrato(v_par, NEW.id);
     END IF;
-  ELSE
+  ELSIF private.lancado_pelo_asaas(NEW.ref_origem, NEW.estorno_de) THEN
     SELECT t.id INTO v_par FROM public.transacoes_bancarias t
      WHERE t.conta_bancaria_id = NEW.conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
-       AND NEW.tipo = CASE WHEN t.tipo IN ('debito', 'saida') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
+       AND NEW.tipo = CASE WHEN t.tipo IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
        AND abs(NEW.valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data) <= 5
-     ORDER BY abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE SKIP LOCKED;
-    IF FOUND THEN
+     ORDER BY abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE;
+    IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN
       PERFORM private.liga_ao_extrato(NEW.id, v_par);
     END IF;
   END IF;
@@ -86,7 +110,7 @@ CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON public.transacoes
   FOR EACH ROW EXECUTE FUNCTION private.extrato_encontra_lancamento();
 DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
 CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON public.movimentacoes
-  FOR EACH ROW WHEN (NEW.ref_origem LIKE 'pix:%' OR NEW.ref_origem LIKE 'cobranca%') EXECUTE FUNCTION private.extrato_encontra_lancamento();
+  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento();
 
 CREATE OR REPLACE FUNCTION public.confirmar_conciliacao_manual(p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0)
  RETURNS void
@@ -107,6 +131,7 @@ DECLARE
   v_tipo_mov text;
   c_tolerancia CONSTANT numeric := 0.01;
   v_automatico uuid;
+  v_conciliada boolean;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
@@ -150,20 +175,30 @@ BEGIN
     RAISE EXCEPTION 'forbidden_conta_receber' USING ERRCODE = '42501';
   END IF;
 
-  -- A linha do extrato já foi ligada a um lançamento do Asaas: não entra de novo.
-  IF EXISTS (SELECT 1 FROM public.movimentacoes m WHERE m.transacao_bancaria_id = p_transacao_id AND m.deleted_at IS NULL) THEN
-    RAISE EXCEPTION 'Esta linha do extrato já está ligada a um lançamento do Asaas' USING ERRCODE = 'P0001';
+  -- Um de cada vez, na mesma linha e na mesma conta: quem chega depois vê o que o outro fez.
+  PERFORM 1 FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id FOR UPDATE;
+  PERFORM 1 FROM public.contas_receber cr WHERE cr.id = p_conta_receber_id FOR UPDATE;
+  SELECT tb.status = 'confirmado' INTO v_conciliada FROM public.transacoes_bancarias tb WHERE tb.id = p_transacao_id FOR UPDATE;
+  IF v_conciliada THEN
+    -- Já ligada sozinha ao lançamento desta mesma conta: nada a fazer.
+    IF EXISTS (SELECT 1 FROM public.movimentacoes m WHERE m.transacao_bancaria_id = p_transacao_id AND m.deleted_at IS NULL
+                 AND (m.conta_pagar_id = p_conta_pagar_id OR m.conta_receber_id = p_conta_receber_id)) THEN
+      RETURN;
+    END IF;
+    RAISE EXCEPTION 'Esta linha do extrato já foi conciliada' USING ERRCODE = 'P0001';
   END IF;
-  -- O Asaas já lançou este pagamento ou recebimento: só liga os dois.
-  SELECT m.id INTO v_automatico FROM public.movimentacoes m
-   WHERE (m.conta_pagar_id = p_conta_pagar_id OR m.conta_receber_id = p_conta_receber_id)
-     AND (m.ref_origem LIKE 'pix:%' OR m.ref_origem LIKE 'cobranca:%') AND m.origem <> 'conciliacao'
-     AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL AND abs(m.valor - v_valor_transacao) <= c_tolerancia
-   ORDER BY m.created_at LIMIT 1 FOR UPDATE;
-  IF FOUND THEN
-    PERFORM private.liga_ao_extrato(v_automatico, p_transacao_id);
-    UPDATE public.transacoes_bancarias SET confirmado_por = v_uid WHERE id = p_transacao_id;
-    RETURN;
+  -- O Asaas já lançou este pagamento ou recebimento: só liga os dois. Linha de outro banco é outro dinheiro.
+  IF private.e_conta_asaas(v_conta_bancaria) THEN
+    SELECT m.id INTO v_automatico FROM public.movimentacoes m
+     WHERE (m.conta_pagar_id = p_conta_pagar_id OR m.conta_receber_id = p_conta_receber_id)
+       AND m.ref_origem ~ '^(pix|cobranca):' AND m.origem <> 'conciliacao'
+       AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL AND abs(m.valor - v_valor_transacao) <= c_tolerancia
+     ORDER BY m.created_at LIMIT 1;
+    IF FOUND THEN
+      PERFORM private.liga_ao_extrato(v_automatico, p_transacao_id);
+      UPDATE public.transacoes_bancarias SET confirmado_por = v_uid WHERE id = p_transacao_id;
+      RETURN;
+    END IF;
   END IF;
 
   IF p_conta_pagar_id IS NOT NULL THEN
@@ -383,6 +418,7 @@ SET search_path TO ''
 AS $function$
 DECLARE
   c_ref text := 'cobranca:' || NEW.id;
+  v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   v_conta uuid;
   v_dia date;
   v_nome text;
@@ -392,7 +428,10 @@ BEGIN
   IF NEW.empresa_id IS NULL OR COALESCE(NEW.valor, 0) <= 0 THEN
     RETURN NULL;
   END IF;
-  SELECT * INTO m FROM public.movimentacoes x WHERE x.ref_origem = c_ref AND x.deleted_at IS NULL FOR UPDATE;
+  -- Extrato, conciliação e aviso do banco ao mesmo tempo: um de cada vez.
+  PERFORM pg_advisory_xact_lock(hashtextextended('caixa_asaas:' || NEW.empresa_id, 0));
+  PERFORM 1 FROM public.contas_receber r WHERE r.id = NEW.conta_receber_id FOR UPDATE;
+  SELECT * INTO m FROM public.movimentacoes x WHERE x.ref_origem = c_ref AND x.deleted_at IS NULL;
   v_nome := COALESCE((SELECT r.descricao FROM public.contas_receber r WHERE r.id = NEW.conta_receber_id), NEW.descricao, 'cobrança');
 
   -- Devolvida ou contestada depois de creditada: entra o contrário, e a conta a receber reabre.
@@ -401,12 +440,22 @@ BEGIN
       UPDATE public.movimentacoes SET conta_receber_desfeita_id = conta_receber_id, conta_receber_id = NULL,
              ref_origem = ref_origem || ':devolvida:' || id WHERE id = m.id;
       INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, origem, categoria_id, centro_custo_id, created_by, estorno_de)
-      VALUES (m.empresa_id, m.conta_bancaria_id, 'saida', m.valor, (now() AT TIME ZONE 'America/Sao_Paulo')::date, left('Cobrança devolvida: ' || v_nome, 255),
+      VALUES (m.empresa_id, m.conta_bancaria_id, 'saida', m.valor, v_hoje, left('Cobrança devolvida: ' || v_nome, 255),
               'estorno', m.categoria_id, m.centro_custo_id, m.created_by, m.id);
-      PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_receber_id, 'cobranca_devolvida', 'Cobrança devolvida',
-        format('A cobrança de R$ %s (%s) foi devolvida ou contestada depois de recebida. A conta a receber voltou a ficar em aberto.',
-               translate(to_char(m.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_nome));
+    ELSIF TG_OP = 'INSERT' OR OLD.status NOT IN ('CONFIRMED', 'RECEIVED') THEN
+      RETURN NULL;
     END IF;
+    -- A conta fica com o que ainda está no caixa. Cartão confirmado e devolvido antes do crédito também reabre.
+    UPDATE public.contas_receber r
+       SET valor_recebido = q.total,
+           status = CASE WHEN r.status IN ('cancelado', 'em_acordo') THEN r.status WHEN q.total >= r.valor THEN 'pago' WHEN q.total > 0 THEN 'parcial' ELSE 'pendente' END,
+           data_recebimento = q.dia
+      FROM (SELECT COALESCE(sum(x.valor), 0) AS total, max(private.dia_do_lancamento(x.data_movimentacao)) AS dia FROM public.movimentacoes x
+             WHERE x.conta_receber_id = NEW.conta_receber_id AND x.tipo = 'entrada' AND x.deleted_at IS NULL) q
+     WHERE r.id = NEW.conta_receber_id;
+    PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_receber_id, 'cobranca_devolvida', 'Cobrança devolvida',
+      format('A cobrança de R$ %s (%s) foi devolvida, contestada ou cancelada depois de paga. A conta a receber voltou a ficar em aberto.',
+             translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_nome), 'conta_receber');
     RETURN NULL;
   END IF;
   IF m.id IS NOT NULL OR private.extrato_ja_lancou(NULL, NEW.conta_receber_id, NEW.valor, c_ref) THEN
@@ -417,24 +466,25 @@ BEGIN
   SELECT sum(x.valor) INTO v_ja_lancado FROM public.movimentacoes x WHERE x.conta_receber_id = NEW.conta_receber_id AND x.tipo = 'entrada' AND x.deleted_at IS NULL;
   IF v_ja_lancado > 0 AND v_ja_lancado + NEW.valor > (SELECT r.valor FROM public.contas_receber r WHERE r.id = NEW.conta_receber_id) + 0.01 THEN
     PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_receber_id, 'cobranca_sem_caixa', 'Recebimento pode estar em dobro',
-      format('O Asaas creditou R$ %s (%s), e a conta já tem R$ %s recebidos. Confira se o lançamento feito à mão é este mesmo.',
-             translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_nome, translate(to_char(v_ja_lancado, 'FM999,999,999,990.00'), ',.', '.,')));
+      format('O Asaas creditou R$ %s (%s), e a conta já tem R$ %s recebidos. Não lancei de novo. Se o lançamento que está lá for outro dinheiro, desfaça-o, e este entra sozinho.',
+             translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_nome, translate(to_char(v_ja_lancado, 'FM999,999,999,990.00'), ',.', '.,')), 'conta_receber');
     RETURN NULL;
   END IF;
 
   v_conta := private.conta_asaas(NEW.empresa_id);
-  v_dia := LEAST(COALESCE(NEW.data_pagamento, (now() AT TIME ZONE 'America/Sao_Paulo')::date), (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  v_dia := LEAST(COALESCE(NEW.data_pagamento, v_hoje), v_hoje);
   BEGIN
     INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, conta_receber_id, origem, observacoes, ref_origem)
     VALUES (NEW.empresa_id, v_conta, 'entrada', NEW.valor, v_dia, left('Cobrança recebida: ' || v_nome, 255), NEW.conta_receber_id, 'asaas',
             CASE WHEN v_conta IS NULL THEN 'Sem conta Asaas em Contas Bancárias: o saldo não mudou.' END, c_ref);
-    IF NEW.valor_liquido > 0 AND NEW.valor_liquido < NEW.valor THEN
+    IF NEW.valor_liquido > 0 AND NEW.valor_liquido < NEW.valor
+       AND NOT EXISTS (SELECT 1 FROM public.movimentacoes x WHERE x.ref_origem = 'cobranca_tarifa:' || NEW.id) THEN
       INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, origem, ref_origem)
       VALUES (NEW.empresa_id, v_conta, 'saida', NEW.valor - NEW.valor_liquido, v_dia, left('Tarifa do Asaas: ' || v_nome, 255), 'asaas', 'cobranca_tarifa:' || NEW.id);
     END IF;
   EXCEPTION WHEN OTHERS THEN
     PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_receber_id, 'cobranca_sem_caixa', 'Cobrança recebida e não entrou no caixa',
-      format('O Asaas creditou R$ %s (%s), mas o lançamento não foi feito: %s', translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_nome, SQLERRM));
+      format('O Asaas creditou R$ %s (%s), mas o lançamento não foi feito: %s', translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_nome, SQLERRM), 'conta_receber');
   END;
   RETURN NULL;
 END
@@ -445,22 +495,27 @@ CREATE TRIGGER trg_cobranca_entra_no_caixa AFTER INSERT OR UPDATE OF status ON p
 
 -- 3. O PIX: mesma procura no extrato, e nada à mão com ele a caminho ------------------------------------------------------
 CREATE OR REPLACE FUNCTION private.pix_entra_no_caixa()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
 AS $function$
 DECLARE
   v_conta_bancaria uuid;
   v_descricao text;
+  v_cancelada boolean;
+  v_ja_lancado numeric;
   m public.movimentacoes%ROWTYPE;
 BEGIN
   IF NEW.empresa_id IS NULL OR NEW.valor IS NULL THEN
     RETURN NULL;
   END IF;
+  -- Extrato, conciliação e aviso do banco ao mesmo tempo: um de cada vez.
+  PERFORM pg_advisory_xact_lock(hashtextextended('caixa_asaas:' || NEW.empresa_id, 0));
+  PERFORM 1 FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id FOR UPDATE;
   -- O lançamento em vigor deste PIX, se houver.
   SELECT * INTO m FROM public.movimentacoes x
-   WHERE x.ref_origem = 'pix:' || NEW.id AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.estorno_de = x.id) FOR UPDATE;
+   WHERE x.ref_origem = 'pix:' || NEW.id AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.estorno_de = x.id);
   -- O banco voltou atrás depois de confirmar: entra o contrário, e a conta reabre.
   IF NEW.status <> 'DONE' THEN
     IF m.id IS NOT NULL THEN
@@ -469,16 +524,29 @@ BEGIN
       INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, origem, categoria_id, centro_custo_id, created_by, estorno_de)
       VALUES (m.empresa_id, m.conta_bancaria_id, 'entrada', m.valor, (now() AT TIME ZONE 'America/Sao_Paulo')::date,
               left('PIX devolvido: ' || COALESCE(m.descricao, ''), 255), 'estorno', m.categoria_id, m.centro_custo_id, m.created_by, m.id);
+      -- A data do pagamento volta à do último que ficou, ou some.
+      UPDATE public.contas_pagar c
+         SET data_pagamento = (SELECT max(private.dia_do_lancamento(x.data_movimentacao)) FROM public.movimentacoes x
+                                WHERE x.conta_pagar_id = c.id AND x.tipo = 'saida' AND x.deleted_at IS NULL)
+       WHERE c.id = m.conta_pagar_id;
       PERFORM set_config('app.desfazer_pagamento', '', true);
     END IF;
     RETURN NULL;
   END IF;
-  IF m.id IS NOT NULL OR (NEW.conta_pagar_id IS NOT NULL AND private.extrato_ja_lancou(NEW.conta_pagar_id, NULL, NEW.valor, 'pix:' || NEW.id)) THEN
+  IF m.id IS NOT NULL OR private.extrato_ja_lancou(NEW.conta_pagar_id, NULL, NEW.valor, 'pix:' || NEW.id) THEN
     RETURN NULL;   -- já está no caixa
   END IF;
   -- A conta Asaas da empresa, em Contas Bancárias. Sem ela, a saída entra sem conta e o saldo não se mexe.
   v_conta_bancaria := private.conta_asaas(NEW.empresa_id);
-  SELECT c.descricao INTO v_descricao FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id;
+  SELECT c.descricao, c.status = 'cancelado' INTO v_descricao, v_cancelada FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id;
+  -- Já tem saída lançada e não cabe outra: pode ser esta mesma. Uma pessoa decide.
+  SELECT sum(x.valor) INTO v_ja_lancado FROM public.movimentacoes x WHERE x.conta_pagar_id = NEW.conta_pagar_id AND x.tipo = 'saida' AND x.deleted_at IS NULL;
+  IF v_ja_lancado > 0 AND v_ja_lancado + NEW.valor > (SELECT c.valor FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id) + 0.01 THEN
+    PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_pagar_id, 'pix_sem_caixa', 'Pagamento pode estar em dobro',
+      format('O banco confirmou o PIX de R$ %s (%s), e a conta já tem R$ %s pagos. Não lancei de novo. Se o lançamento que está lá for este mesmo PIX, desfaça-o, e este entra sozinho. Se for outro dinheiro, o fornecedor recebeu a mais.',
+             translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(v_descricao, 'sem descrição'), translate(to_char(v_ja_lancado, 'FM999,999,999,990.00'), ',.', '.,')), 'conta_pagar');
+    RETURN NULL;
+  END IF;
   BEGIN
     PERFORM set_config('app.pix_confirmado', COALESCE(NEW.conta_pagar_id::text, ''), true);
     INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, conta_pagar_id, origem, observacoes, ref_origem, created_by)
@@ -486,11 +554,16 @@ BEGIN
             left('PIX: ' || COALESCE(v_descricao, NEW.descricao, 'transferência'), 255), NEW.conta_pagar_id, 'pix',
             CASE WHEN v_conta_bancaria IS NULL THEN 'Sem conta Asaas em Contas Bancárias: o saldo não mudou.' END, 'pix:' || NEW.id, NEW.user_id);
     PERFORM set_config('app.pix_confirmado', '', true);
+    IF v_cancelada THEN
+      PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_pagar_id, 'pix_de_conta_cancelada', 'PIX saiu de uma conta cancelada',
+        format('O banco confirmou o PIX de R$ %s (%s) depois de a conta ser cancelada. O dinheiro saiu: combine a devolução.',
+               translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), v_descricao), 'conta_pagar');
+    END IF;
   EXCEPTION WHEN OTHERS THEN
     PERFORM set_config('app.pix_confirmado', '', true);
     PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_pagar_id, 'pix_sem_caixa', 'PIX saiu e não entrou no caixa',
       format('O banco confirmou o PIX de R$ %s (%s), mas o lançamento não foi feito: %s', translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'),
-             COALESCE(v_descricao, NEW.descricao, 'sem descrição'), SQLERRM));
+             COALESCE(v_descricao, NEW.descricao, 'sem descrição'), SQLERRM), 'conta_pagar');
   END;
   RETURN NULL;
 END
@@ -528,15 +601,74 @@ BEGIN
 END
 $function$;
 
+-- Desfeito o que ocupava o lugar, o PIX ou a cobrança que esperava entra.
+CREATE OR REPLACE FUNCTION private.impedimento_desfazer(p_movimentacao_id uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  SELECT jsonb_build_object('codigo', x.codigo, 'motivo', x.motivo, 'rota', x.rota)
+    FROM public.movimentacoes m
+    LEFT JOIN public.contas_pagar c ON c.id = m.conta_pagar_id,
+    LATERAL (VALUES
+      (1, m.conta_pagar_desfeita_id IS NOT NULL, 'ja_desfeito', 'Este pagamento já foi desfeito.', NULL),
+      (2, m.tipo <> 'saida' OR c.id IS NULL OR m.deleted_at IS NOT NULL, 'nao_e_pagamento', 'Este lançamento não paga uma conta.', NULL),
+      (3, c.deleted_at IS NOT NULL OR c.status = 'cancelado', 'conta_fora_de_uso', 'A conta está cancelada ou na lixeira.', NULL),
+      (4, m.origem = 'conciliacao' OR c.transacao_conciliada_id IS NOT NULL, 'conciliado',
+          'O pagamento está conciliado com o extrato. Desfaça primeiro na tela Conciliação.', '/conciliacao'),
+      -- O que foi lançado à mão se desfaz mesmo com PIX na conta, desde que ele não esteja a caminho.
+      (5, COALESCE(m.ref_origem, '') LIKE 'pix:%' OR EXISTS (SELECT 1 FROM public.asaas_transfers t
+                   WHERE t.conta_pagar_id = c.id AND COALESCE(t.status, '') NOT IN ('DONE', 'FAILED', 'CANCELLED')), 'pix_enviado',
+          'O dinheiro saiu por PIX. Peça a devolução a quem recebeu e registre a entrada quando ela chegar.', NULL),
+      (6, EXISTS (SELECT 1 FROM public.fechamentos_tributarios f
+                   WHERE f.empresa_id = m.empresa_id AND f.status = 'fechado'
+                     AND f.ano = extract(year FROM private.dia_do_lancamento(m.data_movimentacao))::int
+                     AND f.mes = extract(month FROM private.dia_do_lancamento(m.data_movimentacao))::int), 'mes_fechado',
+          'O mês do pagamento está fechado. Reabra em Tributário > Fechamento Mensal.', '/tributario/fechamento-mensal'),
+      (7, m.origem IS DISTINCT FROM 'manual', 'nao_manual', 'Só pagamento registrado à mão se desfaz por aqui.', NULL)
+    ) x(ordem, vale, codigo, motivo, rota)
+   WHERE m.id = p_movimentacao_id AND x.vale
+   ORDER BY x.ordem LIMIT 1
+$function$;
+CREATE OR REPLACE FUNCTION private.tenta_de_novo_no_caixa()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  IF TG_TABLE_NAME = 'contas_pagar' THEN
+    UPDATE public.asaas_transfers t SET status = t.status WHERE t.conta_pagar_id = NEW.id AND t.status = 'DONE'
+       AND NOT EXISTS (SELECT 1 FROM public.movimentacoes m WHERE m.ref_origem = 'pix:' || t.id AND m.deleted_at IS NULL);
+  ELSE
+    UPDATE public.asaas_payments p SET status = p.status WHERE p.conta_receber_id = NEW.id AND p.status = 'RECEIVED'
+       AND NOT EXISTS (SELECT 1 FROM public.movimentacoes m WHERE m.ref_origem = 'cobranca:' || p.id AND m.deleted_at IS NULL);
+  END IF;
+  RETURN NULL;
+END
+$function$;
+DROP TRIGGER IF EXISTS trg_pix_tenta_de_novo_no_caixa ON public.contas_pagar;
+CREATE TRIGGER trg_pix_tenta_de_novo_no_caixa AFTER UPDATE OF valor_pago ON public.contas_pagar
+  FOR EACH ROW WHEN (COALESCE(NEW.valor_pago, 0) < COALESCE(OLD.valor_pago, 0)) EXECUTE FUNCTION private.tenta_de_novo_no_caixa();
+DROP TRIGGER IF EXISTS trg_cobranca_tenta_de_novo_no_caixa ON public.contas_receber;
+CREATE TRIGGER trg_cobranca_tenta_de_novo_no_caixa AFTER UPDATE OF valor_recebido ON public.contas_receber
+  FOR EACH ROW WHEN (COALESCE(NEW.valor_recebido, 0) < COALESCE(OLD.valor_recebido, 0)) EXECUTE FUNCTION private.tenta_de_novo_no_caixa();
+
 -- 4. Os lançamentos automáticos não mudam por fora, e o devolvido fica fora da contabilidade -------------------------------
 CREATE OR REPLACE FUNCTION private.lancamento_de_pix_protegido()
- RETURNS trigger
- LANGUAGE plpgsql
- SET search_path TO ''
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
 AS $function$
 BEGIN
   IF current_user IN ('anon', 'authenticated', 'service_role') THEN
-    IF TG_OP <> 'INSERT' AND (OLD.ref_origem LIKE 'pix:%' OR OLD.ref_origem LIKE 'cobranca%') THEN
+    -- Entrou sem conta bancária: ligar à conta do banco, uma vez, pode. O resto não muda.
+    IF TG_OP = 'UPDATE' AND (OLD.ref_origem LIKE 'pix:%' OR OLD.ref_origem LIKE 'cobranca%') AND OLD.conta_bancaria_id IS NULL AND NEW.conta_bancaria_id IS NOT NULL
+       AND to_jsonb(NEW) - 'conta_bancaria_id' - 'observacoes' - 'updated_at' = to_jsonb(OLD) - 'conta_bancaria_id' - 'observacoes' - 'updated_at' THEN
+      RETURN NEW;
+    END IF;
+    IF TG_OP <> 'INSERT' AND (OLD.ref_origem LIKE 'pix:%' OR OLD.ref_origem LIKE 'cobranca%' OR OLD.transacao_bancaria_id IS NOT NULL) THEN
       RAISE EXCEPTION 'Lançamento confirmado pelo Asaas não muda nem se exclui' USING ERRCODE = '42501';
     END IF;
     IF TG_OP <> 'DELETE' AND (NEW.ref_origem LIKE 'pix:%' OR NEW.ref_origem LIKE 'cobranca%' OR NEW.transacao_bancaria_id IS NOT NULL OR NEW.conta_receber_desfeita_id IS NOT NULL) THEN
@@ -684,7 +816,7 @@ BEGIN
 END;
 $function$;
 REVOKE ALL ON FUNCTION private.extrato_ja_lancou(uuid, uuid, numeric, text), private.liga_ao_extrato(uuid, uuid), private.extrato_encontra_lancamento(),
-  private.conta_asaas(uuid), private.cobranca_entra_no_caixa() FROM PUBLIC, anon, authenticated;
+  private.conta_asaas(uuid), private.cobranca_entra_no_caixa(), private.e_conta_asaas(uuid), private.lancado_pelo_asaas(text, uuid), private.tenta_de_novo_no_caixa() FROM PUBLIC, anon, authenticated;
 
 -- 5. Cobrança já creditada antes desta migration, ainda sem lançamento -------------------------------------------------------
 UPDATE public.asaas_payments p SET status = 'RECEIVED'

@@ -24,6 +24,7 @@ const compra = {
   valor_abatido: 0,
   valor_a_pagar: 300,
   valor_a_recuperar: 200,
+  valor_a_completar: 0,
   atualizado_em: '2026-12-27',
 };
 const encerrada = {
@@ -68,6 +69,19 @@ describe('ComprasEncerradasCard', () => {
     expect(await screen.findByText(/Desconto da ocorrência/)).toHaveTextContent('80,00');
     expect(screen.queryByText(/Diferença/)).not.toBeInTheDocument();
     expect(screen.queryByText(/a recuperar/)).not.toBeInTheDocument();
+  });
+
+  it('desconto que diminuiu depois de pago mostra quanto falta', async () => {
+    abrir([{ ...compra, valor_a_recuperar: 0, valor_a_completar: 150 }], []);
+    expect(await screen.findByText(/para o fornecedor/)).toHaveTextContent('150,00');
+  });
+
+  it('desconto retirado: a compra volta ao valor cheio e sai da lista', async () => {
+    const { container } = abrir(
+      [{ ...compra, valor_faltante: 0, valor_a_pagar: 1000, valor_a_recuperar: 0 }],
+      []
+    );
+    await waitFor(() => expect(container).toBeEmptyDOMElement());
   });
 
   it('sem compra ajustada, não aparece', async () => {
