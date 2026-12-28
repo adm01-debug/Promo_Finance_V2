@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3467)",
-   "SQL (1407)",
-   "Markdown (275)",
+   "TypeScript (3485)",
+   "SQL (1416)",
+   "Markdown (276)",
    "JSON (117)",
    "JavaScript (109)",
    "Python (46)",
@@ -1465,6 +1465,10 @@
    "arquivos_md": 8
   },
   {
+   "pasta": "docs/contratos",
+   "arquivos_md": 5
+  },
+  {
    "pasta": "docs/execucao-cline",
    "arquivos_md": 5
   },
@@ -1474,10 +1478,6 @@
   },
   {
    "pasta": "docs/auditoria-design",
-   "arquivos_md": 4
-  },
-  {
-   "pasta": "docs/contratos",
    "arquivos_md": 4
   },
   {
@@ -1955,6 +1955,10 @@
    },
    {
     "host": "projeto.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "singu-v2.vercel.app",
     "arquivos": 2
    },
    {
@@ -2676,6 +2680,10 @@
    },
    {
     "papel": "editor",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "fornecedor",
     "ocorrencias": 1
    },
    {

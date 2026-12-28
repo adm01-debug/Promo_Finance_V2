@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc159b97de` · branch `main` · 2026-12-28 19:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ff21dc2fa` · branch `main` · 2026-12-28 20:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +616 linhas — lista completa em `context.json` | | | | | | |
+| … +619 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_conciliacao_ia` | `motivos` | default '[]' |
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
-| … +2891 linhas — lista completa em `context.json` | | |
+| … +2947 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,7 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +44 linhas — lista completa em `context.json` | | | | |
+| … +56 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1112,7 +1112,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `confirmar_conciliacao_manual` | forbidden_conta_receber | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
 | `confirmar_conciliacao_manual` | conciliacao_titulo_sem_saldo | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
 | `confirmar_conciliacao_manual` | conciliacao_valor_divergente: transacao=% saldo_aberto=% diferenca=% | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `contas_pagar_transicao_status` | Transicao de status invalida em contas_pagar: % -> % | `supabase/migrations/20261211091000_maquinas_estado_titulos.sql` |
 | `contas_receber_transicao_status` | Transicao de status invalida em contas_receber: % -> % | `supabase/migrations/20261211091000_maquinas_estado_titulos.sql` |
 | `invocar_sincronizar_espelho` | Secret sincronizar_espelho ausente ou inválido em integration_secrets | `supabase/migrations/20261211170000_agendar_sincronizar_espelho.sql` |
 | `cadastrar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
@@ -1125,19 +1124,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validar_chave_pix_fornecedor` | sem_papel_para_validar | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `validar_chave_pix_fornecedor` | chave_nao_pendente | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `validar_chave_pix_fornecedor` | video_validacao_obrigatorio | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado sem a OC (dados.compra.id / ids.supply_pedido_compra_id) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem a lista de parcelas | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado da OC % com % parcelas (aceito: 1 a 12) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem valor total | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem favorecido completo (CNPJ e razão social) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado da OC % sem o CNPJ da empresa pagadora | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | pagamento.solicitado da OC % com prioridade inválida: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | OC %: gatilho de parcela inválido: % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | OC %: parcela sem número ou sem valor positivo | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | OC %: número de parcela repetido | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | OC %: numeração de parcelas deve ser contígua de 1 a % (recebido: % a %) | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | OC %: parcelas somam % e a compra vale % | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
-| `processar_pagamento_solicitado` | OC %: empresa pagadora com CNPJ % não está cadastrada no Finance | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `contas_pagar_exige_parcela_liberada` | Parcela aguardando o gatilho "%": ainda não pode ser paga | `supabase/migrations/20261214100100_recebe_pagamento_solicitado.sql` |
 | `emitir_token_reset_senha` | acesso_negado | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
 | `emitir_token_reset_senha` | ttl_invalido | `supabase/migrations/20261214100300_tokens_reset_senha_verificacao_email.sql` |
@@ -1171,7 +1157,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `eventos_painel_entrada_erros` | barramento: somente admin | `supabase/migrations/20261214150000_barramento_painel_rpc.sql` |
 | `gerar_alertas_pendencias_conciliacao` | Somente admin ou financeiro pode gerar alertas de pendencia de conciliacao | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `anexo_comprovante_so_servidor` | Comprovante de pagamento só é registrado pelo envio de arquivo (upload-anexo) | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
-| `pagamento_manual_exige_comprovante` | Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
 | `registrar_pagamento_nao_realizado` | Sem permissão para registrar pagamento não realizado | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
 | `registrar_pagamento_nao_realizado` | Conta a pagar não encontrada | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
 | `registrar_pagamento_nao_realizado` | Conta cancelada não tem pagamento a realizar | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
@@ -1228,8 +1213,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contas_pagar_protege_devolucao` | devolucao_integral_nao_muda | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | `contas_pagar_protege_devolucao` | devolucao_incompleta | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
 | `contas_pagar_protege_devolucao` | Devolução de sinal exige aprovação na alçada | `supabase/migrations/20261228100000_devolucao_integral_do_sinal.sql` |
-| `situacao_aprovacao_conta` | conta_pagar_inacessivel | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
-| … +107 linhas — lista completa em `context.json` | | |
+| `contas_pagar_campos_do_banco` | Pagamento feito não se edita na conta | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| `movimentacao_de_pagamento` | Lançamento de pagamento não se altera | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| `movimentacao_de_pagamento` | Lançamento de pagamento não se altera | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| `transferencia_so_pelo_servidor` | Transferência de pagamento só é gravada pelo servidor | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| `solicitacao_registro_da_alcada` | Quem pediu, quando pediu e a conta do pedido não mudam | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| `assinatura_devolucao_na_alcada` | alcada_insuficiente | `supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql` |
+| `salvar_nfe_autorizada` | not_authenticated | `supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql` |
+| `salvar_nfe_autorizada` | forbidden_empresa_access | `supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql` |
+| `salvar_nfe_autorizada` | itens_devem_ser_array_jsonb | `supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql` |
+| `salvar_nfe_autorizada` | nota_invalida | `supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql` |
+| `salvar_nfe_autorizada` | colunas_inexistentes_em_notas_fiscais: % | `supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql` |
+| `salvar_nfe_autorizada` | nota_sem_campos | `supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql` |
+| `validar_duplicidade_financeira` | DUPLICIDADE_DETECTADA: % | `supabase/migrations/20261229110100_duplicidade_diz_qual_conta.sql` |
+| `validar_duplicidade_financeira` | DUPLICIDADE_DETECTADA: % | `supabase/migrations/20261229110100_duplicidade_diz_qual_conta.sql` |
+| `validar_duplicidade_financeira` | DUPLICIDADE_DETECTADA: % | `supabase/migrations/20261229110100_duplicidade_diz_qual_conta.sql` |
+| `definir_empresa_padrao` | Apenas administradores podem definir a empresa padrão | `supabase/migrations/20261229160100_escopo_do_administrador.sql` |
+| … +149 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1361,6 +1361,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefa_robo_passos` | `status` | `desfeito`, `erro`, `ok`, `pulado`, `sem_destino` |  |
 | `devolucoes_sinal` | `status` | `anulada`, `devolvida`, `pendente` | `pendente` |
 | `tarefa_ferias` | `situacao` | `cancelada`, `encerrada`, `marcada` |  |
+| `pagamentos_sem_cadastro` | `situacao` | `avisado`, `isento` |  |
+| `pagamentos_desfeitos` | `status` | `cancelado`, `confirmado`, `pendente`, `recusado` | `pendente` |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -1560,7 +1562,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `bloqueado` | compara, escreve | `src/hooks/useSpedContabil.ts`<br>`supabase/functions/log-sped-bitrix24/index.ts` |
 | `status` | `calculado` | compara, escreve | `src/components/reforma-tributaria/ApuracaoMensal.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useIRPJCSLL.ts` |
 | `status` | `cancelada` | compara, filtra | `src/components/conciliacao/SessoesConciliacaoHistorico.tsx`<br>`src/components/nfe/NFePreview.tsx`<br>`src/hooks/useApuracoesTributarias.ts`<br>`src/hooks/useNotasFiscaisLocais.ts`<br>`src/pages/NotasFiscais.tsx` |
-| `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +35 |
+| `status` | `cancelado` | compara, escreve, filtra | `src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/ContaReceberDetailDrawer.tsx`<br>`src/components/contas-receber/DrawerDetailsTab.tsx`<br>… +36 |
 | `status` | `cancelled` | escreve | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | `status` | `compensado` | compara | `src/components/reforma-tributaria/GestorCreditosTributarios.tsx` |
 | `status` | `complete` | compara, escreve | `src/components/comprovantes/ComprovanteOCR.tsx`<br>`src/components/expert/DocumentAnalyzer.tsx` |
@@ -1570,7 +1572,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `concluido` | compara, filtra | `src/components/bling/BlingWebhooksPanel.tsx`<br>`src/components/cobranca/ReguaStatusPanel.tsx`<br>`src/components/conciliacao/ConciliacaoRetroativaPanel.tsx`<br>`src/components/dashboard/PlanosAcaoPanel.tsx`<br>`src/components/reforma-tributaria/CronogramaTransicao.tsx`<br>… +1 |
 | `status` | `configurando` | compara, escreve | `src/pages/Integracoes.tsx` |
 | `status` | `confirmada` | compara, escreve, filtra | `src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/atalhos.ts`<br>`src/components/admin/anomalias-review-queue/conflito.ts`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>… +2 |
-| `status` | `confirmado` | compara, escreve | `src/components/contabilidade/LancamentosTabConteudo.tsx`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`supabase/functions/contabilizar-evento/index.ts` |
+| `status` | `confirmado` | compara, escreve | `src/components/contabilidade/LancamentosTabConteudo.tsx`<br>`src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/hooks/useDesfazerPagamento.ts`<br>`supabase/functions/contabilizar-evento/index.ts` |
 | `status` | `contact_not_found` | escreve | `supabase/functions/sync-profile-to-bitrix/index.ts` |
 | `status` | `created` | escreve | `supabase/functions/receber-venda-aprovada/index.ts` |
 | `status` | `credito_utilizado` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
@@ -1638,7 +1640,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `pago` | compara, escreve, filtra | `src/components/analytics/BenchmarkingSetorial.tsx`<br>`src/components/bi/BIDrillDown.tsx`<br>`src/components/bitrix/BitrixDealsTab.tsx`<br>`src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +47 |
 | `status` | `parcial` | compara, escreve | `src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>`src/components/devolucoes/DevolucoesSinalPanel.tsx`<br>`src/components/fornecedores/FornecedorDetailDialog.tsx`<br>… +2 |
 | `status` | `partial` | compara, escreve | `src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
-| `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +66 |
+| `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>… +68 |
 | `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts` |
 | `status` | `pending` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>`src/components/ui/ux-validator/helpers.tsx`<br>… +2 |
 | `status` | `pior` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
@@ -1655,6 +1657,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `realizado` | escreve | `src/components/financeiro/TransferenciaDialog.tsx`<br>`src/hooks/useFinancialOperations.ts` |
 | `status` | `recebido` | compara, filtra | `src/components/contas-receber/BaixaAutomaticaDialog.tsx`<br>`src/components/contas-receber/VincularManualmenteDialog.tsx`<br>`src/components/contas-receber/row/AcoesCell.tsx`<br>`src/hooks/useCalculadoraDadosReais.ts`<br>`src/hooks/useContasReceberLogic.calculos.ts`<br>… +3 |
 | `status` | `recolhido` | compara | `src/components/reforma-tributaria/RetencoesFonte.tsx`<br>`src/hooks/useRetencoesFonte.ts` |
+| `status` | `recusado` | compara | `src/components/contas-pagar/PagamentosDaContaDialog.tsx` |
 | `status` | `regravado` | compara, escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | `status` | `rejected` | compara | `src/lib/adaptive-chunk.ts`<br>`supabase/functions/sefaz-dfe-dispatcher/index.ts` |
 | `status` | `rejeitada` | compara | `src/components/nfe/contingencia/ContingenciaPendingList.tsx`<br>`src/pages/CentroPrivacidadeLGPD.tsx` |
@@ -1669,8 +1672,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `revogado` | escreve | `src/hooks/useConvitesContador.ts` |
 | `status` | `revoked` | compara, escreve | `src/components/integracoes/open-finance/OpenFinanceConsentList.tsx`<br>`supabase/functions/open-finance/index.ts` |
 | `status` | `running` | compara, escreve, filtra | `src/components/admin/DetectionRunProgress.tsx`<br>`src/components/compliance/EvidenciaStatusDialog.tsx`<br>`src/components/compliance/EvidenciasTab.tsx`<br>`src/components/layout/DownloadsTray.tsx`<br>`src/contexts/JobsContext.tsx`<br>… +3 |
-| `status` | `saudavel` | compara | `src/lib/tributario/catalogos/saude.ts` |
-| … +333 linhas — lista completa em `context.json` | | | |
+| … +339 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1828,6 +1830,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | AppRole | admin \| financeiro \| operacional \| visualizador | `src/hooks/useSavedFilters.ts` |
 | ScimDefaultRole | admin \| financeiro \| operacional \| visualizador | `src/hooks/useScimTokens.ts` |
 | EventoBitrix | confirmada \| falso_positivo \| parecer \| reaberta | `src/hooks/useSincronizarAnomaliaBitrix.ts` |
+| SituacaoCadastro | ok \| isento \| avisar \| bloquear | `src/hooks/useSituacaoAprovacaoConta.ts` |
 | SeveridadeConsulta | critical \| warning \| info | `src/hooks/useSlowQueryAlerts.ts` |
 | BackMethod | button \| swipe \| keyboard \| programmatic | `src/hooks/useSmartBack.ts` |
 | TipoSolicitacaoLGPD | acesso \| portabilidade \| exclusao \| retificacao \| anonimizacao | `src/hooks/useSolicitacoesLGPD.ts` |
@@ -1975,8 +1978,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RiscoProjetado | critico \| atencao \| estavel \| melhora | `src/lib/tributario/obrigacoes/projecao.ts` |
 | RegimeAplicavel | simples \| presumido \| real \| todos | `src/lib/tributario/obrigacoes/types.ts` |
 | Periodicidade | mensal \| trimestral \| anual \| marco | `src/lib/tributario/obrigacoes/types.ts` |
-| Orgao | RFB \| SEFAZ \| CAIXA \| MTE | `src/lib/tributario/obrigacoes/types.ts` |
-| … +81 linhas — lista completa em `context.json` | | |
+| … +82 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2026,8 +2028,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **contaPagarSchema** (`src/components/contas-pagar/ContaPagarForm.helpers.ts`, z.object):
   ```ts
-  { fornecedor_id: z.string().optional(), fornecedor_nome: z .string() .min(2, 'Nome do fornecedor é obrigatório') .max(200, 'Nome muito longo'), descricao: z.string().min(3, 'Descrição é obrigatória').max(500, 'Descrição muito longa'), valor: z.number().positive('Valor deve ser maior que zero').max(999999999, 'Valor muito alto'), data_vencimento: z.string().min(1, 'Data de vencimento é obrigatória'), data_emissao: z.string().optional(), empresa_id: z.string().min(1, 'Empresa é obrigatória'), centro_custo_id: z.string().optional(), categoria_id: z.string().optional(), conta_bancaria_id: z.string().optional(), tipo_cobranca: z.enum([ 'boleto', 'pix', 'cartao_credito', 'cartao_debito', 'transferencia', 'dinheiro', ]), numero_documento: z.string().max(50, 'Número muito longo').optional(), codig …
+  { fornecedor_id: z.string().optional(), fornecedor_nome: z .string() .min(2, 'Nome do fornecedor é obrigatório') .max(200, 'Nome muito longo'), fornecedor_documento: z .string() .optional() .refine((v) => !v?.trim() || validateCPFOrCNPJ(v), 'CNPJ ou CPF inválido'), descricao: z.string().min(3, 'Descrição é obrigatória').max(500, 'Descrição muito longa'), valor: z.number().positive('Valor deve ser maior que zero').max(999999999, 'Valor muito alto'), data_vencimento: z.string().min(1, 'Data de vencimento é obrigatória'), data_emissao: z.string().optional(), empresa_id: z.string().min(1, 'Empresa é obrigatória'), centro_custo_id: z.string().optional(), categoria_id: z.string().optional(), conta_bancaria_id: z.string().optional(), tipo_cobranca: z.enum([ 'boleto', 'pix', 'cartao_credito', 'car …
   ```
+  - Regras cruzadas (refine): “CNPJ ou CPF inválido”
 - **pagamentoSchema** (`src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts`, z.object):
   ```ts
   { valor_pago: z.number().positive('Valor deve ser maior que zero'), data_pagamento: z.string().min(1, 'Data é obrigatória'), conta_bancaria_id: z.string().optional(), observacoes: z.string().max(500, 'Observações muito longas').optional(), }
@@ -3051,7 +3054,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `vw_fluxo_caixa` | `SELECT e.id AS empresa_id, d.dia::date AS dia, COALESCE(r.valor, 0::numeric) AS receitas_previstas, COALESCE(p.valor, 0::numeric) AS despesas_previstas, COALESCE(r.valor, 0::numeric) - COALESCE(p.valor, 0::numeric) AS saldo_dia FROM public.empresas e CROSS JOIN generate_series(CURRENT_DATE::timestam …` |
 | `vw_frontend_performance_24h` | `SELECT metric_name, avg(value) AS avg_value, count(*)::bigint AS count FROM public.frontend_performance_logs WHERE created_at >= now() - interval '24 hours' GROUP BY metric_name` |
 | `vw_metricas_cobranca` | `SELECT empresa_id, date_trunc('month'::text, data_vencimento) AS mes, count(*) AS total_titulos, count(*) FILTER (WHERE status = ANY (ARRAY['pago'::text, 'recebido'::text])) AS titulos_recebidos, count(*) FILTER (WHERE status <> ALL (ARRAY['pago'::text, 'recebido'::text, 'cancelado'::text])) AS titu …` |
-| `vw_fluxo_caixa_diario` | `SELECT md5(m.empresa_id::text \|\| m.dia::text)::uuid AS id, m.empresa_id, m.dia, m.entradas_reais, m.saidas_reais, m.entradas_reais - m.saidas_reais AS saldo_final FROM (SELECT empresa_id, data_movimentacao::date AS dia, COALESCE(SUM(valor) FILTER (WHERE tipo = 'entrada'), 0) AS entradas_reais, COALE …` |
+| `vw_fluxo_caixa_diario` | `SELECT md5(empresa_id::text \|\| dia::text)::uuid AS id, empresa_id, dia, entradas_reais, saidas_reais, entradas_reais - saidas_reais AS saldo_final FROM (SELECT empresa_id, data_movimentacao::date AS dia, COALESCE(sum(valor) FILTER (WHERE tipo = 'entrada'), 0::numeric) AS entradas_reais, COALESCE(sum …` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
 | `vw_navegacao_7d` | `SELECT url, count(*)::bigint AS visitas, avg(value) AS permanencia_media_ms FROM public.frontend_performance_logs WHERE metric_name = 'nav_page_view' AND created_at >= now() - interval '7 days' GROUP BY url ORDER BY visitas DESC` |
 | `vw_navegacao_voltar_7d` | `SELECT url AS origem, rating AS metodo, count(*)::bigint AS voltas FROM public.frontend_performance_logs WHERE metric_name = 'nav_back' AND created_at >= now() - interval '7 days' GROUP BY url, rating ORDER BY voltas DESC` |
@@ -5217,6 +5220,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `SCIM_SP_CONFIG_SCHEMA` | `'urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig'` | `src/components/admin/sso/ScimSetupGuide.helpers.ts` |
 | `MIN_DIAS` | `30` | `src/components/admin/telemetry/IndicesExcecoesPanel.tsx` |
 | `FONTE_BENCHMARK` | `'Referência de mercado do setor (estimativa interna)'` | `src/components/analytics/BenchmarkingSetorial.tsx` |
+| `DIAS` | `90` | `src/components/aprovacoes/ComprasEncerradasCard.tsx` |
 | `TODOS` | `'__todos__'` | `src/components/asaas/AsaasAuditoriaPanel.tsx` |
 | `LIMITE_OPCOES` | `200` | `src/components/bling/ProdutoCclasstribDialog.tsx` |
 | `CALLBACK_EM_CURSO_MS` | `2` | `src/components/clientes/AnaliseCreditoPanel.tsx` |
@@ -5281,8 +5285,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `LIMITE_LINHAS` | `600` | `src/hooks/useCronJobLogs.ts` |
 | `JANELA_PREVISAO_DIAS` | `90` | `src/hooks/useDadosAlertasPreditivos.ts` |
 | `SEM_ENTIDADE` | `'Não informado'` | `src/hooks/useDadosAlertasPreditivos.ts` |
+| `CHAVE` | `'pagamentos-da-conta'` | `src/hooks/useDesfazerPagamento.ts` |
+| `CHAVE_PEDIDOS` | `'pedidos-desfazer-pagamento'` | `src/hooks/useDesfazerPagamento.ts` |
 | `FILTRO_TODOS` | `'all'` | `src/hooks/useEventosSeguranca.ts` |
 | `LIMITE_TIPOS` | `1000` | `src/hooks/useEventosSeguranca.ts` |
+| `DIAS` | `30` | `src/hooks/useExigenciaFornecedor.ts` |
 | `MOVIMENTACOES_PAGE_SIZE` | `1000` | `src/hooks/useFinancialOperations.ts` |
 | `MOVIMENTACOES_SAFETY_CAP` | `5000` | `src/hooks/useFinancialOperations.ts` |
 | `LIMITE_LINHAS` | `100` | `src/hooks/useGateSegurancaCi.ts` |
@@ -5501,11 +5508,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `PESO_NCM_EXATO` | `1000` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `PESO_CST` | `1` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `TJLP_ANUAL` | `0.0712` | `src/lib/tributario/elisao/types.ts` |
-| `SUBLIMITE_SIMPLES` | `3` | `src/lib/tributario/elisao/types.ts` |
-| `TETO_SIMPLES` | `4` | `src/lib/tributario/elisao/types.ts` |
-| `TETO_DIVIDENDOS_IRPFM` | `600` | `src/lib/tributario/elisao/types.ts` |
-| `ALIQUOTA_IRRF_DIVIDENDOS` | `0.1` | `src/lib/tributario/elisao/types.ts` |
-| … +256 linhas — lista completa em `context.json` | | |
+| … +260 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5536,6 +5539,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `return 60 * 60 * 1000; // 1 hora` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `.gte('data_vencimento', format(subMonths(hoje, 6), 'yyyy-MM-dd'));` | `src/components/analytics/BenchmarkingSetorial.tsx` |
 | `return sum + diff / (1000 * 60 * 60 * 24);` | `src/components/analytics/BenchmarkingSetorial.tsx` |
+| `const desde = new Date(Date.now() - DIAS * 24 * 60 * 60 * 1000).toISOString();` | `src/components/aprovacoes/ComprasEncerradasCard.tsx` |
 | `const [startDate, setStartDate] = useState(format(subDays(new Date(), 30), 'yyyy-MM-dd'));` | `src/components/asaas/ExtratoAsaasPanel.tsx` |
 | `window.setTimeout(() => setCopied(false), 2000);` | `src/components/audit/AuditDiffView.tsx` |
 | `setTimeout(() => setCopied(null), 2000);` | `src/components/boletos/BoletoBarcode.tsx` |
@@ -5609,6 +5613,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDashboardTributario.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useDemonstrativosContabeis.ts` |
 | `const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useDigestEnviosLog.ts` |
+| `const desde = new Date(Date.now() - DIAS * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useExigenciaFornecedor.ts` |
 | `const em30Dias = addDays(hoje, 30);` | `src/hooks/useExpertContext.ts` |
 | `const em7Dias = addDays(inicioHoje, 7);` | `src/hooks/useExpertContext.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useFinancialOperations.ts` |
@@ -5809,9 +5814,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `CASE WHEN p.data < CURRENT_DATE - interval '15 days' THEN 'alta' ELSE 'media' END AS prioridade` | `supabase/migrations/20261214170000_alertas_pendencia_conciliacao.sql` |
 | `'liberada_em', v_chave.cadastrada_em + interval '24 hours');` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
-| `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +68 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5865,6 +5868,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 500 | `src/hooks/useExtratoWebhooks.ts` |
 | 200 | `src/hooks/useFinancialOperations.ts` |
 | 500 | `src/hooks/useFinancialOperations.ts` |
+| 10 | `src/hooks/useFornecedorDaConta.ts` |
 | 50 | `src/hooks/useFrontendErrorLogs.ts` |
 | 1 | `src/hooks/useHealthScoreOperacional.ts` |
 | 100 | `src/hooks/useHistoricoConciliacaoIA.ts` |
@@ -6276,7 +6280,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| … +1057 linhas — lista completa em `context.json` | |
+| … +1062 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6365,8 +6369,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228143000_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
+| `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8165 testes em 854 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8195 testes em 859 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6457,6 +6462,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/sentryPrivacidade.test.ts` | 21 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts` | 21 | detectarJCP · deve identificar oportunidade aplicável para empresa Lucro Real com PL e lucro positivos · deve limitar JCP a 50% do lucro se o limite do PL for superior · não deve ser aplicável para empresas fora do Lucro Real … |
 | `src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx` | 20 | RegrasAlertaPanel · lista as regras da empresa ativa filtrando por empresa_id · mostra estado vazio · mostra erro de carga com botão de nova tentativa … |
+| `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 20 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · conta de fornecedor abaixo da faixa também pede aprovação · parcela que espera a mercadoria: diz o motivo e não deixa pagar … |
 | `src/hooks/__tests__/useChavesPixFornecedor.test.tsx` | 20 | somenteDigitos · tira pontuação do CNPJ — é o formato que o banco compara · chaveVigente · ignora as revogadas e devolve a que vale … |
 | `src/lib/seguranca/__tests__/tokens-conta.test.ts` | 20 | avaliarToken · ativo antes da expiração · expirado na expiração exata e depois · uso único: usado vence a expiração … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
@@ -6533,7 +6539,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `supabase/functions/sync-catalogo-cclasstrib/__tests__/montar_test.ts` | 14 | normalizarData — aceita ISO valida e cai para hoje em Brasilia no resto · fracaoReducao — pontos percentuais viram fracao 0-1 · mapearCst — junta CST pelas situacoes e descarta codigo em duas situacoes · mapearCst — terceira ocorrencia nao ressuscita codigo ambiguo … |
 | `supabase/functions/sync-fundamentacao-legal/__tests__/montar_test.ts` | 14 | payload fora do contrato vira lista vazia · linha valida vai para a tabela com vigencia e versao da base · codigo fora do formato e descartado, nao gravado · pontuacao no codigo e normalizada antes da checagem de tamanho … |
 | `scripts/security/test-migration-ddl-silenciado.test.mjs` | 13 | migration nova com EXCEPTION ... THEN NULL em volta de CREATE INDEX reprova · migration nova com DDL dentro de DO $$ IF EXISTS (...) THEN reprova · DDL nu com IF NOT EXISTS aprova · DO $$ que só suspende trigger (caso legítimo de 20261117232000) aprova … |
-| `src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx` | 13 | RegistrarPagamentoDialog — empresa da alcada · consulta a alcada da empresa do titulo, nao a do filtro global · conta de fornecedor abaixo da faixa também pede aprovação · registro legado sem empresa_id cai no filtro global … |
 | `src/components/reforma-tributaria/__tests__/AnimatedCounter.test.tsx` | 13 | AnimatedCounter · Renderização inicial · renderiza com classe tabular-nums · renderiza prefix … |
 | `src/components/tributario/dashboard/nf-ocr/__tests__/NotasFiscaisOCRLista.test.tsx` | 13 | NotasFiscaisOCRLista · lista as notas da empresa filtrando por empresa_id · não consulta sem empresa ativa · mostra estado vazio … |
 | `src/components/ui/__tests__/badge.test.tsx` | 13 | Badge · renders with children · renders default variant with bg-acc-strong (Vela) · renders secondary variant … |
@@ -6670,7 +6675,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
-| … +554 linhas — lista completa em `context.json` | | |
+| … +559 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6988,7 +6993,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `supabase/migrations/20260712215738_9b315482-89ce-40b1-8d45-d8307a89edd9.sql` |
 | `notify_bitrix24_task` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_email` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +77 linhas — lista completa em `context.json` | |
+| … +81 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7269,6 +7274,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Soft delete - apenas desativa | `src/hooks/useEmpresas.ts` |
 | * Trilha `public.security_audit_logs` (somente leitura). SELECT é restrito a | `src/hooks/useEventosSeguranca.ts` |
 | * yyyy-MM-dd (input type="date"); vazio = sem limite */ | `src/hooks/useEventosSeguranca.ts` |
+| * Nome de quem mudou; nulo na regra inicial, gravada pelo sistema. */ | `src/hooks/useExigenciaFornecedor.ts` |
+| * Regra "pagar exige fornecedor cadastrado": chave do bloqueio, dispensas e histórico. */ | `src/hooks/useExigenciaFornecedor.ts` |
 | ${projectId}.supabase.co/functions/v1/external-data?tabela=clientes&limit=20`; | `src/hooks/useExpertContext.ts` |
 | 'pendente' apenas. | `src/hooks/useExpertContext.ts` |
 | Real-time subscription for billing rule failures | `src/hooks/useFinancialAlerts.tsx` |
@@ -7292,6 +7299,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
 | evitando saturar o connection pool / rate-limit do PostgREST. | `src/hooks/useLancamentosContabeis.ts` |
-| Default: 6 (alinhado ao limite típico de conexões HTTP/1.1 por origem). | `src/hooks/useLancamentosContabeis.ts` |
-| * Limite padrão de conexões simultâneas contra o backend. */ | `src/hooks/useLancamentosContabeis.ts` |
-| … +947 linhas — lista completa em `context.json` | |
+| … +953 linhas — lista completa em `context.json` | |

@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1290,
+ "migrations": 1294,
  "seeds": [],
  "avisos": [
-  "244 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "245 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -347,6 +347,7 @@
   "avaliar_regras_duplicidade_pagar",
   "avisos_externos_situacao",
   "backfill_empresa_id",
+  "buscar_fornecedor_do_singu",
   "cadastrar_chave_pix_fornecedor",
   "calcular_potencial_elisao",
   "calcular_proxima_geracao",
@@ -386,7 +387,9 @@
   "create_default_categories_for_user",
   "criar_acordo_parcelamento",
   "cron",
+  "decidir_desfazer_pagamento",
   "definir_empresa_padrao",
+  "definir_exigencia_fornecedor",
   "delete_cron_job",
   "desfazer_conciliacao",
   "desfazer_conciliacao_manual",
@@ -553,7 +556,9 @@
   "notificar_bloqueio_duplicidade",
   "notify_performance_alert_trigger",
   "obter_totais_movimentacoes",
+  "pagamentos_da_conta",
   "pagar_darf_retencoes",
+  "pedir_desfazer_pagamento",
   "pg_temp",
   "pix_template_sync_legacy",
   "pode_ver_dado_sensivel",
@@ -567,6 +572,7 @@
   "provisionar_usuario",
   "provisionar_usuario_atual",
   "pulso",
+  "quem_pediu_aprovacao",
   "r2top5_limpa_tentativas",
   "r2top5_registra_tentativa_falha",
   "rate_limit_check",
@@ -710,6 +716,7 @@
   "update_saved_filters_updated_at",
   "update_updated_at",
   "update_updated_at_column",
+  "usar_fornecedor_do_singu",
   "use_reset_token",
   "user_role_in_empresa",
   "validar_catalogos_tributarios",
@@ -1061,7 +1068,21 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_transferencia_dentro_do_devido",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "asaas_transfers",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_transferencia_falha_nao_realizado",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "asaas_transfers",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_transferencia_refaz_encerramento",
    "quando": "after",
    "evento": "update of status",
    "tabela": "asaas_transfers",
@@ -1220,6 +1241,13 @@
    "evento": "update",
    "tabela": "categorias",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_categoria_dispensada_so_admin",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "categorias",
+   "funcao": "private"
   },
   {
    "nome": "update_categorias_updated_at",
@@ -1414,6 +1442,13 @@
    "nome": "trg_devolucao_acompanha_pagamento",
    "quando": "after",
    "evento": "update of status",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_pagamento_desfeito_refaz_encerramento",
+   "quando": "after",
+   "evento": "update of valor_pago",
    "tabela": "contas_pagar",
    "funcao": "private"
   },
@@ -1817,6 +1852,13 @@
    "funcao": "update_updated_at"
   },
   {
+   "nome": "trg_chave_pix_do_singu",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "fornecedor_chaves_pix",
+   "funcao": "private"
+  },
+  {
    "nome": "audit_fornecedores",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -1829,6 +1871,27 @@
    "evento": "update",
    "tabela": "fornecedores",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_fornecedor_do_singu_nao_se_edita",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "fornecedores",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_fornecedor_recebe_chave_singu_i",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "fornecedores",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_fornecedor_recebe_chave_singu_u",
+   "quando": "after",
+   "evento": "update of singu_empresa_id",
+   "tabela": "fornecedores",
+   "funcao": "private"
   },
   {
    "nome": "update_fornecedores_updated_at",
@@ -2042,6 +2105,13 @@
   },
   {
    "nome": "trg_movimentacao_de_pagamento",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "movimentacoes",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_movimentacao_desfeita_protegida",
    "quando": "before",
    "evento": "insert or update or delete",
    "tabela": "movimentacoes",
@@ -11160,7 +11230,9 @@
    "triggers": [
     "audit_asaas_transfers",
     "set_updated_at_750f942dec954ad99332",
+    "trg_transferencia_dentro_do_devido",
     "trg_transferencia_falha_nao_realizado",
+    "trg_transferencia_refaz_encerramento",
     "trg_transferencia_so_pelo_servidor"
    ],
    "sem_rls": false,
@@ -15490,10 +15562,11 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "set_updated_at_18e8b04fb0e329ecb61f",
+    "trg_categoria_dispensada_so_admin",
     "update_categorias_updated_at"
    ],
    "sem_rls": false,
@@ -16713,6 +16786,153 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "compras_encerradas": {
+   "colunas": {
+    "aplicada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "compra_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quantidade_final": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quantidade_total": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "supply_pedido_compra_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "valor_a_pagar": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_a_recuperar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "valor_faltante": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_total": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "compras_encerradas_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "compras_encerradas_empresa",
+     "colunas": "empresa_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261229170200_saldo_so_com_compra_completa.sql",
+   "colunas_types": {
+    "aplicada_em": "string | null",
+    "compra_numero": "string | null",
+    "empresa_id": "string | null",
+    "encerrada_em": "string",
+    "evento_id": "string",
+    "motivo": "string",
+    "quantidade_final": "number",
+    "quantidade_total": "number",
+    "recebida_em": "string",
+    "supply_pedido_compra_id": "string",
+    "valor_a_pagar": "number | null",
+    "valor_a_recuperar": "number",
+    "valor_faltante": "number | null",
+    "valor_total": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "conciliacao_bancaria": {
    "colunas": {},
    "rls": false,
@@ -17919,6 +18139,13 @@
      "default": null,
      "ref": "formas_pagamento"
     },
+    "fornecedor_documento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "fornecedor_id": {
      "tipo": "uuid",
      "nn": false,
@@ -18367,6 +18594,7 @@
     "descricao": "string",
     "empresa_id": "string",
     "forma_pagamento": "string | null",
+    "fornecedor_documento": "string | null",
     "fornecedor_id": "string | null",
     "fornecedor_nome": "string | null",
     "id": "string",
@@ -18443,6 +18671,7 @@
     "trg_contas_pagar_registro_da_alcada",
     "trg_contas_pagar_transicao_status",
     "trg_devolucao_acompanha_pagamento",
+    "trg_pagamento_desfeito_refaz_encerramento",
     "trg_registrar_bloqueio_duplicidade_pagar",
     "trg_sync_valor_cp",
     "trg_validar_duplicidade_pagar",
@@ -24002,7 +24231,7 @@
     },
     "empresa_id": {
      "tipo": "uuid",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": "empresas"
@@ -24090,16 +24319,17 @@
      "pk": false,
      "default": "now()",
      "ref": null
+    },
+    "versao_registro": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "espelho_empresas escrita admin",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "espelho_empresas leitura autenticada",
      "comando": "select",
@@ -24108,6 +24338,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "espelho_empresas_do_grupo",
+     "colunas": "source, source_id, papel",
+     "unico": true
+    },
     {
      "nome": "idx_espelho_empresas_cnpj",
      "colunas": "cnpj_cpf",
@@ -24135,7 +24370,7 @@
     "created_at": "string",
     "dados_fonte": "NonNullable<Json>",
     "email": "string | null",
-    "empresa_id": "string",
+    "empresa_id": "string | null",
     "endereco": "string | null",
     "estado": "string | null",
     "id": "string",
@@ -24147,7 +24382,8 @@
     "synced_at": "string",
     "tags": "string[] | null",
     "telefone": "string | null",
-    "updated_at": "string"
+    "updated_at": "string",
+    "versao_registro": "number | null"
    },
    "drift": {
     "so_na_migration": [],
@@ -24779,6 +25015,11 @@
     {
      "nome": "evento_inbox_motivo_idx",
      "colunas": "motivo, tipo, recebido_em",
+     "unico": false
+    },
+    {
+     "nome": "evento_inbox_singu_empresa",
+     "colunas": "(ids ->> 'singu_empresa_id'",
      "unico": false
     },
     {
@@ -25737,6 +25978,108 @@
    "triggers": [
     "tr_alerta_regua_falha"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "exigencia_fornecedor_registro": {
+   "colunas": {
+    "alterado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "alterado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "categoria_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "categorias"
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ligado": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "exigencia_fornecedor_registro_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "exigencia_fornecedor_registro_alterado_por",
+     "colunas": "alterado_por",
+     "unico": false
+    },
+    {
+     "nome": "exigencia_fornecedor_registro_categoria",
+     "colunas": "categoria_id",
+     "unico": false
+    },
+    {
+     "nome": "exigencia_fornecedor_registro_chave",
+     "colunas": "tipo, categoria_id, id DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "alterado_por->auth",
+    "categoria_id->categorias"
+   ],
+   "criada_em": "20261229170100_fornecedor_cadastrado_para_pagar.sql",
+   "colunas_types": {
+    "alterado_em": "string",
+    "alterado_por": "string | null",
+    "categoria_id": "string | null",
+    "id": "number",
+    "ligado": "boolean",
+    "motivo": "string | null",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -27940,6 +28283,13 @@
      "default": null,
      "ref": null
     },
+    "singu_chave_pix_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "status": {
      "tipo": "text",
      "nn": true,
@@ -28019,6 +28369,7 @@
     "motivo_revogacao": "string | null",
     "revogada_em": "string | null",
     "revogada_por": "string | null",
+    "singu_chave_pix_id": "string | null",
     "status": "string",
     "tipo_chave": "string",
     "titular_documento": "string",
@@ -28032,7 +28383,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_chave_pix_do_singu"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -28499,6 +28852,13 @@
      "default": null,
      "ref": null
     },
+    "singu_empresa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "telefone": {
      "tipo": "text",
      "nn": false,
@@ -28579,6 +28939,11 @@
      "unico": true
     },
     {
+     "nome": "fornecedores_singu_empresa_key",
+     "colunas": "empresa_id, singu_empresa_id",
+     "unico": true
+    },
+    {
      "nome": "idx_fornecedores_ativo",
      "colunas": "ativo",
      "unico": false
@@ -28650,6 +29015,7 @@
     "ramo_atividade": "string | null",
     "razao_social": "string",
     "score": "number | null",
+    "singu_empresa_id": "string | null",
     "telefone": "string | null",
     "updated_at": "string | null",
     "user_id": "string | null"
@@ -28673,11 +29039,14 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [
     "audit_fornecedores",
     "set_updated_at_d05a1e8f4af4f67d1bb5",
+    "trg_fornecedor_do_singu_nao_se_edita",
+    "trg_fornecedor_recebe_chave_singu_i",
+    "trg_fornecedor_recebe_chave_singu_u",
     "update_fornecedores_updated_at"
    ],
    "sem_rls": false,
@@ -33297,6 +33666,13 @@
      "default": null,
      "ref": null
     },
+    "conta_pagar_desfeita_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contas_pagar"
+    },
     "conta_pagar_id": {
      "tipo": "uuid",
      "nn": false,
@@ -33380,6 +33756,13 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "estorno_de": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "movimentacoes"
     },
     "forma_pagamento_id": {
      "tipo": "uuid",
@@ -33594,15 +33977,27 @@
      "nome": "idx_movimentacoes_transferencia_id_fk",
      "colunas": "transferencia_id",
      "unico": false
+    },
+    {
+     "nome": "movimentacoes_conta_desfeita",
+     "colunas": "conta_pagar_desfeita_id",
+     "unico": false
+    },
+    {
+     "nome": "movimentacoes_estorno_unico",
+     "colunas": "estorno_de",
+     "unico": true
     }
    ],
    "fks": [
     "categoria_id->categorias",
     "centro_custo_id->centros_custo",
     "conta_bancaria_id->contas_bancarias",
+    "conta_pagar_desfeita_id->contas_pagar",
     "conta_pagar_id->contas_pagar",
     "conta_receber_id->contas_receber",
     "empresa_id->empresas",
+    "estorno_de->movimentacoes",
     "transferencia_id->transferencias"
    ],
    "criada_em": "20260317000749_a5a47522-0909-46d5-bc2e-1ee69a61a744.sql",
@@ -33610,6 +34005,7 @@
     "categoria_id": "string | null",
     "centro_custo_id": "string | null",
     "conta_bancaria_id": "string | null",
+    "conta_pagar_desfeita_id": "string | null",
     "conta_pagar_id": "string | null",
     "conta_receber_id": "string | null",
     "contabilizar_movimentacao_registro": "string | null",
@@ -33619,6 +34015,7 @@
     "deleted_at": "string | null",
     "descricao": "string | null",
     "empresa_id": "string",
+    "estorno_de": "string | null",
     "id": "string",
     "observacoes": "string | null",
     "origem": "string | null",
@@ -33665,6 +34062,7 @@
     "trg_auditoria_movimentacoes",
     "trg_contabilizar_movimentacao",
     "trg_movimentacao_de_pagamento",
+    "trg_movimentacao_desfeita_protegida",
     "trg_saldo_movimentacao",
     "update_movimentacoes_updated_at"
    ],
@@ -38171,10 +38569,167 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "_shared"
    ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "pagamentos_desfeitos": {
+   "colunas": {
+    "conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contas_pagar"
+    },
+    "decidido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "decidido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "estorno_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "movimentacoes"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_decisao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "movimentacao_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "movimentacoes"
+    },
+    "pedido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "pedido_por": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pagamentos_desfeitos_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "pagamentos_desfeitos_conta",
+     "colunas": "conta_pagar_id",
+     "unico": false
+    },
+    {
+     "nome": "pagamentos_desfeitos_empresa",
+     "colunas": "empresa_id, status, pedido_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "pagamentos_desfeitos_estorno",
+     "colunas": "estorno_id",
+     "unico": false
+    },
+    {
+     "nome": "pagamentos_desfeitos_um_por_pagamento",
+     "colunas": "movimentacao_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "conta_pagar_id->contas_pagar",
+    "empresa_id->empresas",
+    "estorno_id->movimentacoes",
+    "movimentacao_id->movimentacoes"
+   ],
+   "criada_em": "20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+   "colunas_types": {
+    "conta_pagar_id": "string",
+    "decidido_em": "string | null",
+    "decidido_por": "string | null",
+    "empresa_id": "string",
+    "estorno_id": "string | null",
+    "id": "string",
+    "motivo": "string",
+    "motivo_decisao": "string | null",
+    "movimentacao_id": "string",
+    "pedido_em": "string",
+    "pedido_por": "string",
+    "status": "string",
+    "valor": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -38563,6 +39118,141 @@
     "trg_pag_recorr_updated_at",
     "update_pagamentos_recorrentes_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "pagamentos_sem_cadastro": {
+   "colunas": {
+    "categoria_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contas_pagar"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "fornecedor_documento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "pago_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "sem_aprovacao": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_pago": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pagamentos_sem_cadastro_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "pagamentos_sem_cadastro_conta",
+     "colunas": "conta_pagar_id",
+     "unico": false
+    },
+    {
+     "nome": "pagamentos_sem_cadastro_empresa",
+     "colunas": "empresa_id, criado_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "pagamentos_sem_cadastro_pago_por",
+     "colunas": "pago_por",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "conta_pagar_id->contas_pagar",
+    "empresa_id->empresas",
+    "pago_por->auth"
+   ],
+   "criada_em": "20261229170100_fornecedor_cadastrado_para_pagar.sql",
+   "colunas_types": {
+    "categoria_id": "string | null",
+    "conta_pagar_id": "string",
+    "criado_em": "string",
+    "empresa_id": "string",
+    "fornecedor_documento": "string | null",
+    "fornecedor_nome": "string | null",
+    "id": "number",
+    "pago_por": "string | null",
+    "sem_aprovacao": "boolean",
+    "situacao": "string",
+    "valor_pago": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -41302,6 +41992,197 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "private.contas_dispensadas_depois": {
+   "colunas": {
+    "categoria_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "contas_pagar"
+    },
+    "trocada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "trocada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [
+    "conta_pagar_id->contas_pagar"
+   ],
+   "criada_em": "20261229170100_fornecedor_cadastrado_para_pagar.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "private.fornecedor_chaves": {
+   "colunas": {
+    "chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "fornecedor_chaves_fornecedor",
+     "colunas": "fornecedor_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "fornecedor_id->fornecedores"
+   ],
+   "criada_em": "20261229170100_fornecedor_cadastrado_para_pagar.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "private.singu_chaves_pix": {
+   "colunas": {
+    "atualizada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "bloqueada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cadastrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cadastrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave_pix": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_bloqueio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_chave_pix_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "singu_empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo_chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "titular_documento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "validada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "validada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "video_validacao_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "singu_chaves_pix_empresa",
+     "colunas": "singu_empresa_id",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "produto_cclasstrib_padrao": {
    "colunas": {
     "atualizado_em": {
@@ -41552,7 +42433,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 15,
+   "usada_no_front": 17,
    "usada_em_edges": [
     "_shared",
     "convidar-usuario",
@@ -58026,6 +58907,11 @@
    "usada_em": 1
   },
   {
+   "nome": "buscar_fornecedor_do_singu",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "cadastrar_chave_pix_fornecedor",
    "definida": true,
    "usada_em": 1
@@ -58086,7 +58972,17 @@
    "usada_em": 1
   },
   {
+   "nome": "decidir_desfazer_pagamento",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "definir_empresa_padrao",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "definir_exigencia_fornecedor",
    "definida": true,
    "usada_em": 1
   },
@@ -58386,7 +59282,17 @@
    "usada_em": 1
   },
   {
+   "nome": "pagamentos_da_conta",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "pagar_darf_retencoes",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "pedir_desfazer_pagamento",
    "definida": true,
    "usada_em": 1
   },
@@ -58402,6 +59308,11 @@
   },
   {
    "nome": "processar_regua_cobranca",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "quem_pediu_aprovacao",
    "definida": true,
    "usada_em": 1
   },
@@ -58552,6 +59463,11 @@
   },
   {
    "nome": "totais_contas_receber",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "usar_fornecedor_do_singu",
    "definida": true,
    "usada_em": 1
   },

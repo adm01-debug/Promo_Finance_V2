@@ -428,8 +428,10 @@
     "useCallback",
     "useContext",
     "useDefinirEmpresaPadrao",
+    "useDefinirExigenciaFornecedor",
     "useEffect",
     "useEmpresaScope",
+    "useExigenciaFornecedor",
     "useLocation",
     "useMemo",
     "useMotionValue",
@@ -452,7 +454,9 @@
     "useAtribuirPapelAlcada",
     "useAuth",
     "useDefinirEmpresaPadrao",
+    "useDefinirExigenciaFornecedor",
     "useEmpresaScope",
+    "useExigenciaFornecedor",
     "usePapeisAlcadaPagamento",
     "useRevogarPapelAlcada",
     "useSmartBack",
@@ -461,14 +465,18 @@
     "useUsuariosParaAlcada"
    ],
    "tabelas": [
+    "categorias",
     "empresas",
+    "exigencia_fornecedor_registro",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "pagamentos_sem_cadastro",
     "papeis_alcada_pagamento",
     "profiles",
     "user_empresas"
    ],
    "rpcs": [
+    "definir_exigencia_fornecedor",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -481,7 +489,7 @@
     "dialog",
     "diretora_financeira"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -2429,6 +2437,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAcao",
     "useAdicionarComentario",
     "useAprovarSolicitacao",
     "useAuth",
@@ -2441,6 +2450,7 @@
     "useConfiguracaoAprovacaoEditavel",
     "useContext",
     "useCriarFluxoNivel",
+    "useDecidirDesfazer",
     "useDefinirEmpresaPadrao",
     "useDevolveFoco",
     "useEffect",
@@ -2450,7 +2460,11 @@
     "useId",
     "useMotionValue",
     "useMutation",
+    "usePagamentosDaConta",
+    "usePedidosDesfazer",
+    "usePedirDesfazer",
     "useProfilesByIds",
+    "useQuemPediu",
     "useQuery",
     "useQueryClient",
     "useRef",
@@ -2476,12 +2490,17 @@
     "useConfiguracaoAprovacao",
     "useConfiguracaoAprovacaoEditavel",
     "useCriarFluxoNivel",
+    "useDecidirDesfazer",
     "useDefinirEmpresaPadrao",
     "useDevolveFoco",
     "useExcluirFluxoNivel",
     "useFluxosNiveis",
     "useHaptic",
+    "usePagamentosDaConta",
+    "usePedidosDesfazer",
+    "usePedirDesfazer",
     "useProfilesByIds",
+    "useQuemPediu",
     "useRejeitarSolicitacao",
     "useSolicitacoesAprovacao",
     "useSolicitacoesPendentes",
@@ -2493,11 +2512,13 @@
    ],
    "tabelas": [
     "aprovacao_comentarios",
+    "compras_encerradas",
     "configuracoes_aprovacao",
     "empresas",
     "fluxos_aprovacao_niveis",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "pagamentos_desfeitos",
     "password_reset_requests",
     "profiles",
     "solicitacoes_aprovacao",
@@ -2505,6 +2526,10 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
+    "decidir_desfazer_pagamento",
+    "pagamentos_da_conta",
+    "pedir_desfazer_pagamento",
+    "quem_pediu_aprovacao",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -2515,7 +2540,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -5454,6 +5479,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAcao",
     "useAsaas",
     "useAsaasAuditTrail",
     "useAsaasFila",
@@ -5465,6 +5491,7 @@
     "useBankAccounts",
     "useBaseSoundFeedback",
     "useBulkActions",
+    "useBuscaFornecedor",
     "useCallback",
     "useCategoria",
     "useCategorias",
@@ -5492,6 +5519,7 @@
     "useCustomFieldValues",
     "useDashboardKPIs",
     "useDebounce",
+    "useDecidirDesfazer",
     "useDefinirEmpresaPadrao",
     "useDeleteCategoria",
     "useDeleteContaPagar",
@@ -5518,6 +5546,10 @@
     "useMutation",
     "useNavigate",
     "useNumericInput",
+    "usePagamentosDaConta",
+    "useParcelaEmEspera",
+    "usePedidosDesfazer",
+    "usePedirDesfazer",
     "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useProcessarNFMutation",
@@ -5552,6 +5584,7 @@
     "useUpdateCategoria",
     "useUpdateContaPagar",
     "useUrlPage",
+    "useUsarFornecedorDoSingu",
     "useUserEmpresas",
     "useVirtualRows",
     "useVirtualizer",
@@ -5568,6 +5601,7 @@
     "useBankAccountTotals",
     "useBankAccounts",
     "useBulkActions",
+    "useBuscaFornecedor",
     "useCategoria",
     "useCategorias",
     "useCategorizacaoIA",
@@ -5593,6 +5627,7 @@
     "useCustomFieldValues",
     "useDashboardKPIs",
     "useDebounce",
+    "useDecidirDesfazer",
     "useDefinirEmpresaPadrao",
     "useDeleteCategoria",
     "useDeleteContaPagar",
@@ -5608,6 +5643,10 @@
     "useHighlightFromUrl",
     "useListaNotasFiscaisOCR",
     "useNumericInput",
+    "usePagamentosDaConta",
+    "useParcelaEmEspera",
+    "usePedidosDesfazer",
+    "usePedirDesfazer",
     "usePrefersReducedMotion",
     "usePrefetchCriticalData",
     "useProcessarNFMutation",
@@ -5633,6 +5672,7 @@
     "useUpdateCategoria",
     "useUpdateContaPagar",
     "useUrlPage",
+    "useUsarFornecedorDoSingu",
     "useUserEmpresas",
     "useVirtualRows",
     "useWindowSize"
@@ -5665,6 +5705,8 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "notas_fiscais_ocr",
+    "pagamento_solicitado_parcelas",
+    "pagamentos_desfeitos",
     "profiles",
     "regimes_simulados",
     "regras_roteamento_financeiro",
@@ -5677,10 +5719,15 @@
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
+    "buscar_fornecedor_do_singu",
+    "decidir_desfazer_pagamento",
     "log_audit",
+    "pagamentos_da_conta",
+    "pedir_desfazer_pagamento",
     "registrar_auditoria_config",
     "registrar_pagamento_titulo",
-    "situacao_aprovacao_conta"
+    "situacao_aprovacao_conta",
+    "usar_fornecedor_do_singu"
    ],
    "edges": [
     "asaas-proxy",
@@ -5697,10 +5744,11 @@
     "button",
     "combobox",
     "dialog",
+    "fornecedor",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 188
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,

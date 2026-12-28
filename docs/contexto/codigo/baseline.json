@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc159b97dece565c80a6c837104f20ad26dc9346",
+  "commit": "6ff21dc2faa73bbc363229ceb9b0fbcc98138cea",
   "branch": "main",
-  "data_commit": "2026-12-28T16:28:11-03:00",
+  "data_commit": "2026-12-28T19:56:28Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "6ff21dc",
+    "data": "2026-12-28",
+    "assunto": "feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)"
+   },
    {
     "sha": "fc159b9",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "ebcd433",
     "data": "2026-12-27",
     "assunto": "fix: assistente pergunta em qual empresa criar a conta (#1434)"
-   },
-   {
-    "sha": "fec684b",
-    "data": "2026-12-27",
-    "assunto": "fix: quem vendeu o pedido não decide o próprio crédito (#1435)"
    }
   ],
-  "arquivos_mudados_7d": 1280,
+  "arquivos_mudados_7d": 1309,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 184
+    "mudancas": 186
    },
    {
     "pasta": "src/pages/tributario",
@@ -184,16 +184,16 @@
     "mudancas": 84
    },
    {
+    "pasta": "src/components/contas-pagar",
+    "mudancas": 65
+   },
+   {
     "pasta": "src/components/layout",
     "mudancas": 65
    },
    {
     "pasta": "src/components/dashboard",
     "mudancas": 63
-   },
-   {
-    "pasta": "src/components/nfe",
-    "mudancas": 59
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -322,24 +322,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5553,
-  "arquivos_codigo": 3619,
-  "linhas_codigo": 606054,
+  "arquivos_total": 5581,
+  "arquivos_codigo": 3637,
+  "linhas_codigo": 608116,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 146,
-  "componentes": 1113,
-  "hooks": 360,
+  "componentes": 1120,
+  "hooks": 365,
   "edge_functions": 126,
-  "tabelas": 376,
-  "migrations": 1290,
+  "tabelas": 383,
+  "migrations": 1294,
   "cron_jobs": 42,
-  "testes": 1111,
+  "testes": 1121,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 275
+  "docs_md": 276
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -715,8 +715,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1302,
-   "linhas": 212271
+   "arquivos": 1314,
+   "linhas": 213650
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +727,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 505,
-   "linhas": 71400
+   "arquivos": 510,
+   "linhas": 71797
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -736,11 +736,11 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22625
+   "linhas": 22878
   },
   "src/lib": {
-   "arquivos": 639,
-   "linhas": 87528
+   "arquivos": 640,
+   "linhas": 87554
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -748,7 +748,7 @@
   },
   "src/pages": {
    "arquivos": 336,
-   "linhas": 55135
+   "linhas": 55142
   },
   "src/routes": {
    "arquivos": 20,
@@ -786,7 +786,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22489
+   "linhas": 22742
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

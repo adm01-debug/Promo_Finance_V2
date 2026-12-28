@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1113,
+ "total": 1120,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -726,6 +726,23 @@
    "linhas": 64,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/ExigenciaFornecedorCard.tsx",
+   "exports": [
+    "ExigenciaFornecedorCard"
+   ],
+   "export_default": null,
+   "linhas": 153,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useDefinirExigenciaFornecedor",
+    "useExigenciaFornecedor"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1991,7 +2008,7 @@
     "AprovacoesPendentes"
    ],
    "export_default": null,
-   "linhas": 420,
+   "linhas": 422,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useAdicionarComentario",
@@ -1999,6 +2016,7 @@
     "useCelebrations",
     "useComentariosAprovacao",
     "useProfilesByIds",
+    "useQuemPediu",
     "useRejeitarSolicitacao",
     "useSolicitacoesPendentes",
     "useUserEmpresas"
@@ -2032,6 +2050,22 @@
    "dominio": "components/aprovacoes",
    "hooks_locais": [],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/aprovacoes/ComprasEncerradasCard.tsx",
+   "exports": [
+    "ComprasEncerradasCard"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [],
+   "tabelas": [
+    "compras_encerradas"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -2089,6 +2123,24 @@
    "tabelas": [
     "password_reset_requests"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
+   "exports": [
+    "PedidosDesfazerPagamento"
+   ],
+   "export_default": null,
+   "linhas": 129,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [
+    "useAuth",
+    "useDecidirDesfazer",
+    "usePedidosDesfazer"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -6352,7 +6404,6 @@
     "useContasBancarias",
     "useCreateContaPagar",
     "useEmpresas",
-    "useFornecedores",
     "useFunilFormulario",
     "useProcessarNFMutation",
     "useRascunhoFormulario",
@@ -6388,7 +6439,7 @@
     "ContaPagarFormFormulario"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 256,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [],
@@ -6444,7 +6495,7 @@
     "ContasPagarTableRow"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 388,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [
@@ -6452,6 +6503,24 @@
    ],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
+   "exports": [
+    "EscolherFornecedorDialog",
+    "FornecedorEscolhido"
+   ],
+   "export_default": null,
+   "linhas": 189,
+   "dominio": "components/contas-pagar",
+   "hooks_locais": [
+    "useBuscaFornecedor",
+    "useUsarFornecedorDoSingu"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -6463,6 +6532,23 @@
    "linhas": 345,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contas-pagar/PagamentosDaContaDialog.tsx",
+   "exports": [
+    "PagamentosDaContaDialog"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "dominio": "components/contas-pagar",
+   "hooks_locais": [
+    "usePagamentosDaConta",
+    "usePedirDesfazer"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6485,12 +6571,40 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contas-pagar/registrar-pagamento/AvisoFornecedorCadastro.tsx",
+   "exports": [
+    "AvisoFornecedorCadastro"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "dominio": "components/contas-pagar",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contas-pagar/registrar-pagamento/AvisoParcelaEmEspera.tsx",
+   "exports": [
+    "AvisoParcelaEmEspera"
+   ],
+   "export_default": null,
+   "linhas": 14,
+   "dominio": "components/contas-pagar",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
    "exports": [
     "PagamentoApprovalAlert"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 103,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [],
@@ -6518,12 +6632,13 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 525,
+   "linhas": 589,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",
     "useContasBancarias",
     "useCriarSolicitacaoAprovacao",
+    "useParcelaEmEspera",
     "useSituacaoAprovacaoConta"
    ],
    "tabelas": [
@@ -12918,7 +13033,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -12934,7 +13049,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -12972,7 +13087,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 516,
+   "usado_por": 517,
    "orfao": false
   },
   {
@@ -13021,7 +13136,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 619,
+   "usado_por": 625,
    "orfao": false
   },
   {
@@ -13062,7 +13177,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 546,
+   "usado_por": 549,
    "orfao": false
   },
   {
@@ -13262,7 +13377,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -13461,7 +13576,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 264,
+   "usado_por": 266,
    "orfao": false
   },
   {
@@ -13807,7 +13922,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -13964,7 +14079,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "orfao": false
   },
   {
@@ -14034,7 +14149,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -14431,7 +14546,7 @@
     "AlcadaPagamentoAdmin"
    ],
    "export_default": "AlcadaPagamentoAdmin",
-   "linhas": 226,
+   "linhas": 228,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAtribuirPapelAlcada",
@@ -14791,7 +14906,7 @@
     "Aprovacoes"
    ],
    "export_default": "Aprovacoes",
-   "linhas": 83,
+   "linhas": 88,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

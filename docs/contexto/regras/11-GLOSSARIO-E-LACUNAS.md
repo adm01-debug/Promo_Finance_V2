@@ -1,22 +1,26 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fc159b97de` · branch `main` · 2026-12-28 19:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ff21dc2fa` · branch `main` · 2026-12-28 20:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
-| `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_contas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `_envios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `_f` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_k` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_m` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `_oc` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `_pares` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `_r` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_rep` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `_s` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_t` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `_v` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -94,13 +98,14 @@
 | `cnpja_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `cnpja_rate_limit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `competencias_arquivadas` | Meses de folha e faturamento retirados da tela: linha inteira, quem e quando. So inclui, nunca apaga. | 9 colunas | migration |
+| `compras_encerradas` | Compra encerrada pelo Supply com menos peças: o que se paga, a diferença e o que já saiu a mais. Só o servidor grava. | 14 colunas | migration |
 | `conciliacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conciliacoes_parciais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `configuracoes_aprovacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `configuracoes_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conformidade_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `contas_bancarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 44 colunas | migration |
+| `contas_pagar` | _(sem COMMENT ON TABLE — significado não documentado)_ | 45 colunas | migration |
 | `contas_receber` | _(sem COMMENT ON TABLE — significado não documentado)_ | 49 colunas | migration |
 | `contratos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -133,7 +138,7 @@
 | `espelho_cargos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `espelho_colaboradores` | Espelho de Departamento_Pessoal_V3.colaboradores. Nao editar aqui. | 19 colunas | migration |
 | `espelho_contatos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `espelho_empresas` | Espelho de Singu_V2.companies. Fonte da verdade do cadastro (ADR-0004). Nao editar aqui. | 19 colunas | migration |
+| `espelho_empresas` | Espelho de Singu_V2.companies. Fonte da verdade do cadastro (ADR-0004). Nao editar aqui. | 20 colunas | migration |
 | `espelho_produtos` | Espelho de Promo_Gifts_V4.products, incluindo personalizacao. Nao editar aqui. | 22 colunas | migration |
 | `estrategias_elisao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `estrategias_elisao_catalogo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -145,6 +150,7 @@
 | `evidencias_pacotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `execucoes_cobranca` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `execucoes_regua_cobranca` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `exigencia_fornecedor_registro` | Categorias dispensadas de fornecedor cadastrado, a que paga sem aprovação e a chave do bloqueio, com quem mudou e quando. | 7 colunas | migration |
 | `expert_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `expert_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `extrato_bancario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
@@ -156,10 +162,10 @@
 | `fluxos_aprovacao_niveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `folha_pagamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `formas_pagamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `fornecedor_chaves_pix` | Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada  | 15 colunas | migration |
+| `fornecedor_chaves_pix` | Chave PIX do fornecedor. O PIX só sai para a chave validada (videochamada  | 16 colunas | migration |
 | `fornecedor_credito_usos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `fornecedor_creditos` | Saldo a favor da Promo com o fornecedor (devolução aceita). Abatido nas próximas parcelas  | 11 colunas | migration |
-| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `frontend_error_alert_state` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `frontend_error_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `frontend_error_logs_2026_01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -201,7 +207,7 @@
 | `logs_conciliacao_retroativa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `metas_financeiras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `mfa_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `movimentacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `movimentacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `n8n_dispatch_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `n8n_workflow_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `ncms` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -224,8 +230,10 @@
 | `overlay_rejeicoes_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `pagamento_nao_realizado_motivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `pagamento_solicitado_parcelas` | RB-009: cada parcela de um pagamento.solicitado do Supply e a conta a pagar criada para ela.  | 23 colunas | migration |
+| `pagamentos_desfeitos` | Pedido de desfazer um pagamento manual, com quem pediu e quem decidiu. Só as funções gravam. | 13 colunas | migration |
 | `pagamentos_nao_realizados` | RB-011: pagamento que falhou ou foi barrado, com motivo padronizado. Uma ocorrência aberta (resolvido_em nulo) por conta. | 10 colunas | migration |
 | `pagamentos_recorrentes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
+| `pagamentos_sem_cadastro` | Pagamentos de conta sem fornecedor cadastrado: os avisados e os dispensados pela categoria. | 11 colunas | migration |
 | `papeis_alcada_pagamento` | Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até  | 7 colunas | migration |
 | `parcelas_acordo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `partidas_contabeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -242,6 +250,9 @@
 | `portal_cliente_acessos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `portal_cliente_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `prejuizos_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `private.contas_dispensadas_depois` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `private.fornecedor_chaves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `private.singu_chaves_pix` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `produto_cclasstrib_padrao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `projecoes_reforma` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
@@ -296,18 +307,7 @@
 | `sso_login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `sso_providers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
 | `sso_role_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `sso_sandbox_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `sso_user_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `sync_fontes` | Controle de sincronizacao das fontes externas. ultimo_erro preenchido = alarme. | 11 colunas | migration |
-| `tarefa_anexos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `tarefa_carteira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `tarefa_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `tarefa_colunas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `tarefa_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| … +424 linhas — lista completa em `context.json` | | | |
+| … +436 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -575,7 +575,9 @@
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 320/343 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- `pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- 327/354 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

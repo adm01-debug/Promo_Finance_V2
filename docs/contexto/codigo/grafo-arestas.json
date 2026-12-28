@@ -324,6 +324,14 @@
    "src/components/ui/progress.tsx",
    "src/hooks/useAnomaliaDetectionRun.ts"
   ],
+  "src/components/admin/ExigenciaFornecedorCard.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/useExigenciaFornecedor.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/admin/FiscalHealthBadge.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/skeleton.tsx",
@@ -1159,6 +1167,7 @@
    "src/components/wrappers/CelebrationActions.tsx",
    "src/hooks/useAprovacoes.ts",
    "src/hooks/useProfilesByIds.ts",
+   "src/hooks/useQuemPediu.ts",
    "src/hooks/useUserEmpresas.ts",
    "src/lib/formatters.ts",
    "src/lib/task-funnel.ts"
@@ -1177,6 +1186,12 @@
    "src/components/ui/table.tsx",
    "src/lib/seguranca/tokens-conta-api.ts",
    "src/lib/seguranca/tokens-conta.ts"
+  ],
+  "src/components/aprovacoes/ComprasEncerradasCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -1213,6 +1228,15 @@
    "src/lib/logger.ts",
    "src/lib/seguranca/tokens-conta-api.ts",
    "src/lib/seguranca/tokens-conta.ts"
+  ],
+  "src/components/aprovacoes/PedidosDesfazerPagamento.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useDesfazerPagamento.ts",
+   "src/lib/formatters.ts"
   ],
   "src/components/aprovacoes/WorkflowVisualizer.tsx": [
    "src/lib/utils.ts"
@@ -3869,11 +3893,15 @@
    "src/hooks/useCategorizacaoIA.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/contas-pagar/ContaPagarForm.helpers.ts": [
+   "src/lib/brazilian-validators.ts"
+  ],
   "src/components/contas-pagar/ContaPagarForm.tsx": [
    "src/components/contas-pagar/ContaPagarForm.helpers.ts",
    "src/components/contas-pagar/ContaPagarForm.types.ts",
    "src/components/contas-pagar/ContaPagarFormFields.tsx",
    "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
+   "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
    "src/components/contas-pagar/LeitorCodigoBarras.tsx",
    "src/components/custom-fields/CustomFieldsPanel.tsx",
    "src/components/navigation/unsaved-guard-context.ts",
@@ -3917,15 +3945,14 @@
   "src/components/contas-pagar/ContaPagarFormFormulario.tsx": [
    "src/components/contas-pagar/ContaPagarForm.types.ts",
    "src/components/contas-pagar/ContaPagarFormFields.tsx",
+   "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
    "src/components/custom-fields/CamposPersonalizados.tsx",
    "src/components/financeiro/AnexoList.tsx",
    "src/components/ui/action-button.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/input.tsx",
-   "src/components/ui/select.tsx",
    "src/hooks/useCategorias.ts",
-   "src/hooks/useFinancialData.ts",
    "src/lib/utils.ts"
   ],
   "src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx": [
@@ -3954,6 +3981,7 @@
    "src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx",
    "src/components/contas-pagar/ContasPagarTableRow.helpers.ts",
    "src/components/contas-pagar/ContasPagarTableRow.types.ts",
+   "src/components/contas-pagar/PagamentosDaContaDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
@@ -3964,6 +3992,14 @@
    "src/lib/utils.ts",
    "src/types/financial.ts",
    "src/types/tipo-cobranca-rotulo.ts"
+  ],
+  "src/components/contas-pagar/EscolherFornecedorDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useFornecedorDaConta.ts",
+   "src/lib/singuWeb.ts"
   ],
   "src/components/contas-pagar/LeitorCodigoBarras.tsx": [
    "src/components/ui/alert.tsx",
@@ -3978,6 +4014,14 @@
    "src/lib/formatters.ts",
    "src/lib/logger.ts"
   ],
+  "src/components/contas-pagar/PagamentosDaContaDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useDesfazerPagamento.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/contas-pagar/PagarViaPixDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/confirmation-dialog.tsx",
@@ -3991,8 +4035,11 @@
    "src/lib/formatters.ts"
   ],
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": [
+   "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
    "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
    "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
+   "src/components/contas-pagar/registrar-pagamento/AvisoFornecedorCadastro.tsx",
+   "src/components/contas-pagar/registrar-pagamento/AvisoParcelaEmEspera.tsx",
    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
    "src/components/contas-pagar/registrar-pagamento/PagamentoSummary.tsx",
    "src/components/ui/button.tsx",
@@ -4005,12 +4052,14 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useAprovacoes.ts",
    "src/hooks/useFinancialData.ts",
+   "src/hooks/useParcelaEmEspera.ts",
    "src/hooks/useSituacaoAprovacaoConta.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/alcadaPagamento.ts",
    "src/lib/formatters.ts",
    "src/lib/haptic-feedback.ts",
    "src/lib/logger.ts",
+   "src/lib/optimistic-lock.ts",
    "src/lib/sound-feedback.ts",
    "src/lib/supabase-dynamic.ts",
    "src/lib/toast-confetti.tsx",
@@ -4026,8 +4075,17 @@
    "src/components/ui/input.tsx",
    "src/lib/formatters.ts"
   ],
+  "src/components/contas-pagar/registrar-pagamento/AvisoFornecedorCadastro.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useSituacaoAprovacaoConta.ts"
+  ],
+  "src/components/contas-pagar/registrar-pagamento/AvisoParcelaEmEspera.tsx": [
+   "src/components/ui/alert.tsx"
+  ],
   "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx": [
    "src/components/ui/alert.tsx",
+   "src/hooks/useSituacaoAprovacaoConta.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/contas-pagar/registrar-pagamento/PagamentoSummary.tsx": [
@@ -8683,6 +8741,9 @@
    "src/lib/financeiro/valor-recebido-efetivo.ts",
    "src/lib/formatters.ts"
   ],
+  "src/hooks/useDesfazerPagamento.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useDeviceDetection.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
@@ -8729,6 +8790,9 @@
    "src/contexts/jobs-core.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/open-external.ts"
+  ],
+  "src/hooks/useExigenciaFornecedor.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useExpertActions.ts": [
    "src/contexts/useEmpresaScope.ts",
@@ -8802,6 +8866,12 @@
    "src/hooks/useFluxoCaixa.ts",
    "src/hooks/useUrlTab.ts",
    "src/lib/cashflow-scenarios.ts"
+  ],
+  "src/hooks/useFornecedorDaConta.ts": [
+   "src/hooks/useDebounce.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/query-keys.ts",
+   "src/lib/singuWeb.ts"
   ],
   "src/hooks/useFrontendErrorLogs.ts": [
    "src/integrations/supabase/client.ts"
@@ -9066,6 +9136,9 @@
   "src/hooks/usePapeisAlcadaPagamento.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useParcelaEmEspera.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/usePasskeys.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
@@ -9165,6 +9238,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/supabase-dynamic.ts"
+  ],
+  "src/hooks/useQuemPediu.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useRascunhoFormulario.ts": [
    "src/hooks/useAuth.tsx",
@@ -10590,9 +10666,11 @@
   "src/pages/Aprovacoes.tsx": [
    "src/components/aprovacoes/AprovacoesPendentes.tsx",
    "src/components/aprovacoes/AuditoriaResetSenha.tsx",
+   "src/components/aprovacoes/ComprasEncerradasCard.tsx",
    "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
    "src/components/aprovacoes/HistoricoAprovacoes.tsx",
    "src/components/aprovacoes/PasswordResetApprovals.tsx",
+   "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
    "src/components/ui/query-boundary.tsx",
    "src/hooks/useAprovacoes.ts",
    "src/hooks/useAuth.tsx"
@@ -11740,6 +11818,7 @@
   ],
   "src/pages/admin/AlcadaPagamentoAdmin.tsx": [
    "src/components/admin/AvisoFaixaSemAprovador.tsx",
+   "src/components/admin/ExigenciaFornecedorCard.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

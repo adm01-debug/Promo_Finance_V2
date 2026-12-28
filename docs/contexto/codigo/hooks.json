@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 360,
+ "total": 365,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1309,10 +1309,11 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_arquivos": [
     "src/components/clientes/ClienteForm.tsx",
     "src/components/contas-pagar/ContaPagarForm.tsx",
+    "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "src/components/contas-receber/ContaReceberForm.tsx",
     "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
@@ -2299,7 +2300,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 179,
+   "usado_por": 180,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/AvisoAlertasSemSair.tsx",
@@ -2313,6 +2314,7 @@
     "src/components/analytics/BenchmarkingSetorial.tsx",
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "src/components/aprovacoes/PasswordResetApprovals.tsx",
+    "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
     "src/components/asaas/AsaasAuditoriaPanel.tsx",
     "src/components/asaas/WebhooksLogPanel.tsx",
     "src/components/auth/EmpresaSelectionGate.tsx",
@@ -2329,8 +2331,7 @@
     "src/components/command-palette/CommandPalette.tsx",
     "src/components/command-palette/commandPaletteNavigation.ts",
     "src/components/compliance/EvidenciasTab.tsx",
-    "src/components/conciliacao/ExtratoPreviewStep.tsx",
-    "src/components/conciliacao/PendenciasConciliacaoCard.tsx"
+    "src/components/conciliacao/ExtratoPreviewStep.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -4157,11 +4158,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/devolucoes/DevolucoesSinalPanel.tsx",
     "src/components/security/EventosSegurancaTab.tsx",
     "src/components/ui/search-input.tsx",
+    "src/hooks/useFornecedorDaConta.ts",
     "src/hooks/useOptimizedQueries.ts",
     "src/hooks/useSiglaEmpresa.ts"
    ],
@@ -4219,6 +4221,40 @@
     "src/components/demonstrativos/FonteDadosToggle.tsx",
     "src/hooks/usePreValidacaoSped.ts",
     "src/pages/Demonstrativos.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useDesfazerPagamento.ts",
+   "hooks_exportados": [
+    "useDecidirDesfazer",
+    "usePagamentosDaConta",
+    "usePedidosDesfazer",
+    "usePedirDesfazer"
+   ],
+   "linhas": 121,
+   "dominio": "hooks",
+   "tabelas": [
+    "pagamentos_desfeitos",
+    "profiles"
+   ],
+   "rpcs": [
+    "decidir_desfazer_pagamento",
+    "pagamentos_da_conta",
+    "pedir_desfazer_pagamento"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAcao",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
+    "src/components/contas-pagar/PagamentosDaContaDialog.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -4567,6 +4603,36 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useExigenciaFornecedor.ts",
+   "hooks_exportados": [
+    "useDefinirExigenciaFornecedor",
+    "useExigenciaFornecedor"
+   ],
+   "linhas": 132,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias",
+    "exigencia_fornecedor_registro",
+    "pagamentos_sem_cadastro",
+    "profiles"
+   ],
+   "rpcs": [
+    "definir_exigencia_fornecedor"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/ExigenciaFornecedorCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useExpertActions.ts",
    "hooks_exportados": [
     "useExpertActions"
@@ -4809,7 +4875,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 54,
+   "usado_por": 53,
    "usado_por_arquivos": [
     "src/components/admin/sso/ScimTokensTab.tsx",
     "src/components/clientes/ClienteDetailDialog.tsx",
@@ -4826,7 +4892,6 @@
     "src/components/contas-bancarias/NovaContaDialog.tsx",
     "src/components/contas-bancarias/TransferenciaDialog.tsx",
     "src/components/contas-pagar/ContaPagarForm.tsx",
-    "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
     "src/components/contas-receber/ContaReceberForm.tsx",
@@ -4840,7 +4905,8 @@
     "src/components/pix-hub/PixTemplates.tsx",
     "src/components/relatorios/RelatoriosAgendados.tsx",
     "src/components/tesouraria/ConsolidacaoMultiCNPJ.tsx",
-    "src/components/tesouraria/FluxoInterEmpresas.tsx"
+    "src/components/tesouraria/FluxoInterEmpresas.tsx",
+    "src/components/tesouraria/MatrizCNPJBanco.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -4930,6 +4996,35 @@
     "src/pages/FluxoCaixa.tsx"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useFornecedorDaConta.ts",
+   "hooks_exportados": [
+    "useBuscaFornecedor",
+    "useUsarFornecedorDoSingu"
+   ],
+   "linhas": 80,
+   "dominio": "hooks",
+   "tabelas": [
+    "fornecedores"
+   ],
+   "rpcs": [
+    "buscar_fornecedor_do_singu",
+    "usar_fornecedor_do_singu"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useDebounce",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contas-pagar/EscolherFornecedorDialog.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useFrontendErrorLogs.ts",
@@ -6600,6 +6695,28 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useParcelaEmEspera.ts",
+   "hooks_exportados": [
+    "useParcelaEmEspera"
+   ],
+   "linhas": 40,
+   "dominio": "hooks",
+   "tabelas": [
+    "pagamento_solicitado_parcelas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/usePasskeys.ts",
    "hooks_exportados": [
     "usePasskeys"
@@ -7150,6 +7267,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/configuracoes/NotificacoesConfig.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useQuemPediu.ts",
+   "hooks_exportados": [
+    "useQuemPediu"
+   ],
+   "linhas": 17,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "quem_pediu_aprovacao"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/aprovacoes/AprovacoesPendentes.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -8254,7 +8393,7 @@
    "hooks_exportados": [
     "useSituacaoAprovacaoConta"
    ],
-   "linhas": 35,
+   "linhas": 42,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -8265,9 +8404,11 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx"
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "src/components/contas-pagar/registrar-pagamento/AvisoFornecedorCadastro.tsx",
+    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx"
    ],
    "coberto_por_testes": 0
   },

@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2542,
- "arestas": 10987,
+ "nos": 2555,
+ "arestas": 11040,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 621
+   "importado_por": 627
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 547
+   "importado_por": 550
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 517
+   "importado_por": 518
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 425
+   "importado_por": 429
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 392
+   "importado_por": 398
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,11 +30,11 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 268
+   "importado_por": 270
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 213
+   "importado_por": 212
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 184
+   "importado_por": 185
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 180
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 179
-  },
-  {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 178
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 103
+   "importado_por": 105
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 89
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -118,18 +118,18 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 60
+   "importado_por": 61
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 59
   },
   {
-   "arquivo": "src/hooks/useFinancialData.ts",
-   "importado_por": 54
+   "arquivo": "src/components/layout/PageHeader.tsx",
+   "importado_por": 53
   },
   {
-   "arquivo": "src/components/layout/PageHeader.tsx",
+   "arquivo": "src/hooks/useFinancialData.ts",
    "importado_por": 53
   },
   {
