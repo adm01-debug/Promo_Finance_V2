@@ -108,7 +108,6 @@ on:
           - simular-presumido
           - simular-real
           - simular-simples
-          - anomalia-registrar
           - sincronizar-elisao-tarefa
           - sincronizar-espelho-fontes
           - sso-callback
