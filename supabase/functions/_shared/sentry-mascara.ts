@@ -6,6 +6,10 @@
 //
 // Limite conhecido: a máscara reconhece formato. Nome de pessoa em texto livre não
 // tem formato; por isso mensagem de erro não deve carregar nome.
+//
+// A chave PIX aleatória tem o mesmo formato dos nossos identificadores. Por isso, em
+// texto livre, de todo UUID saem só os 8 primeiros caracteres: acham a linha no banco
+// e não servem de chave. Inteiro, só em campo de identificador (`request_id`).
 
 const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 
@@ -22,16 +26,20 @@ const PADROES: Array<[RegExp, string]> = [
   [/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g, '[ip]'],
   [/\b(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}\b/gi, '[ip]'],
   [/\b(?:[0-9a-f]{1,4}:){2,6}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,4}\b)?/gi, '[ip]'],
-  [/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[cpf]'],
-  [/\+?\b55[\s.-]?\(?[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, '[telefone]'],
-  [/(?:\+?55\s?)?\(?\b[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, '[telefone]'],
+  [/R\$\s?-?\d[\d.,]*/g, '[valor]'],
+  // Sem `\b`: o número colado em letra ou `_` (`cpf_52998224725`) também é dado.
+  [/(?<!\d)\d{2}[.\s]?\d{3}[.\s]?\d{3}[/\s]?\d{4}[-\s]?\d{2}(?!\d)/g, '[cnpj]'],
+  [/(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}(?!\d)/g, '[cpf]'],
+  [/(?<!\d)\+?55[\s.-]?\(?0?[1-9]\d\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)/g, '[telefone]'],
+  [/(?<!\d)\(?0?[1-9]\d\)?[\s.-]?9?[\s.-]?\d{4}[\s.-]?\d{4}(?!\d)/g, '[telefone]'],
+  [/(?<!\d)9?\d{4}-\d{4}(?!\d)/g, '[telefone]'],
   [/[?&#][\w.%-]{1,60}=[^\s"<>]*/g, ''],
 ];
 
-/** Troca e-mail, CPF, telefone, token e IP por marcadores. Identificador (UUID) fica. */
+/** Troca e-mail, CPF, CNPJ, telefone, valor, token, IP e chave PIX por marcadores. Do UUID fica o começo. */
 export function mascararTexto(texto: string): string {
   const ids: string[] = [];
-  let saida = texto.replace(UUID, (id) => `\uE000${ids.push(id) - 1}\uE000`);
+  let saida = texto.replace(UUID, (id) => `\uE000${ids.push(`[id ${id.slice(0, 8)}]`) - 1}\uE000`);
   for (const [padrao, marcador] of PADROES) saida = saida.replace(padrao, marcador);
   return saida.replace(/\uE000(\d+)\uE000/g, (_, i) => ids[Number(i)] ?? '');
 }
@@ -39,7 +47,11 @@ export function mascararTexto(texto: string): string {
 const CHAVES_SECRETAS = /token|senha|password|passwd|secret|authorization|cookie|api[-_]?key/i;
 // Campo que guarda dado de pessoa: o valor sai, qualquer que seja o formato.
 const CHAVES_DE_PESSOA =
-  /^(nome|name|full_?name|nome_?completo|razao_?social|e-?mail|cpf|rg|pis|telefone|phone|celular|whatsapp|endereco|address|salario|salary|pix|chave_?pix|conta|agencia|data_?nascimento|ip|ip_?address|client_?ip|x-forwarded-for|x-real-ip)$|_(nome|email|cpf|telefone|salario)$/i;
+  /^(nome|name|full_?name|nome_?completo|razao_?social|nome_?fantasia|e-?mail|cpf|cnpj|cpf_?cnpj|documento|rg|pis|telefone|phone|mobile_?phone|phone_?number|celular|whatsapp|endereco|address|logradouro|cep|salario|salary|pix|chave|chave_?pix|chave_?aleatoria|pix_?key|pix_?address_?key|titular|favorecido|beneficiario|conta|agencia|data_?nascimento|ip|ip_?address|client_?ip|x-forwarded-for|x-real-ip)$|_(nome|email|cpf|cnpj|documento|telefone|salario|chave|chave_pix|pix)$/i;
+// `clienteNome`, `fornecedorCpf`: o mesmo campo escrito sem `_`.
+const CHAVES_DE_PESSOA_JUNTAS = /[a-z](Nome|Email|Cpf|Cnpj|Documento|Telefone|Salario|Chave|Pix)$/;
+const CAMPO_DE_IDENTIFICADOR = /(^|_)id$|Id$/;
+const SO_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const PROFUNDIDADE_MAXIMA = 8;
 
@@ -52,9 +64,21 @@ export function mascararValor(valor: unknown, profundidade = 0): unknown {
   if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) };
   const saida: Record<string, unknown> = {};
   for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) {
-    saida[chave] = CHAVES_SECRETAS.test(chave) || CHAVES_DE_PESSOA.test(chave)
-      ? '[oculto]'
-      : mascararValor(item, profundidade + 1);
+    if (
+      CHAVES_SECRETAS.test(chave) ||
+      CHAVES_DE_PESSOA.test(chave) ||
+      CHAVES_DE_PESSOA_JUNTAS.test(chave)
+    ) {
+      saida[chave] = '[oculto]';
+    } else if (
+      typeof item === 'string' &&
+      CAMPO_DE_IDENTIFICADOR.test(chave) &&
+      SO_UUID.test(item)
+    ) {
+      saida[chave] = item;
+    } else {
+      saida[chave] = mascararValor(item, profundidade + 1);
+    }
   }
   return saida;
 }
@@ -72,7 +96,8 @@ export function limparEvento(evento: object): Record<string, unknown> {
   }
   if (saida.user !== undefined) {
     const id = (saida.user as { id?: unknown } | null)?.id;
-    saida.user = typeof id === 'string' ? { id: mascararTexto(id) } : undefined;
+    saida.user =
+      typeof id === 'string' ? { id: SO_UUID.test(id) ? id : mascararTexto(id) } : undefined;
   }
   delete saida.request;
   return saida;
