@@ -1,5 +1,5 @@
 -- ============================================================
--- pgTAP: espera após senha errada (migration 20261229130000)
+-- pgTAP: espera após senha errada (migration 20261229192000)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/tentativa_de_entrada.test.sql
 -- Postgres descartável com o esquema de produção, dentro de BEGIN/ROLLBACK.
 -- ============================================================
