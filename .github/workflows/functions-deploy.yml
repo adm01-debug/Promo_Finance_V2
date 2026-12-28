@@ -89,6 +89,7 @@ on:
           - observabilidade-banco
           - open-finance
           - overlay-rejeicoes-auditoria
+          - perfil-sincronizar
           - portal-cliente
           - prever-carga-tributaria
           - processar-fila-cobrancas
@@ -120,7 +121,6 @@ on:
           - sync-catalogo-cclasstrib
           - sync-catalogo-ncm-nbs
           - sync-fundamentacao-legal
-          - perfil-sincronizar
           - tarefas-api
           - tarefas-inbox
           - upload-anexo
