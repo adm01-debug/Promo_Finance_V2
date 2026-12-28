@@ -79,6 +79,8 @@ INSERT INTO _allow VALUES
   ('public.silenciar_alerta_erro_frontend(p_assinatura text, p_horas integer, p_motivo text)', 'authenticated', 'AlertasProativosErros; exige has_role admin e audita em audit_logs'),
   ('public.get_silenciamentos_expirando(p_horas integer)', 'authenticated', 'SilenciamentosExpirando (Gap #28); exige has_role admin, somente leitura, clamp de 720h'),
   ('public.empresa_membro_ativo(_empresa_id uuid)', 'authenticated', 'Predicado de RLS de public.clientes (Gap #29); só responde sobre o vínculo do PRÓPRIO auth.uid(), não vaza nada de terceiros'),
+  ('public.avisos_externos_situacao()', 'authenticated', 'AvisoAlertasSemSair; exige has_role admin no corpo'),
+  ('public.testar_aviso_externo()', 'authenticated', 'Testar agora em AvisoAlertasSemSair; exige has_role admin e um teste por minuto'),
   ('public.resolver_bloqueio_duplicidade(p_bloqueio_id uuid, p_acao text, p_observacao text)', 'authenticated', 'ResolverBloqueioPanel (Cofre de Integridade); exige admin/financeiro da empresa e empresa_acessivel no corpo');
 
 
@@ -88,6 +90,11 @@ INSERT INTO _allow VALUES
 INSERT INTO _allow VALUES
   ('public.resolve_sso_providers_for_domain(p_domain text)',       'anon',          'SsoLoginButtons pré-login; metadados não sensíveis'),
   ('public.resolve_sso_providers_for_domain(p_domain text)',       'authenticated', 'SsoLoginButtons pré-login; metadados não sensíveis');
+
+-- (e) Leitura "estou vivo" do vigia que mora fora do Finance. Sem parâmetro; devolve só horas
+--     (banco, último disparo do agendador, última ronda do vigia interno).
+INSERT INTO _allow VALUES
+  ('public.pulso()',                                              'anon',          'função health; só horas, nenhum dado do negócio');
 
 -- ----------------------------------------------------------------------------
 -- Estado real do banco
@@ -694,7 +701,9 @@ DECLARE
     -- Descoberta de provedor SSO pré-login: exposição a `anon` é intencional.
     -- Contrapartida obrigatória verificada em 20c: a projeção não pode devolver
     -- `allowed_domains` (enumeração da carteira de clientes — Gap #31b).
-    'resolve_sso_providers_for_domain'
+    'resolve_sso_providers_for_domain',
+    -- Leitura "estou vivo": sem parâmetro e sem dado de inquilino, só horas.
+    'pulso'
   ];
   v_txt text;
 
