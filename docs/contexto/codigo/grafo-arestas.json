@@ -1156,6 +1156,7 @@
   ],
   "src/components/aprovacoes/AprovacoesPendentes.tsx": [
    "src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
+   "src/components/aprovacoes/QuemAssina.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1187,6 +1188,15 @@
    "src/lib/seguranca/tokens-conta-api.ts",
    "src/lib/seguranca/tokens-conta.ts"
   ],
+  "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useAusenciaAlcada.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/aprovacoes/ComprasEncerradasCard.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1216,6 +1226,13 @@
    "src/hooks/useProfilesByIds.ts",
    "src/lib/formatters.ts"
   ],
+  "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useAusenciaAlcada.ts",
+   "src/lib/formatters.ts"
+  ],
   "src/components/aprovacoes/PasswordResetApprovals.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1236,6 +1253,10 @@
    "src/components/ui/input.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useDesfazerPagamento.ts",
+   "src/lib/formatters.ts"
+  ],
+  "src/components/aprovacoes/QuemAssina.tsx": [
+   "src/hooks/useSituacaoAprovacaoConta.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/aprovacoes/WorkflowVisualizer.tsx": [
@@ -4035,6 +4056,7 @@
    "src/lib/formatters.ts"
   ],
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": [
+   "src/components/aprovacoes/QuemAssina.tsx",
    "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
    "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
    "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
@@ -8351,6 +8373,13 @@
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts"
   ],
+  "src/hooks/useAusenciaAlcada.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
+   "src/lib/notify.ts",
+   "src/lib/supabase-write.ts"
+  ],
   "src/hooks/useAuth.tsx": [
    "src/integrations/supabase/types.ts"
   ],
@@ -10666,9 +10695,11 @@
   "src/pages/Aprovacoes.tsx": [
    "src/components/aprovacoes/AprovacoesPendentes.tsx",
    "src/components/aprovacoes/AuditoriaResetSenha.tsx",
+   "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
    "src/components/aprovacoes/ComprasEncerradasCard.tsx",
    "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
    "src/components/aprovacoes/HistoricoAprovacoes.tsx",
+   "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx",
    "src/components/aprovacoes/PasswordResetApprovals.tsx",
    "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
    "src/components/ui/query-boundary.tsx",

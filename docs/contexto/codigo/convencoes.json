@@ -6,12 +6,12 @@
    "src/pages (135)"
   ],
   "componentes": [
-   "src/components (888)",
+   "src/components (891)",
    "src/pages (225)",
    "src/contexts (2)"
   ],
   "hooks": [
-   "src/hooks (325)",
+   "src/hooks (326)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (752)",
+   "co-localizado (__tests__) (754)",
    "outro (169)",
    "co-localizado (*.test) (123)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1120)"
+  ".tsx (1123)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)",
-   "feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)",
-   "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)",
-   "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)",
-   "fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)"
+   "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)",
+   "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)",
+   "chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)",
+   "chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)",
+   "chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

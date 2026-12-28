@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ff21dc2faa73bbc363229ceb9b0fbcc98138cea",
+  "commit": "4c278672b58ac319a8173edb72e12afae7199d94",
   "branch": "main",
-  "data_commit": "2026-12-28T19:56:28Z",
+  "data_commit": "2026-12-28T21:34:20Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c27867",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)"
+   },
+   {
+    "sha": "31f2e0a",
+    "data": "2026-12-28",
+    "assunto": "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)"
+   },
+   {
+    "sha": "9d70af3",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)"
+   },
+   {
+    "sha": "ab0cf56",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)"
+   },
+   {
+    "sha": "23c4cf3",
+    "data": "2026-12-28",
+    "assunto": "chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)"
+   },
+   {
+    "sha": "8fd7822",
+    "data": "2026-12-28",
+    "assunto": "chore(deps): bump react-day-picker from 10.0.2 to 10.0.3 (#1471)"
+   },
+   {
+    "sha": "b8b753c",
+    "data": "2026-12-28",
+    "assunto": "feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)"
+   },
    {
     "sha": "6ff21dc",
     "data": "2026-12-28",
@@ -96,44 +131,9 @@
     "sha": "beea246",
     "data": "2026-12-27",
     "assunto": "fix: portal do cliente copia o link completo, não só o token (#1441)"
-   },
-   {
-    "sha": "89feeb8",
-    "data": "2026-12-27",
-    "assunto": "chore: remove 9 arquivos mortos já substituídos por versões em uso (#1442)"
-   },
-   {
-    "sha": "fca4d26",
-    "data": "2026-12-27",
-    "assunto": "fix: criador da empresa ganha vínculo em user_empresas (#1422)"
-   },
-   {
-    "sha": "5d123fc",
-    "data": "2026-12-27",
-    "assunto": "fix(cobranca): cobranças e PIX saem pela empresa escolhida (#1437)"
-   },
-   {
-    "sha": "4a10b20",
-    "data": "2026-12-27",
-    "assunto": "chore(auditoria): leva o relatório do front-end para a main (#1439)"
-   },
-   {
-    "sha": "235ba5a",
-    "data": "2026-12-27",
-    "assunto": "fix: mcp-query somente leitura não grava mais nem escapa do proxy admin (#1399)"
-   },
-   {
-    "sha": "84031d2",
-    "data": "2026-12-27",
-    "assunto": "fix: papel de admin desativado ou vencido não cria token SCIM (#1398)"
-   },
-   {
-    "sha": "ebcd433",
-    "data": "2026-12-27",
-    "assunto": "fix: assistente pergunta em qual empresa criar a conta (#1434)"
    }
   ],
-  "arquivos_mudados_7d": 1309,
+  "arquivos_mudados_7d": 1317,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 158
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 155
+    "mudancas": 154
    },
    {
     "pasta": "src/components/tributario",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 137
+    "mudancas": 135
    },
    {
     "pasta": "src/components/contas-receber",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contas-pagar",
-    "mudancas": 65
+    "mudancas": 68
    },
    {
     "pasta": "src/components/layout",
@@ -202,16 +202,24 @@
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -262,15 +270,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 6
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "mudancas": 6
    },
    {
@@ -288,20 +296,12 @@
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Cobrancas.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Configuracoes.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 381
+    "commits": 375
    },
    {
     "autor": "Copilot",
@@ -309,6 +309,10 @@
    },
    {
     "autor": "Copilot App",
+    "commits": 6
+   },
+   {
+    "autor": "dependabot[bot]",
     "commits": 6
    },
    {
@@ -322,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5581,
-  "arquivos_codigo": 3637,
-  "linhas_codigo": 608116,
+  "arquivos_total": 5590,
+  "arquivos_codigo": 3643,
+  "linhas_codigo": 608967,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 146,
-  "componentes": 1120,
-  "hooks": 365,
+  "componentes": 1123,
+  "hooks": 366,
   "edge_functions": 126,
-  "tabelas": 383,
-  "migrations": 1294,
+  "tabelas": 385,
+  "migrations": 1296,
   "cron_jobs": 42,
-  "testes": 1121,
+  "testes": 1124,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276
@@ -715,8 +719,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1314,
-   "linhas": 213650
+   "arquivos": 1319,
+   "linhas": 214249
   },
   "src/config": {
    "arquivos": 3,
@@ -727,8 +731,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 510,
-   "linhas": 71797
+   "arquivos": 511,
+   "linhas": 71974
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -736,11 +740,11 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22878
+   "linhas": 22945
   },
   "src/lib": {
    "arquivos": 640,
-   "linhas": 87554
+   "linhas": 87555
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -748,7 +752,7 @@
   },
   "src/pages": {
    "arquivos": 336,
-   "linhas": 55142
+   "linhas": 55149
   },
   "src/routes": {
    "arquivos": 20,
@@ -786,7 +790,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22742
+   "linhas": 22809
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

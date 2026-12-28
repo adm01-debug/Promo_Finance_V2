@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1294,
+ "migrations": 1296,
  "seeds": [],
  "avisos": [
   "245 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -352,6 +352,7 @@
   "calcular_potencial_elisao",
   "calcular_proxima_geracao",
   "can_access_saved_filter",
+  "cancelar_liberacao_dupla",
   "cancelar_nfe_estornar_xml_destacado",
   "capture_index_usage_snapshot",
   "capture_pg_stat_statements_baseline",
@@ -403,6 +404,7 @@
   "empresa_membro_ativo",
   "empresa_padrao_id",
   "empresas_unica_padrao",
+  "encerrar_ausencia_alcada",
   "enqueue_webhook_retry",
   "ensure_monthly_partitions",
   "ensure_single_default_filter",
@@ -536,12 +538,14 @@
   "is_user_locked",
   "lancamento_contabil_before_insert",
   "lancamento_contabil_before_update",
+  "liberados_pela_dupla",
   "listar_auditoria_reset_senha",
   "log_audit",
   "log_etapa_cobranca_change",
   "log_rpc_observability_call",
   "log_sso_onboarding_event",
   "maintain_monthly_partitions",
+  "marcar_ausencia_alcada",
   "marcar_contas_vencidas",
   "mark_conta_pagar_as_paid",
   "mark_conta_receber_as_received",
@@ -559,6 +563,7 @@
   "pagamentos_da_conta",
   "pagar_darf_retencoes",
   "pedir_desfazer_pagamento",
+  "pessoas_da_alcada",
   "pg_temp",
   "pix_template_sync_legacy",
   "pode_ver_dado_sensivel",
@@ -930,6 +935,13 @@
   {
    "nome": "trg_assinatura_grava_valor_visto",
    "quando": "before",
+   "evento": "insert",
+   "tabela": "aprovacao_assinaturas",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_dupla_avisa",
+   "quando": "after",
    "evento": "insert",
    "tabela": "aprovacao_assinaturas",
    "funcao": "private"
@@ -2818,6 +2830,13 @@
    "funcao": "handle_updated_at"
   },
   {
+   "nome": "trg_dupla_avisa",
+   "quando": "after",
+   "evento": "insert or update of status",
+   "tabela": "solicitacoes_aprovacao",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_solicitacao_registro_da_alcada",
    "quando": "before",
    "evento": "insert or update",
@@ -2900,6 +2919,13 @@
    "evento": "insert",
    "tabela": "tarefa_comentarios",
    "funcao": "tarefas_robos_disparar_comentario"
+  },
+  {
+   "nome": "trg_ferias_avisa_alcada",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "tarefa_ferias",
+   "funcao": "private"
   },
   {
    "nome": "tarefas_robo_antes_de_gravar",
@@ -8493,6 +8519,13 @@
      "default": "now()",
      "ref": null
     },
+    "como": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "fornecedor_assinado": {
      "tipo": "uuid",
      "nn": false,
@@ -8513,6 +8546,13 @@
      "pk": false,
      "default": null,
      "ref": "solicitacoes_aprovacao"
+    },
+    "titular_ausente": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "user_id": {
      "tipo": "uuid",
@@ -8569,9 +8609,11 @@
    "criada_em": "20261120235900_quorum_aprovacao_assinaturas.sql",
    "colunas_types": {
     "assinado_em": "string",
+    "como": "string | null",
     "fornecedor_assinado": "string | null",
     "id": "string",
     "solicitacao_id": "string",
+    "titular_ausente": "Json | null",
     "user_id": "string",
     "valor_assinado": "number | null"
    },
@@ -8583,7 +8625,8 @@
    "usada_em_edges": [],
    "triggers": [
     "trg_assinatura_devolucao_na_alcada",
-    "trg_assinatura_grava_valor_visto"
+    "trg_assinatura_grava_valor_visto",
+    "trg_dupla_avisa"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -11770,6 +11813,125 @@
    "usada_em_edges": [
     "processar-solicitacao-lgpd"
    ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "ausencias_alcada": {
+   "colunas": {
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "fim": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "inicio": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "marcada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "registrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "ausencias_alcada_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "ausencias_alcada_encerrada_por",
+     "colunas": "encerrada_por",
+     "unico": false
+    },
+    {
+     "nome": "ausencias_alcada_pessoa",
+     "colunas": "user_id, inicio, fim",
+     "unico": false
+    },
+    {
+     "nome": "ausencias_alcada_registrada_por",
+     "colunas": "registrada_por",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "encerrada_por->auth",
+    "registrada_por->auth",
+    "user_id->auth"
+   ],
+   "criada_em": "20261229180000_assinatura_dupla_na_ausencia.sql",
+   "colunas_types": {
+    "encerrada_em": "string | null",
+    "encerrada_por": "string | null",
+    "fim": "string",
+    "id": "string",
+    "inicio": "string",
+    "marcada_em": "string",
+    "motivo": "string | null",
+    "registrada_por": "string | null",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -39361,6 +39523,82 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "parametros_pagamento": {
+   "colunas": {
+    "chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "definido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "definido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "parametros_pagamento_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "parametros_pagamento_chave",
+     "colunas": "chave, id DESC",
+     "unico": false
+    },
+    {
+     "nome": "parametros_pagamento_definido_por",
+     "colunas": "definido_por",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "definido_por->auth"
+   ],
+   "criada_em": "20261229180000_assinatura_dupla_na_ausencia.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "parcelas_acordo": {
    "colunas": {
     "acordo_id": {
@@ -49782,6 +50020,7 @@
    "usada_no_front": 8,
    "usada_em_edges": [],
    "triggers": [
+    "trg_dupla_avisa",
     "trg_solicitacao_registro_da_alcada"
    ],
    "sem_rls": false,
@@ -52434,7 +52673,9 @@
    "criada_em": "20261228170000_kit_0230_barramento_e_tarefas.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_ferias_avisa_alcada"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -58922,6 +59163,11 @@
    "usada_em": 1
   },
   {
+   "nome": "cancelar_liberacao_dupla",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "cancelar_nfe_estornar_xml_destacado",
    "definida": true,
    "usada_em": 2
@@ -58998,6 +59244,11 @@
   },
   {
    "nome": "duplicate_saved_filter",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "encerrar_ausencia_alcada",
    "definida": true,
    "usada_em": 1
   },
@@ -59267,6 +59518,11 @@
    "usada_em": 1
   },
   {
+   "nome": "liberados_pela_dupla",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_audit",
    "definida": true,
    "usada_em": 10
@@ -59275,6 +59531,11 @@
    "nome": "log_sso_onboarding_event",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "marcar_ausencia_alcada",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "nfe_apply_manifestacao",
@@ -59293,6 +59554,11 @@
   },
   {
    "nome": "pedir_desfazer_pagamento",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "pessoas_da_alcada",
    "definida": true,
    "usada_em": 1
   },

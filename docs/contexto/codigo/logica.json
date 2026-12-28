@@ -841,7 +841,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 395,
+   "usado_por": 396,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -916,7 +916,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 22742,
+   "linhas": 22809,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -986,7 +986,7 @@
     "mensagemErroAprovacao"
    ],
    "export_default": null,
-   "linhas": 29,
+   "linhas": 30,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3559,7 +3559,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 421,
+   "usado_por": 425,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3625,7 +3625,7 @@
     "pages/clientes",
     "pages/tributario"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -4255,7 +4255,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/navigation",
     "hooks",
@@ -6869,7 +6869,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/contabilidade",
     "components/financeiro",

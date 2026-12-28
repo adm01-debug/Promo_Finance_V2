@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ff21dc2fa` · branch `main` · 2026-12-28 20:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c278672b5` · branch `main` · 2026-12-28 21:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -46,7 +46,7 @@
 | `anomalia_toast_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `anomalias_detectadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `api_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
-| `aprovacao_assinaturas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `aprovacao_assinaturas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `aprovacao_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `apuracoes_irpj_csll` | _(sem COMMENT ON TABLE — significado não documentado)_ | 52 colunas | migration |
 | `apuracoes_tributarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 40 colunas | migration |
@@ -63,6 +63,7 @@
 | `audit_logs_arquivo` | Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui. | 1 colunas | migration |
 | `auditoria_financeira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `auditoria_tributaria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `ausencias_alcada` | Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias). | 9 colunas | migration |
 | `auth_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `benchmarks_setoriais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `beneficios_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -235,6 +236,7 @@
 | `pagamentos_recorrentes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `pagamentos_sem_cadastro` | Pagamentos de conta sem fornecedor cadastrado: os avisados e os dispensados pela categoria. | 11 colunas | migration |
 | `papeis_alcada_pagamento` | Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até  | 7 colunas | migration |
+| `parametros_pagamento` | Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave. | 6 colunas | migration |
 | `parcelas_acordo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `partidas_contabeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -305,9 +307,7 @@
 | `sped_contabil_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `split_payment_transacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `sso_login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `sso_providers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
-| `sso_role_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| … +436 linhas — lista completa em `context.json` | | | |
+| … +438 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -577,7 +577,7 @@
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 327/354 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 327/356 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

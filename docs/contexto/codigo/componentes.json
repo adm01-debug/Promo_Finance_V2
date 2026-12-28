@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1120,
+ "total": 1123,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -2008,7 +2008,7 @@
     "AprovacoesPendentes"
    ],
    "export_default": null,
-   "linhas": 422,
+   "linhas": 425,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useAdicionarComentario",
@@ -2049,6 +2049,24 @@
    "linhas": 99,
    "dominio": "components/aprovacoes",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+   "exports": [
+    "AusenciasDaAlcadaCard"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [
+    "useAusenciasDaAlcada",
+    "useEncerrarAusencia",
+    "useMarcarAusencia"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2110,6 +2128,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx",
+   "exports": [
+    "LiberadosPelaDuplaCard"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [
+    "useCancelarLiberacao",
+    "useLiberadosPelaDupla"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/aprovacoes/PasswordResetApprovals.tsx",
    "exports": [
     "PasswordResetApprovals"
@@ -2143,6 +2178,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/aprovacoes/QuemAssina.tsx",
+   "exports": [
+    "QuemAssina"
+   ],
+   "export_default": null,
+   "linhas": 63,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [
+    "useSituacaoAprovacaoConta"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6604,7 +6655,7 @@
     "PagamentoApprovalAlert"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 117,
    "dominio": "components/contas-pagar",
    "hooks_locais": [],
    "tabelas": [],
@@ -6632,7 +6683,7 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 589,
+   "linhas": 602,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",
@@ -13136,7 +13187,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 625,
+   "usado_por": 627,
    "orfao": false
   },
   {
@@ -13177,7 +13228,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 549,
+   "usado_por": 551,
    "orfao": false
   },
   {
@@ -13576,7 +13627,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 266,
+   "usado_por": 268,
    "orfao": false
   },
   {
@@ -13590,7 +13641,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 207,
+   "usado_por": 208,
    "orfao": false
   },
   {
@@ -13922,7 +13973,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {
@@ -14546,7 +14597,7 @@
     "AlcadaPagamentoAdmin"
    ],
    "export_default": "AlcadaPagamentoAdmin",
-   "linhas": 228,
+   "linhas": 231,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAtribuirPapelAlcada",
@@ -14906,7 +14957,7 @@
     "Aprovacoes"
    ],
    "export_default": "Aprovacoes",
-   "linhas": 88,
+   "linhas": 92,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

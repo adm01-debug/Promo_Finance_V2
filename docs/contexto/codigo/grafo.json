@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2555,
- "arestas": 11040,
+ "nos": 2559,
+ "arestas": 11063,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 627
+   "importado_por": 629
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 550
+   "importado_por": 552
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -18,11 +18,11 @@
   },
   {
    "arquivo": "src/lib/formatters.ts",
-   "importado_por": 429
+   "importado_por": 434
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 398
+   "importado_por": 399
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,19 +30,19 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 270
+   "importado_por": 272
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 212
+   "importado_por": 213
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 208
+   "importado_por": 209
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 185
+   "importado_por": 186
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -334,6 +334,11 @@
    "importado_por": 15
   },
   {
+   "modulo": "components/contas-pagar",
+   "depende_de": 16,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/contas-receber",
    "depende_de": 15,
    "importado_por": 3
@@ -342,11 +347,6 @@
    "modulo": "components/contabilidade",
    "depende_de": 16,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/contas-pagar",
-   "depende_de": 15,
-   "importado_por": 2
   },
   {
    "modulo": "contexts",

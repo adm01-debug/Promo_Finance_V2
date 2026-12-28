@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ff21dc2faa73bbc363229ceb9b0fbcc98138cea",
+  "sha": "4c278672b58ac319a8173edb72e12afae7199d94",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-28 20:03 UTC",
-  "files_total": 5614,
-  "code_files": 5054,
-  "code_lines": 735239
+  "generated_at": "2026-12-28 21:47 UTC",
+  "files_total": 5623,
+  "code_files": 5063,
+  "code_lines": 737502
  },
  "version": "1.3.2",
- "facts_hash": "4964a9c7d836d67b",
+ "facts_hash": "eab899d82272c654",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47,7 +47,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.87.0",
+    "version": "^1.96.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.58.2",
+    "version": "^1.66.1",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1933,
-   ".tsx": 1551,
-   ".sql": 1416,
+   ".ts": 1934,
+   ".tsx": 1556,
+   ".sql": 1419,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -28734,6 +28734,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
+     },
+     {
+      "name": "como",
+      "type": "text CHECK (como IN ('titular', 'substituto'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "titular_ausente",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
      }
     ],
     "constraints": [
@@ -30661,7 +30675,7 @@
     ],
     "constraints": [
      "CONSTRAINT papeis_alcada_pagamento_unico UNIQUE (user_id, papel)",
-     "constraint papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'diretora_financeira'))"
+     "constraint papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'diretora_financeira', 'socio', 'substituto_diretora', 'substituto_reserva'))"
     ],
     "src": "supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql",
     "comment": "Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até ",
@@ -34742,6 +34756,129 @@
     "constraints": [],
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "ausencias_alcada": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "fk": "users.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "inicio",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "fim",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "marcada_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "registrada_por",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "encerrada_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "encerrada_por",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     }
+    ],
+    "constraints": [
+     "CHECK (fim >= inicio)"
+    ],
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "comment": "Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias).",
+    "origin": "migration"
+   },
+   "parametros_pagamento": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "chave",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "definido_por",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     },
+     {
+      "name": "definido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "comment": "Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -44417,6 +44554,26 @@
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
    },
    {
+    "name": "ausencias_alcada_ler",
+    "table": "ausencias_alcada",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "parametros_pagamento_ler",
+    "table": "parametros_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -47821,6 +47978,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql"
+   },
+   {
+    "name": "trg_ferias_avisa_alcada",
+    "when": "AFTER INSERT OR UPDATE",
+    "table": "tarefa_ferias",
+    "function": "ferias_avisa_alcada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "trg_dupla_avisa",
+    "when": "AFTER INSERT OR UPDATE OF STATUS",
+    "table": "solicitacoes_aprovacao",
+    "function": "dupla_avisa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "trg_dupla_avisa",
+    "when": "AFTER INSERT",
+    "table": "aprovacao_assinaturas",
+    "function": "dupla_avisa",
+    "condition": "NEW.como = 'substituto'",
+    "each": "row",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -51358,16 +51542,17 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; v_substituto boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
      "solicitacao_sem_conta_pagar",
      "autoaprovacao_nao_permitida",
      "alcada_insuficiente",
+     "ja_assinou",
      "conta_pagar_inacessivel",
      "solicitacao_inacessivel"
     ],
@@ -51376,7 +51561,6 @@
      "aprovacao_assinaturas",
      "contas_pagar",
      "solicitacoes_aprovacao",
-     "v_assinaturas",
      "v_conta_pagar_id",
      "v_fornecedor"
     ]
@@ -51851,10 +52035,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_dispensa boolean; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = ' …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_dispensa boolean; v_do_extrato numeric; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagame …",
     "raises": [
      "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
      "O fornecedor muda antes do pagamento, com nova aprovação",
@@ -51862,6 +52046,7 @@
      "Pagamento maior que o saldo da conta",
      "A data do pagamento não pode ser futura",
      "%",
+     "Quem pediu o pagamento não pode pagar",
      "Pagamento acima da alçada exige aprovação"
     ],
     "tables": [
@@ -52165,10 +52350,10 @@
     "args": "p_user_id uuid, p_valor numeric",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'diretora_financeira' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
+    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel IN ('diretora_financeira', 'socio') OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
     "raises": [],
     "tables": [
      "papeis_alcada_pagamento"
@@ -52243,7 +52428,7 @@
     "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL::text, p_descricao text DEFAULT NULL::text, p_confirmar_duplicado …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; v_gatilho text; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FO …",
@@ -54559,10 +54744,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_valor numeric; BEGIN SELECT d.valor INTO v_valor FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_valor numeric; v_conta uuid; BEGIN SELECT d.valor, d.conta_pagar_id INTO v_valor, v_conta FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) AND NOT private.substituto_vale(NEW.user_id, v_conta) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.'; END IF; RETURN NEW; END",
     "raises": [
      "alcada_insuficiente"
     ],
@@ -54647,10 +54832,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN NEW.valor_assinado := NULL; NEW.fornecedor_assinado := NULL; SELECT c.valor, c.fornecedor_id INTO NEW.valor_assinado, NEW.fornecedor_assinado FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; RETURN NEW; END",
+    "body": "BEGIN NEW.valor_assinado := NULL; NEW.fornecedor_assinado := NULL; SELECT c.valor, c.fornecedor_id INTO NEW.valor_assinado, NEW.fornecedor_assinado FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; NEW.assinado_em := clock_timestamp(); NEW.como := NULL; NEW.titular_ausente := NULL; SELECT CASE WHEN private.aprovador_na_alcada(NEW.user_id, private.valor_para_alcada(s.conta_pagar_id, NEW.valor_assinado)) THEN 'titular' WHEN private.substituto_vale(NEW.user_id, s.conta_pagar_id) THEN 'substituto' END INTO NEW.como FROM public.solicitacoes_aprovacao s WHERE s.id = NEW.solicitacao_id AND s.conta_pagar_id IS NOT NULL; IF NEW …",
     "raises": [],
     "tables": [
      "NEW",
@@ -54659,36 +54844,43 @@
     ]
    },
    "pagamento_na_alcada": {
-    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id JOIN public.contas_pagar c ON c.id = p_conta_pagar_id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND a.user_id IS DISTINCT FROM c.user_id AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01 AND a.fornecedor_assinado IS NOT DISTINCT FROM c.fornecedor_id AND private.aprovador_na_alcada( a.user_id, private.valor_para_alc …",
+    "body": "WITH validas AS ( SELECT a.user_id, a.como, ult.id AS solicitacao_id FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id JOIN public.contas_pagar c ON c.id = p_conta_pagar_id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND a.user_id IS DISTINCT FROM c.user_id AND NOT private.pediu_a_conta(p_conta_pagar_id, a.user_id) AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01 AND a.fornecedor_assinado …",
     "raises": [],
     "tables": [
      "aprovacao_assinaturas",
      "c",
      "contas_pagar",
+     "papeis_alcada_pagamento",
      "solicitacoes_aprovacao",
-     "ult"
+     "ult",
+     "validas"
     ]
    },
    "situacao_aprovacao_conta": {
-    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL",
+    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL::date",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; v_na_alcada numeric; v_exige boolean; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia); v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id) OR v_na_alcada > private.alcada_limite_analista(); RETURN jsonb_build_object( 'exige', v_exige, 'liberada', CASE WHEN v_exige THEN private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia) END, 'valor_na_alcada' …",
+    "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; v_na_alcada numeric; v_exige boolean; v_ausente jsonb := private.titulares_fora(p_conta_pagar_id); v_solicitacao uuid; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia); v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id) OR v_na_alcada > private.alcada_limite_analista(); SELECT x.id INTO v_solicitacao FROM public.solicitacoes_aprovacao x WHERE x.conta_p …",
     "raises": [
      "conta_pagar_inacessivel"
     ],
     "tables": [
+     "aprovacao_assinaturas",
      "contas_pagar",
-     "v_conta"
+     "private",
+     "profiles",
+     "solicitacoes_aprovacao",
+     "v_conta",
+     "v_solicitacao"
     ]
    },
    "contas_pagar_reabre_alcada": {
@@ -54777,12 +54969,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; IF NEW.conta_pagar_id IS NOT N …",
     "raises": [
-     "Quem pediu, quando pediu e a conta do pedido não mudam"
+     "Quem pediu, quando pediu e a conta do pedido não mudam",
+     "O pagamento é aprovado pela tela de aprovações"
     ],
     "tables": [
      "OLD"
@@ -55702,13 +55895,345 @@
     "args": "p_solicitacoes uuid[]",
     "returns": "TABLE (solicitacao_id uuid, nome text)",
     "lang": "sql",
-    "src": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
+    "src": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT s.id, p.full_name FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id JOIN public.profiles p ON p.id = COALESCE(s.solicitado_por, s.user_id) WHERE s.id = ANY (p_solicitacoes) AND public.empresa_acessivel(c.empresa_id) AND NULLIF(btrim(p.full_name), '') IS NOT NULL AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor))",
+    "body": "SELECT s.id, p.full_name FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id JOIN public.profiles p ON p.id = COALESCE(s.solicitado_por, s.user_id) WHERE s.id = ANY (p_solicitacoes) AND public.empresa_acessivel(c.empresa_id) AND NULLIF(btrim(p.full_name), '') IS NOT NULL AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND (private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor)) OR private.substituto_vale((SELECT auth.uid()), c.id))",
     "raises": [],
     "tables": [
      "contas_pagar",
+     "profiles",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "parametro_pagamento": {
+    "args": "p_chave text",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.valor FROM public.parametros_pagamento p WHERE p.chave = p_chave ORDER BY p.id DESC LIMIT 1",
+    "raises": [],
+    "tables": [
+     "parametros_pagamento"
+    ]
+   },
+   "ausencia_de": {
+    "args": "p_user_id uuid, p_dia date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH hoje AS (SELECT COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia) SELECT jsonb_build_object('user_id', p_user_id, 'origem', y.origem, 'ate', y.fim, 'nome', (SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = p_user_id)) FROM hoje h, LATERAL ( SELECT 'ferias' AS origem, f.fim FROM public.tarefa_ferias f JOIN public.acesso_usuario u ON f.colaborador_id IN (u.colaborador_id, u.dp_colaborador_id) WHERE p_user_id IN (u.auth_user_id, u.user_id) AND f.situacao = 'marcada' AND h.dia BETWEEN f.inicio AND f.fim UNION ALL SELECT 'marcada', a.fim FROM public.ausencias_alcada a WHERE a.user_id = p_user_id AND a.encerrada_em IS NULL AND h.dia BETWEEN a.ini …",
+    "raises": [],
+    "tables": [
+     "acesso_usuario",
+     "ausencias_alcada",
+     "hoje",
+     "profiles",
+     "tarefa_ferias"
+    ]
+   },
+   "pediu_a_conta": {
+    "args": "p_conta_pagar_id uuid, p_user_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p_user_id IS NOT NULL AND (EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.user_id = p_user_id) OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id AND p_user_id IN (s.user_id, s.solicitado_por)))",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "eu_pedi_a_conta": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT private.pediu_a_conta(p_conta_pagar_id, auth.uid())",
+    "raises": [],
+    "tables": []
+   },
+   "titulares_fora": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH t AS ( SELECT p.user_id, bool_or(p.papel = 'diretora_financeira') AS diretora, private.ausencia_de(p.user_id) AS fora, private.pediu_a_conta(p_conta_pagar_id, p.user_id) AS pediu FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio') GROUP BY p.user_id ) SELECT CASE WHEN (bool_or(t.diretora) AND bool_and(NOT t.diretora OR t.fora IS NOT NULL)) OR (bool_and(t.fora IS NOT NULL OR t.pediu) AND bool_or(t.fora IS NOT NULL)) THEN jsonb_agg(t.fora ORDER BY t.fora ->> 'nome') FILTER (WHERE t.fora IS NOT NULL) END FROM t",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento",
+     "t"
+    ]
+   },
+   "quem_pede_nao_paga": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT false",
+    "raises": [],
+    "tables": []
+   },
+   "pediu_e_quer_pagar": {
+    "args": "p_conta_pagar_id uuid, p_user_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT private.quem_pede_nao_paga() AND private.pediu_a_conta(p_conta_pagar_id, p_user_id)",
+    "raises": [],
+    "tables": []
+   },
+   "livre_para_assinar": {
+    "args": "p_user_id uuid, p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.contas_pagar c JOIN public.user_empresas e ON e.empresa_id = c.empresa_id WHERE c.id = p_conta_pagar_id AND e.user_id = p_user_id AND e.ativo) AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = p_user_id AND r.is_active AND r.role IN ('admin', 'financeiro') AND (r.expires_at IS NULL OR r.expires_at > now())) AND private.ausencia_de(p_user_id) IS NULL AND NOT private.pediu_a_conta(p_conta_pagar_id, p_user_id)",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "user_empresas",
+     "user_roles"
+    ]
+   },
+   "substitutos_da_conta": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "SETOF uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH livres AS ( SELECT p.user_id, bool_or(p.papel = 'substituto_diretora') AS principal FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('substituto_diretora', 'substituto_reserva') AND private.livre_para_assinar(p.user_id, p_conta_pagar_id) GROUP BY p.user_id ), dupla AS ( SELECT l.user_id FROM livres l WHERE l.principal OR ((SELECT count(*) FROM livres x WHERE x.principal) < 2 AND NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento t WHERE t.ativo AND t.papel IN ('diretora_financeira', 'socio') AND private.livre_para_assinar(t.user_id, p_conta_pagar_id))) ) SELECT d.user_id FROM dupla d WHERE private.titulares_fora(p_conta_pagar_id) IS NOT NULL AND (SELECT count(*) …",
+    "raises": [],
+    "tables": [
+     "dupla",
+     "livres",
+     "papeis_alcada_pagamento"
+    ]
+   },
+   "substituto_vale": {
+    "args": "p_user_id uuid, p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM private.substitutos_da_conta(p_conta_pagar_id) x(id) WHERE x.id = p_user_id)",
+    "raises": [],
+    "tables": [
+     "private"
+    ]
+   },
+   "conta_assinaturas": {
+    "args": "p_solicitacao_id uuid, p_dupla boolean",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT count(DISTINCT a.user_id)::int FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND (NOT p_dupla OR a.como = 'substituto')",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas"
+    ]
+   },
+   "dupla_libera_em": {
+    "args": "p_solicitacao_id uuid, p_valor_na_alcada numeric",
+    "returns": "timestamptz",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT CASE WHEN count(DISTINCT a.user_id) >= 2 AND p_valor_na_alcada > private.parametro_pagamento('dupla_espera_acima_de') THEN max(a.assinado_em) + make_interval(hours => private.parametro_pagamento('dupla_espera_horas')::int) END FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND a.como = 'substituto'",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas"
+    ]
+   },
+   "avisa_alcada": {
+    "args": "p_quem uuid[], p_titulo text, p_mensagem text, p_conta_pagar_id uuid DEFAULT NULL",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url) SELECT q.id, (SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id), 'alcada', p_titulo, p_mensagem, 'alta', p_conta_pagar_id, CASE WHEN p_conta_pagar_id IS NOT NULL THEN 'conta_pagar' END, '/aprovacoes' FROM (SELECT DISTINCT x AS id FROM unnest(p_quem) x WHERE x IS NOT NULL) q",
+    "raises": [],
+    "tables": [
+     "alertas",
+     "contas_pagar",
+     "unnest"
+    ]
+   },
+   "avisa_ausencia": {
+    "args": "p_user_id uuid, p_inicio date, p_fim date",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT private.avisa_alcada( ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.user_id <> p_user_id), format('%s fora de %s a %s', COALESCE((SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = p_user_id), 'Quem aprova'), to_char(p_inicio, 'DD/MM'), to_char(p_fim, 'DD/MM/YYYY')), 'Nesses dias, dois substitutos podem ser chamados para assinar juntos.') WHERE EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento",
+     "profiles"
+    ]
+   },
+   "ferias_avisa_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.situacao = 'marcada' AND NEW.fim >= CURRENT_DATE AND (TG_OP = 'INSERT' OR (NEW.inicio, NEW.fim, NEW.situacao) IS DISTINCT FROM (OLD.inicio, OLD.fim, OLD.situacao)) THEN PERFORM private.avisa_ausencia(COALESCE(u.auth_user_id, u.user_id), NEW.inicio, NEW.fim) FROM public.acesso_usuario u WHERE NEW.colaborador_id IN (u.colaborador_id, u.dp_colaborador_id); END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "acesso_usuario"
+    ]
+   },
+   "quem_aprova": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "SETOF uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH livres AS ( SELECT DISTINCT p.user_id, p.papel FROM public.papeis_alcada_pagamento p WHERE p.ativo AND private.livre_para_assinar(p.user_id, p_conta_pagar_id) ), conta AS ( SELECT private.valor_para_alcada(c.id, c.valor) <= private.alcada_limite_analista() AS do_analista FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id ), vez AS ( SELECT 1 AS ordem, l.user_id FROM livres l, conta WHERE conta.do_analista AND l.papel = 'analista_financeiro' UNION ALL SELECT 2, l.user_id FROM livres l WHERE l.papel = 'diretora_financeira' UNION ALL SELECT 3, l.user_id FROM livres l WHERE l.papel = 'socio' UNION ALL SELECT 3, s.id FROM private.substitutos_da_conta(p_conta_pagar_id) s(id) ) SELECT DI …",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "livres",
+     "papeis_alcada_pagamento",
+     "private",
+     "vez"
+    ]
+   },
+   "dupla_avisa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_solicitacao uuid := CASE WHEN TG_TABLE_NAME = 'aprovacao_assinaturas' THEN (to_jsonb(NEW) ->> 'solicitacao_id')::uuid ELSE (to_jsonb(NEW) ->> 'id')::uuid END; v_conta uuid; v_status text; v_texto text; v_assinaram uuid[]; v_nomes text; v_titulares uuid[] := ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio')); v_pediu_titular uuid; v_libera timestamptz; BEGIN SELECT s.conta_pagar_id, s.status, format('R$ %s, %s', translate(to_char(c.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(c.fornecedor_nome, c.descricao, 'conta a pagar')), (SELECT x FROM unnest(v_titulares) x WHERE x IN (s.user_id, s.solicitado_por, …",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "contas_pagar",
+     "papeis_alcada_pagamento",
+     "private",
+     "profiles",
+     "solicitacoes_aprovacao",
+     "unnest",
+     "v_assinaram",
+     "v_conta"
+    ]
+   },
+   "marcar_ausencia_alcada": {
+    "args": "p_inicio date, p_fim date, p_motivo text DEFAULT NULL, p_user_id uuid DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_quem uuid := COALESCE(p_user_id, v_uid); v_id uuid; BEGIN IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_quem AND p.ativo) THEN RAISE EXCEPTION 'A ausência só vale para quem tem papel na alçada' USING ERRCODE = '42501'; END IF; IF v_quem <> v_uid AND NOT EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo HAVING bool_or(p.papel IN ('diretora_financeira', 'socio')) OR (bool_or(p.papel = 'substituto_reserva') AND NOT bool_or(p.papel = 'substituto_diretora') AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento q WHERE q.user_id = v_quem AND q.ativo AND q.papel IN ( …",
+    "raises": [
+     "A ausência só vale para quem tem papel na alçada",
+     "Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular",
+     "Período inválido: de hoje em diante, até 90 dias",
+     "Já existe uma ausência marcada nesse período"
+    ],
+    "tables": [
+     "ausencias_alcada",
+     "papeis_alcada_pagamento",
+     "profiles",
+     "v_id"
+    ]
+   },
+   "encerrar_ausencia_alcada": {
+    "args": "p_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN UPDATE public.ausencias_alcada a SET encerrada_em = now(), encerrada_por = v_uid WHERE a.id = p_id AND a.encerrada_em IS NULL AND (a.user_id = v_uid OR EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))); IF NOT FOUND THEN RAISE EXCEPTION 'Ausência não encontrada' USING ERRCODE = '42501'; END IF; END",
+    "raises": [
+     "Ausência não encontrada"
+    ],
+    "tables": [
+     "ausencias_alcada",
+     "papeis_alcada_pagamento"
+    ]
+   },
+   "cancelar_liberacao_dupla": {
+    "args": "p_conta_pagar_id uuid, p_motivo text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_solicitacao uuid; BEGIN IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio')) OR NOT EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND public.empresa_acessivel(c.empresa_id)) THEN RAISE EXCEPTION 'Só a Diretora Financeira ou um sócio cancela a liberação' USING ERRCODE = '42501'; END IF; IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN RAISE EXCEPTION 'Diga o motivo do cancelamento' USING ERRCODE = '22023'; END IF; PERFORM 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id FOR UPDATE; IF EXISTS (SELECT 1 FROM pub …",
+    "raises": [
+     "Só a Diretora Financeira ou um sócio cancela a liberação",
+     "Diga o motivo do cancelamento",
+     "O pagamento já saiu ou está saindo",
+     "Este pagamento não foi liberado por dois substitutos"
+    ],
+    "tables": [
+     "aprovacao_assinaturas",
+     "asaas_transfers",
+     "contas_pagar",
+     "papeis_alcada_pagamento",
+     "solicitacoes_aprovacao",
+     "v_solicitacao"
+    ]
+   },
+   "pessoas_da_alcada": {
+    "args": "",
+    "returns": "TABLE (user_id uuid, nome text, papeis text[])",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.user_id, COALESCE(max(x.full_name), max(x.email)), array_agg(DISTINCT p.papel) FROM public.papeis_alcada_pagamento p LEFT JOIN public.profiles x ON x.id = p.user_id WHERE p.ativo AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento eu WHERE eu.user_id = auth.uid() AND eu.ativo) GROUP BY p.user_id",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento",
+     "profiles"
+    ]
+   },
+   "liberados_pela_dupla": {
+    "args": "",
+    "returns": "TABLE (conta_pagar_id uuid, descricao text, fornecedor_nome text, valor numeric, assinaram text, libera_em timestamptz)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT c.id, c.descricao::text, c.fornecedor_nome::text, c.valor, a.nomes, private.dupla_libera_em(s.id, private.valor_para_alcada(c.id, c.valor)) FROM public.contas_pagar c JOIN LATERAL (SELECT x.id, x.status FROM public.solicitacoes_aprovacao x WHERE x.conta_pagar_id = c.id ORDER BY x.solicitado_em DESC, x.created_at DESC, x.id DESC LIMIT 1) s ON s.status = 'aprovado' JOIN LATERAL (SELECT string_agg(COALESCE(p.full_name, p.email), ' e ' ORDER BY y.assinado_em) AS nomes FROM public.aprovacao_assinaturas y LEFT JOIN public.profiles p ON p.id = y.user_id WHERE y.solicitacao_id = s.id AND y.como = 'substituto' HAVING count(*) >= 2) a ON true WHERE c.deleted_at IS NULL AND c.status NOT IN ('pag …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "aprovacao_assinaturas",
+     "contas_pagar",
+     "papeis_alcada_pagamento",
      "profiles",
      "solicitacoes_aprovacao"
     ]
@@ -56018,6 +56543,139 @@
      "_b",
      "_fx",
      "transacoes_bancarias"
+    ]
+   },
+   "assina": {
+    "args": "p text, p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT (r ->> ''status'') || '' '' || (r ->> ''assinaturas'') || ''/'' || (r ->> ''quorum'') FROM public.aprovar_solicitacao_pagamento(%L) r', (SELECT s.id FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = pg_temp.id(p) ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1)))",
+    "raises": [],
+    "tables": [
+     "aprovar_solicitacao_pagamento",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "tela": {
+    "args": "p text, p_quem text, p_campo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.situacao_aprovacao_conta(%L) ->> %L', pg_temp.id(p), p_campo))",
+    "raises": [],
+    "tables": []
+   },
+   "podem": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE((SELECT string_agg(x ->> 'nome', ', ' ORDER BY x ->> 'nome') FROM jsonb_array_elements(NULLIF(pg_temp.tela(p, 'otto', 'substitutos'), '')::jsonb) x), 'ninguém')",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
+   "marca": {
+    "args": "p_quem text, p_de int, p_ate int",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT ''marcada'' FROM public.marcar_ausencia_alcada(%L, %L, ''viagem'')', (SELECT hoje + p_de FROM _fx), (SELECT hoje + p_ate FROM _fx)))",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "marcar_ausencia_alcada"
+    ]
+   },
+   "avisados": {
+    "args": "p_titulo text, p_conta text DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(DISTINCT p.nome, ', ' ORDER BY p.nome), 'ninguém') FROM public.alertas a JOIN _p p ON p.id = a.user_id WHERE a.titulo LIKE p_titulo AND a.entidade_id IS NOT DISTINCT FROM CASE WHEN p_conta IS NOT NULL THEN pg_temp.id(p_conta) END",
+    "raises": [],
+    "tables": [
+     "CASE",
+     "_p",
+     "alertas"
+    ]
+   },
+   "encerra": {
+    "args": "p text, p_total numeric, p_final numeric, p_extra jsonb DEFAULT '{}', p_origem text DEFAULT 'supply'",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN PERFORM pg_temp.receber('compra.encerrada', pg_temp.oc(p), jsonb_build_object('quantidade_total', p_total, 'quantidade_final', p_final, 'motivo', 'fornecedor sem estoque') || p_extra, now(), '{}', p_origem, v); RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok'); END",
+    "raises": [],
+    "tables": [
+     "evento_inbox_erros"
+    ]
+   },
+   "marca_outro": {
+    "args": "p_quem text, p_de_quem text, p_de int",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT ''marcada'' FROM public.marcar_ausencia_alcada(%L, %L, ''faltou'', %L)', (SELECT hoje + p_de FROM _fx), (SELECT hoje + p_de FROM _fx), (SELECT id FROM _p WHERE nome = p_de_quem)))",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_p",
+     "marcar_ausencia_alcada"
+    ]
+   },
+   "cancela": {
+    "args": "p text, p_quem text, p_motivo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api(p_quem, format('SELECT public.cancelar_liberacao_dupla(%L, %L)::text', pg_temp.id(p), p_motivo)), ''), 'cancelada')",
+    "raises": [],
+    "tables": []
+   },
+   "passam_horas": {
+    "args": "p text",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "UPDATE public.aprovacao_assinaturas a SET assinado_em = a.assinado_em - interval '4 hours 5 minutes' FROM public.solicitacoes_aprovacao s WHERE s.id = a.solicitacao_id AND s.conta_pagar_id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "ultimo": {
+    "args": "p text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT s.id FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = pg_temp.id(p) ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1",
+    "raises": [],
+    "tables": [
+     "solicitacoes_aprovacao"
     ]
    },
    "lento": {
@@ -56537,19 +57195,6 @@
     "body": "SELECT pg_temp.receber('triagem.ok', pg_temp.oc(p), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_lote, 'lote', p_lote, 'liberacao', p_liberacao, 'quantidade_recebida', p_aprovada, 'quantidade_aprovada', p_aprovada, 'aprovado_em', now())), now() + make_interval(mins => p_min))",
     "raises": [],
     "tables": []
-   },
-   "encerra": {
-    "args": "p text, p_total numeric, p_final numeric, p_extra jsonb DEFAULT '{}', p_origem text DEFAULT 'supply'",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN PERFORM pg_temp.receber('compra.encerrada', pg_temp.oc(p), jsonb_build_object('quantidade_total', p_total, 'quantidade_final', p_final, 'motivo', 'fornecedor sem estoque') || p_extra, now(), '{}', p_origem, v); RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok'); END",
-    "raises": [],
-    "tables": [
-     "evento_inbox_erros"
-    ]
    },
    "lote": {
     "args": "p text, p_id text, p_aprovada numeric, p_extra jsonb, p_min int DEFAULT 0",
@@ -65081,6 +65726,46 @@
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
    },
    {
+    "name": "ausencias_alcada_pessoa",
+    "table": "ausencias_alcada",
+    "columns": "user_id, inicio, fim",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "ausencias_alcada_registrada_por",
+    "table": "ausencias_alcada",
+    "columns": "registrada_por",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "ausencias_alcada_encerrada_por",
+    "table": "ausencias_alcada",
+    "columns": "encerrada_por",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "parametros_pagamento_chave",
+    "table": "parametros_pagamento",
+    "columns": "chave, id DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "parametros_pagamento_definido_por",
+    "table": "parametros_pagamento",
+    "columns": "definido_por",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -67239,6 +67924,8 @@
    "supabase/migrations/20261229170200_saldo_so_com_compra_completa.sql",
    "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
    "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
+   "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+   "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -67248,6 +67935,7 @@
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
+   "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/cadastro_do_singu.test.sql",
@@ -67609,6 +68297,8 @@
    "compras_encerradas": "enabled",
    "pagamentos_desfeitos": "enabled",
    "private.singu_chaves_pix": "enabled",
+   "ausencias_alcada": "enabled",
+   "parametros_pagamento": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "storage.objects": "enabled"
@@ -82241,6 +82931,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ausencias_alcada",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "ausencias_alcada",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "parametros_pagamento",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "parametros_pagamento",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quem_pediu_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quem_pediu_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -85329,16 +86067,6 @@
     "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
    },
    {
-    "function": "solicitacao_registro_da_alcada",
-    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
-   },
-   {
-    "function": "assinatura_devolucao_na_alcada",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
-   },
-   {
     "function": "salvar_nfe_autorizada",
     "msg": "not_authenticated",
     "src": "supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql"
@@ -85427,81 +86155,6 @@
     "function": "testar_aviso_externo",
     "msg": "Espere um minuto para testar de novo",
     "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
-   },
-   {
-    "function": "situacao_aprovacao_conta",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A categoria muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento maior que o saldo da conta",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A data do pagamento não pode ser futura",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "%",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
    },
    {
     "function": "contas_pagar_registro_da_alcada",
@@ -85832,6 +86485,151 @@
     "function": "confere_devido_da_compra",
     "msg": "Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ %",
     "src": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "A ausência só vale para quem tem papel na alçada",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "Período inválido: de hoje em diante, até 90 dias",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "Já existe uma ausência marcada nesse período",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "encerrar_ausencia_alcada",
+    "msg": "Ausência não encontrada",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Só a Diretora Financeira ou um sócio cancela a liberação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Diga o motivo do cancelamento",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "O pagamento já saiu ou está saindo",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Este pagamento não foi liberado por dois substitutos",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "O pagamento é aprovado pela tela de aprovações",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "ja_assinou",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A categoria muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento maior que o saldo da conta",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A data do pagamento não pode ser futura",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "%",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Quem pediu o pagamento não pode pagar",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "assinatura_devolucao_na_alcada",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "situacao_aprovacao_conta",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
     "function": "acesso_pode",
@@ -86274,6 +87072,9 @@
    "column:movimentacoes.estorno_de": "Lançamento contrário: aponta o pagamento desfeito.",
    "table:pagamentos_desfeitos": "Pedido de desfazer um pagamento manual, com quem pediu e quem decidiu. Só as funções gravam.",
    "column:fornecedor_chaves_pix.singu_chave_pix_id": "Chave que veio validada do Singu.",
+   "table:ausencias_alcada": "Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias).",
+   "table:parametros_pagamento": "Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.",
+   "column:aprovacao_assinaturas.como": "titular = tinha alçada para o valor; substituto = assinou com a titular ausente.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -87343,6 +88144,7 @@
     "component": "Aprovacoes",
     "tables_transitive": [
      "aprovacao_comentarios",
+     "ausencias_alcada",
      "compras_encerradas",
      "configuracoes_aprovacao",
      "contas_pagar",
@@ -87359,13 +88161,19 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "aprovar_solicitacao_pagamento",
+     "cancelar_liberacao_dupla",
      "decidir_desfazer_pagamento",
+     "encerrar_ausencia_alcada",
+     "liberados_pela_dupla",
+     "marcar_ausencia_alcada",
      "pagamentos_da_conta",
      "pedir_desfazer_pagamento",
+     "pessoas_da_alcada",
      "quem_pediu_aprovacao",
-     "registrar_auditoria_config"
+     "registrar_auditoria_config",
+     "situacao_aprovacao_conta"
     ],
-    "deps_count": 63
+    "deps_count": 69
    },
    {
     "path": "/asaas",
@@ -87949,7 +88757,7 @@
      "situacao_aprovacao_conta",
      "usar_fornecedor_do_singu"
     ],
-    "deps_count": 189
+    "deps_count": 190
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -94175,7 +94983,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1317,
+  "components_count": 1322,
   "hooks": [
    {
     "name": "useContacts",
@@ -94856,6 +95664,26 @@
    {
     "name": "useAuditoriaLancamentos",
     "file": "src/hooks/useAuditoriaLancamentos.ts"
+   },
+   {
+    "name": "useAusenciasDaAlcada",
+    "file": "src/hooks/useAusenciaAlcada.ts"
+   },
+   {
+    "name": "useLiberadosPelaDupla",
+    "file": "src/hooks/useAusenciaAlcada.ts"
+   },
+   {
+    "name": "useMarcarAusencia",
+    "file": "src/hooks/useAusenciaAlcada.ts"
+   },
+   {
+    "name": "useEncerrarAusencia",
+    "file": "src/hooks/useAusenciaAlcada.ts"
+   },
+   {
+    "name": "useCancelarLiberacao",
+    "file": "src/hooks/useAusenciaAlcada.ts"
    },
    {
     "name": "useAuth",
@@ -98068,8 +98896,8 @@
   },
   {
    "module": "src/components",
-   "files": 1314,
-   "lines": 214964,
+   "files": 1319,
+   "lines": 215568,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -98368,8 +99196,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 510,
-   "lines": 72307,
+   "files": 511,
+   "lines": 72485,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -98397,6 +99225,7 @@
     "audit_logs",
     "auditoria_financeira",
     "auditoria_tributaria",
+    "ausencias_alcada",
     "auth_logs",
     "benchmarks_setoriais",
     "beneficios_fiscais",
@@ -98699,6 +99528,7 @@
     "src/hooks/useAuditoriaCompliance.ts",
     "src/hooks/useAuditoriaIA.ts",
     "src/hooks/useAuditoriaLancamentos.ts",
+    "src/hooks/useAusenciaAlcada.ts",
     "src/hooks/useAuth.tsx",
     "src/hooks/useAuthValidation.ts",
     "src/hooks/useAvisosExternos.ts",
@@ -98734,8 +99564,7 @@
     "src/hooks/useCertificadosDigitais.ts",
     "src/hooks/useChavesPixFornecedor.ts",
     "src/hooks/useCnaes.ts",
-    "src/hooks/useCnpjaLookup.ts",
-    "src/hooks/useCobrancas.ts"
+    "src/hooks/useCnpjaLookup.ts"
    ]
   },
   {
@@ -98766,7 +99595,7 @@
   {
    "module": "src/lib",
    "files": 640,
-   "lines": 88194,
+   "lines": 88195,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -98979,7 +99808,7 @@
   {
    "module": "src/pages",
    "files": 336,
-   "lines": 55478,
+   "lines": 55485,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -99656,8 +100485,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1294,
-   "lines": 126742,
+   "files": 1296,
+   "lines": 127941,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -99780,8 +100609,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 41,
-   "lines": 8733,
+   "files": 42,
+   "lines": 9007,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -99799,6 +100628,7 @@
     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
     "supabase/tests/sql/alcada_pela_api.test.sql",
     "supabase/tests/sql/arquivar_linha_removida.test.sql",
+    "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
     "supabase/tests/sql/avisos_que_chegam.test.sql",
     "supabase/tests/sql/cadastro_do_singu.test.sql",
@@ -100255,6 +101085,11 @@
      "src/hooks/useConciliacaoTributaria.ts",
      "src/hooks/useDivergenciasConciliacao.ts",
      "supabase/functions/processar-solicitacao-lgpd/index.ts"
+    ]
+   },
+   "ausencias_alcada": {
+    "select": [
+     "src/hooks/useAusenciaAlcada.ts"
     ]
    },
    "auth_logs": {
@@ -103203,6 +104038,15 @@
     "tabela",
     "user_id"
    ],
+   "ausencias_alcada": [
+    "encerrada_em",
+    "fim",
+    "id",
+    "inicio",
+    "motivo",
+    "registrada_por",
+    "user_id"
+   ],
    "auth_logs": [
     "created_at",
     "event_type",
@@ -105241,6 +106085,9 @@
    "cadastrar_chave_pix_fornecedor": [
     "src/hooks/useChavesPixFornecedor.ts"
    ],
+   "cancelar_liberacao_dupla": [
+    "src/hooks/useAusenciaAlcada.ts"
+   ],
    "cancelar_nfe_estornar_xml_destacado": [
     "src/hooks/useBlingNFe.ts",
     "src/hooks/useCancelamentoNFe.ts"
@@ -105286,6 +106133,9 @@
    ],
    "duplicate_saved_filter": [
     "src/hooks/useSavedFilters.ts"
+   ],
+   "encerrar_ausencia_alcada": [
+    "src/hooks/useAusenciaAlcada.ts"
    ],
    "enqueue_webhook_retry": [
     "db/functions/webhooks/enqueue_webhook_retry.sql"
@@ -105436,6 +106286,9 @@
    "is_user_locked": [
     "src/pages/Auth.hooks.ts"
    ],
+   "liberados_pela_dupla": [
+    "src/hooks/useAusenciaAlcada.ts"
+   ],
    "log_audit": [
     "src/components/empresa/EmpresaActionPicker.tsx",
     "src/hooks/useAuditLog.ts",
@@ -105452,6 +106305,9 @@
     "src/hooks/useSsoOnboardingAudit.ts",
     "src/lib/sso-slo-audit.ts"
    ],
+   "marcar_ausencia_alcada": [
+    "src/hooks/useAusenciaAlcada.ts"
+   ],
    "nfe_apply_manifestacao": [
     "supabase/functions/sefaz-manifestar/index.ts"
    ],
@@ -105463,6 +106319,9 @@
    ],
    "pedir_desfazer_pagamento": [
     "src/hooks/useDesfazerPagamento.ts"
+   ],
+   "pessoas_da_alcada": [
+    "src/hooks/useAusenciaAlcada.ts"
    ],
    "pg_try_advisory_lock": [
     "supabase/functions/detectar-anomalias-financeiras/index.ts"
@@ -106251,6 +107110,7 @@
    "outbox_entregas",
    "pagamento_nao_realizado_motivos",
    "pagamentos_nao_realizados",
+   "parametros_pagamento",
    "password_reset_tokens",
    "protocolos_st",
    "registros_arquivados",
@@ -108135,6 +108995,21 @@
     "rules": "min"
    },
    {
+    "file": "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+    "field": "ausencia-inicio",
+    "rules": "type=date, required, min=hoje"
+   },
+   {
+    "file": "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+    "field": "ausencia-fim",
+    "rules": "type=date, required, min=inicio || hoje"
+   },
+   {
+    "file": "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+    "field": "ausencia-motivo",
+    "rules": "max"
+   },
+   {
     "file": "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "field": "valorMinimo",
     "rules": "type=number"
@@ -109314,7 +110189,7 @@
    {
     "file": "src/hooks/usePapeisAlcadaPagamento.ts",
     "name": "PapelAlcada",
-    "values": "analista_financeiro | diretora_financeira"
+    "values": "analista_financeiro | diretora_financeira | socio | substituto_diretora | substituto_reserva"
    },
    {
     "file": "src/hooks/usePerDcomp.ts",
@@ -116748,6 +117623,10 @@
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "text": "Show \"Request Approval\" button if approval is required but not granted */}"
+   },
+   {
+    "file": "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+    "text": "* Liberado por dois substitutos, à espera do prazo para sair. */"
    },
    {
     "file": "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
@@ -134532,6 +135411,11 @@
    },
    {
     "table": "aprovacao_assinaturas",
+    "column": "como",
+    "rule": "CHECK como IN ('titular', 'substituto')"
+   },
+   {
+    "table": "aprovacao_assinaturas",
     "column": "(tabela)",
     "rule": "CONSTRAINT aprovacao_assinaturas_unica UNIQUE (solicitacao_id, user_id)"
    },
@@ -135408,7 +136292,7 @@
    {
     "table": "papeis_alcada_pagamento",
     "column": "(tabela)",
-    "rule": "constraint papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'diretora_financeira'))"
+    "rule": "constraint papeis_alcada_pagamento_papel_check CHECK (papel IN ('analista_financeiro', 'diretora_financeira', 'socio', 'substituto_diretora', 'substituto_reserva'))"
    },
    {
     "table": "fornecedor_chaves_pix",
@@ -137398,6 +138282,76 @@
    {
     "table": "private.singu_chaves_pix",
     "column": "atualizada_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "user_id",
+    "rule": "obrigatório; FK → users.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "inicio",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "fim",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "marcada_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "registrada_por",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "encerrada_por",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "ausencias_alcada",
+    "column": "(tabela)",
+    "rule": "CHECK (fim >= inicio)"
+   },
+   {
+    "table": "parametros_pagamento",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "parametros_pagamento",
+    "column": "chave",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "parametros_pagamento",
+    "column": "valor",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "parametros_pagamento",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "parametros_pagamento",
+    "column": "definido_por",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "parametros_pagamento",
+    "column": "definido_em",
     "rule": "default now()"
    },
    {
@@ -141779,6 +142733,12 @@
     "file": "src/components/analytics/BenchmarkingSetorial.tsx",
     "field": "status",
     "value": "igual",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/aprovacoes/AprovacoesPendentes.tsx",
+    "field": "status",
+    "value": "pendente",
     "kind": "compara"
    },
    {
@@ -148302,6 +149262,12 @@
     "field": "status",
     "value": "rejeitado",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useAprovacoes.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useAprovacoes.ts",
@@ -162056,6 +163022,14 @@
     "line": "WHERE d.start_time > now() - interval '24 hours'"
    },
    {
+    "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "line": "'liberada_em', v_chave.cadastrada_em + interval '24 hours');"
+   },
+   {
+    "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "line": "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -165484,6 +166458,42 @@
     "name": "estado de erro"
    },
    {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "AusenciasDaAlcadaCard"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "quem não tem papel na alçada não vê o cartão"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "marca a própria ausência com início, fim e motivo"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "titular e reserva escolhem a pessoa; substituto, não"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "o titular encerra a ausência de outra pessoa; o substituto só vê"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "quem foi marcado como fora por outra pessoa vê quem marcou e desmente"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "LiberadosPelaDuplaCard"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "sem nada liberado, não aparece"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+    "name": "mostra quem assinou, quando sai, e cancela com motivo"
+   },
+   {
     "file": "src/components/aprovacoes/__tests__/ComprasEncerradasCard.test.tsx",
     "name": "ComprasEncerradasCard"
    },
@@ -165534,6 +166544,30 @@
    {
     "file": "src/components/aprovacoes/__tests__/PedidosDesfazerPagamento.test.tsx",
     "name": "sem pedido, o cartão não aparece"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "QuemAssina"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "com todos em serviço e nenhuma assinatura, não aparece"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "com a titular fora, diz quem pode assinar e quem já assinou"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "avisa quando falta gente para a dupla"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "avisa quem pediu que não aprova nem paga"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "depois de liberado pela dupla, mostra os dois nomes"
    },
    {
     "file": "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
@@ -167106,6 +168140,14 @@
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
     "name": "ainda vale: Confirmar liberado"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "liberado pela dupla, dentro do prazo: não paga nem pede de novo"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "name": "quem pediu não paga: botão travado e o motivo na tela"
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
@@ -172982,6 +174024,10 @@
    {
     "file": "src/hooks/__tests__/useAprovarSolicitacao.link.test.tsx",
     "name": "aponta "
+   },
+   {
+    "file": "src/hooks/__tests__/useAprovarSolicitacao.link.test.tsx",
+    "name": "primeira de duas assinaturas: não diz que o pagamento foi liberado"
    },
    {
     "file": "src/hooks/__tests__/useAsaas.test.tsx",
@@ -197308,6 +198354,10 @@
     "call": "asaas"
    },
    {
+    "file": "src/hooks/useAusenciaAlcada.ts",
+    "call": "notify"
+   },
+   {
     "file": "src/hooks/useAuthValidation.ts",
     "call": "invoke("
    },
@@ -198461,6 +199511,10 @@
    },
    {
     "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "call": "asaas"
    }
   ],
@@ -207366,6 +208420,26 @@
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
    },
    {
+    "name": "ausencias_alcada_ler",
+    "table": "ausencias_alcada",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "parametros_pagamento_ler",
+    "table": "parametros_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])",
+    "check": "",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -210770,6 +211844,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql"
+   },
+   {
+    "name": "trg_ferias_avisa_alcada",
+    "when": "AFTER INSERT OR UPDATE",
+    "table": "tarefa_ferias",
+    "function": "ferias_avisa_alcada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "trg_dupla_avisa",
+    "when": "AFTER INSERT OR UPDATE OF STATUS",
+    "table": "solicitacoes_aprovacao",
+    "function": "dupla_avisa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "name": "trg_dupla_avisa",
+    "when": "AFTER INSERT",
+    "table": "aprovacao_assinaturas",
+    "function": "dupla_avisa",
+    "condition": "NEW.como = 'substituto'",
+    "each": "row",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -214307,16 +215408,17 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON cp.id = s.conta_pagar_id WHERE …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; v_substituto boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON …",
     "raises": [
      "not_authenticated",
      "solicitacao_nao_pendente",
      "solicitacao_sem_conta_pagar",
      "autoaprovacao_nao_permitida",
      "alcada_insuficiente",
+     "ja_assinou",
      "conta_pagar_inacessivel",
      "solicitacao_inacessivel"
     ],
@@ -214325,7 +215427,6 @@
      "aprovacao_assinaturas",
      "contas_pagar",
      "solicitacoes_aprovacao",
-     "v_assinaturas",
      "v_conta_pagar_id",
      "v_fornecedor"
     ]
@@ -214800,10 +215901,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_dispensa boolean; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagamento' USING ERRCODE = ' …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_dispensa boolean; v_do_extrato numeric; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagame …",
     "raises": [
      "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
      "O fornecedor muda antes do pagamento, com nova aprovação",
@@ -214811,6 +215912,7 @@
      "Pagamento maior que o saldo da conta",
      "A data do pagamento não pode ser futura",
      "%",
+     "Quem pediu o pagamento não pode pagar",
      "Pagamento acima da alçada exige aprovação"
     ],
     "tables": [
@@ -215114,10 +216216,10 @@
     "args": "p_user_id uuid, p_valor numeric",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel = 'diretora_financeira' OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
+    "body": "SELECT p_user_id IS NOT NULL AND p_valor IS NOT NULL AND EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND ( p.papel IN ('diretora_financeira', 'socio') OR (p.papel = 'analista_financeiro' AND p_valor <= private.alcada_limite_analista()) ) )",
     "raises": [],
     "tables": [
      "papeis_alcada_pagamento"
@@ -215192,7 +216294,7 @@
     "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL::text, p_descricao text DEFAULT NULL::text, p_confirmar_duplicado …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; v_gatilho text; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FO …",
@@ -217508,10 +218610,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_valor numeric; BEGIN SELECT d.valor INTO v_valor FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_valor numeric; v_conta uuid; BEGIN SELECT d.valor, d.conta_pagar_id INTO v_valor, v_conta FROM public.solicitacoes_aprovacao s JOIN public.devolucoes_sinal d ON d.conta_pagar_id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; IF FOUND AND NOT private.aprovador_na_alcada(NEW.user_id, v_valor) AND NOT private.substituto_vale(NEW.user_id, v_conta) THEN RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501', DETAIL = 'Devolução de sinal segue a alçada de pagamento: analista até o limite, acima só a Diretora Financeira.'; END IF; RETURN NEW; END",
     "raises": [
      "alcada_insuficiente"
     ],
@@ -217596,10 +218698,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN NEW.valor_assinado := NULL; NEW.fornecedor_assinado := NULL; SELECT c.valor, c.fornecedor_id INTO NEW.valor_assinado, NEW.fornecedor_assinado FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; RETURN NEW; END",
+    "body": "BEGIN NEW.valor_assinado := NULL; NEW.fornecedor_assinado := NULL; SELECT c.valor, c.fornecedor_id INTO NEW.valor_assinado, NEW.fornecedor_assinado FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id WHERE s.id = NEW.solicitacao_id; NEW.assinado_em := clock_timestamp(); NEW.como := NULL; NEW.titular_ausente := NULL; SELECT CASE WHEN private.aprovador_na_alcada(NEW.user_id, private.valor_para_alcada(s.conta_pagar_id, NEW.valor_assinado)) THEN 'titular' WHEN private.substituto_vale(NEW.user_id, s.conta_pagar_id) THEN 'substituto' END INTO NEW.como FROM public.solicitacoes_aprovacao s WHERE s.id = NEW.solicitacao_id AND s.conta_pagar_id IS NOT NULL; IF NEW …",
     "raises": [],
     "tables": [
      "NEW",
@@ -217608,36 +218710,43 @@
     ]
    },
    "pagamento_na_alcada": {
-    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id JOIN public.contas_pagar c ON c.id = p_conta_pagar_id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND a.user_id IS DISTINCT FROM c.user_id AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01 AND a.fornecedor_assinado IS NOT DISTINCT FROM c.fornecedor_id AND private.aprovador_na_alcada( a.user_id, private.valor_para_alc …",
+    "body": "WITH validas AS ( SELECT a.user_id, a.como, ult.id AS solicitacao_id FROM ( SELECT s.id, s.status, s.user_id, s.solicitado_por FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1 ) ult JOIN public.aprovacao_assinaturas a ON a.solicitacao_id = ult.id JOIN public.contas_pagar c ON c.id = p_conta_pagar_id WHERE ult.status = 'aprovado' AND a.user_id IS DISTINCT FROM ult.user_id AND a.user_id IS DISTINCT FROM ult.solicitado_por AND a.user_id IS DISTINCT FROM c.user_id AND NOT private.pediu_a_conta(p_conta_pagar_id, a.user_id) AND p_valor <= COALESCE(a.valor_assinado, 0) + 0.01 AND a.fornecedor_assinado …",
     "raises": [],
     "tables": [
      "aprovacao_assinaturas",
      "c",
      "contas_pagar",
+     "papeis_alcada_pagamento",
      "solicitacoes_aprovacao",
-     "ult"
+     "ult",
+     "validas"
     ]
    },
    "situacao_aprovacao_conta": {
-    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL",
+    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL::date",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; v_na_alcada numeric; v_exige boolean; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia); v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id) OR v_na_alcada > private.alcada_limite_analista(); RETURN jsonb_build_object( 'exige', v_exige, 'liberada', CASE WHEN v_exige THEN private.pagamento_na_alcada(v_conta.id, v_conta.valor, p_dia) END, 'valor_na_alcada' …",
+    "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; v_na_alcada numeric; v_exige boolean; v_ausente jsonb := private.titulares_fora(p_conta_pagar_id); v_solicitacao uuid; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia); v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id) OR v_na_alcada > private.alcada_limite_analista(); SELECT x.id INTO v_solicitacao FROM public.solicitacoes_aprovacao x WHERE x.conta_p …",
     "raises": [
      "conta_pagar_inacessivel"
     ],
     "tables": [
+     "aprovacao_assinaturas",
      "contas_pagar",
-     "v_conta"
+     "private",
+     "profiles",
+     "solicitacoes_aprovacao",
+     "v_conta",
+     "v_solicitacao"
     ]
    },
    "contas_pagar_reabre_alcada": {
@@ -217726,12 +218835,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; IF NEW.conta_pagar_id IS NOT N …",
     "raises": [
-     "Quem pediu, quando pediu e a conta do pedido não mudam"
+     "Quem pediu, quando pediu e a conta do pedido não mudam",
+     "O pagamento é aprovado pela tela de aprovações"
     ],
     "tables": [
      "OLD"
@@ -218651,13 +219761,345 @@
     "args": "p_solicitacoes uuid[]",
     "returns": "TABLE (solicitacao_id uuid, nome text)",
     "lang": "sql",
-    "src": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
+    "src": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT s.id, p.full_name FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id JOIN public.profiles p ON p.id = COALESCE(s.solicitado_por, s.user_id) WHERE s.id = ANY (p_solicitacoes) AND public.empresa_acessivel(c.empresa_id) AND NULLIF(btrim(p.full_name), '') IS NOT NULL AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor))",
+    "body": "SELECT s.id, p.full_name FROM public.solicitacoes_aprovacao s JOIN public.contas_pagar c ON c.id = s.conta_pagar_id JOIN public.profiles p ON p.id = COALESCE(s.solicitado_por, s.user_id) WHERE s.id = ANY (p_solicitacoes) AND public.empresa_acessivel(c.empresa_id) AND NULLIF(btrim(p.full_name), '') IS NOT NULL AND public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND (private.aprovador_na_alcada((SELECT auth.uid()), private.valor_para_alcada(c.id, c.valor)) OR private.substituto_vale((SELECT auth.uid()), c.id))",
     "raises": [],
     "tables": [
      "contas_pagar",
+     "profiles",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "parametro_pagamento": {
+    "args": "p_chave text",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.valor FROM public.parametros_pagamento p WHERE p.chave = p_chave ORDER BY p.id DESC LIMIT 1",
+    "raises": [],
+    "tables": [
+     "parametros_pagamento"
+    ]
+   },
+   "ausencia_de": {
+    "args": "p_user_id uuid, p_dia date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH hoje AS (SELECT COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia) SELECT jsonb_build_object('user_id', p_user_id, 'origem', y.origem, 'ate', y.fim, 'nome', (SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = p_user_id)) FROM hoje h, LATERAL ( SELECT 'ferias' AS origem, f.fim FROM public.tarefa_ferias f JOIN public.acesso_usuario u ON f.colaborador_id IN (u.colaborador_id, u.dp_colaborador_id) WHERE p_user_id IN (u.auth_user_id, u.user_id) AND f.situacao = 'marcada' AND h.dia BETWEEN f.inicio AND f.fim UNION ALL SELECT 'marcada', a.fim FROM public.ausencias_alcada a WHERE a.user_id = p_user_id AND a.encerrada_em IS NULL AND h.dia BETWEEN a.ini …",
+    "raises": [],
+    "tables": [
+     "acesso_usuario",
+     "ausencias_alcada",
+     "hoje",
+     "profiles",
+     "tarefa_ferias"
+    ]
+   },
+   "pediu_a_conta": {
+    "args": "p_conta_pagar_id uuid, p_user_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p_user_id IS NOT NULL AND (EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.user_id = p_user_id) OR EXISTS (SELECT 1 FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id AND p_user_id IN (s.user_id, s.solicitado_por)))",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "eu_pedi_a_conta": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT private.pediu_a_conta(p_conta_pagar_id, auth.uid())",
+    "raises": [],
+    "tables": []
+   },
+   "titulares_fora": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH t AS ( SELECT p.user_id, bool_or(p.papel = 'diretora_financeira') AS diretora, private.ausencia_de(p.user_id) AS fora, private.pediu_a_conta(p_conta_pagar_id, p.user_id) AS pediu FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio') GROUP BY p.user_id ) SELECT CASE WHEN (bool_or(t.diretora) AND bool_and(NOT t.diretora OR t.fora IS NOT NULL)) OR (bool_and(t.fora IS NOT NULL OR t.pediu) AND bool_or(t.fora IS NOT NULL)) THEN jsonb_agg(t.fora ORDER BY t.fora ->> 'nome') FILTER (WHERE t.fora IS NOT NULL) END FROM t",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento",
+     "t"
+    ]
+   },
+   "quem_pede_nao_paga": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT false",
+    "raises": [],
+    "tables": []
+   },
+   "pediu_e_quer_pagar": {
+    "args": "p_conta_pagar_id uuid, p_user_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT private.quem_pede_nao_paga() AND private.pediu_a_conta(p_conta_pagar_id, p_user_id)",
+    "raises": [],
+    "tables": []
+   },
+   "livre_para_assinar": {
+    "args": "p_user_id uuid, p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.contas_pagar c JOIN public.user_empresas e ON e.empresa_id = c.empresa_id WHERE c.id = p_conta_pagar_id AND e.user_id = p_user_id AND e.ativo) AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = p_user_id AND r.is_active AND r.role IN ('admin', 'financeiro') AND (r.expires_at IS NULL OR r.expires_at > now())) AND private.ausencia_de(p_user_id) IS NULL AND NOT private.pediu_a_conta(p_conta_pagar_id, p_user_id)",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "user_empresas",
+     "user_roles"
+    ]
+   },
+   "substitutos_da_conta": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "SETOF uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH livres AS ( SELECT p.user_id, bool_or(p.papel = 'substituto_diretora') AS principal FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('substituto_diretora', 'substituto_reserva') AND private.livre_para_assinar(p.user_id, p_conta_pagar_id) GROUP BY p.user_id ), dupla AS ( SELECT l.user_id FROM livres l WHERE l.principal OR ((SELECT count(*) FROM livres x WHERE x.principal) < 2 AND NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento t WHERE t.ativo AND t.papel IN ('diretora_financeira', 'socio') AND private.livre_para_assinar(t.user_id, p_conta_pagar_id))) ) SELECT d.user_id FROM dupla d WHERE private.titulares_fora(p_conta_pagar_id) IS NOT NULL AND (SELECT count(*) …",
+    "raises": [],
+    "tables": [
+     "dupla",
+     "livres",
+     "papeis_alcada_pagamento"
+    ]
+   },
+   "substituto_vale": {
+    "args": "p_user_id uuid, p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM private.substitutos_da_conta(p_conta_pagar_id) x(id) WHERE x.id = p_user_id)",
+    "raises": [],
+    "tables": [
+     "private"
+    ]
+   },
+   "conta_assinaturas": {
+    "args": "p_solicitacao_id uuid, p_dupla boolean",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT count(DISTINCT a.user_id)::int FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND (NOT p_dupla OR a.como = 'substituto')",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas"
+    ]
+   },
+   "dupla_libera_em": {
+    "args": "p_solicitacao_id uuid, p_valor_na_alcada numeric",
+    "returns": "timestamptz",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT CASE WHEN count(DISTINCT a.user_id) >= 2 AND p_valor_na_alcada > private.parametro_pagamento('dupla_espera_acima_de') THEN max(a.assinado_em) + make_interval(hours => private.parametro_pagamento('dupla_espera_horas')::int) END FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND a.como = 'substituto'",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas"
+    ]
+   },
+   "avisa_alcada": {
+    "args": "p_quem uuid[], p_titulo text, p_mensagem text, p_conta_pagar_id uuid DEFAULT NULL",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url) SELECT q.id, (SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id), 'alcada', p_titulo, p_mensagem, 'alta', p_conta_pagar_id, CASE WHEN p_conta_pagar_id IS NOT NULL THEN 'conta_pagar' END, '/aprovacoes' FROM (SELECT DISTINCT x AS id FROM unnest(p_quem) x WHERE x IS NOT NULL) q",
+    "raises": [],
+    "tables": [
+     "alertas",
+     "contas_pagar",
+     "unnest"
+    ]
+   },
+   "avisa_ausencia": {
+    "args": "p_user_id uuid, p_inicio date, p_fim date",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT private.avisa_alcada( ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.user_id <> p_user_id), format('%s fora de %s a %s', COALESCE((SELECT COALESCE(x.full_name, x.email) FROM public.profiles x WHERE x.id = p_user_id), 'Quem aprova'), to_char(p_inicio, 'DD/MM'), to_char(p_fim, 'DD/MM/YYYY')), 'Nesses dias, dois substitutos podem ser chamados para assinar juntos.') WHERE EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = p_user_id AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento",
+     "profiles"
+    ]
+   },
+   "ferias_avisa_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.situacao = 'marcada' AND NEW.fim >= CURRENT_DATE AND (TG_OP = 'INSERT' OR (NEW.inicio, NEW.fim, NEW.situacao) IS DISTINCT FROM (OLD.inicio, OLD.fim, OLD.situacao)) THEN PERFORM private.avisa_ausencia(COALESCE(u.auth_user_id, u.user_id), NEW.inicio, NEW.fim) FROM public.acesso_usuario u WHERE NEW.colaborador_id IN (u.colaborador_id, u.dp_colaborador_id); END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "acesso_usuario"
+    ]
+   },
+   "quem_aprova": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "SETOF uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH livres AS ( SELECT DISTINCT p.user_id, p.papel FROM public.papeis_alcada_pagamento p WHERE p.ativo AND private.livre_para_assinar(p.user_id, p_conta_pagar_id) ), conta AS ( SELECT private.valor_para_alcada(c.id, c.valor) <= private.alcada_limite_analista() AS do_analista FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id ), vez AS ( SELECT 1 AS ordem, l.user_id FROM livres l, conta WHERE conta.do_analista AND l.papel = 'analista_financeiro' UNION ALL SELECT 2, l.user_id FROM livres l WHERE l.papel = 'diretora_financeira' UNION ALL SELECT 3, l.user_id FROM livres l WHERE l.papel = 'socio' UNION ALL SELECT 3, s.id FROM private.substitutos_da_conta(p_conta_pagar_id) s(id) ) SELECT DI …",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "livres",
+     "papeis_alcada_pagamento",
+     "private",
+     "vez"
+    ]
+   },
+   "dupla_avisa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_solicitacao uuid := CASE WHEN TG_TABLE_NAME = 'aprovacao_assinaturas' THEN (to_jsonb(NEW) ->> 'solicitacao_id')::uuid ELSE (to_jsonb(NEW) ->> 'id')::uuid END; v_conta uuid; v_status text; v_texto text; v_assinaram uuid[]; v_nomes text; v_titulares uuid[] := ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo AND p.papel IN ('diretora_financeira', 'socio')); v_pediu_titular uuid; v_libera timestamptz; BEGIN SELECT s.conta_pagar_id, s.status, format('R$ %s, %s', translate(to_char(c.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(c.fornecedor_nome, c.descricao, 'conta a pagar')), (SELECT x FROM unnest(v_titulares) x WHERE x IN (s.user_id, s.solicitado_por, …",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "contas_pagar",
+     "papeis_alcada_pagamento",
+     "private",
+     "profiles",
+     "solicitacoes_aprovacao",
+     "unnest",
+     "v_assinaram",
+     "v_conta"
+    ]
+   },
+   "marcar_ausencia_alcada": {
+    "args": "p_inicio date, p_fim date, p_motivo text DEFAULT NULL, p_user_id uuid DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_quem uuid := COALESCE(p_user_id, v_uid); v_id uuid; BEGIN IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_quem AND p.ativo) THEN RAISE EXCEPTION 'A ausência só vale para quem tem papel na alçada' USING ERRCODE = '42501'; END IF; IF v_quem <> v_uid AND NOT EXISTS ( SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo HAVING bool_or(p.papel IN ('diretora_financeira', 'socio')) OR (bool_or(p.papel = 'substituto_reserva') AND NOT bool_or(p.papel = 'substituto_diretora') AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento q WHERE q.user_id = v_quem AND q.ativo AND q.papel IN ( …",
+    "raises": [
+     "A ausência só vale para quem tem papel na alçada",
+     "Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular",
+     "Período inválido: de hoje em diante, até 90 dias",
+     "Já existe uma ausência marcada nesse período"
+    ],
+    "tables": [
+     "ausencias_alcada",
+     "papeis_alcada_pagamento",
+     "profiles",
+     "v_id"
+    ]
+   },
+   "encerrar_ausencia_alcada": {
+    "args": "p_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN UPDATE public.ausencias_alcada a SET encerrada_em = now(), encerrada_por = v_uid WHERE a.id = p_id AND a.encerrada_em IS NULL AND (a.user_id = v_uid OR EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))); IF NOT FOUND THEN RAISE EXCEPTION 'Ausência não encontrada' USING ERRCODE = '42501'; END IF; END",
+    "raises": [
+     "Ausência não encontrada"
+    ],
+    "tables": [
+     "ausencias_alcada",
+     "papeis_alcada_pagamento"
+    ]
+   },
+   "cancelar_liberacao_dupla": {
+    "args": "p_conta_pagar_id uuid, p_motivo text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_solicitacao uuid; BEGIN IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio')) OR NOT EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND public.empresa_acessivel(c.empresa_id)) THEN RAISE EXCEPTION 'Só a Diretora Financeira ou um sócio cancela a liberação' USING ERRCODE = '42501'; END IF; IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN RAISE EXCEPTION 'Diga o motivo do cancelamento' USING ERRCODE = '22023'; END IF; PERFORM 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id FOR UPDATE; IF EXISTS (SELECT 1 FROM pub …",
+    "raises": [
+     "Só a Diretora Financeira ou um sócio cancela a liberação",
+     "Diga o motivo do cancelamento",
+     "O pagamento já saiu ou está saindo",
+     "Este pagamento não foi liberado por dois substitutos"
+    ],
+    "tables": [
+     "aprovacao_assinaturas",
+     "asaas_transfers",
+     "contas_pagar",
+     "papeis_alcada_pagamento",
+     "solicitacoes_aprovacao",
+     "v_solicitacao"
+    ]
+   },
+   "pessoas_da_alcada": {
+    "args": "",
+    "returns": "TABLE (user_id uuid, nome text, papeis text[])",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.user_id, COALESCE(max(x.full_name), max(x.email)), array_agg(DISTINCT p.papel) FROM public.papeis_alcada_pagamento p LEFT JOIN public.profiles x ON x.id = p.user_id WHERE p.ativo AND EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento eu WHERE eu.user_id = auth.uid() AND eu.ativo) GROUP BY p.user_id",
+    "raises": [],
+    "tables": [
+     "papeis_alcada_pagamento",
+     "profiles"
+    ]
+   },
+   "liberados_pela_dupla": {
+    "args": "",
+    "returns": "TABLE (conta_pagar_id uuid, descricao text, fornecedor_nome text, valor numeric, assinaram text, libera_em timestamptz)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT c.id, c.descricao::text, c.fornecedor_nome::text, c.valor, a.nomes, private.dupla_libera_em(s.id, private.valor_para_alcada(c.id, c.valor)) FROM public.contas_pagar c JOIN LATERAL (SELECT x.id, x.status FROM public.solicitacoes_aprovacao x WHERE x.conta_pagar_id = c.id ORDER BY x.solicitado_em DESC, x.created_at DESC, x.id DESC LIMIT 1) s ON s.status = 'aprovado' JOIN LATERAL (SELECT string_agg(COALESCE(p.full_name, p.email), ' e ' ORDER BY y.assinado_em) AS nomes FROM public.aprovacao_assinaturas y LEFT JOIN public.profiles p ON p.id = y.user_id WHERE y.solicitacao_id = s.id AND y.como = 'substituto' HAVING count(*) >= 2) a ON true WHERE c.deleted_at IS NULL AND c.status NOT IN ('pag …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "aprovacao_assinaturas",
+     "contas_pagar",
+     "papeis_alcada_pagamento",
      "profiles",
      "solicitacoes_aprovacao"
     ]
@@ -218967,6 +220409,139 @@
      "_b",
      "_fx",
      "transacoes_bancarias"
+    ]
+   },
+   "assina": {
+    "args": "p text, p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT (r ->> ''status'') || '' '' || (r ->> ''assinaturas'') || ''/'' || (r ->> ''quorum'') FROM public.aprovar_solicitacao_pagamento(%L) r', (SELECT s.id FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = pg_temp.id(p) ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1)))",
+    "raises": [],
+    "tables": [
+     "aprovar_solicitacao_pagamento",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "tela": {
+    "args": "p text, p_quem text, p_campo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.situacao_aprovacao_conta(%L) ->> %L', pg_temp.id(p), p_campo))",
+    "raises": [],
+    "tables": []
+   },
+   "podem": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE((SELECT string_agg(x ->> 'nome', ', ' ORDER BY x ->> 'nome') FROM jsonb_array_elements(NULLIF(pg_temp.tela(p, 'otto', 'substitutos'), '')::jsonb) x), 'ninguém')",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
+   "marca": {
+    "args": "p_quem text, p_de int, p_ate int",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT ''marcada'' FROM public.marcar_ausencia_alcada(%L, %L, ''viagem'')', (SELECT hoje + p_de FROM _fx), (SELECT hoje + p_ate FROM _fx)))",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "marcar_ausencia_alcada"
+    ]
+   },
+   "avisados": {
+    "args": "p_titulo text, p_conta text DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(DISTINCT p.nome, ', ' ORDER BY p.nome), 'ninguém') FROM public.alertas a JOIN _p p ON p.id = a.user_id WHERE a.titulo LIKE p_titulo AND a.entidade_id IS NOT DISTINCT FROM CASE WHEN p_conta IS NOT NULL THEN pg_temp.id(p_conta) END",
+    "raises": [],
+    "tables": [
+     "CASE",
+     "_p",
+     "alertas"
+    ]
+   },
+   "encerra": {
+    "args": "p text, p_total numeric, p_final numeric, p_extra jsonb DEFAULT '{}', p_origem text DEFAULT 'supply'",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN PERFORM pg_temp.receber('compra.encerrada', pg_temp.oc(p), jsonb_build_object('quantidade_total', p_total, 'quantidade_final', p_final, 'motivo', 'fornecedor sem estoque') || p_extra, now(), '{}', p_origem, v); RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok'); END",
+    "raises": [],
+    "tables": [
+     "evento_inbox_erros"
+    ]
+   },
+   "marca_outro": {
+    "args": "p_quem text, p_de_quem text, p_de int",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT ''marcada'' FROM public.marcar_ausencia_alcada(%L, %L, ''faltou'', %L)', (SELECT hoje + p_de FROM _fx), (SELECT hoje + p_de FROM _fx), (SELECT id FROM _p WHERE nome = p_de_quem)))",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_p",
+     "marcar_ausencia_alcada"
+    ]
+   },
+   "cancela": {
+    "args": "p text, p_quem text, p_motivo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api(p_quem, format('SELECT public.cancelar_liberacao_dupla(%L, %L)::text', pg_temp.id(p), p_motivo)), ''), 'cancelada')",
+    "raises": [],
+    "tables": []
+   },
+   "passam_horas": {
+    "args": "p text",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "UPDATE public.aprovacao_assinaturas a SET assinado_em = a.assinado_em - interval '4 hours 5 minutes' FROM public.solicitacoes_aprovacao s WHERE s.id = a.solicitacao_id AND s.conta_pagar_id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "aprovacao_assinaturas",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "ultimo": {
+    "args": "p text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT s.id FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = pg_temp.id(p) ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1",
+    "raises": [],
+    "tables": [
+     "solicitacoes_aprovacao"
     ]
    },
    "lento": {
@@ -219486,19 +221061,6 @@
     "body": "SELECT pg_temp.receber('triagem.ok', pg_temp.oc(p), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_lote, 'lote', p_lote, 'liberacao', p_liberacao, 'quantidade_recebida', p_aprovada, 'quantidade_aprovada', p_aprovada, 'aprovado_em', now())), now() + make_interval(mins => p_min))",
     "raises": [],
     "tables": []
-   },
-   "encerra": {
-    "args": "p text, p_total numeric, p_final numeric, p_extra jsonb DEFAULT '{}', p_origem text DEFAULT 'supply'",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN PERFORM pg_temp.receber('compra.encerrada', pg_temp.oc(p), jsonb_build_object('quantidade_total', p_total, 'quantidade_final', p_final, 'motivo', 'fornecedor sem estoque') || p_extra, now(), '{}', p_origem, v); RETURN COALESCE((SELECT e.erro FROM public.evento_inbox_erros e WHERE e.evento_id = v AND e.resolvido_em IS NULL), 'ok'); END",
-    "raises": [],
-    "tables": [
-     "evento_inbox_erros"
-    ]
    },
    "lote": {
     "args": "p text, p_id text, p_aprovada numeric, p_extra jsonb, p_min int DEFAULT 0",
@@ -221414,16 +222976,6 @@
     "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
    },
    {
-    "function": "solicitacao_registro_da_alcada",
-    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
-   },
-   {
-    "function": "assinatura_devolucao_na_alcada",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql"
-   },
-   {
     "function": "salvar_nfe_autorizada",
     "msg": "not_authenticated",
     "src": "supabase/migrations/20261229110000_nota_credito_e_meta_com_data_de_alteracao.sql"
@@ -221512,81 +223064,6 @@
     "function": "testar_aviso_externo",
     "msg": "Espere um minuto para testar de novo",
     "src": "supabase/migrations/20261229170000_avisos_que_chegam.sql"
-   },
-   {
-    "function": "situacao_aprovacao_conta",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A categoria muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento maior que o saldo da conta",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A data do pagamento não pode ser futura",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "%",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql"
    },
    {
     "function": "contas_pagar_registro_da_alcada",
@@ -221917,6 +223394,151 @@
     "function": "confere_devido_da_compra",
     "msg": "Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ %",
     "src": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "A ausência só vale para quem tem papel na alçada",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "Um titular registra a falta de qualquer pessoa; a reserva, só a de um titular",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "Período inválido: de hoje em diante, até 90 dias",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "marcar_ausencia_alcada",
+    "msg": "Já existe uma ausência marcada nesse período",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "encerrar_ausencia_alcada",
+    "msg": "Ausência não encontrada",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Só a Diretora Financeira ou um sócio cancela a liberação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Diga o motivo do cancelamento",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "O pagamento já saiu ou está saindo",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Este pagamento não foi liberado por dois substitutos",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "O pagamento é aprovado pela tela de aprovações",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "ja_assinou",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A categoria muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento maior que o saldo da conta",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A data do pagamento não pode ser futura",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "%",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Quem pediu o pagamento não pode pagar",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "assinatura_devolucao_na_alcada",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "function": "situacao_aprovacao_conta",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
     "function": "acesso_pode",
@@ -225136,16 +226758,8 @@
      "pior": [
       "compara:src/components/analytics/BenchmarkingSetorial.tsx"
      ],
-     "completo": [
-      "compara:src/components/aprovacoes/WorkflowVisualizer.tsx",
-      "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
-      "escreve:src/components/aprovacoes/WorkflowVisualizer.tsx"
-     ],
-     "atual": [
-      "compara:src/components/aprovacoes/WorkflowVisualizer.tsx",
-      "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx"
-     ],
      "pendente": [
+      "compara:src/components/aprovacoes/AprovacoesPendentes.tsx",
       "compara:src/components/aprovacoes/HistoricoAprovacoes.tsx",
       "compara:src/components/clientes/ClienteDetailDialog.tsx",
       "compara:src/components/cobranca/NegativacoesProtestosPanel.tsx",
@@ -225165,6 +226779,7 @@
       "compara:src/components/reforma-tributaria/RetencoesFonte.tsx",
       "compara:src/components/reforma-tributaria/SplitPaymentPanel.tsx",
       "compara:src/components/vendedores/VendedorDashboard.tsx",
+      "compara:src/hooks/useAprovacoes.ts",
       "compara:src/hooks/useAuditoriaCompliance.ts",
       "compara:src/hooks/useBoletos.ts",
       "compara:src/hooks/useContasPagarLogic.calculos.ts",
@@ -225233,6 +226848,15 @@
       "filtra:supabase/functions/executar-regua-cobranca/index.ts",
       "filtra:supabase/functions/executar-relatorios/index.ts",
       "filtra:supabase/functions/whatsapp-ia-proativo/index.ts"
+     ],
+     "completo": [
+      "compara:src/components/aprovacoes/WorkflowVisualizer.tsx",
+      "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
+      "escreve:src/components/aprovacoes/WorkflowVisualizer.tsx"
+     ],
+     "atual": [
+      "compara:src/components/aprovacoes/WorkflowVisualizer.tsx",
+      "escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx"
      ],
      "aprovado": [
       "compara:src/components/aprovacoes/HistoricoAprovacoes.tsx",
@@ -228329,6 +229953,15 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "ausencias_alcada": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "auth_logs": {
     "rls": "enabled",
     "SELECT": [
@@ -230817,6 +232450,15 @@
      "authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role)"
     ]
    },
+   "parametros_pagamento": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[])"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "parcelas_acordo": {
     "rls": "enabled",
     "SELECT": [
@@ -233298,6 +234940,7 @@
    "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
    "supabase/migrations/20261229170200_saldo_so_com_compra_completa.sql",
    "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+   "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -233307,6 +234950,7 @@
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
+   "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
    "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/cadastro_do_singu.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -233359,13 +235003,17 @@
    "audit_trigger_function",
    "audit_trigger_generic",
    "auditar_acessos_cross_tenant",
+   "ausencia_de",
    "auto_vincular_empresa_padrao",
    "avaliar_regras_duplicidade_pagar",
+   "avisa_alcada",
+   "avisa_ausencia",
    "aviso_de_desempenho_sem_repetir",
    "avisos_externos_situacao",
    "backfill_empresa_id",
    "buscar_fornecedor_do_singu",
    "cadastrar_chave_pix_fornecedor",
+   "cancelar_liberacao_dupla",
    "cancelar_nfe_estornar_xml_destacado",
    "capture_index_usage_snapshot",
    "capture_pg_stat_statements_baseline",
@@ -233401,6 +235049,7 @@
    "confirmar_conciliacao_manual",
    "confirmar_envio_cobranca",
    "consumir_token_reset_senha",
+   "conta_assinaturas",
    "conta_paga_resolve_nao_realizado",
    "contabilizar_movimentacao",
    "contabilizar_movimentacao_registro",
@@ -233424,6 +235073,8 @@
    "devolucao_acompanha_pagamento",
    "dispensa_aprovacao",
    "drop_old_partitions",
+   "dupla_avisa",
+   "dupla_libera_em",
    "emitir_token_reset_senha",
    "emitir_verificacao_email",
    "empresa_acessivel",
@@ -233432,10 +235083,12 @@
    "empresa_membro_ativo",
    "empresa_padrao_id",
    "empresas_unica_padrao",
+   "encerrar_ausencia_alcada",
    "encerrar_compra",
    "enqueue_webhook_retry",
    "ensure_monthly_partitions",
    "escalate_stale_integrity_alerts",
+   "eu_pedi_a_conta",
    "evento_inbox_ao_receber",
    "evento_inbox_processar",
    "eventos_cron_valido",
@@ -233464,6 +235117,7 @@
    "exec_sql",
    "exigencia_fornecedor_ligada",
    "export_asaas_audit_csv",
+   "ferias_avisa_alcada",
    "finance_falha_republicada_entrega",
    "finance_fato_publicar",
    "fn_atualizar_saldo_movimentacao",
@@ -233551,13 +235205,16 @@
    "is_user_locked",
    "ja_saiu",
    "lancamento_contabil_before_insert",
+   "liberados_pela_dupla",
    "liberar_parcelas",
    "listar_auditoria_reset_senha",
+   "livre_para_assinar",
    "log_audit",
    "log_etapa_cobranca_change",
    "log_rpc_observability_call",
    "log_sso_onboarding_event",
    "maintain_monthly_partitions",
+   "marcar_ausencia_alcada",
    "monitor_table_bloat",
    "nfe_apply_manifestacao",
    "nfe_create_conta_pagar_from_nfe",
@@ -233573,7 +235230,11 @@
    "pagamento_na_alcada",
    "pagamentos_da_conta",
    "papel_alcada_vincula_empresas",
+   "parametro_pagamento",
    "pedir_desfazer_pagamento",
+   "pediu_a_conta",
+   "pediu_e_quer_pagar",
+   "pessoas_da_alcada",
    "pode_ver_dado_sensivel",
    "processar_evento_recebido",
    "processar_fila_cobrancas",
@@ -233585,6 +235246,7 @@
    "provisionar_usuario_atual",
    "pulso",
    "quantidade_da_compra",
+   "quem_aprova",
    "quem_pediu_aprovacao",
    "quorum_aprovacao",
    "r2top5_limpa_tentativas",
@@ -233640,6 +235302,8 @@
    "solicitacao_aprovacao_visivel",
    "solicitacao_registro_da_alcada",
    "status_token_reset_senha",
+   "substituto_vale",
+   "substitutos_da_conta",
    "sync_regime_tributario_empresa",
    "tarefas_abrir_papel_vago",
    "tarefas_api_atualizar",
@@ -233699,6 +235363,7 @@
    "tarefas_trata_tipo",
    "tarefas_varrer_atrasos",
    "testar_aviso_externo",
+   "titulares_fora",
    "toggle_cron_job",
    "transferencia_falha_abre_nao_realizado",
    "trava_chaves",
@@ -248440,6 +250105,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ausencias_alcada",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "ausencias_alcada",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "parametros_pagamento",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "parametros_pagamento",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quem_pediu_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quem_pediu_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -251814,7 +253527,7 @@
    "pagamentos_desfeitos"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.42,
+  "tenant_cov": 0.41,
   "soft_delete": [
    [
     "clientes",
@@ -253231,6 +254944,8 @@
    "compras_encerradas": [],
    "pagamentos_desfeitos": [],
    "private.singu_chaves_pix": [],
+   "ausencias_alcada": [],
+   "parametros_pagamento": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -254400,6 +256115,11 @@
     "numeric"
    ],
    [
+    "parametros_pagamento",
+    "valor",
+    "numeric"
+   ],
+   [
     "_t",
     "valores",
     "text"
@@ -255510,7 +257230,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "327/354 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "327/356 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -265141,9 +266861,16 @@
   },
   "src/components/aprovacoes/AprovacoesPendentes.tsx": {
    "path": "src/components/aprovacoes/AprovacoesPendentes.tsx",
-   "lines": 423,
+   "lines": 426,
    "exports": [
     "const AprovacoesPendentes"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    }
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
@@ -265186,6 +266913,27 @@
    ],
    "errors": [
     ">\n            <AlertCircle className="
+   ]
+  },
+  "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx": {
+   "path": "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+   "lines": 156,
+   "exports": [
+    "function AusenciasDaAlcadaCard"
+   ],
+   "html_constraints": [
+    {
+     "field": "ausencia-inicio",
+     "rules": "type=date, required, min=hoje"
+    },
+    {
+     "field": "ausencia-fim",
+     "rules": "type=date, required, min=inicio || hoje"
+    },
+    {
+     "field": "ausencia-motivo",
+     "rules": "max"
+    }
    ]
   },
   "src/components/aprovacoes/ComprasEncerradasCard.tsx": {
@@ -265264,6 +267012,13 @@
     "transition={{ delay: index * 0.03 }}"
    ]
   },
+  "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx": {
+   "path": "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx",
+   "lines": 93,
+   "exports": [
+    "function LiberadosPelaDuplaCard"
+   ]
+  },
   "src/components/aprovacoes/PasswordResetApprovals.tsx": {
    "path": "src/components/aprovacoes/PasswordResetApprovals.tsx",
    "lines": 266,
@@ -265320,6 +267075,13 @@
     "function PedidosDesfazerPagamento"
    ]
   },
+  "src/components/aprovacoes/QuemAssina.tsx": {
+   "path": "src/components/aprovacoes/QuemAssina.tsx",
+   "lines": 64,
+   "exports": [
+    "function QuemAssina"
+   ]
+  },
   "src/components/aprovacoes/WorkflowVisualizer.tsx": {
    "path": "src/components/aprovacoes/WorkflowVisualizer.tsx",
    "lines": 65,
@@ -265361,7 +267123,7 @@
   },
   "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx": {
    "path": "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
-   "lines": 116,
+   "lines": 119,
    "is_test": true,
    "doc": "N-133 - aprovar pagamento passa por confirmação com valor, fornecedor e empresa; só aprova depois de confirmar.",
    "tests": [
@@ -265384,6 +267146,22 @@
     "lista emissão, situação e só o final do hash",
     "estado vazio",
     "estado de erro"
+   ]
+  },
+  "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx": {
+   "path": "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+   "lines": 156,
+   "is_test": true,
+   "tests": [
+    "AusenciasDaAlcadaCard",
+    "quem não tem papel na alçada não vê o cartão",
+    "marca a própria ausência com início, fim e motivo",
+    "titular e reserva escolhem a pessoa; substituto, não",
+    "o titular encerra a ausência de outra pessoa; o substituto só vê",
+    "quem foi marcado como fora por outra pessoa vê quem marcou e desmente",
+    "LiberadosPelaDuplaCard",
+    "sem nada liberado, não aparece",
+    "mostra quem assinou, quando sai, e cancela com motivo"
    ]
   },
   "src/components/aprovacoes/__tests__/ComprasEncerradasCard.test.tsx": {
@@ -265426,6 +267204,19 @@
     "recusar exige motivo",
     "quem pediu só pode cancelar o próprio pedido",
     "sem pedido, o cartão não aparece"
+   ]
+  },
+  "src/components/aprovacoes/__tests__/QuemAssina.test.tsx": {
+   "path": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "QuemAssina",
+    "com todos em serviço e nenhuma assinatura, não aparece",
+    "com a titular fora, diz quem pode assinar e quem já assinou",
+    "avisa quando falta gente para a dupla",
+    "avisa quem pediu que não aprova nem paga",
+    "depois de liberado pela dupla, mostra os dois nomes"
    ]
   },
   "src/components/asaas/AntecipacaoDialog.tsx": {
@@ -273252,7 +275043,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-   "lines": 590,
+   "lines": 603,
    "exports": [
     "function RegistrarPagamentoDialog"
    ],
@@ -273369,14 +275160,16 @@
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx": {
    "path": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-   "lines": 357,
+   "lines": 386,
    "is_test": true,
    "rule_comments": [
     "limite de 5.000 em A e 50.000 em B, um titulo de 10.000 de A seria pago sem"
    ],
    "doc": "Revisao da PR #400 (Codex P2): a alcada consultada tem que ser a da empresa do TITULO. Com o dialogo aberto num titulo da empresa A e a empresa atual trocada para B em outra aba (listener de `storage` em useGlobalFinancialFilter), a consulta passava a usar a alcada de B: com limite de 5.000 em A e 5 …",
    "temporal": [
-    "await screen.findByText('Solicitar Aprovação', {}, { timeout: 5000 })"
+    "await screen.findByRole('button', { name: /Solicitar Aprovação/ }, { timeout: 5000 })",
+    "await screen.findByText('Solicitar Aprovação', {}, { timeout: 5000 })",
+    "const em = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString();"
    ],
    "tests": [
     "RegistrarPagamentoDialog — empresa da alcada",
@@ -273386,6 +275179,8 @@
     "registro legado sem empresa_id cai no filtro global",
     "conta de fornecedor já aprovada: o banco diz se a aprovação ainda vale",
     "ainda vale: Confirmar liberado",
+    "liberado pela dupla, dentro do prazo: não paga nem pede de novo",
+    "quem pediu não paga: botão travado e o motivo na tela",
     "a soma do dia passou do limite: explica e oferece novo pedido",
     "consulta falhou: não paga nem pede de novo, só tenta outra vez",
     "conta sem fornecedor cadastrado",
@@ -273434,7 +275229,7 @@
   },
   "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx": {
    "path": "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-   "lines": 104,
+   "lines": 118,
    "exports": [
     "function PagamentoApprovalAlert"
    ],
@@ -273442,6 +275237,7 @@
     ";\nimport { formatCurrency } from "
    ],
    "rule_comments": [
+    "* Liberado por dois substitutos, à espera do prazo para sair. */",
     "* Aprovada antes, mas a soma do dia passou do limite de quem assinou. */"
    ]
   },
@@ -287843,7 +289639,7 @@
   },
   "src/hooks/useAprovacoes.ts": {
    "path": "src/hooks/useAprovacoes.ts",
-   "lines": 561,
+   "lines": 570,
    "exports": [
     "interface ConfiguracaoAprovacao",
     "interface SolicitacaoAprovacao",
@@ -287966,6 +289762,11 @@
      "field": "status",
      "value": "rejeitado",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -288652,6 +290453,52 @@
    },
    "hooks": [
     "useAuditoriaLancamentos"
+   ]
+  },
+  "src/hooks/useAusenciaAlcada.ts": {
+   "path": "src/hooks/useAusenciaAlcada.ts",
+   "lines": 134,
+   "exports": [
+    "function useAusenciasDaAlcada",
+    "function useLiberadosPelaDupla",
+    "interface NovaAusencia",
+    "const useMarcarAusencia",
+    "const useEncerrarAusencia",
+    "const useCancelarLiberacao"
+   ],
+   "tables": [
+    {
+     "table": "ausencias_alcada",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ausencias_alcada": [
+     "encerrada_em",
+     "fim",
+     "id",
+     "inicio",
+     "motivo",
+     "registrada_por",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "cancelar_liberacao_dupla",
+    "encerrar_ausencia_alcada",
+    "liberados_pela_dupla",
+    "marcar_ausencia_alcada",
+    "pessoas_da_alcada"
+   ],
+   "hooks": [
+    "useAusenciasDaAlcada",
+    "useLiberadosPelaDupla",
+    "useMarcarAusencia",
+    "useEncerrarAusencia",
+    "useCancelarLiberacao"
+   ],
+   "side_effects": [
+    "notify"
    ]
   },
   "src/hooks/useAuth.tsx": {
@@ -296526,7 +298373,7 @@
   },
   "src/hooks/usePapeisAlcadaPagamento.ts": {
    "path": "src/hooks/usePapeisAlcadaPagamento.ts",
-   "lines": 121,
+   "lines": 126,
    "exports": [
     "type PapelAlcada",
     "interface PapelAlcadaPagamento",
@@ -296586,7 +298433,7 @@
    "enums": [
     {
      "name": "PapelAlcada",
-     "values": "analista_financeiro | diretora_financeira"
+     "values": "analista_financeiro | diretora_financeira | socio | substituto_diretora | substituto_reserva"
     }
    ],
    "hooks": [
@@ -299772,7 +301619,7 @@
   },
   "src/hooks/useSituacaoAprovacaoConta.ts": {
    "path": "src/hooks/useSituacaoAprovacaoConta.ts",
-   "lines": 43,
+   "lines": 52,
    "exports": [
     "type SituacaoCadastro",
     "interface SituacaoAprovacaoConta",
@@ -301826,12 +303673,16 @@
   },
   "src/hooks/__tests__/useAprovarSolicitacao.link.test.tsx": {
    "path": "src/hooks/__tests__/useAprovarSolicitacao.link.test.tsx",
-   "lines": 38,
+   "lines": 59,
    "is_test": true,
    "doc": "N-077 - aprovação confirmada: o toast ganha \"Ver conta\" com a conta a pagar da solicitação aprovada (lida do cache de pendentes).",
    "tests": [
     "useAprovarSolicitacao — link no toast (N-077)",
-    "aponta "
+    "aponta ",
+    "primeira de duas assinaturas: não diz que o pagamento foi liberado"
+   ],
+   "side_effects": [
+    "notify"
    ]
   },
   "src/hooks/__tests__/useAsaas.test.tsx": {
@@ -305158,7 +307009,7 @@
   },
   "src/lib/alcadaPagamento.ts": {
    "path": "src/lib/alcadaPagamento.ts",
-   "lines": 30,
+   "lines": 31,
    "exports": [
     "interface ContaDaAlcada",
     "function exigeAprovacao",
@@ -323214,7 +325065,7 @@
   },
   "src/pages/Aprovacoes.tsx": {
    "path": "src/pages/Aprovacoes.tsx",
-   "lines": 89,
+   "lines": 93,
    "exports": [
     "default Aprovacoes"
    ],
@@ -325966,7 +327817,7 @@
   },
   "src/pages/admin/AlcadaPagamentoAdmin.tsx": {
    "path": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-   "lines": 229,
+   "lines": 232,
    "exports": [
     "function AlcadaPagamentoAdmin"
    ]
@@ -356325,6 +358176,22 @@
     "asaas"
    ]
   },
+  "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql": {
+   "path": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+   "lines": 1175,
+   "temporal": [
+    "'liberada_em', v_chave.cadastrada_em + interval '24 hours');",
+    "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql": {
+   "path": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
+   "lines": 24
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -356429,7 +358296,7 @@
   },
   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql": {
    "path": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
-   "lines": 262,
+   "lines": 265,
    "is_test": true,
    "temporal": [
     "SELECT sol_pendente, u1, conta_alta, u1, 'pendente', now() - interval '1 hour' FROM _fx;"
@@ -356438,7 +358305,7 @@
   },
   "supabase/tests/sql/alcada_diretora_financeira.test.sql": {
    "path": "supabase/tests/sql/alcada_diretora_financeira.test.sql",
-   "lines": 245,
+   "lines": 247,
    "is_test": true,
    "side_effects": [
     "asaas"
@@ -356447,7 +358314,7 @@
   },
   "supabase/tests/sql/alcada_pela_api.test.sql": {
    "path": "supabase/tests/sql/alcada_pela_api.test.sql",
-   "lines": 285,
+   "lines": 287,
    "is_test": true,
    "side_effects": [
     "asaas"
@@ -356458,6 +358325,17 @@
    "path": "supabase/tests/sql/arquivar_linha_removida.test.sql",
    "lines": 50,
    "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql": {
+   "path": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+   "lines": 249,
+   "is_test": true,
+   "temporal": [
+    "SELECT c.forn, empresa, 'CNPJ', f.cnpj, f.cnpj, 'validada', now() - interval '3 days', compras, '_t', dora, now() - interval '2 days' FROM _c c JOIN public.forn …",
+    "SELECT ok(pg_temp.tela('s4', 'otto', 'libera_em')::timestamptz BETWEEN now() + interval '4 hours' AND clock_timestamp() + interval '4 hours', 'a tela diz quando …",
+    "UPDATE public.user_roles SET expires_at = now() - interval '1 day' WHERE user_id = (SELECT beto FROM _fx);"
+   ],
    "uses_service_role": true
   },
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql": {
@@ -356534,7 +358412,7 @@
   },
   "supabase/tests/sql/devolucao_sinal.test.sql": {
    "path": "supabase/tests/sql/devolucao_sinal.test.sql",
-   "lines": 151,
+   "lines": 153,
    "is_test": true,
    "uses_service_role": true
   },
@@ -356564,7 +358442,7 @@
   },
   "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql": {
    "path": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-   "lines": 292,
+   "lines": 294,
    "is_test": true,
    "uses_service_role": true
   },
@@ -356597,7 +358475,7 @@
   },
   "supabase/tests/sql/ida_e_volta_supply.test.sql": {
    "path": "supabase/tests/sql/ida_e_volta_supply.test.sql",
-   "lines": 184,
+   "lines": 186,
    "is_test": true,
    "temporal": [
     "'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');",
@@ -356702,7 +358580,7 @@
   },
   "supabase/tests/sql/quem_pediu_aprovacao.test.sql": {
    "path": "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
-   "lines": 59,
+   "lines": 69,
    "is_test": true
   },
   "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql": {
@@ -356762,7 +358640,7 @@
   },
   "supabase/tests/sql/trava_pix_fornecedor.test.sql": {
    "path": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-   "lines": 276,
+   "lines": 278,
    "is_test": true,
    "temporal": [
     "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours'"
@@ -356774,10 +358652,108 @@
   }
  },
  "git": {
-  "sha": "6ff21dc2faa73bbc363229ceb9b0fbcc98138cea",
+  "sha": "4c278672b58ac319a8173edb72e12afae7199d94",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "4c27867",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "31f2e0a",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "9d70af3",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "ab0cf56",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "23c4cf3",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "8fd7822",
+    "date": "2026-12-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump react-day-picker from 10.0.2 to 10.0.3 (#1471)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "b8b753c",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)",
+    "files": [
+     "src/components/aprovacoes/AprovacoesPendentes.tsx",
+     "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+     "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx",
+     "src/components/aprovacoes/QuemAssina.tsx",
+     "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
+     "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
+     "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+     "src/hooks/__tests__/useAprovarSolicitacao.link.test.tsx",
+     "src/hooks/useAprovacoes.ts",
+     "src/hooks/useAusenciaAlcada.ts",
+     "src/hooks/usePapeisAlcadaPagamento.ts",
+     "src/hooks/useSituacaoAprovacaoConta.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/alcadaPagamento.ts",
+     "src/pages/Aprovacoes.tsx",
+     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+     "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+     "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
+     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+     "supabase/tests/sql/alcada_pela_api.test.sql",
+     "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+     "supabase/tests/sql/devolucao_sinal.test.sql",
+     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+     "supabase/tests/sql/ida_e_volta_supply.test.sql",
+     "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
+     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
+    ]
+   },
    {
     "sha": "6ff21dc",
     "date": "2026-12-28",
@@ -357471,121 +359447,67 @@
      "supabase/functions/mcp-query/fin02_somente_leitura_test.ts",
      "supabase/functions/mcp-query/index.ts"
     ]
-   },
-   {
-    "sha": "84031d2",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: papel de admin desativado ou vencido não cria token SCIM (#1398)",
-    "files": [
-     "supabase/migrations/20261226234500_scim_tokens_papel_revogado_nao_autoriza.sql"
-    ]
-   },
-   {
-    "sha": "ebcd433",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: assistente pergunta em qual empresa criar a conta (#1434)",
-    "files": [
-     "src/hooks/__tests__/usePerguntarEmpresa.test.tsx",
-     "src/hooks/expert-actions/__tests__/financial-actions.colunas.test.ts",
-     "src/hooks/expert-actions/financial-actions.ts",
-     "src/hooks/useExpertActions.ts",
-     "src/hooks/usePerguntarEmpresa.tsx",
-     "src/pages/Expert.tsx",
-     "src/pages/__tests__/Expert.confirmacao-exclusao.test.tsx"
-    ]
-   },
-   {
-    "sha": "fec684b",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: quem vendeu o pedido não decide o próprio crédito (#1435)",
-    "files": [
-     "src/components/clientes/DialogoAnaliseCredito.tsx",
-     "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
-     "src/hooks/useAnalisesCredito.ts",
-     "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v1.json",
-     "supabase/functions/_shared/__contracts__/json-schema/credito-solicitacao.v2.json",
-     "supabase/functions/_shared/credito/regras.ts",
-     "supabase/functions/_shared/credito/regras_test.ts",
-     "supabase/functions/_shared/credito/schemas.ts",
-     "supabase/functions/credito-analise/index.ts",
-     "supabase/functions/credito-analise/vendedor_test.ts"
-    ]
-   },
-   {
-    "sha": "74afe27",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: PF Vinculada usa a regra da Lei 15.270 e otimiza o pró-labore de fato (#1414)",
-    "files": [
-     "src/components/tributario/pf/ResultadoPf.tsx",
-     "src/lib/tributario/__tests__/pf-vinculada.test.ts",
-     "src/lib/tributario/pf-vinculada.ts",
-     "src/pages/tributario/PfVinculada.tsx",
-     "src/pages/tributario/__tests__/PfVinculada.resultadoPf.test.tsx"
-    ]
-   },
-   {
-    "sha": "b1742b9",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: PDF executivo tributário volta a ser gerado (import do jspdf-autotable) (#1427)",
-    "files": [
-     "supabase/functions/gerar-pdf-tributario/index.ts"
-    ]
-   },
-   {
-    "sha": "762fc9f",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: calculadora tributária usa dados reais corretos e soma o Simples completo (#1417)",
-    "files": [
-     "src/components/tributario/calculadora/HistoricoCenariosCalculadora.tsx",
-     "src/components/tributario/dashboard/CalculadoraWidget.tsx",
-     "src/hooks/__tests__/supabaseErroPropagado.test.tsx",
-     "src/hooks/__tests__/useCalculadoraDadosReais.test.tsx",
-     "src/hooks/useCalculadoraDadosReais.ts",
-     "src/lib/tributario/calculadora/__tests__/regimes.test.ts",
-     "src/lib/tributario/calculadora/reforma-tributaria.ts",
-     "src/lib/tributario/calculadora/simples-nacional.ts",
-     "src/lib/tributario/calculadora/types.ts",
-     "src/pages/tributario/CalculadoraTributaria.helpers.ts",
-     "src/pages/tributario/CalculadoraTributaria.parts.tsx",
-     "src/pages/tributario/CalculadoraTributaria.tsx",
-     "src/pages/tributario/__tests__/CalculadoraTributaria.tela.test.tsx",
-     "src/pages/tributario/__tests__/CalculadoraTributaria.validacao.test.ts"
-    ]
-   },
-   {
-    "sha": "f3d4016",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix: auditoria de overlay não mostra sucesso em erro e segue os papéis da RLS (#1425)",
-    "files": [
-     "src/pages/tributario/AuditoriaOverlay.tsx",
-     "src/pages/tributario/__tests__/AuditoriaOverlay.acesso.test.tsx",
-     "supabase/functions/overlay-rejeicoes-auditoria/index.test.ts",
-     "supabase/functions/overlay-rejeicoes-auditoria/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-    3
+    "bun.lock",
+    7
+   ],
+   [
+    "package.json",
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
-    3
+    4
    ],
    [
     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    3
+    4
    ],
    [
     "supabase/tests/sql/alcada_pela_api.test.sql",
+    4
+   ],
+   [
+    "src/components/aprovacoes/AprovacoesPendentes.tsx",
+    3
+   ],
+   [
+    "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
+    3
+   ],
+   [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    3
+   ],
+   [
+    "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    3
+   ],
+   [
+    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+    3
+   ],
+   [
+    "src/hooks/useSituacaoAprovacaoConta.ts",
+    3
+   ],
+   [
+    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    3
+   ],
+   [
+    "supabase/tests/sql/devolucao_sinal.test.sql",
+    3
+   ],
+   [
+    "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    3
+   ],
+   [
+    "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
     3
    ],
    [
@@ -357593,63 +359515,19 @@
     3
    ],
    [
-    "src/components/aprovacoes/AprovacoesPendentes.tsx",
+    "src/hooks/useAprovacoes.ts",
     2
    ],
    [
-    "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
+    "src/hooks/usePapeisAlcadaPagamento.ts",
     2
    ],
    [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "src/lib/alcadaPagamento.ts",
     2
    ],
    [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
-    2
-   ],
-   [
-    "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-    2
-   ],
-   [
-    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-    2
-   ],
-   [
-    "src/hooks/useSituacaoAprovacaoConta.ts",
-    2
-   ],
-   [
-    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/devolucao_sinal.test.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/ida_e_volta_supply.test.sql",
-    2
-   ],
-   [
-    "src/pages/Index.tsx",
-    2
-   ],
-   [
-    "scripts/integrity/16_isolamento_empresa.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
-    2
-   ],
-   [
-    "src/components/tesouraria/FluxoInterEmpresas.tsx",
-    2
-   ],
-   [
-    "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    "src/pages/Aprovacoes.tsx",
     2
    ]
   ]

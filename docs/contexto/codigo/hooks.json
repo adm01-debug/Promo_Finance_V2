@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 365,
+ "total": 366,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1889,7 +1889,7 @@
     "useUpdateFluxoNivel",
     "useVerificarAprovacaoNecessaria"
    ],
-   "linhas": 560,
+   "linhas": 569,
    "dominio": "hooks",
    "tabelas": [
     "aprovacao_comentarios",
@@ -2287,6 +2287,43 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useAusenciaAlcada.ts",
+   "hooks_exportados": [
+    "useAusenciasDaAlcada",
+    "useCancelarLiberacao",
+    "useEncerrarAusencia",
+    "useLiberadosPelaDupla",
+    "useMarcarAusencia"
+   ],
+   "linhas": 133,
+   "dominio": "hooks",
+   "tabelas": [
+    "ausencias_alcada"
+   ],
+   "rpcs": [
+    "cancelar_liberacao_dupla",
+    "encerrar_ausencia_alcada",
+    "liberados_pela_dupla",
+    "marcar_ausencia_alcada",
+    "pessoas_da_alcada"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMuda",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
+    "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useAuth.tsx",
    "hooks_exportados": [
     "useAuth"
@@ -2300,7 +2337,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 180,
+   "usado_por": 181,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/AvisoAlertasSemSair.tsx",
@@ -6673,7 +6710,7 @@
     "useRevogarPapelAlcada",
     "useUsuariosParaAlcada"
    ],
-   "linhas": 120,
+   "linhas": 125,
    "dominio": "hooks",
    "tabelas": [
     "papeis_alcada_pagamento",
@@ -8393,7 +8430,7 @@
    "hooks_exportados": [
     "useSituacaoAprovacaoConta"
    ],
-   "linhas": 42,
+   "linhas": 51,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -8404,8 +8441,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/aprovacoes/QuemAssina.tsx",
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "src/components/contas-pagar/registrar-pagamento/AvisoFornecedorCadastro.tsx",
     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx"
