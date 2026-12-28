@@ -140,6 +140,7 @@ verify_jwt = false
 [functions.portal-cliente]
 verify_jwt = false
 
+# verify_jwt=false: fluxo pre-login do contador - o token de convite e um JWT assinado por CONTADOR_INVITE_SECRET e verificado com HMAC em importHmacKey; nao existe sessao Supabase neste ponto
 [functions.validar-token-contador]
 verify_jwt = false
 
