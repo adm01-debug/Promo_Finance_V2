@@ -129,9 +129,8 @@ export function EmpresaScopeProvider({ children }: { children: ReactNode }) {
 
     setFocusedIdState((prev) => {
       if (prev && validIds.has(prev)) return prev;
-      // fallback: empresa padrão ou primeira
-      const def = vinculos.find((v) => v.is_default) ?? vinculos[0];
-      return def?.empresa_id ?? null;
+      // A lista já vem com a empresa real e padrão na frente (ordenarEmpresas).
+      return vinculos[0]?.empresa_id ?? null;
     });
   }, [vinculos, isLoading]);
 

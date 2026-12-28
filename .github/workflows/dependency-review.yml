@@ -25,9 +25,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
 
+      # Check obrigatório: sem dependência nem action alterada não há o que revisar.
+      - name: Ver se a mudança exige esta verificação
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          exige: '(^|/)package\.json$|lock|(^|/)deno\.json$|(^|/)import_map\.json$|requirements.*\.txt$|^\.github/'
+
       - name: Dependency Review
+        if: steps.escopo.outputs.rodar == 'true'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v4
         with:
           # Bloquear qualquer vulnerabilidade (low → critical)

@@ -16,7 +16,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(32);
+SELECT plan(33);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -26,29 +26,51 @@ SELECT
   gen_random_uuid() AS empresa,
   gen_random_uuid() AS fornecedor,
   gen_random_uuid() AS conta_baixa,   -- R$ 4.000
+  gen_random_uuid() AS conta_gemea,   -- outra de R$ 4.000
+  gen_random_uuid() AS sol_gemea,
   gen_random_uuid() AS conta_alta,    -- R$ 8.000
   gen_random_uuid() AS conta_enorme,  -- R$ 1.000.000 (sem teto)
   gen_random_uuid() AS sol_baixa,
   gen_random_uuid() AS sol_alta,
   gen_random_uuid() AS sol_enorme;
 
+-- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
+-- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
+-- superusuário, só para montar e conferir o cenário.
+CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', p::text, true),
+         set_config('request.jwt.claim.role', 'authenticated', true),
+         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
+         set_config('role', 'authenticated', true);
+$$;
+CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', 'service_role', true),
+         set_config('request.jwt.claims', '{"role":"service_role"}', true),
+         set_config('role', 'service_role', true);
+$$;
+CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
+         set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+$$;
+GRANT SELECT ON _fx TO PUBLIC;
+
 INSERT INTO auth.users (id, aud, role, email)
 SELECT u, 'authenticated', 'authenticated', u::text || '@teste.invalid'
 FROM _fx, LATERAL (VALUES (solicitante), (analista), (coordenador)) v(u);
 
-CREATE FUNCTION pg_temp.como(p_user uuid) RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', p_user::text, true),
-         set_config('request.jwt.claims',
-                    json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
-$$;
-
 CREATE FUNCTION pg_temp.reservar(p_conta uuid, p_valor numeric, p_idem text,
                                  p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false)
-RETURNS jsonb LANGUAGE sql AS $$
-  SELECT public.reservar_pix_fornecedor(
+RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v jsonb;
+BEGIN
+  PERFORM pg_temp.como_servico();
+  v := public.reservar_pix_fornecedor(
     (SELECT solicitante FROM _fx), (SELECT empresa FROM _fx), p_conta, p_valor, p_idem,
     p_chave, 'teste', p_confirmar);
-$$;
+  PERFORM pg_temp.dono();
+  RETURN v;
+END $$;
 
 INSERT INTO public.empresas (id, user_id, razao_social)
 SELECT empresa, solicitante, '_t trava pix' FROM _fx;
@@ -63,17 +85,20 @@ FROM _fx, LATERAL (VALUES (solicitante), (analista), (coordenador)) v(u);
 
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT analista, 'analista_financeiro' FROM _fx
-UNION ALL SELECT coordenador, 'coordenador_financeiro' FROM _fx;
+UNION ALL SELECT coordenador, 'diretora_financeira' FROM _fx;
 
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id)
 SELECT fornecedor, '_t Fornecedor Teste', '11.222.333/0001-81', empresa FROM _fx;
 
+-- Vencimentos diferentes: no mesmo dia a alçada somaria todas (DD-43).
 INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id)
 SELECT conta_baixa, '_t baixa', 4000, DATE '2001-01-10', 'pendente', empresa, fornecedor, solicitante FROM _fx
 UNION ALL
-SELECT conta_alta, '_t alta', 8000, DATE '2001-01-10', 'pendente', empresa, fornecedor, solicitante FROM _fx
+SELECT conta_gemea, '_t gemea', 4000, DATE '2001-01-13', 'pendente', empresa, fornecedor, solicitante FROM _fx
 UNION ALL
-SELECT conta_enorme, '_t enorme', 1000000, DATE '2001-01-10', 'pendente', empresa, fornecedor, solicitante FROM _fx;
+SELECT conta_alta, '_t alta', 8000, DATE '2001-01-11', 'pendente', empresa, fornecedor, solicitante FROM _fx
+UNION ALL
+SELECT conta_enorme, '_t enorme', 1000000, DATE '2001-01-12', 'pendente', empresa, fornecedor, solicitante FROM _fx;
 
 -- 1. Sem chave cadastrada ---------------------------------------------------
 SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k1') ->> 'codigo',
@@ -96,6 +121,7 @@ SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k2') ->> 'codig
           'chave_aguardando_validacao', 'chave sem validação: recusa');
 
 -- 4. Validação: exige papel e a referência da gravação ----------------------
+SELECT pg_temp.como((SELECT solicitante FROM _fx));
 SELECT throws_ok(
   $$ SELECT public.validar_chave_pix_fornecedor((SELECT id FROM _chave), 'https://meet.google.com/gravacao-1') $$,
   '42501', 'sem_papel_para_validar', 'quem não tem papel de alçada não valida a chave');
@@ -118,6 +144,7 @@ SELECT ok((SELECT validada_por = (SELECT analista FROM _fx) AND validada_em IS N
 SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k3') ->> 'codigo',
           'chave_em_espera', 'chave validada dentro das 24 h: recusa');
 
+SELECT pg_temp.dono();
 UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours'
  WHERE id = (SELECT id FROM _chave);
 
@@ -160,10 +187,18 @@ SELECT is((SELECT (r -> 'reserva' ->> 'conta_pagar_id')::uuid FROM _r), (SELECT 
 SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k7') ->> 'nova',
           'false', 'mesma chave de idempotência não gera nova reserva');
 
--- 11. Duplicado no dia: pede confirmação ------------------------------------
-SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k8') ->> 'codigo',
+-- 11. Um PIX por saldo; igual para outra conta no dia pede confirmação ---------
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k8', NULL, true) ->> 'codigo',
+          'valor_invalido', 'conta com o saldo todo já enviado não recebe outro PIX, nem confirmando');
+SELECT pg_temp.como((SELECT solicitante FROM _fx));
+INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por)
+SELECT sol_gemea, solicitante, conta_gemea, solicitante FROM _fx;
+SELECT pg_temp.como((SELECT coordenador FROM _fx));
+SELECT public.aprovar_solicitacao_pagamento((SELECT sol_gemea FROM _fx));
+SELECT pg_temp.dono();
+SELECT is(pg_temp.reservar((SELECT conta_gemea FROM _fx), 4000, 'k8') ->> 'codigo',
           'possivel_duplicidade', 'mesma chave + valor + fornecedor no dia: pede confirmação');
-SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k9', NULL, true) ->> 'liberado',
+SELECT is(pg_temp.reservar((SELECT conta_gemea FROM _fx), 4000, 'k9', NULL, true) ->> 'liberado',
           'true', 'com confirmação explícita: libera');
 SELECT is((SELECT metadata ->> 'duplicidade_confirmada' FROM public.asaas_transfers
             WHERE idempotency_key = 'k9'), 'true', 'confirmação de duplicidade fica registrada');
@@ -217,6 +252,8 @@ SELECT pg_temp.como((SELECT solicitante FROM _fx));
 SELECT public.cadastrar_chave_pix_fornecedor((SELECT fornecedor FROM _fx), '11222333000181', 'CNPJ', '11222333000181');
 SELECT is((SELECT status FROM public.fornecedor_chaves_pix WHERE id = (SELECT id FROM _chave)),
           'revogada', 'troca de chave revoga a anterior');
+SELECT pg_temp.dono();
+UPDATE public.asaas_transfers SET status = 'FAILED' WHERE idempotency_key = 'k13';
 SELECT is(pg_temp.reservar((SELECT conta_enorme FROM _fx), 1, 'k14') ->> 'codigo',
           'chave_aguardando_validacao', 'chave trocada volta a ficar bloqueada');
 

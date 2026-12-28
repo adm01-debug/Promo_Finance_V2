@@ -163,7 +163,7 @@ describe('separarBaixaEmMassa', () => {
         { id: 'sem-status', valor: 10, status: null },
       ],
       new Map(),
-      (valor) => valor >= 1000
+      ({ valor }) => valor >= 1000
     );
     expect(r.elegiveis).toEqual(['ok', 'ok2', 'ok3']);
     expect(r.puladasAprovacao).toEqual(['sem-aprovacao']);

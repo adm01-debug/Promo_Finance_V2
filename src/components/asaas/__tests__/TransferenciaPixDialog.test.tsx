@@ -11,6 +11,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const { mockMutateAsync } = vi.hoisted(() => ({ mockMutateAsync: vi.fn() }));
 
+const { mockEmUso } = vi.hoisted(() => ({
+  mockEmUso: vi.fn(() => ({ empresa: null, opcoes: [] as unknown[], temEscolha: false })),
+}));
+vi.mock('@/hooks/useEmpresaEmUso', () => ({ useEmpresaEmUso: () => mockEmUso() }));
 vi.mock('@/hooks/useAsaas', () => ({
   useAsaas: () => ({
     transferirPix: { mutateAsync: mockMutateAsync, isPending: false },
@@ -116,5 +120,21 @@ describe('TransferenciaPixDialog — idempotência', () => {
       empresa_id: EMPRESA,
     });
     expect(typeof payloads()[0].idempotency_key).toBe('string');
+  });
+
+  it('com mais de uma empresa, a confirmação diz de qual conta sai', async () => {
+    mockEmUso.mockReturnValue({
+      empresa: null,
+      opcoes: [{ id: EMPRESA, nome: 'Matriz', cnpj: '11' }],
+      temEscolha: true,
+    });
+    renderDialogo();
+    fireEvent.change(screen.getByPlaceholderText('100.00'), { target: { value: '100' } });
+    fireEvent.change(screen.getByPlaceholderText('Chave Pix do destinatário'), {
+      target: { value: CPF_VALIDO },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /enviar pix/i }));
+    await waitFor(() => expect(document.body.textContent).toContain('saindo da conta de Matriz'));
+    expect(document.body.textContent).toContain('Empresa: Matriz');
   });
 });

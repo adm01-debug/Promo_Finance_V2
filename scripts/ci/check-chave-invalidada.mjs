@@ -19,7 +19,16 @@ export const EXCECOES = {
   'promo-finance': 'fábrica de queryKeys; as raízes filhas têm leitor próprio',
 };
 
-const IGNORAR = [/__tests__[\\/]/, /\.(test|spec)\.tsx?$/, /[\\/]node_modules[\\/]/];
+// `src/vendor/` fica de fora: é cópia selada de outro repositório
+// (`.promo-tarefas.lock`, conferida por `scripts/check-promo-tarefas.mjs`). As
+// chaves de lá são montadas por função (`avisosKey(...)`), que este verificador
+// não resolve, e a cópia não pode ser editada aqui para satisfazê-lo.
+export const IGNORAR = [
+  /__tests__[\\/]/,
+  /\.(test|spec)\.tsx?$/,
+  /[\\/]node_modules[\\/]/,
+  /(^|[\\/])src[\\/]vendor[\\/]/,
+];
 const INVALIDA = new Set(['invalidateQueries', 'refetchQueries', 'resetQueries']);
 const LE = new Set(['useQuery', 'useInfiniteQuery', 'useQueries', 'useSuspenseQuery']);
 

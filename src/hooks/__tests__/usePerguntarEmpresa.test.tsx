@@ -8,9 +8,9 @@ vi.mock('@/contexts/useEmpresaScope', () => ({ useEmpresaScope: () => mockScope(
 
 import { usePerguntarEmpresa } from '../usePerguntarEmpresa';
 
-const empresa = (id: string, nome: string) => ({
+const empresa = (id: string, nome: string, ativo = true) => ({
   empresa_id: id,
-  empresa: { id, razao_social: nome, nome_fantasia: null, cnpj: `cnpj-${id}` },
+  empresa: { id, razao_social: nome, nome_fantasia: null, cnpj: `cnpj-${id}`, ativo },
 });
 
 function Tela() {
@@ -58,5 +58,15 @@ describe('usePerguntarEmpresa', () => {
     await userEvent.click(screen.getByText('criar'));
     await waitFor(() => expect(screen.getByTestId('resposta')).toHaveTextContent('e1'));
     expect(screen.queryByText('Em qual empresa?')).not.toBeInTheDocument();
+  });
+
+  it('empresa desativada não aparece na lista', async () => {
+    mockScope.mockReturnValue({
+      availableEmpresas: [empresa('e1', 'A'), empresa('e2', 'B'), empresa('e3', 'Fechada', false)],
+    });
+    render(<Tela />);
+    await userEvent.click(screen.getByText('criar'));
+    await screen.findByText('Em qual empresa?');
+    expect(screen.queryByText('Fechada')).not.toBeInTheDocument();
   });
 });

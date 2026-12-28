@@ -109,8 +109,11 @@ describe('ImportLancamentosCSVDialog — trabalho não salvo', () => {
 
     await userEvent.keyboard('{Escape}');
     expect(await screen.findByText('Descartar a importação em andamento?')).toBeInTheDocument();
-    // O preview continua lá.
-    expect(screen.getByRole('button', { name: /Importar 1 lançamento/ })).toBeInTheDocument();
+    // Fica por baixo da confirmação, que é modal: continua na tela, fora do alcance.
+    expect(
+      screen.getByRole('button', { name: /Importar 1 lançamento/, hidden: true })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Importar 1 lançamento/ })).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: 'Continuar importação' }));
     await waitFor(() =>
@@ -140,7 +143,11 @@ describe('ImportLancamentosCSVDialog — trabalho não salvo', () => {
 
     // O arquivo lido não some em silêncio: o Voltar pede confirmação.
     expect(await screen.findByText('Descartar a importação em andamento?')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Importar 1 lançamento/ })).toBeInTheDocument();
+    // Fica por baixo da confirmação, que é modal: continua na tela, fora do alcance.
+    expect(
+      screen.getByRole('button', { name: /Importar 1 lançamento/, hidden: true })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Importar 1 lançamento/ })).toBeNull();
 
     await userEvent.click(screen.getByRole('button', { name: 'Continuar importação' }));
     await waitFor(() =>

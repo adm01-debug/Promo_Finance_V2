@@ -13,6 +13,8 @@ import { sounds } from '@/lib/sound-feedback';
 import { haptic } from '@/lib/haptic-feedback';
 import { formatCurrency, todayISOLocal } from '@/lib/formatters';
 import { logger } from '@/lib/logger';
+import { useSituacaoAprovacaoConta } from '@/hooks/useSituacaoAprovacaoConta';
+import { exigeAprovacao } from '@/lib/alcadaPagamento';
 import {
   Dialog,
   DialogContent,
@@ -78,10 +80,10 @@ export function RegistrarPagamentoDialog({
   const percentualPago = conta ? ((conta.valor_pago || 0) / conta.valor) * 100 : 0;
 
   // Check if this payment requires approval
-  const requerAprovacao = useMemo(() => {
-    if (!conta || !configAprovacao?.ativo) return false;
-    return conta.valor >= configAprovacao.valor_minimo_aprovacao;
-  }, [conta, configAprovacao]);
+  const requerAprovacao = useMemo(
+    () => !!conta && exigeAprovacao(conta, configAprovacao),
+    [conta, configAprovacao]
+  );
 
   // Check if there's a pending approval request
   const {
@@ -115,7 +117,7 @@ export function RegistrarPagamentoDialog({
   // sob uma rejeição/pendência que ainda não apareceu.
   const consultaSolicitacaoNaoResolvida =
     requerAprovacao && (carregandoSolicitacao || erroSolicitacao);
-  const estaAprovado = useMemo(() => {
+  const pedidoAprovado = useMemo(() => {
     if (consultaSolicitacaoNaoResolvida) return false;
     if (solicitacaoPendente != null) return solicitacaoPendente.status === 'aprovado';
     return conta?.aprovado_por != null && conta?.aprovado_em != null;
@@ -127,7 +129,6 @@ export function RegistrarPagamentoDialog({
   // tratamento que `useContasPagarLogic.handleBulkMarkAsPaid` (:372) já dá à
   // baixa em massa, e que o comentário de lá diz existir aqui.
   const alcadaNaoResolvida = alcada.isPending || alcada.isError;
-  const aprovacaoBloqueada = alcadaNaoResolvida || (requerAprovacao && !estaAprovado);
   const temSolicitacaoPendente = solicitacaoPendente?.status === 'pendente';
   const solicitacaoRejeitada = solicitacaoPendente?.status === 'rejeitado';
 
@@ -139,6 +140,19 @@ export function RegistrarPagamentoDialog({
       observacoes: '',
     },
   });
+
+  // Aprovada, mas ainda vale? Outra conta do mesmo fornecedor pode ter levado a soma do
+  // dia para a faixa de cima. Quem responde é o banco; enquanto não responde, não paga.
+  const confereSituacao = requerAprovacao && pedidoAprovado && !!conta?.fornecedor_id;
+  const situacao = useSituacaoAprovacaoConta(
+    conta?.id,
+    form.watch('data_pagamento'),
+    open && confereSituacao
+  );
+  const aprovacaoVencida = confereSituacao && situacao.data?.liberada === false;
+  const situacaoNaoResolvida = confereSituacao && (situacao.isPending || situacao.isError);
+  const estaAprovado = pedidoAprovado && !aprovacaoVencida && !situacaoNaoResolvida;
+  const aprovacaoBloqueada = alcadaNaoResolvida || (requerAprovacao && !estaAprovado);
 
   // RB-011: pagamento manual só fecha com comprovante. O banco recusa sem ele;
   // aqui o arquivo sobe antes (edge upload-anexo, que confere os magic bytes).
@@ -217,6 +231,8 @@ export function RegistrarPagamentoDialog({
       sounds.error();
       haptic('error');
       logger.error('Error registering payment:', error);
+      // A recusa pode ser a soma do dia que mudou agora: relê para oferecer o novo pedido.
+      queryClient.invalidateQueries({ queryKey: ['situacao-aprovacao-conta', conta?.id] });
       toast({
         title: 'Erro ao registrar pagamento',
         description:
@@ -296,14 +312,16 @@ export function RegistrarPagamentoDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {requerAprovacao && (
+        {requerAprovacao && !situacaoNaoResolvida && (
           <div className="space-y-3">
             <PagamentoApprovalAlert
               estaAprovado={estaAprovado}
+              aprovacaoVencida={aprovacaoVencida}
               temSolicitacaoPendente={temSolicitacaoPendente}
               solicitacaoRejeitada={solicitacaoRejeitada}
               motivoRejeicao={solicitacaoPendente?.motivo_rejeicao}
               valorMinimoAprovacao={configAprovacao?.valor_minimo_aprovacao}
+              aFornecedor={!!conta.fornecedor_id}
             />
           </div>
         )}
@@ -456,11 +474,15 @@ export function RegistrarPagamentoDialog({
               {/* Consulta sem resposta: nem paga nem solicita — um pedido novo
                   prevaleceria sobre uma aprovação vigente ainda não carregada.
                   Em erro, oferece nova tentativa explícita. */}
-              {alcada.isError || (requerAprovacao && erroSolicitacao) ? (
+              {alcada.isError || (requerAprovacao && erroSolicitacao) || situacao.isError ? (
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => (alcada.isError ? alcada.refetch() : recarregarSolicitacao())}
+                  onClick={() => {
+                    if (alcada.isError) void alcada.refetch();
+                    else if (erroSolicitacao) void recarregarSolicitacao();
+                    else void situacao.refetch();
+                  }}
                   className="gap-2"
                 >
                   Tentar novamente
@@ -468,7 +490,8 @@ export function RegistrarPagamentoDialog({
               ) : aprovacaoBloqueada &&
                 !alcadaNaoResolvida &&
                 !temSolicitacaoPendente &&
-                !consultaSolicitacaoNaoResolvida ? (
+                !consultaSolicitacaoNaoResolvida &&
+                !situacaoNaoResolvida ? (
                 <Button
                   type="button"
                   onClick={handleSolicitarAprovacao}
