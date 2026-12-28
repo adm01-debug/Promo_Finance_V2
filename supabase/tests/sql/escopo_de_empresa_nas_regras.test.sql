@@ -112,7 +112,7 @@ SELECT is(pg_temp.api('fin', format('UPDATE public.contas_receber SET descricao 
 SELECT is((SELECT count(*)::int FROM unnest(ARRAY['public.processar_regua_cobranca(uuid)', 'public.gerar_alertas_pendencias_conciliacao()', 'public.registrar_evento_receber(uuid,text,jsonb)', 'public.get_user_role(uuid)']) f
             WHERE to_regprocedure(f) IS NOT NULL AND (has_function_privilege('authenticated', to_regprocedure(f), 'EXECUTE') OR has_function_privilege('anon', to_regprocedure(f), 'EXECUTE'))), 0, 'versões antigas: só o servidor chama');
 SELECT ok(NOT has_function_privilege('anon', 'public.user_role_in_empresa(uuid,uuid)', 'EXECUTE'), 'visitante sem login não pergunta papel');
-SELECT is(pg_temp.api('adm', format('SELECT 1 FROM public.budgets WHERE company_id = %L', b)), 'ok 1', 'o alcance do administrador não mudou aqui') FROM _fx;
+SELECT is(pg_temp.api('adm', format('SELECT 1 FROM public.budgets WHERE company_id = %L', b)), 'ok 0', 'o administrador segue o vínculo (20261229160100)') FROM _fx;
 
 SELECT * FROM finish();
 ROLLBACK;
