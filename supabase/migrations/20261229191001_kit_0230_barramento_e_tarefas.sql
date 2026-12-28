@@ -6580,7 +6580,10 @@ begin
    where n.nspname in ('public', 'private')
      and p.prosrc like '%public.eventos_publicar(%'
      and p.proname not in ('eventos_republicar_sem_destino', 'finance_fato_publicar',
-                           'tarefas_publicar_ponte', 'tarefas_robo_acao', 'tarefas_varrer_atrasos');
+                           'tarefas_publicar_ponte', 'tarefas_robo_acao', 'tarefas_varrer_atrasos',
+                           -- emissor nativo do Finance (registro_operacional) que
+                           -- substitui a Tarefa no Bitrix: publica o fato no barramento
+                           'registro_operacional_publicar');
   if v is not null then
     raise exception 'adocao_kit_0230: ainda chamam public.eventos_publicar direto: %', v;
   end if;

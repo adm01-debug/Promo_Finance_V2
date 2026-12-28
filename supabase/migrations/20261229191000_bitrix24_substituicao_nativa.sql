@@ -126,7 +126,7 @@ CREATE OR REPLACE FUNCTION public.registro_operacional_publicar(
   p_dados          jsonb,
   p_chave_unica    text
 )
-RETURNS uuid
+RETURNS text
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
@@ -134,12 +134,16 @@ AS $$
 BEGIN
   -- Os ids universais (Parte 2.5) entram em `dados` para as regras dos
   -- recebedores os enxergarem como campos, como no envelope do kit de eventos.
+  -- A assinatura de 6 argumentos (com a versão do contrato) é a canônica do
+  -- kit promo-tarefas 0.23.0, que devolve text: o id quando publica, o motivo
+  -- quando não há destino ativo.
   RETURN public.eventos_publicar(
     p_tipo,
     p_origem,
     coalesce(p_dados, '{}'::jsonb) || coalesce(p_ids, '{}'::jsonb),
     coalesce(p_ids, '{}'::jsonb),
-    p_chave_unica
+    p_chave_unica,
+    1
   );
 EXCEPTION
   -- Barramento ainda nao existir neste ambiente (ex.: banco de teste sem a
