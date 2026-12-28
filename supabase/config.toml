@@ -343,7 +343,7 @@ verify_jwt = true
 [functions.simular-simples]
 verify_jwt = true
 
-[functions.sincronizar-anomalia-bitrix24]
+[functions.anomalia-registrar]
 verify_jwt = true
 
 # verify_jwt=false: automacao interna de espelho entre sistemas - guard exigirChamadaInterna exige service_role ou x-cron-secret antes de escrever nas tabelas de espelho
@@ -359,7 +359,7 @@ verify_jwt = true
 [functions.sso-validate-config]
 verify_jwt = true
 
-[functions.sync-profile-to-bitrix]
+[functions.perfil-sincronizar]
 verify_jwt = true
 
 [functions.upload-anexo]

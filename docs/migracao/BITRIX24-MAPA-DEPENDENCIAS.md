@@ -31,17 +31,23 @@ a seção 2.
 
 ## 2. Código vivo — o que realmente fala com o Bitrix24
 
+> **Estado após a #1445 (medido na branch `claude/feat-resgata-substitutos-bitrix-271226-1700`).**
+> A tabela abaixo é histórica: descreve a `main` antes da substituição. **Hoje não há
+> nenhuma chamada HTTP ao Bitrix em código de produção** — `grep -rlE
+"bitrix24\.com\.br|BITRIX24_DOMAIN|/rest/[0-9]+/" supabase/functions/` não devolve
+> nada fora de testes e fixtures.
+
 Busca por chamada HTTP real (`bitrix24.com`, `oauth/bitrix`, `/rest/<n>/`,
 `fetch(`, `BITRIX24_DOMAIN`) separando código de produção de testes e fixtures:
 
 - **Testes/fixtures** (não executam em produção): `bitrix24-webhook/__contracts__/valid/*.json`,
   `bitrix24-sync/index.test.ts`, `src/lib/bitrix/__tests__/conexao.test.ts`,
   `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx`.
-- **Código de produção, SIM** — 5 edge functions fazem `fetch()` para o REST do
-  Bitrix e estão registradas no `.github/workflows/functions-deploy.yml`
+- **Código de produção, SIM (antes da #1445)** — 5 edge functions faziam `fetch()`
+  para o REST do Bitrix e estão registradas no `.github/workflows/functions-deploy.yml`
   (deploy automático). Contagem medida em `origin/main` por função:
 
-| Função                       | `fetch(` | `BITRIX24_DOMAIN` |
+| Função                          | `fetch(` | `BITRIX24_DOMAIN` |
 | ------------------------------- | -------- | ----------------- |
 | `enviar-bitrix24-tributario`    | 1        | 2                 |
 | `log-sped-bitrix24`             | 1        | 2                 |
@@ -61,14 +67,31 @@ estava ativo e disparado por 4 pontos da interface.
 
 ### 2.1 Edge functions
 
-| Função                          | Papel hoje                                                                        | Destino                                      |
-| ------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
-| `bitrix24-sync`                 | sincronização com a API do Bitrix; consome `BITRIX24_CLIENT_ID`/`SECRET`/`DOMAIN` | remover (substituto: `registro-operacional`) |
-| `bitrix24-webhook`              | recebe eventos do Bitrix; guarda `BITRIX24_WEBHOOK_SECRET`                        | aposentar, mantendo publicado e sem efeito   |
-| `enviar-bitrix24-tributario`    | envia análise tributária como deal                                                | virar registro interno                       |
-| `log-sped-bitrix24`             | registra geração de SPED na timeline                                              | virar registro interno                       |
-| `sincronizar-anomalia-bitrix24` | abre tarefa de anomalia                                                           | virar tarefa nativa                          |
-| `sync-profile-to-bitrix`        | espelha perfil                                                                    | virar registro interno                       |
+| Função (antes)                  | Papel antes                          | Situação após a #1445                                                                      |
+| ------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `bitrix24-sync`                 | sincronização com a API do Bitrix    | **removida** (substituto: `registro-operacional`)                                          |
+| `enviar-bitrix24-tributario`    | envia análise tributária como deal   | **removida** (vira registro interno)                                                       |
+| `log-sped-bitrix24`             | registra geração de SPED na timeline | **removida** (vira registro interno)                                                       |
+| `sincronizar-anomalia-bitrix24` | abre tarefa de anomalia              | **substituída e renomeada** para `anomalia-registrar` (nunca precisou do Bitrix)           |
+| `sync-profile-to-bitrix`        | espelha perfil                       | **substituída e renomeada** para `perfil-sincronizar` (grava em `profiles` + `audit_logs`) |
+| `bitrix24-webhook`              | recebe eventos do Bitrix             | **mantido como shim**: autentica, grava em `webhooks_log` e responde 200 sem processar     |
+
+#### Por que o `bitrix24-webhook` continua publicado
+
+É a única função que ainda pode ser chamada pelo Bitrix. Ela não processa nada:
+registra o evento em `webhooks_log` com idempotência e devolve `200`, para que o
+Bitrix pare de reenviar. Apagá-la agora faria o Bitrix acumular entregas com erro
+em vez de descartá-las. Só sai depois que o webhook for **removido no painel do
+Bitrix** — passo 5 da seção 3.
+
+Ela lê o segredo do **Vault** (`resolveSecret(supabase, 'bitrix24')`), não de
+variável de ambiente.
+
+#### Variáveis de ambiente
+
+As cinco `BITRIX24_*` (`ACCESS_TOKEN`, `DOMAIN`, `CLIENT_ID`, `CLIENT_SECRET`,
+`WEBHOOK_SECRET`) **não são lidas por nenhuma função** após a #1445 — foram
+removidas do `env.manifest.json`. Removê-las do Vault é o passo 5 da seção 3.
 
 ### 2.2 Frontend
 

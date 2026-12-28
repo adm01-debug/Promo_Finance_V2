@@ -1,7 +1,8 @@
-// Edge Function: sincronizar-anomalia-bitrix24
+// Edge Function: anomalia-registrar
+// Registra a tarefa de revisao de uma anomalia detectada (nativo).
+// Antes chamava-se sincronizar-anomalia-bitrix24, mas nunca falou com o Bitrix:
 // RB-022: a revisão da anomalia abre/atualiza uma Tarefa no módulo de tarefas do
-// próprio sistema (promo-tarefas). O Bitrix24 não participa mais deste fluxo; o
-// nome da função fica igual para o app e o deploy não precisarem mudar junto.
+// próprio sistema (promo-tarefas). O Bitrix24 não participa deste fluxo.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
@@ -12,7 +13,7 @@ import { mensagemErro } from '../_shared/erros.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 
-const log = createLogger('sincronizar-anomalia-bitrix24');
+const log = createLogger('anomalia-registrar');
 type Evento = 'confirmada' | 'falso_positivo' | 'parecer' | 'reaberta';
 
 interface ReqBody {
@@ -56,7 +57,7 @@ function prioridadeDe(severidade: string): 'low' | 'medium' | 'high' | 'urgent' 
 const MOTIVO_CANCELAMENTO = 'Falso positivo';
 
 Deno.serve(
-  withEdgeObservability('sincronizar-anomalia-bitrix24', async (req) => {
+  withEdgeObservability('anomalia-registrar', async (req) => {
     const corsHeaders = corsHeadersPara(req);
 
     if (req.method === 'OPTIONS') {
@@ -81,7 +82,7 @@ Deno.serve(
       }
       const atorId = String(claimsData.claims.sub ?? '');
 
-      const corpo = await parseJsonBody(req, 'sincronizar-anomalia-bitrix24');
+      const corpo = await parseJsonBody(req, 'anomalia-registrar');
       if (!corpo.success) return corpo.response;
       const _raw = corpo.data;
       const _v = await validateContract(RequestSchema, _raw, req);
@@ -198,7 +199,7 @@ Deno.serve(
         },
       });
       if (errEvento) {
-        log.warn('[sincronizar-anomalia-bitrix24] historian da tarefa falhou', {
+        log.warn('[anomalia-registrar] historian da tarefa falhou', {
           error_message: mensagemErro(errEvento.message),
         });
       }
@@ -209,7 +210,7 @@ Deno.serve(
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
-      log.error('[sincronizar-anomalia-bitrix24] error', {
+      log.error('[anomalia-registrar] error', {
         error_message: mensagemErro(msg),
       });
       await segundoPlano(log.flush());
