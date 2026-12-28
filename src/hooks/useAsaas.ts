@@ -131,7 +131,8 @@ export function useAsaas(empresaId?: string) {
   });
 
   const criarAssinatura = useMutation({
-    mutationFn: (payload: Record<string, unknown>) => invokeAsaas('criar_assinatura', payload),
+    mutationFn: (payload: Record<string, unknown>) =>
+      invokeAsaas('criar_assinatura', { empresa_id: empresaId, ...payload }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['asaas-subscriptions'] });
       toast.success('Assinatura criada com sucesso');
@@ -140,7 +141,8 @@ export function useAsaas(empresaId?: string) {
   });
 
   const cancelarAssinatura = useMutation({
-    mutationFn: (asaasId: string) => invokeAsaas('cancelar_assinatura', { asaas_id: asaasId }),
+    mutationFn: (asaasId: string) =>
+      invokeAsaas('cancelar_assinatura', { asaas_id: asaasId, empresa_id: empresaId }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['asaas-subscriptions'] });
       toast.success('Assinatura cancelada');
@@ -149,7 +151,10 @@ export function useAsaas(empresaId?: string) {
   });
 
   const consultarSaldo = useMutation({
-    mutationFn: () => invokeAsaas<{ balance: number; totalPending: number }>('consultar_saldo', {}),
+    mutationFn: () =>
+      invokeAsaas<{ balance: number; totalPending: number }>('consultar_saldo', {
+        empresa_id: empresaId,
+      }),
   });
 
   const transferirPix = useMutation({
