@@ -244,14 +244,15 @@ BEGIN
 END
 $function$;
 
-CREATE OR REPLACE FUNCTION private.avisa_financeiro(p_empresa uuid, p_oc uuid, p_tipo text, p_titulo text, p_mensagem text)
+CREATE OR REPLACE FUNCTION private.avisa_financeiro(p_empresa uuid, p_id uuid, p_tipo text, p_titulo text, p_mensagem text, p_entidade text DEFAULT 'compra')
 RETURNS void
 LANGUAGE sql
 SECURITY DEFINER
 SET search_path TO ''
 AS $function$
   INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url)
-  SELECT u.user_id, p_empresa, p_tipo, p_titulo, p_mensagem, 'alta', p_oc, 'compra', '/aprovacoes'
+  SELECT u.user_id, p_empresa, p_tipo, p_titulo, p_mensagem, 'alta', p_id, p_entidade,
+         CASE p_entidade WHEN 'conta_pagar' THEN '/contas-pagar' WHEN 'conta_receber' THEN '/contas-receber' ELSE '/aprovacoes' END
     FROM public.user_empresas u
    WHERE u.empresa_id = p_empresa AND u.ativo
      AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = u.user_id AND r.role IN ('admin', 'financeiro') AND r.is_active)
@@ -641,7 +642,7 @@ BEGIN
   RETURN jsonb_build_object('aberta', o.aberta, 'parcelas_liberadas', v_n);
 END
 $function$;
-REVOKE ALL ON FUNCTION private.ocorrencias_da_compra(uuid), private.avisa_financeiro(uuid, uuid, text, text, text), private.processa_ocorrencia(uuid) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION private.ocorrencias_da_compra(uuid), private.avisa_financeiro(uuid, uuid, text, text, text, text), private.processa_ocorrencia(uuid) FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.eventos_tratador_do_sistema(p_evento_id uuid)
  RETURNS jsonb

@@ -20,8 +20,8 @@ Vale para os gatilhos `triagem_aprovada` e `recebimento_conferido`. A entrada n�
 
 ## 1. `pagamento.solicitado`: campo novo
 
-| Campo                           | Tipo               | Obrigatório                | Significado                                          |
-| ------------------------------- | ------------------ | -------------------------- | ---------------------------------------------------- |
+| Campo | Tipo | Obrigatório | Significado |
+|---|---|---|---|
 | `dados.compra.quantidade_total` | número maior que 0 | sim, para compra com saldo | total de peças da compra, na mesma unidade do Estoki |
 
 O contrato atual já aceita campo a mais em `compra`: não precisa de versão nova.
@@ -46,14 +46,14 @@ Dono: Supply. Nasce quando Compras encerra a compra com menos peças. Um por com
 }
 ```
 
-| Campo              | Obrigatório                         | Significado                                                                                                    |
-| ------------------ | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `quantidade_total` | sim                                 | peças compradas                                                                                                |
-| `quantidade_final` | sim                                 | peças aceitas, de 0 até o total                                                                                |
-| `motivo`           | sim                                 | por que fechou com menos                                                                                       |
-| `preco_unitario`   | se todas as peças têm o mesmo preço | preço de uma peça                                                                                              |
-| `itens`            | se há preços diferentes             | lista com `quantidade_comprada`, `quantidade_aceita` e `preco_unitario`; as somas fecham com o total e o final |
-| `compra_numero`    | não                                 | número da compra                                                                                               |
+| Campo | Obrigatório | Significado |
+|---|---|---|
+| `quantidade_total` | sim | peças compradas |
+| `quantidade_final` | sim | peças aceitas, de 0 até o total |
+| `motivo` | sim | por que fechou com menos |
+| `preco_unitario` | se todas as peças têm o mesmo preço | preço de uma peça |
+| `itens` | se há preços diferentes | lista com `quantidade_comprada`, `quantidade_aceita` e `preco_unitario`; as somas fecham com o total e o final |
+| `compra_numero` | não | número da compra |
 
 Sem preço nenhum, o Finance usa o total da compra dividido pela quantidade.
 
@@ -76,10 +76,10 @@ Sem preço nenhum, o Finance usa o total da compra dividido pela quantidade.
 
 ## 3. O que já existe e passa a contar
 
-| Evento                  | Campo usado                                                                                      | Mesmo aviso reenviado                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| `triagem.ok`            | `quantidade_aprovada`, `quantidade_recebida`, `estoki_lote_id`, `triagem_origem_id`, `liberacao` | reconhecido por `estoki_triagem_id`, ou lote e hora |
-| `recebimento.conferido` | `com_divergencia`, `quantidade_recebida`                                                         | reconhecido por `estoki_recebimento_id`             |
+| Evento | Campo usado | Mesmo aviso reenviado |
+|---|---|---|
+| `triagem.ok` | `quantidade_aprovada`, `quantidade_recebida`, `estoki_lote_id`, `triagem_origem_id`, `liberacao` | reconhecido por `estoki_triagem_id`, ou lote e hora |
+| `recebimento.conferido` | `com_divergencia`, `quantidade_recebida` | reconhecido por `estoki_recebimento_id` |
 
 `quantidade_recebida` é opcional no contrato atual do Estoki. Sem ela, o recebimento conta como zero peças e o saldo fica retido.
 
@@ -89,17 +89,17 @@ Parcela liberada que volta a esperar perde a aprovação já dada: quem aprova c
 
 Ficam em `pagamento_solicitado_parcelas.pendencias`:
 
-| Código                               | O que falta                                                                                                                              |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `triagem_parcial`                    | a última triagem não é total, e as aprovadas ainda não cobrem a compra                                                                   |
-| `triagem_repetida`                   | um lote soma mais peças aprovadas do que recebeu: foi triado duas vezes                                                                  |
-| `recebimento_com_divergencia`        | o último recebimento tem divergência                                                                                                     |
-| `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total`                                                                                                   |
-| `compra_incompleta`                  | as peças ainda não cobrem a compra                                                                                                       |
-| `encerramento_com_outra_quantidade`  | o encerramento chegou antes do pedido de pagamento e fala de outra quantidade; o valor não muda até o Supply mandar o encerramento certo |
-| `ocorrencia_aberta`                  | há ocorrência aberta na compra                                                                                                           |
-| `ocorrencia_sem_valor`               | resolvida com desconto, sem o valor                                                                                                      |
-| `aguarda_encerramento`               | houve devolução: falta `compra.encerrada` com a quantidade aceita                                                                        |
+| Código | O que falta |
+|---|---|
+| `triagem_parcial` | a última triagem não é total, e as aprovadas ainda não cobrem a compra |
+| `triagem_repetida` | um lote soma mais peças aprovadas do que recebeu: foi triado duas vezes |
+| `recebimento_com_divergencia` | o último recebimento tem divergência |
+| `quantidade_da_compra_nao_informada` | o Supply não mandou `quantidade_total` |
+| `compra_incompleta` | as peças ainda não cobrem a compra |
+| `encerramento_com_outra_quantidade` | o encerramento chegou antes do pedido de pagamento e fala de outra quantidade; o valor não muda até o Supply mandar o encerramento certo |
+| `ocorrencia_aberta` | há ocorrência aberta na compra |
+| `ocorrencia_sem_valor` | resolvida com desconto, sem o valor |
+| `aguarda_encerramento` | houve devolução: falta `compra.encerrada` com a quantidade aceita |
 
 ## 5. Ocorrência da compra
 
@@ -121,3 +121,4 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 Pedido registrado não muda por reenvio. Reenvio idêntico é aceito e não faz nada. Com outro valor, outra quantidade ou outra parcela, é recusado, com erro no painel de integrações. Quem compra resolve de um destes jeitos: encerra a compra com a quantidade aceita (`compra.encerrada`) ou cancela e refaz o pedido de pagamento. Pedido que não informou a quantidade pode recebê-la depois.
 
 `compra.encerrada` com quantidade final zero não deixa nada a pagar, nem o frete. Com parte aceita, o frete vai inteiro. Preço maior que o do pedido registrado é recusado.
+
