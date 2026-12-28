@@ -61,6 +61,8 @@ DO $$ BEGIN
       ALTER COLUMN campos_validacao TYPE jsonb USING to_jsonb(campos_validacao);
   END IF;
 END $$;
+-- Devolução é para o cliente: o bloqueio de fornecedor sem cadastro não a alcança.
+INSERT INTO public.exigencia_fornecedor_registro (tipo, ligado) VALUES ('bloqueio', true);
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT coord, 'diretora_financeira' FROM _fx UNION ALL SELECT analista, 'analista_financeiro' FROM _fx;
 

@@ -7,7 +7,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 
-const mocks = vi.hoisted(() => ({ aprovar: vi.fn(), nomes: ['Ana Compras'] }));
+const mocks = vi.hoisted(() => ({
+  aprovar: vi.fn(),
+  nomes: ['Ana Compras'],
+  pediu: [] as [string, string][],
+}));
 
 vi.mock('framer-motion', () => ({
   motion: new Proxy(
@@ -57,6 +61,7 @@ vi.mock('@/hooks/useProfilesByIds', async (original) => ({
     data: new Map(mocks.nomes.map((nome) => ['u1', { id: 'u1', email: null, full_name: nome }])),
   }),
 }));
+vi.mock('@/hooks/useQuemPediu', () => ({ useQuemPediu: () => ({ data: new Map(mocks.pediu) }) }));
 vi.mock('@/hooks/useUserEmpresas', () => ({
   useUserEmpresas: () => ({
     data: [
@@ -99,5 +104,12 @@ describe('AprovacoesPendentes — confirmação de aprovação (N-133)', () => {
     mocks.nomes = [];
     render(<AprovacoesPendentes />);
     expect(screen.getByText('Nome não visível para você')).toBeVisible();
+  });
+
+  it('quem pode aprovar vê o nome, mesmo sem acesso ao cadastro da pessoa', () => {
+    mocks.nomes = [];
+    mocks.pediu = [['s1', 'Carla Compras']];
+    render(<AprovacoesPendentes />);
+    expect(screen.getByText('Carla Compras')).toBeVisible();
   });
 });

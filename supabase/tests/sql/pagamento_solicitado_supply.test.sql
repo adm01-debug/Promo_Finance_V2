@@ -57,7 +57,7 @@ CREATE FUNCTION pg_temp.evento_supply(
   p_cnpj_emp text, p_parcelas jsonb, p_banco text DEFAULT 'inter'
 ) RETURNS jsonb LANGUAGE sql AS $fn$
   SELECT jsonb_build_object(
-    'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL'),
+    'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
     'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(),
                                      'cnpj', p_cnpj_forn, 'razao_social', p_razao),
     'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_emp,
@@ -78,16 +78,25 @@ RETURNS jsonb LANGUAGE sql AS $fn$
 $fn$;
 
 CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_dados jsonb, p_origem text DEFAULT 'promo_supply')
-RETURNS boolean LANGUAGE sql AS $fn$
+RETURNS boolean LANGUAGE plpgsql AS $fn$
+-- Pela API, com o papel do servidor, como a função eventos-inbox.
+DECLARE v boolean; v_uid text := current_setting('request.jwt.claim.sub', true); v_papel text := current_setting('request.jwt.claim.role', true); v_claims text := current_setting('request.jwt.claims', true);
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', 'service_role', true), set_config('request.jwt.claims', '{"role": "service_role"}', true);
+  SET LOCAL ROLE service_role;
   -- `ids` como o produtor do Supply realmente manda: o id universal da compra
   -- (Promo_Supply_V2/supabase/migrations/
   --  20261207010000_supply_pede_pagamento_ao_finance.sql:334). Antes ia
   -- '{}'::jsonb, e o teste provava o caminho com um envelope que o produtor
   -- nunca produz.
-  SELECT public.eventos_receber(p_ev, p_tipo, p_origem, now(),
+  v := public.eventos_receber(p_ev, p_tipo, p_origem, now(),
     CASE WHEN p_dados #>> '{compra,id}' IS NULL THEN '{}'::jsonb
          ELSE jsonb_build_object('supply_pedido_compra_id', p_dados #>> '{compra,id}') END,
-    p_dados)
+    p_dados);
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claim.sub', COALESCE(v_uid, ''), true), set_config('request.jwt.claim.role', COALESCE(v_papel, ''), true), set_config('request.jwt.claims', COALESCE(v_claims, ''), true);
+  RETURN v;
+END
 $fn$;
 
 -- ---------------------------------------------------------------------------
@@ -156,7 +165,7 @@ SELECT lives_ok(
          (SELECT oc1 FROM _fx)),
   'a entrada (liberada) pode ser paga');
 
-SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', jsonb_build_object('compra', jsonb_build_object('id', oc1)), 'estoki'),
+SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', jsonb_build_object('compra', jsonb_build_object('id', oc1), 'liberacao', 'total', 'quantidade_aprovada', 100), 'estoki'),
   'triagem.aprovada recebida') FROM _fx;
 SELECT is((SELECT p.liberacao_status FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc1 AND p.parcela = 2),
   'liberada', 'triagem.aprovada libera o saldo (DD-48)');
@@ -211,7 +220,7 @@ SELECT matches((SELECT erro FROM public.evento_inbox_erros, _fx WHERE evento_id 
 
 -- Corrigido o cadastro, reprocessa; o recebimento conferido que chegou ANTES
 -- já libera a parcela do liso na criação.
-SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3)), 'promo_supply'),
+SELECT ok(pg_temp.receber(ev_receb, 'recebimento.conferido', jsonb_build_object('compra', jsonb_build_object('id', oc3), 'com_divergencia', false, 'quantidade_recebida', 100), 'promo_supply'),
   'recebimento.conferido chega antes da conta existir') FROM _fx;
 INSERT INTO auth.users (id, email)
 SELECT dono2, dono2::text || '@teste.invalid' FROM _fx ON CONFLICT (id) DO NOTHING;
