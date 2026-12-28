@@ -154,3 +154,34 @@ Deno.test('o que ajuda a achar o erro continua legível', () => {
     `identificador perdido: ${JSON.stringify(evento)}`
   );
 });
+
+Deno.test('o erro sai com a função, o código, o pedido e a linha', async () => {
+  const erro = new Error(
+    `42501 exige aprovação na alçada (conta ${ID}, CPF ${CPF}) HTTP 403 PGRST116`
+  );
+  const corpo = await comDsn(() =>
+    capturarExcecaoSentry(erro, {
+      function_name: 'asaas-webhook',
+      request_id: ID,
+      correlation_id: ID,
+      status_code: 403,
+      code: '42501',
+      event: 'TRANSFER_DONE',
+    })
+  );
+  const evento = JSON.parse(corpo.split('\n').pop() ?? '{}');
+  exigir(evento.tags.function_name === 'asaas-webhook', 'perdeu a função');
+  exigir(evento.extra.request_id === ID && evento.extra.correlation_id === ID, 'perdeu o pedido');
+  exigir(evento.extra.code === '42501' && evento.extra.status_code === 403, 'perdeu o código');
+  exigir(evento.extra.event === 'TRANSFER_DONE', 'perdeu o evento');
+  const { value, stacktrace } = evento.exception.values[0];
+  exigir(
+    value ===
+      `42501 exige aprovação na alçada (conta [id ${ID.slice(0, 8)}], CPF [CPF]) HTTP 403 PGRST116`,
+    `mensagem mudou demais: ${value}`
+  );
+  exigir(
+    stacktrace.frames.some((f: { lineno?: number }) => (f.lineno ?? 0) > 0),
+    'perdeu a linha'
+  );
+});
