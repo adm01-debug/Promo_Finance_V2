@@ -16,7 +16,7 @@ Triagem "parcial" não segura quando as aprovadas cobrem a compra: "liberada" é
 
 Compra que fecha com menos peças é encerrada por Compras, no Supply. O Finance paga as peças aceitas e mostra a diferença à Diretora Financeira. Sem isso, a parcela fica retida, com o motivo.
 
-Vale para os gatilhos `triagem_aprovada` e `recebimento_conferido`. Entrada e `coleta_liberada` não mudam.
+Vale para os gatilhos `triagem_aprovada` e `recebimento_conferido`. A entrada não muda. `coleta_liberada` não conta peças, mas espera enquanto houver ocorrência aberta (item 5).
 
 ## 1. `pagamento.solicitado`: campo novo
 
@@ -103,14 +103,17 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 
 ## 5. Ocorrência da compra
 
-`ocorrencia.aberta` vem do Estoki e `ocorrencia.resolvida`, do Supply, com o mesmo `dados.ocorrencia_id`. Entre os dois, o saldo espera, mesmo com todas as peças aprovadas. A entrada não muda.
+`ocorrencia.aberta` vem do Estoki e `ocorrencia.resolvida`, do Supply, com o mesmo `dados.ocorrencia_id`. Entre os dois, o saldo e a parcela da coleta esperam, mesmo com todas as peças aprovadas. A entrada não muda.
 
-- **Aberta** é a que tem o último aviso de abertura mais novo que o de resolução. A ordem de chegada não importa. Reaberta com zero peças não conta.
+- **Aberta** é a que tem o último aviso de abertura mais novo que o de resolução. A ordem de chegada não importa. Sem a quantidade, ou com zero, segura do mesmo jeito, e o Financeiro é avisado.
 - **Mais de uma na mesma compra:** só solta quando não restar nenhuma.
-- **Desconto (`valor_abatimento`), em qualquer desfecho:** sai das parcelas ainda não pagas, da última para a primeira. O que não couber vira valor a recuperar. Reaberta e resolvida de novo, o valor da segunda soma com o da primeira.
+- **Desconto (`valor_abatimento`), em qualquer desfecho:** sai das parcelas ainda não pagas, da última para a primeira. O que não couber vira valor a recuperar. Vale só o da resolução mais nova (`resolvida_em`) de cada ocorrência, no lugar do anterior; ocorrências diferentes somam. Se o desconto diminui, ou a resolução nova vem sem valor, a parcela ainda não paga volta a subir, até o valor que tinha, e pede nova aprovação. Se ela já foi paga, a diferença fica em `valor_a_completar`, e o Financeiro é avisado.
 - **`abatimento` ou `conserto_cobrado` sem valor:** o saldo espera, e o Financeiro é avisado.
 - **`devolucao` sem valor:** espera a `compra.encerrada`, que traz a quantidade sem as peças devolvidas.
-- **Resolver não aprova peça:** a soma das peças continua valendo.
+- **Resolver não aprova peça:** a soma das peças continua valendo. Peça com defeito aceita com desconto só conta quando o Estoque a aprova numa nova triagem.
+- **`reposicao` sem valor:** solta direto.
+- **Coleta com ocorrência aberta:** Compras pode soltar com `compra.coleta_autorizada` mais nova que a abertura, com `dados.apesar_da_ocorrencia = true` e `dados.motivo_codigo`. Ocorrência nova depois disso segura de novo.
+- **Recusada, com erro visível:** resolução sem `resolvida_em` válida, com desfecho desconhecido ou desconto inválido. Recusada não solta. Abertura que falhou ao ser processada segura mesmo assim.
 - **Compra já paga:** nada é estornado; o Financeiro é avisado.
 
 ## O pedido muda no Supply depois de enviado

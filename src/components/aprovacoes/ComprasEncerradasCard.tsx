@@ -33,10 +33,16 @@ export function ComprasEncerradasCard() {
         );
       if (erro) throw erro;
       const porCompra = new Map((encerradas ?? []).map((e) => [e.supply_pedido_compra_id, e]));
-      return ajustes.map((a) => ({
-        ...a,
-        encerrada: porCompra.get(a.supply_pedido_compra_id) ?? null,
-      }));
+      // Desconto que foi retirado deixa a compra pelo valor cheio: não há o que mostrar.
+      return ajustes
+        .filter(
+          (a) =>
+            a.valor_a_pagar < a.valor_total || a.valor_a_recuperar > 0 || a.valor_a_completar > 0
+        )
+        .map((a) => ({
+          ...a,
+          encerrada: porCompra.get(a.supply_pedido_compra_id) ?? null,
+        }));
     },
   });
   if (!isError && data.length === 0) return null;
@@ -78,6 +84,12 @@ export function ComprasEncerradasCard() {
             {c.valor_a_recuperar > 0 && (
               <p className="font-medium text-destructive">
                 Já saiu a mais: {formatCurrency(c.valor_a_recuperar)} a recuperar do fornecedor.
+              </p>
+            )}
+            {c.valor_a_completar > 0 && (
+              <p className="font-medium text-destructive">
+                O desconto diminuiu depois do pagamento: faltam{' '}
+                {formatCurrency(c.valor_a_completar)} para o fornecedor.
               </p>
             )}
           </div>

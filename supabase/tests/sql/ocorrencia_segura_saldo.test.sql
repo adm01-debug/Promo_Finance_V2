@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(45);
+SELECT plan(80);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS empresa, gen_random_uuid() AS dono;
 INSERT INTO auth.users (id, email) SELECT dono, dono || '@teste.invalid' FROM _fx;
@@ -111,9 +111,9 @@ SELECT is(pg_temp.resolve('G', 'g', 2, 'abatimento', '50') || ' ' || pg_temp.sal
 SELECT is(pg_temp.resolve('G', 'g', 2, 'abatimento', '50') || ' ' || pg_temp.valor('G'), 'ok 450.00 pendente', 'reenviada, não desconta de novo');
 
 -- 4. Reaberta ---------------------------------------------------------------------------------------------------
-SELECT is(pg_temp.abre('G', 'g', 3, 0) || ' ' || pg_temp.saldo('G'), 'ok liberada', 'volta com zero peças: não reabre');
+SELECT is(pg_temp.abre('G', 'g', 3, 0) || ' ' || pg_temp.saldo('G'), 'ok aguardando_gatilho ocorrencia_aberta', 'volta sem dizer quantas peças: segura');
 SELECT is(pg_temp.abre('G', 'g', 4, 8) || ' ' || pg_temp.saldo('G'), 'ok aguardando_gatilho ocorrencia_aberta', 'volta com peças: reabre e segura');
-SELECT is(pg_temp.resolve('G', 'g', 5, 'abatimento', '30') || ' ' || pg_temp.saldo('G') || ' ' || pg_temp.valor('G') || ' ' || pg_temp.ajuste('G'), 'ok liberada 420.00 pendente 80.00 920.00 0.00', 'a segunda resolução soma só a diferença');
+SELECT is(pg_temp.resolve('G', 'g', 5, 'abatimento', '30') || ' ' || pg_temp.saldo('G') || ' ' || pg_temp.valor('G') || ' ' || pg_temp.ajuste('G'), 'ok liberada 470.00 pendente 30.00 970.00 0.00', 'vale o desconto da resolução nova, no lugar do anterior');
 
 SELECT is(pg_temp.compra('Q') || ' ' || pg_temp.abre('Q', 'q', 1) || ' ' || pg_temp.resolve('Q', 'q', 2, 'abatimento') || ' ' || pg_temp.resolve('Q', 'q', 3, 'abatimento', '40') || ' ' || pg_temp.saldo('Q') || ' ' || pg_temp.valor('Q'), 'liberada ok ok ok liberada 460.00 pendente', 'o valor que faltava pode vir numa resolução nova');
 SELECT is(pg_temp.resolve('Q', 'q', 2, 'abatimento') || ' ' || pg_temp.saldo('Q'), 'ok liberada', 'e a antiga, atrasada, não prende de novo');
@@ -126,7 +126,7 @@ SELECT is(pg_temp.abre('H', 'h2', 4) || ' ' || pg_temp.resolve('H', 'h2', 5, 'de
 
 -- 6. Compra já paga ----------------------------------------------------------------------------------------------------
 SELECT is(pg_temp.compra('I') || ' ' || pg_temp.paga('I') || ' ' || pg_temp.abre('I', 'i', 1) || ' ' || pg_temp.saldo('I') || ' ' || pg_temp.valor('I'), 'liberada pagou ok liberada 500.00 pago', 'saldo já pago: não estorna');
-SELECT is(pg_temp.recado(), 'Falta o valor do desconto, Ocorrência em compra já paga, Valor a recuperar do fornecedor', 'vira aviso ao Financeiro');
+SELECT is(pg_temp.recado(), 'Falta o valor do desconto, Ocorrência em compra já paga, Ocorrência sem a quantidade, Valor a recuperar do fornecedor', 'vira aviso ao Financeiro');
 
 -- 7. Zero peças e frete -----------------------------------------------------------------------------------------------------
 SELECT pg_temp.pedido('J', 100);
@@ -149,6 +149,83 @@ SELECT is(pg_temp.compra('O'), 'liberada', 'compra com o saldo aprovado');
 INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, user_id, solicitado_por, status, aprovado_por, aprovado_em) SELECT pg_temp.conta('O', 2), dono, dono, 'aprovado', dono, now() FROM _fx;
 SELECT is(pg_temp.abre('O', 'o', 1) || ' ' || pg_temp.resolve('O', 'o', 2, 'reposicao') || ' ' || pg_temp.saldo('O'), 'ok ok liberada', 'ocorrência aberta e resolvida');
 SELECT is((SELECT status || ': ' || split_part(motivo_rejeicao, ':', 1) FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = pg_temp.conta('O', 2)), 'rejeitado: Abriu uma ocorrência nesta compra', 'a aprovação dada antes cai, com o motivo');
+-- 10. O desconto novo substitui o anterior ---------------------------------------------------------------------------------------
+SELECT is(pg_temp.compra('R') || ' ' || pg_temp.abre('R', 'r', 1) || ' ' || pg_temp.resolve('R', 'r', 2, 'abatimento', '650') || ' ' || pg_temp.valor('R', 1) || ' ' || pg_temp.valor('R'), 'liberada ok ok 350.00 pendente 0.00 cancelado', 'desconto de R$ 650: zera o saldo e baixa a entrada');
+INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, user_id, solicitado_por, status, aprovado_por, aprovado_em) SELECT pg_temp.conta('R'), dono, dono, 'aprovado', dono, now() FROM _fx;
+SELECT is(pg_temp.resolve('R', 'r', 3, 'abatimento', '100') || ' ' || pg_temp.valor('R', 1) || ' ' || pg_temp.valor('R') || ' ' || pg_temp.saldo('R') || ' ' || pg_temp.ajuste('R'), 'ok 500.00 pendente 400.00 pendente liberada 100.00 900.00 0.00', 'baixa para R$ 100: a entrada e o saldo voltam a subir');
+SELECT is((SELECT string_agg(status, ',') FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = pg_temp.conta('R') AND status = 'aprovado'), NULL, 'e o valor que subiu pede nova aprovação');
+SELECT is(pg_temp.resolve('R', 'r', 4, 'reposicao', '30') || ' ' || pg_temp.valor('R'), 'ok 470.00 pendente', 'reposição com valor: o desconto vale até Compras tirar');
+SELECT is(pg_temp.resolve('R', 'r', 5, 'reposicao') || ' ' || pg_temp.valor('R') || ' ' || pg_temp.ajuste('R'), 'ok 500.00 pendente 0.00 1000.00 0.00', 'sem valor na resolução nova: sem desconto, volta ao original');
+SELECT is(pg_temp.resolve('R', 'r', 4, 'reposicao', '30') || ' ' || pg_temp.valor('R'), 'ok 500.00 pendente', 'a resolução antiga, atrasada, não volta a descontar');
+SELECT is(pg_temp.abre('R', 'r2', 6) || ' ' || pg_temp.resolve('R', 'r2', 7, 'abatimento', '20') || ' ' || pg_temp.resolve('R', 'r', 8, 'abatimento', '10') || ' ' || pg_temp.valor('R'), 'ok ok ok 470.00 pendente', 'ocorrências diferentes somam');
+UPDATE public.contas_pagar SET valor = 300 WHERE id = pg_temp.conta('R', 2);
+SELECT is(pg_temp.resolve('R', 'r', 9, 'reposicao') || ' ' || pg_temp.valor('R'), 'ok 300.00 pendente', 'valor mudado à mão depois do ajuste não sobe sozinho');
+
+CREATE FUNCTION pg_temp.completar(p text) RETURNS text LANGUAGE sql AS $$
+  SELECT x.valor_a_completar::numeric(12, 2) || ' ' || (SELECT count(*) FROM public.alertas a, _fx WHERE a.user_id = dono AND a.entidade_id::text = x.supply_pedido_compra_id::text AND a.titulo = 'Falta completar o pagamento ao fornecedor' AND NOT COALESCE(a.lido, false))
+    FROM public.compras_ajustes x WHERE x.supply_pedido_compra_id = pg_temp.oc($1) $$;
+SELECT is(pg_temp.compra('S') || ' ' || pg_temp.abre('S', 's', 1) || ' ' || pg_temp.resolve('S', 's', 2, 'abatimento', '200') || ' ' || pg_temp.paga('S') || ' ' || pg_temp.paga('S', 1), 'liberada ok ok pagou pagou', 'desconto de R$ 200, e as duas parcelas pagas');
+SELECT is(pg_temp.resolve('S', 's', 3, 'abatimento', '50') || ' ' || pg_temp.valor('S') || ' ' || pg_temp.completar('S'), 'ok 300.00 pago 150.00 1', 'o desconto diminui depois de pago: a conta paga não muda, fica a completar, com aviso');
+SELECT is(pg_temp.resolve('S', 's', 4, 'abatimento', '200') || ' ' || pg_temp.ajuste('S') || ' ' || pg_temp.completar('S'), 'ok 200.00 800.00 0.00 0.00 0', 'e o aviso sai quando o desconto volta');
+
+-- Parcela zerada pelo desconto volta mesmo quando quem está na tela é uma pessoa.
+SELECT is(pg_temp.compra('T') || ' ' || pg_temp.abre('T', 't', 1) || ' ' || pg_temp.resolve('T', 't', 2, 'abatimento', '500') || ' ' || pg_temp.valor('T'), 'liberada ok ok 0.00 cancelado', 'desconto do tamanho do saldo');
+UPDATE public.evento_inbox SET dados = dados - 'valor_abatimento' || '{"desfecho": "reposicao"}' WHERE tipo = 'ocorrencia.resolvida' AND dados ->> 'ocorrencia_id' = 't';
+SELECT set_config('request.jwt.claims', json_build_object('sub', dono, 'role', 'authenticated')::text, true), set_config('request.jwt.claim.sub', dono::text, true) FROM _fx;
+SELECT private.aplica_encerramento(pg_temp.oc('T'));
+SELECT set_config('request.jwt.claims', '', true), set_config('request.jwt.claim.sub', '', true);
+SELECT is(pg_temp.valor('T'), '500.00 pendente', 'a parcela volta a ser devida');
+UPDATE public.contas_pagar SET status = 'cancelado' WHERE id = pg_temp.conta('T');
+SELECT private.aplica_encerramento(pg_temp.oc('T'));
+SELECT is(pg_temp.valor('T', 1), '500.00 cancelado', 'conta cancelada por uma pessoa não volta sozinha');
+
+-- 11. Falhou, foi consertado, foi reprocessado ---------------------------------------------------------------------------------------
+CREATE FUNCTION pg_temp.falha() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'falha de teste'; END $$;
+CREATE FUNCTION pg_temp.quebra(p_liga boolean) RETURNS void LANGUAGE plpgsql AS $$ BEGIN
+  IF p_liga THEN CREATE TRIGGER t_falha BEFORE UPDATE ON public.pagamento_solicitado_parcelas FOR EACH ROW EXECUTE FUNCTION pg_temp.falha();
+  ELSE DROP TRIGGER t_falha ON public.pagamento_solicitado_parcelas; END IF; END $$;
+CREATE FUNCTION pg_temp.refaz(p_tipo text, p_id text) RETURNS text LANGUAGE plpgsql AS $$ DECLARE v uuid; BEGIN
+  SELECT evento_id INTO v FROM public.evento_inbox WHERE tipo = p_tipo AND dados ->> 'ocorrencia_id' = p_id AND processado_em IS NULL;
+  PERFORM public.evento_inbox_processar(v);
+  RETURN pg_temp.erro(v); END $$;
+SELECT is(pg_temp.compra('U'), 'liberada', 'compra pronta para pagar');
+SELECT pg_temp.quebra(true);
+SELECT is(pg_temp.abre('U', 'u', 1), 'falha de teste', 'a abertura falha ao entrar');
+SELECT pg_temp.quebra(false);
+SELECT pg_temp.triagem('U', 'U-t', 100, 'total', 2);
+SELECT is(pg_temp.saldo('U'), 'aguardando_gatilho ocorrencia_aberta', 'mesmo com erro, ela já segura o próximo cálculo');
+SELECT is(pg_temp.refaz('ocorrencia.aberta', 'u') || ' ' || pg_temp.saldo('U') || ' ' || (pg_temp.paga('U') ~ 'ainda não pode ser paga')::text, 'ok aguardando_gatilho ocorrencia_aberta true', 'reprocessada: segura, e não se paga');
+SELECT pg_temp.quebra(true);
+SELECT is(pg_temp.resolve('U', 'u', 3, 'abatimento', '100') || ' ' || pg_temp.saldo('U'), 'falha de teste aguardando_gatilho ocorrencia_aberta', 'a resolução que falha não solta');
+SELECT pg_temp.quebra(false);
+SELECT is(pg_temp.refaz('ocorrencia.resolvida', 'u') || ' ' || pg_temp.saldo('U') || ' ' || pg_temp.valor('U'), 'ok liberada 400.00 pendente', 'reprocessada: desconta e solta');
+
+-- 12. Data, quantidade e quem escreve ---------------------------------------------------------------------------------------------------
+CREATE FUNCTION pg_temp.manda(p text, p_tipo text, p_dados jsonb, p_min int) RETURNS text LANGUAGE plpgsql AS $$ DECLARE v uuid := gen_random_uuid(); BEGIN
+  PERFORM pg_temp.receber(p_tipo, pg_temp.oc(p), p_dados, now() + make_interval(mins => p_min), '{}', CASE WHEN p_tipo = 'ocorrencia.aberta' THEN 'estoki' ELSE 'supply' END, v);
+  RETURN pg_temp.erro(v); END $$;
+SELECT is(pg_temp.compra('V') || ' ' || pg_temp.abre('V', 'v', 1) || ' ' || pg_temp.manda('V', 'ocorrencia.resolvida', '{"ocorrencia_id": "v", "desfecho": "abatimento", "valor_abatimento": 10}', 2) || '; ' || pg_temp.manda('V', 'ocorrencia.resolvida', '{"ocorrencia_id": "v", "desfecho": "abatimento", "valor_abatimento": 10, "resolvida_em": "semana passada"}', 2) || ' ' || pg_temp.saldo('V'),
+  'liberada ok ocorrencia.resolvida sem a data da resolução; ocorrencia.resolvida sem a data da resolução aguardando_gatilho ocorrencia_aberta', 'resolução sem data é recusada e não solta');
+SELECT is(pg_temp.manda('V', 'ocorrencia.resolvida', '{"ocorrencia_id": "v", "desfecho": "abatimento", "valor_abatimento": 10, "resolvida_em": "2027-01-10T12:00:00Z"}', 3) || ' ' || pg_temp.manda('V', 'ocorrencia.resolvida', '{"ocorrencia_id": "v", "desfecho": "abatimento", "valor_abatimento": 10, "resolvida_em": "2027-01-10T09:00:00-03:00"}', 3) || ' ' || pg_temp.valor('V'), 'ok ok 490.00 pendente', 'a mesma hora escrita de dois jeitos é uma resolução só');
+SELECT is(pg_temp.manda('V', 'ocorrencia.aberta', '{"ocorrencia_id": "v", "motivo": "defeito", "quantidade_divergente": null}', 4) || ' ' || pg_temp.saldo('V'), 'ok aguardando_gatilho ocorrencia_aberta', 'reabertura com a quantidade desconhecida segura');
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.entidade_id::text = pg_temp.oc('V')::text AND a.titulo = 'Ocorrência sem a quantidade'), 1, 'e o Financeiro é avisado');
+SELECT is(pg_temp.compra('Z') || ' ' || pg_temp.abre('Z', 'z', 1, 0) || ' ' || pg_temp.saldo('Z'), 'liberada ok aguardando_gatilho ocorrencia_aberta', 'zero peças é quantidade não informada: segura');
+SELECT is(pg_temp.abre('H', 'h3', 6) || ' ' || pg_temp.resolve('H', 'h3', 7, 'devolucao', '0') || ' ' || pg_temp.saldo('H') || ' ' || pg_temp.valor('H'), 'ok ok liberada 430.00 pendente', 'devolução com valor zero, já encerrada: solta sem descontar');
+SELECT is((SELECT has_table_privilege('service_role', 'public.compras_ajustes', 'INSERT,UPDATE,DELETE')::text || ' ' || has_table_privilege('service_role', 'public.compras_ajustes', 'SELECT')::text), 'false true', 'nem o servidor grava o ajuste, só lê');
+
+-- 13. Peça com defeito aceita com desconto --------------------------------------------------------------------------------------------------
+SELECT is(pg_temp.pedido('W', 100)::text || pg_temp.triagem('W', 'w1', 90, 'parcial')::text || pg_temp.abre('W', 'w', 1, 10) || pg_temp.resolve('W', 'w', 2, 'abatimento', '50') || ' ' || pg_temp.saldo('W'), 'truetrueokok aguardando_gatilho triagem_parcial', 'o desconto de Compras não libera peça que o Estoque não aprovou');
+SELECT is(pg_temp.triagem('W', 'w2', 10, 'total', 3)::text || ' ' || pg_temp.saldo('W') || ' ' || pg_temp.ajuste('W'), 'true liberada 50.00 950.00 0.00', 'aprovadas na nova triagem: paga R$ 950');
+
+-- 14. Parcela que espera a coleta -------------------------------------------------------------------------------------------------------------
+CREATE FUNCTION pg_temp.coleta(p text, p_min int, p_extra jsonb DEFAULT '{}') RETURNS text LANGUAGE sql AS $$ SELECT pg_temp.manda(p, 'compra.coleta_autorizada', jsonb_build_object('autorizada_em', now()) || p_extra, p_min) $$;
+SELECT is(pg_temp.pedido('Y', 100, 'coleta_liberada')::text || ' ' || pg_temp.saldo('Y') || ' ' || pg_temp.coleta('Y', 1) || ' ' || pg_temp.saldo('Y'), 'true aguardando_gatilho ok liberada', 'coleta autorizada, sem ocorrência: solta');
+SELECT is(pg_temp.abre('Y', 'y', 2) || ' ' || pg_temp.saldo('Y') || ' ' || pg_temp.paga('Y'), 'ok aguardando_gatilho ocorrencia_aberta Parcela aguardando o gatilho "coleta_liberada": ainda não pode ser paga', 'abriu ocorrência: segura');
+SELECT is(pg_temp.coleta('Y', 3) || ' ' || pg_temp.saldo('Y') || ' ' || pg_temp.coleta('Y', 3, '{"apesar_da_ocorrencia": true}') || ' ' || pg_temp.saldo('Y'), 'ok aguardando_gatilho ocorrencia_aberta ok aguardando_gatilho ocorrencia_aberta', 'nova autorização sem o motivo não solta');
+SELECT is(pg_temp.coleta('Y', 4, '{"apesar_da_ocorrencia": true, "motivo_codigo": "defeito_leve"}') || ' ' || pg_temp.saldo('Y'), 'ok liberada', 'com o motivo, Compras solta');
+SELECT is(pg_temp.abre('Y', 'y2', 5) || ' ' || pg_temp.saldo('Y') || ' ' || pg_temp.resolve('Y', 'y2', 6, 'reposicao') || ' ' || pg_temp.saldo('Y'), 'ok aguardando_gatilho ocorrencia_aberta ok liberada', 'ocorrência nova segura de novo, e resolvida solta');
+SELECT is(pg_temp.abre('YY', 'yy', 1) || ' ' || pg_temp.coleta('YY', 2) || ' ' || pg_temp.pedido('YY', 100, 'coleta_liberada')::text || ' ' || pg_temp.saldo('YY'), 'ok ok true aguardando_gatilho ocorrencia_aberta', 'pedido que chega por último nasce esperando');
+
 SELECT is((SELECT has_table_privilege('authenticated', 'public.compras_ajustes', 'INSERT,UPDATE,DELETE')::text || ' ' || has_function_privilege('authenticated', 'private.processa_ocorrencia(uuid)', 'EXECUTE')::text), 'false false', 'ninguém grava o ajuste pela API');
 SELECT is((SELECT count(*)::int FROM public.evento_inbox_erros e WHERE e.resolvido_em IS NULL AND e.erro ~ 'tipo_nao_tratado'), 0, 'nenhum aviso ficou sem tratamento');
 
