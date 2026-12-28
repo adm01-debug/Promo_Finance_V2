@@ -1,6 +1,6 @@
 -- ============================================================
 -- pgTAP: assinatura dupla na ausência de quem aprova sozinho, e quem pede não paga
--- (migration 20261229180000_assinatura_dupla_na_ausencia.sql)
+-- (migration 20261229193000_assinatura_dupla_na_ausencia.sql)
 --
 -- Cada passo roda como a API roda. Pessoas: compras pede; ana é a analista (e substituta);
 -- beto é o outro substituto; rita é a reserva; dora é a Diretora; jo é sócio (só na parte 7); otto é do
