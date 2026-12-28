@@ -11,7 +11,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 
 Deno.env.set('DENO_TESTING', '1');
 
-const { inserirAlerta } = await import('./index.ts');
+const { inserirAlerta, registrarRonda } = await import('./index.ts');
 
 interface Cenario {
   // existeAlertaRecente: alerta NÃO lido do mesmo título nas últimas 2h.
@@ -134,4 +134,25 @@ Deno.test('alerta recriado sem envio não grava marcador', async () => {
 
   assertEquals(r.deveNotificar, false);
   assertEquals(inserts[0].metadata, null);
+});
+
+Deno.test('cada ronda fica registrada, boa ou com falha', async () => {
+  const linhas: Record<string, unknown>[] = [];
+  const db = {
+    from: () => ({
+      insert: (l: Record<string, unknown>) => {
+        linhas.push(l);
+        return Promise.resolve({ error: null });
+      },
+    }),
+  } as unknown as Parameters<typeof registrarRonda>[0];
+  await registrarRonda(db, Date.now() - 1000, true, { alertas: 0 });
+  await registrarRonda(db, Date.now(), false, {}, 'banco recusou');
+  assertEquals(
+    linhas.map((l) => [l.job_name, l.success, l.error_message]),
+    [
+      ['monitor-health', true, null],
+      ['monitor-health', false, 'banco recusou'],
+    ]
+  );
 });
