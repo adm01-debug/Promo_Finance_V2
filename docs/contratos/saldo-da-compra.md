@@ -112,6 +112,7 @@ Ficam em `pagamento_solicitado_parcelas.pendencias`:
 - **`devolucao` sem valor:** espera a `compra.encerrada`, que traz a quantidade sem as peças devolvidas.
 - **Resolver não aprova peça:** a soma das peças continua valendo. Peça com defeito aceita com desconto só conta quando o Estoque a aprova numa nova triagem.
 - **`reposicao` sem valor:** solta direto.
+- **Na hora de pagar, confere de novo:** com ocorrência sem solução, o pagamento é recusado mesmo que o aviso dela tenha chegado com erro e a parcela ainda conste como liberada. O valor de cada parcela só muda pelos avisos.
 - **Coleta com ocorrência aberta:** Compras pode soltar com `compra.coleta_autorizada` mais nova que a abertura, com `dados.apesar_da_ocorrencia = true` e `dados.motivo_codigo`. Ocorrência nova depois disso segura de novo.
 - **Recusada, com erro visível:** resolução sem `resolvida_em` válida, com desfecho desconhecido ou desconto inválido. Recusada não solta. Abertura que falhou ao ser processada segura mesmo assim.
 - **Compra já paga:** nada é estornado; o Financeiro é avisado.
