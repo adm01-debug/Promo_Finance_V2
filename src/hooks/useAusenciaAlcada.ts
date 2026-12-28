@@ -18,7 +18,7 @@ export function useAusenciasDaAlcada() {
         supabase.rpc('pessoas_da_alcada'),
         supabase
           .from('ausencias_alcada')
-          .select('id, user_id, inicio, fim, motivo')
+          .select('id, user_id, inicio, fim, motivo, registrada_por')
           .is('encerrada_em', null)
           .gte('fim', todayISOLocal())
           .order('inicio'),
@@ -39,6 +39,11 @@ export function useAusenciasDaAlcada() {
           ...a,
           minha: a.user_id === user!.id,
           nome: todos.find((p) => p.user_id === a.user_id)?.nome ?? 'Pessoa da alçada',
+          // Quem marcou, quando não foi a própria pessoa.
+          registrou:
+            a.registrada_por && a.registrada_por !== a.user_id
+              ? (todos.find((p) => p.user_id === a.registrada_por)?.nome ?? 'outra pessoa')
+              : null,
         })),
       };
     },

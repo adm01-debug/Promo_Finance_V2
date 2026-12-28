@@ -45,7 +45,9 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { EscolherFornecedorDialog, type FornecedorEscolhido } from './EscolherFornecedorDialog';
+import { useParcelaEmEspera } from '@/hooks/useParcelaEmEspera';
 import { AvisoFornecedorCadastro } from './registrar-pagamento/AvisoFornecedorCadastro';
+import { AvisoParcelaEmEspera } from './registrar-pagamento/AvisoParcelaEmEspera';
 import { PagamentoApprovalAlert } from './registrar-pagamento/PagamentoApprovalAlert';
 import { PagamentoSummary } from './registrar-pagamento/PagamentoSummary';
 import type {
@@ -99,6 +101,7 @@ export function RegistrarPagamentoDialog({
   const situacaoNaoResolvida = situacao.isPending || situacao.isError;
   const requerAprovacao =
     !!conta && (exigeAprovacao(conta, configAprovacao) || situacao.data?.exige === true);
+  const espera = useParcelaEmEspera(conta?.id, open);
   const [escolhendoFornecedor, setEscolhendoFornecedor] = useState(false);
 
   // Check if there's a pending approval request
@@ -377,6 +380,7 @@ export function RegistrarPagamentoDialog({
             />
           </div>
         )}
+        <AvisoParcelaEmEspera motivo={espera.data} />
         <AvisoFornecedorCadastro
           cadastro={situacao.data?.cadastro}
           onEscolher={() => setEscolhendoFornecedor(true)}
@@ -576,7 +580,8 @@ export function RegistrarPagamentoDialog({
                     updateMutation.isPending ||
                     aprovacaoBloqueada ||
                     semCadastroBloqueia ||
-                    situacao.data?.eu_pedi === true
+                    situacao.data?.eu_pedi === true ||
+                    !!espera.data
                   }
                   className="gap-2 bg-gradient-to-r from-success to-success/80 shadow-lg shadow-success/25 text-success-foreground"
                 >
