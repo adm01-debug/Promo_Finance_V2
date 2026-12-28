@@ -4502,6 +4502,7 @@ export type Database = {
           compra_numero: string | null
           empresa_id: string
           supply_pedido_compra_id: string
+          valor_a_completar: number
           valor_a_pagar: number
           valor_a_recuperar: number
           valor_abatido: number
@@ -4513,6 +4514,7 @@ export type Database = {
           compra_numero?: string | null
           empresa_id: string
           supply_pedido_compra_id: string
+          valor_a_completar?: number
           valor_a_pagar: number
           valor_a_recuperar?: number
           valor_abatido?: number
@@ -4524,6 +4526,7 @@ export type Database = {
           compra_numero?: string | null
           empresa_id?: string
           supply_pedido_compra_id?: string
+          valor_a_completar?: number
           valor_a_pagar?: number
           valor_a_recuperar?: number
           valor_abatido?: number
