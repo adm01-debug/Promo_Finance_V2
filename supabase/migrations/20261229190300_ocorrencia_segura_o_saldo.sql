@@ -38,6 +38,10 @@ REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.pagamento_solicitado_parcelas 
 
 -- 2. As ocorrências de uma compra, em qualquer ordem de chegada -------------------------------------------------
 -- Aberta: o último aviso de abertura é mais novo que o último de resolução. Sem quantidade, ou com zero, segura igual.
+-- Também aberta quando Compras resolveu sem ver a última correção do Estoque: a resolução diz a quantidade que
+-- considerou (`quantidade_considerada`), e ela não é a da abertura mais nova. Resolução que não diz: reabre a abertura
+-- que chegou depois dela com quantidade diferente da última já recebida. Uma abertura só, mesmo atrasada, não reabre;
+-- nem a mais velha que chega depois da mais nova.
 CREATE OR REPLACE FUNCTION private.ocorrencias_da_compra(p_oc uuid)
 RETURNS TABLE (ocorrencia_id text, aberta boolean, sem_valor boolean, espera_encerramento boolean, abatido numeric, aberta_em timestamptz)
 LANGUAGE sql
@@ -46,6 +50,8 @@ SET search_path TO ''
 AS $function$
   WITH avisos AS (
     SELECT i.tipo, i.dados ->> 'ocorrencia_id' AS id, i.ocorrido_em, i.recebido_em, i.dados ->> 'desfecho' AS desfecho,
+           COALESCE(private.numero_ou_zero(i.dados ->> 'quantidade_divergente'), 0) AS pecas,
+           CASE WHEN i.dados ? 'quantidade_considerada' THEN COALESCE(private.numero_ou_zero(i.dados ->> 'quantidade_considerada'), 0) END AS considerada,
            CASE WHEN i.dados ->> 'valor_abatimento' ~ '^[0-9]+([.][0-9]+)?$' THEN (i.dados ->> 'valor_abatimento')::numeric END AS valor,
            CASE WHEN pg_input_is_valid(i.dados ->> 'resolvida_em', 'timestamptz') THEN (i.dados ->> 'resolvida_em')::timestamptz END AS resolvida_em
       FROM public.evento_inbox i
@@ -56,16 +62,21 @@ AS $function$
                 AND NOT EXISTS (SELECT 1 FROM public.evento_inbox_erros e WHERE e.evento_id = i.evento_id AND e.resolvido_em IS NULL)))
   ),
   aberturas AS (
-    SELECT a.id, max(a.ocorrido_em) AS em
-      FROM avisos a WHERE a.tipo = 'ocorrencia.aberta' GROUP BY a.id
+    SELECT a.id, max(a.ocorrido_em) AS em, (array_agg(a.pecas ORDER BY a.ocorrido_em DESC, a.recebido_em DESC))[1] AS pecas,
+           max(a.recebido_em) FILTER (WHERE a.pecas <> a.pecas_antes AND a.ocorrido_em >= a.em_antes) AS corrigida_em
+      FROM (SELECT x.*, lag(x.pecas) OVER (PARTITION BY x.id ORDER BY x.recebido_em, x.ocorrido_em) AS pecas_antes,
+                     max(x.ocorrido_em) OVER (PARTITION BY x.id ORDER BY x.recebido_em, x.ocorrido_em ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS em_antes
+              FROM avisos x WHERE x.tipo = 'ocorrencia.aberta') a
+     GROUP BY a.id
   ),
   -- Vale só a resolução mais nova de cada ocorrência: o desconto dela substitui o anterior, e pode ser zero.
   ultimas AS (
-    SELECT DISTINCT ON (r.id) r.id, max(r.ocorrido_em) OVER (PARTITION BY r.id) AS em, r.valor, r.desfecho, r.ocorrido_em
+    SELECT DISTINCT ON (r.id) r.id, max(r.ocorrido_em) OVER (PARTITION BY r.id) AS em, r.valor, r.desfecho, r.ocorrido_em, r.considerada, max(r.recebido_em) OVER (PARTITION BY r.id) AS chegou_em
       FROM avisos r WHERE r.tipo = 'ocorrencia.resolvida'
      ORDER BY r.id, r.resolvida_em DESC NULLS LAST, r.ocorrido_em DESC, r.valor IS NULL, r.recebido_em DESC
   )
-  SELECT COALESCE(a.id, u.id), u.id IS NULL OR a.em > u.em,
+  SELECT COALESCE(a.id, u.id),
+         COALESCE(u.id IS NULL OR a.em > u.em OR CASE WHEN u.considerada IS NULL THEN a.corrigida_em > u.chegou_em ELSE a.pecas <> u.considerada END, false),
          COALESCE(u.valor IS NULL AND u.desfecho IN ('abatimento', 'conserto_cobrado'), false),
          -- Peça devolvida não se paga: a quantidade certa vem no encerramento.
          COALESCE(u.valor IS NULL AND u.desfecho = 'devolucao', false) AND NOT EXISTS (
@@ -643,6 +654,9 @@ BEGIN
   ELSIF v_empresa IS NOT NULL AND o.aberta AND i.tipo = 'ocorrencia.aberta' AND COALESCE(private.numero_ou_zero(i.dados ->> 'quantidade_divergente'), 0) = 0 THEN
     PERFORM private.avisa_financeiro(v_empresa, v_oc, 'ocorrencia', 'Ocorrência sem a quantidade',
       format('O Estoque abriu uma ocorrência na compra %s sem dizer quantas peças. O saldo inteiro espera Compras resolver.', COALESCE(v_numero, '')));
+  ELSIF v_empresa IS NOT NULL AND o.aberta AND i.tipo = 'ocorrencia.resolvida' THEN
+    PERFORM private.avisa_financeiro(v_empresa, v_oc, 'ocorrencia', 'Ocorrência corrigida depois da decisão',
+      format('Compras resolveu a ocorrência da compra %s sem ver a última correção do Estoque. O saldo espera uma nova decisão.', COALESCE(v_numero, '')));
   ELSIF v_empresa IS NOT NULL AND o.sem_valor AND i.tipo = 'ocorrencia.resolvida' THEN
     PERFORM private.avisa_financeiro(v_empresa, v_oc, 'ocorrencia', 'Falta o valor do desconto',
       format('A ocorrência da compra %s foi resolvida com desconto, mas sem o valor. O saldo espera Compras informar.', COALESCE(v_numero, '')));
