@@ -1430,22 +1430,28 @@ export type Database = {
       aprovacao_assinaturas: {
         Row: {
           assinado_em: string
+          fornecedor_assinado: string | null
           id: string
           solicitacao_id: string
           user_id: string
+          valor_assinado: number | null
         }
         ComputedFields: never
         Insert: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id: string
           user_id: string
+          valor_assinado?: number | null
         }
         Update: {
           assinado_em?: string
+          fornecedor_assinado?: string | null
           id?: string
           solicitacao_id?: string
           user_id?: string
+          valor_assinado?: number | null
         }
         Relationships: [
           {
@@ -4447,6 +4453,57 @@ export type Database = {
           },
         ]
       }
+      compras_encerradas: {
+        Row: {
+          aplicada_em: string | null
+          compra_numero: string | null
+          empresa_id: string | null
+          encerrada_em: string
+          evento_id: string
+          motivo: string
+          quantidade_final: number
+          quantidade_total: number
+          recebida_em: string
+          supply_pedido_compra_id: string
+          valor_a_pagar: number | null
+          valor_a_recuperar: number
+          valor_faltante: number | null
+          valor_total: number | null
+        }
+        Insert: {
+          aplicada_em?: string | null
+          compra_numero?: string | null
+          empresa_id?: string | null
+          encerrada_em: string
+          evento_id: string
+          motivo: string
+          quantidade_final: number
+          quantidade_total: number
+          recebida_em?: string
+          supply_pedido_compra_id: string
+          valor_a_pagar?: number | null
+          valor_a_recuperar?: number
+          valor_faltante?: number | null
+          valor_total?: number | null
+        }
+        Update: {
+          aplicada_em?: string | null
+          compra_numero?: string | null
+          empresa_id?: string | null
+          encerrada_em?: string
+          evento_id?: string
+          motivo?: string
+          quantidade_final?: number
+          quantidade_total?: number
+          recebida_em?: string
+          supply_pedido_compra_id?: string
+          valor_a_pagar?: number | null
+          valor_a_recuperar?: number
+          valor_faltante?: number | null
+          valor_total?: number | null
+        }
+        Relationships: []
+      }
       conciliacoes: {
         Row: {
           conta_bancaria_id: string | null
@@ -4844,6 +4901,7 @@ export type Database = {
           categoria_nome: string | null
           centro_custo_id: string | null
           centro_resultado: string | null
+          codigo_barras: string | null
           conta_bancaria_id: string | null
           created_at: string | null
           data_emissao: string | null
@@ -4854,6 +4912,7 @@ export type Database = {
           descricao: string
           empresa_id: string
           forma_pagamento: string | null
+          fornecedor_documento: string | null
           fornecedor_id: string | null
           fornecedor_nome: string | null
           id: string
@@ -4891,6 +4950,7 @@ export type Database = {
           categoria_nome?: string | null
           centro_custo_id?: string | null
           centro_resultado?: string | null
+          codigo_barras?: string | null
           conta_bancaria_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
@@ -4901,6 +4961,7 @@ export type Database = {
           descricao: string
           empresa_id: string
           forma_pagamento?: string | null
+          fornecedor_documento?: string | null
           fornecedor_id?: string | null
           fornecedor_nome?: string | null
           id?: string
@@ -4931,6 +4992,7 @@ export type Database = {
           categoria_nome?: string | null
           centro_custo_id?: string | null
           centro_resultado?: string | null
+          codigo_barras?: string | null
           conta_bancaria_id?: string | null
           created_at?: string | null
           data_emissao?: string | null
@@ -4941,6 +5003,7 @@ export type Database = {
           descricao?: string
           empresa_id?: string
           forma_pagamento?: string | null
+          fornecedor_documento?: string | null
           fornecedor_id?: string | null
           fornecedor_nome?: string | null
           id?: string
@@ -5526,6 +5589,7 @@ export type Database = {
           status: string | null
           tipo_credito: string | null
           tipo_tributo: string
+          updated_at: string
           valor_base: number | null
           valor_credito: number | null
           valor_utilizado: number | null
@@ -5555,6 +5619,7 @@ export type Database = {
           status?: string | null
           tipo_credito?: string | null
           tipo_tributo: string
+          updated_at?: string
           valor_base?: number | null
           valor_credito?: number | null
           valor_utilizado?: number | null
@@ -5583,6 +5648,7 @@ export type Database = {
           status?: string | null
           tipo_credito?: string | null
           tipo_tributo?: string
+          updated_at?: string
           valor_base?: number | null
           valor_credito?: number | null
           valor_utilizado?: number | null
@@ -7236,7 +7302,7 @@ export type Database = {
           created_at: string
           dados_fonte: NonNullable<Json>
           email: string | null
-          empresa_id: string
+          empresa_id: string | null
           endereco: string | null
           estado: string | null
           id: string
@@ -7249,6 +7315,7 @@ export type Database = {
           tags: string[] | null
           telefone: string | null
           updated_at: string
+          versao_registro: number | null
         }
         ComputedFields: never
         Insert: {
@@ -7258,7 +7325,7 @@ export type Database = {
           created_at?: string
           dados_fonte?: NonNullable<Json>
           email?: string | null
-          empresa_id: string
+          empresa_id?: string | null
           endereco?: string | null
           estado?: string | null
           id?: string
@@ -7271,6 +7338,7 @@ export type Database = {
           tags?: string[] | null
           telefone?: string | null
           updated_at?: string
+          versao_registro?: number | null
         }
         Update: {
           ativo?: boolean
@@ -7279,7 +7347,7 @@ export type Database = {
           created_at?: string
           dados_fonte?: NonNullable<Json>
           email?: string | null
-          empresa_id?: string
+          empresa_id?: string | null
           endereco?: string | null
           estado?: string | null
           id?: string
@@ -7292,6 +7360,7 @@ export type Database = {
           tags?: string[] | null
           telefone?: string | null
           updated_at?: string
+          versao_registro?: number | null
         }
         Relationships: [
           {
@@ -8034,6 +8103,44 @@ export type Database = {
           },
         ]
       }
+      exigencia_fornecedor_registro: {
+        Row: {
+          alterado_em: string
+          alterado_por: string | null
+          categoria_id: string | null
+          id: number
+          ligado: boolean
+          motivo: string | null
+          tipo: string
+        }
+        Insert: {
+          alterado_em?: string
+          alterado_por?: string | null
+          categoria_id?: string | null
+          id?: number
+          ligado: boolean
+          motivo?: string | null
+          tipo: string
+        }
+        Update: {
+          alterado_em?: string
+          alterado_por?: string | null
+          categoria_id?: string | null
+          id?: number
+          ligado?: boolean
+          motivo?: string | null
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exigencia_fornecedor_registro_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       extrato_bancario: {
         Row: {
           arquivo_origem: string | null
@@ -8732,6 +8839,7 @@ export type Database = {
           motivo_revogacao: string | null
           revogada_em: string | null
           revogada_por: string | null
+          singu_chave_pix_id: string | null
           status: string
           tipo_chave: string
           titular_documento: string
@@ -8750,6 +8858,7 @@ export type Database = {
           motivo_revogacao?: string | null
           revogada_em?: string | null
           revogada_por?: string | null
+          singu_chave_pix_id?: string | null
           status?: string
           tipo_chave: string
           titular_documento: string
@@ -8767,6 +8876,7 @@ export type Database = {
           motivo_revogacao?: string | null
           revogada_em?: string | null
           revogada_por?: string | null
+          singu_chave_pix_id?: string | null
           status?: string
           tipo_chave?: string
           titular_documento?: string
@@ -8990,6 +9100,7 @@ export type Database = {
           ramo_atividade: string | null
           razao_social: string
           score: number | null
+          singu_empresa_id: string | null
           telefone: string | null
           updated_at: string | null
           user_id: string | null
@@ -9015,6 +9126,7 @@ export type Database = {
           ramo_atividade?: string | null
           razao_social: string
           score?: number | null
+          singu_empresa_id?: string | null
           telefone?: string | null
           updated_at?: string | null
           user_id?: string | null
@@ -9039,6 +9151,7 @@ export type Database = {
           ramo_atividade?: string | null
           razao_social?: string
           score?: number | null
+          singu_empresa_id?: string | null
           telefone?: string | null
           updated_at?: string | null
           user_id?: string | null
@@ -11015,6 +11128,7 @@ export type Database = {
           mes: number
           tipo: string
           titulo: string
+          updated_at: string
           user_id: string | null
           valor_meta: number
         }
@@ -11028,6 +11142,7 @@ export type Database = {
           mes: number
           tipo: string
           titulo: string
+          updated_at?: string
           user_id?: string | null
           valor_meta: number
         }
@@ -11040,6 +11155,7 @@ export type Database = {
           mes?: number
           tipo?: string
           titulo?: string
+          updated_at?: string
           user_id?: string | null
           valor_meta?: number
         }
@@ -11116,14 +11232,17 @@ export type Database = {
           categoria_id: string | null
           centro_custo_id: string | null
           conta_bancaria_id: string | null
+          conta_pagar_desfeita_id: string | null
           conta_pagar_id: string | null
           conta_receber_id: string | null
+          contabilizar_movimentacao_registro: string | null
           created_at: string | null
           created_by: string | null
           data_movimentacao: string | null
           deleted_at: string | null
           descricao: string | null
           empresa_id: string
+          estorno_de: string | null
           id: string
           observacoes: string | null
           origem: string | null
@@ -11131,13 +11250,13 @@ export type Database = {
           tipo: string
           transferencia_id: string | null
           valor: number
-          contabilizar_movimentacao_registro: string | null
         }
         ComputedFields: "contabilizar_movimentacao_registro"
         Insert: {
           categoria_id?: string | null
           centro_custo_id?: string | null
           conta_bancaria_id?: string | null
+          conta_pagar_desfeita_id?: string | null
           conta_pagar_id?: string | null
           conta_receber_id?: string | null
           created_at?: string | null
@@ -11146,6 +11265,7 @@ export type Database = {
           deleted_at?: string | null
           descricao?: string | null
           empresa_id: string
+          estorno_de?: string | null
           id?: string
           observacoes?: string | null
           origem?: string | null
@@ -11158,6 +11278,7 @@ export type Database = {
           categoria_id?: string | null
           centro_custo_id?: string | null
           conta_bancaria_id?: string | null
+          conta_pagar_desfeita_id?: string | null
           conta_pagar_id?: string | null
           conta_receber_id?: string | null
           created_at?: string | null
@@ -11166,6 +11287,7 @@ export type Database = {
           deleted_at?: string | null
           descricao?: string | null
           empresa_id?: string
+          estorno_de?: string | null
           id?: string
           observacoes?: string | null
           origem?: string | null
@@ -11741,6 +11863,7 @@ export type Database = {
           numero: string | null
           serie: string | null
           status: string | null
+          updated_at: string
           v_bc_ibscbs: number | null
           v_cbs: number | null
           v_ibs: number | null
@@ -11767,6 +11890,7 @@ export type Database = {
           numero?: string | null
           serie?: string | null
           status?: string | null
+          updated_at?: string
           v_bc_ibscbs?: number | null
           v_cbs?: number | null
           v_ibs?: number | null
@@ -11792,6 +11916,7 @@ export type Database = {
           numero?: string | null
           serie?: string | null
           status?: string | null
+          updated_at?: string
           v_bc_ibscbs?: number | null
           v_cbs?: number | null
           v_ibs?: number | null
@@ -13192,6 +13317,119 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_tributario_dashboard"
             referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      pagamentos_desfeitos: {
+        Row: {
+          conta_pagar_id: string
+          decidido_em: string | null
+          decidido_por: string | null
+          empresa_id: string
+          estorno_id: string | null
+          id: string
+          motivo: string
+          motivo_decisao: string | null
+          movimentacao_id: string
+          pedido_em: string
+          pedido_por: string
+          status: string
+          valor: number
+        }
+        Insert: {
+          conta_pagar_id: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          empresa_id: string
+          estorno_id?: string | null
+          id?: string
+          motivo: string
+          motivo_decisao?: string | null
+          movimentacao_id: string
+          pedido_em?: string
+          pedido_por: string
+          status?: string
+          valor: number
+        }
+        Update: {
+          conta_pagar_id?: string
+          decidido_em?: string | null
+          decidido_por?: string | null
+          empresa_id?: string
+          estorno_id?: string | null
+          id?: string
+          motivo?: string
+          motivo_decisao?: string | null
+          movimentacao_id?: string
+          pedido_em?: string
+          pedido_por?: string
+          status?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pagamentos_desfeitos_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pagamentos_sem_cadastro: {
+        Row: {
+          categoria_id: string | null
+          conta_pagar_id: string
+          criado_em: string
+          empresa_id: string
+          fornecedor_documento: string | null
+          fornecedor_nome: string | null
+          id: number
+          pago_por: string | null
+          sem_aprovacao: boolean
+          situacao: string
+          valor_pago: number
+        }
+        Insert: {
+          categoria_id?: string | null
+          conta_pagar_id: string
+          criado_em?: string
+          empresa_id: string
+          fornecedor_documento?: string | null
+          fornecedor_nome?: string | null
+          id?: number
+          pago_por?: string | null
+          sem_aprovacao?: boolean
+          situacao: string
+          valor_pago: number
+        }
+        Update: {
+          categoria_id?: string | null
+          conta_pagar_id?: string
+          criado_em?: string
+          empresa_id?: string
+          fornecedor_documento?: string | null
+          fornecedor_nome?: string | null
+          id?: number
+          pago_por?: string | null
+          sem_aprovacao?: boolean
+          situacao?: string
+          valor_pago?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pagamentos_sem_cadastro_conta_pagar_id_fkey"
+            columns: ["conta_pagar_id"]
+            isOneToOne: false
+            referencedRelation: "contas_pagar"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pagamentos_sem_cadastro_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -20241,6 +20479,10 @@ export type Database = {
           tabela: string
         }[]
       }
+      buscar_fornecedor_do_singu: {
+        Args: { p_empresa_id: string; p_termo: string }
+        Returns: Json
+      }
       cadastrar_chave_pix_fornecedor: {
         Args: {
           p_chave_pix: string
@@ -20529,7 +20771,20 @@ export type Database = {
             }
           }
         | { Args: { p_payload: Json }; Returns: Json }
+      decidir_desfazer_pagamento: {
+        Args: { p_confirmar: boolean; p_motivo?: string; p_pedido_id: string }
+        Returns: Json
+      }
       definir_empresa_padrao: { Args: { _empresa_id: string }; Returns: Json }
+      definir_exigencia_fornecedor: {
+        Args: {
+          p_categoria_id?: string
+          p_ligado: boolean
+          p_motivo?: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
       delete_cron_job: { Args: { job_id: number }; Returns: boolean }
       desfazer_conciliacao: {
         Args: {
@@ -21430,6 +21685,10 @@ export type Database = {
           total_saidas: number
         }[]
       }
+      pagamentos_da_conta: {
+        Args: { p_conta_pagar_id: string }
+        Returns: Json
+      }
       pagar_darf_retencoes: {
         Args: { p_darf_id: string; p_data_pagamento: string }
         Returns: {
@@ -21459,6 +21718,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      pedir_desfazer_pagamento: {
+        Args: { p_motivo: string; p_movimentacao_id: string }
+        Returns: string
       }
       pode_ver_dado_sensivel: {
         Args: Record<PropertyKey, never>
@@ -21887,6 +22150,14 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      quem_pediu_aprovacao: {
+        Args: { p_solicitacoes: string[] }
+        Returns: { nome: string; solicitacao_id: string }[]
+      }
+      situacao_aprovacao_conta: {
+        Args: { p_conta_pagar_id: string; p_dia?: string }
+        Returns: Json
+      }
       snapshot_table_bloat: { Args: Record<PropertyKey, never>; Returns: Json }
       solicitacao_aprovacao_visivel: {
         Args: {
@@ -21925,6 +22196,10 @@ export type Database = {
           total_receber: number
           total_vencidas_receber: number
         }[]
+      }
+      usar_fornecedor_do_singu: {
+        Args: { p_empresa_id: string; p_singu_empresa_id: string }
+        Returns: string
       }
       use_reset_token: {
         Args: { p_ip_address?: unknown; p_token_hash: string }

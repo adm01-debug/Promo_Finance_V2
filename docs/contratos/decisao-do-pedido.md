@@ -28,7 +28,7 @@ mandar só depois da aprovação do Coordenador Comercial, já com o motivo.
 
 | Campo | Aprovado | Reprovado |
 | --- | --- | --- |
-| `sinal_percentual` | 0,01 a 100; sempre presente para cliente novo; `null` = sem sinal exigido | `null` |
+| `sinal_percentual` | 30, 50 ou 100, escolhido na tela; sempre presente para cliente novo; `null` = sem sinal exigido | `null` |
 | `sinal_valor` | `valor_pedido × percentual`, em reais; `null` se o pedido veio sem valor | `null` |
 | `modo_fiscal` | sempre presente | `null` |
 | `modo_fiscal_versao` | inteiro ≥ 1 | inteiro |

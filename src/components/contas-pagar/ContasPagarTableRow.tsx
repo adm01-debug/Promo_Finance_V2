@@ -13,6 +13,7 @@ import {
   Banknote,
   History,
   Zap,
+  Undo2,
 } from 'lucide-react';
 import { TableCell } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
@@ -38,6 +39,7 @@ import { rotuloTipoCobranca } from '@/types/tipo-cobranca-rotulo';
 import { ContaPagarRowAprovacaoBadge } from './ContaPagarRowAprovacaoBadge';
 import { CategorizacaoIABadge } from './CategorizacaoIABadge';
 import { VersionHistory } from '@/components/common/VersionHistory';
+import { PagamentosDaContaDialog } from './PagamentosDaContaDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { DuplicateButton } from '@/components/common/DuplicateButton';
 import { toast } from 'sonner';
@@ -68,6 +70,7 @@ export const ContasPagarTableRow = memo(
     valorMinimoAprovacao,
   }: ContasPagarTableRowProps) => {
     const [historyOpen, setHistoryOpen] = useState(false);
+    const [pagamentosOpen, setPagamentosOpen] = useState(false);
     const status = statusConfig[conta.status as StatusPagamento];
     const StatusIcon = status?.icon || Clock;
     const TipoIcon = tipoCobrancaIcons[conta.tipo_cobranca as TipoCobranca] || Banknote;
@@ -332,6 +335,15 @@ export const ContasPagarTableRow = memo(
                   </DropdownMenuItem>
                 )}
 
+              {(conta.status === 'pago' || conta.status === 'parcial') && (
+                <DropdownMenuItem
+                  onClick={() => setPagamentosOpen(true)}
+                  className="gap-2 focus:bg-primary/10"
+                >
+                  <Undo2 className="h-4 w-4" /> Pagamentos e desfazer
+                </DropdownMenuItem>
+              )}
+
               {aguardandoSolicitacao && (
                 <DropdownMenuItem
                   onClick={onSolicitarAprovacao}
@@ -356,6 +368,9 @@ export const ContasPagarTableRow = memo(
             recordId={conta.id}
             tableName="contas_pagar"
           />
+          {pagamentosOpen && (
+            <PagamentosDaContaDialog conta={conta} open onOpenChange={setPagamentosOpen} />
+          )}
         </TableCell>
       </>
     );

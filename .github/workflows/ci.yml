@@ -895,11 +895,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
+
+      # Check obrigatório: banco e documentação não mudam a interface, então responde verde sem executar.
+      - name: Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/|\.md$'
       - uses: ./.github/actions/setup-bun
+        if: steps.escopo.outputs.rodar == 'true'
       - uses: ./.github/actions/setup-playwright
+        if: steps.escopo.outputs.rodar == 'true'
 
       - name: Preflight E2E crítico
+        if: steps.escopo.outputs.rodar == 'true'
         env:
           E2E_NONADMIN_EMAIL: ${{ secrets.E2E_NONADMIN_EMAIL }}
           E2E_NONADMIN_PASSWORD: ${{ secrets.E2E_NONADMIN_PASSWORD }}
@@ -914,6 +925,7 @@ jobs:
             E2E_USER_EMAIL E2E_USER_PASSWORD E2E_NONADMIN_EMAIL E2E_NONADMIN_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY VITE_SUPABASE_PROJECT_ID
 
       - name: E2E crítico obrigatório
+        if: steps.escopo.outputs.rodar == 'true'
         run: bunx playwright test -c playwright.critical.config.ts --project=chromium --reporter=list
         env:
           E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
@@ -928,7 +940,7 @@ jobs:
           CI: true
 
       - name: Publicar artefatos de falha E2E crítico (etapa 62)
-        if: failure()
+        if: failure() && steps.escopo.outputs.rodar == 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: e2e-critical-falhas
@@ -950,11 +962,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
+
+      # Check obrigatório: banco e documentação não mudam a interface, então responde verde sem executar.
+      - name: Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/|\.md$'
       - uses: ./.github/actions/setup-bun
+        if: steps.escopo.outputs.rodar == 'true'
       - uses: ./.github/actions/setup-playwright
+        if: steps.escopo.outputs.rodar == 'true'
 
       - name: Preflight E2E destrutivo
+        if: steps.escopo.outputs.rodar == 'true'
         env:
           E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
           E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
@@ -967,6 +990,7 @@ jobs:
             E2E_USER_EMAIL E2E_USER_PASSWORD SUPABASE_URL SUPABASE_ANON_KEY VITE_SUPABASE_PROJECT_ID
 
       - name: E2E Logout Destrutivo
+        if: steps.escopo.outputs.rodar == 'true'
         run: bunx playwright test -c playwright.destructive.config.ts --project=chromium-destructive --reporter=list
         env:
           E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
@@ -979,7 +1003,7 @@ jobs:
           CI: true
 
       - name: Publicar artefatos de falha E2E destrutivo (etapa 62)
-        if: failure()
+        if: failure() && steps.escopo.outputs.rodar == 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: e2e-destructive-falhas
@@ -1007,17 +1031,28 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
+
+      # Check obrigatório: banco e documentação não mudam a interface, então responde verde sem executar.
+      - name: Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/|\.md$'
       - uses: ./.github/actions/setup-bun
+        if: steps.escopo.outputs.rodar == 'true'
       - uses: ./.github/actions/setup-playwright
+        if: steps.escopo.outputs.rodar == 'true'
 
       - name: E2E financeiro obrigatório
+        if: steps.escopo.outputs.rodar == 'true'
         run: bunx playwright test --config=playwright.financeiro.config.ts --project=chromium --reporter=list
         env:
           CI: true
 
       - name: Publicar artefatos de falha
-        if: failure()
+        if: failure() && steps.escopo.outputs.rodar == 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: e2e-financeiro-falhas

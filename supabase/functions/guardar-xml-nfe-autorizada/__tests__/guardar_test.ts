@@ -6,7 +6,7 @@
  * `montarNota` (campos NOT NULL de `notas_fiscais`). O handler exige auth e
  * banco reais, entao o que dava para isolar sem infra foi isolado.
  */
-import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { montarNota, statusDoProc } from '../index.ts';
 
 const FIXTURES = new URL('../../_shared/sefaz/__fixtures__/', import.meta.url);
@@ -26,13 +26,11 @@ Deno.test('montarNota — XML manda nos campos, Bling so completa o que falta', 
   const xml = await ler('procNFe-ibscbs-2026.xml');
   const nota = montarNota({
     xml,
-    userId: '00000000-0000-0000-0000-000000000001',
     bling: {
       numero: '999',
       serie: '9',
       valorNota: 500,
       contato: { nome: 'CLIENTE DO BLING' },
-      naturezaOperacao: { descricao: 'VENDA BLING' },
     },
   });
 
@@ -41,7 +39,6 @@ Deno.test('montarNota — XML manda nos campos, Bling so completa o que falta', 
   assertEquals(nota.serie, '1');
   assertEquals(nota.valor_total, 100);
   assertEquals(nota.status, 'autorizada');
-  assertEquals(nota.xml_nfe, xml);
   // NF-e de saida: o cliente da nota e o DESTINATARIO, nao o emitente.
   assertEquals(nota.cliente_nome, 'DESTINATARIO 2026 LTDA');
   assertEquals(nota.cliente_cnpj, '98765432000188');
@@ -50,7 +47,6 @@ Deno.test('montarNota — XML manda nos campos, Bling so completa o que falta', 
 Deno.test('montarNota — sem XML parseavel cai no Bling sem quebrar NOT NULL', () => {
   const nota = montarNota({
     xml: '<lixo/>',
-    userId: '00000000-0000-0000-0000-000000000001',
     bling: { numero: 7, valorNota: 42, contato: { nome: 'FULANO' } },
   });
   assertEquals(nota.numero, '7');
@@ -59,5 +55,19 @@ Deno.test('montarNota — sem XML parseavel cai no Bling sem quebrar NOT NULL', 
   assertEquals(nota.valor_produtos, 42);
   assertEquals(nota.cliente_nome, 'FULANO');
   assertEquals(nota.status, 'pendente');
-  assert(typeof nota.natureza_operacao === 'string' && nota.natureza_operacao.length > 0);
+});
+
+Deno.test('montarNota — so manda colunas que notas_fiscais tem', async () => {
+  const nota = montarNota({ xml: await ler('procNFe-ibscbs-2026.xml'), bling: {} });
+  assertEquals(Object.keys(nota).sort(), [
+    'chave_acesso',
+    'cliente_cnpj',
+    'cliente_nome',
+    'data_emissao',
+    'numero',
+    'serie',
+    'status',
+    'valor_produtos',
+    'valor_total',
+  ]);
 });

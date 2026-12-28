@@ -19,5 +19,8 @@ export const MSG_ALCADA_NAO_LIDA =
 
 /** Valor acima da faixa configurada e sem aprovação vigente. */
 export const MSG_REQUER_APROVACAO = 'Este pagamento requer aprovação antes de ser efetuado.';
+/** Bloqueio ligado e conta sem fornecedor cadastrado. */
+export const MSG_EXIGE_CADASTRO =
+  'Este pagamento só sai para fornecedor cadastrado: escolha quem recebe ou peça o cadastro no Singu.';
 export const MSG_FALTA_COMPROVANTE =
   'Pagamento manual só fecha com comprovante: anexe o PDF ou a imagem do comprovante.';
