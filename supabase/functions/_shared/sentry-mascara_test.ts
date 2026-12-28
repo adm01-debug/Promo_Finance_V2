@@ -6,7 +6,10 @@ const EMAIL = 'fulano.teste@exemplo.com.br';
 const CPF = '529.982.247-25';
 const FONE = '(11) 98765-4321';
 const IP = '203.0.113.77';
-const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghij1234567890';
+// Token sintetico no formato de JWT: tres partes separadas por ponto, sem assinatura real.
+const JWT = ['eyJhbGciOiJIUzI1NiJ9', 'parteDeCargaSintetica', 'parteDeAssinaturaSintetica'].join(
+  '.'
+);
 const ID = '3f2b1c9a-4d5e-4a6b-8c7d-9e0f1a2b3c4d';
 const TEXTO = `falhou para ${EMAIL} cpf ${CPF} tel ${FONE} ip ${IP} com ${JWT}`;
 const PROIBIDOS = [EMAIL, CPF, '52998224725', FONE, '98765-4321', IP, JWT, 'Fulano de Tal'];
@@ -47,12 +50,21 @@ async function comDsn(envio: () => unknown): Promise<string> {
 }
 
 Deno.test('captureException não deixa dado de pessoa sair', async () => {
-  conferirEnvio(await comDsn(() => captureException(new Error(TEXTO), { detalhe: TEXTO, nome: 'Fulano de Tal' })));
+  conferirEnvio(
+    await comDsn(() =>
+      captureException(new Error(TEXTO), { detalhe: TEXTO, nome: 'Fulano de Tal' })
+    )
+  );
 });
 
 Deno.test('capturarExcecaoSentry não deixa dado de pessoa sair', async () => {
   const corpo = await comDsn(() =>
-    capturarExcecaoSentry(new Error(TEXTO), { function_name: 'teste', request_id: ID, telefone: FONE, detalhe: TEXTO })
+    capturarExcecaoSentry(new Error(TEXTO), {
+      function_name: 'teste',
+      request_id: ID,
+      telefone: FONE,
+      detalhe: TEXTO,
+    })
   );
   conferirEnvio(corpo);
   exigir(corpo.includes(ID), 'o identificador da requisição precisa ficar');
