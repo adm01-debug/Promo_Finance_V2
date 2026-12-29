@@ -58,43 +58,11 @@ interface CentroCustosArvoreProps {
   }[];
   barData: { nome: string; Orçado: number; Realizado: number }[];
   distribuicao: { nome: string; valor: number; percentual: number }[];
-  filteredCentros: {
-    codigo: string;
-    orcamento_previsto: number;
-    orcamento_realizado: number;
-    ativo: boolean | null;
-    created_at: string | null;
-    descricao: string | null;
-    empresa_id: string | null;
-    id: string;
-    nome: string;
-    parent_id: string | null;
-    responsavel: string | null;
-    tipo: string | null;
-    updated_at: string | null;
-    user_id: string | null;
-  }[];
+  filteredCentros: (CentroCusto & { codigo: string; orcamento_previsto: number; orcamento_realizado: number })[];
   handleOpenEdit: (centro: CentroCusto) => void;
   handleDelete: (centro: CentroCusto) => Promise<void>;
   handleReactivate: (centro: CentroCusto) => Promise<void>;
-  setHistoryCentro: Dispatch<
-    SetStateAction<{
-      ativo: boolean | null;
-      codigo: string | null;
-      created_at: string | null;
-      descricao: string | null;
-      empresa_id: string | null;
-      id: string;
-      nome: string;
-      orcamento_previsto: number | null;
-      orcamento_realizado: number | null;
-      parent_id: string | null;
-      responsavel: string | null;
-      tipo: string | null;
-      updated_at: string | null;
-      user_id: string | null;
-    } | null>
-  >;
+  setHistoryCentro: Dispatch<SetStateAction<CentroCusto | null>>;
 }
 
 export function CentroCustosArvore({
