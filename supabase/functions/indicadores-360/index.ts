@@ -8,7 +8,7 @@
  * Nenhum dado pessoal e nenhum cálculo de outro sistema: devolve o que o
  * Finance já apurou, mais o bloco `cadastros.empresas`.
  */
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { problem } from '../_shared/http-errors.ts';
 
 const CABECALHO_DA_CHAVE = 'X-Indicadores-Chave';
