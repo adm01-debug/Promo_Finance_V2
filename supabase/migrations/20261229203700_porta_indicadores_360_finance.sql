@@ -200,7 +200,7 @@ BEGIN
     ) AS j
     FROM public.contas_pagar cp
     WHERE cp.status IN ('pendente', 'vencido', 'parcial') AND cp.deleted_at IS NULL
-      AND cp.data_emissao >= v_estreia
+      AND cp.data_competencia >= v_estreia
     GROUP BY cp.empresa_id
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
@@ -220,7 +220,7 @@ BEGIN
     FROM public.contas_pagar cp
     WHERE cp.status IN ('pendente', 'vencido', 'parcial') AND cp.deleted_at IS NULL
       AND cp.data_vencimento < v_hoje
-      AND cp.data_emissao >= v_estreia
+      AND cp.data_competencia >= v_estreia
     GROUP BY cp.empresa_id
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
@@ -242,7 +242,7 @@ BEGIN
     FROM public.contas_pagar cp
     WHERE cp.status = 'pago' AND cp.deleted_at IS NULL
       AND COALESCE(cp.valor_pago, cp.valor) > 0
-      AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
+      AND COALESCE(cp.data_pagamento, cp.data_competencia) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cp.empresa_id
     HAVING SUM(COALESCE(cp.valor_pago, cp.valor)) > 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -285,10 +285,20 @@ BEGIN
       'referencia_abrir', '/apuracao-tributaria?empresa=' || a.empresa_id::text
     ) AS j
     FROM public.apuracoes_tributarias a
-    -- `competencia` é texto AAAA-MM em produção e data em banco montado pelas migrations:
-    -- os sete primeiros caracteres valem nos dois. O item declara o mês corrente, só ele entra.
-    WHERE left(a.competencia::text, 7) = to_char(v_hoje, 'YYYY-MM')
-      AND left(a.competencia::text, 7) >= to_char(v_estreia, 'YYYY-MM')
+    -- Medido em produção (bwwbeyolnnzppeuhgkcd) em 2026-12-29: 3 linhas, `competencia`
+    -- NULA em 100% delas — quem grava a apuração preenche `ano` e `mes`. Filtrar por
+    -- `competencia` sozinho devolvia zero e o item P04.F6.I01 nunca aparecia.
+    -- A competência é a de `competencia` quando existe, senão a de `ano`/`mes`:
+    --   `competencia` é DATE no banco montado pelas migrations e texto AAAA-MM em
+    --   produção, então os 7 primeiros caracteres valem nos dois formatos.
+    WHERE COALESCE(
+            left(a.competencia::text, 7),
+            lpad(a.ano::text, 4, '0') || '-' || lpad(a.mes::text, 2, '0')
+          ) = to_char(v_hoje, 'YYYY-MM')
+      AND COALESCE(
+            left(a.competencia::text, 7),
+            lpad(a.ano::text, 4, '0') || '-' || lpad(a.mes::text, 2, '0')
+          ) >= to_char(v_estreia, 'YYYY-MM')
     GROUP BY a.empresa_id
     HAVING COUNT(*) > 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -312,7 +322,7 @@ BEGIN
     FROM public.contas_pagar cp
     JOIN public.centros_custo cc ON cc.id = cp.centro_custo_id
     WHERE cp.status = 'pago' AND cp.deleted_at IS NULL
-      AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
+      AND COALESCE(cp.data_pagamento, cp.data_competencia) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cp.empresa_id, cc.id, cc.nome
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
