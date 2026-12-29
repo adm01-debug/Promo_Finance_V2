@@ -23,17 +23,17 @@ Hoje são **duas** empresas reais. A terceira emissora ainda não foi cadastrada
 
 ### Indicadores
 
-| Código | O que é | De onde sai no Finance |
-|---|---|---|
-| `P04.F4.I01` | A receber em aberto (pendente, vencido e parcial), por empresa | `contas_receber` |
-| `P04.F4.I02` | A receber vencido, por empresa | `contas_receber` |
-| `P04.F4.I03` | Recebido no mês, por empresa | `contas_receber` com `status = 'pago'` |
-| `P04.F5.I01` | A pagar em aberto, por empresa | `contas_pagar` |
-| `P04.F5.I02` | A pagar vencido, por empresa | `contas_pagar` |
-| `P04.F5.I03` | Pago no mês, por empresa | `contas_pagar` com `status = 'pago'` |
-| `P04.F3.I01` | Saldo somado das contas bancárias ativas, por empresa | `contas_bancarias.saldo_atual` |
-| `P04.F6.I01` | CBS do mês (débitos − créditos), por empresa | `apuracoes_tributarias` |
-| `P04.F7.I01` | Despesa paga no mês, por empresa e centro de custo | `contas_pagar` + `centros_custo` |
+| Código       | O que é                                                        | De onde sai no Finance                 |
+| ------------ | -------------------------------------------------------------- | -------------------------------------- |
+| `P04.F4.I01` | A receber em aberto (pendente, vencido e parcial), por empresa | `contas_receber`                       |
+| `P04.F4.I02` | A receber vencido, por empresa                                 | `contas_receber`                       |
+| `P04.F4.I03` | Recebido no mês, por empresa                                   | `contas_receber` com `status = 'pago'` |
+| `P04.F5.I01` | A pagar em aberto, por empresa                                 | `contas_pagar`                         |
+| `P04.F5.I02` | A pagar vencido, por empresa                                   | `contas_pagar`                         |
+| `P04.F5.I03` | Pago no mês, por empresa                                       | `contas_pagar` com `status = 'pago'`   |
+| `P04.F3.I01` | Saldo somado das contas bancárias ativas, por empresa          | `contas_bancarias.saldo_atual`         |
+| `P04.F6.I01` | CBS do mês (débitos − créditos), por empresa                   | `apuracoes_tributarias`                |
+| `P04.F7.I01` | Despesa paga no mês, por empresa e centro de custo             | `contas_pagar` + `centros_custo`       |
 
 Regras que o Finance respeita:
 
@@ -53,16 +53,16 @@ Fica para a versão seguinte, avisada no mural.
 
 ## Falta entregar
 
-| Código | O que falta aqui |
-|---|---|
-| `P04.F8.I01` | pedido formalizado sem pagamento — depende de o Champions mandar o pedido formalizado |
-| `P04.F8.I02` | comissão sobre pedido cancelado — depende da comissão apurada que vem do Champions |
-| `P04.F8.I03` | desconto acima da alçada |
-| `P04.F8.I04` | venda abaixo de 2× o custo — depende do custo lançado vindo do Supply |
-| `P04.F1.*` | margem por pedido com receita líquida, impostos e custos lançados |
-| `P04.F3.I02` | data da última conciliação por conta (só `conciliacoes` cobre; falta consolidar por conta) |
-| `P04.F6.I02` a `I05` | IBS, IS e residual por tributo e empresa |
-| Seletor de empresa completo | nome da terceira emissora (pedido 119, item 1) |
+| Código                      | O que falta aqui                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| `P04.F8.I01`                | pedido formalizado sem pagamento — depende de o Champions mandar o pedido formalizado      |
+| `P04.F8.I02`                | comissão sobre pedido cancelado — depende da comissão apurada que vem do Champions         |
+| `P04.F8.I03`                | desconto acima da alçada                                                                   |
+| `P04.F8.I04`                | venda abaixo de 2× o custo — depende do custo lançado vindo do Supply                      |
+| `P04.F1.*`                  | margem por pedido com receita líquida, impostos e custos lançados                          |
+| `P04.F3.I02`                | data da última conciliação por conta (só `conciliacoes` cobre; falta consolidar por conta) |
+| `P04.F6.I02` a `I05`        | IBS, IS e residual por tributo e empresa                                                   |
+| Seletor de empresa completo | nome da terceira emissora (pedido 119, item 1)                                             |
 
 ## Como conferir
 

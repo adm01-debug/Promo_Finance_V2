@@ -9,6 +9,7 @@
  * Finance já apurou, mais o bloco `cadastros.empresas`.
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+import { problem } from '../_shared/http-errors.ts';
 
 const CABECALHO_DA_CHAVE = 'X-Indicadores-Chave';
 const CORS = {
@@ -16,13 +17,6 @@ const CORS = {
   'Access-Control-Allow-Headers': `authorization, apikey, content-type, ${CABECALHO_DA_CHAVE.toLowerCase()}`,
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
 };
-
-function json(body: unknown, status: number): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' },
-  });
-}
 
 /** SHA-256 em hexadecimal, mesmo formato gravado em `indicadores_chaves_leitura`. */
 export async function hashChave(chave: string): Promise<string> {
@@ -46,15 +40,14 @@ export function createHandler(deps: Dependencias): (req: Request) => Promise<Res
   return async (req: Request): Promise<Response> => {
     if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
     if (req.method !== 'GET') {
-      return json({ error: 'method_not_allowed', message: 'Use GET nesta porta.' }, 405);
+      return problem(req, 'METHOD_NOT_ALLOWED', 'Use GET nesta porta.');
     }
 
     const chave = (req.headers.get(CABECALHO_DA_CHAVE) ?? '').trim();
     if (!chave) {
-      return json(
-        { error: 'credencial_ausente', message: 'Cabeçalho X-Indicadores-Chave obrigatório.' },
-        401
-      );
+      return problem(req, 'UNAUTHORIZED', 'Cabeçalho X-Indicadores-Chave obrigatório.', undefined, {
+        motivo: 'credencial_ausente',
+      });
     }
 
     const { data, error } = await deps.clientDeServico().rpc('indicadores_360_finance', {
@@ -63,15 +56,11 @@ export function createHandler(deps: Dependencias): (req: Request) => Promise<Res
 
     if (error) {
       if (error.message?.includes('chave_invalida') || error.code === 'P0001') {
-        return json(
-          { error: 'credencial_recusada', message: 'Chave de leitura inválida ou revogada.' },
-          401
-        );
+        return problem(req, 'UNAUTHORIZED', 'Chave de leitura inválida ou revogada.', undefined, {
+          motivo: 'credencial_recusada',
+        });
       }
-      return json(
-        { error: 'erro_interno', message: 'Não foi possível calcular os indicadores.' },
-        500
-      );
+      return problem(req, 'INTERNAL', 'Não foi possível calcular os indicadores.');
     }
 
     return new Response(JSON.stringify(data), {
