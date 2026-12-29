@@ -75,6 +75,7 @@ on:
           - get-vapid-key
           - guardar-xml-nfe-autorizada
           - health
+          - indicadores-360
           - insights-relatorio
           - log-sped-bitrix24
           - mcp-query

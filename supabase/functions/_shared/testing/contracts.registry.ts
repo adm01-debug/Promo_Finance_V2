@@ -126,6 +126,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['get-vapid-key', 'none', 'public', false],
   ['guardar-xml-nfe-autorizada', 'json', 'jwt', false],
   ['health', 'none', 'jwt', false],
+  ['indicadores-360', 'none', 'secret', false],
   ['insights-relatorio', 'json', 'jwt', false],
   ['log-sped-bitrix24', 'json', 'jwt', true],
   ['mcp-query', 'none', 'secret', false],
