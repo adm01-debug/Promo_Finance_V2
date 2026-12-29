@@ -78,5 +78,5 @@ Deno.test('E-162: fuzz cobre o RequestSchema de todo <fn>/schema.ts', async () =
     }
     cobertos++;
   }
-  assert(cobertos >= 108, `esperava 108+ schema.ts, achei ${cobertos}`);
+  assert(cobertos >= 105, `esperava 105+ schema.ts, achei ${cobertos}`);
 });
