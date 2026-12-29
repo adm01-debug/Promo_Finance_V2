@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 3 |
 
 ```json
 {
@@ -24,6 +24,14 @@
       "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",
       "is_default": false,
       "name": "claude/fix-entrada-contada-no-servidor-261227-0951",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
+    {
+      "git_branch": "copilot/feat-tabela-registro-operacional-291226",
+      "id": "0de72201-2686-4065-b4ef-c3c3fd08fc5f",
+      "is_default": false,
+      "name": "copilot/feat-tabela-registro-operacional-291226",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },
