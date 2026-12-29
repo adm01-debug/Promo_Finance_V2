@@ -23,3 +23,4 @@ export const AnaliseCreditoPage = lazy(() => import('../pages/clientes/AnaliseCr
 export const DevolucoesSinalPage = lazy(() => import('../pages/DevolucoesSinal'));
 export const Compras = lazy(() => import('../pages/Compras'));
 export const Tarefas = lazy(() => import('../pages/Tarefas'));
+export const RegistroOperacional = lazy(() => import('../pages/RegistroOperacional'));
