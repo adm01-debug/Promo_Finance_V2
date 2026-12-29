@@ -140,7 +140,7 @@ SELECT pg_temp.aprovada('x1', 3000, 'F', '2031-02-03');
 SELECT pg_temp.aprovada('x2', 3000, 'F', '2031-02-04');
 INSERT INTO public.asaas_transfers (empresa_id, valor, chave_pix, tipo_chave, status, conta_pagar_id, fornecedor_id, idempotency_key, user_id)
 SELECT empresa, 3000, 'pix@teste.invalid', 'EMAIL', 'DONE', pg_temp.id('x1'), pg_temp.forn('F'), '_t x1', lanca FROM _fx;
-SELECT is(pg_temp.muda('lanca', 'x1', 'status = ''cancelado'''), 'ok 1', 'conta com PIX enviado é cancelada');
+SELECT matches(pg_temp.muda('lanca', 'x1', 'status = ''cancelado'''), 'pago -> cancelado', 'o PIX confirmado paga a conta, que não se cancela mais');
 SELECT is(pg_temp.paga('x2'), :recusa, 'o PIX enviado no dia continua somando');
 
 SELECT pg_temp.aprovada('o1', 3000, 'G', '2031-02-05');
