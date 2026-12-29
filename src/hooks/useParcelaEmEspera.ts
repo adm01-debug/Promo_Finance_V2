@@ -8,6 +8,11 @@ const ESPERA: Record<string, string> = {
 };
 
 const MOTIVO: Record<string, string> = {
+  ocorrencia_aberta: 'Há uma ocorrência aberta nesta compra. Sai quando Compras resolver.',
+  ocorrencia_sem_valor:
+    'A ocorrência foi resolvida com desconto, e falta Compras informar o valor.',
+  aguarda_encerramento:
+    'Houve devolução. Compras precisa encerrar a compra com a quantidade aceita.',
   triagem_parcial: 'A triagem aprovou só parte da compra.',
   compra_incompleta: 'Ainda faltam peças.',
   triagem_repetida:
