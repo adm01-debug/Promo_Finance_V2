@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "adc91973113973eacb0f3f67b78ae10623c84aff",
+  "sha": "b0d8707c21b511b6e0c906504872bf165b53737f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-28 23:36 UTC",
-  "files_total": 5623,
-  "code_files": 5063,
-  "code_lines": 737502
+  "generated_at": "2026-12-29 01:53 UTC",
+  "files_total": 5625,
+  "code_files": 5065,
+  "code_lines": 737656
  },
  "version": "1.3.2",
- "facts_hash": "982185dafb4a6d18",
+ "facts_hash": "8168c843712b066b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,7 +384,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1934,
+   ".ts": 1936,
    ".tsx": 1556,
    ".sql": 1419,
    ".mjs": 91,
@@ -100193,8 +100193,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 537,
-   "lines": 89182,
+   "files": 539,
+   "lines": 89336,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -100374,10 +100374,10 @@
     "rate-limit.ts: RateLimitOptions, RateLimitResult, checkRateLimit, rateLimitResponse",
     "resilience.ts: RetryOptions, withRetry, createCircuitBreaker, integracaoDesativada, respostaIntegracaoDesativada, withTimeout",
     "rfb-dados-abertos.ts: BASE_DADOS_ABERTOS, VIGENCIA_BASE_CATALOGO, VersaoApi, hojeBrasilia, normalizarData, compararVersao",
+    "sentry-mascara.ts: mascararTexto, mascararValor, limparEvento",
     "sentry.ts: captureException",
     "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada",
-    "string-utils.ts: timingSafeEqual",
-    "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao"
+    "string-utils.ts: timingSafeEqual"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook, bling-proxy e bitrix24-sync (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid( …",
@@ -100468,6 +100468,8 @@
     "supabase/functions/_shared/resilience_test.ts",
     "supabase/functions/_shared/rfb-dados-abertos.ts",
     "supabase/functions/_shared/schema-por-funcao_test.ts",
+    "supabase/functions/_shared/sentry-mascara.ts",
+    "supabase/functions/_shared/sentry-mascara_test.ts",
     "supabase/functions/_shared/sentry.ts",
     "supabase/functions/_shared/sql-write-guard.ts",
     "supabase/functions/_shared/sql-write-guard_test.ts",
@@ -100478,9 +100480,7 @@
     "supabase/functions/_shared/validation_test.ts",
     "supabase/functions/_shared/versioned-contract.ts",
     "supabase/functions/_shared/versioned-contract_test.ts",
-    "supabase/functions/_shared/webauthn-challenges.ts",
-    "supabase/functions/_shared/webauthn-regras.ts",
-    "supabase/functions/_shared/webauthn-regras_test.ts"
+    "supabase/functions/_shared/webauthn-challenges.ts"
    ]
   },
   {
@@ -120633,6 +120633,14 @@
     "text": "chama deve parar de insistir — cada tentativa nova renova o bloqueio — e"
    },
    {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "text": "// Limite conhecido: a máscara reconhece formato. Nome de pessoa em texto livre não"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "text": "tem formato; por isso mensagem de erro não deve carregar nome."
+   },
+   {
     "file": "supabase/functions/_shared/sql-write-guard.ts",
     "text": "- permitir leituras `SELECT` e `WITH ... SELECT` somente leitura;"
    },
@@ -140495,6 +140503,26 @@
     "file": "supabase/functions/_shared/rfb-dados-abertos.ts",
     "name": "TIMEOUT_MS",
     "value": "30"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "name": "PROFUNDIDADE_MAXIMA",
+    "value": "8"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "name": "EMAIL",
+    "value": "'fulano.teste@exemplo.com.br'"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "name": "CPF",
+    "value": "'529.982.247-25'"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "name": "FONE",
+    "value": "'(11) 98765-4321'"
    },
    {
     "file": "supabase/functions/_shared/tributario-logic.ts",
@@ -161186,6 +161214,12 @@
     "name": "validarMagicBytesServidor",
     "params": "nome: string, head: Uint8Array",
     "body": "const tipo = detectarTipo(head); if (EXECUTAVEIS.has(tipo)) { return `${nome}: conteúdo executável não é permitido em uploads`; } const ext = nome.split('.').pop()?.toLowerCase() ?? ''; if (EXTENSOES_BLOQUEADAS.has(ext)) { return `${nome}: extensão .${ext} não é permitida em uploads`; } const esperados = EXTENSAO_PARA_TIPOS[ext]; if (esperados && !esperados.includes(tipo)) { return `${nome}: conteúdo (${tipo}) não corresponde à extensão .${ext}`; } if (tipo === 'zip') { const entradas = entradas …"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "name": "mascararValor",
+    "params": "valor: unknown, profundidade = 0",
+    "body": "if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { said …"
    },
    {
     "file": "supabase/functions/_shared/sql-write-guard.ts",
@@ -334194,9 +334228,54 @@
    "lines": 83,
    "doc": "E-162: contrato por função em `<fn>/schema.ts`, exportando `RequestSchema`. 1. Catraca: `z.object` inline em `index.ts` não existe mais. `PENDENTES` está vazia; função nova com schema inline reprova. 2. Fuzz: todo `schema.ts` do disco é carregado e bombardeado pelo `_shared/fuzzer.ts` — `safeParse` …"
   },
+  "supabase/functions/_shared/sentry-mascara.ts": {
+   "path": "supabase/functions/_shared/sentry-mascara.ts",
+   "lines": 81,
+   "exports": [
+    "function mascararTexto",
+    "function mascararValor",
+    "function limparEvento"
+   ],
+   "params": [
+    {
+     "name": "PROFUNDIDADE_MAXIMA",
+     "value": "8"
+    }
+   ],
+   "rule_comments": [
+    "// Limite conhecido: a máscara reconhece formato. Nome de pessoa em texto livre não",
+    "tem formato; por isso mensagem de erro não deve carregar nome."
+   ],
+   "doc": "Máscara do que sai das funções de servidor para o Sentry (serviço externo). GUARD: nenhuma informação de pessoa sai do sistema (decisão do dono, 25/12/2026). Todo envio ao Sentry passa por `limparEvento` imediatamente antes de serializar. Os padrões são os mesmos de `src/lib/sentryPrivacidade.ts` (t …",
+   "calc_fns": [
+    {
+     "name": "mascararValor",
+     "params": "valor: unknown, profundidade = 0",
+     "body": "if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { said …"
+    }
+   ]
+  },
+  "supabase/functions/_shared/sentry-mascara_test.ts": {
+   "path": "supabase/functions/_shared/sentry-mascara_test.ts",
+   "lines": 72,
+   "params": [
+    {
+     "name": "EMAIL",
+     "value": "'fulano.teste@exemplo.com.br'"
+    },
+    {
+     "name": "CPF",
+     "value": "'529.982.247-25'"
+    },
+    {
+     "name": "FONE",
+     "value": "'(11) 98765-4321'"
+    }
+   ]
+  },
   "supabase/functions/_shared/sentry.ts": {
    "path": "supabase/functions/_shared/sentry.ts",
-   "lines": 92,
+   "lines": 93,
    "exports": [
     "function captureException"
    ],
@@ -358652,10 +358731,22 @@
   }
  },
  "git": {
-  "sha": "adc91973113973eacb0f3f67b78ae10623c84aff",
+  "sha": "b0d8707c21b511b6e0c906504872bf165b53737f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b0d8707",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)",
+    "files": [
+     "supabase/functions/_shared/edge-observability.ts",
+     "supabase/functions/_shared/sentry-mascara.ts",
+     "supabase/functions/_shared/sentry-mascara_test.ts",
+     "supabase/functions/_shared/sentry.ts"
+    ]
+   },
    {
     "sha": "adc9197",
     "date": "2026-12-28",
@@ -359395,26 +359486,6 @@
     "files": [
      "src/components/clientes/PortalClientePanel.tsx",
      "src/components/clientes/__tests__/PortalClientePanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "89feeb8",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore: remove 9 arquivos mortos já substituídos por versões em uso (#1442)",
-    "files": [
-     "src/components/auth/PermissionGate.hoc.tsx",
-     "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
-     "src/components/contabilidade/sped-ecd-atoms.tsx",
-     "src/components/contabilidade/sped-ecd-types.ts",
-     "src/components/layout/page-transition.constants.ts",
-     "src/components/reforma-tributaria/KPIComparativo.tsx",
-     "src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts",
-     "src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts",
-     "src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx",
-     "src/hooks/usePrefetchRoutes.tsx",
-     "src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx",
-     "src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx"
     ]
    }
   ],

@@ -222,6 +222,8 @@
   "supabase/functions/_shared/sefaz/parser.ts",
   "supabase/functions/_shared/sefaz/pfx.ts",
   "supabase/functions/_shared/sefaz/soap.ts",
+  "supabase/functions/_shared/sentry-mascara.ts",
+  "supabase/functions/_shared/sentry-mascara_test.ts",
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/sped/bloco9.ts",
   "supabase/functions/_shared/sped/bloco9_test.ts",

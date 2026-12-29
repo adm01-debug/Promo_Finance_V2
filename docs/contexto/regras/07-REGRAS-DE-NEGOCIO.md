@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `adc9197311` · branch `main` · 2026-12-28 23:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0d8707c21` · branch `main` · 2026-12-29 01:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4626,6 +4626,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const tipo = detectarTipo(head); if (EXECUTAVEIS.has(tipo)) { return `${nome}: conteúdo executável não é permitido em uploads`; } const ext = nome.split('.').pop()?.toLowerCase() ?? ''; if (EXTENSOES_BLOQUEADAS.has(ext)) { return `${nome}: extensão .${ext} não é permitida em uploads`; } const esperados = EXTENSAO_PARA_TIPOS[ext]; if (esperados && !esperados.includes(tipo)) { return `${nome}: conteúdo (${tipo}) não corresponde à extensão .${ext}`; } if (tipo === 'zip') { const entradas = entradas …
   ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `supabase/functions/_shared/sentry-mascara.ts`
+  ```
+  if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { said …
+  ```
 - **validarChamadasSelect(statement: string)** — `supabase/functions/_shared/sql-write-guard.ts`
   ```
   let alvo = statement; const idxSelect = encontrarKeywordNoNivelSuperior(statement, 'select'); if (idxSelect >= 0) { alvo = statement.slice(idxSelect); } for (const chamada of extrairChamadasDeFuncao(alvo)) { if (chamada.nome === 'pg_sleep') { return 'Função pg_sleep não é permitida no MCP'; } if (chamada.schema && chamada.schema !== 'pg_catalog') { return `Função ${chamada.schema}.${chamada.nome} não está allowlisted para SELECT no MCP`; } const allowlisted = FUNCOES_SELECT_ALLOWLIST.has(chamada …
@@ -5511,7 +5515,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `PESO_NCM_EXATO` | `1000` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `PESO_CST` | `1` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `TJLP_ANUAL` | `0.0712` | `src/lib/tributario/elisao/types.ts` |
-| … +260 linhas — lista completa em `context.json` | | |
+| … +264 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -7302,4 +7306,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
 | Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
 | * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +954 linhas — lista completa em `context.json` | |
+| … +956 linhas — lista completa em `context.json` | |

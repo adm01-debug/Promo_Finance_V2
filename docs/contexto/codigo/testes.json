@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1124,
+ "total": 1125,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 997
+  "unit": 998
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 169
+   "arquivos": 170
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8919,6 +8919,16 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/_shared/sentry-mascara_test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "supabase/functions/_shared/edge-observability.ts",
+    "supabase/functions/_shared/sentry.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/sped/bloco9_test.ts",
    "tipo": "unit",
    "linhas": 82,
@@ -11024,7 +11034,7 @@
   "supabase/functions/_shared/credito/schemas.ts": 3,
   "supabase/functions/_shared/destinatarios-internos.ts": 1,
   "supabase/functions/_shared/dre-tributaria.ts": 1,
-  "supabase/functions/_shared/edge-observability.ts": 1,
+  "supabase/functions/_shared/edge-observability.ts": 2,
   "supabase/functions/_shared/empresa-usuario.ts": 1,
   "supabase/functions/_shared/fuzzer.ts": 2,
   "supabase/functions/_shared/handler-deps.ts": 1,
@@ -11062,6 +11072,7 @@
   "supabase/functions/_shared/sefaz/parser.ts": 1,
   "supabase/functions/_shared/sefaz/pfx.ts": 2,
   "supabase/functions/_shared/sefaz/soap.ts": 1,
+  "supabase/functions/_shared/sentry.ts": 1,
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,

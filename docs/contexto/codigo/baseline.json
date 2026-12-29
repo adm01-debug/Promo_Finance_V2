@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "adc91973113973eacb0f3f67b78ae10623c84aff",
+  "commit": "b0d8707c21b511b6e0c906504872bf165b53737f",
   "branch": "main",
-  "data_commit": "2026-12-28T22:43:38Z",
+  "data_commit": "2026-12-29T01:52:41Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b0d8707",
+    "data": "2026-12-29",
+    "assunto": "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)"
+   },
    {
     "sha": "adc9197",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "ee5939e",
     "data": "2026-12-27",
     "assunto": "ci: verificações de interface e automação só quando a PR as alcança (#1429)"
-   },
-   {
-    "sha": "ceb567f",
-    "data": "2026-12-27",
-    "assunto": "feat: alçada da Diretora Financeira, soma do dia e empresa pagadora do Supply [DDL] (#1430)"
    }
   ],
-  "arquivos_mudados_7d": 1317,
+  "arquivos_mudados_7d": 1321,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 270
+    "mudancas": 273
    },
    {
     "pasta": "src/lib/tributario",
@@ -230,10 +230,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
     "mudancas": 8
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 8
    },
    {
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5590,
-  "arquivos_codigo": 3643,
-  "linhas_codigo": 608967,
+  "arquivos_total": 5592,
+  "arquivos_codigo": 3645,
+  "linhas_codigo": 609119,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 385,
   "migrations": 1296,
   "cron_jobs": 42,
-  "testes": 1124,
+  "testes": 1125,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276
@@ -767,8 +767,8 @@
    "linhas": 1096
   },
   "supabase/functions": {
-   "arquivos": 537,
-   "linhas": 88645
+   "arquivos": 539,
+   "linhas": 88797
   },
   "supabase/tests": {
    "arquivos": 2,

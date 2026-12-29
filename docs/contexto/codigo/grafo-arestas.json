@@ -13493,7 +13493,8 @@
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/_shared/edge-observability.ts": [
-   "supabase/functions/_shared/observability.ts"
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/sentry-mascara.ts"
   ],
   "supabase/functions/_shared/http-errors.ts": [
    "supabase/functions/_shared/contract-response.ts",
@@ -13580,7 +13581,8 @@
   ],
   "supabase/functions/_shared/sentry.ts": [
    "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/observability.ts"
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/sentry-mascara.ts"
   ],
   "supabase/functions/_shared/sped/bloco9.ts": [
    "supabase/functions/_shared/sped/push-helper.ts"
