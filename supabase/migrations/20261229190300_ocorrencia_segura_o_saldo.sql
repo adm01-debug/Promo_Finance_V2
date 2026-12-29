@@ -426,7 +426,7 @@ BEGIN
         BEGIN
           UPDATE public.contas_pagar c SET status = 'pago' WHERE c.id = r.conta_pagar_id;
         EXCEPTION WHEN insufficient_privilege THEN
-          NULL;
+          RAISE DEBUG 'conta % segue parcial: falta aprovação valendo', r.conta_pagar_id;
         END;
       END IF;
     END IF;
