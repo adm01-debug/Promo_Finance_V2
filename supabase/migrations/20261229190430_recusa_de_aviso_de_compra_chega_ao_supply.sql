@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS private.avisos_recusados (
   evento_id uuid PRIMARY KEY,
   tipo text NOT NULL,
   assunto text NOT NULL,
+  ocorrido_em timestamptz NOT NULL,
   recebido_em timestamptz NOT NULL,
   revisao integer NOT NULL DEFAULT 1,
   motivo text NOT NULL,
@@ -124,12 +125,20 @@ BEGIN
   IF private.oc_do_evento(i.ids, i.dados) IS NULL OR NOT COALESCE(i.origem, '') = ANY (ARRAY['supply', 'promo_supply']) THEN
     RETURN NULL;
   END IF;
+  -- Aviso velho que chega depois do certo, já aceito: não há o que corrigir.
+  IF NEW.resolvido_em IS NULL AND EXISTS (
+    SELECT 1 FROM public.evento_inbox o
+     WHERE o.tipo = i.tipo AND o.processado_em IS NOT NULL AND private.oc_do_evento(o.ids, o.dados) = private.oc_do_evento(i.ids, i.dados)
+       AND private.assunto_do_aviso(o.ids, o.dados) = private.assunto_do_aviso(i.ids, i.dados)
+       AND (COALESCE(o.ocorrido_em, o.recebido_em), o.recebido_em) > (COALESCE(i.ocorrido_em, i.recebido_em), i.recebido_em)) THEN
+    RETURN NULL;
+  END IF;
   IF NEW.resolvido_em IS NOT NULL THEN
     UPDATE private.avisos_recusados x SET resolvido_em = now(), revisao = x.revisao + 1
      WHERE x.evento_id = NEW.evento_id AND x.resolvido_em IS NULL RETURNING x.evento_id INTO v_mudou;
   ELSE
-    INSERT INTO private.avisos_recusados AS x (evento_id, tipo, assunto, recebido_em, motivo)
-    VALUES (NEW.evento_id, NEW.tipo, private.assunto_do_aviso(i.ids, i.dados), i.recebido_em, v_motivo)
+    INSERT INTO private.avisos_recusados AS x (evento_id, tipo, assunto, ocorrido_em, recebido_em, motivo)
+    VALUES (NEW.evento_id, NEW.tipo, private.assunto_do_aviso(i.ids, i.dados), COALESCE(i.ocorrido_em, i.recebido_em), i.recebido_em, v_motivo)
     ON CONFLICT (evento_id) DO UPDATE SET revisao = x.revisao + 1, motivo = excluded.motivo, recusado_em = now(), resolvido_em = NULL
      WHERE x.motivo IS DISTINCT FROM excluded.motivo OR x.resolvido_em IS NOT NULL
     RETURNING x.evento_id INTO v_mudou;
@@ -156,7 +165,7 @@ BEGIN
   FOR r IN
     UPDATE private.avisos_recusados x SET resolvido_em = now(), revisao = x.revisao + 1
      WHERE x.tipo = NEW.tipo AND x.assunto = private.assunto_do_aviso(NEW.ids, NEW.dados) AND x.resolvido_em IS NULL
-       AND x.evento_id <> NEW.evento_id AND x.recebido_em < NEW.recebido_em
+       AND x.evento_id <> NEW.evento_id AND (x.ocorrido_em, x.recebido_em) < (COALESCE(NEW.ocorrido_em, NEW.recebido_em), NEW.recebido_em)
     RETURNING x.evento_id
   LOOP
     PERFORM private.publica_recusa(r.evento_id, NEW.evento_id);
