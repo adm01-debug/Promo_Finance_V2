@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1be60821a44f20648d87fcaea6c5922a244170b",
+  "commit": "5f40715fda222e6f21829d91b05b93e7cadfd4c7",
   "branch": "main",
-  "data_commit": "2026-12-29T17:15:14Z",
+  "data_commit": "2026-12-29T17:19:05Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f40715",
+    "data": "2026-12-29",
+    "assunto": "feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)"
+   },
    {
     "sha": "c1be608",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "a0f2bba",
     "data": "2026-12-27",
     "assunto": "fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)"
-   },
-   {
-    "sha": "65b46e2",
-    "data": "2026-12-27",
-    "assunto": "fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)"
    }
   ],
-  "arquivos_mudados_7d": 1297,
+  "arquivos_mudados_7d": 1299,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 258
+    "mudancas": 259
    },
    {
     "pasta": "src/components/conciliacao",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 362
+    "commits": 357
    },
    {
     "autor": "Copilot",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5607,
+  "arquivos_total": 5609,
   "arquivos_codigo": 3651,
   "linhas_codigo": 611923,
   "rotas": 138,
@@ -338,9 +338,9 @@
   "hooks": 367,
   "edge_functions": 126,
   "tabelas": 388,
-  "migrations": 1300,
+  "migrations": 1301,
   "cron_jobs": 42,
-  "testes": 1131,
+  "testes": 1132,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276

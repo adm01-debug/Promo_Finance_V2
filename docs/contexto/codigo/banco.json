@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1300,
+ "migrations": 1301,
  "seeds": [],
  "avisos": [
   "246 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1082,6 +1082,13 @@
    "evento": "update",
    "tabela": "asaas_transfers",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_pix_entra_no_caixa",
+   "quando": "after",
+   "evento": "insert or update of status",
+   "tabela": "asaas_transfers",
+   "funcao": "private"
   },
   {
    "nome": "trg_transferencia_dentro_do_devido",
@@ -11365,6 +11372,7 @@
    "triggers": [
     "audit_asaas_transfers",
     "set_updated_at_750f942dec954ad99332",
+    "trg_pix_entra_no_caixa",
     "trg_transferencia_dentro_do_devido",
     "trg_transferencia_falha_nao_realizado",
     "trg_transferencia_refaz_encerramento",
@@ -34395,6 +34403,11 @@
     {
      "nome": "movimentacoes_estorno_unico",
      "colunas": "estorno_de",
+     "unico": true
+    },
+    {
+     "nome": "movimentacoes_pix_unico",
+     "colunas": "ref_origem",
      "unico": true
     }
    ],

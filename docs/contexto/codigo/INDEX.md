@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1be60821a44f20648d87fcaea6c5922a244170b` (2026-12-29T17:15:14Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f40715fda222e6f21829d91b05b93e7cadfd4c7` (2026-12-29T17:19:05Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3499), SQL (1428), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3499), SQL (1430), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5607 |
+| arquivos_total | 5609 |
 | arquivos_codigo | 3651 |
 | linhas_codigo | 611923 |
 | rotas | 138 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 367 |
 | edge_functions | 126 |
 | tabelas | 388 |
-| migrations | 1300 |
+| migrations | 1301 |
 | cron_jobs | 42 |
-| testes | 1131 |
+| testes | 1132 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 276 |
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `5f40715` feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)
 - 2026-12-29 `c1be608` fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)
 - 2026-12-29 `745f446` feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)
 - 2026-12-29 `25d430d` fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `744e39b` chore(deps): bump the radix-ui group with 25 updates (#1462)
 - 2026-12-28 `4c27867` chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)
 - 2026-12-28 `31f2e0a` chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)
-- 2026-12-28 `9d70af3` chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

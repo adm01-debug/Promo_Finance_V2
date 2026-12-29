@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1131,
+ "total": 1132,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -10211,6 +10211,7 @@
   "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
   "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
   "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+  "supabase/tests/sql/pix_entra_no_caixa.test.sql",
   "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
   "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
   "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",

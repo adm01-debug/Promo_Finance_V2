@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)",
    "fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)",
    "feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)",
    "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)",
-   "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)",
-   "fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)"
+   "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
