@@ -13,6 +13,8 @@ export interface SituacaoAprovacaoConta {
   /** Maior entre a conta, a ordem de compra e a soma do dia do fornecedor. */
   valor_na_alcada: number;
   limite_analista: number;
+  /** As outras contas que somam com esta para quem recebe, no dia e em sete dias. */
+  somam?: { descricao: string; valor: number; vencimento: string; pago: boolean }[];
   /** A pessoa logada lançou a conta ou pediu a aprovação: não aprova nem paga. */
   eu_pedi?: boolean;
   /** Quem aprova sozinho e está fora hoje; nulo quando ninguém está. */

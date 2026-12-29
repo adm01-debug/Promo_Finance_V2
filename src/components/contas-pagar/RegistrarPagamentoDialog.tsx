@@ -60,6 +60,7 @@ import {
   MSG_FALTA_COMPROVANTE,
   MSG_REQUER_APROVACAO,
   pagamentoSchema,
+  dataAnterior,
   tiposPagamento,
 } from './RegistrarPagamentoDialog.helpers';
 
@@ -505,11 +506,19 @@ export function RegistrarPagamentoDialog({
               name="observacoes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Observações</FormLabel>
+                  <FormLabel>
+                    {dataAnterior(form.watch('data_pagamento'))
+                      ? 'Motivo da data anterior *'
+                      : 'Observações'}
+                  </FormLabel>
                   <FormControl>
                     <Textarea
                       {...field}
-                      placeholder="Observações do pagamento (opcional)"
+                      placeholder={
+                        dataAnterior(form.watch('data_pagamento'))
+                          ? 'Por que este pagamento não foi registrado no dia?'
+                          : 'Observações do pagamento (opcional)'
+                      }
                       className="min-h-[60px]"
                     />
                   </FormControl>

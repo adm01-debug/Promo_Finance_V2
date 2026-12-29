@@ -58,7 +58,11 @@ interface CentroCustosArvoreProps {
   }[];
   barData: { nome: string; Orçado: number; Realizado: number }[];
   distribuicao: { nome: string; valor: number; percentual: number }[];
-  filteredCentros: (CentroCusto & { codigo: string; orcamento_previsto: number; orcamento_realizado: number })[];
+  filteredCentros: (CentroCusto & {
+    codigo: string;
+    orcamento_previsto: number;
+    orcamento_realizado: number;
+  })[];
   handleOpenEdit: (centro: CentroCusto) => void;
   handleDelete: (centro: CentroCusto) => Promise<void>;
   handleReactivate: (centro: CentroCusto) => Promise<void>;
