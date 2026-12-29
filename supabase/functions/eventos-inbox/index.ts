@@ -2,6 +2,7 @@
 // Deploy com verify_jwt = false (a autenticação é a assinatura HMAC).
 // Segredo: PROMO_EVENTOS_WEBHOOK_SECRETS — texto (vários por vírgula = rotação) ou
 // chaves com nome: {"ativa":"...","proxima":"..."} / {"champions":{"ativa":"..."}}.
+// Chave só do Champions, à parte da lista: PROMO_EVENTOS_DE_CHAMPIONS (ver chaveDoChampions.ts).
 // Contrato: PROMO_EVENTOS_CONTRATO = off (padrão) | avisar | exigir (422 no formato único; contratos/registro.json).
 // Envelope: PROMO_EVENTOS_ENVELOPE = v1 (padrão) | v2 (cobra correlacao_id)
 //   | transicao (aceita o v1 e avisa: x-promo-descontinuado; com
@@ -12,8 +13,9 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { lerModoAssinatura } from '../_shared/promo-tarefas/assinatura.ts';
 import { lerChaves, lerModoEnvelope, todasAsChaves } from '../_shared/promo-tarefas/envelope.ts';
-import { criarCaixaSupabase, criarHandlerRecebedor, lerModoContrato } from '../_shared/promo-tarefas/eventos.ts';
+import { criarCaixaSupabase, lerModoContrato } from '../_shared/promo-tarefas/eventos.ts';
 import { lerData } from '../_shared/promo-tarefas/versionamento.ts';
+import { criarRecebedorComChaveDoChampions } from './chaveDoChampions.ts';
 
 // Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
 // nem exigir SUPABASE_URL (EX-03).
@@ -22,8 +24,10 @@ if (import.meta.main) {
     auth: { persistSession: false },
   });
 
-  Deno.serve(criarHandlerRecebedor({
-    segredos: todasAsChaves(lerChaves(Deno.env.get('PROMO_EVENTOS_WEBHOOK_SECRETS'))),
+  const listaComum = todasAsChaves(lerChaves(Deno.env.get('PROMO_EVENTOS_WEBHOOK_SECRETS')));
+  const doChampions = todasAsChaves(lerChaves(Deno.env.get('PROMO_EVENTOS_DE_CHAMPIONS')));
+
+  Deno.serve(criarRecebedorComChaveDoChampions({
     caixa: criarCaixaSupabase(supabase),
     // PROMO_EVENTOS_CONTRATO: off (padrao, nada muda) | avisar (log) | exigir (422).
     modoContrato: lerModoContrato(Deno.env.get('PROMO_EVENTOS_CONTRATO')),
@@ -34,5 +38,5 @@ if (import.meta.main) {
     // PROMO_EVENTOS_ASSINATURA: estrito (padrao, nada muda) | transicao (aceita
     // tambem o dialeto sem carimbo, que e o que os emissores de hoje mandam).
     modoAssinatura: lerModoAssinatura(Deno.env.get('PROMO_EVENTOS_ASSINATURA')),
-  }));
+  }, listaComum, doChampions));
 }
