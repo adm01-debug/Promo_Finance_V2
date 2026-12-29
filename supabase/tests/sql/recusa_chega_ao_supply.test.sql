@@ -4,7 +4,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(29);
+SELECT plan(32);
 -- Numa transação só, `now()` não anda: a hora de chegada precisa andar.
 ALTER TABLE public.evento_inbox ALTER COLUMN recebido_em SET DEFAULT clock_timestamp();
 INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env, ativo) VALUES ('supply', 'https://supply.invalid/x', '{compra.aviso_recusado}', 'PROMO_EVENTOS_SUPPLY', true)
@@ -85,6 +85,17 @@ SELECT pg_temp.receber('ocorrencia.aberta', pg_temp.oc('A'), '{"motivo": "x"}', 
 SELECT is(pg_temp.avisos(d), 'nada', 'recusa de aviso do Estoki não vai ao Supply') FROM _e;
 SELECT public.eventos_receber(e, 'pagamento.solicitado', 'supply', now(), '{}', '{}') FROM _e;
 SELECT is(pg_temp.avisos(e) || ' ' || (SELECT count(*) FROM public.evento_inbox_erros x WHERE x.evento_id = e AND x.resolvido_em IS NULL), 'nada 1', 'sem a compra: fica registrada só aqui') FROM _e;
+
+-- 4b. A ordem de chegada não é a ordem dos fatos ----------------------------------------------------------
+CREATE TEMP TABLE _o AS SELECT gen_random_uuid() AS errada, gen_random_uuid() AS velha; GRANT SELECT ON _o TO PUBLIC;
+CREATE FUNCTION pg_temp.solucao(p_min int, p_certa boolean, p_evento uuid DEFAULT gen_random_uuid()) RETURNS boolean LANGUAGE sql AS $$
+  SELECT pg_temp.receber('ocorrencia.resolvida', pg_temp.oc('A'), jsonb_strip_nulls(jsonb_build_object('ocorrencia_id', 'v1', 'desfecho', 'reposicao', 'resolvida_em', CASE WHEN $2 THEN '2027-01-10T12:00:00Z' END)), now() + make_interval(mins => $1), '{}', 'supply', $3) $$;
+SELECT pg_temp.solucao(10, false, errada), pg_temp.solucao(5, true) FROM _o;
+SELECT is(pg_temp.avisos(errada), '1 dados_incompletos', 'uma mais velha, aceita depois, não resolve a recusa da mais nova') FROM _o;
+SELECT pg_temp.solucao(20, true);
+SELECT is(pg_temp.avisos(errada), '1 dados_incompletos; 2 dados_incompletos resolvido por outro', 'a mais nova de todas resolve') FROM _o;
+SELECT pg_temp.solucao(15, false, velha) FROM _o;
+SELECT is(pg_temp.avisos(velha), 'nada', 'recusada velha, que chega depois da certa, não vai ao Supply') FROM _o;
 
 -- 5. Todos os textos de erro têm código ------------------------------------------------------------------
 SELECT is(private.motivo_da_recusa(erro), codigo, codigo || ': ' || left(erro, 60)) FROM (VALUES
