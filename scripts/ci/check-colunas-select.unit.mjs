@@ -144,3 +144,26 @@ test('todos os select() de um mesmo from entram no gate, nao so o primeiro', () 
   const cols = paresDoArquivo(src, 'x.ts').map((p) => p.col).sort();
   assert.deepEqual(cols, ['coluna_que_nao_existe', 'receita_bruta']);
 });
+
+test('from() com variavel fecha o trecho: order do proximo from nao vaza', () => {
+  // Forma real de src/vendor/promo-tarefas/adapters/supabaseTarefas.ts:252 e :271.
+  // O `.from(TABELA)` (recusado, nao e literal) ficava aberto e o
+  // `.order('concluida_em')` de listarCanceladas era atribuido a
+  // tarefa_motivos_cancelamento, que nao tem essa coluna.
+  const src = [
+    "const q = supabase.from('tarefa_motivos_cancelamento')",
+    "  .select('motivo,quadro_id,posicao')",
+    "  .eq('ativo', true);",
+    "const { rows } = await fetchAllRows((from, to) => supabase",
+    "  .from(TABELA)",
+    "  .select(COLUNAS)",
+    "  .eq('status', 'cancelled')",
+    "  .gte('concluida_em', desde)",
+    "  .order('concluida_em', { ascending: false })",
+    "  .order('id', { ascending: true })",
+    "  .range(from, to));",
+  ].join('\n');
+  const pares = paresDoArquivo(src, 'v.ts');
+  const motivos = pares.filter((p) => p.tabela === 'tarefa_motivos_cancelamento').map((p) => p.col);
+  assert.deepEqual(motivos.sort(), ['motivo', 'posicao', 'quadro_id']);
+});
