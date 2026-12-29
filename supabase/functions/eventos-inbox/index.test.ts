@@ -1,5 +1,5 @@
 // A chave própria do Champions entra ao lado da lista comum, sem mexer nela, e só vale para aviso do Champions.
-import { assertEquals } from 'jsr:@std/assert@1';
+import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { cabecalhosAssinados } from '../_shared/promo-tarefas/assinatura.ts';
 import type { CaixaDeEntrada } from '../_shared/promo-tarefas/eventos.ts';
 import { criarRecebedorComChaveDoChampions } from './chaveDoChampions.ts';
