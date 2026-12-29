@@ -49,6 +49,13 @@ const CODIGO_POR_STATUS: Record<number, CodigoErro> = {
 const log = createLogger('asaas-proxy');
 
 const ASAAS_BASE_URL = 'https://api.asaas.com/v3';
+
+/**
+ * O Asaas avisa o cliente por conta própria (e-mail, SMS e ligação de robô), ligado de fábrica e
+ * cobrado. Cliente só recebe mensagem pelos nossos canais: o cadastro nasce com todos desligados.
+ * https://docs.asaas.com/docs/notificacoes
+ */
+const SEM_AVISO_DO_ASAAS = { notificationDisabled: true } as const;
 const asaasCB = createCircuitBreaker('asaas');
 const ASAAS_FETCH_TIMEOUT_MS = 10000;
 
@@ -312,6 +319,7 @@ export const handler = async (req: Request) => {
             postalCode: data.endereco?.cep,
             city: data.endereco?.cidade,
             state: data.endereco?.estado,
+            ...SEM_AVISO_DO_ASAAS,
           }),
         });
         const errResp1 = checkErrors(result);
@@ -343,7 +351,7 @@ export const handler = async (req: Request) => {
           await empresaDoClienteAsaas(data.asaas_id)
         );
         if (vinculoErrEditarCliente) return vinculoErrEditarCliente;
-        const updatePayload: any = {};
+        const updatePayload: any = { ...SEM_AVISO_DO_ASAAS };
         if (data.nome) updatePayload.name = data.nome;
         if (data.email) updatePayload.email = data.email;
         if (data.telefone) updatePayload.phone = data.telefone;
@@ -1035,7 +1043,8 @@ export const handler = async (req: Request) => {
           chargeType: data.tipo_cobranca || 'DETACHED',
           dueDateLimitDays: data.dias_limite_vencimento || 10,
           description: data.descricao || undefined,
-          notificationEnabled: data.notificacoes !== false,
+          // O cliente que nasce por este link também não recebe aviso do Asaas.
+          notificationEnabled: false,
         };
         if (data.tipo_cobranca === 'RECURRENT') {
           linkPayload.subscriptionCycle = data.ciclo_assinatura || 'MONTHLY';
