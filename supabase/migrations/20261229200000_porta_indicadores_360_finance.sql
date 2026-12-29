@@ -133,7 +133,7 @@ BEGIN
       'referencia_abrir', '/contas-a-receber?empresa=' || cr.empresa_id::text || '&status=pendente'
     ) AS j
     FROM public.contas_receber cr
-    WHERE cr.status IN ('pendente', 'vencido', 'parcial')
+    WHERE cr.status IN ('pendente', 'vencido', 'parcial') AND cr.deleted_at IS NULL
       AND cr.data_emissao >= v_estreia
     GROUP BY cr.empresa_id
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -153,7 +153,7 @@ BEGIN
       'referencia_abrir', '/contas-a-receber?empresa=' || cr.empresa_id::text || '&status=vencido'
     ) AS j
     FROM public.contas_receber cr
-    WHERE cr.status IN ('pendente', 'vencido', 'parcial')
+    WHERE cr.status IN ('pendente', 'vencido', 'parcial') AND cr.deleted_at IS NULL
       AND cr.data_vencimento < v_hoje
       AND cr.data_emissao >= v_estreia
     GROUP BY cr.empresa_id
@@ -175,7 +175,7 @@ BEGIN
       'referencia_abrir', '/contas-a-receber?empresa=' || cr.empresa_id::text || '&status=pago'
     ) AS j
     FROM public.contas_receber cr
-    WHERE cr.status = 'pago'
+    WHERE cr.status = 'pago' AND cr.deleted_at IS NULL
       AND COALESCE(cr.valor_recebido, cr.valor) > 0
       AND COALESCE(cr.data_recebimento, cr.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cr.empresa_id
@@ -197,7 +197,7 @@ BEGIN
       'referencia_abrir', '/contas-a-pagar?empresa=' || cp.empresa_id::text || '&status=pendente'
     ) AS j
     FROM public.contas_pagar cp
-    WHERE cp.status IN ('pendente', 'vencido', 'parcial')
+    WHERE cp.status IN ('pendente', 'vencido', 'parcial') AND cp.deleted_at IS NULL
       AND cp.data_emissao >= v_estreia
     GROUP BY cp.empresa_id
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -216,7 +216,7 @@ BEGIN
       'referencia_abrir', '/contas-a-pagar?empresa=' || cp.empresa_id::text || '&status=vencido'
     ) AS j
     FROM public.contas_pagar cp
-    WHERE cp.status IN ('pendente', 'vencido', 'parcial')
+    WHERE cp.status IN ('pendente', 'vencido', 'parcial') AND cp.deleted_at IS NULL
       AND cp.data_vencimento < v_hoje
       AND cp.data_emissao >= v_estreia
     GROUP BY cp.empresa_id
@@ -238,7 +238,7 @@ BEGIN
       'referencia_abrir', '/contas-a-pagar?empresa=' || cp.empresa_id::text || '&status=pago'
     ) AS j
     FROM public.contas_pagar cp
-    WHERE cp.status = 'pago'
+    WHERE cp.status = 'pago' AND cp.deleted_at IS NULL
       AND COALESCE(cp.valor_pago, cp.valor) > 0
       AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cp.empresa_id
@@ -307,7 +307,7 @@ BEGIN
     ) AS j
     FROM public.contas_pagar cp
     JOIN public.centros_custo cc ON cc.id = cp.centro_custo_id
-    WHERE cp.status = 'pago'
+    WHERE cp.status = 'pago' AND cp.deleted_at IS NULL
       AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cp.empresa_id, cc.id, cc.nome
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
