@@ -3,8 +3,21 @@
 -- Quando o Finance recusa um aviso de compra (por exemplo, pedido de pagamento reenviado com outro valor), quem
 -- mandou recebe "ok", as parcelas não mudam, e o motivo fica só em `evento_inbox_erros`, que o Financeiro não vê.
 --
--- Agora a recusa abre um alerta com a compra, o motivo e o que fazer. A mesma recusa não repete o alerta, e ele
--- fecha sozinho quando o aviso é aceito. Nenhuma conta, parcela ou valor muda.
+-- Agora a recusa abre um alerta com a compra, o motivo e o que fazer. A mesma recusa não repete o alerta. Ele fecha
+-- sozinho quando o aviso é aceito, ou quando chega outro, corrigido, sobre o mesmo assunto. Nenhuma conta, parcela ou
+-- valor muda.
+
+-- O assunto de um aviso: a compra e, quando houver, a ocorrência, a triagem ou o recebimento. Um aviso aceito só encerra
+-- a recusa do mesmo tipo e do mesmo assunto.
+CREATE OR REPLACE FUNCTION private.assunto_do_aviso(p_ids jsonb, p_dados jsonb)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+SET search_path TO ''
+AS $function$
+  SELECT concat_ws('|', private.oc_do_evento(p_ids, p_dados),
+                   COALESCE(p_dados ->> 'ocorrencia_id', p_dados ->> 'estoki_triagem_id', p_ids ->> 'estoki_recebimento_id', p_dados ->> 'estoki_recebimento_id'))
+$function$;
 
 CREATE OR REPLACE FUNCTION private.avisa_recusa_de_compra()
 RETURNS trigger
@@ -57,7 +70,7 @@ BEGIN
   -- Sem empresa conhecida, avisa todo o Financeiro: melhor do que ninguém saber.
   INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url, metadata)
   SELECT DISTINCT u.user_id, v_empresa, 'aviso_recusado', 'Aviso de compra recusado', v_mensagem, 'alta', v_oc, 'compra', '/contas-pagar',
-         jsonb_build_object('evento_id', NEW.evento_id, 'tipo', NEW.tipo, 'motivo', NEW.erro)
+         jsonb_build_object('evento_id', NEW.evento_id, 'tipo', NEW.tipo, 'motivo', NEW.erro, 'assunto', private.assunto_do_aviso(i.ids, i.dados), 'recebido_em', i.recebido_em)
     FROM public.user_empresas u
    WHERE (v_empresa IS NULL OR u.empresa_id = v_empresa) AND u.ativo
      AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = u.user_id AND r.role IN ('admin', 'financeiro') AND r.is_active);
@@ -69,7 +82,28 @@ EXCEPTION WHEN OTHERS THEN
 END
 $function$;
 
-REVOKE ALL ON FUNCTION private.avisa_recusa_de_compra() FROM PUBLIC, anon, authenticated;
+-- Compras corrigiu e mandou outro aviso, com outro código: aceito o novo, a recusa do antigo perde o motivo.
+CREATE OR REPLACE FUNCTION private.recusa_superada()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  UPDATE public.alertas SET lido = true, status = 'resolvido'
+   WHERE tipo = 'aviso_recusado' AND status IS DISTINCT FROM 'resolvido' AND metadata ->> 'tipo' = NEW.tipo
+     AND private.oc_do_evento(NEW.ids, NEW.dados) IS NOT NULL
+     AND metadata ->> 'assunto' = private.assunto_do_aviso(NEW.ids, NEW.dados)
+     AND (metadata ->> 'recebido_em')::timestamptz < NEW.recebido_em;
+  RETURN NULL;
+EXCEPTION WHEN OTHERS THEN
+  -- Aceitar o aviso vale mais que fechar o alerta.
+  RAISE WARNING 'aviso_recusado: alerta superado pelo aviso % não fechou: %', NEW.evento_id, SQLERRM;
+  RETURN NULL;
+END
+$function$;
+
+REVOKE ALL ON FUNCTION private.avisa_recusa_de_compra(), private.recusa_superada(), private.assunto_do_aviso(jsonb, jsonb) FROM PUBLIC, anon, authenticated;
 
 DROP TRIGGER IF EXISTS avisa_recusa_de_compra ON public.evento_inbox_erros;
 CREATE TRIGGER avisa_recusa_de_compra
@@ -77,3 +111,11 @@ CREATE TRIGGER avisa_recusa_de_compra
   FOR EACH ROW
   WHEN (NEW.tipo IN ('pagamento.solicitado', 'compra.encerrada', 'ocorrencia.aberta', 'ocorrencia.resolvida', 'triagem.ok', 'recebimento.conferido', 'compra.coleta_autorizada'))
   EXECUTE FUNCTION private.avisa_recusa_de_compra();
+
+DROP TRIGGER IF EXISTS recusa_superada ON public.evento_inbox;
+CREATE TRIGGER recusa_superada
+  AFTER UPDATE OF processado_em ON public.evento_inbox
+  FOR EACH ROW
+  WHEN (OLD.processado_em IS NULL AND NEW.processado_em IS NOT NULL
+        AND NEW.tipo IN ('pagamento.solicitado', 'compra.encerrada', 'ocorrencia.aberta', 'ocorrencia.resolvida', 'triagem.ok', 'recebimento.conferido', 'compra.coleta_autorizada'))
+  EXECUTE FUNCTION private.recusa_superada();
