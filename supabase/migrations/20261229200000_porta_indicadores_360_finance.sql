@@ -84,6 +84,9 @@ DECLARE
   v_chave_id UUID;
   v_estreia DATE;
   v_agora TIMESTAMPTZ := now();
+  -- O dia e o mes sao os de Sao Paulo, nao os de UTC: as 21h de Brasilia o UTC ja virou,
+  -- e uma conta paga de noite cairia no dia errado.
+  v_hoje DATE := (now() AT TIME ZONE 'America/Sao_Paulo')::date;
   v_itens JSONB := '[]'::jsonb;
   v_empresas JSONB;
   v_item JSONB;
@@ -103,7 +106,7 @@ BEGIN
 
   SELECT data_de_estreia INTO v_estreia
   FROM public.indicadores_fonte_config WHERE fonte = 'finance';
-  v_estreia := COALESCE(v_estreia, CURRENT_DATE);
+  v_estreia := COALESCE(v_estreia, v_hoje);
 
   v_empresas := (
     SELECT COALESCE(jsonb_agg(jsonb_build_object(
@@ -123,7 +126,7 @@ BEGIN
         'empresa', cr.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'agora',
-        'inicio', v_agora::date, 'fim', v_agora::date),
+        'inicio', v_hoje, 'fim', v_hoje),
       'valor', ROUND(SUM(cr.valor - COALESCE(cr.valor_recebido, 0)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -143,7 +146,7 @@ BEGIN
         'empresa', cr.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'agora',
-        'inicio', v_agora::date, 'fim', v_agora::date),
+        'inicio', v_hoje, 'fim', v_hoje),
       'valor', ROUND(SUM(cr.valor - COALESCE(cr.valor_recebido, 0)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -151,7 +154,7 @@ BEGIN
     ) AS j
     FROM public.contas_receber cr
     WHERE cr.status IN ('pendente', 'vencido', 'parcial')
-      AND cr.data_vencimento < v_agora::date
+      AND cr.data_vencimento < v_hoje
       AND cr.data_emissao >= v_estreia
     GROUP BY cr.empresa_id
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -164,8 +167,8 @@ BEGIN
         'empresa', cr.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'mes',
-        'inicio', date_trunc('month', v_agora)::date,
-        'fim', (date_trunc('month', v_agora) + interval '1 month - 1 day')::date),
+        'inicio', date_trunc('month', v_hoje)::date,
+        'fim', (date_trunc('month', v_hoje) + interval '1 month - 1 day')::date),
       'valor', ROUND(SUM(COALESCE(cr.valor_recebido, cr.valor)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -174,7 +177,7 @@ BEGIN
     FROM public.contas_receber cr
     WHERE cr.status = 'pago'
       AND COALESCE(cr.valor_recebido, cr.valor) > 0
-      AND COALESCE(cr.data_recebimento, cr.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_agora)::date)
+      AND COALESCE(cr.data_recebimento, cr.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cr.empresa_id
     HAVING SUM(COALESCE(cr.valor_recebido, cr.valor)) > 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -187,7 +190,7 @@ BEGIN
         'empresa', cp.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'agora',
-        'inicio', v_agora::date, 'fim', v_agora::date),
+        'inicio', v_hoje, 'fim', v_hoje),
       'valor', ROUND(SUM(cp.valor - COALESCE(cp.valor_pago, 0)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -206,7 +209,7 @@ BEGIN
         'empresa', cp.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'agora',
-        'inicio', v_agora::date, 'fim', v_agora::date),
+        'inicio', v_hoje, 'fim', v_hoje),
       'valor', ROUND(SUM(cp.valor - COALESCE(cp.valor_pago, 0)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -214,7 +217,7 @@ BEGIN
     ) AS j
     FROM public.contas_pagar cp
     WHERE cp.status IN ('pendente', 'vencido', 'parcial')
-      AND cp.data_vencimento < v_agora::date
+      AND cp.data_vencimento < v_hoje
       AND cp.data_emissao >= v_estreia
     GROUP BY cp.empresa_id
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -227,8 +230,8 @@ BEGIN
         'empresa', cp.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'mes',
-        'inicio', date_trunc('month', v_agora)::date,
-        'fim', (date_trunc('month', v_agora) + interval '1 month - 1 day')::date),
+        'inicio', date_trunc('month', v_hoje)::date,
+        'fim', (date_trunc('month', v_hoje) + interval '1 month - 1 day')::date),
       'valor', ROUND(SUM(COALESCE(cp.valor_pago, cp.valor)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -237,7 +240,7 @@ BEGIN
     FROM public.contas_pagar cp
     WHERE cp.status = 'pago'
       AND COALESCE(cp.valor_pago, cp.valor) > 0
-      AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_agora)::date)
+      AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cp.empresa_id
     HAVING SUM(COALESCE(cp.valor_pago, cp.valor)) > 0
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
@@ -250,7 +253,7 @@ BEGIN
         'empresa', cb.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'agora',
-        'inicio', v_agora::date, 'fim', v_agora::date),
+        'inicio', v_hoje, 'fim', v_hoje),
       'valor', ROUND(SUM(cb.saldo_atual), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -270,8 +273,8 @@ BEGIN
         'empresa', a.empresa_id::text, 'setor', NULL, 'pessoa', NULL,
         'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'mes',
-        'inicio', date_trunc('month', v_agora)::date,
-        'fim', (date_trunc('month', v_agora) + interval '1 month - 1 day')::date),
+        'inicio', date_trunc('month', v_hoje)::date,
+        'fim', (date_trunc('month', v_hoje) + interval '1 month - 1 day')::date),
       'valor', ROUND(COALESCE(SUM(
         COALESCE(a.cbs_debitos, 0) - COALESCE(a.cbs_creditos, 0)
       ), 0), 2),
@@ -280,7 +283,7 @@ BEGIN
       'referencia_abrir', '/apuracao-tributaria?empresa=' || a.empresa_id::text
     ) AS j
     FROM public.apuracoes_tributarias a
-    WHERE a.competencia >= date_trunc('month', v_agora)::date
+    WHERE a.competencia >= date_trunc('month', v_hoje)::date
       AND a.competencia >= v_estreia
     GROUP BY a.empresa_id
     HAVING COUNT(*) > 0
@@ -295,8 +298,8 @@ BEGIN
         'cliente', NULL, 'ramo', NULL, 'produto', NULL,
         'etapa', cc.nome),
       'periodo', jsonb_build_object('tipo', 'mes',
-        'inicio', date_trunc('month', v_agora)::date,
-        'fim', (date_trunc('month', v_agora) + interval '1 month - 1 day')::date),
+        'inicio', date_trunc('month', v_hoje)::date,
+        'fim', (date_trunc('month', v_hoje) + interval '1 month - 1 day')::date),
       'valor', ROUND(SUM(COALESCE(cp.valor_pago, cp.valor)), 2),
       'unidade', 'BRL',
       'n_amostra', COUNT(*),
@@ -305,7 +308,7 @@ BEGIN
     FROM public.contas_pagar cp
     JOIN public.centros_custo cc ON cc.id = cp.centro_custo_id
     WHERE cp.status = 'pago'
-      AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_agora)::date)
+      AND COALESCE(cp.data_pagamento, cp.data_emissao) >= GREATEST(v_estreia, date_trunc('month', v_hoje)::date)
     GROUP BY cp.empresa_id, cc.id, cc.nome
   LOOP v_itens := v_itens || jsonb_build_array(v_item); END LOOP;
 
