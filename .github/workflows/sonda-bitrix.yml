@@ -1,9 +1,6 @@
 name: Sonda estado real do Bitrix
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'supabase/migrations/**'
   push:
     branches: [main]
 permissions:
@@ -14,14 +11,13 @@ jobs:
     # O token da Management API alcanca o projeto de PRODUCAO. Sem environment
     # protegido, uma PR de mesmo repositorio que altere este arquivo levaria o
     # segredo para um shell arbitrario antes do merge. O environment exige
-    # aprovacao e so libera os segredos nele escopados.
+    # aprovacao e so libera os segredos nele escopados — por isso o workflow nao
+    # tem gatilho de pull_request: em PR o job seria recusado e ainda deixaria a
+    # PR vermelha sem ter executado nenhum passo.
     environment: Production-Ops
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Em PR a sonda roda o codigo da MAIN, nunca o da PR, para que uma
-          # alteracao no proprio workflow nao consiga usar o token.
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
           persist-credentials: false
       - name: Consultar Management API
         env:
