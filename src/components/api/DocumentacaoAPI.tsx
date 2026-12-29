@@ -8,9 +8,13 @@ import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ENDPOINTS_API } from './endpoints-api';
 
-const exemploRequest = `curl -X GET "https://api.promobrindes.com/api/contas-receber" \\
+// Rota real, implementada neste repositorio: a edge `mcp-query` recebe SQL em
+// `sql` (zod estrito, `supabase/functions/mcp-query/schema.ts`). A rota antiga,
+// `api.promobrindes.com/api/contas-receber`, nao existe e recusaria toda copia.
+const exemploRequest = `curl -X POST "https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/mcp-query" \\
   -H "Authorization: Bearer <token>" \\
-  -H "Content-Type: application/json"`;
+  -H "Content-Type: application/json" \\
+  -d '{"sql":"select id, valor, data_vencimento, status from contas_receber limit 50","limit":50}'`;
 
 const exemploResponse = `{
   "data": [

@@ -302,6 +302,28 @@ Deno.test(
   }
 );
 
+Deno.test(
+  'registro-operacional: sem origemId, o periodo entra na chave e nao sobrescreve a analise anterior',
+  async () => {
+    const c = cenario();
+    try {
+      const r = await chamar({
+        empresaId: EMPRESA,
+        tipo: 'tributario.analise',
+        titulo: 'Analise tributaria 2026-11',
+        dados: { periodo: '2026-11' },
+      });
+      assertEquals(r.status, 200, r.texto);
+      const linha = c.de('registro_operacional', 'POST')[0].corpo as Linha;
+      // Antes do fix a chave era `...:sem-origem` para toda analise da empresa,
+      // entao o mes seguinte sobrescrevia o anterior e o aviso ao time sumia.
+      assertEquals(linha.chave_unica, `tributario.analise:${EMPRESA}:sem-origem:2026-11`);
+    } finally {
+      c.restaurar();
+    }
+  }
+);
+
 Deno.test('registro-operacional: falha no barramento nao derruba o registro', async () => {
   const c = cenario({ rpcPublicar: { message: 'barramento fora', code: 'XX000' } });
   try {

@@ -14,7 +14,7 @@ import { RequestSchema } from './schema.ts';
 
 const log = createLogger('sincronizar-elisao-tarefa');
 
-const TIME_ID = 'finance';
+const TIME_ID = 'financeiro';
 const REF_TIPO = 'elisao_tarefa_acionavel';
 const NAO_ENCONTRADA = 'Tarefa de elisao nao encontrada';
 
@@ -94,6 +94,17 @@ export function createHandler(deps: HandlerDeps) {
     if (!validacao.success) return validacao.response;
     const { tarefaId } = validacao.data;
 
+    // `tarefas.criado_por_id` guarda o COLABORADOR (dp_colaborador_id), não o id
+    // de auth, e a leitura passa por `tarefas_pode`. Sem esta conversão a tarefa
+    // nasce invisível para quem a criou e para o time.
+    const { data: vinculo, error: erroVinculoUsuario } = await deps.admin
+      .from('acesso_usuario')
+      .select('colaborador_id')
+      .eq('auth_user_id', userId)
+      .maybeSingle();
+    if (erroVinculoUsuario) throw new Error(`acesso_usuario: ${erroVinculoUsuario.message}`);
+    const colaboradorId = (vinculo as { colaborador_id?: string } | null)?.colaborador_id ?? null;
+
     try {
       const { data: tarefa, error: erroBusca } = await deps.admin
         .from('elisao_tarefas_acionaveis')
@@ -121,7 +132,7 @@ export function createHandler(deps: HandlerDeps) {
             sistema: 'finance',
             tipo: 'recuperacao_fiscal',
             ...campos,
-            criado_por_id: userId,
+            criado_por_id: colaboradorId,
             time_id: TIME_ID,
             status: 'todo',
             origem_evento: 'elisao.tarefa_criada',
@@ -133,9 +144,22 @@ export function createHandler(deps: HandlerDeps) {
           .select('id')
           .single();
         if (erroInsert || !nova) {
-          throw new Error(`tarefas(insert): ${erroInsert?.message ?? 'sem id'}`);
+          // Insert anterior pode ter passado e só o vinculo falhado. A chave de
+          // idempotencia e unica, entao o retry precisa achar a tarefa existente
+          // em vez de estourar 409 para sempre e exigir conserto manual.
+          const { data: existente } = await deps.admin
+            .from('tarefas')
+            .select('id')
+            .eq('chave_idempotencia', `${REF_TIPO}:${tarefaId}`)
+            .maybeSingle();
+          const idExistente = (existente as { id?: string } | null)?.id;
+          if (!idExistente) {
+            throw new Error(`tarefas(insert): ${erroInsert?.message ?? 'sem id'}`);
+          }
+          taskId = idExistente;
+        } else {
+          taskId = (nova as { id: string }).id;
         }
-        taskId = (nova as { id: string }).id;
 
         const { error: erroVinculo } = await deps.admin
           .from('elisao_tarefas_acionaveis')

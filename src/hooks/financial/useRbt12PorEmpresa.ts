@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 import {
   mesclarRbt12,
   rbt12PorEmpresa,
@@ -39,7 +40,12 @@ export function useRbt12PorEmpresa() {
           'empresa_id, valor, valor_recebido, valor_final, data_emissao, data_vencimento, data_recebimento, status'
         )
         .is('deleted_at', null)
-        .gte('data_vencimento', inicio.toISOString().slice(0, 10));
+        // O cálculo usa data_recebimento (caixa efetivo). Filtrar por
+        // data_vencimento descartava no banco o título vencido há mais de 12
+        // meses que foi recebido dentro da janela, subestimando a receita.
+        .or(
+          `data_recebimento.gte.${valorPostgrest(inicio.toISOString().slice(0, 10))},data_recebimento.is.null`
+        );
       // Caixa real é complemento: falhar aqui não pode derrubar a sugestão que
       // já funciona com as simulações.
       if (erroContas) return porSimulacao;

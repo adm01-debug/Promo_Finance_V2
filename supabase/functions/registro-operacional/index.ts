@@ -47,7 +47,12 @@ function chavePadrao(c: Corpo): string {
   // dentro do proprio tenant, senao colidiria com a de outro.
   if (c.chaveUnica?.startsWith(prefixo)) return c.chaveUnica;
   if (c.chaveUnica) return `${prefixo}${c.chaveUnica}`;
-  return `${prefixo}${c.origemId ?? 'sem-origem'}`;
+  // Sem origemId a analise tributaria manda so o periodo. Sem ele aqui, todas as
+  // analises da mesma empresa cairiam em `sem-origem`, sobrescrevendo-se e
+  // suprimindo o aviso ao time (que so sai na primeira criacao).
+  const periodo = c.dados?.periodo;
+  const sufixoPeriodo = typeof periodo === 'string' && periodo.trim() ? `:${periodo.trim()}` : '';
+  return `${prefixo}${c.origemId ?? 'sem-origem'}${sufixoPeriodo}`;
 }
 
 /** Valor numérico que veio dentro de `dados` (o jsonb chega como desconhecido). */

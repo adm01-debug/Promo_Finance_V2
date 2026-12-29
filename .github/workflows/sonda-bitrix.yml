@@ -11,8 +11,18 @@ permissions:
 jobs:
   sonda:
     runs-on: ubuntu-latest
+    # O token da Management API alcanca o projeto de PRODUCAO. Sem environment
+    # protegido, uma PR de mesmo repositorio que altere este arquivo levaria o
+    # segredo para um shell arbitrario antes do merge. O environment exige
+    # aprovacao e so libera os segredos nele escopados.
+    environment: Production-Ops
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Em PR a sonda roda o codigo da MAIN, nunca o da PR, para que uma
+          # alteracao no proprio workflow nao consiga usar o token.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
       - name: Consultar Management API
         env:
           TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

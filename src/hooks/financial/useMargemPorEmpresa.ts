@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { STALE_TIMES } from '@/lib/queryClient';
 import { queryKeys } from '@/lib/query-keys';
+import { valorPostgrest } from '@/lib/postgrest-filtros';
 import { margemPorEmpresa, type MovimentoMargem } from '@/lib/tributario/margem-por-empresa';
 
 /**
@@ -25,12 +26,15 @@ export function useMargemPorEmpresa() {
           .from('contas_receber' as never)
           .select('empresa_id, valor, valor_recebido, valor_final, data_recebimento, status')
           .is('deleted_at', null)
-          .gte('data_vencimento', desde),
+          // A margem é calculada sobre data_recebimento. O filtro tem de ser a
+          // mesma data, senão título vencido antes da janela e recebido dentro
+          // dela some do banco antes do cálculo.
+          .or(`data_recebimento.gte.${valorPostgrest(desde)},data_recebimento.is.null`),
         supabase
           .from('contas_pagar' as never)
           .select('empresa_id, valor, valor_pago, data_pagamento, status')
           .is('deleted_at', null)
-          .gte('data_vencimento', desde),
+          .or(`data_pagamento.gte.${valorPostgrest(desde)},data_pagamento.is.null`),
       ]);
       // Margem é desempate opcional: falha aqui não pode derrubar a sugestão.
       if (receber.error || pagar.error) return {} as Record<string, number>;
