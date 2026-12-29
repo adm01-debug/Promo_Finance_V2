@@ -73,6 +73,7 @@ on:
           - get-vapid-key
           - guardar-xml-nfe-autorizada
           - health
+          - indicadores-360
           - insights-relatorio
           - mcp-query
           - mfa-sessoes

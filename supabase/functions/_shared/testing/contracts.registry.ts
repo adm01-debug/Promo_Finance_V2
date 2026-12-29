@@ -124,6 +124,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['get-vapid-key', 'none', 'public', false],
   ['guardar-xml-nfe-autorizada', 'json', 'jwt', false],
   ['health', 'none', 'jwt', false],
+  ['indicadores-360', 'none', 'secret', false],
   ['insights-relatorio', 'json', 'jwt', false],
   ['mcp-query', 'none', 'secret', false],
   ['mfa-sessoes', 'json', 'jwt', true],

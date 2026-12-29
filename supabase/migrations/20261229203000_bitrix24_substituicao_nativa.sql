@@ -31,8 +31,7 @@
 -- NÃO FAZ (de propósito): não remove as colunas `bitrix_*` nem apaga as tabelas
 -- `bitrix%*`. Elas ficam vazias e inertes até o cutover das telas (PR seguinte);
 -- apagar coluna é irreversível e esta migration não precisa disso para entregar
--- o substituto funcionando. O procedimento de remoção está documentado em
--- docs/migracao/BITRIX24-SUBSTITUICAO.md, seção "Fase 4 - aposentar".
+-- o substituto funcionando.
 
 -- 1. Caderno da operação -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.registro_operacional (
@@ -81,23 +80,35 @@ CREATE INDEX IF NOT EXISTS registro_operacional_responsavel_idx
 CREATE INDEX IF NOT EXISTS registro_operacional_criado_por_idx
   ON public.registro_operacional (criado_por);
 
-CREATE OR REPLACE FUNCTION public.registro_operacional_touch()
+-- Autor e datas são do banco: quem está logado não escolhe em nome de quem grava.
+-- Sem sessão (edge com service_role), vale o autor que a edge informou.
+CREATE OR REPLACE FUNCTION public.registro_operacional_carimba()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = ''
 AS $$
+DECLARE
+  v_uid uuid := (SELECT auth.uid());
 BEGIN
+  IF TG_OP = 'INSERT' THEN
+    IF v_uid IS NOT NULL THEN
+      NEW.criado_por := v_uid;
+      NEW.criado_em := now();
+    END IF;
+  ELSE
+    NEW.criado_por := OLD.criado_por;
+    NEW.criado_em := OLD.criado_em;
+  END IF;
   NEW.atualizado_em := now();
   RETURN NEW;
 END;
 $$;
+REVOKE ALL ON FUNCTION public.registro_operacional_carimba() FROM PUBLIC, anon, authenticated;
 
--- Funcao de trigger: nao recebe chamada de fora, entao nao ganha EXECUTE.
-REVOKE ALL ON FUNCTION public.registro_operacional_touch() FROM PUBLIC;
-
-DROP TRIGGER IF EXISTS registro_operacional_touch ON public.registro_operacional;
-CREATE TRIGGER registro_operacional_touch
-  BEFORE UPDATE ON public.registro_operacional
-  FOR EACH ROW EXECUTE FUNCTION public.registro_operacional_touch();
+DROP TRIGGER IF EXISTS registro_operacional_carimba ON public.registro_operacional;
+CREATE TRIGGER registro_operacional_carimba
+  BEFORE INSERT OR UPDATE ON public.registro_operacional
+  FOR EACH ROW EXECUTE FUNCTION public.registro_operacional_carimba();
 
 -- Trilha do registro (substitui o comentário de timeline do Deal).
 CREATE TABLE IF NOT EXISTS public.registro_operacional_eventos (
@@ -117,6 +128,28 @@ CREATE INDEX IF NOT EXISTS registro_operacional_eventos_registro_idx
   ON public.registro_operacional_eventos (registro_id, criado_em);
 CREATE INDEX IF NOT EXISTS registro_operacional_eventos_autor_idx
   ON public.registro_operacional_eventos (autor_id);
+
+CREATE OR REPLACE FUNCTION public.registro_operacional_evento_carimba()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
+DECLARE
+  v_uid uuid := (SELECT auth.uid());
+BEGIN
+  IF v_uid IS NOT NULL THEN
+    NEW.autor_id := v_uid;
+    NEW.criado_em := now();
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.registro_operacional_evento_carimba() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS registro_operacional_evento_carimba ON public.registro_operacional_eventos;
+CREATE TRIGGER registro_operacional_evento_carimba
+  BEFORE INSERT ON public.registro_operacional_eventos
+  FOR EACH ROW EXECUTE FUNCTION public.registro_operacional_evento_carimba();
 
 -- 2. Publicação do fato no barramento ---------------------------------------
 CREATE OR REPLACE FUNCTION public.registro_operacional_publicar(
@@ -161,9 +194,10 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION public.registro_operacional_publicar(
-  text, text, jsonb, jsonb, text) FROM PUBLIC;
--- Quem chama e a edge com service_role. `authenticated` NAO recebe EXECUTE:
--- a funcao publica em nome do sistema e nao filtra empresa.
+  text, text, jsonb, jsonb, text) FROM PUBLIC, anon, authenticated;
+-- Quem chama é a edge com service_role: a função publica em nome do sistema e não
+-- filtra empresa. O padrão do banco dá EXECUTE a `authenticated` em função nova,
+-- por isso o REVOKE cita os papéis, e não só PUBLIC.
 GRANT EXECUTE ON FUNCTION public.registro_operacional_publicar(
   text, text, jsonb, jsonb, text) TO service_role;
 
@@ -210,19 +244,20 @@ WHERE t.empresa_id IS NOT NULL
     WHERE r.origem_tabela = 'elisao_tarefas_acionaveis' AND r.origem_id = t.id
   );
 
--- 5. GRANT + RLS + policy na mesma migration --------------------------------
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.registro_operacional TO authenticated;
+-- 4. GRANT + RLS + policy na mesma migration --------------------------------
+-- Ninguém apaga registro nem trilha pela API; a trilha também não se altera.
+REVOKE ALL ON public.registro_operacional, public.registro_operacional_eventos FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON SEQUENCE public.registro_operacional_eventos_id_seq FROM PUBLIC, anon, authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.registro_operacional TO authenticated;
 GRANT SELECT, INSERT ON public.registro_operacional_eventos TO authenticated;
-GRANT USAGE, SELECT ON SEQUENCE public.registro_operacional_eventos_id_seq TO authenticated;
-GRANT ALL ON public.registro_operacional, public.registro_operacional_eventos
-  TO service_role;
+GRANT USAGE ON SEQUENCE public.registro_operacional_eventos_id_seq TO authenticated;
+GRANT ALL ON public.registro_operacional, public.registro_operacional_eventos TO service_role;
 GRANT ALL ON SEQUENCE public.registro_operacional_eventos_id_seq TO service_role;
 
 ALTER TABLE public.registro_operacional            ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.registro_operacional_eventos    ENABLE ROW LEVEL SECURITY;
 
 -- Cada usuário vê e mexe apenas no registro das empresas que acessa.
--- `empresa_acessivel` é a função já usada no resto do schema para isso.
 DROP POLICY IF EXISTS registro_operacional_membro ON public.registro_operacional;
 CREATE POLICY registro_operacional_membro
   ON public.registro_operacional
@@ -250,3 +285,20 @@ CREATE POLICY registro_operacional_eventos_membro
         AND public.empresa_acessivel(r.empresa_id)
     )
   );
+
+-- Visualizador e contador só leem: as mesmas regras restritivas da 20261229160050.
+DO $$
+DECLARE
+  t text;
+  c_grava constant text := '(SELECT public.has_any_role((SELECT auth.uid()), ARRAY[''admin'', ''financeiro'', ''operacional'']::public.app_role[]))';
+BEGIN
+  FOREACH t IN ARRAY ARRAY['registro_operacional', 'registro_operacional_eventos']
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS so_leitura_nao_insere ON public.%I', t);
+    EXECUTE format('DROP POLICY IF EXISTS so_leitura_nao_muda ON public.%I', t);
+    EXECUTE format('DROP POLICY IF EXISTS so_leitura_nao_apaga ON public.%I', t);
+    EXECUTE format('CREATE POLICY so_leitura_nao_insere ON public.%I AS RESTRICTIVE FOR INSERT TO authenticated WITH CHECK (%s)', t, c_grava);
+    EXECUTE format('CREATE POLICY so_leitura_nao_muda ON public.%I AS RESTRICTIVE FOR UPDATE TO authenticated USING (%s)', t, c_grava);
+    EXECUTE format('CREATE POLICY so_leitura_nao_apaga ON public.%I AS RESTRICTIVE FOR DELETE TO authenticated USING (%s)', t, c_grava);
+  END LOOP;
+END $$;
