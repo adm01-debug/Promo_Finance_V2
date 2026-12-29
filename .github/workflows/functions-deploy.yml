@@ -88,6 +88,7 @@ on:
           - observabilidade-banco
           - open-finance
           - overlay-rejeicoes-auditoria
+          - perfil-sincronizar
           - portal-cliente
           - prever-carga-tributaria
           - processar-fila-cobrancas
@@ -95,6 +96,7 @@ on:
           - processar-solicitacao-lgpd
           - projecao-reforma
           - receber-venda-aprovada
+          - registro-operacional
           - relatorio-diario-anomalias
           - reprocessar-creditos-ibscbs
           - scim-server
@@ -106,6 +108,7 @@ on:
           - simular-presumido
           - simular-real
           - simular-simples
+          - sincronizar-elisao-tarefa
           - sincronizar-espelho-fontes
           - sso-callback
           - sso-generate-metadata
