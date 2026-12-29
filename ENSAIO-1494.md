@@ -1,6 +1,6 @@
 # Ensaio da correcao da #1494 (laudo do Comex)
 
-Commit base: origin/main 0615a52e6 + migration 20261229204500 corrigida.
+Commit base: origin/main 0615a52e6 + migration 20261229235000 corrigida.
 Banco: pg-descartavel `fin-e016` (127.0.0.1:32817), copia do schema real.
 
 ## O que o laudo pediu -> o que foi verificado
@@ -22,7 +22,7 @@ Banco: pg-descartavel `fin-e016` (127.0.0.1:32817), copia do schema real.
    (antes: 0). Dono das empresas sem `user_empresas` -> 0 vinculos (nao vaza).
    `authenticated` = SELECT apenas; `anon` = negado.
 
-4. **Volta fora de migrations**: `supabase/volta/20261229204500_....volta.sql`.
+4. **Volta fora de migrations**: `supabase/volta/20261229235000_....volta.sql`.
    Aplicar -> voltar (tabela=f, coluna=f, funcao=f, gatilho=f) -> reaplicar (tudo=t)
    -> ensaio A de novo, 0 erros.
 

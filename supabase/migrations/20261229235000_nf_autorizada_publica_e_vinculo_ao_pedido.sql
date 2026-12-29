@@ -9,7 +9,7 @@
 --
 -- Nada e removido: so CREATE TABLE/ADD COLUMN/GRANT/policy.
 -- Volta (arquivo proprio em supabase/volta/, fora das migrations):
---   supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql
+--   supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql
 
 -- 1. Vinculo NF <-> pedido do Champions (o contrato exige champions_pedido_id).
 create table if not exists public.nota_fiscal_pedidos (

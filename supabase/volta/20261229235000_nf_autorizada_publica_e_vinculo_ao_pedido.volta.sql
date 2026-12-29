@@ -1,4 +1,4 @@
--- Volta de supabase/migrations/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.sql
+-- Volta de supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql
 -- Nao fica em migrations: roda a mao, na ordem, e pode ser aplicado de novo depois
 -- (a migration reaplicada devolve tudo).
 
