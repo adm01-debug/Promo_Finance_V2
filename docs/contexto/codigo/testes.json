@@ -9192,11 +9192,11 @@
   {
    "arquivo": "supabase/functions/bitrix24-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 178,
+   "linhas": 251,
    "testa": [
     "supabase/functions/bitrix24-webhook/index.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/bling-proxy/index.test.ts",

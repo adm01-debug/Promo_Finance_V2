@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1639015a1167f42ad217625d247706026de6ff0` (2026-12-29T10:51:20-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d45d31aaad71666da81c2ecbd445c657c97a7f9a` (2026-12-29T10:57:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5595 |
 | arquivos_codigo | 3646 |
-| linhas_codigo | 611381 |
+| linhas_codigo | 611461 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -508,21 +508,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (19)
-- src/integrations/supabase/types.ts (17)
-- package.json (15)
-- scripts/integrity/baseline/schema-counts.json (14)
-- bun.lock (13)
-- .github/workflows/ci.yml (12)
-- docs/ci/README.md (10)
-- .env.example (9)
-- scripts/integrity/baseline/expected-policies.json (8)
-- src/pages/Relatorios.tsx (8)
-- supabase/functions/_shared/create-handler-gate_test.ts (8)
-- supabase/functions/_shared/testing/contracts.registry.ts (8)
-- scripts/automation.config.json (7)
-- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (7)
-- src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
+- env.manifest.json (20)
+- src/integrations/supabase/types.ts (18)
+- package.json (16)
+- scripts/integrity/baseline/schema-counts.json (15)
+- bun.lock (14)
+- .github/workflows/ci.yml (13)
+- docs/ci/README.md (11)
+- .env.example (10)
+- scripts/integrity/baseline/expected-policies.json (9)
+- src/pages/Relatorios.tsx (9)
+- supabase/functions/_shared/create-handler-gate_test.ts (9)
+- supabase/functions/_shared/testing/contracts.registry.ts (9)
+- scripts/automation.config.json (8)
+- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (8)
+- docs/RUNBOOK.md (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `d45d31a` fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)
 - 2026-12-29 `b163901` chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)
 - 2026-12-29 `845342f` feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)
 - 2026-12-29 `b0d8707` fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `23c4cf3` chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)
 - 2026-12-28 `8fd7822` chore(deps): bump react-day-picker from 10.0.2 to 10.0.3 (#1471)
 - 2026-12-28 `b8b753c` feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)
-- 2026-12-28 `6ff21dc` feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

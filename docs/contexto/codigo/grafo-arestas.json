@@ -13791,6 +13791,7 @@
    "supabase/functions/_shared/handler-deps.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/_shared/versioned-contract.ts",
    "supabase/functions/_shared/webhook-auth.ts",

@@ -671,7 +671,7 @@
    "nome": "bitrix24-webhook",
    "entrada": "supabase/functions/bitrix24-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 221,
+   "linhas": 228,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -690,6 +690,7 @@
     "handler-deps.ts",
     "http-errors.ts",
     "observability.ts",
+    "resilience.ts",
     "validation.ts",
     "versioned-contract.ts",
     "webhook-auth.ts",

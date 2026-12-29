@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2560,
- "arestas": 11066,
+ "arestas": 11067,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -145,11 +145,11 @@
    "importado_por": 46
   },
   {
-   "arquivo": "src/components/ui/query-boundary.tsx",
-   "importado_por": 45
+   "arquivo": "supabase/functions/_shared/resilience.ts",
+   "importado_por": 46
   },
   {
-   "arquivo": "supabase/functions/_shared/resilience.ts",
+   "arquivo": "src/components/ui/query-boundary.tsx",
    "importado_por": 45
   },
   {
