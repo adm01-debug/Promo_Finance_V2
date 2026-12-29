@@ -16,7 +16,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(37);
+SELECT plan(41);
 -- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
 INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
@@ -53,6 +53,18 @@ CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
          set_config('request.jwt.claims', '{"role":"service_role"}', true),
          set_config('role', 'service_role', true);
 $$;
+CREATE FUNCTION pg_temp.singu_evento(p_tipo text, p_tipo_chave text, p_chave text, p_bloqueada timestamptz)
+RETURNS uuid LANGUAGE plpgsql AS $$
+DECLARE v uuid := gen_random_uuid(); BEGIN
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  VALUES (v, p_tipo, 'singu', now(),
+    jsonb_build_object('singu_fornecedor_id', (SELECT fornecedor FROM _fx), 'singu_chave_pix_id', gen_random_uuid()),
+    jsonb_build_object('titular_documento', '11222333000181', 'tipo_chave', p_tipo_chave, 'chave_pix', p_chave,
+      'status', CASE WHEN p_bloqueada IS NULL THEN 'validada' ELSE 'bloqueada' END,
+      'validada_em', COALESCE(p_bloqueada - interval '2 days', now() - interval '2 days'),
+      'video_validacao_ref', 'gravacao/1', 'bloqueada_em', p_bloqueada, 'motivo_bloqueio', 'fraude'));
+  RETURN v;
+END $$;
 CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
   SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
          set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
@@ -273,6 +285,31 @@ SELECT throws_ok(
   $$ UPDATE public.solicitacoes_aprovacao SET status = 'rejeitado', motivo_rejeicao = ' '
       WHERE id = (SELECT sol_enorme FROM _fx) $$,
   '23514', NULL, 'recusa sem motivo é bloqueada');
+
+-- 18. Bloqueio do Singu revoga a chave e o PIX passa a recusar (E266) --------
+SELECT pg_temp.dono();
+INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id, singu_empresa_id)
+SELECT fornecedor, '_t Fornecedor Teste', '11.222.333/0001-81', empresa, fornecedor FROM _fx
+ON CONFLICT (id) DO UPDATE SET singu_empresa_id = EXCLUDED.singu_empresa_id;
+UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours', validada_em = now() - interval '25 hours'
+ WHERE id = (SELECT id FROM _chave);
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'n1') ->> 'codigo',
+          'sem_aprovacao_na_alcada', 'chave validada e antiga: o PIX chega à alçada (não barra por chave)');
+UPDATE public.fornecedores SET singu_empresa_id = NULL WHERE id = (SELECT fornecedor FROM _fx);
+
+-- O Singu bloqueia a chave que estava validada aqui.
+SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.bloqueada', 'CNPJ', '11222333000181', now())) IS NOT NULL,
+          true, 'bloqueio do Singu é processado');
+SELECT is((SELECT status FROM public.fornecedor_chaves_pix WHERE id = (SELECT id FROM _chave)),
+          'revogada', 'chave bloqueada no Singu é revogada aqui');
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'n2') ->> 'codigo',
+          'chave_nao_cadastrada', 'chave bloqueada não paga mais: o PIX é recusado');
+
+-- A validação que chega depois não desfaz o bloqueio.
+SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.validada', 'CNPJ', '11222333000181', NULL)) IS NOT NULL,
+          true, 'validação tardia do Singu é processada');
+SELECT is((SELECT count(*)::int FROM public.fornecedor_chaves_pix WHERE fornecedor_id = (SELECT fornecedor FROM _fx)
+            AND status = 'validada'), 0, 'bloqueio é final: a validação tardia não ressuscita a chave');
 
 -- 17. Só a edge (service_role) executa a reserva ----------------------------
 SELECT ok(NOT has_function_privilege('authenticated',
