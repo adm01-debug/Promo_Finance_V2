@@ -20,6 +20,7 @@ import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro } from '../_shared/erros.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { respostaIntegracaoDesativada } from '../_shared/resilience.ts';
 import { depsServicoPadrao, type DepsServico } from '../_shared/handler-deps.ts';
 const log = createLogger('bitrix24-webhook');
 
@@ -73,6 +74,12 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
   // Só POST é contrato de webhook — os demais métodos não passam pelo
   // fluxo de auth (o provider nunca os envia; bling-webhook já faz o mesmo).
   if (req.method !== 'POST') return problem(req, 'METHOD_NOT_ALLOWED', 'method_not_allowed');
+
+  // Kill-switch de entrada: desligar o Bitrix24 (INTEGRACOES_DESATIVADAS=bitrix24)
+  // precisa cortar quem CHAMA a gente, não só quem a gente chama. Sem isto a
+  // função segue aceitando webhook e gravando em bitrix_webhook_events.
+  const inativa = respostaIntegracaoDesativada('bitrix24', corsHeaders);
+  if (inativa) return inativa;
 
   try {
     const supabase = deps.supabase();

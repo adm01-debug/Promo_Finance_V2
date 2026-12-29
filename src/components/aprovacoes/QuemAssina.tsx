@@ -1,5 +1,5 @@
 import { useSituacaoAprovacaoConta } from '@/hooks/useSituacaoAprovacaoConta';
-import { formatDate, formatDateTime } from '@/lib/formatters';
+import { formatCurrency, formatDate, formatDateTime } from '@/lib/formatters';
 
 const juntar = (nomes: string[]) =>
   nomes.length < 2 ? (nomes[0] ?? '') : `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}`;
@@ -17,11 +17,29 @@ export function QuemAssina({
 }) {
   const { data } = useSituacaoAprovacaoConta(contaId, dia, true);
   if (!data) return null;
-  const { eu_pedi: euPedi, titular_ausente: fora, substitutos, assinaturas = [] } = data;
+  const {
+    eu_pedi: euPedi,
+    titular_ausente: fora,
+    substitutos,
+    assinaturas = [],
+    somam = [],
+  } = data;
   const linhas: { texto: string; erro?: boolean }[] = [];
 
   if (euPedi) {
     linhas.push({ texto: 'Você pediu ou lançou este pagamento: outra pessoa aprova e paga.' });
+  }
+  if (pendente && somam.length > 0) {
+    const lista = somam
+      .slice(0, 5)
+      .map(
+        (s) =>
+          `${s.descricao}, ${formatCurrency(s.valor)}, ${s.pago ? 'já paga' : `vence em ${formatDate(s.vencimento)}`}`
+      );
+    const resto = somam.length - lista.length;
+    linhas.push({
+      texto: `Para a aprovação contam ${formatCurrency(data.valor_na_alcada)}, com ${somam.length === 1 ? 'outra conta' : 'outras contas'} de quem recebe: ${lista.join('; ')}${resto > 0 ? `; e mais ${resto}` : ''}.`,
+    });
   }
   if (pendente && fora?.length) {
     const quem = fora.map(
