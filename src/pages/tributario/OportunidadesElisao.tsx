@@ -45,7 +45,7 @@ export default function OportunidadesElisao() {
     creditosAuditoria,
     tarefasAcionaveis,
     decidirCredito,
-    sincronizarBitrix,
+    registrarTarefa,
   } = useOportunidadesElisao({
     empresaId,
     contexto: {
@@ -65,7 +65,7 @@ export default function OportunidadesElisao() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-3">
             <Lightbulb className="h-8 w-8 text-primary" />
@@ -137,7 +137,7 @@ export default function OportunidadesElisao() {
           <TabsTrigger value="historico">Estratégias ({oportunidadesSalvas.length})</TabsTrigger>
           <TabsTrigger value="auditoria">Auditoria ({creditosAuditoria.length})</TabsTrigger>
           <TabsTrigger value="alertas">Alertas ({alertas.length})</TabsTrigger>
-          <TabsTrigger value="acoes">Ações Bitrix ({tarefasAcionaveis.length})</TabsTrigger>
+          <TabsTrigger value="acoes">Tarefas ({tarefasAcionaveis.length})</TabsTrigger>
           <TabsTrigger value="catalogo">Catálogo de estratégias</TabsTrigger>
           <TabsTrigger value="regras-credito">Regras de crédito</TabsTrigger>
         </TabsList>
@@ -150,7 +150,7 @@ export default function OportunidadesElisao() {
           decidirCredito={decidirCredito}
         />
         <AlertasTab alertas={alertas} />
-        <AcoesTab tarefasAcionaveis={tarefasAcionaveis} sincronizarBitrix={sincronizarBitrix} />
+        <AcoesTab tarefasAcionaveis={tarefasAcionaveis} registrarTarefa={registrarTarefa} />
         <CatalogoEstrategiasTab />
         <RegrasCreditosTab />
       </Tabs>

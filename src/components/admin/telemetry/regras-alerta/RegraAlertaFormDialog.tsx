@@ -61,12 +61,6 @@ const DESTINOS: ReadonlyArray<CampoLista> = [
     rotulo: 'SMS',
     ajuda: 'Números com DDD, um por linha',
   },
-  {
-    flag: 'notify_bitrix24_task',
-    campo: 'bitrix24_user_ids',
-    rotulo: 'Tarefa no Bitrix24',
-    ajuda: 'IDs numéricos de usuário, um por linha',
-  },
 ];
 
 interface Props {

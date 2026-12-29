@@ -11,9 +11,6 @@ verify_jwt = false
 [functions.executar-regua-cobranca]
 verify_jwt = false
 
-[functions.bitrix24-sync]
-verify_jwt = true
-
 # verify_jwt=false: Webhook publico Bitrix24 - recebe POST do provedor sem JWT de usuario; authenticateWebhook (_shared/webhook-auth.ts) valida HMAC-SHA256 do corpo bruto em x-bitrix-signature ou token em x-webhook-token, falhando fechado em 503.
 [functions.bitrix24-webhook]
 verify_jwt = false
@@ -63,6 +60,11 @@ verify_jwt = false
 
 # verify_jwt=false: chamado pelo job de CI - guard authorizeSharedSecret compara x-ci-gate-secret com CI_GATE_LOG_SECRET (comparacao em tempo constante)
 [functions.ci-security-gate-log]
+verify_jwt = false
+
+# verify_jwt=false: app autenticado - guard verifyJwt exige Authorization Bearer valido com userId
+# antes de acionar a tarefa de elisao; o gate de contrato exercita o corpo do handler em runtime.
+[functions.sincronizar-elisao-tarefa]
 verify_jwt = false
 
 # verify_jwt=false: app autenticado - guard exigirUsuario valida JWT via getUser e exige que userId/e-mail do corpo coincidam com o token
@@ -119,10 +121,6 @@ verify_jwt = false
 
 # verify_jwt=false: Guard interno valida JWT via getClaims + sub check (rejeita anon key sem subject); verify_jwt desabilitado para aceitar token fresco diretamente.
 [functions.gerar-pdf-tributario]
-verify_jwt = false
-
-# verify_jwt=false: chamado pelo job tributario - guard exige Authorization Bearer validado via getClaims com sub obrigatorio (rejeita a anon key, que nao tem subject)
-[functions.enviar-bitrix24-tributario]
 verify_jwt = false
 
 # verify_jwt=false: Guard interno valida Authorization Bearer + getClaims antes de processar; token pode vir de sessão de simulação tributária sem refresh obrigat-rio.
@@ -275,7 +273,9 @@ verify_jwt = false
 # (database, realtime, ASAAS, Bling), praticamente igual à resposta logada.
 verify_jwt = false
 
-[functions.log-sped-bitrix24]
+# Substituto nativo do Bitrix24: grava o fato em registro_operacional. Exige JWT
+# (a propria edge ainda confere claims.sub e o vinculo em user_empresas).
+[functions.registro-operacional]
 verify_jwt = true
 
 # verify_jwt=false: superficie MCP - guard compara x-mcp-secret com MCP_SECRET em tempo constante (timingSafeEqual) e bloqueia DDL, multi-statement e privilegios antes de executar
@@ -335,9 +335,6 @@ verify_jwt = true
 [functions.simular-simples]
 verify_jwt = true
 
-[functions.sincronizar-anomalia-bitrix24]
-verify_jwt = true
-
 # verify_jwt=false: automacao interna de espelho entre sistemas - guard exigirChamadaInterna exige service_role ou x-cron-secret antes de escrever nas tabelas de espelho
 [functions.sincronizar-espelho-fontes]
 verify_jwt = false
@@ -351,7 +348,7 @@ verify_jwt = true
 [functions.sso-validate-config]
 verify_jwt = true
 
-[functions.sync-profile-to-bitrix]
+[functions.perfil-sincronizar]
 verify_jwt = true
 
 [functions.upload-anexo]
