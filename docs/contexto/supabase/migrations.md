@@ -1307,3 +1307,11 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229190400 | [pix_confirmado_entra_no_caixa](migrations/20261229190400_pix_confirmado_entra_no_caixa.sql) | 11 |
 | 20261229190410 | [alerta_de_decisao_atrasada_fecha](migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql) | 3 |
 | 20261229190420 | [recusa_de_aviso_de_compra_avisa_o_financeiro](migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql) | 8 |
+| 20261229203000 | [bitrix24_substituicao_nativa](migrations/20261229203000_bitrix24_substituicao_nativa.sql) | 40 |
+| 20261229203100 | [rb024_vinculo_tarefa_id](migrations/20261229203100_rb024_vinculo_tarefa_id.sql) | 11 |
+| 20261229203200 | [gate35_retencao_tarefa_eventos](migrations/20261229203200_gate35_retencao_tarefa_eventos.sql) | 1 |
+| 20261229203300 | [promo_tarefas_indices_fk](migrations/20261229203300_promo_tarefas_indices_fk.sql) | 5 |
+| 20261229203500 | [g35_isencao_acesso_auditoria](migrations/20261229203500_g35_isencao_acesso_auditoria.sql) | 1 |
+| 20261229203600 | [vw_navegacao_7d](migrations/20261229203600_vw_navegacao_7d.sql) | 6 |
+| 20261229203900 | [porta_indicadores_360_finance](migrations/20261229203900_porta_indicadores_360_finance.sql) | 23 |
+| 20261229230000 | [e266_chave_sem_titular_nao_derruba_sincronizacao](migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql) | 5 |

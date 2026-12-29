@@ -81,10 +81,12 @@
 |---|---|---|---|---|---|---|
 | regras_tarefa_chave_idx | btree | quadro_id, chave_regra | sim | sim | `(chave_regra IS NOT NULL)` | `CREATE UNIQUE INDEX regras_tarefa_chave_idx ON public.regras_tarefa USING btree (quadro_id, chave_regra) WHERE (chave_regra IS NOT NULL)` |
 | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  | `CREATE INDEX regras_tarefa_coluna_id_idx ON public.regras_tarefa USING btree (coluna_id)` |
+| regras_tarefa_coluna_idx | btree | coluna_id | não | sim |  | `CREATE INDEX regras_tarefa_coluna_idx ON public.regras_tarefa USING btree (coluna_id)` |
 | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` | `CREATE INDEX regras_tarefa_conclusao_idx ON public.regras_tarefa USING btree (evento_conclusao) WHERE ativa` |
 | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` | `CREATE INDEX regras_tarefa_evento_idx ON public.regras_tarefa USING btree (evento) WHERE ativa` |
 | regras_tarefa_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX regras_tarefa_pkey ON public.regras_tarefa USING btree (id)` |
 | regras_tarefa_quadro_id_idx | btree | quadro_id | não | sim |  | `CREATE INDEX regras_tarefa_quadro_id_idx ON public.regras_tarefa USING btree (quadro_id)` |
+| regras_tarefa_quadro_idx | btree | quadro_id | não | sim |  | `CREATE INDEX regras_tarefa_quadro_idx ON public.regras_tarefa USING btree (quadro_id)` |
 
 
 ## Policies (RLS)

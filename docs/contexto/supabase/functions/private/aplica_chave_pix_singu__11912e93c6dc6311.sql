@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION private.aplica_chave_pix_singu(p_singu_empresa_id uui
  RETURNS integer
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO ''
+ SET search_path TO 'public', 'private', 'pg_temp'
 AS $function$
 DECLARE
   k private.singu_chaves_pix%ROWTYPE;
@@ -37,6 +37,14 @@ BEGIN
                   SELECT 1 FROM private.singu_chaves_pix b
                    WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em IS NOT NULL
                      AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(c.chave_pix, c.tipo_chave))));
+    -- Chave sem titular: dado incompleto do Singu. Nao entra no vinculo e nao
+    -- derruba o lote. Registra e segue.
+    IF k.singu_chave_pix_id IS NOT NULL
+       AND NOT private.titular_documento_valido(k.titular_documento) THEN
+      RAISE WARNING 'Chave PIX % do Singu sem titular valido (fornecedor %): ficou de fora do vinculo',
+        k.singu_chave_pix_id, f.id;
+      CONTINUE;
+    END IF;
     IF k.singu_chave_pix_id IS NOT NULL AND NOT EXISTS (
          SELECT 1 FROM public.fornecedor_chaves_pix c
           WHERE c.fornecedor_id = f.id AND c.singu_chave_pix_id = k.singu_chave_pix_id AND c.status <> 'revogada') THEN

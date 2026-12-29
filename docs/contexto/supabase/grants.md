@@ -346,6 +346,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.incentivos_fiscais | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.index_usage_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.index_usage_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_chaves_leitura | authenticated | SELECT |
+| public.indicadores_chaves_leitura | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_fonte_config | authenticated | SELECT |
+| public.indicadores_fonte_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.indices_uso_excecoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.indices_uso_excecoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.integration_secrets | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -488,6 +492,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.regimes_simulados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.regimes_tributarios | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.regimes_tributarios | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.registro_operacional | authenticated | INSERT, SELECT, UPDATE |
+| public.registro_operacional | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.registro_operacional_eventos | authenticated | INSERT, SELECT |
+| public.registro_operacional_eventos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.registros_arquivados | authenticated | SELECT |
 | public.registros_arquivados | service_role | SELECT |
 | public.regras_conciliacao | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -807,6 +815,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.parametros_pagamento_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.parametros_pagamento_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.parametros_pagamento_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.registro_operacional_eventos_id_seq | authenticated | USAGE |
+| public.registro_operacional_eventos_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.registros_arquivados_id_seq | service_role | USAGE, SELECT, UPDATE |

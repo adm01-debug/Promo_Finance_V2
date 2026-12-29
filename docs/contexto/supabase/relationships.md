@@ -25,6 +25,7 @@
 | public.anomalia_toast_eventos | anomalia_id | public.anomalias_detectadas | id | CASCADE | NO ACTION |
 | public.anomalia_toast_eventos | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.anomalia_toast_eventos | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.anomalias_detectadas | tarefa_id | public.tarefas | id | SET NULL | NO ACTION |
 | public.anomalias_detectadas | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.api_keys | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.aprovacao_assinaturas | solicitacao_id | public.solicitacoes_aprovacao | id | CASCADE | NO ACTION |
@@ -123,6 +124,7 @@
 | public.elisao_creditos_auditoria | regra_id | public.elisao_regras_creditos | id | SET NULL | NO ACTION |
 | public.elisao_simulacoes_regime | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.elisao_tarefas_acionaveis | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.elisao_tarefas_acionaveis | tarefa_id | public.tarefas | id | SET NULL | NO ACTION |
 | public.empresas_certificados | criado_por | auth.users | id | NO ACTION | NO ACTION |
 | public.empresas_certificados | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.entregas_obrigacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -185,6 +187,7 @@
 | public.historico_relatorios | relatorio_agendado_id | public.relatorios_agendados | id | CASCADE | NO ACTION |
 | public.historico_score_saude | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.incentivos_fiscais | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.indicadores_chaves_leitura | criada_por | auth.users | id | NO ACTION | NO ACTION |
 | public.itens_pedido_compra | pedido_id | public.pedidos_compra | id | CASCADE | NO ACTION |
 | public.kpis_operacionais | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.lancamentos_contabeis | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -273,6 +276,11 @@
 | public.regimes_simulados | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.regimes_simulados | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.regimes_tributarios | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.registro_operacional | criado_por | auth.users | id | SET NULL | NO ACTION |
+| public.registro_operacional | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.registro_operacional | responsavel_id | auth.users | id | SET NULL | NO ACTION |
+| public.registro_operacional_eventos | autor_id | auth.users | id | SET NULL | NO ACTION |
+| public.registro_operacional_eventos | registro_id | public.registro_operacional | id | CASCADE | NO ACTION |
 | public.regras_conciliacao | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.regras_conciliacao | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.regras_duplicidade | empresa_id | public.empresas | id | NO ACTION | NO ACTION |

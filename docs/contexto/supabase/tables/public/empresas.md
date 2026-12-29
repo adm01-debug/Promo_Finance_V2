@@ -153,6 +153,7 @@
 | public.regimes_especiais_empresa | regimes_especiais_empresa_empresa_id_fkey | empresa_id | CASCADE |
 | public.regimes_simulados | regimes_simulados_empresa_id_fkey | empresa_id | CASCADE |
 | public.regimes_tributarios | regimes_tributarios_empresa_id_fkey | empresa_id | NO ACTION |
+| public.registro_operacional | registro_operacional_empresa_id_fkey | empresa_id | CASCADE |
 | public.regras_duplicidade | regras_duplicidade_empresa_id_fkey | empresa_id | NO ACTION |
 | public.regras_roteamento_financeiro | regras_roteamento_financeiro_empresa_id_fkey | empresa_id | NO ACTION |
 | public.regua_cobranca_status | regua_cobranca_status_empresa_id_fkey | empresa_id | NO ACTION |

@@ -87,6 +87,7 @@ Uso e tamanho em `stats.md`.
 | public.anomalia_toast_eventos | idx_anomalia_toast_eventos_centro_custo_id | btree | centro_custo_id | não | sim |  |
 | public.anomalia_toast_eventos | idx_anomalia_toast_eventos_user_id_fk | btree | user_id | não | sim |  |
 | public.anomalias_detectadas | anomalias_detectadas_pkey | btree | id | sim | sim |  |
+| public.anomalias_detectadas | anomalias_detectadas_tarefa_id_idx | btree | tarefa_id | não | sim |  |
 | public.anomalias_detectadas | idx_anomalias_detectadas_empresa_id | btree | empresa_id | não | sim |  |
 | public.anomalias_detectadas | idx_anomalias_detectadas_user_id_fk | btree | user_id | não | sim |  |
 | public.api_keys | api_keys_chave_key | btree | chave | sim | sim |  |
@@ -370,6 +371,7 @@ Uso e tamanho em `stats.md`.
 | public.elisao_simulacoes_regime | elisao_simulacoes_regime_pkey | btree | id | sim | sim |  |
 | public.elisao_simulacoes_regime | idx_elisao_sim_empresa | btree | empresa_id, created_at | não | sim |  |
 | public.elisao_tarefas_acionaveis | elisao_tarefas_acionaveis_pkey | btree | id | sim | sim |  |
+| public.elisao_tarefas_acionaveis | elisao_tarefas_acionaveis_tarefa_id_idx | btree | tarefa_id | não | sim |  |
 | public.elisao_tarefas_acionaveis | idx_elisao_tarefas_acionaveis_empresa_id | btree | empresa_id | não | sim |  |
 | public.email_verifications | email_verifications_pkey | btree | id | sim | sim |  |
 | public.email_verifications | email_verifications_token_hash_key | btree | token_hash | sim | sim |  |
@@ -538,6 +540,11 @@ Uso e tamanho em `stats.md`.
 | public.incentivos_fiscais | incentivos_fiscais_pkey | btree | id | sim | sim |  |
 | public.index_usage_snapshots | index_usage_snapshots_pkey | btree | id | sim | sim |  |
 | public.index_usage_snapshots | index_usage_snapshots_unico | btree | snapshot_date, schema_name, index_name | sim | sim |  |
+| public.indicadores_chaves_leitura | idx_indicadores_chaves_criada_por | btree | criada_por | não | sim |  |
+| public.indicadores_chaves_leitura | idx_indicadores_chaves_hash_ativo | btree | chave_hash | não | sim | `ativo` |
+| public.indicadores_chaves_leitura | indicadores_chaves_leitura_chave_hash_key | btree | chave_hash | sim | sim |  |
+| public.indicadores_chaves_leitura | indicadores_chaves_leitura_pkey | btree | id | sim | sim |  |
+| public.indicadores_fonte_config | indicadores_fonte_config_pkey | btree | fonte | sim | sim |  |
 | public.indices_uso_excecoes | indices_uso_excecoes_index_name_key | btree | index_name | sim | sim |  |
 | public.indices_uso_excecoes | indices_uso_excecoes_pkey | btree | id | sim | sim |  |
 | public.integration_secrets | idx_integration_secrets_empresa_id | btree | empresa_id | não | sim |  |
@@ -780,6 +787,16 @@ Uso e tamanho em `stats.md`.
 | public.regimes_simulados | regimes_simulados_pkey | btree | id | sim | sim |  |
 | public.regimes_tributarios | idx_regimes_tributarios_empresa_id | btree | empresa_id | não | sim |  |
 | public.regimes_tributarios | regimes_tributarios_pkey | btree | id | sim | sim |  |
+| public.registro_operacional | registro_operacional_criado_por_idx | btree | criado_por | não | sim |  |
+| public.registro_operacional | registro_operacional_empresa_chave_uidx | btree | empresa_id, chave_unica | sim | sim |  |
+| public.registro_operacional | registro_operacional_empresa_idx | btree | empresa_id, criado_em | não | sim |  |
+| public.registro_operacional | registro_operacional_origem_idx | btree | origem_tabela, origem_id | não | sim |  |
+| public.registro_operacional | registro_operacional_pkey | btree | id | sim | sim |  |
+| public.registro_operacional | registro_operacional_responsavel_idx | btree | responsavel_id | não | sim |  |
+| public.registro_operacional | registro_operacional_tipo_idx | btree | tipo, status, criado_em | não | sim |  |
+| public.registro_operacional_eventos | registro_operacional_eventos_autor_idx | btree | autor_id | não | sim |  |
+| public.registro_operacional_eventos | registro_operacional_eventos_pkey | btree | id | sim | sim |  |
+| public.registro_operacional_eventos | registro_operacional_eventos_registro_idx | btree | registro_id, criado_em | não | sim |  |
 | public.registros_arquivados | idx_registros_arquivados_origem | btree | tabela, registro_id | não | sim |  |
 | public.registros_arquivados | registros_arquivados_pkey | btree | id | sim | sim |  |
 | public.regras_conciliacao | idx_regras_conciliacao_created_by_fk | btree | created_by | não | sim |  |
@@ -796,10 +813,12 @@ Uso e tamanho em `stats.md`.
 | public.regras_roteamento_financeiro | regras_roteamento_financeiro_pkey | btree | id | sim | sim |  |
 | public.regras_tarefa | regras_tarefa_chave_idx | btree | quadro_id, chave_regra | sim | sim | `(chave_regra IS NOT NULL)` |
 | public.regras_tarefa | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.regras_tarefa | regras_tarefa_coluna_idx | btree | coluna_id | não | sim |  |
 | public.regras_tarefa | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` |
 | public.regras_tarefa | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` |
 | public.regras_tarefa | regras_tarefa_pkey | btree | id | sim | sim |  |
 | public.regras_tarefa | regras_tarefa_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.regras_tarefa | regras_tarefa_quadro_idx | btree | quadro_id | não | sim |  |
 | public.regua_cobranca | idx_regua_cobranca_empresa_id | btree | empresa_id | não | sim |  |
 | public.regua_cobranca | regua_cobranca_pkey | btree | id | sim | sim |  |
 | public.regua_cobranca_etapas | idx_regua_cobranca_etapas_regua_id_fk | btree | regua_id | não | sim |  |
@@ -915,6 +934,7 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_idx | btree | quadro_id | não | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_uidx | btree |  | sim | sim |  |
 | public.tarefa_papeis_vagos | tarefa_papeis_vagos_aberta_uidx | btree | papel, escopo | sim | sim | `(fechada_em IS NULL)` |
 | public.tarefa_papeis_vagos | tarefa_papeis_vagos_pkey | btree | tarefa_id | sim | sim |  |
@@ -940,7 +960,9 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_times_dp | tarefa_times_dp_pkey | btree | dp_departamento | sim | sim |  |
 | public.tarefas | tarefas_chave_idempotencia_uidx | btree | chave_idempotencia | sim | sim | `(chave_idempotencia IS NOT NULL)` |
 | public.tarefas | tarefas_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefas | tarefas_coluna_idx | btree | coluna_id | não | sim |  |
 | public.tarefas | tarefas_coluna_retida_id_idx | btree | coluna_retida_id | não | sim |  |
+| public.tarefas | tarefas_coluna_retida_idx | btree | coluna_retida_id | não | sim |  |
 | public.tarefas | tarefas_pkey | btree | id | sim | sim |  |
 | public.tarefas | tarefas_quadro_idx | btree | quadro_id, coluna_id, posicao | não | sim |  |
 | public.tarefas | tarefas_regra_idx | btree | regra_id | não | sim |  |

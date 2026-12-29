@@ -92,6 +92,8 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.anomalias_detectadas | anomalias_detectadas_tarefa_id_fkey | tarefa_id | SET NULL |
+| public.elisao_tarefas_acionaveis | elisao_tarefas_acionaveis_tarefa_id_fkey | tarefa_id | SET NULL |
 | public.tarefa_anexos | tarefa_anexos_tarefa_id_fkey | tarefa_id | NO ACTION |
 | public.tarefa_checklist | tarefa_checklist_tarefa_id_fkey | tarefa_id | NO ACTION |
 | public.tarefa_comentarios | tarefa_comentarios_tarefa_id_fkey | tarefa_id | NO ACTION |
@@ -107,7 +109,9 @@
 |---|---|---|---|---|---|---|
 | tarefas_chave_idempotencia_uidx | btree | chave_idempotencia | sim | sim | `(chave_idempotencia IS NOT NULL)` | `CREATE UNIQUE INDEX tarefas_chave_idempotencia_uidx ON public.tarefas USING btree (chave_idempotencia) WHERE (chave_idempotencia IS NOT NULL)` |
 | tarefas_coluna_id_idx | btree | coluna_id | não | sim |  | `CREATE INDEX tarefas_coluna_id_idx ON public.tarefas USING btree (coluna_id)` |
+| tarefas_coluna_idx | btree | coluna_id | não | sim |  | `CREATE INDEX tarefas_coluna_idx ON public.tarefas USING btree (coluna_id)` |
 | tarefas_coluna_retida_id_idx | btree | coluna_retida_id | não | sim |  | `CREATE INDEX tarefas_coluna_retida_id_idx ON public.tarefas USING btree (coluna_retida_id)` |
+| tarefas_coluna_retida_idx | btree | coluna_retida_id | não | sim |  | `CREATE INDEX tarefas_coluna_retida_idx ON public.tarefas USING btree (coluna_retida_id)` |
 | tarefas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX tarefas_pkey ON public.tarefas USING btree (id)` |
 | tarefas_quadro_idx | btree | quadro_id, coluna_id, posicao | não | sim |  | `CREATE INDEX tarefas_quadro_idx ON public.tarefas USING btree (quadro_id, coluna_id, posicao)` |
 | tarefas_regra_idx | btree | regra_id | não | sim |  | `CREATE INDEX tarefas_regra_idx ON public.tarefas USING btree (regra_id)` |

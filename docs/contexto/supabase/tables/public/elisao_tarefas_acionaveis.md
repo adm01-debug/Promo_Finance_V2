@@ -37,6 +37,7 @@
 | 17 | `bitrix_sync_erro` | `text` | sim |  |  | Dicionário estrutural da coluna bitrix_sync_erro em public.elisao_tarefas_acionaveis. Papel funcional indicado pelo identificador: bitrix_sync_erro; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 18 | `sincronizado_em` | `timestamp with time zone` | sim |  |  | Dicionário estrutural da coluna sincronizado_em em public.elisao_tarefas_acionaveis. Papel funcional indicado pelo identificador: sincronizado_em; o catálogo não especifica significado adicional. Tipo: timestamp with time zone. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Instante temporal com fuso; PostgreSQL não preserva o nome original do fuso. Comentário anterior no catálogo: nenhum |
 | 19 | `checklist` | `jsonb` | não | `'[]'::jsonb` |  | Itens de execucao da tarefa: [{ "texto": "...", "done": false }] |
+| 20 | `tarefa_id` | `uuid` | sim |  |  | Tarefa de recuperacao fiscal no modulo de tarefas (substitui bitrix_task_id). |
 
 
 ## Constraints
@@ -47,6 +48,7 @@
 | elisao_tarefas_acionaveis_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | elisao_tarefas_acionaveis_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | elisao_tarefas_acionaveis_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'em_andamento'::text, 'concluida'::text, 'cancelada'::text]))` |  |  | sim |
+| elisao_tarefas_acionaveis_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
 ## Índices
@@ -54,6 +56,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | elisao_tarefas_acionaveis_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX elisao_tarefas_acionaveis_pkey ON public.elisao_tarefas_acionaveis USING btree (id)` |
+| elisao_tarefas_acionaveis_tarefa_id_idx | btree | tarefa_id | não | sim |  | `CREATE INDEX elisao_tarefas_acionaveis_tarefa_id_idx ON public.elisao_tarefas_acionaveis USING btree (tarefa_id)` |
 | idx_elisao_tarefas_acionaveis_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_elisao_tarefas_acionaveis_empresa_id ON public.elisao_tarefas_acionaveis USING btree (empresa_id)` |
 
 

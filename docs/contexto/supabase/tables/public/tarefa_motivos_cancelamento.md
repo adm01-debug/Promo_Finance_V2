@@ -39,6 +39,7 @@
 |---|---|---|---|---|---|---|
 | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX tarefa_motivos_cancelamento_pkey ON public.tarefa_motivos_cancelamento USING btree (id)` |
 | tarefa_motivos_cancelamento_quadro_id_idx | btree | quadro_id | não | sim |  | `CREATE INDEX tarefa_motivos_cancelamento_quadro_id_idx ON public.tarefa_motivos_cancelamento USING btree (quadro_id)` |
+| tarefa_motivos_cancelamento_quadro_idx | btree | quadro_id | não | sim |  | `CREATE INDEX tarefa_motivos_cancelamento_quadro_idx ON public.tarefa_motivos_cancelamento USING btree (quadro_id)` |
 | tarefa_motivos_cancelamento_uidx | btree |  | sim | sim |  | `CREATE UNIQUE INDEX tarefa_motivos_cancelamento_uidx ON public.tarefa_motivos_cancelamento USING btree (COALESCE(quadro_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(btrim(motivo)))` |
 
 

@@ -46,6 +46,7 @@
 | 26 | `resolvida_por` | `uuid` | sim |  |  | Dicionário estrutural da coluna resolvida_por em public.anomalias_detectadas. Papel funcional indicado pelo identificador: resolvida_por; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 27 | `observacoes` | `text` | sim |  |  | Dicionário estrutural da coluna observacoes em public.anomalias_detectadas. Papel funcional indicado pelo identificador: observacoes; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 28 | `bitrix_task_id` | `text` | sim |  |  | Dicionário estrutural da coluna bitrix_task_id em public.anomalias_detectadas. Papel funcional indicado pelo identificador: bitrix_task_id; o catálogo não especifica significado adicional. Tipo: text. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
+| 29 | `tarefa_id` | `uuid` | sim |  |  | Tarefa de revisao no modulo de tarefas (substitui bitrix_task_id). |
 
 
 ## Constraints
@@ -53,6 +54,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | anomalias_detectadas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| anomalias_detectadas_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | anomalias_detectadas_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
@@ -68,6 +70,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | anomalias_detectadas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX anomalias_detectadas_pkey ON public.anomalias_detectadas USING btree (id)` |
+| anomalias_detectadas_tarefa_id_idx | btree | tarefa_id | não | sim |  | `CREATE INDEX anomalias_detectadas_tarefa_id_idx ON public.anomalias_detectadas USING btree (tarefa_id)` |
 | idx_anomalias_detectadas_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_anomalias_detectadas_empresa_id ON public.anomalias_detectadas USING btree (empresa_id)` |
 | idx_anomalias_detectadas_user_id_fk | btree | user_id | não | sim |  | `CREATE INDEX idx_anomalias_detectadas_user_id_fk ON public.anomalias_detectadas USING btree (user_id)` |
 

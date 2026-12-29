@@ -6952,6 +6952,19 @@
         "type": "text"
       },
       {
+        "comment": "Tarefa de revisao no modulo de tarefas (substitui bitrix_task_id).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_id",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "anomalias_detectadas",
+        "type": "uuid"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.api_keys. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -22149,6 +22162,19 @@
         "type": "jsonb"
       },
       {
+        "comment": "Tarefa de recuperacao fiscal no modulo de tarefas (substitui bitrix_task_id).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_id",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis",
+        "type": "uuid"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.email_verifications. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -32533,6 +32559,175 @@
         "position": 14,
         "schema": "public",
         "table": "index_usage_snapshots",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "consumidor",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_hash",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_prefixo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_por",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_uso_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revogada_em",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fonte",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "indicadores_fonte_config",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_de_estreia",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "indicadores_fonte_config",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "''::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "indicadores_fonte_config",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "indicadores_fonte_config",
         "type": "timestamp with time zone"
       },
       {
@@ -45533,6 +45728,318 @@
         "position": 8,
         "schema": "public",
         "table": "regimes_tributarios",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resumo",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'aberto'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'media'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prioridade",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_tabela",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_id",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "responsavel_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_por",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "uuid"
+      },
+      {
+        "comment": "Idempotência: o mesmo fato publicado duas vezes devolve o mesmo registro (mesma ideia de chave_unica do barramento de eventos).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_unica",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "concluido_em",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "nextval('registro_operacional_eventos_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mensagem",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "autor_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
         "type": "timestamp with time zone"
       },
       {
@@ -64762,6 +65269,25 @@
       },
       {
         "columns": [
+          "tarefa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON DELETE SET NULL",
+        "name": "anomalias_detectadas_tarefa_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tarefas",
+        "schema": "public",
+        "table": "anomalias_detectadas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "deferrable": false,
@@ -69898,6 +70424,25 @@
       },
       {
         "columns": [
+          "tarefa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON DELETE SET NULL",
+        "name": "elisao_tarefas_acionaveis_tarefa_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tarefas",
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -73822,6 +74367,76 @@
         "schema": "public",
         "table": "index_usage_snapshots",
         "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "chave_hash"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (chave_hash)",
+        "name": "indicadores_chaves_leitura_chave_hash_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "criada_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (criada_por) REFERENCES auth.users(id)",
+        "name": "indicadores_chaves_leitura_criada_por_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "indicadores_chaves_leitura_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fonte"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (fonte)",
+        "name": "indicadores_fonte_config_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_fonte_config",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -78632,6 +79247,169 @@
         "schema": "public",
         "table": "regimes_tributarios",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "criado_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (criado_por) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "registro_operacional_criado_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE",
+        "name": "registro_operacional_empresa_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "registro_operacional_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prioridade"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prioridade = ANY (ARRAY['baixa'::text, 'media'::text, 'alta'::text, 'urgente'::text]))",
+        "name": "registro_operacional_prioridade_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "responsavel_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (responsavel_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "registro_operacional_responsavel_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['aberto'::text, 'em_andamento'::text, 'concluido'::text, 'cancelado'::text]))",
+        "name": "registro_operacional_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "registro_operacional",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "autor_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (autor_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "registro_operacional_eventos_autor_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "registro_operacional_eventos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "registro_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (registro_id) REFERENCES registro_operacional(id) ON DELETE CASCADE",
+        "name": "registro_operacional_eventos_registro_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "registro_operacional",
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -85337,10 +86115,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=\"\""
+          "search_path=public, private, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f7016fb110dc38e4",
+        "definition_sha": "9f063464102f12c3",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86050,9 +86828,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.aplica_chave_pix_singu"
@@ -89692,6 +90474,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.aplica_chave_pix_singu"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E266: aceita o que o CHECK de public.fornecedor_chaves_pix.titular_documento aceita. Usado para pular chave do Singu sem titular sem derrubar a sincronizacao.",
+        "config": null,
+        "definition": null,
+        "definition_sha": "fda54dc9bbddea49",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "titular_documento_valido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_conta_pagar_id uuid",
@@ -93862,7 +94679,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 134,
+          "code_total_files": 135,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -94959,13 +95776,18 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 14
+            },
+            {
+              "file": "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "private.finance_fato_publicar",
             "public.eventos_republicar_sem_destino",
+            "public.registro_operacional_publicar",
             "public.tarefas_publicar_ponte",
             "public.tarefas_robo_acao",
             "public.tarefas_varrer_atrasos"
@@ -98462,7 +99284,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 75,
+          "code_total_files": 76,
           "cron": [],
           "db": [
             "public.alterar_modo_fiscal_pedido",
@@ -98667,7 +99489,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 241,
+          "code_total_files": 242,
           "cron": [],
           "db": [
             "private.categoria_dispensada_so_admin",
@@ -98835,6 +99657,41 @@
         "returns": "void",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_chave_hash text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/indicadores-360/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Porta indicadores-360 do Finance. Somente leitura, autenticada por SHA-256 da chave de leitura.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "54ef2133cc4d91dd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_finance",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -102311,6 +103168,115 @@
         "name": "registrar_recebimento_titulo",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.registro_operacional.registro_operacional_carimba"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "761e59b82ab31d9a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registro_operacional_carimba",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.registro_operacional_eventos.registro_operacional_evento_carimba"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "83e4a3186f6a3c74",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registro_operacional_evento_carimba",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_origem text, p_ids jsonb, p_dados jsonb, p_chave_unica text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/registro-operacional/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Publica o fato do registro_operacional no barramento (eventos_publicar) sem quebrar quando o barramento não existe no ambiente.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "56efd366627d5a6e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registro_operacional_publicar",
+        "owner": "postgres",
+        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -109183,6 +110149,18 @@
           "sequence": "parametros_pagamento_id_seq"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "USAGE",
+          "schema": "public",
+          "sequence": "registro_operacional_eventos_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "registro_operacional_eventos_id_seq"
+        },
+        {
           "grantee": "anon",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
@@ -111292,6 +112270,30 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "indicadores_chaves_leitura"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "indicadores_chaves_leitura"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "indicadores_fonte_config"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "indicadores_fonte_config"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "indices_uso_excecoes"
@@ -112141,6 +113143,30 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "regimes_tributarios"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "registro_operacional"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "registro_operacional"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT",
+          "schema": "public",
+          "table": "registro_operacional_eventos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "registro_operacional_eventos"
         },
         {
           "grantee": "authenticated",
@@ -114781,6 +115807,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "anomalias_detectadas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "anomalias_detectadas"
+      },
+      {
+        "columns": [
+          "tarefa_id"
+        ],
+        "definition": "CREATE INDEX anomalias_detectadas_tarefa_id_idx ON public.anomalias_detectadas USING btree (tarefa_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "anomalias_detectadas_tarefa_id_idx",
         "predicate": null,
         "schema": "public",
         "table": "anomalias_detectadas"
@@ -118807,6 +119847,20 @@
       },
       {
         "columns": [
+          "tarefa_id"
+        ],
+        "definition": "CREATE INDEX elisao_tarefas_acionaveis_tarefa_id_idx ON public.elisao_tarefas_acionaveis USING btree (tarefa_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "elisao_tarefas_acionaveis_tarefa_id_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "elisao_tarefas_acionaveis"
+      },
+      {
+        "columns": [
           "empresa_id"
         ],
         "definition": "CREATE INDEX idx_elisao_tarefas_acionaveis_empresa_id ON public.elisao_tarefas_acionaveis USING btree (empresa_id)",
@@ -121207,6 +122261,76 @@
         "predicate": null,
         "schema": "public",
         "table": "index_usage_snapshots"
+      },
+      {
+        "columns": [
+          "criada_por"
+        ],
+        "definition": "CREATE INDEX idx_indicadores_chaves_criada_por ON public.indicadores_chaves_leitura USING btree (criada_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_indicadores_chaves_criada_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura"
+      },
+      {
+        "columns": [
+          "chave_hash"
+        ],
+        "definition": "CREATE INDEX idx_indicadores_chaves_hash_ativo ON public.indicadores_chaves_leitura USING btree (chave_hash) WHERE ativo",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_indicadores_chaves_hash_ativo",
+        "predicate": "ativo",
+        "schema": "public",
+        "table": "indicadores_chaves_leitura"
+      },
+      {
+        "columns": [
+          "chave_hash"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_chaves_leitura_chave_hash_key ON public.indicadores_chaves_leitura USING btree (chave_hash)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_chaves_leitura_chave_hash_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_chaves_leitura_pkey ON public.indicadores_chaves_leitura USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_chaves_leitura_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_chaves_leitura"
+      },
+      {
+        "columns": [
+          "fonte"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_fonte_config_pkey ON public.indicadores_fonte_config USING btree (fonte)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_fonte_config_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_fonte_config"
       },
       {
         "columns": [
@@ -124647,6 +125771,152 @@
       },
       {
         "columns": [
+          "criado_por"
+        ],
+        "definition": "CREATE INDEX registro_operacional_criado_por_idx ON public.registro_operacional USING btree (criado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_criado_por_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "chave_unica"
+        ],
+        "definition": "CREATE UNIQUE INDEX registro_operacional_empresa_chave_uidx ON public.registro_operacional USING btree (empresa_id, chave_unica)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_empresa_chave_uidx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX registro_operacional_empresa_idx ON public.registro_operacional USING btree (empresa_id, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_empresa_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "origem_tabela",
+          "origem_id"
+        ],
+        "definition": "CREATE INDEX registro_operacional_origem_idx ON public.registro_operacional USING btree (origem_tabela, origem_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_origem_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX registro_operacional_pkey ON public.registro_operacional USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "responsavel_id"
+        ],
+        "definition": "CREATE INDEX registro_operacional_responsavel_idx ON public.registro_operacional USING btree (responsavel_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_responsavel_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "tipo",
+          "status",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX registro_operacional_tipo_idx ON public.registro_operacional USING btree (tipo, status, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_tipo_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional"
+      },
+      {
+        "columns": [
+          "autor_id"
+        ],
+        "definition": "CREATE INDEX registro_operacional_eventos_autor_idx ON public.registro_operacional_eventos USING btree (autor_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_eventos_autor_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional_eventos"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX registro_operacional_eventos_pkey ON public.registro_operacional_eventos USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_eventos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional_eventos"
+      },
+      {
+        "columns": [
+          "registro_id",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX registro_operacional_eventos_registro_idx ON public.registro_operacional_eventos USING btree (registro_id, criado_em)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registro_operacional_eventos_registro_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "registro_operacional_eventos"
+      },
+      {
+        "columns": [
           "tabela",
           "registro_id"
         ],
@@ -124874,6 +126144,20 @@
       },
       {
         "columns": [
+          "coluna_id"
+        ],
+        "definition": "CREATE INDEX regras_tarefa_coluna_idx ON public.regras_tarefa USING btree (coluna_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "regras_tarefa_coluna_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "regras_tarefa"
+      },
+      {
+        "columns": [
           "evento_conclusao"
         ],
         "definition": "CREATE INDEX regras_tarefa_conclusao_idx ON public.regras_tarefa USING btree (evento_conclusao) WHERE ativa",
@@ -124924,6 +126208,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "regras_tarefa_quadro_id_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "regras_tarefa"
+      },
+      {
+        "columns": [
+          "quadro_id"
+        ],
+        "definition": "CREATE INDEX regras_tarefa_quadro_idx ON public.regras_tarefa USING btree (quadro_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "regras_tarefa_quadro_idx",
         "predicate": null,
         "schema": "public",
         "table": "regras_tarefa"
@@ -126562,6 +127860,20 @@
         "table": "tarefa_motivos_cancelamento"
       },
       {
+        "columns": [
+          "quadro_id"
+        ],
+        "definition": "CREATE INDEX tarefa_motivos_cancelamento_quadro_idx ON public.tarefa_motivos_cancelamento USING btree (quadro_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_motivos_cancelamento_quadro_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_motivos_cancelamento"
+      },
+      {
         "columns": [],
         "definition": "CREATE UNIQUE INDEX tarefa_motivos_cancelamento_uidx ON public.tarefa_motivos_cancelamento USING btree (COALESCE(quadro_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(btrim(motivo)))",
         "is_primary": false,
@@ -126919,6 +128231,20 @@
       },
       {
         "columns": [
+          "coluna_id"
+        ],
+        "definition": "CREATE INDEX tarefas_coluna_idx ON public.tarefas USING btree (coluna_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefas_coluna_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefas"
+      },
+      {
+        "columns": [
           "coluna_retida_id"
         ],
         "definition": "CREATE INDEX tarefas_coluna_retida_id_idx ON public.tarefas USING btree (coluna_retida_id)",
@@ -126927,6 +128253,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "tarefas_coluna_retida_id_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefas"
+      },
+      {
+        "columns": [
+          "coluna_retida_id"
+        ],
+        "definition": "CREATE INDEX tarefas_coluna_retida_idx ON public.tarefas USING btree (coluna_retida_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefas_coluna_retida_idx",
         "predicate": null,
         "schema": "public",
         "table": "tarefas"
@@ -136679,6 +138019,54 @@
         "statements": 8,
         "statements_sha": "3f162121c641a03f",
         "version": "20261229190420"
+      },
+      {
+        "name": "bitrix24_substituicao_nativa",
+        "statements": 40,
+        "statements_sha": "a1d70674bb1a6de3",
+        "version": "20261229203000"
+      },
+      {
+        "name": "rb024_vinculo_tarefa_id",
+        "statements": 11,
+        "statements_sha": "374b49df93c33283",
+        "version": "20261229203100"
+      },
+      {
+        "name": "gate35_retencao_tarefa_eventos",
+        "statements": 1,
+        "statements_sha": "b1e085c04c7cba97",
+        "version": "20261229203200"
+      },
+      {
+        "name": "promo_tarefas_indices_fk",
+        "statements": 5,
+        "statements_sha": "f2871f6f164f97f3",
+        "version": "20261229203300"
+      },
+      {
+        "name": "g35_isencao_acesso_auditoria",
+        "statements": 1,
+        "statements_sha": "dbdee70dbb41ff40",
+        "version": "20261229203500"
+      },
+      {
+        "name": "vw_navegacao_7d",
+        "statements": 6,
+        "statements_sha": "05e6100d189df4df",
+        "version": "20261229203600"
+      },
+      {
+        "name": "porta_indicadores_360_finance",
+        "statements": 23,
+        "statements_sha": "2128f76b1023e8d9",
+        "version": "20261229203900"
+      },
+      {
+        "name": "e266_chave_sem_titular_nao_derruba_sincronizacao",
+        "statements": 5,
+        "statements_sha": "f1e0bc4d2ebd15f1",
+        "version": "20261229230000"
       }
     ],
     "policies": [
@@ -141688,6 +143076,30 @@
       },
       {
         "cmd": "SELECT",
+        "name": "indicadores_chaves_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "indicadores_chaves_leitura",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "indicadores_fonte_config_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "indicadores_fonte_config",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "Somente admins gerenciam exceções de índice",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -143988,6 +145400,102 @@
         ],
         "schema": "public",
         "table": "regimes_tributarios",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "registro_operacional_membro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional",
+        "using": "empresa_acessivel(empresa_id)",
+        "with_check": "empresa_acessivel(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "registro_operacional_eventos_membro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "using": "(EXISTS ( SELECT 1\n   FROM registro_operacional r\n  WHERE ((r.id = registro_operacional_eventos.registro_id) AND empresa_acessivel(r.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM registro_operacional r\n  WHERE ((r.id = registro_operacional_eventos.registro_id) AND empresa_acessivel(r.empresa_id))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "so_leitura_nao_apaga",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "so_leitura_nao_insere",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional_eventos",
+        "using": null,
+        "with_check": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "so_leitura_nao_muda",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "registro_operacional_eventos",
         "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
         "with_check": null
       },
@@ -147417,6 +148925,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "registro_operacional_eventos_id_seq",
+        "owned_by": "public.registro_operacional_eventos.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "registros_arquivados_id_seq",
         "owned_by": "public.registros_arquivados.id",
         "schema": "public",
@@ -150135,6 +151652,36 @@
         "schema": "public"
       },
       {
+        "comment": "Chaves de leitura da porta indicadores-360, uma por consumidor (Promo 360). Guarda so o SHA-256 da credencial.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "indicadores_chaves_leitura",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Parametros da porta indicadores-360 por fonte. data_de_estreia e o unico dado que o dono informa a mao.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "indicadores_fonte_config",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dicionário estrutural de public.indices_uso_excecoes (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: UNIQUE (index_name); PRIMARY KEY (id). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
         "from_extension": false,
         "is_partition": false,
@@ -151205,6 +152752,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "regimes_tributarios",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Substituto nativo do \"Deal/Tarefa no Bitrix24\": cada linha é um fato da operação do Finance (análise tributária, SPED, anomalia, boleto, elisão).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "registro_operacional",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Timeline do registro_operacional: substitui o comentário/histórico que morava no Deal do Bitrix24.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "registro_operacional_eventos",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -154770,6 +156347,28 @@
         "status": "enabled",
         "table": "regimes_tributarios",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_operacional_carimba BEFORE INSERT OR UPDATE ON registro_operacional FOR EACH ROW EXECUTE FUNCTION registro_operacional_carimba()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.registro_operacional_carimba",
+        "level": "ROW",
+        "name": "registro_operacional_carimba",
+        "schema": "public",
+        "status": "enabled",
+        "table": "registro_operacional",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_operacional_evento_carimba BEFORE INSERT ON registro_operacional_eventos FOR EACH ROW EXECUTE FUNCTION registro_operacional_evento_carimba()",
+        "events": "INSERT",
+        "function": "public.registro_operacional_evento_carimba",
+        "level": "ROW",
+        "name": "registro_operacional_evento_carimba",
+        "schema": "public",
+        "status": "enabled",
+        "table": "registro_operacional_eventos",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_regras_contab_updated_at BEFORE UPDATE ON regras_contabilizacao_automatica FOR EACH ROW EXECUTE FUNCTION handle_updated_at()",

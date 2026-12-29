@@ -9,6 +9,7 @@
 | public.exigencia_fornecedor_registro_id_seq | bigint | 1 | 1 | não | public.exigencia_fornecedor_registro.id |
 | public.pagamentos_sem_cadastro_id_seq | bigint | 1 | 1 | não | public.pagamentos_sem_cadastro.id |
 | public.parametros_pagamento_id_seq | bigint | 1 | 1 | não | public.parametros_pagamento.id |
+| public.registro_operacional_eventos_id_seq | bigint | 1 | 1 | não | public.registro_operacional_eventos.id |
 | public.registros_arquivados_id_seq | bigint | 1 | 1 | não | public.registros_arquivados.id |
 | public.rpc_observability_metrics_id_seq | bigint | 1 | 1 | não |  |
 | public.tarefa_eventos_seq_seq | bigint | 1 | 1 | não | public.tarefa_eventos.seq |
