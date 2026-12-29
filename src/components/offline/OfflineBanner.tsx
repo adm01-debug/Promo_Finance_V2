@@ -58,9 +58,13 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
     return null;
   }
 
+  // Depois do early return, o banner offline so aparece quando a conexao caiu
+  // de verdade: a condicao fica nomeada para o leitor e para o CodeQL.
+  const isOfflineBannerVisible = !showReconnected || !isOnline;
+
   return (
     <AnimatePresence>
-      {!isOnline && (
+      {isOfflineBannerVisible && (
         <motion.div
           initial={{ opacity: 0, y: position === 'top' ? -50 : 50 }}
           animate={{ opacity: 1, y: 0 }}
