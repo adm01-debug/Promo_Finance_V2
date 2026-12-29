@@ -26,7 +26,6 @@ BEGIN
   FOREACH v_nome IN ARRAY ARRAY[
     'registro_operacional_eventos',
     'registro_operacional',
-    'indicadores_fonte_config',
     'indicadores_chaves_leitura'
   ] LOOP
     IF to_regclass('public.' || v_nome) IS NOT NULL THEN
@@ -38,6 +37,18 @@ BEGIN
       END IF;
     END IF;
   END LOOP;
+
+  -- indicadores_fonte_config nasce com a linha de estreia ('finance'), semeada
+  -- pela propria 20261229203900. Por isso a trava permite exatamente essa
+  -- linha e nada alem dela: qualquer outra fonte e dado de alguem.
+  IF to_regclass('public.indicadores_fonte_config') IS NOT NULL THEN
+    EXECUTE 'SELECT count(*) FROM public.indicadores_fonte_config WHERE fonte <> ''finance''' INTO v_linhas;
+    IF v_linhas > 0 THEN
+      RAISE EXCEPTION
+        'Volta abortada: public.indicadores_fonte_config tem % linha(s) alem da semeada pela migration.', v_linhas
+        USING ERRCODE = '23514';
+    END IF;
+  END IF;
 
   -- Funcoes e gatilhos primeiro (dependentes das tabelas).
   EXECUTE 'DROP TRIGGER IF EXISTS registro_operacional_carimba ON public.registro_operacional';
