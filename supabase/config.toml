@@ -488,3 +488,9 @@ verify_jwt = true
 
 [functions.mfa-sessoes]
 verify_jwt = true
+
+# verify_jwt=false: porta somente-leitura do contrato indicadores-360 (Promo 360).
+# Nao usa JWT de usuario: o handler exige a chave propria do consumidor no
+# cabecalho X-Indicadores-Chave e recusa com 401 quando ela falta ou nao vale.
+[functions.indicadores-360]
+verify_jwt = false
