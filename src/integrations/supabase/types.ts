@@ -11277,6 +11277,7 @@ export type Database = {
           conta_bancaria_id: string | null
           conta_pagar_desfeita_id: string | null
           conta_pagar_id: string | null
+          conta_receber_desfeita_id: string | null
           conta_receber_id: string | null
           contabilizar_movimentacao_registro: string | null
           created_at: string | null
@@ -11291,6 +11292,7 @@ export type Database = {
           origem: string | null
           ref_origem: string | null
           tipo: string
+          transacao_bancaria_id: string | null
           transferencia_id: string | null
           valor: number
         }
@@ -11301,6 +11303,7 @@ export type Database = {
           conta_bancaria_id?: string | null
           conta_pagar_desfeita_id?: string | null
           conta_pagar_id?: string | null
+          conta_receber_desfeita_id?: string | null
           conta_receber_id?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -11314,6 +11317,7 @@ export type Database = {
           origem?: string | null
           ref_origem?: string | null
           tipo: string
+          transacao_bancaria_id?: string | null
           transferencia_id?: string | null
           valor?: number
         }
@@ -11323,6 +11327,7 @@ export type Database = {
           conta_bancaria_id?: string | null
           conta_pagar_desfeita_id?: string | null
           conta_pagar_id?: string | null
+          conta_receber_desfeita_id?: string | null
           conta_receber_id?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -11336,6 +11341,7 @@ export type Database = {
           origem?: string | null
           ref_origem?: string | null
           tipo?: string
+          transacao_bancaria_id?: string | null
           transferencia_id?: string | null
           valor?: number
         }
