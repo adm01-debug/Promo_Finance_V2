@@ -42,7 +42,6 @@ on:
           - detectar-anomalias-financeiras
           - digest-silenciamentos-erro
           - enviar-alerta-email
-          - enviar-bitrix24-tributario
           - enviar-convite-organizacao
           - enviar-digest-conformidade
           - enviar-relatorios-tributarios-agendados
@@ -75,7 +74,6 @@ on:
           - guardar-xml-nfe-autorizada
           - health
           - insights-relatorio
-          - log-sped-bitrix24
           - mcp-query
           - mfa-sessoes
           - monitor-health
