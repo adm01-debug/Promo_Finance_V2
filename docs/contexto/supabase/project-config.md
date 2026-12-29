@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -24,14 +24,6 @@
       "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",
       "is_default": false,
       "name": "claude/fix-entrada-contada-no-servidor-261227-0951",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "claude/fix-estorno-transferencia-261227-1846",
-      "id": "5eb06d88-3543-4e95-a1fc-2ef02e32815b",
-      "is_default": false,
-      "name": "claude/fix-estorno-transferencia-261227-1846",
       "persistent": false,
       "status": "MIGRATIONS_FAILED"
     },

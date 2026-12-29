@@ -289,14 +289,6 @@
         "status": "MIGRATIONS_FAILED"
       },
       {
-        "git_branch": "claude/fix-estorno-transferencia-261227-1846",
-        "id": "5eb06d88-3543-4e95-a1fc-2ef02e32815b",
-        "is_default": false,
-        "name": "claude/fix-estorno-transferencia-261227-1846",
-        "persistent": false,
-        "status": "MIGRATIONS_FAILED"
-      },
-      {
         "git_branch": "main",
         "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",
         "is_default": true,
