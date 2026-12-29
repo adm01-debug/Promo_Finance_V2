@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 366,
+ "total": 367,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2351,7 +2351,7 @@
     "src/components/analytics/BenchmarkingSetorial.tsx",
     "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx",
     "src/components/aprovacoes/PasswordResetApprovals.tsx",
-    "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
+    "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
     "src/components/asaas/AsaasAuditoriaPanel.tsx",
     "src/components/asaas/WebhooksLogPanel.tsx",
     "src/components/auth/EmpresaSelectionGate.tsx",
@@ -2876,6 +2876,39 @@
    "usado_por": 0,
    "usado_por_arquivos": [],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useCancelarTransferencia.ts",
+   "hooks_exportados": [
+    "useDecidirCancelamento",
+    "usePedidosCancelamento",
+    "usePedirCancelamento"
+   ],
+   "linhas": 87,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles",
+    "transferencias_canceladas"
+   ],
+   "rpcs": [
+    "decidir_cancelar_transferencia",
+    "pedir_cancelar_transferencia"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAcao",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
+    "src/components/tesouraria/FluxoInterEmpresas.tsx",
+    "src/components/tesouraria/PedirCancelamentoTransferencia.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useCashbackSimulador.ts",
@@ -4950,14 +4983,13 @@
   {
    "arquivo": "src/hooks/useFinancialOperations.ts",
    "hooks_exportados": [
-    "useCancelTransferencia",
     "useCreateTransferencia",
     "useFormasPagamento",
     "useMovimentacoes",
     "usePlanoContas",
     "useTransferencias"
    ],
-   "linhas": 221,
+   "linhas": 191,
    "dominio": "hooks",
    "tabelas": [
     "formas_pagamento",
@@ -4978,7 +5010,7 @@
     "src/components/contas-bancarias/TransferenciaDialog.tsx",
     "src/pages/Movimentacoes.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useFluxoCaixa.ts",

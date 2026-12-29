@@ -1246,12 +1246,23 @@
    "src/lib/seguranca/tokens-conta-api.ts",
    "src/lib/seguranca/tokens-conta.ts"
   ],
-  "src/components/aprovacoes/PedidosDesfazerPagamento.tsx": [
+  "src/components/aprovacoes/PedidoDeOutraPessoa.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
-   "src/hooks/useAuth.tsx",
+   "src/hooks/useAuth.tsx"
+  ],
+  "src/components/aprovacoes/PedidosCancelarTransferencia.tsx": [
+   "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useCancelarTransferencia.ts",
+   "src/lib/formatters.ts"
+  ],
+  "src/components/aprovacoes/PedidosDesfazerPagamento.tsx": [
+   "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
    "src/hooks/useDesfazerPagamento.ts",
    "src/lib/formatters.ts"
   ],
@@ -7025,10 +7036,12 @@
    "src/lib/utils.ts"
   ],
   "src/components/tesouraria/FluxoInterEmpresas.tsx": [
+   "src/components/tesouraria/PedirCancelamentoTransferencia.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/query-boundary.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useCancelarTransferencia.ts",
    "src/hooks/useFinancialData.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/formatters.ts",
@@ -7043,6 +7056,12 @@
    "src/hooks/useFinancialData.ts",
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/tesouraria/PedirCancelamentoTransferencia.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useCancelarTransferencia.ts"
   ],
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": [
    "src/components/ui/card.tsx",
@@ -8479,6 +8498,9 @@
   "src/hooks/useCancelamentoNFe.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/sefaz-event-logger.ts"
+  ],
+  "src/hooks/useCancelarTransferencia.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useCashbackSimulador.ts": [
    "src/types/reforma-tributaria.ts"
@@ -10704,6 +10726,7 @@
    "src/components/aprovacoes/HistoricoAprovacoes.tsx",
    "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx",
    "src/components/aprovacoes/PasswordResetApprovals.tsx",
+   "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
    "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
    "src/components/ui/query-boundary.tsx",
    "src/hooks/useAprovacoes.ts",

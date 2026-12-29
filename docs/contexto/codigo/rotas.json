@@ -2453,6 +2453,7 @@
     "useConfiguracaoAprovacaoEditavel",
     "useContext",
     "useCriarFluxoNivel",
+    "useDecidirCancelamento",
     "useDecidirDesfazer",
     "useDefinirEmpresaPadrao",
     "useDevolveFoco",
@@ -2468,7 +2469,9 @@
     "useMuda",
     "useMutation",
     "usePagamentosDaConta",
+    "usePedidosCancelamento",
     "usePedidosDesfazer",
+    "usePedirCancelamento",
     "usePedirDesfazer",
     "useProfilesByIds",
     "useQuemPediu",
@@ -2500,6 +2503,7 @@
     "useConfiguracaoAprovacao",
     "useConfiguracaoAprovacaoEditavel",
     "useCriarFluxoNivel",
+    "useDecidirCancelamento",
     "useDecidirDesfazer",
     "useDefinirEmpresaPadrao",
     "useDevolveFoco",
@@ -2510,7 +2514,9 @@
     "useLiberadosPelaDupla",
     "useMarcarAusencia",
     "usePagamentosDaConta",
+    "usePedidosCancelamento",
     "usePedidosDesfazer",
+    "usePedirCancelamento",
     "usePedirDesfazer",
     "useProfilesByIds",
     "useQuemPediu",
@@ -2537,16 +2543,19 @@
     "password_reset_requests",
     "profiles",
     "solicitacoes_aprovacao",
+    "transferencias_canceladas",
     "user_empresas"
    ],
    "rpcs": [
     "aprovar_solicitacao_pagamento",
     "cancelar_liberacao_dupla",
+    "decidir_cancelar_transferencia",
     "decidir_desfazer_pagamento",
     "encerrar_ausencia_alcada",
     "liberados_pela_dupla",
     "marcar_ausencia_alcada",
     "pagamentos_da_conta",
+    "pedir_cancelar_transferencia",
     "pedir_desfazer_pagamento",
     "pessoas_da_alcada",
     "quem_pediu_aprovacao",
@@ -2561,7 +2570,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 74
   },
   {
    "protegida": true,
@@ -5364,7 +5373,6 @@
     "useBankAccountTotals",
     "useBankAccounts",
     "useCallback",
-    "useCancelTransferencia",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -5414,7 +5422,6 @@
     "useBankAccountRealtime",
     "useBankAccountTotals",
     "useBankAccounts",
-    "useCancelTransferencia",
     "useCentrosCusto",
     "useClientes",
     "useClientesPaginated",
@@ -7969,7 +7976,6 @@
    "redireciona": null,
    "hooks": [
     "useCallback",
-    "useCancelTransferencia",
     "useCreateTransferencia",
     "useEffect",
     "useFormasPagamento",
@@ -7992,7 +7998,6 @@
     "useVirtualListScrollRestoration"
    ],
    "hooks_locais": [
-    "useCancelTransferencia",
     "useCreateTransferencia",
     "useFormasPagamento",
     "useHighlightFromUrl",
@@ -9510,6 +9515,7 @@
    "definida_em": "src/routes/financeiroRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAcao",
     "useAuth",
     "useCallback",
     "useCentrosCusto",
@@ -9523,6 +9529,7 @@
     "useContext",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDecidirCancelamento",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEffect",
@@ -9536,6 +9543,8 @@
     "useMemo",
     "useMotionValue",
     "useMutation",
+    "usePedidosCancelamento",
+    "usePedirCancelamento",
     "useQuery",
     "useQueryClient",
     "useSoundFeedback",
@@ -9558,12 +9567,15 @@
     "useContasReceberPaginated",
     "useCreateContaPagar",
     "useDashboardKPIs",
+    "useDecidirCancelamento",
     "useDefinirEmpresaPadrao",
     "useDeleteContaPagar",
     "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "usePedidosCancelamento",
+    "usePedirCancelamento",
     "useSoundFeedback",
     "useTemVinculoAtivo",
     "useUpdateContaPagar",
@@ -9580,13 +9592,17 @@
     "fornecedores",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "profiles",
     "regras_roteamento_financeiro",
     "transferencias",
+    "transferencias_canceladas",
     "user_empresas",
     "vw_contas_pagar_painel",
     "vw_contas_receber_painel"
    ],
    "rpcs": [
+    "decidir_cancelar_transferencia",
+    "pedir_cancelar_transferencia",
     "registrar_auditoria_config"
    ],
    "edges": [
@@ -9598,7 +9614,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 59
   },
   {
    "protegida": false,

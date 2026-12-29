@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1127,
+ "total": 1129,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 999
+  "unit": 1000
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 755
+   "arquivos": 756
   },
   {
    "padrao": "outro",
@@ -2924,6 +2924,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
+    "src/components/tesouraria/FluxoInterEmpresas.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx",
    "tipo": "unit",
    "linhas": 71,
@@ -3335,14 +3345,13 @@
   {
    "arquivo": "src/hooks/__tests__/colunasReligadas.test.tsx",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 136,
    "testa": [
     "src/hooks/useAlertasTributarios.ts",
     "src/hooks/useCreditosTributarios.ts",
-    "src/hooks/useFinancialOperations.ts",
     "src/lib/formatters.ts"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/escopoEmpresa.e052.test.tsx",
@@ -10174,6 +10183,7 @@
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
   "supabase/tests/sql/avisos_que_chegam.test.sql",
   "supabase/tests/sql/cadastro_do_singu.test.sql",
+  "supabase/tests/sql/cancelar_transferencia.test.sql",
   "supabase/tests/sql/catalogos_tributarios.test.sql",
   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
   "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -10297,6 +10307,7 @@
   "src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx": 1,
   "src/components/aprovacoes/HistoricoAprovacoes.tsx": 1,
   "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx": 1,
+  "src/components/aprovacoes/PedidosCancelarTransferencia.tsx": 1,
   "src/components/aprovacoes/PedidosDesfazerPagamento.tsx": 1,
   "src/components/aprovacoes/QuemAssina.tsx": 1,
   "src/components/asaas/NovaCobrancaDialog.tsx": 1,
@@ -10497,6 +10508,7 @@
   "src/components/shared/saved-filters-bar/SavePresetDialog.tsx": 1,
   "src/components/shared/situacao-cadastral.utils.ts": 1,
   "src/components/simuladores/SimuladorAntecipacao.tsx": 1,
+  "src/components/tesouraria/FluxoInterEmpresas.tsx": 1,
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": 1,
   "src/components/tributario/CertificadoAusenteAlert.tsx": 1,
   "src/components/tributario/benchmarks/BenchmarksSetoriaisTab.tsx": 1,
@@ -10642,7 +10654,7 @@
   "src/hooks/useExpertActions.ts": 1,
   "src/hooks/useExpertContext.ts": 3,
   "src/hooks/useExtratoWebhooks.ts": 1,
-  "src/hooks/useFinancialOperations.ts": 3,
+  "src/hooks/useFinancialOperations.ts": 2,
   "src/hooks/useFluxoCaixa.ts": 5,
   "src/hooks/useFluxoCaixaPage.ts": 3,
   "src/hooks/useFunilFormulario.ts": 1,
@@ -11357,6 +11369,7 @@
    "src/hooks/useBlingNFe.ts",
    "src/hooks/useBoletos.types.ts",
    "src/hooks/useCalculoIva.ts",
+   "src/hooks/useCancelarTransferencia.ts",
    "src/hooks/useCatalogoIssMunicipal.ts",
    "src/hooks/useCatalogosFiscais.ts",
    "src/hooks/useCategorizacaoIA.ts",

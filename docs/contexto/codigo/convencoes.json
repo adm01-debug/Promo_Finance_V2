@@ -6,12 +6,12 @@
    "src/pages (135)"
   ],
   "componentes": [
-   "src/components (891)",
+   "src/components (894)",
    "src/pages (225)",
    "src/contexts (2)"
   ],
   "hooks": [
-   "src/hooks (326)",
+   "src/hooks (327)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (755)",
+   "co-localizado (__tests__) (756)",
    "outro (170)",
    "co-localizado (*.test) (123)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 46,
  "extensao_componentes": [
-  ".tsx (1123)"
+  ".tsx (1126)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)",
    "fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)",
    "chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)",
    "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)",
-   "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)",
-   "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)"
+   "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

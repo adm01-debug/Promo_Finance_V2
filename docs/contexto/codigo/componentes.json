@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1123,
+ "total": 1126,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -2163,15 +2163,47 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
+   "exports": [
+    "PedidoDeOutraPessoa"
+   ],
+   "export_default": null,
+   "linhas": 85,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
+   "exports": [
+    "PedidosCancelarTransferencia"
+   ],
+   "export_default": null,
+   "linhas": 51,
+   "dominio": "components/aprovacoes",
+   "hooks_locais": [
+    "useDecidirCancelamento",
+    "usePedidosCancelamento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
    "exports": [
     "PedidosDesfazerPagamento"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 51,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
-    "useAuth",
     "useDecidirDesfazer",
     "usePedidosDesfazer"
    ],
@@ -11883,11 +11915,12 @@
     "FluxoInterEmpresas"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 233,
    "dominio": "components/tesouraria",
    "hooks_locais": [
     "useContasBancarias",
-    "useEmpresas"
+    "useEmpresas",
+    "usePedidosCancelamento"
    ],
    "tabelas": [
     "transferencias"
@@ -11907,6 +11940,22 @@
    "hooks_locais": [
     "useContasBancarias",
     "useEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/tesouraria/PedirCancelamentoTransferencia.tsx",
+   "exports": [
+    "PedirCancelamentoTransferencia"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "dominio": "components/tesouraria",
+   "hooks_locais": [
+    "usePedirCancelamento"
    ],
    "tabelas": [],
    "edges": [],
@@ -13084,7 +13133,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -13187,7 +13236,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 627,
+   "usado_por": 630,
    "orfao": false
   },
   {
@@ -13228,7 +13277,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 551,
+   "usado_por": 552,
    "orfao": false
   },
   {
@@ -13627,7 +13676,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 268,
+   "usado_por": 269,
    "orfao": false
   },
   {
@@ -14957,7 +15006,7 @@
     "Aprovacoes"
    ],
    "export_default": "Aprovacoes",
-   "linhas": 92,
+   "linhas": 94,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

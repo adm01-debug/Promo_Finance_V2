@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d45d31aaad71666da81c2ecbd445c657c97a7f9a",
+  "commit": "35ce96cfd1a381694cdc49f44cda1810baa0e1e1",
   "branch": "main",
-  "data_commit": "2026-12-29T10:57:12-03:00",
+  "data_commit": "2026-12-29T12:32:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "35ce96c",
+    "data": "2026-12-29",
+    "assunto": "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)"
+   },
    {
     "sha": "d45d31a",
     "data": "2026-12-29",
@@ -126,54 +131,49 @@
     "sha": "d9c2f35",
     "data": "2026-12-27",
     "assunto": "fix(asaas): cada empresa usa a própria conta (#1443)"
-   },
-   {
-    "sha": "3396f47",
-    "data": "2026-12-27",
-    "assunto": "feat: liga o cancelamento de transferência entre contas (#1421)"
    }
   ],
-  "arquivos_mudados_7d": 1285,
+  "arquivos_mudados_7d": 1292,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 494
+    "mudancas": 730
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 411
+    "mudancas": 548
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 338
+    "mudancas": 490
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 288
-   },
-   {
-    "pasta": "src/pages/tributario",
-    "mudancas": 284
+    "mudancas": 407
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 399
+   },
+   {
+    "pasta": "src/pages/tributario",
+    "mudancas": 395
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 244
-   },
-   {
-    "pasta": "src/components/tributario",
-    "mudancas": 241
+    "mudancas": 350
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 239
+    "mudancas": 343
+   },
+   {
+    "pasta": "src/components/tributario",
+    "mudancas": 337
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 236
+    "mudancas": 318
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -181,121 +181,121 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 134
+    "mudancas": 184
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 104
+    "mudancas": 144
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 98
+    "mudancas": 137
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 94
+    "mudancas": 131
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "docs/ci/kpi.json",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/hooks/useConciliacaoTributaria.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/lib/navigation.ts",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
-    "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    "mudancas": 7
+    "arquivo": "src/pages/Aprovacoes.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/copilot-global/index.ts",
-    "mudancas": 7
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -305,7 +305,7 @@
    },
    {
     "autor": "Copilot",
-    "commits": 65
+    "commits": 64
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5595,
-  "arquivos_codigo": 3646,
-  "linhas_codigo": 611461,
+  "arquivos_total": 5602,
+  "arquivos_codigo": 3651,
+  "linhas_codigo": 611773,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 146,
-  "componentes": 1123,
-  "hooks": 366,
+  "componentes": 1126,
+  "hooks": 367,
   "edge_functions": 126,
-  "tabelas": 386,
-  "migrations": 1297,
+  "tabelas": 387,
+  "migrations": 1298,
   "cron_jobs": 42,
-  "testes": 1127,
+  "testes": 1129,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276
@@ -719,8 +719,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1320,
-   "linhas": 214320
+   "arquivos": 1324,
+   "linhas": 214531
   },
   "src/config": {
    "arquivos": 3,
@@ -731,8 +731,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 511,
-   "linhas": 71976
+   "arquivos": 512,
+   "linhas": 72017
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 25144
+   "linhas": 25202
   },
   "src/lib": {
    "arquivos": 640,
@@ -752,7 +752,7 @@
   },
   "src/pages": {
    "arquivos": 336,
-   "linhas": 55106
+   "linhas": 55108
   },
   "src/routes": {
    "arquivos": 20,
@@ -790,7 +790,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 25008
+   "linhas": 25066
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

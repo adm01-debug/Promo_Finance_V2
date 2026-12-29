@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1297,
+ "migrations": 1298,
  "seeds": [],
  "avisos": [
   "245 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -388,6 +388,7 @@
   "create_default_categories_for_user",
   "criar_acordo_parcelamento",
   "cron",
+  "decidir_cancelar_transferencia",
   "decidir_desfazer_pagamento",
   "definir_empresa_padrao",
   "definir_exigencia_fornecedor",
@@ -562,6 +563,7 @@
   "obter_totais_movimentacoes",
   "pagamentos_da_conta",
   "pagar_darf_retencoes",
+  "pedir_cancelar_transferencia",
   "pedir_desfazer_pagamento",
   "pessoas_da_alcada",
   "pg_temp",
@@ -3017,6 +3019,13 @@
    "evento": "insert or update",
    "tabela": "transferencias",
    "funcao": "fn_transferencia_movimentacao"
+  },
+  {
+   "nome": "trg_transferencia_protegida",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "transferencias",
+   "funcao": "private"
   },
   {
    "nome": "update_transferencias_updated_at",
@@ -42873,7 +42882,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 17,
+   "usada_no_front": 18,
    "usada_em_edges": [
     "_shared",
     "convidar-usuario",
@@ -55901,8 +55910,143 @@
    "triggers": [
     "trg_auditoria_transferencias",
     "trg_transferencia_movimentacao",
+    "trg_transferencia_protegida",
     "update_transferencias_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "transferencias_canceladas": {
+   "colunas": {
+    "decidido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "decidido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "motivo_decisao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "pedido_por": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "transferencia_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "transferencias"
+    },
+    "valor": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "transferencias_canceladas_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "transferencias_canceladas_empresa",
+     "colunas": "empresa_id, status, pedido_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "transferencias_canceladas_transferencia",
+     "colunas": "transferencia_id",
+     "unico": false
+    },
+    {
+     "nome": "transferencias_canceladas_uma",
+     "colunas": "transferencia_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas",
+    "transferencia_id->transferencias"
+   ],
+   "criada_em": "20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+   "colunas_types": {
+    "decidido_em": "string | null",
+    "decidido_por": "string | null",
+    "empresa_id": "string",
+    "id": "string",
+    "motivo": "string",
+    "motivo_decisao": "string | null",
+    "pedido_em": "string",
+    "pedido_por": "string",
+    "status": "string",
+    "transferencia_id": "string",
+    "valor": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -59797,6 +59941,11 @@
    "usada_em": 1
   },
   {
+   "nome": "decidir_cancelar_transferencia",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "decidir_desfazer_pagamento",
    "definida": true,
    "usada_em": 1
@@ -60128,6 +60277,11 @@
   },
   {
    "nome": "pagar_darf_retencoes",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "pedir_cancelar_transferencia",
    "definida": true,
    "usada_em": 1
   },

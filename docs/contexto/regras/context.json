@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d45d31aaad71666da81c2ecbd445c657c97a7f9a",
+  "sha": "35ce96cfd1a381694cdc49f44cda1810baa0e1e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-29 15:03 UTC",
-  "files_total": 5628,
-  "code_files": 5068,
-  "code_lines": 738730
+  "generated_at": "2026-12-29 15:51 UTC",
+  "files_total": 5635,
+  "code_files": 5075,
+  "code_lines": 739393
  },
  "version": "1.3.2",
- "facts_hash": "f05d923a65f2cfa2",
+ "facts_hash": "1e060aea8f9427e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1937,
-   ".tsx": 1556,
-   ".sql": 1421,
+   ".ts": 1938,
+   ".tsx": 1560,
+   ".sql": 1423,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -35022,6 +35022,93 @@
     "comment": "Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação.",
     "origin": "migration"
    },
+   "transferencias_canceladas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "transferencia_id",
+      "type": "uuid NOT NULL REFERENCES public.transferencias(id) ON DELETE RESTRICT",
+      "fk": "transferencias.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE",
+      "fk": "empresas.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL CHECK (length(btrim(motivo)) >= 5)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'confirmado', 'recusado', 'cancelado'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "pedido_por",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "pedido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "decidido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "decidido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     },
+     {
+      "name": "motivo_decisao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+     }
+    ],
+    "constraints": [
+     "CHECK ((status = 'pendente') = (decidido_em IS NULL))"
+    ],
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "comment": "Pedidos para cancelar transferência entre contas. Quem pede não confirma.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -35206,6 +35293,42 @@
     "comment": "",
     "origin": "migration"
    },
+   "_t": {
+    "columns": [
+     {
+      "name": "tabela",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "colunas",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "valores",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "coluna",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_r": {
     "columns": [
      {
@@ -35317,42 +35440,6 @@
     ],
     "constraints": [],
     "src": "supabase/tests/sql/escopo_do_administrador.test.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "_t": {
-    "columns": [
-     {
-      "name": "tabela",
-      "type": "text PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     },
-     {
-      "name": "colunas",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     },
-     {
-      "name": "valores",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     },
-     {
-      "name": "coluna",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -44708,6 +44795,16 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "name": "transferencias_canceladas_ler",
+    "table": "transferencias_canceladas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -48150,6 +48247,24 @@
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
+    "name": "trg_transferencia_protegida",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "transferencias",
+    "function": "transferencia_protegida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "name": "trg_movimentacao_transferencia_protegida",
+    "when": "BEFORE DELETE OR UPDATE OF EMPRESA_ID, CONTA_BANCARIA_ID, TIPO, VALOR, DATA_MOVIMENTACAO, DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, TRANSFERENCIA_ID, ORIGEM, ESTORNO_DE, CREATED_BY",
+    "table": "movimentacoes",
+    "function": "movimentacao_de_transferencia_protegida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -48533,9 +48648,9 @@
    },
    "fn_transferencia_movimentacao": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_mov_saida_id UUID; v_origem UUID; v_destino UUID; v_autor UUID; BEGIN v_origem := COALESCE( NEW.conta_origem_id, (to_jsonb(NEW) ->> 'conta_bancaria_id')::uuid ); v_destino := NEW.conta_destino_id; v_autor := COALESCE( (to_jsonb(NEW) ->> 'created_by')::uuid, (to_jsonb(NEW) ->> 'user_id')::uuid ); IF TG_OP = 'INSERT' AND NEW.status IN ('realizado', 'concluido') THEN IF v_origem IS NULL OR NOT EXISTS ( SELECT 1 FROM contas_bancarias cb WHERE cb.id = v_origem AND cb.empresa_id IS NOT DISTINCT FROM NEW.empresa_id ) THEN RAISE EXCEPTION 'conta de origem deve pertencer à mesma empresa da transferência'; END IF; IF v_destino IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM contas_bancarias cb WH …",
@@ -48547,7 +48662,6 @@
     "tables": [
      "NEW",
      "contas_bancarias",
-     "lancamentos_contabeis",
      "movimentacoes",
      "transferencias",
      "v_mov_saida_id"
@@ -56431,6 +56545,95 @@
      "unnest"
     ]
    },
+   "impedimento_cancelar_transferencia": {
+    "args": "p_transferencia_id uuid",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT CASE WHEN t.status = 'cancelado' THEN 'Esta transferência já foi cancelada.' WHEN t.conta_destino_id IS NULL THEN 'O dinheiro saiu para fora da empresa. Registre a entrada quando ele voltar.' WHEN (SELECT count(*) FROM public.movimentacoes m WHERE m.transferencia_id = t.id AND m.deleted_at IS NULL AND m.estorno_de IS NULL) <> 2 THEN 'Esta transferência não tem os dois lançamentos no caixa. Fale com o administrador antes de cancelar.' WHEN EXISTS (SELECT 1 FROM public.fechamentos_tributarios f WHERE f.empresa_id = t.empresa_id AND f.status = 'fechado' AND (f.ano, f.mes) = (SELECT extract(year FROM h.dia)::int, extract(month FROM h.dia)::int FROM (SELECT GREATEST((now() AT TIME ZONE 'Am …",
+    "raises": [],
+    "tables": [
+     "fechamentos_tributarios",
+     "h",
+     "movimentacoes",
+     "transferencias"
+    ]
+   },
+   "pedir_cancelar_transferencia": {
+    "args": "p_transferencia_id uuid, p_motivo text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); t public.transferencias%ROWTYPE; v_impede text; v_id uuid; BEGIN SELECT * INTO t FROM public.transferencias x WHERE x.id = p_transferencia_id FOR UPDATE; IF v_uid IS NULL OR t.id IS NULL OR NOT public.empresa_acessivel(t.empresa_id) OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Transferência não encontrada' USING ERRCODE = '42501'; END IF; v_impede := private.impedimento_cancelar_transferencia(t.id); IF v_impede IS NOT NULL THEN RAISE EXCEPTION '%', v_impede USING ERRCODE = '22023'; END IF; IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN RAISE EXCEPTION 'Escreva o motivo' USING ERRCODE = '22023'; E …",
+    "raises": [
+     "Transferência não encontrada",
+     "%",
+     "Escreva o motivo",
+     "Já existe um pedido para cancelar esta transferência"
+    ],
+    "tables": [
+     "t",
+     "transferencias",
+     "transferencias_canceladas",
+     "v_id"
+    ]
+   },
+   "decidir_cancelar_transferencia": {
+    "args": "p_pedido_id uuid, p_confirmar boolean, p_motivo text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); p public.transferencias_canceladas%ROWTYPE; t public.transferencias%ROWTYPE; v_impede text; v_status text; BEGIN SELECT * INTO p FROM public.transferencias_canceladas x WHERE x.id = p_pedido_id FOR UPDATE; IF v_uid IS NULL OR p.id IS NULL OR NOT public.empresa_acessivel(p.empresa_id) OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Pedido não encontrado' USING ERRCODE = '42501'; END IF; IF p.status <> 'pendente' THEN RAISE EXCEPTION 'Este pedido já foi decidido' USING ERRCODE = '22023', DETAIL = p.status; END IF; SELECT * INTO t FROM public.transferencias x WHERE x.id = p.transferencia_id FOR UPDATE; IF …",
+    "raises": [
+     "Pedido não encontrado",
+     "Este pedido já foi decidido",
+     "Quem pediu não confirma",
+     "Quem fez a transferência não confirma",
+     "alcada_insuficiente",
+     "%",
+     "Escreva o motivo da recusa"
+    ],
+    "tables": [
+     "p",
+     "t",
+     "transferencias",
+     "transferencias_canceladas"
+    ]
+   },
+   "transferencia_protegida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND OLD.status = 'cancelado' AND NEW.status <> 'cancelado' THEN RAISE EXCEPTION 'Transferência cancelada não volta: faça outra' USING ERRCODE = '42501'; END IF; IF current_user NOT IN ('anon', 'authenticated', 'service_role') THEN RETURN COALESCE(NEW, OLD); END IF; IF TG_OP = 'DELETE' THEN RAISE EXCEPTION 'Transferência não se exclui: peça o cancelamento' USING ERRCODE = '42501'; END IF; IF TG_OP = 'INSERT' THEN NEW.user_id := COALESCE((SELECT auth.uid()), NEW.user_id); RETURN NEW; END IF; IF (NEW.status, NEW.valor, NEW.empresa_id, NEW.conta_origem_id, NEW.conta_destino_id, NEW.data_transferencia, NEW.user_id, NEW.cancelado_em, NEW.movimentacao_id) IS DISTINCT FROM …",
+    "raises": [
+     "Transferência cancelada não volta: faça outra",
+     "Transferência não se exclui: peça o cancelamento",
+     "Transferência feita não muda: peça o cancelamento"
+    ],
+    "tables": []
+   },
+   "movimentacao_de_transferencia_protegida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('anon', 'authenticated', 'service_role') AND OLD.transferencia_id IS NOT NULL THEN RAISE EXCEPTION 'Lançamento de transferência não muda nem se exclui: peça o cancelamento da transferência' USING ERRCODE = '42501'; END IF; RETURN COALESCE(NEW, OLD); END",
+    "raises": [
+     "Lançamento de transferência não muda nem se exclui: peça o cancelamento da transferência"
+    ],
+    "tables": []
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -56722,15 +56925,17 @@
     ]
    },
    "caixa": {
-    "args": "p_nome text, p_acao text",
+    "args": "p text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "src": "supabase/tests/sql/cancelar_transferencia.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT pg_temp.api('lanca', format(p_acao || ' WHERE conta_pagar_id = %L', pg_temp.id(p_nome)))",
+    "body": "SELECT string_agg(m.tipo || CASE WHEN m.estorno_de IS NOT NULL THEN ' contrário' ELSE '' END, ', ' ORDER BY m.estorno_de IS NOT NULL, m.tipo) FROM public.movimentacoes m WHERE m.transferencia_id = pg_temp.id(p) AND m.deleted_at IS NULL",
     "raises": [],
-    "tables": []
+    "tables": [
+     "movimentacoes"
+    ]
    },
    "concilia": {
     "args": "p_nome text, p_saiu numeric, p_ajuste numeric",
@@ -57012,6 +57217,47 @@
      "contas_pagar"
     ]
    },
+   "transfere": {
+    "args": "p text, p_valor numeric, p_destino boolean DEFAULT true, p_autor uuid DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cancelar_transferencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO _t (nome) VALUES (p); SELECT pg_temp.api('otto', format('INSERT INTO public.transferencias (id, empresa_id, conta_origem_id, conta_destino_id, valor, data_transferencia, descricao, status, user_id) VALUES (%L, %L, %L, %L, %s, %L, %L, ''realizado'', %L) RETURNING ''ok''', pg_temp.id(p), empresa, c1, CASE WHEN p_destino THEN c2 END, p_valor, hoje - 3, '_t ' || p, p_autor)) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_t",
+     "transferencias"
+    ]
+   },
+   "decide": {
+    "args": "p_quem text, p text, p_sim boolean DEFAULT true, p_motivo text DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/desfazer_pagamento.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.decidir_desfazer_pagamento(%L, %L, %L)', (SELECT id FROM public.pagamentos_desfeitos WHERE conta_pagar_id = pg_temp.id(p) ORDER BY (status = 'pendente') DESC, pedido_em DESC LIMIT 1), p_sim, p_motivo))",
+    "raises": [],
+    "tables": [
+     "pagamentos_desfeitos"
+    ]
+   },
+   "saldos": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cancelar_transferencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT string_agg(saldo_atual::numeric(12,2)::text, ' ' ORDER BY nome DESC) FROM public.contas_bancarias, _fx WHERE id IN (c1, c2)",
+    "raises": [],
+    "tables": [
+     "contas_bancarias"
+    ]
+   },
    "oc_com_coleta": {
     "args": "p_oc uuid, p_numero text",
     "returns": "jsonb",
@@ -57062,19 +57308,6 @@
     "raises": [],
     "tables": [
      "movimentacoes"
-    ]
-   },
-   "decide": {
-    "args": "p_quem text, p text, p_sim boolean DEFAULT true, p_motivo text DEFAULT NULL",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/desfazer_pagamento.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.decidir_desfazer_pagamento(%L, %L, %L)', (SELECT id FROM public.pagamentos_desfeitos WHERE conta_pagar_id = pg_temp.id(p) ORDER BY (status = 'pendente') DESC, pedido_em DESC LIMIT 1), p_sim, p_motivo))",
-    "raises": [],
-    "tables": [
-     "pagamentos_desfeitos"
     ]
    },
    "conta_agora": {
@@ -66010,6 +66243,30 @@
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
+    "name": "transferencias_canceladas_uma",
+    "table": "transferencias_canceladas",
+    "columns": "transferencia_id",
+    "unique": true,
+    "where": "WHERE status IN ('pendente', 'confirmado')",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "name": "transferencias_canceladas_transferencia",
+    "table": "transferencias_canceladas",
+    "columns": "transferencia_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "name": "transferencias_canceladas_empresa",
+    "table": "transferencias_canceladas",
+    "columns": "empresa_id, status, pedido_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -68171,6 +68428,7 @@
    "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
    "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
    "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+   "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -68184,6 +68442,7 @@
    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/cadastro_do_singu.test.sql",
+   "supabase/tests/sql/cancelar_transferencia.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -68545,6 +68804,7 @@
    "private.singu_chaves_pix": "enabled",
    "ausencias_alcada": "enabled",
    "parametros_pagamento": "enabled",
+   "transferencias_canceladas": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "storage.objects": "enabled"
@@ -83241,6 +83501,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "transferencias_canceladas",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "transferencias_canceladas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "transferencias_canceladas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.impedimento_cancelar_transferencia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "delete",
+    "object": "transferencias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -85384,21 +85684,6 @@
     "src": "supabase/migrations/20261013120000_anexos_rls_metadados_e_orfaos.sql"
    },
    {
-    "function": "fn_transferencia_movimentacao",
-    "msg": "conta de origem deve pertencer à mesma empresa da transferência",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_transferencia_movimentacao",
-    "msg": "conta de destino deve pertencer à mesma empresa da transferência",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_transferencia_movimentacao",
-    "msg": "empresa_id deve pertencer a uma empresa acessível ao usuário",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
     "function": "validar_partidas_dobradas",
     "msg": "Partidas não balanceadas no lançamento %: Débitos=% Créditos=%",
     "src": "supabase/migrations/20261112003647_validar_partidas_dobradas_ativa.sql"
@@ -86904,6 +87189,96 @@
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "Transferência não encontrada",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "%",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "Escreva o motivo",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "Já existe um pedido para cancelar esta transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Pedido não encontrado",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Este pedido já foi decidido",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Quem pediu não confirma",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Quem fez a transferência não confirma",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "%",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Escreva o motivo da recusa",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "fn_transferencia_movimentacao",
+    "msg": "conta de origem deve pertencer à mesma empresa da transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "fn_transferencia_movimentacao",
+    "msg": "conta de destino deve pertencer à mesma empresa da transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "fn_transferencia_movimentacao",
+    "msg": "empresa_id deve pertencer a uma empresa acessível ao usuário",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "transferencia_protegida",
+    "msg": "Transferência cancelada não volta: faça outra",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "transferencia_protegida",
+    "msg": "Transferência não se exclui: peça o cancelamento",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "transferencia_protegida",
+    "msg": "Transferência feita não muda: peça o cancelamento",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "movimentacao_de_transferencia_protegida",
+    "msg": "Lançamento de transferência não muda nem se exclui: peça o cancelamento da transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -87348,6 +87723,7 @@
    "table:parametros_pagamento": "Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.",
    "column:aprovacao_assinaturas.como": "titular = tinha alçada para o valor; substituto = assinou com a titular ausente.",
    "table:private.saidas_registradas": "Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação.",
+   "table:transferencias_canceladas": "Pedidos para cancelar transferência entre contas. Quem pede não confirma.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -88429,24 +88805,27 @@
      "password_reset_requests",
      "profiles",
      "solicitacoes_aprovacao",
+     "transferencias_canceladas",
      "user_empresas"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "aprovar_solicitacao_pagamento",
      "cancelar_liberacao_dupla",
+     "decidir_cancelar_transferencia",
      "decidir_desfazer_pagamento",
      "encerrar_ausencia_alcada",
      "liberados_pela_dupla",
      "marcar_ausencia_alcada",
      "pagamentos_da_conta",
+     "pedir_cancelar_transferencia",
      "pedir_desfazer_pagamento",
      "pessoas_da_alcada",
      "quem_pediu_aprovacao",
      "registrar_auditoria_config",
      "situacao_aprovacao_conta"
     ],
-    "deps_count": 69
+    "deps_count": 72
    },
    {
     "path": "/asaas",
@@ -89727,13 +90106,18 @@
      "fornecedores",
      "frontend_error_logs",
      "frontend_performance_logs",
+     "profiles",
      "transferencias",
+     "transferencias_canceladas",
      "vw_contas_pagar_painel",
      "vw_contas_receber_painel"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 51
+    "rpc_transitive": [
+     "decidir_cancelar_transferencia",
+     "pedir_cancelar_transferencia"
+    ],
+    "deps_count": 54
    },
    {
     "path": "/theme-diagnostics",
@@ -95256,7 +95640,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1323,
+  "components_count": 1327,
   "hooks": [
    {
     "name": "useContacts",
@@ -96091,6 +96475,18 @@
     "file": "src/hooks/useCancelamentoNFe.ts"
    },
    {
+    "name": "usePedidosCancelamento",
+    "file": "src/hooks/useCancelarTransferencia.ts"
+   },
+   {
+    "name": "usePedirCancelamento",
+    "file": "src/hooks/useCancelarTransferencia.ts"
+   },
+   {
+    "name": "useDecidirCancelamento",
+    "file": "src/hooks/useCancelarTransferencia.ts"
+   },
+   {
     "name": "useCashbackSimulador",
     "file": "src/hooks/useCashbackSimulador.ts"
    },
@@ -96672,10 +97068,6 @@
    },
    {
     "name": "useCreateTransferencia",
-    "file": "src/hooks/useFinancialOperations.ts"
-   },
-   {
-    "name": "useCancelTransferencia",
     "file": "src/hooks/useFinancialOperations.ts"
    },
    {
@@ -99170,8 +99562,8 @@
   },
   {
    "module": "src/components",
-   "files": 1320,
-   "lines": 215640,
+   "files": 1324,
+   "lines": 215855,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -99470,8 +99862,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 511,
-   "lines": 72487,
+   "files": 512,
+   "lines": 72529,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -99654,6 +100046,7 @@
     "templates_cobranca",
     "transacoes_bancarias",
     "transferencias",
+    "transferencias_canceladas",
     "user_active_filters",
     "user_anomalia_preferences",
     "user_demonstrativo_preferences",
@@ -99826,6 +100219,7 @@
     "src/hooks/useCalculoIva.ts",
     "src/hooks/useCancelamentoNFe.test.ts",
     "src/hooks/useCancelamentoNFe.ts",
+    "src/hooks/useCancelarTransferencia.ts",
     "src/hooks/useCashbackSimulador.ts",
     "src/hooks/useCatalogoCclasstrib.ts",
     "src/hooks/useCatalogoEstrategiasElisao.ts",
@@ -99837,8 +100231,7 @@
     "src/hooks/useCertificadoAtivo.ts",
     "src/hooks/useCertificadosDigitais.ts",
     "src/hooks/useChavesPixFornecedor.ts",
-    "src/hooks/useCnaes.ts",
-    "src/hooks/useCnpjaLookup.ts"
+    "src/hooks/useCnaes.ts"
    ]
   },
   {
@@ -100082,7 +100475,7 @@
   {
    "module": "src/pages",
    "files": 336,
-   "lines": 55442,
+   "lines": 55444,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -100759,8 +101152,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1297,
-   "lines": 128731,
+   "files": 1298,
+   "lines": 129038,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -100883,8 +101276,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 43,
-   "lines": 9147,
+   "files": 44,
+   "lines": 9244,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -100906,6 +101299,7 @@
     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
     "supabase/tests/sql/avisos_que_chegam.test.sql",
     "supabase/tests/sql/cadastro_do_singu.test.sql",
+    "supabase/tests/sql/cancelar_transferencia.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
     "supabase/tests/sql/decisao_do_pedido.test.sql",
@@ -102988,6 +103382,7 @@
      "src/components/conciliacao/ConciliacaoAuditPanel.tsx",
      "src/hooks/AuthProvider.tsx",
      "src/hooks/useAuditoriaIA.ts",
+     "src/hooks/useCancelarTransferencia.ts",
      "src/hooks/useContasPagarLogic.ts",
      "src/hooks/useDesfazerPagamento.ts",
      "src/hooks/useDeviceDetection.ts",
@@ -103678,9 +104073,11 @@
     ],
     "ref": [
      "src/hooks/useFinancialOperations.ts"
-    ],
-    "update": [
-     "src/hooks/useFinancialOperations.ts"
+    ]
+   },
+   "transferencias_canceladas": {
+    "select": [
+     "src/hooks/useCancelarTransferencia.ts"
     ]
    },
    "ufs": {
@@ -105564,7 +105961,9 @@
    "transferencias": [
     "data_transferencia",
     "empresa_id",
-    "id",
+    "status"
+   ],
+   "transferencias_canceladas": [
     "status"
    ],
    "ufs": [
@@ -106391,6 +106790,9 @@
    "confirmar_envio_cobranca": [
     "src/hooks/useReguaCobranca.ts"
    ],
+   "decidir_cancelar_transferencia": [
+    "src/hooks/useCancelarTransferencia.ts"
+   ],
    "decidir_desfazer_pagamento": [
     "src/hooks/useDesfazerPagamento.ts"
    ],
@@ -106591,6 +106993,9 @@
    ],
    "pagar_darf_retencoes": [
     "src/hooks/useRetencoesFonte.ts"
+   ],
+   "pedir_cancelar_transferencia": [
+    "src/hooks/useCancelarTransferencia.ts"
    ],
    "pedir_desfazer_pagamento": [
     "src/hooks/useDesfazerPagamento.ts"
@@ -107221,7 +107626,8 @@
     "espelho_colaboradores",
     "espelho_cargos",
     "compras_encerradas",
-    "pagamentos_desfeitos"
+    "pagamentos_desfeitos",
+    "transferencias_canceladas"
    ],
    "relatorios_agendados": [
     "historico_relatorios"
@@ -114758,10 +115164,6 @@
    {
     "file": "src/hooks/useFinancialOperations.ts",
     "msg": "Erro na transferência: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useFinancialOperations.ts",
-    "msg": "Erro: ${error.message}"
    },
    {
     "file": "src/hooks/useGeoBlocks.ts",
@@ -138686,6 +139088,51 @@
     "rule": "default clock_timestamp()"
    },
    {
+    "table": "transferencias_canceladas",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "transferencia_id",
+    "rule": "obrigatório; FK → transferencias.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id ON DELETE CASCADE"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "valor",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "status",
+    "rule": "default 'pendente'; CHECK status IN ('pendente', 'confirmado', 'recusado', 'cancelado')"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "pedido_por",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "pedido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "transferencias_canceladas",
+    "column": "(tabela)",
+    "rule": "CHECK ((status = 'pendente') = (decidido_em IS NULL))"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -138756,6 +139203,11 @@
     "rule": "default gen_random_uuid()"
    },
    {
+    "table": "_t",
+    "column": "tabela",
+    "rule": "PK"
+   },
+   {
     "table": "_r",
     "column": "n",
     "rule": "PK"
@@ -138799,11 +139251,6 @@
     "table": "_m",
     "column": "prov",
     "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "_t",
-    "column": "tabela",
-    "rule": "PK"
    },
    {
     "table": "_s",
@@ -139231,6 +139678,11 @@
     "file": "src/hooks/useCalculoIva.ts",
     "name": "FUNCAO",
     "value": "'calculo-iva'"
+   },
+   {
+    "file": "src/hooks/useCancelarTransferencia.ts",
+    "name": "CHAVE",
+    "value": "'pedidos-cancelar-transferencia'"
    },
    {
     "file": "src/hooks/useCatalogoCclasstrib.ts",
@@ -149945,6 +150397,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useCancelarTransferencia.ts",
+    "field": "status",
+    "value": "confirmado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useCancelarTransferencia.ts",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useCancelarTransferencia.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useCategorias.ts",
     "field": "tipo",
     "value": "despesa",
@@ -150924,21 +151394,9 @@
    },
    {
     "file": "src/hooks/useFinancialOperations.ts",
-    "field": "status",
-    "value": "cancelado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useFinancialOperations.ts",
     "field": "tipo",
     "value": "ambos",
     "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useFinancialOperations.ts",
-    "field": "status",
-    "value": "concluido",
-    "kind": "filtra"
    },
    {
     "file": "src/hooks/useFluxoCaixa.ts",
@@ -171815,6 +172273,18 @@
     "name": "exporta a proposta da instituicao escolhida"
    },
    {
+    "file": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    "name": "cancelar transferência com duas pessoas"
+   },
+   {
+    "file": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    "name": "pede com o motivo, só para a que está ativa entre contas"
+   },
+   {
+    "file": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    "name": "outra pessoa confirma, depois de perguntar"
+   },
+   {
     "file": "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx",
     "name": "ProjectedCashFlowChart"
    },
@@ -173545,14 +174015,6 @@
    {
     "file": "src/hooks/__tests__/anomaliaPreferencesValidation.test.ts",
     "name": "trata severidade ausente como "
-   },
-   {
-    "file": "src/hooks/__tests__/colunasReligadas.test.tsx",
-    "name": "movimentações e transferências"
-   },
-   {
-    "file": "src/hooks/__tests__/colunasReligadas.test.tsx",
-    "name": "cancelar transferência grava cancelado_em"
    },
    {
     "file": "src/hooks/__tests__/colunasReligadas.test.tsx",
@@ -208825,6 +209287,16 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "name": "transferencias_canceladas_ler",
+    "table": "transferencias_canceladas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -212267,6 +212739,24 @@
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
+    "name": "trg_transferencia_protegida",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "transferencias",
+    "function": "transferencia_protegida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "name": "trg_movimentacao_transferencia_protegida",
+    "when": "BEFORE DELETE OR UPDATE OF EMPRESA_ID, CONTA_BANCARIA_ID, TIPO, VALOR, DATA_MOVIMENTACAO, DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, TRANSFERENCIA_ID, ORIGEM, ESTORNO_DE, CREATED_BY",
+    "table": "movimentacoes",
+    "function": "movimentacao_de_transferencia_protegida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -212650,9 +213140,9 @@
    },
    "fn_transferencia_movimentacao": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_mov_saida_id UUID; v_origem UUID; v_destino UUID; v_autor UUID; BEGIN v_origem := COALESCE( NEW.conta_origem_id, (to_jsonb(NEW) ->> 'conta_bancaria_id')::uuid ); v_destino := NEW.conta_destino_id; v_autor := COALESCE( (to_jsonb(NEW) ->> 'created_by')::uuid, (to_jsonb(NEW) ->> 'user_id')::uuid ); IF TG_OP = 'INSERT' AND NEW.status IN ('realizado', 'concluido') THEN IF v_origem IS NULL OR NOT EXISTS ( SELECT 1 FROM contas_bancarias cb WHERE cb.id = v_origem AND cb.empresa_id IS NOT DISTINCT FROM NEW.empresa_id ) THEN RAISE EXCEPTION 'conta de origem deve pertencer à mesma empresa da transferência'; END IF; IF v_destino IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM contas_bancarias cb WH …",
@@ -212664,7 +213154,6 @@
     "tables": [
      "NEW",
      "contas_bancarias",
-     "lancamentos_contabeis",
      "movimentacoes",
      "transferencias",
      "v_mov_saida_id"
@@ -220548,6 +221037,95 @@
      "unnest"
     ]
    },
+   "impedimento_cancelar_transferencia": {
+    "args": "p_transferencia_id uuid",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT CASE WHEN t.status = 'cancelado' THEN 'Esta transferência já foi cancelada.' WHEN t.conta_destino_id IS NULL THEN 'O dinheiro saiu para fora da empresa. Registre a entrada quando ele voltar.' WHEN (SELECT count(*) FROM public.movimentacoes m WHERE m.transferencia_id = t.id AND m.deleted_at IS NULL AND m.estorno_de IS NULL) <> 2 THEN 'Esta transferência não tem os dois lançamentos no caixa. Fale com o administrador antes de cancelar.' WHEN EXISTS (SELECT 1 FROM public.fechamentos_tributarios f WHERE f.empresa_id = t.empresa_id AND f.status = 'fechado' AND (f.ano, f.mes) = (SELECT extract(year FROM h.dia)::int, extract(month FROM h.dia)::int FROM (SELECT GREATEST((now() AT TIME ZONE 'Am …",
+    "raises": [],
+    "tables": [
+     "fechamentos_tributarios",
+     "h",
+     "movimentacoes",
+     "transferencias"
+    ]
+   },
+   "pedir_cancelar_transferencia": {
+    "args": "p_transferencia_id uuid, p_motivo text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); t public.transferencias%ROWTYPE; v_impede text; v_id uuid; BEGIN SELECT * INTO t FROM public.transferencias x WHERE x.id = p_transferencia_id FOR UPDATE; IF v_uid IS NULL OR t.id IS NULL OR NOT public.empresa_acessivel(t.empresa_id) OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Transferência não encontrada' USING ERRCODE = '42501'; END IF; v_impede := private.impedimento_cancelar_transferencia(t.id); IF v_impede IS NOT NULL THEN RAISE EXCEPTION '%', v_impede USING ERRCODE = '22023'; END IF; IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN RAISE EXCEPTION 'Escreva o motivo' USING ERRCODE = '22023'; E …",
+    "raises": [
+     "Transferência não encontrada",
+     "%",
+     "Escreva o motivo",
+     "Já existe um pedido para cancelar esta transferência"
+    ],
+    "tables": [
+     "t",
+     "transferencias",
+     "transferencias_canceladas",
+     "v_id"
+    ]
+   },
+   "decidir_cancelar_transferencia": {
+    "args": "p_pedido_id uuid, p_confirmar boolean, p_motivo text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); p public.transferencias_canceladas%ROWTYPE; t public.transferencias%ROWTYPE; v_impede text; v_status text; BEGIN SELECT * INTO p FROM public.transferencias_canceladas x WHERE x.id = p_pedido_id FOR UPDATE; IF v_uid IS NULL OR p.id IS NULL OR NOT public.empresa_acessivel(p.empresa_id) OR NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN RAISE EXCEPTION 'Pedido não encontrado' USING ERRCODE = '42501'; END IF; IF p.status <> 'pendente' THEN RAISE EXCEPTION 'Este pedido já foi decidido' USING ERRCODE = '22023', DETAIL = p.status; END IF; SELECT * INTO t FROM public.transferencias x WHERE x.id = p.transferencia_id FOR UPDATE; IF …",
+    "raises": [
+     "Pedido não encontrado",
+     "Este pedido já foi decidido",
+     "Quem pediu não confirma",
+     "Quem fez a transferência não confirma",
+     "alcada_insuficiente",
+     "%",
+     "Escreva o motivo da recusa"
+    ],
+    "tables": [
+     "p",
+     "t",
+     "transferencias",
+     "transferencias_canceladas"
+    ]
+   },
+   "transferencia_protegida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF TG_OP = 'UPDATE' AND OLD.status = 'cancelado' AND NEW.status <> 'cancelado' THEN RAISE EXCEPTION 'Transferência cancelada não volta: faça outra' USING ERRCODE = '42501'; END IF; IF current_user NOT IN ('anon', 'authenticated', 'service_role') THEN RETURN COALESCE(NEW, OLD); END IF; IF TG_OP = 'DELETE' THEN RAISE EXCEPTION 'Transferência não se exclui: peça o cancelamento' USING ERRCODE = '42501'; END IF; IF TG_OP = 'INSERT' THEN NEW.user_id := COALESCE((SELECT auth.uid()), NEW.user_id); RETURN NEW; END IF; IF (NEW.status, NEW.valor, NEW.empresa_id, NEW.conta_origem_id, NEW.conta_destino_id, NEW.data_transferencia, NEW.user_id, NEW.cancelado_em, NEW.movimentacao_id) IS DISTINCT FROM …",
+    "raises": [
+     "Transferência cancelada não volta: faça outra",
+     "Transferência não se exclui: peça o cancelamento",
+     "Transferência feita não muda: peça o cancelamento"
+    ],
+    "tables": []
+   },
+   "movimentacao_de_transferencia_protegida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('anon', 'authenticated', 'service_role') AND OLD.transferencia_id IS NOT NULL THEN RAISE EXCEPTION 'Lançamento de transferência não muda nem se exclui: peça o cancelamento da transferência' USING ERRCODE = '42501'; END IF; RETURN COALESCE(NEW, OLD); END",
+    "raises": [
+     "Lançamento de transferência não muda nem se exclui: peça o cancelamento da transferência"
+    ],
+    "tables": []
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -220839,15 +221417,17 @@
     ]
    },
    "caixa": {
-    "args": "p_nome text, p_acao text",
+    "args": "p text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "src": "supabase/tests/sql/cancelar_transferencia.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT pg_temp.api('lanca', format(p_acao || ' WHERE conta_pagar_id = %L', pg_temp.id(p_nome)))",
+    "body": "SELECT string_agg(m.tipo || CASE WHEN m.estorno_de IS NOT NULL THEN ' contrário' ELSE '' END, ', ' ORDER BY m.estorno_de IS NOT NULL, m.tipo) FROM public.movimentacoes m WHERE m.transferencia_id = pg_temp.id(p) AND m.deleted_at IS NULL",
     "raises": [],
-    "tables": []
+    "tables": [
+     "movimentacoes"
+    ]
    },
    "concilia": {
     "args": "p_nome text, p_saiu numeric, p_ajuste numeric",
@@ -221129,6 +221709,47 @@
      "contas_pagar"
     ]
    },
+   "transfere": {
+    "args": "p text, p_valor numeric, p_destino boolean DEFAULT true, p_autor uuid DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cancelar_transferencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO _t (nome) VALUES (p); SELECT pg_temp.api('otto', format('INSERT INTO public.transferencias (id, empresa_id, conta_origem_id, conta_destino_id, valor, data_transferencia, descricao, status, user_id) VALUES (%L, %L, %L, %L, %s, %L, %L, ''realizado'', %L) RETURNING ''ok''', pg_temp.id(p), empresa, c1, CASE WHEN p_destino THEN c2 END, p_valor, hoje - 3, '_t ' || p, p_autor)) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_t",
+     "transferencias"
+    ]
+   },
+   "decide": {
+    "args": "p_quem text, p text, p_sim boolean DEFAULT true, p_motivo text DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/desfazer_pagamento.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.decidir_desfazer_pagamento(%L, %L, %L)', (SELECT id FROM public.pagamentos_desfeitos WHERE conta_pagar_id = pg_temp.id(p) ORDER BY (status = 'pendente') DESC, pedido_em DESC LIMIT 1), p_sim, p_motivo))",
+    "raises": [],
+    "tables": [
+     "pagamentos_desfeitos"
+    ]
+   },
+   "saldos": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cancelar_transferencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT string_agg(saldo_atual::numeric(12,2)::text, ' ' ORDER BY nome DESC) FROM public.contas_bancarias, _fx WHERE id IN (c1, c2)",
+    "raises": [],
+    "tables": [
+     "contas_bancarias"
+    ]
+   },
    "oc_com_coleta": {
     "args": "p_oc uuid, p_numero text",
     "returns": "jsonb",
@@ -221179,19 +221800,6 @@
     "raises": [],
     "tables": [
      "movimentacoes"
-    ]
-   },
-   "decide": {
-    "args": "p_quem text, p text, p_sim boolean DEFAULT true, p_motivo text DEFAULT NULL",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/desfazer_pagamento.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.decidir_desfazer_pagamento(%L, %L, %L)', (SELECT id FROM public.pagamentos_desfeitos WHERE conta_pagar_id = pg_temp.id(p) ORDER BY (status = 'pendente') DESC, pedido_em DESC LIMIT 1), p_sim, p_motivo))",
-    "raises": [],
-    "tables": [
-     "pagamentos_desfeitos"
     ]
    },
    "conta_agora": {
@@ -222508,21 +223116,6 @@
     "function": "atribui_empresa_do_anexo",
     "msg": "anexos_financeiros: usuario % sem vinculo de escrita na empresa % da entidade",
     "src": "supabase/migrations/20261013120000_anexos_rls_metadados_e_orfaos.sql"
-   },
-   {
-    "function": "fn_transferencia_movimentacao",
-    "msg": "conta de origem deve pertencer à mesma empresa da transferência",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_transferencia_movimentacao",
-    "msg": "conta de destino deve pertencer à mesma empresa da transferência",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
-   },
-   {
-    "function": "fn_transferencia_movimentacao",
-    "msg": "empresa_id deve pertencer a uma empresa acessível ao usuário",
-    "src": "supabase/migrations/20261027120000_transferencias_movimentacao_bilateral.sql"
    },
    {
     "function": "validar_partidas_dobradas",
@@ -224028,6 +224621,96 @@
     "function": "situacao_aprovacao_conta",
     "msg": "conta_pagar_inacessivel",
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "Transferência não encontrada",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "%",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "Escreva o motivo",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "pedir_cancelar_transferencia",
+    "msg": "Já existe um pedido para cancelar esta transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Pedido não encontrado",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Este pedido já foi decidido",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Quem pediu não confirma",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Quem fez a transferência não confirma",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "%",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "decidir_cancelar_transferencia",
+    "msg": "Escreva o motivo da recusa",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "fn_transferencia_movimentacao",
+    "msg": "conta de origem deve pertencer à mesma empresa da transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "fn_transferencia_movimentacao",
+    "msg": "conta de destino deve pertencer à mesma empresa da transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "fn_transferencia_movimentacao",
+    "msg": "empresa_id deve pertencer a uma empresa acessível ao usuário",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "transferencia_protegida",
+    "msg": "Transferência cancelada não volta: faça outra",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "transferencia_protegida",
+    "msg": "Transferência não se exclui: peça o cancelamento",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "transferencia_protegida",
+    "msg": "Transferência feita não muda: peça o cancelamento",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "function": "movimentacao_de_transferencia_protegida",
+    "msg": "Lançamento de transferência não muda nem se exclui: peça o cancelamento da transferência",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
    },
    {
     "function": "acesso_pode",
@@ -226334,6 +227017,19 @@
      ],
      "default": "pendente",
      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'confirmado', 'recusado', 'cancelado'))"
+    },
+    {
+     "table": "transferencias_canceladas",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "cancelado",
+      "confirmado",
+      "pendente",
+      "recusado"
+     ],
+     "default": "pendente",
+     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'confirmado', 'recusado', 'cancelado'))"
     }
    ],
    "usage": {
@@ -227327,6 +228023,7 @@
       "filtra:src/hooks/useAlertas.ts",
       "filtra:src/hooks/useAprovacoes.ts",
       "filtra:src/hooks/useAprovacoesPendentesCount.ts",
+      "filtra:src/hooks/useCancelarTransferencia.ts",
       "filtra:src/hooks/useConciliacaoAudit.ts",
       "filtra:src/hooks/useDesfazerPagamento.ts",
       "filtra:src/hooks/useExpertContext.ts",
@@ -227456,8 +228153,7 @@
       "compara:src/components/cobranca/ReguaStatusPanel.tsx",
       "compara:src/components/conciliacao/ConciliacaoRetroativaPanel.tsx",
       "compara:src/components/dashboard/PlanosAcaoPanel.tsx",
-      "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx",
-      "filtra:src/hooks/useFinancialOperations.ts"
+      "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx"
      ],
      "enviado": [
       "compara:src/components/cobranca/FilaCobrancasPanel.tsx",
@@ -227485,6 +228181,7 @@
       "compara:src/components/dashboard/DashboardExecutivo.tsx",
       "compara:src/components/tesouraria/FluxoInterEmpresas.tsx",
       "compara:src/hooks/useAcordosParcelamento.ts",
+      "compara:src/hooks/useCancelarTransferencia.ts",
       "compara:src/hooks/useContasPagarLogic.calculos.ts",
       "compara:src/hooks/useContasReceberLogic.calculos.ts",
       "compara:src/hooks/useContasReceberLogic.ts",
@@ -227508,7 +228205,6 @@
       "escreve:src/hooks/useContasPagarLogic.ts",
       "escreve:src/hooks/useContasReceberLogic.ts",
       "escreve:src/hooks/useContratos.ts",
-      "escreve:src/hooks/useFinancialOperations.ts",
       "escreve:src/hooks/useOperacoesTributaveis.ts",
       "escreve:src/hooks/usePerDcomp.ts",
       "filtra:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
@@ -227701,6 +228397,7 @@
      ],
      "confirmado": [
       "compara:src/components/contabilidade/LancamentosTabConteudo.tsx",
+      "compara:src/hooks/useCancelarTransferencia.ts",
       "compara:src/hooks/useDesfazerPagamento.ts",
       "escreve:src/components/contas-receber/BaixaAutomaticaDialog.tsx",
       "escreve:supabase/functions/contabilizar-evento/index.ts"
@@ -234450,6 +235147,15 @@
      "authenticated: public.empresa_acessivel(empresa_id)"
     ]
    },
+   "transferencias_canceladas": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres …"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "ufs": {
     "rls": "enabled",
     "SELECT": [
@@ -235438,6 +236144,7 @@
    "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
    "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
    "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+   "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -235450,6 +236157,7 @@
    "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
    "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/cadastro_do_singu.test.sql",
+   "supabase/tests/sql/cancelar_transferencia.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
    "supabase/tests/sql/desfazer_pagamento.test.sql",
    "supabase/tests/sql/devolucao_sinal.test.sql",
@@ -235559,6 +236267,7 @@
    "contas_pagar_transicao_status",
    "contas_que_somam",
    "contas_receber_transicao_status",
+   "decidir_cancelar_transferencia",
    "decidir_desfazer_pagamento",
    "definir_empresa_padrao",
    "definir_exigencia_fornecedor",
@@ -235683,6 +236392,7 @@
    "has_permission",
    "has_role",
    "has_role_in_empresa",
+   "impedimento_cancelar_transferencia",
    "impedimento_desfazer",
    "increment_failed_attempts",
    "internal_job_secret",
@@ -235729,6 +236439,7 @@
    "pagamentos_da_conta",
    "papel_alcada_vincula_empresas",
    "parametro_pagamento",
+   "pedir_cancelar_transferencia",
    "pedir_desfazer_pagamento",
    "pediu_a_conta",
    "pediu_e_quer_pagar",
@@ -250669,6 +251380,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "transferencias_canceladas",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "transferencias_canceladas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "transferencias_canceladas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.impedimento_cancelar_transferencia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "delete",
+    "object": "transferencias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -254040,7 +254791,8 @@
    "devolucoes_sinal",
    "pagamentos_sem_cadastro",
    "compras_encerradas",
-   "pagamentos_desfeitos"
+   "pagamentos_desfeitos",
+   "transferencias_canceladas"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.41,
@@ -255465,6 +256217,7 @@
    "ausencias_alcada": [],
    "parametros_pagamento": [],
    "private.saidas_registradas": [],
+   "transferencias_canceladas": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -255476,9 +256229,9 @@
    "_fx": [],
    "_envios": [],
    "_v": [],
+   "_t": [],
    "_r": [],
    "_m": [],
-   "_t": [],
    "_pares": [],
    "_k": [],
    "_s": [],
@@ -256644,6 +257397,11 @@
     "numeric"
    ],
    [
+    "transferencias_canceladas",
+    "valor",
+    "numeric"
+   ],
+   [
     "_t",
     "valores",
     "text"
@@ -257754,7 +258512,8 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "327/357 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "`transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "327/358 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -267601,9 +268360,23 @@
     }
    ]
   },
+  "src/components/aprovacoes/PedidoDeOutraPessoa.tsx": {
+   "path": "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
+   "lines": 86,
+   "exports": [
+    "function PedidoDeOutraPessoa"
+   ]
+  },
+  "src/components/aprovacoes/PedidosCancelarTransferencia.tsx": {
+   "path": "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
+   "lines": 52,
+   "exports": [
+    "function PedidosCancelarTransferencia"
+   ]
+  },
   "src/components/aprovacoes/PedidosDesfazerPagamento.tsx": {
    "path": "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
-   "lines": 130,
+   "lines": 52,
    "exports": [
     "function PedidosDesfazerPagamento"
    ]
@@ -284990,7 +285763,7 @@
   },
   "src/components/tesouraria/FluxoInterEmpresas.tsx": {
    "path": "src/components/tesouraria/FluxoInterEmpresas.tsx",
-   "lines": 222,
+   "lines": 234,
    "exports": [
     "function FluxoInterEmpresas"
    ],
@@ -285027,6 +285800,13 @@
     "function MatrizCNPJBanco"
    ]
   },
+  "src/components/tesouraria/PedirCancelamentoTransferencia.tsx": {
+   "path": "src/components/tesouraria/PedirCancelamentoTransferencia.tsx",
+   "lines": 54,
+   "exports": [
+    "function PedirCancelamentoTransferencia"
+   ]
+  },
   "src/components/tesouraria/ProjectedCashFlowChart.tsx": {
    "path": "src/components/tesouraria/ProjectedCashFlowChart.tsx",
    "lines": 154,
@@ -285048,6 +285828,16 @@
      "name": "SALDO_MINIMO_ALERTA",
      "value": "1000"
     }
+   ]
+  },
+  "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx": {
+   "path": "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "cancelar transferência com duas pessoas",
+    "pede com o motivo, só para a que está ativa entre contas",
+    "outra pessoa confirma, depois de perguntar"
    ]
   },
   "src/components/tesouraria/__tests__/ProjectedCashFlowChart.test.tsx": {
@@ -292054,6 +292844,68 @@
     "useCancelamentoNFe"
    ]
   },
+  "src/hooks/useCancelarTransferencia.ts": {
+   "path": "src/hooks/useCancelarTransferencia.ts",
+   "lines": 88,
+   "exports": [
+    "interface PedidoCancelamento",
+    "function usePedidosCancelamento",
+    "function usePedirCancelamento",
+    "function useDecidirCancelamento"
+   ],
+   "tables": [
+    {
+     "table": "transferencias_canceladas",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "transferencias_canceladas": [
+     "status"
+    ],
+    "profiles": [
+     "email",
+     "full_name",
+     "id"
+    ]
+   },
+   "rpc": [
+    "decidir_cancelar_transferencia",
+    "pedir_cancelar_transferencia"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'pedidos-cancelar-transferencia'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "confirmado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "usePedidosCancelamento",
+    "usePedirCancelamento",
+    "useDecidirCancelamento"
+   ]
+  },
   "src/hooks/useCashbackSimulador.ts": {
    "path": "src/hooks/useCashbackSimulador.ts",
    "lines": 208,
@@ -295713,7 +296565,7 @@
   },
   "src/hooks/useFinancialOperations.ts": {
    "path": "src/hooks/useFinancialOperations.ts",
-   "lines": 222,
+   "lines": 192,
    "exports": [
     "interface Movimentacao",
     "const MOVIMENTACOES_SAFETY_CAP",
@@ -295722,7 +296574,6 @@
     "interface TransferenciaInput",
     "function useTransferencias",
     "function useCreateTransferencia",
-    "function useCancelTransferencia",
     "function useFormasPagamento",
     "function usePlanoContas"
    ],
@@ -295740,10 +296591,6 @@
      "op": "ref"
     },
     {
-     "table": "transferencias",
-     "op": "select,update"
-    },
-    {
      "table": "plano_contas",
      "op": "select"
     }
@@ -295753,17 +296600,14 @@
      "deleted_at"
     ],
     "transferencias": [
-     "empresa_id",
-     "id",
-     "status"
+     "empresa_id"
     ],
     "plano_contas": [
      "ativo"
     ]
    },
    "errors": [
-    "Erro na transferência: ${error.message}",
-    "Erro: ${error.message}"
+    "Erro na transferência: ${error.message}"
    ],
    "params": [
     {
@@ -295787,19 +296631,9 @@
      "kind": "escreve"
     },
     {
-     "field": "status",
-     "value": "cancelado",
-     "kind": "escreve"
-    },
-    {
      "field": "tipo",
      "value": "ambos",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "concluido",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -295809,7 +296643,6 @@
     "useMovimentacoes",
     "useTransferencias",
     "useCreateTransferencia",
-    "useCancelTransferencia",
     "useFormasPagamento",
     "usePlanoContas"
    ],
@@ -303706,12 +304539,10 @@
   },
   "src/hooks/__tests__/colunasReligadas.test.tsx": {
    "path": "src/hooks/__tests__/colunasReligadas.test.tsx",
-   "lines": 153,
+   "lines": 137,
    "is_test": true,
    "doc": "Testes — valores religados após a migration 20261113163037. Os hooks abaixo descartavam campos do formulário com TODO \"coluna não existe\". Com as colunas criadas em produção, os payloads voltam a levá-los.",
    "tests": [
-    "movimentações e transferências",
-    "cancelar transferência grava cancelado_em",
     "créditos tributários",
     "criarCredito envia documento, fornecedor, base e alíquota",
     "estornarCredito grava o motivo em observacoes",
@@ -325617,7 +326448,7 @@
   },
   "src/pages/Aprovacoes.tsx": {
    "path": "src/pages/Aprovacoes.tsx",
-   "lines": 93,
+   "lines": 95,
    "exports": [
     "default Aprovacoes"
    ],
@@ -358804,6 +359635,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql": {
+   "path": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+   "lines": 307,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -358987,6 +359823,12 @@
     "SELECT is(pg_temp.chave('validada', s3, gen_random_uuid(), jsonb_build_object('chave_pix', '11988887777', 'tipo_chave', 'PHONE', 'validada_em', now() + interval …",
     "SELECT is(pg_temp.chave('validada', s3, k5, jsonb_build_object('chave_pix', '11988887777', 'tipo_chave', 'PHONE', 'validada_em', now() - interval '1 day')), 'ok …"
    ],
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/cancelar_transferencia.test.sql": {
+   "path": "supabase/tests/sql/cancelar_transferencia.test.sql",
+   "lines": 97,
+   "is_test": true,
    "uses_service_role": true
   },
   "supabase/tests/sql/catalogos_tributarios.test.sql": {
@@ -359272,10 +360114,31 @@
   }
  },
  "git": {
-  "sha": "d45d31aaad71666da81c2ecbd445c657c97a7f9a",
+  "sha": "35ce96cfd1a381694cdc49f44cda1810baa0e1e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "35ce96c",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)",
+    "files": [
+     "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
+     "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
+     "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
+     "src/components/tesouraria/FluxoInterEmpresas.tsx",
+     "src/components/tesouraria/PedirCancelamentoTransferencia.tsx",
+     "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+     "src/hooks/__tests__/colunasReligadas.test.tsx",
+     "src/hooks/useCancelarTransferencia.ts",
+     "src/hooks/useFinancialOperations.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Aprovacoes.tsx",
+     "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+     "supabase/tests/sql/cancelar_transferencia.test.sql"
+    ]
+   },
    {
     "sha": "d45d31a",
     "date": "2026-12-29",
@@ -360018,25 +360881,6 @@
      "supabase/tests/sql/ida_e_volta_supply.test.sql",
      "supabase/tests/sql/trava_pix_fornecedor.test.sql"
     ]
-   },
-   {
-    "sha": "6406240",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: onboarding tributário não perde a empresa nem promete o que não entrega (#1420)",
-    "files": [
-     "src/components/tributario/onboarding/StepConvidarContador.test.tsx",
-     "src/components/tributario/onboarding/StepConvidarContador.tsx",
-     "src/lib/csv-importer.ts",
-     "src/pages/tributario/HistoricoFinanceiro.tsx",
-     "src/pages/tributario/OnboardingTributario.helpers.ts",
-     "src/pages/tributario/OnboardingTributario.parts.tsx",
-     "src/pages/tributario/OnboardingTributario.tsx",
-     "src/pages/tributario/RecomendacaoExecutiva.tsx",
-     "src/pages/tributario/__tests__/OnboardingTributario.empresa.test.tsx",
-     "supabase/functions/convidar-contador/index.test.ts",
-     "supabase/functions/convidar-contador/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -360050,7 +360894,7 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    6
    ],
    [
     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
@@ -360071,6 +360915,18 @@
    [
     "src/hooks/useSituacaoAprovacaoConta.ts",
     4
+   ],
+   [
+    "src/components/tesouraria/FluxoInterEmpresas.tsx",
+    3
+   ],
+   [
+    "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
+    3
+   ],
+   [
+    "src/pages/Aprovacoes.tsx",
+    3
    ],
    [
     "src/lib/alcadaPagamento.ts",
@@ -360107,18 +360963,6 @@
    [
     "supabase/tests/sql/ida_e_volta_supply.test.sql",
     3
-   ],
-   [
-    "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-    3
-   ],
-   [
-    "env.manifest.json",
-    3
-   ],
-   [
-    "src/components/aprovacoes/QuemAssina.tsx",
-    2
    ]
   ]
  }
