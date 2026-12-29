@@ -7,7 +7,8 @@
 -- sozinho quando o aviso é aceito, ou quando é aceito outro, mais novo, sobre o mesmo assunto. Nenhuma conta, parcela
 -- ou valor muda.
 --
--- "Mais novo" é pela hora em que o fato aconteceu, e não pela chegada: os avisos chegam em qualquer ordem.
+-- "Mais novo" é pela hora em que o fato aconteceu, e não pela chegada: os avisos chegam em qualquer ordem. Hora no
+-- futuro, ou ausente, vale a da chegada (LEAST ignora nulo).
 
 -- O assunto de um aviso: a compra e, quando houver, a ocorrência, a triagem ou o recebimento. Um aviso aceito só encerra
 -- a recusa do mesmo tipo e do mesmo assunto.
@@ -45,12 +46,17 @@ BEGIN
 
   SELECT * INTO i FROM public.evento_inbox x WHERE x.evento_id = NEW.evento_id;
   v_oc := private.oc_do_evento(i.ids, i.dados);
+  -- A mesma trava de quem processa a compra: a recusa solta a dela ao se desfazer. Sem retomar, o aviso certo e o errado
+  -- que chegam juntos não se veem, e o alerta ficaria aberto sem motivo. Outra trava aqui daria espera cruzada.
+  IF v_oc IS NOT NULL THEN
+    PERFORM pg_advisory_xact_lock(hashtextextended('pagamento.solicitado:' || v_oc::text, 0));
+  END IF;
   -- Aviso velho que chega depois do certo, já aceito: não há o que corrigir.
   IF v_oc IS NOT NULL AND EXISTS (
     SELECT 1 FROM public.evento_inbox o
      WHERE o.tipo = i.tipo AND o.processado_em IS NOT NULL AND private.oc_do_evento(o.ids, o.dados) = v_oc
        AND private.assunto_do_aviso(o.ids, o.dados) = private.assunto_do_aviso(i.ids, i.dados)
-       AND (COALESCE(o.ocorrido_em, o.recebido_em), o.recebido_em) > (COALESCE(i.ocorrido_em, i.recebido_em), i.recebido_em)) THEN
+       AND (LEAST(o.ocorrido_em, o.recebido_em), o.recebido_em) > (LEAST(i.ocorrido_em, i.recebido_em), i.recebido_em)) THEN
     RETURN NULL;
   END IF;
   SELECT (array_agg(p.empresa_id))[1], max(p.compra_numero) INTO v_empresa, v_compra
@@ -81,7 +87,7 @@ BEGIN
   INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url, metadata)
   SELECT DISTINCT u.user_id, v_empresa, 'aviso_recusado', 'Aviso de compra recusado', v_mensagem, 'alta', v_oc, 'compra', '/contas-pagar',
          jsonb_build_object('evento_id', NEW.evento_id, 'tipo', NEW.tipo, 'motivo', NEW.erro, 'assunto', private.assunto_do_aviso(i.ids, i.dados),
-                            'ocorrido_em', COALESCE(i.ocorrido_em, i.recebido_em), 'recebido_em', i.recebido_em)
+                            'ocorrido_em', LEAST(i.ocorrido_em, i.recebido_em), 'recebido_em', i.recebido_em)
     FROM public.user_empresas u
    WHERE (v_empresa IS NULL OR u.empresa_id = v_empresa) AND u.ativo
      AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = u.user_id AND r.role IN ('admin', 'financeiro') AND r.is_active);
@@ -100,12 +106,17 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
 AS $function$
+DECLARE
+  v_oc uuid := private.oc_do_evento(NEW.ids, NEW.dados);
 BEGIN
+  IF v_oc IS NULL THEN
+    RETURN NULL;
+  END IF;
+  PERFORM pg_advisory_xact_lock(hashtextextended('pagamento.solicitado:' || v_oc::text, 0));
   UPDATE public.alertas SET lido = true, status = 'resolvido'
    WHERE tipo = 'aviso_recusado' AND status IS DISTINCT FROM 'resolvido' AND metadata ->> 'tipo' = NEW.tipo
-     AND private.oc_do_evento(NEW.ids, NEW.dados) IS NOT NULL
      AND metadata ->> 'assunto' = private.assunto_do_aviso(NEW.ids, NEW.dados)
-     AND ((metadata ->> 'ocorrido_em')::timestamptz, (metadata ->> 'recebido_em')::timestamptz) < (COALESCE(NEW.ocorrido_em, NEW.recebido_em), NEW.recebido_em);
+     AND ((metadata ->> 'ocorrido_em')::timestamptz, (metadata ->> 'recebido_em')::timestamptz) < (LEAST(NEW.ocorrido_em, NEW.recebido_em), NEW.recebido_em);
   RETURN NULL;
 EXCEPTION WHEN OTHERS THEN
   -- Aceitar o aviso vale mais que fechar o alerta.
