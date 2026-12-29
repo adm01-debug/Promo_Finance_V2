@@ -176,3 +176,76 @@ Deno.test({
     }
   },
 });
+
+Deno.test({
+  name: 'Bitrix24 Webhook: kill-switch corta o POST antes de qualquer escrita',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    Deno.env.get = (key: string) => {
+      if (key === 'SUPABASE_URL') return 'https://test.supabase.co';
+      if (key === 'SUPABASE_SERVICE_ROLE_KEY') return 'test-service-key';
+      if (key === 'BITRIX24_WEBHOOK_SECRET') return 'bitrix-secret';
+      if (key === 'INTEGRACOES_DESATIVADAS') return 'bling, bitrix24 ,asaas';
+      return originalEnvGet(key);
+    };
+    const originalFetch = globalThis.fetch;
+    let fetchChamado = false;
+    globalThis.fetch = async () => {
+      fetchChamado = true;
+      return new Response(JSON.stringify(null), { status: 200 });
+    };
+    try {
+      const response = await handler(
+        new Request('http://localhost/bitrix24-webhook', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-webhook-token': 'bitrix-secret',
+          },
+          body: JSON.stringify({ event: 'ONCRMDEALADD', data: { FIELDS: { ID: '1' } } }),
+        })
+      );
+
+      assertEquals(response.status, 503);
+      const body = await response.json();
+      assertEquals(body.error, 'integracao_desativada');
+      assertEquals(fetchChamado, false);
+    } finally {
+      globalThis.fetch = originalFetch;
+      restoreEnv();
+    }
+  },
+});
+
+Deno.test({
+  name: 'Bitrix24 Webhook: kill-switch nao afeta outros servicos desativados',
+  sanitizeOps: false,
+  sanitizeResources: false,
+  async fn() {
+    Deno.env.get = (key: string) => {
+      if (key === 'SUPABASE_URL') return 'https://test.supabase.co';
+      if (key === 'SUPABASE_SERVICE_ROLE_KEY') return 'test-service-key';
+      if (key === 'BITRIX24_WEBHOOK_SECRET') return 'bitrix-secret';
+      if (key === 'INTEGRACOES_DESATIVADAS') return 'bling,asaas';
+      return originalEnvGet(key);
+    };
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => new Response(JSON.stringify(null), { status: 200 });
+    try {
+      const response = await handler(
+        new Request('http://localhost/bitrix24-webhook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-webhook-token': 'bitrix-secret' },
+          body: JSON.stringify({ event: 'ONCRMDEALADD', data: { FIELDS: { ID: '1' } } }),
+        })
+      );
+
+      // Nao e 503: o bitrix24 segue ativo, o fluxo normal prossegue.
+      assertEquals(response.status !== 503, true);
+    } finally {
+      globalThis.fetch = originalFetch;
+      restoreEnv();
+    }
+  },
+});
