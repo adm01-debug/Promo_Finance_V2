@@ -28,3 +28,31 @@ Banco: pg-descartavel `fin-e016` (127.0.0.1:32817), copia do schema real.
 
 ## Idempotencia
 Migration aplicada 2x seguidas: rc=0 nas duas.
+
+---
+
+## Correção do laudo do Comex (nivel 3)
+
+Defeito apontado: o gatilho só escutava `notas_fiscais` (`after insert or update of status`), mas o vínculo com o pedido chega **depois** quando a NF já nasce `autorizada` (NF importada). Nesse caminho o `nf.autorizada` nunca saía.
+
+Causa: a publicação morava dentro do gatilho da NF e dependia de já existir linha em `nota_fiscal_pedidos` no instante do INSERT/UPDATE de status.
+
+Correção:
+1. A publicação por vínculo virou `private.notas_fiscais_publica_nf_autorizada_do_vinculo(nota_fiscal_id, champions_pedido_id)` — só age se a NF está `autorizada` e o vínculo ainda não tem `evento_id`.
+2. O gatilho da NF passa a chamar essa função por vínculo.
+3. Novo gatilho `nota_fiscal_pedidos_publica_para_nf_autorizada` em `nota_fiscal_pedidos` (`after insert or update of champions_pedido_id, nota_fiscal_id`) publica para a NF já autorizada.
+
+Ensaio no banco de estrutura real (`fin-nf`, 520/520 funções md5 iguais a produção), todos dentro de transação com rollback no fim:
+
+| Caso | Antes | Depois |
+|---|---|---|
+| A. NF nasce `autorizada`, vínculo criado depois | 0 evento | **1 evento**, chave `nf.autorizada:<nf>:PED-9001`, vínculo e NF marcados |
+| A'. UPDATE no vínculo depois (sem mudar pedido) | — | continua **1** evento |
+| B. NF `rascunho` → vínculo → `autorizada` | 1 evento | 1 evento |
+| C. Dois pedidos na mesma NF, ambos depois | — | 2 eventos, 2 vínculos marcados |
+| D. `autorizada` → `cancelada` → `autorizada` | não duplicava | continua 1 evento |
+| E. Sem destino ativo | NF grava, falha registrada | igual: NF `autorizada`, 1 linha em `evento_publicacao_falha` |
+
+Volta: remove os 3 gatilhos/funções, a tabela e a coluna; 0 restos. Reaplicar a migration devolve tudo (`rc=0` nas 2 vezes, idempotente).
+
+O aviso nunca derruba o fato: `eventos_publicar` devolve `sem_destino_ativo` e a NF grava; o erro fica registrado em `evento_publicacao_falha`.
