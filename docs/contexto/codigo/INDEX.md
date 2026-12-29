@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1861ff901bd581641fc38f4a67d8c9767ee38930` (2026-12-29T20:02:37-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3095102730872fbd22151c8f77fbd0d0101aecc0` (2026-12-29T20:32:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5615 |
 | arquivos_codigo | 3636 |
-| linhas_codigo | 609583 |
+| linhas_codigo | 609587 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -513,8 +513,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (17)
 - scripts/integrity/baseline/schema-counts.json (17)
 - .github/workflows/ci.yml (16)
-- docs/ci/README.md (14)
 - .env.example (13)
+- docs/ci/README.md (13)
 - supabase/functions/_shared/create-handler-gate_test.ts (13)
 - supabase/functions/_shared/testing/contracts.registry.ts (13)
 - scripts/integrity/baseline/expected-policies.json (12)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `3095102` fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)
 - 2026-12-29 `1861ff9` fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)
 - 2026-12-29 `2e046a2` feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)
 - 2026-12-29 `0615a52` feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `b0d8707` fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)
 - 2026-12-28 `adc9197` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)
 - 2026-12-28 `1784ca5` chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)
-- 2026-12-28 `c3f70d5` chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

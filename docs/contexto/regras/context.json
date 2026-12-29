@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1861ff901bd581641fc38f4a67d8c9767ee38930",
+  "sha": "3095102730872fbd22151c8f77fbd0d0101aecc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-29 23:14 UTC",
+  "generated_at": "2026-12-29 23:34 UTC",
   "files_total": 5648,
   "code_files": 5083,
-  "code_lines": 741455
+  "code_lines": 741459
  },
  "version": "1.3.2",
- "facts_hash": "352cd1ba29e957fb",
+ "facts_hash": "4343be3ab1b3f4b0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -100834,7 +100834,7 @@
   {
    "module": "src/components",
    "files": 1314,
-   "lines": 214323,
+   "lines": 214327,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -284717,7 +284717,7 @@
   },
   "src/components/offline/OfflineBanner.tsx": {
    "path": "src/components/offline/OfflineBanner.tsx",
-   "lines": 217,
+   "lines": 221,
    "exports": [
     "const OfflineBanner",
     "function OfflineIndicator"
@@ -361805,10 +361805,19 @@
   }
  },
  "git": {
-  "sha": "1861ff901bd581641fc38f4a67d8c9767ee38930",
+  "sha": "3095102730872fbd22151c8f77fbd0d0101aecc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "3095102",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)",
+    "files": [
+     "src/components/offline/OfflineBanner.tsx"
+    ]
+   },
    {
     "sha": "1861ff9",
     "date": "2026-12-29",
@@ -362396,21 +362405,6 @@
      "src/components/tesouraria/FluxoInterEmpresas.tsx",
      "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx"
     ]
-   },
-   {
-    "sha": "1f56842",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)",
-    "files": [
-     "scripts/integrity/16_isolamento_empresa.sql",
-     "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-     "supabase/migrations/20261229160000_escopo_de_empresa_nas_regras.sql",
-     "supabase/migrations/20261229160050_papeis_so_de_leitura.sql",
-     "supabase/tests/sql/alcada_pela_api.test.sql",
-     "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
-     "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -362428,7 +362422,7 @@
    ],
    [
     "supabase/tests/sql/alcada_pela_api.test.sql",
-    5
+    4
    ],
    [
     "src/pages/Aprovacoes.tsx",
@@ -362463,8 +362457,8 @@
     3
    ],
    [
-    "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-    3
+    "src/components/offline/OfflineBanner.tsx",
+    2
    ],
    [
     "env.manifest.json",

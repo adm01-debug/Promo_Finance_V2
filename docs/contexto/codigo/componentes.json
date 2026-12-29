@@ -9776,7 +9776,7 @@
     "OfflineIndicator"
    ],
    "export_default": "OfflineBanner",
-   "linhas": 216,
+   "linhas": 220,
    "dominio": "components/offline",
    "hooks_locais": [
     "useNetworkStatus",

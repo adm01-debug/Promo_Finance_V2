@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1861ff901bd581641fc38f4a67d8c9767ee38930",
+  "commit": "3095102730872fbd22151c8f77fbd0d0101aecc0",
   "branch": "main",
-  "data_commit": "2026-12-29T20:02:37-03:00",
+  "data_commit": "2026-12-29T20:32:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "3095102",
+    "data": "2026-12-29",
+    "assunto": "fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)"
+   },
    {
     "sha": "1861ff9",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "6ff21dc",
     "data": "2026-12-28",
     "assunto": "feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)"
-   },
-   {
-    "sha": "fc159b9",
-    "data": "2026-12-28",
-    "assunto": "feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)"
    }
   ],
-  "arquivos_mudados_7d": 1404,
+  "arquivos_mudados_7d": 1401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -222,11 +222,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 14
+    "arquivo": ".env.example",
+    "mudancas": 13
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 13
    },
    {
@@ -270,10 +270,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/ci/kpi.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/generate-env-manifest.mjs",
     "mudancas": 10
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 345
+    "commits": 342
    },
    {
     "autor": "Copilot",
-    "commits": 61
+    "commits": 60
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5615,
   "arquivos_codigo": 3636,
-  "linhas_codigo": 609583,
+  "linhas_codigo": 609587,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -720,7 +720,7 @@
   },
   "src/components": {
    "arquivos": 1314,
-   "linhas": 213009
+   "linhas": 213013
   },
   "src/config": {
    "arquivos": 3,
