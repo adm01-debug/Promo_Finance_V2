@@ -15,6 +15,12 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  IF private.dia_do_lancamento(NEW.data_movimentacao) < (now() AT TIME ZONE 'America/Sao_Paulo')::date
+     AND length(btrim(COALESCE(NEW.observacoes, ''))) < 5 THEN
+    RAISE EXCEPTION 'Diga por que a data é anterior a hoje'
+      USING ERRCODE = '22023', HINT = 'Escreva o motivo nas observações do pagamento.';
+  END IF;
+
   -- Dois pagamentos simultâneos da mesma conta não gastam o mesmo comprovante.
   PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0));
 

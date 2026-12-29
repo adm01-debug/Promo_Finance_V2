@@ -5,6 +5,7 @@
 |---|---|---|---|---|---|
 | private.contas_dispensadas_depois | conta_pagar_id | public.contas_pagar | id | CASCADE | NO ACTION |
 | private.fornecedor_chaves | fornecedor_id | public.fornecedores | id | CASCADE | NO ACTION |
+| private.saidas_registradas | conta_pagar_id | public.contas_pagar | id | CASCADE | NO ACTION |
 | public.acoes_recomendadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | cliente_id | public.clientes | id | NO ACTION | NO ACTION |
 | public.acordos_parcelamento | created_by | auth.users | id | NO ACTION | NO ACTION |

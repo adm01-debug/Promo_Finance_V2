@@ -47,7 +47,7 @@ BEGIN
 
   -- Alçada por papel (A9 / DD-43): até o limite aprova o analista financeiro;
   -- acima, só a Diretora Financeira, sem teto. O valor que conta é o maior entre
-  -- a conta, o total da ordem de compra e a soma do dia para quem recebe.
+  -- a conta, o total da ordem de compra e o que soma para quem recebe, no dia e em sete dias.
   v_valor_alcada := private.valor_para_alcada(v_conta_pagar_id, v_valor);
   -- Sem fornecedor cadastrado, a faixa é a mesma. A tarifa só dispensa aprovação até o limite.
   IF (NOT private.dispensa_aprovacao(v_conta_pagar_id, v_fornecedor_id, v_categoria_id)
@@ -58,7 +58,7 @@ BEGIN
     IF NOT v_substituto THEN
       RAISE EXCEPTION 'alcada_insuficiente' USING ERRCODE = '42501',
         DETAIL = format(
-          'Pagamento de R$ %s (R$ %s na alçada, com a ordem de compra e a soma do dia): até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira.',
+          'Pagamento de R$ %s (R$ %s na alçada, com a ordem de compra e o que soma para quem recebe): até R$ %s aprova o analista financeiro; acima, a Diretora Financeira ou um sócio.',
           v_valor, v_valor_alcada, private.alcada_limite_analista()
         );
     END IF;

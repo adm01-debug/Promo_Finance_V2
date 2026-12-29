@@ -83,6 +83,10 @@ BEGIN
   IF v_dia > v_hoje THEN
     RAISE EXCEPTION 'A data do pagamento não pode ser futura' USING ERRCODE = '42501';
   END IF;
+  -- Data anterior é só informação, e pede motivo: entra pelo registro de pagamento, que o guarda.
+  IF v_dia < v_hoje AND v_uid IS NOT NULL AND v_caixa = 0 THEN
+    RAISE EXCEPTION 'Data anterior a hoje só pela tela de pagamento, com o motivo' USING ERRCODE = '42501';
+  END IF;
   NEW.data_pagamento := COALESCE(NEW.data_pagamento, v_dia);
   v_montante := GREATEST(OLD.valor, NEW.valor, v_saida);
 
@@ -112,9 +116,9 @@ BEGIN
         ELSE 'Pagamento a fornecedor exige aprovação na alçada' END
       USING ERRCODE = '42501',
             DETAIL = format(
-              'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima só a Diretora Financeira (contam a ordem de compra e a soma do dia)',
+              'conta_pagar %s: valor %s; até R$ %s aprova o analista financeiro, acima a Diretora Financeira ou um sócio (contam a ordem de compra e o que soma para quem recebe, no dia e em sete dias)',
               NEW.id, v_montante, private.alcada_limite_analista()),
-            HINT = 'Peça nova aprovação: o valor, o fornecedor ou a soma do dia mudou. Com juros ou multa, corrija antes o valor da conta.';
+            HINT = 'Peça nova aprovação: o valor, o fornecedor ou a soma para quem recebe mudou. Com juros ou multa, corrija antes o valor da conta.';
   END IF;
 
   -- Quem pediu não registra a saída do dinheiro. A conciliação só confirma o que o extrato mostra, e

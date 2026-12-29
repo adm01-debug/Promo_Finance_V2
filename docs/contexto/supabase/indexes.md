@@ -7,6 +7,9 @@ Uso e tamanho em `stats.md`.
 | private.contas_dispensadas_depois | contas_dispensadas_depois_pkey | btree | conta_pagar_id | sim | sim |  |
 | private.fornecedor_chaves | fornecedor_chaves_fornecedor | btree | fornecedor_id | não | sim |  |
 | private.fornecedor_chaves | fornecedor_chaves_pkey | btree | chave, fornecedor_id | sim | sim |  |
+| private.saidas_registradas | saidas_registradas_conta | btree | conta_pagar_id | não | sim |  |
+| private.saidas_registradas | saidas_registradas_em | btree | registrado_em | não | sim |  |
+| private.saidas_registradas | saidas_registradas_pkey | btree | id | sim | sim |  |
 | private.singu_chaves_pix | singu_chaves_pix_empresa | btree | singu_empresa_id | não | sim |  |
 | private.singu_chaves_pix | singu_chaves_pix_pkey | btree | singu_chave_pix_id | sim | sim |  |
 | public.acesso_auditoria | acesso_auditoria_colaborador_idx | btree | colaborador_id, criado_em | não | sim |  |

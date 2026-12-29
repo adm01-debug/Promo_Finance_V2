@@ -21,6 +21,16 @@ AS $function$
     SELECT 'forn:' || x.id FROM cadastros x
     UNION
     SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id
+    UNION   -- outro CNPJ da mesma empresa
+    SELECT 'raiz:' || left(d.doc, 8) FROM (
+      SELECT upper(regexp_replace(COALESCE(p_documento, ''), '[^0-9A-Za-z]', '', 'g')) AS doc
+      UNION ALL
+      SELECT upper(regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '[^0-9A-Za-z]', '', 'g'))
+        FROM cadastros x JOIN public.fornecedores f ON f.id = x.id) d
+     WHERE length(d.doc) = 14
+    UNION   -- outro cadastro com a mesma chave PIX; a revogada continua dizendo quem recebia por ela
+    SELECT 'pix:' || private.normalizar_chave_pix(c.chave_pix, c.tipo_chave)
+      FROM cadastros x JOIN public.fornecedor_chaves_pix c ON c.fornecedor_id = x.id
     UNION
     SELECT 'tarifa-bancaria' WHERE private.categoria_sem_aprovacao(p_categoria_id)
   )

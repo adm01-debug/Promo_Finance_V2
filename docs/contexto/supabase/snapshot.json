@@ -2032,6 +2032,84 @@
         "comment": null,
         "default": null,
         "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conta_pagar_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": false,
+        "position": 3,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_informada",
+        "nullable": true,
+        "position": 4,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registrado_por",
+        "nullable": true,
+        "position": 5,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "clock_timestamp()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registrado_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "singu_chave_pix_id",
@@ -63036,6 +63114,59 @@
       },
       {
         "columns": [
+          "conta_pagar_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (conta_pagar_id) REFERENCES contas_pagar(id) ON DELETE CASCADE",
+        "name": "saidas_registradas_conta_pagar_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contas_pagar",
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "saidas_registradas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor > 0::numeric)",
+        "name": "saidas_registradas_valor_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "private",
+        "table": "saidas_registradas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "singu_chave_pix_id"
         ],
         "deferrable": false,
@@ -84568,9 +84699,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
@@ -84872,9 +85007,13 @@
             {
               "file": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
@@ -85254,9 +85393,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.chaves_do_recebedor",
@@ -85297,9 +85440,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.chaves_do_cadastro",
@@ -85456,15 +85603,19 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
+            "private.contas_que_somam",
             "private.dispensa_aprovacao",
-            "private.trava_fornecedor",
-            "private.valor_para_alcada"
+            "private.trava_fornecedor"
           ],
           "triggers": [],
           "views": []
@@ -85474,7 +85625,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "0063d43808a9e49a",
+        "definition_sha": "ebb766626122ea71",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -85533,9 +85684,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.aprovar_solicitacao_pagamento"
@@ -85626,7 +85781,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "89c137db19e73955",
+        "definition_sha": "2d4272e9d05e264d",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -85905,6 +86060,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_conta_pagar_id uuid, p_dia date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.valor_para_alcada",
+            "public.situacao_aprovacao_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5552ff660e45a984",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "contas_que_somam",
+        "owner": "postgres",
+        "returns": "TABLE(conta_pagar_id uuid, valor numeric, no_dia boolean, na_semana boolean)",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -86023,13 +86216,18 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "private.contas_que_somam",
             "private.impedimento_desfazer",
-            "private.valor_para_alcada",
+            "private.pagamento_manual_exige_comprovante",
             "public.decidir_desfazer_pagamento"
           ],
           "triggers": [],
@@ -86066,9 +86264,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -86190,9 +86392,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.dupla_avisa",
@@ -86352,9 +86558,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.aprovar_solicitacao_pagamento"
@@ -86436,9 +86646,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.categoria_dispensada",
@@ -86813,14 +87027,19 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.confere_devido_da_compra",
             "private.pagamento_dentro_do_devido",
-            "private.saldo_ajustavel"
+            "private.saldo_ajustavel",
+            "public.reservar_pix_fornecedor"
           ],
           "triggers": [],
           "views": []
@@ -87025,9 +87244,13 @@
             {
               "file": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.chaves_do_cadastro",
@@ -87077,11 +87300,16 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
+            "private.chaves_do_recebedor",
             "public.reservar_pix_fornecedor"
           ],
           "triggers": [],
@@ -87322,9 +87550,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "private.contas_pagar_protege_devolucao",
@@ -87375,7 +87607,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "e25e18e454337b82",
+        "definition_sha": "212e3d45465ff077",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -87405,9 +87637,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87482,11 +87718,16 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "private.contas_que_somam",
             "private.dupla_libera_em"
           ],
           "triggers": [],
@@ -87560,9 +87801,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87823,9 +88068,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87865,9 +88114,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -87927,6 +88180,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "refaz_encerramento",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contas_pagar.trg_registra_saida"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "fe48e8430d63de03",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registra_saida",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "private",
@@ -88033,9 +88323,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.categoria_dispensada_so_admin",
@@ -88191,13 +88485,18 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
             "private.contas_pagar_fornecedor_cadastrado",
+            "private.tem_lastro",
             "public.situacao_aprovacao_conta"
           ],
           "triggers": [],
@@ -88308,9 +88607,13 @@
             {
               "file": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
@@ -88348,9 +88651,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.dupla_avisa",
@@ -88423,11 +88730,52 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
-              "hits": 3
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 2
             }
           ],
           "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.contas_que_somam"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5699b7d5aaccefe2",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "tem_lastro",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conta_pagar_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.assinatura_grava_valor_visto",
@@ -88542,9 +88890,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -88584,9 +88936,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.reservar_pix_fornecedor"
@@ -88625,9 +88981,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -88722,9 +89082,13 @@
             {
               "file": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "private.assinatura_grava_valor_visto",
@@ -88746,7 +89110,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "8b5b1dcac3a4a5b5",
+        "definition_sha": "b28f7a109c819cb4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -89393,7 +89757,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e8228fb0bf0ad01c",
+        "definition_sha": "415feb6fe5d08481",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92495,7 +92859,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 130,
+          "code_total_files": 131,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -101023,7 +101387,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "10ae437dc4dea37c",
+        "definition_sha": "87c9c995a7856453",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -102243,7 +102607,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6082fcdaff1beb1c",
+        "definition_sha": "fdebc8ecdb56b238",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -112204,6 +112568,48 @@
         "predicate": null,
         "schema": "private",
         "table": "fornecedor_chaves"
+      },
+      {
+        "columns": [
+          "conta_pagar_id"
+        ],
+        "definition": "CREATE INDEX saidas_registradas_conta ON private.saidas_registradas USING btree (conta_pagar_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "saidas_registradas_conta",
+        "predicate": null,
+        "schema": "private",
+        "table": "saidas_registradas"
+      },
+      {
+        "columns": [
+          "registrado_em"
+        ],
+        "definition": "CREATE INDEX saidas_registradas_em ON private.saidas_registradas USING btree (registrado_em)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "saidas_registradas_em",
+        "predicate": null,
+        "schema": "private",
+        "table": "saidas_registradas"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX saidas_registradas_pkey ON private.saidas_registradas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "saidas_registradas_pkey",
+        "predicate": null,
+        "schema": "private",
+        "table": "saidas_registradas"
       },
       {
         "columns": [
@@ -135053,6 +135459,12 @@
         "statements": 3,
         "statements_sha": "6b98bbfc51f25e31",
         "version": "20261229180100"
+      },
+      {
+        "name": "soma_por_recebedor_pelo_registro",
+        "statements": 21,
+        "statements_sha": "623136dc79bfbf3e",
+        "version": "20261229190100"
       }
     ],
     "policies": [
@@ -145704,6 +146116,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "saidas_registradas_id_seq",
+        "owned_by": "private.saidas_registradas.id",
+        "schema": "private",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "acesso_auditoria_id_seq",
         "owned_by": "public.acesso_auditoria.id",
         "schema": "public",
@@ -145907,6 +146328,21 @@
         "partition_key": null,
         "replica_identity": "default",
         "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "private"
+      },
+      {
+        "comment": "Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "saidas_registradas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": false,
         "rls_forced": false,
         "schema": "private"
       },
@@ -151764,6 +152200,17 @@
         "function": "private.refaz_encerramento",
         "level": "ROW",
         "name": "trg_pagamento_desfeito_refaz_encerramento",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_registra_saida AFTER UPDATE OF status, valor_pago ON contas_pagar FOR EACH ROW EXECUTE FUNCTION private.registra_saida()",
+        "events": "UPDATE",
+        "function": "private.registra_saida",
+        "level": "ROW",
+        "name": "trg_registra_saida",
         "schema": "public",
         "status": "enabled",
         "table": "contas_pagar",

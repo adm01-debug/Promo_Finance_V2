@@ -6,6 +6,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 |---|---|---|---|---|---|---|
 | [private.contas_dispensadas_depois](tables/private/contas_dispensadas_depois.md) | table | sim | 0 | 4 | não |  |
 | [private.fornecedor_chaves](tables/private/fornecedor_chaves.md) | table | sim | 0 | 2 | não |  |
+| [private.saidas_registradas](tables/private/saidas_registradas.md) | table | não | 0 | 6 | não | Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação. |
 | [private.singu_chaves_pix](tables/private/singu_chaves_pix.md) | table | sim | 0 | 13 | não |  |
 | [public.acesso_auditoria](tables/public/acesso_auditoria.md) | table | sim | 1 | 11 | não |  |
 | [public.acesso_delegacao](tables/public/acesso_delegacao.md) | table | sim | 1 | 8 | não |  |

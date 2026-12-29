@@ -1300,3 +1300,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229170400 | [saldo_pelas_pecas_aprovadas_e_quem_pediu](migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql) | 21 |
 | 20261229180000 | [assinatura_dupla_na_ausencia](migrations/20261229180000_assinatura_dupla_na_ausencia.sql) | 67 |
 | 20261229180100 | [quem_pediu_para_quem_assina](migrations/20261229180100_quem_pediu_para_quem_assina.sql) | 3 |
+| 20261229190100 | [soma_por_recebedor_pelo_registro](migrations/20261229190100_soma_por_recebedor_pelo_registro.sql) | 21 |

@@ -2,6 +2,7 @@
 
 | sequence | tipo | start | incremento | cycle | pertence a |
 |---|---|---|---|---|---|
+| private.saidas_registradas_id_seq | bigint | 1 | 1 | não | private.saidas_registradas.id |
 | public.acesso_auditoria_id_seq | bigint | 1 | 1 | não | public.acesso_auditoria.id |
 | public.driver_locations_id_seq | bigint | 1 | 1 | não |  |
 | public.evento_publicacao_falha_id_seq | bigint | 1 | 1 | não | public.evento_publicacao_falha.id |

@@ -64,9 +64,7 @@ BEGIN
   END IF;
 
   IF p_valor IS NULL OR p_valor <= 0
-     OR p_valor > v_conta.valor - GREATEST(coalesce(v_conta.valor_pago, 0), (
-          SELECT coalesce(sum(t.valor), 0) FROM public.asaas_transfers t
-           WHERE t.conta_pagar_id = v_conta.id AND coalesce(t.status, '') NOT IN ('FAILED', 'CANCELLED'))) THEN
+     OR p_valor > v_conta.valor - private.ja_saiu(v_conta.id, v_conta.valor_pago) THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'valor_invalido',
       'mensagem', 'O valor precisa ser positivo e no máximo o saldo da conta.');
   END IF;
@@ -118,7 +116,7 @@ BEGIN
   IF NOT private.pagamento_fornecedor_aprovado(v_conta.id, GREATEST(v_conta.valor, p_valor)) THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'sem_aprovacao_na_alcada',
       'mensagem', format(
-        'Pagamento sem aprovação na alçada: até R$ %s aprova o analista financeiro; acima, só a Diretora Financeira. Contam a ordem de compra e a soma do dia do fornecedor.',
+        'Pagamento sem aprovação na alçada: até R$ %s aprova o analista financeiro; acima, a Diretora Financeira ou um sócio. Contam a ordem de compra e o que soma para o fornecedor.',
         private.alcada_limite_analista()));
   END IF;
 

@@ -83,6 +83,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | private.contas_dispensadas_depois | contas_dispensadas_depois_conta_pagar_id_fkey | conta_pagar_id | CASCADE |
+| private.saidas_registradas | saidas_registradas_conta_pagar_id_fkey | conta_pagar_id | CASCADE |
 | public.asaas_reconciliation_suggestions | asaas_reconciliation_suggestions_contas_pagar_id_fkey | contas_pagar_id | NO ACTION |
 | public.asaas_transfers | asaas_transfers_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
 | public.boletos | boletos_conta_pagar_id_fkey | conta_pagar_id | NO ACTION |
@@ -173,6 +174,7 @@
 | trg_contas_pagar_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_transicao_status |
 | trg_devolucao_acompanha_pagamento | AFTER | UPDATE | ROW | enabled | private.devolucao_acompanha_pagamento |
 | trg_pagamento_desfeito_refaz_encerramento | AFTER | UPDATE | ROW | enabled | private.refaz_encerramento |
+| trg_registra_saida | AFTER | UPDATE | ROW | enabled | private.registra_saida |
 | trg_registrar_bloqueio_duplicidade_pagar | BEFORE | INSERT | ROW | enabled | public.registrar_bloqueio_duplicidade_pagar |
 | trg_validar_duplicidade_pagar | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validar_duplicidade_financeira |
 
