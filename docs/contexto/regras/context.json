@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "35ce96cfd1a381694cdc49f44cda1810baa0e1e1",
+  "sha": "25d430d9cd236d1773c95d81d8860ab462cd3fd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-29 15:51 UTC",
-  "files_total": 5635,
-  "code_files": 5075,
-  "code_lines": 739393
+  "generated_at": "2026-12-29 16:38 UTC",
+  "files_total": 5637,
+  "code_files": 5077,
+  "code_lines": 739960
  },
  "version": "1.3.2",
- "facts_hash": "1e060aea8f9427e5",
+ "facts_hash": "140397abfe6452a7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1938,
    ".tsx": 1560,
-   ".sql": 1423,
+   ".sql": 1425,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -52380,28 +52380,29 @@
     ]
    },
    "criar_acordo_parcelamento": {
-    "args": "p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]",
-    "returns": "public.acordos_parcelamento",
+    "args": "p_payload jsonb",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
-    "security_definer": false,
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_acordo public.acordos_parcelamento; v_numero text; v_parcelas integer := COALESCE(jsonb_array_length(COALESCE(p_parcelas, '[]'::jsonb)), 0); v_linhas integer; v_esperado integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.empresa_acessivel(p_empresa_id) THEN RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501'; END IF; IF p_acordo IS NULL OR jsonb_typeof(p_acordo) <> 'object' THEN RAISE EXCEPTION 'acordo_invalido' USING ERRCODE = '22023'; END IF; IF v_parcelas = 0 THEN RAISE EXCEPTION 'acordo_sem_parcelas' USING ERRCODE = '22023'; END IF; v_numero := public.gerar_numero_acordo(); INSERT INTO publ …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa_id uuid := (p_payload->>'empresa_id')::uuid; v_numero text; v_acordo_id uuid; v_parcelas jsonb := COALESCE(p_payload->'parcelas', '[]'::jsonb); v_contas_ids uuid[]; v_qtd_contas integer := 0; v_contas_empresa integer := 0; v_atualizadas integer := 0; v_parcelas_ins integer := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF v_empresa_id IS NULL OR NOT public.empresa_acessivel(v_empresa_id) THEN RAISE EXCEPTION 'empresa_inacessivel' USING ERRCODE = '42501'; END IF; IF jsonb_typeof(v_parcelas) <> 'array' OR jsonb_array_length(v_parcelas) = 0 THEN RAISE EXCEPTION 'acordo_sem_parcelas' USING ERRCODE …",
     "raises": [
      "not_authenticated",
-     "forbidden_empresa_access",
-     "acordo_invalido",
+     "empresa_inacessivel",
      "acordo_sem_parcelas",
-     "acordo_nao_gravado: % linhas",
-     "parcelas_nao_gravadas: % de % linhas",
-     "contas_nao_marcadas: % de % linhas"
+     "numero_parcelas_divergente_das_parcelas",
+     "conta_receber_fora_da_empresa_do_acordo",
+     "parcelas_nao_gravadas",
+     "contas_nao_sairam_da_regua"
     ],
     "tables": [
      "acordos_parcelamento",
      "contas_receber",
      "jsonb_array_elements",
      "parcelas_acordo",
-     "v_acordo"
+     "v_acordo_id",
+     "v_contas_empresa"
     ]
    },
    "confirmar_conciliacao": {
@@ -56634,6 +56635,57 @@
     ],
     "tables": []
    },
+   "registrar_pagamento_titulo": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_data date DEFAULT NULL::date, p_conta_bancaria_id uuid DEFAULT NULL::uuid, p_observacoes text DEFAULT NULL::text, p_expected_updated_at timestamp with time zo …",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_versao timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; SELECT cp.empresa_id, cp.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'conta_pagar_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.em …",
+    "raises": [
+     "not_authenticated",
+     "valor_invalido",
+     "conta_pagar_not_found",
+     "forbidden_empresa_access",
+     "forbidden_conta_bancaria",
+     "conflito_versao"
+    ],
+    "tables": [
+     "contas_bancarias",
+     "contas_pagar",
+     "movimentacoes",
+     "p_expected_updated_at",
+     "user_empresas",
+     "v_empresa",
+     "v_versao"
+    ]
+   },
+   "registrar_recebimento_titulo": {
+    "args": "p_conta_receber_id uuid, p_valor numeric, p_data date DEFAULT NULL::date, p_conta_bancaria_id uuid DEFAULT NULL::uuid, p_observacoes text DEFAULT NULL::text, p_expected_updated_at timestamp with time …",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; IF p_ref_origem IS NOT NULL AND EXISTS ( SELECT 1 FROM public.movimentacoes m WHERE m.ref_origem = p_ref_origem AND m.conta_receber_id = p_conta_receber_id AND m.deleted_at IS NULL ) THEN RETURN false; END IF; SELECT cr.empresa_id, cr.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_receber cr WHERE cr.id = p_conta_receber …",
+    "raises": [
+     "not_authenticated",
+     "valor_invalido",
+     "conta_receber_not_found",
+     "forbidden_empresa_access",
+     "forbidden_conta_bancaria",
+     "conflito_versao"
+    ],
+    "tables": [
+     "contas_bancarias",
+     "contas_receber",
+     "movimentacoes",
+     "p_expected_updated_at",
+     "user_empresas",
+     "v_empresa"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -57787,28 +57839,6 @@
     ]
    },
    "purge_old_rows": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_pagamento_titulo": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_recebimento_titulo": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -68429,11 +68459,13 @@
    "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
    "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
    "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+   "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
@@ -85904,101 +85936,6 @@
     "src": "supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql"
    },
    {
-    "function": "criar_acordo_parcelamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "acordo_invalido",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "acordo_sem_parcelas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "acordo_nao_gravado: % linhas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "parcelas_nao_gravadas: % de % linhas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "contas_nao_marcadas: % de % linhas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "valor_invalido",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "conta_pagar_not_found",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "forbidden_conta_bancaria",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "conflito_versao",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "valor_invalido",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "conta_receber_not_found",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "forbidden_conta_bancaria",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "conflito_versao",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
     "function": "get_isolamento_tenant_findings",
     "msg": "Acesso restrito a administradores",
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
@@ -87577,6 +87514,101 @@
     "function": "tarefas_regras_ligar",
     "msg": "chaves_obrigatorias",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "not_authenticated",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "empresa_inacessivel",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_sem_parcelas",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "numero_parcelas_divergente_das_parcelas",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "conta_receber_fora_da_empresa_do_acordo",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "parcelas_nao_gravadas",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "contas_nao_sairam_da_regua",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "not_authenticated",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "valor_invalido",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "conta_pagar_not_found",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "forbidden_conta_bancaria",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "conflito_versao",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "not_authenticated",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "valor_invalido",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "conta_receber_not_found",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "forbidden_conta_bancaria",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "conflito_versao",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
    }
   ],
   "seed": [
@@ -101152,8 +101184,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1298,
-   "lines": 129038,
+   "files": 1299,
+   "lines": 129328,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -101272,6 +101304,19 @@
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   ]
+  },
+  {
+   "module": "supabase/rollback",
+   "files": 1,
+   "lines": 277,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
    ]
   },
   {
@@ -216872,28 +216917,29 @@
     ]
    },
    "criar_acordo_parcelamento": {
-    "args": "p_empresa_id uuid, p_acordo jsonb, p_parcelas jsonb, p_contas_receber_ids uuid[]",
-    "returns": "public.acordos_parcelamento",
+    "args": "p_payload jsonb",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
-    "security_definer": false,
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_acordo public.acordos_parcelamento; v_numero text; v_parcelas integer := COALESCE(jsonb_array_length(COALESCE(p_parcelas, '[]'::jsonb)), 0); v_linhas integer; v_esperado integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF NOT public.empresa_acessivel(p_empresa_id) THEN RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501'; END IF; IF p_acordo IS NULL OR jsonb_typeof(p_acordo) <> 'object' THEN RAISE EXCEPTION 'acordo_invalido' USING ERRCODE = '22023'; END IF; IF v_parcelas = 0 THEN RAISE EXCEPTION 'acordo_sem_parcelas' USING ERRCODE = '22023'; END IF; v_numero := public.gerar_numero_acordo(); INSERT INTO publ …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa_id uuid := (p_payload->>'empresa_id')::uuid; v_numero text; v_acordo_id uuid; v_parcelas jsonb := COALESCE(p_payload->'parcelas', '[]'::jsonb); v_contas_ids uuid[]; v_qtd_contas integer := 0; v_contas_empresa integer := 0; v_atualizadas integer := 0; v_parcelas_ins integer := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF v_empresa_id IS NULL OR NOT public.empresa_acessivel(v_empresa_id) THEN RAISE EXCEPTION 'empresa_inacessivel' USING ERRCODE = '42501'; END IF; IF jsonb_typeof(v_parcelas) <> 'array' OR jsonb_array_length(v_parcelas) = 0 THEN RAISE EXCEPTION 'acordo_sem_parcelas' USING ERRCODE …",
     "raises": [
      "not_authenticated",
-     "forbidden_empresa_access",
-     "acordo_invalido",
+     "empresa_inacessivel",
      "acordo_sem_parcelas",
-     "acordo_nao_gravado: % linhas",
-     "parcelas_nao_gravadas: % de % linhas",
-     "contas_nao_marcadas: % de % linhas"
+     "numero_parcelas_divergente_das_parcelas",
+     "conta_receber_fora_da_empresa_do_acordo",
+     "parcelas_nao_gravadas",
+     "contas_nao_sairam_da_regua"
     ],
     "tables": [
      "acordos_parcelamento",
      "contas_receber",
      "jsonb_array_elements",
      "parcelas_acordo",
-     "v_acordo"
+     "v_acordo_id",
+     "v_contas_empresa"
     ]
    },
    "confirmar_conciliacao": {
@@ -221126,6 +221172,57 @@
     ],
     "tables": []
    },
+   "registrar_pagamento_titulo": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_data date DEFAULT NULL::date, p_conta_bancaria_id uuid DEFAULT NULL::uuid, p_observacoes text DEFAULT NULL::text, p_expected_updated_at timestamp with time zo …",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_versao timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; SELECT cp.empresa_id, cp.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'conta_pagar_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.em …",
+    "raises": [
+     "not_authenticated",
+     "valor_invalido",
+     "conta_pagar_not_found",
+     "forbidden_empresa_access",
+     "forbidden_conta_bancaria",
+     "conflito_versao"
+    ],
+    "tables": [
+     "contas_bancarias",
+     "contas_pagar",
+     "movimentacoes",
+     "p_expected_updated_at",
+     "user_empresas",
+     "v_empresa",
+     "v_versao"
+    ]
+   },
+   "registrar_recebimento_titulo": {
+    "args": "p_conta_receber_id uuid, p_valor numeric, p_data date DEFAULT NULL::date, p_conta_bancaria_id uuid DEFAULT NULL::uuid, p_observacoes text DEFAULT NULL::text, p_expected_updated_at timestamp with time …",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_empresa uuid; v_atualizado_em timestamptz; v_data date := coalesce(p_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; IF p_valor IS NULL OR p_valor <= 0 THEN RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023'; END IF; IF p_ref_origem IS NOT NULL AND EXISTS ( SELECT 1 FROM public.movimentacoes m WHERE m.ref_origem = p_ref_origem AND m.conta_receber_id = p_conta_receber_id AND m.deleted_at IS NULL ) THEN RETURN false; END IF; SELECT cr.empresa_id, cr.updated_at INTO v_empresa, v_atualizado_em FROM public.contas_receber cr WHERE cr.id = p_conta_receber …",
+    "raises": [
+     "not_authenticated",
+     "valor_invalido",
+     "conta_receber_not_found",
+     "forbidden_empresa_access",
+     "forbidden_conta_bancaria",
+     "conflito_versao"
+    ],
+    "tables": [
+     "contas_bancarias",
+     "contas_receber",
+     "movimentacoes",
+     "p_expected_updated_at",
+     "user_empresas",
+     "v_empresa"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -222288,28 +222385,6 @@
     "body": "",
     "raises": [],
     "tables": []
-   },
-   "registrar_pagamento_titulo": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_recebimento_titulo": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
    }
   },
   "db_enums": {
@@ -223336,101 +223411,6 @@
     "function": "processar_regua_cobranca",
     "msg": "Execução manual da régua não disponível: a régua roda pelo agendamento diário (cron executar-regua-cobranca-diaria).",
     "src": "supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "acordo_invalido",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "acordo_sem_parcelas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "acordo_nao_gravado: % linhas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "parcelas_nao_gravadas: % de % linhas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "criar_acordo_parcelamento",
-    "msg": "contas_nao_marcadas: % de % linhas",
-    "src": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "valor_invalido",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "conta_pagar_not_found",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "forbidden_conta_bancaria",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_pagamento_titulo",
-    "msg": "conflito_versao",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "valor_invalido",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "conta_receber_not_found",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "forbidden_conta_bancaria",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
-   },
-   {
-    "function": "registrar_recebimento_titulo",
-    "msg": "conflito_versao",
-    "src": "supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql"
    },
    {
     "function": "get_isolamento_tenant_findings",
@@ -225011,6 +224991,101 @@
     "function": "tarefas_regras_ligar",
     "msg": "chaves_obrigatorias",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "not_authenticated",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "empresa_inacessivel",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "acordo_sem_parcelas",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "numero_parcelas_divergente_das_parcelas",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "conta_receber_fora_da_empresa_do_acordo",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "parcelas_nao_gravadas",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "criar_acordo_parcelamento",
+    "msg": "contas_nao_sairam_da_regua",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "not_authenticated",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "valor_invalido",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "conta_pagar_not_found",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "forbidden_conta_bancaria",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_pagamento_titulo",
+    "msg": "conflito_versao",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "not_authenticated",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "valor_invalido",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "conta_receber_not_found",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "forbidden_conta_bancaria",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+   },
+   {
+    "function": "registrar_recebimento_titulo",
+    "msg": "conflito_versao",
+    "src": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
    }
   ],
   "db_generated": [
@@ -236267,6 +236342,7 @@
    "contas_pagar_transicao_status",
    "contas_que_somam",
    "contas_receber_transicao_status",
+   "criar_acordo_parcelamento",
    "decidir_cancelar_transferencia",
    "decidir_desfazer_pagamento",
    "definir_empresa_padrao",
@@ -236477,6 +236553,8 @@
    "registrar_evento_pagar",
    "registrar_evento_receber",
    "registrar_pagamento_nao_realizado",
+   "registrar_pagamento_titulo",
+   "registrar_recebimento_titulo",
    "registrar_tentativa_sso",
    "reprocess_dlq",
    "reprocessar_creditos_nfe",
@@ -359640,6 +359718,10 @@
    "lines": 307,
    "uses_service_role": true
   },
+  "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql": {
+   "path": "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql",
+   "lines": 290
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -359685,6 +359767,10 @@
    "path": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "lines": 170,
    "uses_service_role": true
+  },
+  "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql": {
+   "path": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+   "lines": 277
   },
   "supabase/tests/test_harness.js": {
    "path": "supabase/tests/test_harness.js",
@@ -360114,10 +360200,20 @@
   }
  },
  "git": {
-  "sha": "35ce96cfd1a381694cdc49f44cda1810baa0e1e1",
+  "sha": "25d430d9cd236d1773c95d81d8860ab462cd3fd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "25d430d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)",
+    "files": [
+     "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql",
+     "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
+    ]
+   },
    {
     "sha": "35ce96c",
     "date": "2026-12-29",
@@ -360843,44 +360939,6 @@
      "scripts/integrity/baseline/expected-policies.json",
      "scripts/integrity/baseline/schema-counts.json"
     ]
-   },
-   {
-    "sha": "ceb567f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat: alçada da Diretora Financeira, soma do dia e empresa pagadora do Supply [DDL] (#1430)",
-    "files": [
-     "docs/contratos/decisao-do-pedido.md",
-     "src/components/clientes/DialogoAnaliseCredito.tsx",
-     "src/components/clientes/__tests__/AnaliseCreditoPanel.test.tsx",
-     "src/components/clientes/analiseCredito.utils.ts",
-     "src/components/contas-pagar/ContaPagarRowAprovacaoBadge.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-     "src/hooks/__tests__/useContasPagarLogic.aprovacao.test.ts",
-     "src/hooks/__tests__/useContasPagarLogic.baixaEmMassa.test.ts",
-     "src/hooks/useAprovacoes.ts",
-     "src/hooks/useContasPagarLogic.calculos.ts",
-     "src/hooks/useContasPagarLogic.ts",
-     "src/hooks/usePapeisAlcadaPagamento.ts",
-     "src/hooks/useSituacaoAprovacaoConta.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/alcadaPagamento.test.ts",
-     "src/lib/alcadaPagamento.ts",
-     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-     "supabase/migrations/20261228160200_scim_tokens_papel_revogado_nao_autoriza.sql",
-     "supabase/migrations/20261228160300_vincula_criador_da_empresa.sql",
-     "supabase/migrations/20261228160400_alcada_diretora_financeira_e_soma_do_dia.sql",
-     "supabase/migrations/20261228160500_empresa_pagadora_do_supply.sql",
-     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
-     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
-     "supabase/tests/sql/alcada_pela_api.test.sql",
-     "supabase/tests/sql/devolucao_sinal.test.sql",
-     "supabase/tests/sql/ida_e_volta_supply.test.sql",
-     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -360894,26 +360952,14 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    5
+    4
    ],
    [
     "supabase/tests/sql/alcada_pela_api.test.sql",
-    5
-   ],
-   [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    4
-   ],
-   [
-    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-    4
-   ],
-   [
-    "src/hooks/useSituacaoAprovacaoConta.ts",
     4
    ],
    [
@@ -360929,15 +360975,19 @@
     3
    ],
    [
-    "src/lib/alcadaPagamento.ts",
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    3
+   ],
+   [
+    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+    3
+   ],
+   [
+    "src/hooks/useSituacaoAprovacaoConta.ts",
     3
    ],
    [
     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-    3
-   ],
-   [
-    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
     3
    ],
    [
@@ -360949,20 +360999,28 @@
     3
    ],
    [
-    "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
+    "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
     3
    ],
    [
-    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
+    "env.manifest.json",
     3
    ],
    [
-    "supabase/tests/sql/devolucao_sinal.test.sql",
-    3
+    "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
+    2
    ],
    [
-    "supabase/tests/sql/ida_e_volta_supply.test.sql",
-    3
+    "src/hooks/useFinancialOperations.ts",
+    2
+   ],
+   [
+    "src/components/aprovacoes/QuemAssina.tsx",
+    2
+   ],
+   [
+    "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    2
    ]
   ]
  }

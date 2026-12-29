@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35ce96cfd1` · branch `main` · 2026-12-29 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25d430d9cd` · branch `main` · 2026-12-29 16:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1072,25 +1072,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `log_sso_onboarding_event` | Acesso negado: so pode registrar evento do proprio e-mail | `supabase/migrations/20261204150000_log_sso_onboarding_event_exige_email_do_chamador.sql` |
 | `processar_regua_cobranca` | Sem permissão para esta empresa | `supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql` |
 | `processar_regua_cobranca` | Execução manual da régua não disponível: a régua roda pelo agendamento diário (cron executar-regua-cobranca-diaria). | `supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql` |
-| `criar_acordo_parcelamento` | not_authenticated | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `criar_acordo_parcelamento` | forbidden_empresa_access | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `criar_acordo_parcelamento` | acordo_invalido | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `criar_acordo_parcelamento` | acordo_sem_parcelas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `criar_acordo_parcelamento` | acordo_nao_gravado: % linhas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `criar_acordo_parcelamento` | parcelas_nao_gravadas: % de % linhas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `criar_acordo_parcelamento` | contas_nao_marcadas: % de % linhas | `supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql` |
-| `registrar_pagamento_titulo` | not_authenticated | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_pagamento_titulo` | valor_invalido | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_pagamento_titulo` | conta_pagar_not_found | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_pagamento_titulo` | forbidden_empresa_access | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_pagamento_titulo` | forbidden_conta_bancaria | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_pagamento_titulo` | conflito_versao | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_recebimento_titulo` | not_authenticated | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_recebimento_titulo` | valor_invalido | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_recebimento_titulo` | conta_receber_not_found | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_recebimento_titulo` | forbidden_empresa_access | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_recebimento_titulo` | forbidden_conta_bancaria | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
-| `registrar_recebimento_titulo` | conflito_versao | `supabase/migrations/20261206091000_baixa_massa_movimentacao_lock_idempotencia.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
 | `registrar_evento_receber` | Acesso negado: autenticacao requerida | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
 | `registrar_evento_receber` | Conta nao informada | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
@@ -1229,6 +1210,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_asaas_payment_stats` | Acesso negado: usuário sem vínculo com a empresa informada. | `supabase/migrations/20261229160100_escopo_do_administrador.sql` |
 | `get_performance_alerts` | Acesso negado: apenas administradores podem consultar alertas de performance. | `supabase/migrations/20261229170000_avisos_que_chegam.sql` |
 | `get_cron_run_history` | Acesso negado: apenas administradores podem consultar execuções agendadas. | `supabase/migrations/20261229170000_avisos_que_chegam.sql` |
+| `avisos_externos_situacao` | Apenas administradores | `supabase/migrations/20261229170000_avisos_que_chegam.sql` |
+| `testar_aviso_externo` | Apenas administradores | `supabase/migrations/20261229170000_avisos_que_chegam.sql` |
+| `testar_aviso_externo` | Espere um minuto para testar de novo | `supabase/migrations/20261229170000_avisos_que_chegam.sql` |
+| `contas_pagar_registro_da_alcada` | Conta a pagar nasce em aberto | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_registro_da_alcada` | Conta com pagamento não é excluída | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_registro_da_alcada` | Quem lançou a conta não muda | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_registro_da_alcada` | Conta de fornecedor não fica sem fornecedor | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_registro_da_alcada` | O fornecedor de conta com pagamento não muda | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_registro_da_alcada` | O fornecedor de conta com pagamento não muda | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_registro_da_alcada` | Conta paga não aumenta de valor | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `contas_pagar_fornecedor_cadastrado` | Pagamento exige fornecedor cadastrado | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `definir_exigencia_fornecedor` | Só o administrador muda esta regra | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `definir_exigencia_fornecedor` | Informe a categoria para a isenção, e nenhuma para o bloqueio | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `definir_exigencia_fornecedor` | Categoria de despesa não encontrada | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `categoria_dispensada_so_admin` | Só o administrador muda categoria dispensada de fornecedor | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `buscar_fornecedor_do_singu` | sem_permissao | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `usar_fornecedor_do_singu` | sem_permissao | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `usar_fornecedor_do_singu` | Fornecedor não encontrado na lista do Singu | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
+| `encerrar_compra` | compra.encerrada de origem não aceita: % | `supabase/migrations/20261229170200_saldo_so_com_compra_completa.sql` |
 | … +178 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições

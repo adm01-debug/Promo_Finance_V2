@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `35ce96cfd1a381694cdc49f44cda1810baa0e1e1` (2026-12-29T12:32:11-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25d430d9cd236d1773c95d81d8860ab462cd3fd8` (2026-12-29T16:14:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3499), SQL (1423), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3499), SQL (1425), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5602 |
+| arquivos_total | 5604 |
 | arquivos_codigo | 3651 |
 | linhas_codigo | 611773 |
 | rotas | 138 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 367 |
 | edge_functions | 126 |
 | tabelas | 387 |
-| migrations | 1298 |
+| migrations | 1299 |
 | cron_jobs | 42 |
 | testes | 1129 |
 | workflows | 25 |
@@ -496,7 +496,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 1 — ex.: companies
 - tabelas_com_drift_migration_vs_types: 154 — ex.: acessos_suspeitos, acoes_recomendadas, alertas_preditivos
-- rpcs_sem_definicao: 3 — ex.: pg_try_advisory_lock, registrar_pagamento_titulo, registrar_recebimento_titulo
+- rpcs_sem_definicao: 1 — ex.: pg_try_advisory_lock
 - componentes_orfaos: 23 — ex.: src/components/compras/ConferenciaRecebimento.tsx, src/components/compras/PedidoCompraForm.tsx, src/components/nfe/SefazStatusPanel.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
 - scripts_orfaos: 3 — ex.: scripts/db/test-vw-fluxo-caixa.sql, scripts/integrity/17_drift_132_138_142.sql, scripts/integrity/17_drift_20260508200043.sql
@@ -508,21 +508,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (21)
-- src/integrations/supabase/types.ts (20)
-- package.json (17)
-- scripts/integrity/baseline/schema-counts.json (16)
-- bun.lock (15)
-- .github/workflows/ci.yml (14)
-- docs/ci/README.md (12)
-- .env.example (11)
-- scripts/integrity/baseline/expected-policies.json (10)
-- src/pages/Relatorios.tsx (10)
-- supabase/functions/_shared/create-handler-gate_test.ts (10)
-- supabase/functions/_shared/testing/contracts.registry.ts (10)
-- scripts/automation.config.json (9)
-- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (9)
-- docs/RUNBOOK.md (8)
+- env.manifest.json (23)
+- src/integrations/supabase/types.ts (22)
+- package.json (19)
+- scripts/integrity/baseline/schema-counts.json (18)
+- bun.lock (17)
+- .github/workflows/ci.yml (16)
+- docs/ci/README.md (14)
+- .env.example (13)
+- scripts/integrity/baseline/expected-policies.json (12)
+- src/pages/Relatorios.tsx (12)
+- supabase/functions/_shared/create-handler-gate_test.ts (12)
+- supabase/functions/_shared/testing/contracts.registry.ts (12)
+- scripts/automation.config.json (11)
+- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
+- docs/RUNBOOK.md (10)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `25d430d` fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)
 - 2026-12-29 `35ce96c` feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)
 - 2026-12-29 `d45d31a` fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)
 - 2026-12-29 `b163901` chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `9d70af3` chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)
 - 2026-12-28 `ab0cf56` chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)
 - 2026-12-28 `23c4cf3` chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)
-- 2026-12-28 `8fd7822` chore(deps): bump react-day-picker from 10.0.2 to 10.0.3 (#1471)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35ce96cfd1` · branch `main` · 2026-12-29 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25d430d9cd` · branch `main` · 2026-12-29 16:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -577,6 +577,7 @@
 - `contas_pagar_transicao_status`
 - `contas_que_somam`
 - `contas_receber_transicao_status`
+- `criar_acordo_parcelamento`
 - `decidir_cancelar_transferencia`
 - `decidir_desfazer_pagamento`
 - `definir_empresa_padrao`
@@ -787,6 +788,8 @@
 - `registrar_evento_pagar`
 - `registrar_evento_receber`
 - `registrar_pagamento_nao_realizado`
+- `registrar_pagamento_titulo`
+- `registrar_recebimento_titulo`
 - `registrar_tentativa_sso`
 - `reprocess_dlq`
 - `reprocessar_creditos_nfe`

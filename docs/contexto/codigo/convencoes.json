@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)",
    "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)",
    "fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)",
    "chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)",
-   "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)",
-   "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)"
+   "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
