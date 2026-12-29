@@ -89,7 +89,7 @@ SELECT is(pg_temp.avisos(e) || ' ' || (SELECT count(*) FROM public.evento_inbox_
 -- 4b. A ordem de chegada não é a ordem dos fatos ----------------------------------------------------------
 CREATE TEMP TABLE _o AS SELECT gen_random_uuid() AS errada, gen_random_uuid() AS velha; GRANT SELECT ON _o TO PUBLIC;
 CREATE FUNCTION pg_temp.solucao(p_min int, p_certa boolean, p_evento uuid DEFAULT gen_random_uuid()) RETURNS boolean LANGUAGE sql AS $$
-  SELECT pg_temp.receber('ocorrencia.resolvida', pg_temp.oc('A'), jsonb_strip_nulls(jsonb_build_object('ocorrencia_id', 'v1', 'desfecho', 'reposicao', 'resolvida_em', CASE WHEN $2 THEN '2027-01-10T12:00:00Z' END)), now() + make_interval(mins => $1), '{}', 'supply', $3) $$;
+  SELECT pg_temp.receber('ocorrencia.resolvida', pg_temp.oc('A'), jsonb_strip_nulls(jsonb_build_object('ocorrencia_id', 'v1', 'desfecho', 'reposicao', 'resolvida_em', CASE WHEN $2 THEN '2027-01-10T12:00:00Z' END)), now() - interval '1 day' + make_interval(mins => $1), '{}', 'supply', $3) $$;
 SELECT pg_temp.solucao(10, false, errada), pg_temp.solucao(5, true) FROM _o;
 SELECT is(pg_temp.avisos(errada), '1 dados_incompletos', 'uma mais velha, aceita depois, não resolve a recusa da mais nova') FROM _o;
 SELECT pg_temp.solucao(20, true);
