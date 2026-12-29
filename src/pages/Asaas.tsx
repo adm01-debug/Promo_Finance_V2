@@ -59,7 +59,6 @@ const ASAAS_TABS = [
 ] as const;
 
 export default function Asaas() {
-  const navigate = useNavigate();
   const { empresa, opcoes, isLoading } = useEmpresaEmUso();
 
   if (isLoading) {
