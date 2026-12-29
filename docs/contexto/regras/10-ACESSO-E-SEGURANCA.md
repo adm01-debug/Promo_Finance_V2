@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0615a52e68` · branch `main` · 2026-12-29 18:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2e046a2054` · branch `main` · 2026-12-29 23:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -284,6 +284,8 @@
 | `regimes_especiais_empresa` | enabled | authenticated: ((empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_id = (SELECT auth.uid())) AND … | authenticated: ((empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_id = (SELECT auth.uid())) AND … | authenticated: ((empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_id = (SELECT auth.uid())) AND … | authenticated: ((empresa_id IN ( SELECT user_empresas.empresa_id FROM user_empresas WHERE ((user_empresas.user_id = (SELECT auth.uid())) AND … |
 | `regimes_simulados` | enabled | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id) | authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id) |
 | `regimes_tributarios` | enabled | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) |
+| `registro_operacional` | não verificado | ? | ? | ? | ? |
+| `registro_operacional_eventos` | não verificado | ? | ? | ? | ? |
 | `registros_arquivados` | enabled | authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) AND public.empresa_acessivel(NULLIF(dados->>'empresa_id', ''): … | — | — | — |
 | `regras_conciliacao` | enabled | public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_empresas.empresa_id = regras_conciliacao.empresa_id AND user_empresas.user_id …<br>authenticated: true<br>authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_empresas.empresa_id = empresa_id AND user_empresas.user_id = auth.uid() )<br>authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_empresas.empresa_id = regras_conciliacao.empresa_id AND user_empresas.user_id …<br>authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) | public: EXISTS ( SELECT 1 FROM public.user_empresas WHERE user_empresas.empresa_id = regras_conciliacao.empresa_id AND user_empresas.user_id …<br>authenticated: true<br>authenticated: public.empresa_acessivel(empresa_id) |
 | `regras_contabilizacao_automatica` | enabled | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: (empresa_acessivel(empresa_id) AND (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financ … | authenticated: (empresa_acessivel(empresa_id) AND (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financ … | authenticated: (empresa_acessivel(empresa_id) AND (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financ … | authenticated: (empresa_acessivel(empresa_id) AND (has_role((SELECT auth.uid()), 'admin'::app_role) OR has_role((SELECT auth.uid()), 'financ … |
@@ -314,9 +316,7 @@
 | `sessoes_conciliacao` | enabled | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) |
 | `simulacao_tributos_detalhados` | enabled | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) |
 | `simulacoes` | enabled | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) |
-| `slo_metrics_diarias` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) | service_role: true | service_role: true | service_role: true |
-| `slow_query_alerts` | enabled | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) | — | — | — |
-| … +62 linhas — lista completa em `context.json` | | | | | |
+| … +64 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = tabela só conhecida pelo types.ts (sem migration no repo): RLS e políticas NÃO VERIFICADOS, confira no banco real.
 
@@ -327,11 +327,11 @@
 > banco real (`docs/contexto/supabase/`), que é o dono deste fato, antes de concluir que um perfil
 > tem ou não tem acesso.
 >
-> Tabelas afetadas: `acoes_recomendadas`, `acordos_parcelamento`, `active_tracking`, `alert_configurations`, `alertas_preditivos`, `alertas_tributarios`, `alerts`, `alerts_sent`, `anexos_financeiros`, `apuracoes_irpj_csll`, `apuracoes_tributarias`, `asaas_audit_trail`, `asaas_config`, `asaas_customers`, `asaas_payments`, `asaas_reconciliation_suggestions`, `asaas_sync_queue`, `asaas_transfers`, `auth_logs`, `bitrix24_activities`, `bitrix24_stage_mappings`, `blocked_ips`, `budgets`, `categorias`, `clientes`, `configuracoes_duplicidade`, `conformidade_snapshots`, `contratos`, `creditos_tributarios`, `custom_field_definitions`, `custom_field_values`, `darfs`, `divergencias_conciliacao`, `drivers`, `elisao_alertas`, `elisao_creditos_auditoria`, `elisao_simulacoes_regime`, `elisao_tarefas_acionaveis`, `entregas_obrigacoes`, `evidencias_pacotes`, `execucoes_cobranca`, `faturamento_mensal`, `fechamentos_tributarios`, `fluxos_aprovacao_niveis`, `folha_pagamento`, `formas_pagamento`, `frontend_error_logs_2026_05`, `frontend_error_logs_2026_06`, `frontend_error_logs_2026_07`, `frontend_error_logs_2026_08`, `frontend_error_logs_2026_09`, `frontend_error_logs_2026_10`, `geo_blocks`, `historico_cobranca`, `historico_cobranca_whatsapp`, `historico_cobrancas_boletos`, `incentivos_fiscais`, `ip_whitelist`, `lalamove_orders`, `lalur_lancamentos`, `lancamentos_contabeis`, `login_attempts`, `logs_conciliacao_retroativa`, `metas_financeiras`, `movimentacoes`, `n8n_dispatch_logs`, `n8n_workflow_configs`, `nfe_recebidas`, `notas_fiscais_ocr`, `operacoes_icms`, `operacoes_tributaveis`, `overlay_rejeicoes_auditoria`, `parcelas_acordo`, `partidas_contabeis`, `password_reset_requests`, `per_dcomp`, `plano_contas`, `prejuizos_fiscais`, `projecoes_reforma`, `query_telemetry`, `rate_limit_logs`, `regimes_especiais_empresa`, `regimes_simulados`, `regimes_tributarios`, `regras_conciliacao`, `regras_contabilizacao_automatica`, `regras_duplicidade`, `regras_roteamento_financeiro`, `regua_cobranca_status`, `resumos_executivos_semanais`, `retencoes_fonte`, `risk_rules`, `runtime_error_logs`, `simulacao_tributos_detalhados`, `simulacoes`, `sped_contabil_arquivos`, `split_payment_transacoes`, `transferencias`, `vendedores`, `verificacoes_conformidade`, `webhook_events`, `whatsapp_conversas`
+> Tabelas afetadas: `acoes_recomendadas`, `acordos_parcelamento`, `active_tracking`, `alert_configurations`, `alertas_preditivos`, `alertas_tributarios`, `alerts`, `alerts_sent`, `anexos_financeiros`, `apuracoes_irpj_csll`, `apuracoes_tributarias`, `asaas_audit_trail`, `asaas_config`, `asaas_customers`, `asaas_payments`, `asaas_reconciliation_suggestions`, `asaas_sync_queue`, `asaas_transfers`, `auth_logs`, `bitrix24_activities`, `bitrix24_stage_mappings`, `blocked_ips`, `budgets`, `categorias`, `clientes`, `configuracoes_duplicidade`, `conformidade_snapshots`, `contratos`, `creditos_tributarios`, `custom_field_definitions`, `custom_field_values`, `darfs`, `divergencias_conciliacao`, `drivers`, `elisao_alertas`, `elisao_creditos_auditoria`, `elisao_simulacoes_regime`, `elisao_tarefas_acionaveis`, `entregas_obrigacoes`, `evidencias_pacotes`, `execucoes_cobranca`, `faturamento_mensal`, `fechamentos_tributarios`, `fluxos_aprovacao_niveis`, `folha_pagamento`, `formas_pagamento`, `frontend_error_logs_2026_05`, `frontend_error_logs_2026_06`, `frontend_error_logs_2026_07`, `frontend_error_logs_2026_08`, `frontend_error_logs_2026_09`, `frontend_error_logs_2026_10`, `geo_blocks`, `historico_cobranca`, `historico_cobranca_whatsapp`, `historico_cobrancas_boletos`, `incentivos_fiscais`, `ip_whitelist`, `lalamove_orders`, `lalur_lancamentos`, `lancamentos_contabeis`, `login_attempts`, `logs_conciliacao_retroativa`, `metas_financeiras`, `movimentacoes`, `n8n_dispatch_logs`, `n8n_workflow_configs`, `nfe_recebidas`, `notas_fiscais_ocr`, `operacoes_icms`, `operacoes_tributaveis`, `overlay_rejeicoes_auditoria`, `parcelas_acordo`, `partidas_contabeis`, `password_reset_requests`, `per_dcomp`, `plano_contas`, `prejuizos_fiscais`, `projecoes_reforma`, `query_telemetry`, `rate_limit_logs`, `regimes_especiais_empresa`, `regimes_simulados`, `regimes_tributarios`, `registro_operacional`, `registro_operacional_eventos`, `regras_conciliacao`, `regras_contabilizacao_automatica`, `regras_duplicidade`, `regras_roteamento_financeiro`, `regua_cobranca_status`, `resumos_executivos_semanais`, `retencoes_fonte`, `risk_rules`, `runtime_error_logs`, `simulacao_tributos_detalhados`, `simulacoes`, `sped_contabil_arquivos`, `split_payment_transacoes`, `transferencias`, `vendedores`, `verificacoes_conformidade`, `webhook_events`, `whatsapp_conversas`
 >
-> Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`, `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql`, `supabase/migrations/20261221115000_promo_tarefas_modelo.sql`, `supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql`, `supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql`, `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql`, `supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql`, `supabase/migrations/20261229160050_papeis_so_de_leitura.sql`, `supabase/promo-tarefas/promo_tarefas_modelo.sql`
+> Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`, `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql`, `supabase/migrations/20261221115000_promo_tarefas_modelo.sql`, `supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql`, `supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql`, `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql`, `supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql`, `supabase/migrations/20261229160050_papeis_so_de_leitura.sql`, `supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql`, `supabase/promo-tarefas/promo_tarefas_modelo.sql`
 
-## Onde o RLS é IGNORADO (service_role) — 544 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 548 arquivo(s)
 
 - `db/functions/observability/capture_slow_queries.sql`
 - `db/functions/retention/cleanup_log_tables.sql`
@@ -385,14 +385,12 @@
 - `src/hooks/admin/useBarramento.ts`
 - `src/hooks/useAsaas.ts`
 - `src/hooks/useAsaasWebhookReplay.ts`
-- `src/hooks/useBitrixConexao.ts`
 - `src/hooks/useConciliacao.ts`
 - `src/hooks/useDbGates.ts`
 - `src/hooks/useNfeVinculo.ts`
 - `src/hooks/useSessions.ts`
 - `src/integrations/supabase/client.ts`
 - `src/lib/__tests__/edge-functions.security.test.ts`
-- `src/lib/bitrix/conexao.ts`
 - `supabase/functions/_shared/alertas-integracao.ts`
 - `supabase/functions/_shared/auth-guard.ts`
 - `supabase/functions/_shared/auth-guard_test.ts`
@@ -422,7 +420,7 @@
 - `supabase/functions/asaas-proxy/index.test.ts`
 - `supabase/functions/asaas-proxy/index.ts`
 - `supabase/functions/benchmarking-setorial/index.ts`
-- `supabase/functions/bitrix24-sync/index.ts`
+- `supabase/functions/bitrix24-webhook/compat_test.ts`
 - `supabase/functions/bitrix24-webhook/index.test.ts`
 - `supabase/functions/bling-proxy/index.ts`
 - `supabase/functions/bling-webhook/alertas-destino.test.ts`
@@ -483,7 +481,9 @@
 - `supabase/functions/gerar-sped-ecd/index.ts`
 - `supabase/functions/gerar-sped-ecf/index.ts`
 - `supabase/functions/guardar-xml-nfe-autorizada/index.ts`
-- … +394 (lista completa em `context.json`)
+- `supabase/functions/health/pulso.ts`
+- `supabase/functions/indicadores-360/index.ts`
+- … +398 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -922,7 +922,6 @@
 - `analise-preditiva`
 - `executar-relatorios`
 - `executar-regua-cobranca`
-- `bitrix24-sync`
 - `bitrix24-webhook`
 - `gerar-alertas`
 - `expert-agent`
@@ -936,6 +935,7 @@
 - `enviar-sms-cobranca`
 - `analise-fluxo-ia`
 - `ci-security-gate-log`
+- `sincronizar-elisao-tarefa`
 - `send-device-alert`
 - `get-vapid-key`
 - `whatsapp-ia-proativo`
@@ -950,7 +950,6 @@
 - `benchmarking-setorial`
 - `gerar-alertas-tributarios`
 - `gerar-pdf-tributario`
-- `enviar-bitrix24-tributario`
 - `decidir-regime`
 - `cnpja-lookup`
 - `portal-cliente`
@@ -978,12 +977,12 @@
 - `get-mapbox-token`
 - `api-keys-manage`
 - `health`
-- `log-sped-bitrix24`
+- `registro-operacional`
 - `mcp-query`
 - `monitorar-erros-frontend`
 - `overlay-rejeicoes-auditoria`
 - `prever-carga-tributaria`
-- `sincronizar-anomalia-bitrix24`
+- `simular-simples`
 - `sincronizar-espelho-fontes`
 - `verificar-conformidade-fiscal`
 - `webhook-replay`
@@ -1006,6 +1005,8 @@
 - `tarefas-api`
 - `tarefas-inbox`
 - `eventos-inbox`
+- `mfa-sessoes`
+- `indicadores-360`
 
 ## Rotas protegidas no front
 
@@ -1043,7 +1044,6 @@
 | /audit-sso-profile-sync | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |
 | /benchmarking | ProtectedRoute |  | `src/routes/geralRoutes.tsx` |
 | /bi | ProtectedRoute |  | `src/routes/analiseRoutes.tsx` |
-| /bitrix24 | ProtectedRoute |  | `src/routes/analiseRoutes.tsx` |
 | /bling | ProtectedRoute |  | `src/routes/financeiroRoutes.tsx` |
 | /boletos | ProtectedRoute |  | `src/routes/financeiroRoutes.tsx` |
 | /categorias | ProtectedRoute |  | `src/routes/geralRoutes.tsx` |
@@ -1098,6 +1098,7 @@
 | /reforma-tributaria | ProtectedRoute |  | `src/routes/reformaTributariaRoutes.tsx` |
 | /reforma-tributaria/:tab | ProtectedRoute |  | `src/routes/reformaTributariaRoutes.tsx` |
 | /reforma/:tab | ProtectedRoute |  | `scripts/inventario/inventario.unit.mjs` |
+| /registro-operacional | ProtectedRoute |  | `src/routes/financeiroRoutes.tsx` |
 | /relatorios | ProtectedRoute |  | `src/routes/analiseRoutes.tsx` |
 | /seguranca | ProtectedRoute |  | `src/routes/adminRoutes.tsx` |
 | /simulador-antecipacao | ProtectedRoute |  | `src/routes/geralRoutes.tsx` |
@@ -1172,13 +1173,14 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | execute | `registrar_evento_receber`, `processar_regua_cobranca`, `confirmar_envio_cobranca`, `gerar_numero_acordo`, `registrar_auditoria_config`, `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `reprocess_dlq`, `get_table_bloat`, `get_bloat_history`, `get_bloat_snapshots`, `get_performance_alerts`, `compare_pg_stat_baseline` … +55 |
 | grant | authenticated | insert | `frontend_error_logs`, `fornecedor_creditos` |
 | grant | authenticated | insert, update, delete | `ufs` |
-| grant | authenticated | select | `vw_fluxo_caixa_diario`, `vw_metricas_cobranca`, `vw_saldos_contas`, `vw_webhooks_recentes`, `vw_contas_receber_painel`, `vw_contas_pagar_painel`, `slow_query_alerts`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_dispatch_logs`, `integrity_alerts`, `sefaz_dfe_cursor`, `nfe_eventos` … +76 |
+| grant | authenticated | select | `vw_fluxo_caixa_diario`, `vw_metricas_cobranca`, `vw_saldos_contas`, `vw_webhooks_recentes`, `vw_contas_receber_painel`, `vw_contas_pagar_painel`, `slow_query_alerts`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_dispatch_logs`, `integrity_alerts`, `sefaz_dfe_cursor`, `nfe_eventos` … +80 |
 | grant | authenticated | select, delete | `api_keys` |
-| grant | authenticated | select, insert | `audit_log`, `audit_logs`, `bling_sync_logs`, `audit_logs`, `audit_logs`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist` … +2 |
+| grant | authenticated | select, insert | `audit_log`, `audit_logs`, `bling_sync_logs`, `audit_logs`, `audit_logs`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `registro_operacional_eventos` … +3 |
 | grant | authenticated | select, insert, delete | `sso_sandbox_runs` |
-| grant | authenticated | select, insert, update | `fechamentos_tributarios` |
+| grant | authenticated | select, insert, update | `fechamentos_tributarios`, `registro_operacional` |
 | grant | authenticated | select, insert, update, delete | `user_empresas`, `scim_tokens`, `user_onboarding_progress`, `darfs`, `n8n_workflow_configs`, `empresas_certificados`, `plano_contas`, `lancamentos_contabeis`, `partidas_contabeis`, `entregas_obrigacoes`, `conformidade_snapshots`, `user_digest_preferences`, `aliquotas_interestaduais`, `aliquotas_internas_uf`, `cnaes` … +48 |
 | grant | authenticated | select, update | `webhook_dlq`, `nfe_recebidas`, `convites_contador` |
+| grant | authenticated | usage | `registro_operacional_eventos_id_seq` |
 | grant | authenticated | usage, select | `public` |
 | grant | authenticated, anon | execute | `registrar_tentativa_sso` |
 | grant | authenticated, anon | insert | `frontend_error_logs` |
@@ -1187,9 +1189,9 @@ Middleware matcher (Next.js): nenhum
 | grant | postgres | all privileges | `cron` |
 | grant | postgres, service_role | execute | `notify_performance_alert_trigger`, `internal_job_secret`, `private.solicitacao_aprovacao_empresa_id` |
 | grant | public | execute | `is_ip_allowed_for_login`, `is_country_allowed_for_login` |
-| grant | service_role | all | `user_empresas`, `scim_tokens`, `user_onboarding_progress`, `darfs`, `slow_query_alerts`, `webhook_dlq`, `audit_logs`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_workflow_configs`, `n8n_dispatch_logs`, `integrity_alerts`, `empresas_certificados` … +160 |
-| grant | service_role | execute | `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `capture_slow_queries`, `enqueue_webhook_retry`, `cleanup_log_tables`, `ensure_monthly_partitions`, `maintain_monthly_partitions`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `capture_pg_stat_statements_baseline`, `check_integrity_invariants`, `certificado_upsert` … +229 |
-| grant | service_role | select | `mv_benchmark_setorial`, `v_table_bloat`, `mv_performance_alerts_weekly`, `estrategias_elisao_catalogo`, `mv_benchmark_setorial`, `vw_edge_health`, `vw_transferencias_painel`, `vw_auditoria_tributaria_recente`, `vw_transferencias_painel`, `estrategias_elisao_catalogo`, `vw_webhooks_recentes`, `vw_frontend_performance_24h`, `evento_fila_saude`, `vw_navegacao_7d`, `vw_navegacao_voltar_7d` … +17 |
+| grant | service_role | all | `user_empresas`, `scim_tokens`, `user_onboarding_progress`, `darfs`, `slow_query_alerts`, `webhook_dlq`, `audit_logs`, `frontend_error_logs`, `bloat_snapshots`, `performance_alerts`, `pg_stat_statements_baseline`, `n8n_workflow_configs`, `n8n_dispatch_logs`, `integrity_alerts`, `empresas_certificados` … +163 |
+| grant | service_role | execute | `get_user_roles`, `has_role`, `get_user_permissions`, `has_permission`, `capture_slow_queries`, `enqueue_webhook_retry`, `cleanup_log_tables`, `ensure_monthly_partitions`, `maintain_monthly_partitions`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `capture_pg_stat_statements_baseline`, `check_integrity_invariants`, `certificado_upsert` … +231 |
+| grant | service_role | select | `mv_benchmark_setorial`, `v_table_bloat`, `mv_performance_alerts_weekly`, `estrategias_elisao_catalogo`, `mv_benchmark_setorial`, `vw_edge_health`, `vw_transferencias_painel`, `vw_auditoria_tributaria_recente`, `vw_transferencias_painel`, `estrategias_elisao_catalogo`, `vw_webhooks_recentes`, `vw_frontend_performance_24h`, `evento_fila_saude`, `vw_navegacao_7d`, `vw_navegacao_voltar_7d` … +19 |
 | grant | service_role | select, insert | `competencias_arquivadas` |
 | grant | service_role | select, insert, delete | `webhook_nonce` |
 | grant | service_role | select, insert, update | `contratos_produzidos`, `contratos_produzidos`, `contratos_produzidos` |
@@ -1201,7 +1203,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | execute | `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `cleanup_expired_tokens`, `cleanup_old_login_attempts`, `cleanup_old_cron_logs`, `get_cron_jobs`, `get_cron_run_history`, `get_cron_run_history`, `clear_login_attempts`, `reset_failed_attempts`, `increment_failed_attempts`, `registrar_auditoria_config`, `log_audit`, `export_asaas_audit_csv`, `confirmar_conciliacao_manual` … +8 |
 | revoke | PUBLIC, anon | all | `get_table_bloat`, `get_bloat_history`, `get_bloat_snapshots`, `get_performance_alerts`, `get_performance_alerts_weekly`, `get_integrity_alerts`, `sefaz_cursor_advance`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `fn_balancete`, `fn_livro_razao`, `fn_norm_conta_codigo`, `fn_indices_contabeis` … +112 |
 | revoke | PUBLIC, anon | execute | `registrar_evento_receber`, `get_asaas_payment_stats`, `export_asaas_audit_csv`, `registrar_evento_receber`, `registrar_evento_cobranca`, `capture_pg_stat_statements_baseline`, `capture_slow_queries`, `monitor_table_bloat`, `snapshot_table_bloat`, `refresh_performance_alerts_weekly`, `sefaz_run_observability_checks`, `log_rpc_observability_call`, `run_observability_rpc`, `cleanup_rpc_observability_metrics`, `webhook_replay` … +15 |
-| revoke | PUBLIC, anon, authenticated | all | `v_table_bloat`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `notify_performance_alert_trigger`, `mv_performance_alerts_weekly`, `refresh_performance_alerts_weekly`, `check_integrity_invariants`, `certificado_upsert`, `certificado_get_password`, `sefaz_process_batch`, `nfe_apply_manifestacao`, `sefaz_detect_nsu_gaps`, `sefaz_detect_stuck_cursors`, `sefaz_run_observability_checks` … +137 |
+| revoke | PUBLIC, anon, authenticated | all | `v_table_bloat`, `monitor_table_bloat`, `snapshot_table_bloat`, `detect_query_regressions`, `notify_performance_alert_trigger`, `mv_performance_alerts_weekly`, `refresh_performance_alerts_weekly`, `check_integrity_invariants`, `certificado_upsert`, `certificado_get_password`, `sefaz_process_batch`, `nfe_apply_manifestacao`, `sefaz_detect_nsu_gaps`, `sefaz_detect_stuck_cursors`, `sefaz_run_observability_checks` … +144 |
 | revoke | PUBLIC, anon, authenticated | execute | `webhook_claim`, `webhook_mark_success`, `webhook_mark_failure`, `webhook_dequeue_retries`, `nfe_suggest_contas_pagar`, `nfe_link_conta_pagar`, `nfe_unlink_conta_pagar`, `nfe_create_conta_pagar_from_nfe`, `confirmar_conciliacao_manual`, `desfazer_conciliacao_manual`, `generate_reconciliation_suggestions`, `lancamento_contabil_before_insert`, `lancamento_contabil_before_update`, `validar_partidas_dobradas`, `normalizar_tipo_partida` … +14 |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `registros_arquivados`, `analises_credito_historico`, `private.fornecedor_chaves`, `private.contas_dispensadas_depois`, `compras_encerradas`, `pagamentos_desfeitos`, `private.singu_chaves_pix`, `ausencias_alcada`, `parametros_pagamento`, `private.saidas_registradas`, `compras_ajustes` |
 | revoke | PUBLIC, authenticated, service_role | all | `pulso` |
@@ -1249,7 +1251,7 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`empresa_id`** presente em 149 tabela(s): `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `saved_filters`, `profiles`, `contas_bancarias`, `centros_custo`, `notas_fiscais`, `alertas`, `configuracoes_aprovacao`, `relatorios_agendados`, `bitrix_sync_logs`, `bitrix_field_mappings`, `bitrix_oauth_tokens`, `boletos`, `historico_cobranca`, `expert_conversations`, `metas_financeiras`, `historico_analises_preditivas`, `historico_score_saude`, `alertas_preditivos`, `recomendacoes_metas_ia`, `pagamentos_recorrentes`, `regua_cobranca`, `historico_cobranca_whatsapp`, `acordos_parcelamento`, `vendedores`, `security_alerts`, `apuracoes_tributarias`, `creditos_tributarios`, `operacoes_tributaveis`, `split_payment_transacoes`, `regimes_especiais_empresa`, `apuracoes_irpj_csll`, `prejuizos_fiscais`, `incentivos_fiscais`, `retencoes_fonte`, `darfs`, `alertas_tributarios`, `per_dcomp`, `regras_conciliacao`, `asaas_customers`, `asaas_payments`, `bling_tokens`, `bling_sync_logs`, `bling_webhook_events`, `plano_contas`, `formas_pagamento`, `movimentacoes`, `transferencias`, `conciliacoes`, `anexos_financeiros`, `auditoria_financeira`, `templates_cobranca`, `fila_cobrancas`, `execucoes_cobranca`, `negativacoes`, `protestos`, `pix_templates`, `query_telemetry`, `faturamento_mensal`, `folha_pagamento`, `regimes_simulados`, `convites_contador`, `regime_decision_cache`, `relatorios_tributarios_agendados`, `verificacoes_conformidade`, `auditoria_tributaria`, `fechamentos_tributarios`, `notas_fiscais_ocr`, `resumos_executivos_semanais`, `solicitacoes_lgpd`, `health_scores_operacionais`, `anomalias_detectadas`, `acoes_recomendadas`, `sso_providers`, `sso_login_attempts`, `sso_role_mappings`, `lancamentos_contabeis`, `partidas_contabeis`, `sped_contabil_arquivos`, `user_empresas`, `scim_tokens`, `scim_operations_log`, `execucoes_regua_cobranca`, `user_filter_presets`, `logs_conciliacao_retroativa`, `divergencias_conciliacao`, `regras_contabilizacao_automatica`, `eventos_contabilizacao_log`, `elisao_simulacoes_regime`, `elisao_creditos_auditoria`, `elisao_tarefas_acionaveis`, `elisao_alertas`, `regua_cobranca_status`, `asaas_config`, `asaas_transfers`, `asaas_reconciliation_suggestions`, `bloqueios_duplicidade`, `configuracoes_duplicidade`, `regras_roteamento_financeiro`, `api_keys`, `kpis_operacionais`, `pedidos_compra`, `whatsapp_conversas`, `fluxos_aprovacao_niveis`, `tax_audit_trail`, `sessoes_conciliacao`, `contratos`, `regimes_tributarios`, `custom_field_definitions`, `regras_duplicidade`, `alerts`, `alert_configurations`, `empresas_certificados`, `nfe_recebidas`, `entregas_obrigacoes`, `conformidade_snapshots`, `integration_secrets`, `overlay_rejeicoes_auditoria`, `simulacoes`, `simulacao_tributos_detalhados`, `operacoes_icms`, `projecoes_reforma`, `oportunidades_elisao`, `risk_rules`, `acessos_suspeitos`, `bitrix24_stage_mappings`, `asaas_payment_links`, `analises_credito`, `espelho_empresas`, `espelho_contatos`, `espelho_produtos`, `espelho_colaboradores`, `espelho_cargos`, `fornecedor_chaves_pix`, `pagamento_solicitado_parcelas`, `fornecedor_creditos`, `fornecedor_credito_usos`, `pagamentos_nao_realizados`, `competencias_arquivadas`, `devolucoes_sinal`, `pagamentos_sem_cadastro`, `compras_encerradas`, `pagamentos_desfeitos`, `transferencias_canceladas`, `compras_ajustes`
+- Chave de tenant: **`empresa_id`** presente em 149 tabela(s): `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `saved_filters`, `profiles`, `contas_bancarias`, `centros_custo`, `notas_fiscais`, `alertas`, `configuracoes_aprovacao`, `relatorios_agendados`, `bitrix_sync_logs`, `bitrix_field_mappings`, `boletos`, `historico_cobranca`, `expert_conversations`, `metas_financeiras`, `historico_analises_preditivas`, `historico_score_saude`, `alertas_preditivos`, `recomendacoes_metas_ia`, `pagamentos_recorrentes`, `regua_cobranca`, `historico_cobranca_whatsapp`, `acordos_parcelamento`, `vendedores`, `security_alerts`, `apuracoes_tributarias`, `creditos_tributarios`, `operacoes_tributaveis`, `split_payment_transacoes`, `regimes_especiais_empresa`, `apuracoes_irpj_csll`, `prejuizos_fiscais`, `incentivos_fiscais`, `retencoes_fonte`, `darfs`, `alertas_tributarios`, `per_dcomp`, `regras_conciliacao`, `asaas_customers`, `asaas_payments`, `bling_tokens`, `bling_sync_logs`, `bling_webhook_events`, `plano_contas`, `formas_pagamento`, `movimentacoes`, `transferencias`, `conciliacoes`, `anexos_financeiros`, `auditoria_financeira`, `templates_cobranca`, `fila_cobrancas`, `execucoes_cobranca`, `negativacoes`, `protestos`, `pix_templates`, `query_telemetry`, `faturamento_mensal`, `folha_pagamento`, `regimes_simulados`, `convites_contador`, `regime_decision_cache`, `relatorios_tributarios_agendados`, `verificacoes_conformidade`, `auditoria_tributaria`, `fechamentos_tributarios`, `notas_fiscais_ocr`, `resumos_executivos_semanais`, `solicitacoes_lgpd`, `health_scores_operacionais`, `anomalias_detectadas`, `acoes_recomendadas`, `sso_providers`, `sso_login_attempts`, `sso_role_mappings`, `lancamentos_contabeis`, `partidas_contabeis`, `sped_contabil_arquivos`, `user_empresas`, `scim_tokens`, `scim_operations_log`, `execucoes_regua_cobranca`, `user_filter_presets`, `logs_conciliacao_retroativa`, `divergencias_conciliacao`, `regras_contabilizacao_automatica`, `eventos_contabilizacao_log`, `elisao_simulacoes_regime`, `elisao_creditos_auditoria`, `elisao_tarefas_acionaveis`, `elisao_alertas`, `regua_cobranca_status`, `asaas_config`, `asaas_transfers`, `asaas_reconciliation_suggestions`, `bloqueios_duplicidade`, `configuracoes_duplicidade`, `regras_roteamento_financeiro`, `api_keys`, `kpis_operacionais`, `pedidos_compra`, `whatsapp_conversas`, `fluxos_aprovacao_niveis`, `tax_audit_trail`, `sessoes_conciliacao`, `contratos`, `regimes_tributarios`, `custom_field_definitions`, `regras_duplicidade`, `alerts`, `alert_configurations`, `empresas_certificados`, `nfe_recebidas`, `entregas_obrigacoes`, `conformidade_snapshots`, `integration_secrets`, `overlay_rejeicoes_auditoria`, `simulacoes`, `simulacao_tributos_detalhados`, `operacoes_icms`, `projecoes_reforma`, `oportunidades_elisao`, `risk_rules`, `acessos_suspeitos`, `bitrix24_stage_mappings`, `asaas_payment_links`, `analises_credito`, `espelho_empresas`, `espelho_contatos`, `espelho_produtos`, `espelho_colaboradores`, `espelho_cargos`, `fornecedor_chaves_pix`, `pagamento_solicitado_parcelas`, `fornecedor_creditos`, `fornecedor_credito_usos`, `pagamentos_nao_realizados`, `competencias_arquivadas`, `devolucoes_sinal`, `pagamentos_sem_cadastro`, `compras_encerradas`, `pagamentos_desfeitos`, `transferencias_canceladas`, `compras_ajustes`, `registro_operacional`
 - Cobertura: 41% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
@@ -1635,7 +1637,7 @@ Middleware matcher (Next.js): nenhum
 | `pagamentos_sem_cadastro` | `criado_em` |
 | `compras_ajustes` | `atualizado_em` |
 | `chave_mestra_registro` | `criado_em` |
-| … +5 linhas — lista completa em `context.json` | |
+| … +7 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 
@@ -1894,3 +1896,4 @@ Middleware matcher (Next.js): nenhum
 | `compras_ajustes` | `valor_a_completar` | `numeric` |
 | `_t` | `valores` | `text` |
 | `_contas` | `valor` | `numeric` |
+| `registro_operacional` | `valor` | `number` |

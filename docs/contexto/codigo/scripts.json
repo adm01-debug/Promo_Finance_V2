@@ -1276,7 +1276,7 @@
   {
    "arquivo": "scripts/security/test-anon-surface.ts",
    "descricao": "* Gap #25 — Probe HTTP de superfície anônima (regressão automática no CI).",
-   "linhas": 345,
+   "linhas": 343,
    "env": [
     "CI_GATE_LOG_SECRET",
     "GITHUB_REF",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0615a52e686a0d8ceb75ba9cd6c1abef5ee86839",
+  "commit": "2e046a20549b37b81b2318f9e44f6a81f44669f7",
   "branch": "main",
-  "data_commit": "2026-12-29T18:06:51Z",
+  "data_commit": "2026-12-29T20:01:43-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2e046a2",
+    "data": "2026-12-29",
+    "assunto": "feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)"
+   },
    {
     "sha": "0615a52",
     "data": "2026-12-29",
@@ -126,26 +131,21 @@
     "sha": "324e11f",
     "data": "2026-12-27",
     "assunto": "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)"
-   },
-   {
-    "sha": "0c88d1f",
-    "data": "2026-12-27",
-    "assunto": "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)"
    }
   ],
-  "arquivos_mudados_7d": 1304,
+  "arquivos_mudados_7d": 1401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 1438
+    "mudancas": 1443
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 962
+    "mudancas": 971
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 946
+    "mudancas": 951
    },
    {
     "pasta": "src/components/contabilidade",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 726
+    "mudancas": 729
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 655
+    "mudancas": 657
    },
    {
     "pasta": "src/components/tributario",
@@ -173,15 +173,15 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 564
+    "mudancas": 563
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 332
+    "mudancas": 334
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 264
+    "mudancas": 265
    },
    {
     "pasta": "src/components/nfe",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "package.json",
@@ -227,7 +227,15 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 13
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -238,20 +246,24 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/lib/navigation.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/RUNBOOK.md",
@@ -270,10 +282,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
     "mudancas": 11
    },
@@ -282,30 +290,22 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/lib/navigation.ts",
+    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/Aprovacoes.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/copilot-global/index.ts",
     "mudancas": 11
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 352
+    "commits": 348
    },
    {
     "autor": "Copilot",
-    "commits": 64
+    "commits": 63
    },
    {
     "autor": "dependabot[bot]",
@@ -326,24 +326,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5614,
-  "arquivos_codigo": 3651,
-  "linhas_codigo": 611923,
+  "arquivos_total": 5612,
+  "arquivos_codigo": 3636,
+  "linhas_codigo": 609583,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
-  "modulos": 146,
-  "componentes": 1126,
-  "hooks": 367,
+  "modulos": 144,
+  "componentes": 1118,
+  "hooks": 366,
   "edge_functions": 126,
-  "tabelas": 388,
-  "migrations": 1303,
+  "tabelas": 392,
+  "migrations": 1310,
   "cron_jobs": 42,
-  "testes": 1135,
+  "testes": 1134,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 276
+  "docs_md": 279
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -668,7 +668,7 @@
   },
   "scripts/security": {
    "arquivos": 20,
-   "linhas": 7025
+   "linhas": 7023
   },
   "scripts/simular-observabilidade-digest.ts": {
    "arquivos": 1,
@@ -719,8 +719,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1324,
-   "linhas": 214598
+   "arquivos": 1314,
+   "linhas": 213009
   },
   "src/config": {
    "arquivos": 3,
@@ -731,8 +731,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 512,
-   "linhas": 72022
+   "arquivos": 511,
+   "linhas": 71977
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -740,23 +740,23 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 25241
+   "linhas": 25035
   },
   "src/lib": {
-   "arquivos": 640,
-   "linhas": 87555
+   "arquivos": 638,
+   "linhas": 87473
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 336,
-   "linhas": 55108
+   "arquivos": 335,
+   "linhas": 55358
   },
   "src/routes": {
    "arquivos": 20,
-   "linhas": 1843
+   "linhas": 1844
   },
   "src/test": {
    "arquivos": 28,
@@ -764,11 +764,11 @@
   },
   "src/types": {
    "arquivos": 17,
-   "linhas": 1096
+   "linhas": 1070
   },
   "supabase/functions": {
-   "arquivos": 539,
-   "linhas": 88916
+   "arquivos": 538,
+   "linhas": 88275
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -790,7 +790,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 25105
+   "linhas": 24899
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -827,10 +827,6 @@
   {
    "arquivo": "scripts/automation.mjs",
    "linhas": 1198
-  },
-  {
-   "arquivo": "supabase/functions/bitrix24-sync/index.ts",
-   "linhas": 1164
   },
   {
    "arquivo": "supabase/functions/bling-proxy/index.ts",
@@ -887,10 +883,14 @@
   {
    "arquivo": "supabase/functions/mcp-query/index.ts",
    "linhas": 691
+  },
+  {
+   "arquivo": "supabase/functions/gerar-alertas-tributarios/index.ts",
+   "linhas": 655
   }
  ],
  "qualidade": {
-  "any": 418,
+  "any": 399,
   "console_log": 258,
   "ts_ignore": 2,
   "eslint_disable": 1,
@@ -998,7 +998,8 @@
    "relatorio-diario-anomalias",
    "simular-presumido",
    "simular-real",
-   "simular-simples"
+   "simular-simples",
+   "sync-profile-to-bitrix"
   ],
   "edges_chamadas_sem_pasta": [
    "aviso-sistema",
@@ -1011,6 +1012,7 @@
   "tabelas_com_drift_migration_vs_types": [
    "acessos_suspeitos",
    "acoes_recomendadas",
+   "alert_configurations",
    "alertas_preditivos",
    "alertas_tributarios",
    "allowed_countries",
@@ -1032,12 +1034,7 @@
    "auditoria_financeira",
    "auditoria_tributaria",
    "benchmarks_setoriais",
-   "bitrix24_activities",
    "bitrix24_stage_mappings",
-   "bitrix_field_mappings",
-   "bitrix_oauth_tokens",
-   "bitrix_sync_logs",
-   "bitrix_webhook_events",
    "bling_sync_logs",
    "bling_tokens",
    "bling_webhook_events",

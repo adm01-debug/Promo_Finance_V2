@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 374,
+ "total": 373,
  "por_camada": {
   "config": 2,
   "contexts": 2,
   "integrations": 3,
-  "lib": 352,
+  "lib": 351,
   "python": 15
  },
  "arquivos": [
@@ -669,12 +669,11 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/admin",
     "components/copilot",
     "components/expert",
-    "components/integracoes",
     "components/tributario",
     "config",
     "hooks",
@@ -841,7 +840,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 397,
+   "usado_por": 396,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -916,7 +915,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 25105,
+   "linhas": 24899,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -925,7 +924,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "usado_por_modulos": [
     "components/admin",
     "components/centros-custo",
@@ -1287,7 +1286,7 @@
     "toastForPriority"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 168,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1377,65 +1376,6 @@
    "usado_por": 3,
    "usado_por_modulos": [
     "components/contas-pagar"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/bitrix/conexao.ts",
-   "camada": "lib",
-   "exports": [
-    "EstadoConexaoBitrix",
-    "JANELA_RENOVACAO_MS",
-    "MetaConexaoBitrix",
-    "StatusConexaoBitrix",
-    "VarianteConexao",
-    "classificarConexaoBitrix"
-   ],
-   "export_default": null,
-   "linhas": 128,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "hooks"
-   ],
-   "coberto_por_testes": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/lib/bitrix/estagios.ts",
-   "camada": "lib",
-   "exports": [
-    "COLUNA_STATUS_INTERNO",
-    "EntradaMapeamento",
-    "MapeamentoEtapa",
-    "ResultadoValidacao",
-    "STATUS_INTERNOS_MAPEAVEIS",
-    "chaveEtapa",
-    "etapasDoStatus",
-    "rotuloStatusInterno",
-    "validarMapeamento"
-   ],
-   "export_default": null,
-   "linhas": 98,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/integracoes"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2905,7 +2845,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/contas-pagar",
     "components/integracoes",
@@ -3450,10 +3390,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "hooks",
-    "lib/bitrix",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -3568,7 +3507,6 @@
     "components/audit",
     "components/auth",
     "components/bi",
-    "components/bitrix",
     "components/bling",
     "components/boletos",
     "components/centros-custo",
@@ -3849,7 +3787,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 120,
+   "usado_por": 118,
    "usado_por_modulos": [
     "components/admin",
     "components/aprovacoes",
@@ -4571,7 +4509,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 29,
+   "usado_por": 28,
    "usado_por_modulos": [
     "components/admin",
     "components/asaas",
@@ -5040,7 +4978,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/contas-receber",
     "hooks",
@@ -5082,7 +5020,7 @@
     "queryKeys"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 183,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5091,7 +5029,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -5132,7 +5070,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "usado_por_modulos": [
     "components/contabilidade",
     "hooks",
@@ -6976,11 +6914,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/aprovacoes",
-    "components/contas-pagar",
-    "components/contas-receber",
     "hooks",
     "pages"
    ],
@@ -8878,11 +8814,12 @@
     "EmpresaCadastrada",
     "creditoIcmsValido",
     "empresasParaCandidatas",
+    "margemMediaValida",
     "rbt12Valido",
     "regimeTributarioValido"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 113,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9739,6 +9676,30 @@
     "pages/tributario"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tributario/margem-por-empresa.ts",
+   "camada": "lib",
+   "exports": [
+    "MovimentoMargem",
+    "margemPorEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/financial"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -10735,11 +10696,14 @@
    "arquivo": "src/lib/tributario/rbt12-por-empresa.ts",
    "camada": "lib",
    "exports": [
+    "ContaRecebidaRbt12",
     "SimulacaoRbt12",
-    "rbt12PorEmpresa"
+    "mesclarRbt12",
+    "rbt12PorEmpresa",
+    "rbt12PorRecebimentos"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 126,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -10752,7 +10716,7 @@
    "usado_por_modulos": [
     "hooks/financial"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -11345,14 +11309,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 309,
+   "usado_por": 304,
    "usado_por_modulos": [
     "components/admin",
     "components/alertas",
     "components/aprovacoes",
     "components/auth",
     "components/bi",
-    "components/bitrix",
     "components/categorias",
     "components/centros-custo",
     "components/charts",

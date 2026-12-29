@@ -6,24 +6,24 @@
    "src/pages (135)"
   ],
   "componentes": [
-   "src/components (894)",
+   "src/components (886)",
    "src/pages (225)",
    "src/contexts (2)"
   ],
   "hooks": [
-   "src/hooks (327)",
+   "src/hooks (326)",
    "src/components (28)",
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (352)",
+   "src/lib (351)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (756)",
+   "co-localizado (__tests__) (752)",
    "outro (170)",
-   "co-localizado (*.test) (123)"
+   "co-localizado (*.test) (125)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -45,9 +45,9 @@
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (81%)"
  },
- "barrels_index": 46,
+ "barrels_index": 48,
  "extensao_componentes": [
-  ".tsx (1126)"
+  ".tsx (1118)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)",
    "feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)",
    "feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)",
    "fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)",
-   "feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)",
-   "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)"
+   "feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

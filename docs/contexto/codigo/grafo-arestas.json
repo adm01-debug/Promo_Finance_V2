@@ -1154,6 +1154,13 @@
    "src/hooks/useInadimplenciaSegmentada.ts",
    "src/lib/formatters.ts"
   ],
+  "src/components/api/DocumentacaoAPI.tsx": [
+   "src/components/api/endpoints-api.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/tabs.tsx"
+  ],
   "src/components/aprovacoes/AprovacoesPendentes.tsx": [
    "src/components/aprovacoes/AprovacoesPendentesConteudo.tsx",
    "src/components/aprovacoes/QuemAssina.tsx",
@@ -1737,48 +1744,6 @@
    "src/lib/formatters.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/bitrix/BitrixClientsTab.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/table.tsx"
-  ],
-  "src/components/bitrix/BitrixConfigTab.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/separator.tsx",
-   "src/components/ui/switch.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/bitrix/BitrixDealsTab.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/table.tsx",
-   "src/lib/formatters.ts"
-  ],
-  "src/components/bitrix/BitrixKpis.tsx": [
-   "src/components/ui/card.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/bitrix/BitrixMappingTab.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/switch.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/bitrix/BitrixSyncLogsTab.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/bling/BlingContatosPanel.tsx": [
    "src/components/bling/BlingShared.tsx",
    "src/components/ui/badge.tsx",
@@ -1951,6 +1916,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/financial/useMargemPorEmpresa.ts",
    "src/hooks/financial/useRbt12PorEmpresa.ts",
    "src/hooks/useBoletos.types.ts",
    "src/integrations/supabase/client.ts",
@@ -2955,7 +2921,6 @@
    "src/hooks/useAuth.tsx"
   ],
   "src/components/configuracoes/SistemaTab.tsx": [
-   "src/components/integracoes/BitrixConexaoStatus.tsx",
    "src/components/theme/ThemeContext.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3953,7 +3918,6 @@
    "src/lib/formatters.ts",
    "src/lib/optimistic-lock.ts",
    "src/lib/sound-feedback.ts",
-   "src/lib/task-funnel.ts",
    "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
@@ -3970,6 +3934,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/financial/useMargemPorEmpresa.ts",
    "src/hooks/financial/useRbt12PorEmpresa.ts",
    "src/lib/tributario/empresa-candidata.ts",
    "src/lib/utils.ts"
@@ -4236,7 +4201,6 @@
    "src/lib/logger.ts",
    "src/lib/optimistic-lock.ts",
    "src/lib/sound-feedback.ts",
-   "src/lib/task-funnel.ts",
    "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
@@ -4255,6 +4219,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/financial/useMargemPorEmpresa.ts",
    "src/hooks/financial/useRbt12PorEmpresa.ts",
    "src/lib/tributario/empresa-candidata.ts",
    "src/lib/utils.ts"
@@ -5317,38 +5282,6 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useAnomaliasDetectadas.ts",
    "src/hooks/useSincronizarAnomaliaBitrix.ts"
-  ],
-  "src/components/integracoes/BitrixConexaoStatus.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/hooks/useBitrixConexao.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/integracoes/BitrixEstagiosPanel.tsx": [
-   "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/bitrix/estagios.ts"
-  ],
-  "src/components/integracoes/BitrixWebhookPanel.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/components/ui/table.tsx",
-   "src/config/env.ts",
-   "src/integrations/supabase/client.ts"
   ],
   "src/components/integracoes/OpenFinancePanel.tsx": [
    "src/components/integracoes/open-finance/OpenFinanceConnectDialog.tsx",
@@ -8179,8 +8112,16 @@
    "src/lib/queryClient.ts",
    "src/lib/supabase-dynamic.ts"
   ],
+  "src/hooks/financial/useMargemPorEmpresa.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts",
+   "src/lib/query-keys.ts",
+   "src/lib/queryClient.ts",
+   "src/lib/tributario/margem-por-empresa.ts"
+  ],
   "src/hooks/financial/useRbt12PorEmpresa.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/postgrest-filtros.ts",
    "src/lib/query-keys.ts",
    "src/lib/queryClient.ts",
    "src/lib/tributario/rbt12-por-empresa.ts"
@@ -8437,17 +8378,6 @@
    "src/lib/query-keys.ts",
    "src/lib/queryClient.ts",
    "src/lib/tributario/beneficios/beneficio-fiscal.ts"
-  ],
-  "src/hooks/useBitrix24.ts": [
-   "src/config/env.ts",
-   "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
-  ],
-  "src/hooks/useBitrixConexao.ts": [
-   "src/hooks/useAuth.tsx",
-   "src/lib/bitrix/conexao.ts",
-   "src/lib/edge-function-error.ts"
   ],
   "src/hooks/useBling.ts": [
    "src/hooks/bling/index.ts"
@@ -9200,8 +9130,7 @@
    "src/lib/passkeys/regras.ts"
   ],
   "src/hooks/usePdfTributario.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/open-external.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/usePerDcomp.ts": [
    "src/integrations/supabase/client.ts",
@@ -9651,9 +9580,6 @@
   ],
   "src/lib/auth-cleanup.ts": [
    "src/lib/logger.ts"
-  ],
-  "src/lib/bitrix/estagios.ts": [
-   "src/lib/financeiro/status-titulo.ts"
   ],
   "src/lib/boot-health.ts": [
    "src/lib/logger.ts"
@@ -10893,22 +10819,6 @@
    "src/pages/benchmarking/BenchmarkResultTabs.tsx",
    "src/pages/benchmarking/BenchmarkingConcorrentes.tsx"
   ],
-  "src/pages/Bitrix24.tsx": [
-   "src/components/bitrix/BitrixClientsTab.tsx",
-   "src/components/bitrix/BitrixConfigTab.tsx",
-   "src/components/bitrix/BitrixDealsTab.tsx",
-   "src/components/bitrix/BitrixKpis.tsx",
-   "src/components/bitrix/BitrixMappingTab.tsx",
-   "src/components/bitrix/BitrixSyncLogsTab.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx",
-   "src/components/ui/tabs.tsx",
-   "src/hooks/use-toast.ts",
-   "src/hooks/useBitrix24.ts",
-   "src/lib/logger.ts",
-   "src/lib/utils.ts"
-  ],
   "src/pages/Bling.tsx": [
    "src/components/bling/BlingContatosPanel.tsx",
    "src/components/bling/BlingEstoquePanel.tsx",
@@ -11551,10 +11461,8 @@
   ],
   "src/pages/Integracoes.tsx": [
    "src/components/admin/WebhookSimulator.tsx",
+   "src/components/api/DocumentacaoAPI.tsx",
    "src/components/api/endpoints-api.ts",
-   "src/components/integracoes/BitrixConexaoStatus.tsx",
-   "src/components/integracoes/BitrixEstagiosPanel.tsx",
-   "src/components/integracoes/BitrixWebhookPanel.tsx",
    "src/components/integracoes/OpenFinancePanel.tsx",
    "src/components/integracoes/WebhookReplayPanel.tsx",
    "src/components/integracoes/WhatsAppConfigPanel.tsx",
@@ -11715,6 +11623,21 @@
   ],
   "src/pages/ReformaTributaria.tsx": [
    "src/components/reforma-tributaria/DashboardReformaTributaria.tsx"
+  ],
+  "src/pages/RegistroOperacional.tsx": [
+   "src/components/layout/PageHeader.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useEmpresas.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/formatters.ts",
+   "src/lib/utils.ts"
   ],
   "src/pages/Relatorios.catalogo.ts": [
    "src/components/relatorios/RelatoriosModelos.tsx"
@@ -13311,7 +13234,6 @@
   ],
   "src/routes/analisePages.ts": [
    "src/pages/BI.tsx",
-   "src/pages/Bitrix24.tsx",
    "src/pages/DashboardEmpresa.tsx",
    "src/pages/Expert.tsx",
    "src/pages/Index.tsx",
@@ -13350,6 +13272,7 @@
    "src/pages/Fornecedores.tsx",
    "src/pages/MetasFinanceiras.tsx",
    "src/pages/PagamentosRecorrentes.tsx",
+   "src/pages/RegistroOperacional.tsx",
    "src/pages/Tarefas.tsx",
    "src/pages/Tesouraria.tsx",
    "src/pages/clientes/AnaliseCredito.tsx",
@@ -13631,6 +13554,8 @@
    "supabase/functions/n8n-callback/schema.ts",
    "supabase/functions/receber-venda-aprovada/index.ts",
    "supabase/functions/receber-venda-aprovada/schema.ts",
+   "supabase/functions/sincronizar-elisao-tarefa/index.ts",
+   "supabase/functions/sincronizar-elisao-tarefa/schema.ts",
    "supabase/functions/sincronizar-espelho-fontes/index.ts",
    "supabase/functions/sincronizar-espelho-fontes/schema.ts",
    "supabase/functions/sso-logout/index.ts",
@@ -13790,21 +13715,6 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/benchmarking-setorial/schema.ts": [
-   "supabase/functions/_shared/validation.ts"
-  ],
-  "supabase/functions/bitrix24-sync/index.ts": [
-   "supabase/functions/_shared/alertas-integracao.ts",
-   "supabase/functions/_shared/bitrix-estagios.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/empresa-usuario.ts",
-   "supabase/functions/_shared/erros.ts",
-   "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts",
-   "supabase/functions/_shared/zapp-notify.ts"
-  ],
-  "supabase/functions/bitrix24-sync/schema.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/bitrix24-webhook/index.ts": [
@@ -14157,23 +14067,6 @@
   "supabase/functions/enviar-alerta-email/schema.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
-  "supabase/functions/enviar-bitrix24-tributario/index.ts": [
-   "supabase/functions/_shared/bitrix-ip.ts",
-   "supabase/functions/_shared/contract-validator.ts",
-   "supabase/functions/_shared/correlation.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/erros.ts",
-   "supabase/functions/_shared/http-errors.ts",
-   "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts",
-   "supabase/functions/_shared/zapp-notify.ts",
-   "supabase/functions/enviar-bitrix24-tributario/schema.ts"
-  ],
-  "supabase/functions/enviar-bitrix24-tributario/schema.ts": [
-   "supabase/functions/_shared/zod.ts"
-  ],
   "supabase/functions/enviar-convite-organizacao/index.ts": [
    "supabase/functions/_shared/app-url.ts",
    "supabase/functions/_shared/cors.ts",
@@ -14293,7 +14186,6 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
-   "supabase/functions/_shared/ia.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
@@ -14542,6 +14434,9 @@
   "supabase/functions/health/pulso.ts": [
    "supabase/functions/health/realtime-probe.ts"
   ],
+  "supabase/functions/indicadores-360/index.ts": [
+   "supabase/functions/_shared/http-errors.ts"
+  ],
   "supabase/functions/insights-relatorio/index.ts": [
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/contract-validator.ts",
@@ -14556,22 +14451,6 @@
    "supabase/functions/insights-relatorio/schema.ts"
   ],
   "supabase/functions/insights-relatorio/schema.ts": [
-   "supabase/functions/_shared/zod.ts"
-  ],
-  "supabase/functions/log-sped-bitrix24/index.ts": [
-   "supabase/functions/_shared/bitrix-ip.ts",
-   "supabase/functions/_shared/correlation.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/erros.ts",
-   "supabase/functions/_shared/http-errors.ts",
-   "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts",
-   "supabase/functions/_shared/zapp-notify.ts",
-   "supabase/functions/log-sped-bitrix24/schema.ts"
-  ],
-  "supabase/functions/log-sped-bitrix24/schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/mcp-query/index.ts": [
@@ -14750,6 +14629,18 @@
   "supabase/functions/overlay-rejeicoes-auditoria/schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
+  "supabase/functions/perfil-sincronizar/index.ts": [
+   "supabase/functions/_shared/contract-response.ts",
+   "supabase/functions/_shared/contract-validator.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/perfil-sincronizar/schema.ts"
+  ],
+  "supabase/functions/perfil-sincronizar/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
+  ],
   "supabase/functions/portal-cliente/index.ts": [
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/correlation.ts",
@@ -14840,6 +14731,20 @@
   ],
   "supabase/functions/receber-venda-aprovada/schema.ts": [
    "supabase/functions/_shared/venda/schemas.ts"
+  ],
+  "supabase/functions/registro-operacional/index.ts": [
+   "supabase/functions/_shared/bitrix-ip.ts",
+   "supabase/functions/_shared/correlation.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-observability.ts",
+   "supabase/functions/_shared/erros.ts",
+   "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/observability.ts",
+   "supabase/functions/_shared/zapp-notify.ts",
+   "supabase/functions/registro-operacional/schema.ts"
+  ],
+  "supabase/functions/registro-operacional/schema.ts": [
+   "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/relatorio-diario-anomalias/index.ts": [
    "supabase/functions/_shared/app-url.ts",
@@ -14985,18 +14890,17 @@
   "supabase/functions/simular-simples/schema.ts": [
    "supabase/functions/_shared/validation.ts"
   ],
-  "supabase/functions/sincronizar-anomalia-bitrix24/index.ts": [
+  "supabase/functions/sincronizar-elisao-tarefa/index.ts": [
    "supabase/functions/_shared/contract-validator.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
    "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts",
-   "supabase/functions/sincronizar-anomalia-bitrix24/schema.ts"
+   "supabase/functions/_shared/webhook-pipeline.ts",
+   "supabase/functions/sincronizar-elisao-tarefa/schema.ts"
   ],
-  "supabase/functions/sincronizar-anomalia-bitrix24/schema.ts": [
+  "supabase/functions/sincronizar-elisao-tarefa/schema.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/sincronizar-espelho-fontes/index.ts": [
@@ -15137,16 +15041,6 @@
   ],
   "supabase/functions/sync-fundamentacao-legal/schema.ts": [
    "supabase/functions/_shared/zod.ts"
-  ],
-  "supabase/functions/sync-profile-to-bitrix/index.ts": [
-   "supabase/functions/_shared/contract-response.ts",
-   "supabase/functions/_shared/contract-validator.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/edge-observability.ts",
-   "supabase/functions/_shared/erros.ts",
-   "supabase/functions/_shared/observability.ts",
-   "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/sync-profile-to-bitrix/schema.ts"
   ],
   "supabase/functions/sync-profile-to-bitrix/schema.ts": [
    "supabase/functions/_shared/zod.ts"

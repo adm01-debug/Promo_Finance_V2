@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1126,
+ "total": 1118,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -315,7 +315,7 @@
     "AnomaliaHistoricoSection"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 210,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAnomaliaAuditHistory"
@@ -1602,7 +1602,7 @@
     "RegraAlertaFormDialog"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 292,
    "dominio": "components/admin",
    "hooks_locais": [
     "useSalvarRegraAlerta"
@@ -1618,7 +1618,7 @@
     "RegrasAlertaLista"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 123,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1999,6 +1999,22 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/api/DocumentacaoAPI.tsx",
+   "exports": [
+    "DocumentacaoAPI"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/api",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [
+    "mcp-query"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -2554,7 +2570,7 @@
     "ConfigTabProps"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 262,
    "dominio": "components/asaas",
    "hooks_locais": [],
    "tabelas": [],
@@ -3057,90 +3073,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/bitrix/BitrixClientsTab.tsx",
-   "exports": [
-    "BitrixClientsTab"
-   ],
-   "export_default": null,
-   "linhas": 101,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/bitrix/BitrixConfigTab.tsx",
-   "exports": [
-    "BitrixConfigTab"
-   ],
-   "export_default": null,
-   "linhas": 157,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/bitrix/BitrixDealsTab.tsx",
-   "exports": [
-    "BitrixDealsTab"
-   ],
-   "export_default": null,
-   "linhas": 107,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/bitrix/BitrixKpis.tsx",
-   "exports": [
-    "BitrixKpiCards"
-   ],
-   "export_default": null,
-   "linhas": 89,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/bitrix/BitrixMappingTab.tsx",
-   "exports": [
-    "BitrixMappingTab"
-   ],
-   "export_default": null,
-   "linhas": 132,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/bitrix/BitrixSyncLogsTab.tsx",
-   "exports": [
-    "BitrixSyncLogsTab"
-   ],
-   "export_default": null,
-   "linhas": 124,
-   "dominio": "components/bitrix",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/bling/BlingContatosPanel.tsx",
    "exports": [
     "BlingContatosPanel"
@@ -3415,7 +3347,7 @@
     "BoletoPreviewPanel"
    ],
    "export_default": null,
-   "linhas": 310,
+   "linhas": 300,
    "dominio": "components/boletos",
    "hooks_locais": [],
    "tabelas": [],
@@ -3429,9 +3361,10 @@
     "NovoBoletoForm"
    ],
    "export_default": null,
-   "linhas": 268,
+   "linhas": 271,
    "dominio": "components/boletos",
    "hooks_locais": [
+    "useMargemPorEmpresa",
     "useRbt12PorEmpresa"
    ],
    "tabelas": [
@@ -5112,7 +5045,7 @@
     "SistemaTab"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 283,
    "dominio": "components/configuracoes",
    "hooks_locais": [
     "useTheme"
@@ -6479,7 +6412,7 @@
     "ContaPagarForm"
    ],
    "export_default": null,
-   "linhas": 413,
+   "linhas": 418,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useCategorias",
@@ -6507,9 +6440,10 @@
     "ContaPagarFormFields"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 400,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
+    "useMargemPorEmpresa",
     "useRbt12PorEmpresa"
    ],
    "tabelas": [],
@@ -6871,7 +6805,7 @@
     "ContaReceberForm"
    ],
    "export_default": null,
-   "linhas": 479,
+   "linhas": 484,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useAuth",
@@ -6899,9 +6833,10 @@
     "ContaReceberFormFields"
    ],
    "export_default": null,
-   "linhas": 404,
+   "linhas": 407,
    "dominio": "components/contas-receber",
    "hooks_locais": [
+    "useMargemPorEmpresa",
     "useRbt12PorEmpresa"
    ],
    "tabelas": [],
@@ -8789,7 +8724,7 @@
     "AnomaliaHeader"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 131,
    "dominio": "components/insights-ia",
    "hooks_locais": [
     "useAnomaliasDetectadas",
@@ -8982,59 +8917,6 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/integracoes/BitrixConexaoStatus.tsx",
-   "exports": [
-    "BitrixConexaoBadge",
-    "BitrixConexaoCard"
-   ],
-   "export_default": null,
-   "linhas": 113,
-   "dominio": "components/integracoes",
-   "hooks_locais": [
-    "useBitrixConexao"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/integracoes/BitrixEstagiosPanel.tsx",
-   "exports": [
-    "BitrixEstagiosPanel"
-   ],
-   "export_default": null,
-   "linhas": 349,
-   "dominio": "components/integracoes",
-   "hooks_locais": [
-    "useAuth"
-   ],
-   "tabelas": [
-    "bitrix24_stage_mappings"
-   ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/integracoes/BitrixWebhookPanel.tsx",
-   "exports": [
-    "BitrixWebhookPanel"
-   ],
-   "export_default": null,
-   "linhas": 280,
-   "dominio": "components/integracoes",
-   "hooks_locais": [],
-   "tabelas": [
-    "bitrix_webhook_events"
-   ],
-   "edges": [
-    "bitrix24-webhook"
-   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -9268,7 +9150,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 49,
+   "usado_por": 50,
    "orfao": false
   },
   {
@@ -9894,7 +9776,7 @@
     "OfflineIndicator"
    ],
    "export_default": "OfflineBanner",
-   "linhas": 210,
+   "linhas": 216,
    "dominio": "components/offline",
    "hooks_locais": [
     "useNetworkStatus",
@@ -13134,7 +13016,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -13188,7 +13070,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 517,
+   "usado_por": 512,
    "orfao": false
   },
   {
@@ -13237,7 +13119,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 630,
+   "usado_por": 625,
    "orfao": false
   },
   {
@@ -13278,7 +13160,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 552,
+   "usado_por": 544,
    "orfao": false
   },
   {
@@ -13478,7 +13360,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -13568,7 +13450,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -13677,7 +13559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 269,
+   "usado_por": 268,
    "orfao": false
   },
   {
@@ -13691,7 +13573,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 208,
+   "usado_por": 205,
    "orfao": false
   },
   {
@@ -13852,7 +13734,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 79,
    "orfao": false
   },
   {
@@ -13983,7 +13865,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 74,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -14023,7 +13905,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -14037,7 +13919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 48,
+   "usado_por": 47,
    "orfao": false
   },
   {
@@ -14122,7 +14004,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 179,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -14180,7 +14062,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 90,
+   "usado_por": 88,
    "orfao": false
   },
   {
@@ -14215,7 +14097,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 161,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -15268,23 +15150,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/pages/Bitrix24.tsx",
-   "exports": [
-    "Bitrix24"
-   ],
-   "export_default": "Bitrix24",
-   "linhas": 253,
-   "dominio": "pages",
-   "hooks_locais": [
-    "useBitrix24",
-    "useToast"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/pages/Bling.tsx",
    "exports": [
     "Bling"
@@ -15412,7 +15277,7 @@
     "BoletosHeader"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 146,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -16453,7 +16318,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 345,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"
@@ -16509,7 +16374,7 @@
     "profiles"
    ],
    "edges": [
-    "sync-profile-to-bitrix"
+    "perfil-sincronizar"
    ],
    "usado_por": 1,
    "orfao": false
@@ -16747,6 +16612,26 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/RegistroOperacional.tsx",
+   "exports": [
+    "RegistroOperacional"
+   ],
+   "export_default": "RegistroOperacional",
+   "linhas": 570,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAllEmpresas"
+   ],
+   "tabelas": [
+    "registro_operacional"
+   ],
+   "edges": [
+    "registro-operacional"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -17633,7 +17518,7 @@
     "AcoesTab"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 59,
    "dominio": "pages/tributario",
    "hooks_locais": [],
    "tabelas": [],
@@ -17965,7 +17850,7 @@
    "dominio": "pages/tributario",
    "hooks_locais": [
     "useAllEmpresas",
-    "useEnviarBitrix24Tributario",
+    "useEnviarAnaliseTributaria",
     "useGerarPdfTributario",
     "useSimulacaoRegimes"
    ],

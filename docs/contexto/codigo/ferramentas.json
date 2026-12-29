@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3499)",
-   "SQL (1435)",
-   "Markdown (276)",
-   "JSON (117)",
+   "TypeScript (3484)",
+   "SQL (1444)",
+   "Markdown (279)",
+   "JSON (118)",
    "JavaScript (109)",
    "Python (46)",
    "YAML (32)",
@@ -1141,7 +1141,7 @@
   {
    "arquivo": "docs/ARCHITECTURE.md",
    "titulo": "Arquitetura — Promo Finance",
-   "linhas": 103
+   "linhas": 111
   },
   {
    "arquivo": "docs/ARCHITECTURE_GRAPH.md",
@@ -1226,7 +1226,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
    "titulo": "🔍 Funcionalidades sem UI completa — Promo Finance",
-   "linhas": 285
+   "linhas": 288
   },
   {
    "arquivo": "docs/FUNCIONALIDADES_SISTEMA.md",
@@ -1296,7 +1296,7 @@
   {
    "arquivo": "docs/N8N_WORKFLOWS.md",
    "titulo": "Integração n8n — Triagem, Tarefas e Roteamento por Score",
-   "linhas": 59
+   "linhas": 61
   },
   {
    "arquivo": "docs/ORFAOS_TRIAGEM.md",
@@ -1426,7 +1426,7 @@
   {
    "arquivo": "docs/contract-conformance-summary.md",
    "titulo": "Conformidade de Contratos — Edge Functions",
-   "linhas": 134
+   "linhas": 136
   },
   {
    "arquivo": "docs/prod-readiness.md",
@@ -1466,7 +1466,11 @@
   },
   {
    "pasta": "docs/contratos",
-   "arquivos_md": 5
+   "arquivos_md": 6
+  },
+  {
+   "pasta": "docs/migracao",
+   "arquivos_md": 6
   },
   {
    "pasta": "docs/execucao-cline",
@@ -1478,10 +1482,6 @@
   },
   {
    "pasta": "docs/auditoria-design",
-   "arquivos_md": 4
-  },
-  {
-   "pasta": "docs/migracao",
    "arquivos_md": 4
   },
   {
@@ -1537,10 +1537,6 @@
    "ASAAS_API_KEY",
    "ASAAS_EMPRESA_ID",
    "ASAAS_WEBHOOK_TOKEN",
-   "BITRIX24_ACCESS_TOKEN",
-   "BITRIX24_CLIENT_ID",
-   "BITRIX24_CLIENT_SECRET",
-   "BITRIX24_DOMAIN",
    "BLING_CLIENT_ID",
    "BLING_CLIENT_SECRET",
    "CI_GATE_LOG_SECRET",
@@ -1610,10 +1606,6 @@
    "APP_BASE_URL",
    "APP_PUBLIC_URL",
    "ASAAS_WEBHOOK_TOKEN",
-   "BITRIX24_ACCESS_TOKEN",
-   "BITRIX24_CLIENT_ID",
-   "BITRIX24_CLIENT_SECRET",
-   "BITRIX24_DOMAIN",
    "BLING_CLIENT_ID",
    "BLING_CLIENT_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
@@ -1632,6 +1624,7 @@
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
    "NFE_CERT_MASTER_KEY_PREV",
+   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
    "PROMO_EVENTOS_ASSINATURA",
@@ -1795,7 +1788,7 @@
   "hosts_externos": [
    {
     "host": "test.supabase.co",
-    "arquivos": 17
+    "arquivos": 19
    },
    {
     "host": "api.resend.com",
@@ -1822,15 +1815,15 @@
     "arquivos": 7
    },
    {
+    "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
+    "arquivos": 7
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 7
    },
    {
     "host": "app.test",
-    "arquivos": 6
-   },
-   {
-    "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
     "arquivos": 6
    },
    {
@@ -2054,6 +2047,10 @@
     "arquivos": 1
    },
    {
+    "host": "boleto.test",
+    "arquivos": 1
+   },
+   {
     "host": "bwwbeyolnnzpckehlagr.supabase.co",
     "arquivos": 1
    },
@@ -2115,10 +2112,6 @@
    },
    {
     "host": "evilasaas.com",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.bitrix24.com.br",
     "arquivos": 1
    },
    {
@@ -2242,6 +2235,10 @@
     "arquivos": 1
    },
    {
+    "host": "openrouter.ai",
+    "arquivos": 1
+   },
+   {
     "host": "origem-fora-da-allowlist.test",
     "arquivos": 1
    },
@@ -2330,6 +2327,10 @@
     "arquivos": 1
    },
    {
+    "host": "storage.test",
+    "arquivos": 1
+   },
+   {
     "host": "supabase.invalid",
     "arquivos": 1
    },
@@ -2408,14 +2409,15 @@
    {
     "host": "zapp.homologacao.exemplo",
     "arquivos": 1
+   },
+   {
+    "host": "zapp.test",
+    "arquivos": 1
    }
   ],
   "env_de_integracao": [
    "ASAAS_API_KEY",
    "ASAAS_WEBHOOK_TOKEN",
-   "BITRIX24_ACCESS_TOKEN",
-   "BITRIX24_CLIENT_ID",
-   "BITRIX24_CLIENT_SECRET",
    "BLING_CLIENT_ID",
    "BLING_CLIENT_SECRET",
    "CHAMPIONS_CREDITO_CALLBACK_SECRET",
@@ -2426,6 +2428,7 @@
    "EDGE_SENTRY_DSN",
    "MAPBOX_ACCESS_TOKEN",
    "N8N_DISPATCH_SECRET",
+   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
@@ -2468,7 +2471,6 @@
    "decidir-regime",
    "digest-silenciamentos-erro",
    "enviar-alerta-email",
-   "enviar-bitrix24-tributario",
    "enviar-relatorios-tributarios-agendados",
    "enviar-sms-cobranca",
    "eventos-despachante",
@@ -2488,6 +2490,7 @@
    "get-vapid-key",
    "guardar-xml-nfe-autorizada",
    "health",
+   "indicadores-360",
    "insights-relatorio",
    "mcp-query",
    "monitor-health",
@@ -2503,6 +2506,7 @@
    "sefaz-dfe-puxar",
    "send-device-alert",
    "send-push-notification",
+   "sincronizar-elisao-tarefa",
    "sincronizar-espelho-fontes",
    "sso-callback",
    "sso-initiate",
@@ -2544,11 +2548,11 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 57
+    "ocorrencias": 55
    },
    {
     "papel": "alert",
-    "ocorrencias": 48
+    "ocorrencias": 47
    },
    {
     "papel": "status",
@@ -2560,7 +2564,7 @@
    },
    {
     "papel": "financeiro",
-    "ocorrencias": 21
+    "ocorrencias": 20
    },
    {
     "papel": "system",
@@ -2568,7 +2572,7 @@
    },
    {
     "papel": "visualizador",
-    "ocorrencias": 11
+    "ocorrencias": 10
    },
    {
     "papel": "list",
@@ -2595,6 +2599,10 @@
     "ocorrencias": 5
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 4
+   },
+   {
     "papel": "dialog",
     "ocorrencias": 4
    },
@@ -2607,10 +2615,6 @@
     "ocorrencias": 4
    },
    {
-    "papel": "operacional",
-    "ocorrencias": 4
-   },
-   {
     "papel": "region",
     "ocorrencias": 4
    },
@@ -2620,10 +2624,6 @@
    },
    {
     "papel": "anon",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "authenticated",
     "ocorrencias": 3
    },
    {
@@ -2652,6 +2652,10 @@
    },
    {
     "papel": "analista_financeiro",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "operacional",
     "ocorrencias": 2
    },
    {

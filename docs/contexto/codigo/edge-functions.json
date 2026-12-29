@@ -24,7 +24,6 @@
   "decidir-regime",
   "digest-silenciamentos-erro",
   "enviar-alerta-email",
-  "enviar-bitrix24-tributario",
   "enviar-relatorios-tributarios-agendados",
   "enviar-sms-cobranca",
   "eventos-despachante",
@@ -44,6 +43,7 @@
   "get-vapid-key",
   "guardar-xml-nfe-autorizada",
   "health",
+  "indicadores-360",
   "insights-relatorio",
   "mcp-query",
   "monitor-health",
@@ -59,6 +59,7 @@
   "sefaz-dfe-puxar",
   "send-device-alert",
   "send-push-notification",
+  "sincronizar-elisao-tarefa",
   "sincronizar-espelho-fontes",
   "sso-callback",
   "sso-initiate",
@@ -100,7 +101,6 @@
   "supabase/functions/_shared/asaas-conta_test.ts",
   "supabase/functions/_shared/auth-guard.ts",
   "supabase/functions/_shared/auth-guard_test.ts",
-  "supabase/functions/_shared/bitrix-estagios.ts",
   "supabase/functions/_shared/bitrix-ip.ts",
   "supabase/functions/_shared/bitrix-ip_test.ts",
   "supabase/functions/_shared/carga-tributaria.test.ts",
@@ -535,7 +535,7 @@
    "nome": "asaas-webhook",
    "entrada": "supabase/functions/asaas-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 434,
+   "linhas": 436,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -616,62 +616,10 @@
    "testes": 0
   },
   {
-   "nome": "bitrix24-sync",
-   "entrada": "supabase/functions/bitrix24-sync/index.ts",
-   "arquivos": 2,
-   "linhas": 1166,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [
-    "bitrix24_stage_mappings",
-    "bitrix_field_mappings",
-    "bitrix_oauth_tokens",
-    "bitrix_sync_logs",
-    "clientes",
-    "contas_receber",
-    "elisao_tarefas_acionaveis"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "BITRIX24_DOMAIN",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "alertas-integracao.ts",
-    "bitrix-estagios.ts",
-    "cors.ts",
-    "edge-observability.ts",
-    "empresa-usuario.ts",
-    "erros.ts",
-    "observability.ts",
-    "resilience.ts",
-    "validation.ts",
-    "zapp-notify.ts"
-   ],
-   "chamada_pelo_front": [
-    "src/hooks/useBitrix24.ts",
-    "src/hooks/useBitrixConexao.ts",
-    "src/hooks/useBoletos.ts",
-    "src/hooks/useOportunidadesElisao.ts"
-   ],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 1
-  },
-  {
    "nome": "bitrix24-webhook",
    "entrada": "supabase/functions/bitrix24-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 228,
+   "linhas": 242,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -697,9 +645,7 @@
     "webhook-idempotency.ts",
     "webhook-pipeline.ts"
    ],
-   "chamada_pelo_front": [
-    "src/components/integracoes/BitrixWebhookPanel.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
@@ -1717,50 +1663,6 @@
    "testes": 2
   },
   {
-   "nome": "enviar-bitrix24-tributario",
-   "entrada": "supabase/functions/enviar-bitrix24-tributario/index.ts",
-   "arquivos": 2,
-   "linhas": 222,
-   "verify_jwt": false,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [
-    "user_empresas"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_ACCESS_TOKEN",
-    "BITRIX24_DOMAIN",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "bitrix-ip.ts",
-    "contract-validator.ts",
-    "correlation.ts",
-    "cors.ts",
-    "edge-observability.ts",
-    "erros.ts",
-    "http-errors.ts",
-    "observability.ts",
-    "resilience.ts",
-    "validation.ts",
-    "zapp-notify.ts",
-    "zod.ts"
-   ],
-   "chamada_pelo_front": [
-    "src/hooks/usePdfTributario.ts"
-   ],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
    "nome": "enviar-convite-organizacao",
    "entrada": "supabase/functions/enviar-convite-organizacao/index.ts",
    "arquivos": 2,
@@ -2210,7 +2112,7 @@
    "nome": "expert-agent",
    "entrada": "supabase/functions/expert-agent/index.ts",
    "arquivos": 2,
-   "linhas": 251,
+   "linhas": 250,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2218,20 +2120,21 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
+    "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "openrouter.ai"
+   ],
    "usa_shared": [
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
     "http-errors.ts",
-    "ia.ts",
     "observability.ts",
     "rate-limit.ts",
     "resilience.ts",
@@ -3089,6 +2992,36 @@
    "testes": 3
   },
   {
+   "nome": "indicadores-360",
+   "entrada": "supabase/functions/indicadores-360/index.ts",
+   "arquivos": 1,
+   "linhas": 85,
+   "verify_jwt": false,
+   "metodos": [
+    "GET",
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "indicadores_360_finance"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "http-errors.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
    "nome": "insights-relatorio",
    "entrada": "supabase/functions/insights-relatorio/index.ts",
    "arquivos": 2,
@@ -3129,50 +3062,6 @@
    "testes": 0
   },
   {
-   "nome": "log-sped-bitrix24",
-   "entrada": "supabase/functions/log-sped-bitrix24/index.ts",
-   "arquivos": 2,
-   "linhas": 248,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [
-    "audit_logs"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX24_ACCESS_TOKEN",
-    "BITRIX24_DOMAIN",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "bitrix-ip.ts",
-    "correlation.ts",
-    "cors.ts",
-    "edge-observability.ts",
-    "erros.ts",
-    "http-errors.ts",
-    "observability.ts",
-    "resilience.ts",
-    "validation.ts",
-    "zapp-notify.ts",
-    "zod.ts"
-   ],
-   "chamada_pelo_front": [
-    "src/hooks/useSpedContabil.ts"
-   ],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 3,
@@ -3198,7 +3087,9 @@
     "string-utils.ts",
     "zod.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/components/api/DocumentacaoAPI.tsx"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
@@ -3333,7 +3224,7 @@
    "nome": "n8n-callback",
    "entrada": "supabase/functions/n8n-callback/index.ts",
    "arquivos": 3,
-   "linhas": 530,
+   "linhas": 559,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3720,6 +3611,46 @@
    "testes": 1
   },
   {
+   "nome": "perfil-sincronizar",
+   "entrada": "supabase/functions/perfil-sincronizar/index.ts",
+   "arquivos": 2,
+   "linhas": 194,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_logs",
+    "profiles"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract-response.ts",
+    "contract-validator.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "erros.ts",
+    "observability.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/MeuPerfil.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
    "nome": "portal-cliente",
    "entrada": "supabase/functions/portal-cliente/index.ts",
    "arquivos": 2,
@@ -3997,6 +3928,56 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 3
+  },
+  {
+   "nome": "registro-operacional",
+   "entrada": "supabase/functions/registro-operacional/index.ts",
+   "arquivos": 2,
+   "linhas": 456,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_logs",
+    "registro_operacional",
+    "registro_operacional_eventos",
+    "user_empresas"
+   ],
+   "rpcs": [
+    "registro_operacional_publicar"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "bitrix-ip.ts",
+    "correlation.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "erros.ts",
+    "http-errors.ts",
+    "observability.ts",
+    "zapp-notify.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useBoletos.ts",
+    "src/hooks/usePdfTributario.ts",
+    "src/hooks/useSincronizarAnomaliaBitrix.ts",
+    "src/hooks/useSpedContabil.ts",
+    "src/pages/RegistroOperacional.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "relatorio-diario-anomalias",
@@ -4445,21 +4426,23 @@
    "testes": 2
   },
   {
-   "nome": "sincronizar-anomalia-bitrix24",
-   "entrada": "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
+   "nome": "sincronizar-elisao-tarefa",
+   "entrada": "supabase/functions/sincronizar-elisao-tarefa/index.ts",
    "arquivos": 2,
-   "linhas": 236,
-   "verify_jwt": true,
+   "linhas": 209,
+   "verify_jwt": false,
    "metodos": [
-    "OPTIONS"
+    "OPTIONS",
+    "POST"
    ],
    "tabelas": [
-    "anomalias_detectadas"
+    "acesso_usuario",
+    "elisao_tarefas_acionaveis",
+    "tarefas"
    ],
    "rpcs": [],
    "env": [
-    "BITRIX24_ACCESS_TOKEN",
-    "BITRIX24_DOMAIN",
+    "DENO_TESTING",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -4474,12 +4457,11 @@
     "erros.ts",
     "http-errors.ts",
     "observability.ts",
-    "resilience.ts",
-    "validation.ts",
+    "webhook-pipeline.ts",
     "zod.ts"
    ],
    "chamada_pelo_front": [
-    "src/hooks/useSincronizarAnomaliaBitrix.ts"
+    "src/hooks/useOportunidadesElisao.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
@@ -4893,48 +4875,24 @@
   },
   {
    "nome": "sync-profile-to-bitrix",
-   "entrada": "supabase/functions/sync-profile-to-bitrix/index.ts",
-   "arquivos": 2,
-   "linhas": 323,
+   "entrada": null,
+   "arquivos": 1,
+   "linhas": 10,
    "verify_jwt": true,
-   "metodos": [
-    "OPTIONS",
-    "POST"
-   ],
-   "tabelas": [
-    "audit_logs",
-    "bitrix_oauth_tokens",
-    "profiles"
-   ],
+   "metodos": [],
+   "tabelas": [],
    "rpcs": [],
-   "env": [
-    "BITRIX24_ACCESS_TOKEN",
-    "BITRIX24_CLIENT_ID",
-    "BITRIX24_CLIENT_SECRET",
-    "BITRIX24_DOMAIN",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "contract-response.ts",
-    "contract-validator.ts",
-    "cors.ts",
-    "edge-observability.ts",
-    "erros.ts",
-    "observability.ts",
-    "resilience.ts",
     "zod.ts"
    ],
-   "chamada_pelo_front": [
-    "src/pages/MeuPerfil.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {
@@ -5291,7 +5249,7 @@
    "nome": "webhook-retry-worker",
    "entrada": "supabase/functions/webhook-retry-worker/index.ts",
    "arquivos": 2,
-   "linhas": 209,
+   "linhas": 216,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -5332,7 +5290,7 @@
    "nome": "webhook-simulator",
    "entrada": "supabase/functions/webhook-simulator/index.ts",
    "arquivos": 2,
-   "linhas": 240,
+   "linhas": 236,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

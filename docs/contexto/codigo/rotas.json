@@ -303,11 +303,11 @@
    "edges": [
     "analise-preditiva",
     "asaas-proxy",
-    "bitrix24-sync",
     "bling-proxy",
     "external-data",
     "gerar-acoes-recomendadas",
     "guardar-xml-nfe-autorizada",
+    "registro-operacional",
     "send-push-notification"
    ],
    "canais_realtime": [
@@ -1238,8 +1238,8 @@
     "conciliacao-ia",
     "detectar-anomalias-financeiras",
     "notify-saved-filter",
-    "send-push-notification",
-    "sincronizar-anomalia-bitrix24"
+    "registro-operacional",
+    "send-push-notification"
    ],
    "canais_realtime": [
     "${config.channel}-${Math.random().toString(36).slice(2, 8)}",
@@ -1340,7 +1340,7 @@
    ],
    "edges": [
     "detectar-anomalias-financeiras",
-    "sincronizar-anomalia-bitrix24"
+    "registro-operacional"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1680,7 +1680,7 @@
     "detectar-anomalias-financeiras",
     "gerar-resumo-executivo-semanal",
     "observabilidade-banco",
-    "sincronizar-anomalia-bitrix24",
+    "registro-operacional",
     "sso-callback",
     "sso-logout"
    ],
@@ -2140,7 +2140,7 @@
    "edges": [
     "detectar-anomalias-financeiras",
     "gerar-resumo-executivo-semanal",
-    "sincronizar-anomalia-bitrix24"
+    "registro-operacional"
    ],
    "canais_realtime": [
     "anomalia_detection_runs_changes-${Math.random().toString(36).slice(2, 8)}",
@@ -3216,57 +3216,6 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
-   "caminho": "/bitrix24",
-   "componente": "Bitrix24",
-   "arquivo": "src/pages/Bitrix24.tsx",
-   "definida_em": "src/routes/analiseRoutes.tsx",
-   "redireciona": null,
-   "hooks": [
-    "useBitrix24",
-    "useCallback",
-    "useEffect",
-    "useMemo",
-    "useMotionValue",
-    "useMutation",
-    "useQuery",
-    "useSpring",
-    "useState",
-    "useToast",
-    "useTransform"
-   ],
-   "hooks_locais": [
-    "useBitrix24",
-    "useToast"
-   ],
-   "tabelas": [
-    "bitrix_field_mappings",
-    "bitrix_sync_logs",
-    "clientes",
-    "contas_receber",
-    "frontend_error_logs",
-    "frontend_performance_logs"
-   ],
-   "rpcs": [],
-   "edges": [
-    "bitrix24-sync"
-   ],
-   "canais_realtime": [],
-   "flags": [],
-   "papeis": [
-    "button",
-    "progressbar"
-   ],
-   "arquivos_puxados": 33
-  },
-  {
-   "protegida": true,
-   "wrappers": [
-    "ProtectedRoute"
-   ],
-   "pai": null,
-   "indice": false,
-   "lazy": true,
-   "tipo": "tela",
    "caminho": "/bling",
    "componente": "BlingPage",
    "arquivo": "src/pages/Bling.tsx",
@@ -3441,6 +3390,7 @@
     "useEffect",
     "useEmpresaScope",
     "useHistoricoBoletos",
+    "useMargemPorEmpresa",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -3461,6 +3411,7 @@
     "useDefinirEmpresaPadrao",
     "useEmpresaScope",
     "useHistoricoBoletos",
+    "useMargemPorEmpresa",
     "useRbt12PorEmpresa",
     "useSoundFeedback",
     "useTemVinculoAtivo",
@@ -3485,7 +3436,7 @@
    ],
    "edges": [
     "asaas-proxy",
-    "bitrix24-sync"
+    "registro-operacional"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -3494,7 +3445,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 72
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -4629,7 +4580,6 @@
     "useAtualizarEtapaRegua",
     "useAtualizarRegraDuplicidade",
     "useAuth",
-    "useBitrixConexao",
     "useCallback",
     "useCentrosCusto",
     "useCentrosCustoSelect",
@@ -4715,7 +4665,6 @@
     "useAtualizarEtapaRegua",
     "useAtualizarRegraDuplicidade",
     "useAuth",
-    "useBitrixConexao",
     "useCentrosCusto",
     "useCentrosCustoSelect",
     "useConfiguracaoDuplicidadeAtiva",
@@ -4826,7 +4775,6 @@
    ],
    "edges": [
     "analyze-document",
-    "bitrix24-sync",
     "get-vapid-key",
     "open-finance",
     "processar-fila-cobrancas",
@@ -4843,7 +4791,7 @@
     "list",
     "progressbar"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -5299,7 +5247,7 @@
     "external-data",
     "gerar-sped-ecd",
     "gerar-sped-ecf",
-    "log-sped-bitrix24"
+    "registro-operacional"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -5570,6 +5518,7 @@
     "useLayoutEffect",
     "useListaNotasFiscaisOCR",
     "useLocation",
+    "useMargemPorEmpresa",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -5671,6 +5620,7 @@
     "useHaptic",
     "useHighlightFromUrl",
     "useListaNotasFiscaisOCR",
+    "useMargemPorEmpresa",
     "useNumericInput",
     "usePagamentosDaConta",
     "useParcelaEmEspera",
@@ -5777,7 +5727,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 206
+   "arquivos_puxados": 208
   },
   {
    "protegida": true,
@@ -5917,6 +5867,7 @@
     "useInfiniteQuery",
     "useLayoutEffect",
     "useLocation",
+    "useMargemPorEmpresa",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -6005,6 +5956,7 @@
     "useGlobalFinancialFilter",
     "useHaptic",
     "useHighlightFromUrl",
+    "useMargemPorEmpresa",
     "useNumericInput",
     "usePrefetchCriticalData",
     "useQuickDateFilter",
@@ -6095,7 +6047,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 220
+   "arquivos_puxados": 222
   },
   {
    "protegida": true,
@@ -6511,11 +6463,11 @@
    "edges": [
     "analise-preditiva",
     "asaas-proxy",
-    "bitrix24-sync",
     "bling-proxy",
     "external-data",
     "gerar-acoes-recomendadas",
     "guardar-xml-nfe-autorizada",
+    "registro-operacional",
     "send-push-notification"
    ],
    "canais_realtime": [
@@ -7352,7 +7304,7 @@
    "rpcs": [],
    "edges": [
     "asaas-proxy",
-    "bitrix24-sync"
+    "registro-operacional"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -7661,7 +7613,6 @@
    "redireciona": null,
    "hooks": [
     "useAuth",
-    "useBitrixConexao",
     "useCallback",
     "useContext",
     "useEffect",
@@ -7679,13 +7630,10 @@
    ],
    "hooks_locais": [
     "useAuth",
-    "useBitrixConexao",
     "useOpenFinance",
     "useUrlTab"
    ],
    "tabelas": [
-    "bitrix24_stage_mappings",
-    "bitrix_webhook_events",
     "contas_bancarias",
     "frontend_error_logs",
     "frontend_performance_logs",
@@ -7697,8 +7645,7 @@
    ],
    "rpcs": [],
    "edges": [
-    "bitrix24-sync",
-    "bitrix24-webhook",
+    "mcp-query",
     "open-finance",
     "webhook-replay",
     "webhook-simulator",
@@ -7710,11 +7657,9 @@
     "admin",
     "alert",
     "button",
-    "financeiro",
-    "operacional",
     "progressbar"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -7949,7 +7894,7 @@
    ],
    "rpcs": [],
    "edges": [
-    "sync-profile-to-bitrix",
+    "perfil-sincronizar",
     "webauthn-autenticacao",
     "webauthn-registro"
    ],
@@ -9038,6 +8983,84 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/registro-operacional",
+   "componente": "RegistroOperacional",
+   "arquivo": "src/pages/RegistroOperacional.tsx",
+   "definida_em": "src/routes/financeiroRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAllEmpresas",
+    "useAtualizarEmpresa",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
+    "useEffect",
+    "useEmpresaScope",
+    "useExcluirEmpresa",
+    "useLocation",
+    "useMemo",
+    "useMotionValue",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useReativarEmpresa",
+    "useRef",
+    "useSearchParams",
+    "useSmartBack",
+    "useSpring",
+    "useState",
+    "useSyncExternalStore",
+    "useTemVinculoAtivo",
+    "useTransform",
+    "useUserEmpresas"
+   ],
+   "hooks_locais": [
+    "useAllEmpresas",
+    "useAtualizarEmpresa",
+    "useAuth",
+    "useCriarEmpresa",
+    "useDefinirEmpresaPadrao",
+    "useEmpresaScope",
+    "useExcluirEmpresa",
+    "useReativarEmpresa",
+    "useSmartBack",
+    "useTemVinculoAtivo",
+    "useUserEmpresas"
+   ],
+   "tabelas": [
+    "empresas",
+    "frontend_error_logs",
+    "frontend_performance_logs",
+    "registro_operacional",
+    "user_empresas"
+   ],
+   "rpcs": [
+    "definir_empresa_padrao",
+    "registrar_auditoria_config"
+   ],
+   "edges": [
+    "registro-operacional"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "button",
+    "dialog"
+   ],
+   "arquivos_puxados": 48
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/relatorios",
    "componente": "Relatorios",
    "arquivo": "src/pages/Relatorios.tsx",
@@ -9813,7 +9836,6 @@
     "registrar_auditoria_config"
    ],
    "edges": [
-    "bitrix24-sync",
     "comparar-benchmark-setorial",
     "copilot-tributario",
     "decidir-regime",
@@ -9824,6 +9846,7 @@
     "gerar-relatorio-anual",
     "prever-carga-tributaria",
     "processar-nf-ocr",
+    "sincronizar-elisao-tarefa",
     "verificar-conformidade-fiscal"
    ],
    "canais_realtime": [
@@ -10915,7 +10938,6 @@
     "registrar_auditoria_config"
    ],
    "edges": [
-    "bitrix24-sync",
     "comparar-benchmark-setorial",
     "copilot-tributario",
     "decidir-regime",
@@ -10926,6 +10948,7 @@
     "gerar-relatorio-anual",
     "prever-carga-tributaria",
     "processar-nf-ocr",
+    "sincronizar-elisao-tarefa",
     "verificar-conformidade-fiscal"
    ],
    "canais_realtime": [
@@ -12136,7 +12159,7 @@
     "definir_empresa_padrao"
    ],
    "edges": [
-    "bitrix24-sync"
+    "sincronizar-elisao-tarefa"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -12472,7 +12495,7 @@
     "useCriarEmpresa",
     "useDecidirRegimeServer",
     "useDefinirEmpresaPadrao",
-    "useEnviarBitrix24Tributario",
+    "useEnviarAnaliseTributaria",
     "useExcluirEmpresa",
     "useExcluirSimulacaoRegime",
     "useGerarPdfTributario",
@@ -12498,7 +12521,7 @@
     "useCriarEmpresa",
     "useDecidirRegimeServer",
     "useDefinirEmpresaPadrao",
-    "useEnviarBitrix24Tributario",
+    "useEnviarAnaliseTributaria",
     "useExcluirEmpresa",
     "useExcluirSimulacaoRegime",
     "useGerarPdfTributario",
@@ -12521,8 +12544,8 @@
    ],
    "edges": [
     "decidir-regime",
-    "enviar-bitrix24-tributario",
-    "gerar-pdf-tributario"
+    "gerar-pdf-tributario",
+    "registro-operacional"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -12530,7 +12553,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -12842,8 +12865,8 @@
     "log_audit"
    ],
    "edges": [
-    "bitrix24-sync",
-    "decidir-regime"
+    "decidir-regime",
+    "sincronizar-elisao-tarefa"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -13961,7 +13984,6 @@
   "Auth": "src/pages/Auth.tsx",
   "BI": "src/pages/BI.tsx",
   "BenchmarkingSetorial": "src/pages/BenchmarkingSetorial.tsx",
-  "Bitrix24": "src/pages/Bitrix24.tsx",
   "BlingPage": "src/pages/Bling.tsx",
   "BloqueiosDuplicidade": "src/pages/BloqueiosDuplicidade.tsx",
   "Boletos": "src/pages/Boletos.tsx",
@@ -14047,6 +14069,7 @@
   "ProjecaoReformaPage": "src/pages/tributario/ProjecaoReforma.tsx",
   "RecomendacaoExecutiva": "src/pages/tributario/RecomendacaoExecutiva.tsx",
   "ReformaTributaria": "src/pages/ReformaTributaria.tsx",
+  "RegistroOperacional": "src/pages/RegistroOperacional.tsx",
   "Relatorios": "src/pages/Relatorios.tsx",
   "RelatoriosContabeisPage": "src/pages/tributario/RelatoriosContabeis.tsx",
   "ResetPassword": "src/pages/ResetPassword.tsx",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0615a52e68` · branch `main` · 2026-12-29 18:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2e046a2054` · branch `main` · 2026-12-29 23:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -47,7 +47,7 @@
 | `anexos_financeiros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `anomalia_detection_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `anomalia_toast_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `anomalias_detectadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
+| `anomalias_detectadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 32 colunas | migration |
 | `api_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `aprovacao_assinaturas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `aprovacao_comentarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -70,11 +70,11 @@
 | `auth_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `benchmarks_setoriais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `beneficios_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `bitrix24_activities` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `bitrix24_activities` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `bitrix24_stage_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `bitrix24_tokens` | LEGADO sem uso: a fonte de verdade dos tokens do Bitrix24 é public.bitrix_oauth_tokens (por empresa). Não gravar aqui. | 7 colunas | migration |
 | `bitrix_field_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `bitrix_oauth_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `bitrix_oauth_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `bitrix_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `bitrix_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `bling_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
@@ -135,7 +135,7 @@
 | `elisao_creditos_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `elisao_regras_creditos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `elisao_simulacoes_regime` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `elisao_tarefas_acionaveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `elisao_tarefas_acionaveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `email_verifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `empresas_certificados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -275,6 +275,8 @@
 | `regimes_especiais_empresa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `regimes_simulados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `regimes_tributarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `registro_operacional` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | types.ts |
+| `registro_operacional_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `registros_arquivados` | Cópia permanente das linhas removidas de acoes_recomendadas e creditos_tributarios. | 6 colunas | migration |
 | `regras_conciliacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `regras_contabilizacao_automatica` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -305,9 +307,7 @@
 | `sessoes_conciliacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `simulacao_tributos_detalhados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `simulacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
-| `slo_metrics_diarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
-| `slow_query_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| … +444 linhas — lista completa em `context.json` | | | |
+| … +445 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -371,7 +371,7 @@
 | status | valor `gap` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/pdf-generator/benchmarking.ts`<br>`compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | status | valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | status | valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
-| status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Integracoes.tsx`<br>`escreve:src/pages/Integracoes.tsx` |
+| status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/Integracoes.tsx` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | status | valor `BANK_PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/comprovante-transferencia_test.ts` |
 | status | valor `OPEN` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/resilience.ts` |
@@ -388,7 +388,6 @@
 | status | valor `xml_invalido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | status | valor `sem_grupo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
 | status | valor `credito_utilizado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| status | valor `contact_not_found` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/sync-profile-to-bitrix/index.ts` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/whatsapp-webhook/index.ts` |
 | status | valor `intro` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `qr` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
@@ -412,7 +411,6 @@
 | status | valor `detector_conciliacao` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `detector_regime` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | status | valor `persistindo` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/detectar-anomalias-financeiras/index.ts` |
-| coluna | coluna `valor_pago` usada no código não existe no schema de `contas_receber` |  |
 | coluna | coluna `count` usada no código não existe no schema de `asaas_config` |  |
 | tabela | tabela `companies` usada no código não existe nas migrations/types do repo | `supabase/functions/external-data/index.ts` |
 | tabela | tabela `contas` usada no código não existe nas migrations/types do repo | `supabase/functions/_shared/testing/contract-harness_test.ts` |
@@ -425,6 +423,7 @@
 | rls | `per_dcomp`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/usePerDcomp.ts` |
 | rls | `webhook_nonce`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | dinheiro | `pg_stat_statements_baseline.total_exec_time` guarda dinheiro em `DOUBLE PRECISION` (ponto flutuante) — arredondamento imprevisível; padrão é numeric |  |
+| rpc | RPC `indicadores_360_finance` chamada mas não definida nas migrations/types | `supabase/functions/indicadores-360/index.ts` |
 | rpc | RPC `pg_try_advisory_lock` chamada mas não definida nas migrations/types | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint.config.js` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint-rules/no-floating-supabase-write.js` |
@@ -579,7 +578,7 @@
 - `pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 330/362 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 332/364 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

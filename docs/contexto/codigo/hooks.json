@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 367,
+ "total": 366,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1115,13 +1115,39 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/financial/useMargemPorEmpresa.ts",
+   "hooks_exportados": [
+    "useMargemPorEmpresa"
+   ],
+   "linhas": 63,
+   "dominio": "hooks/financial",
+   "tabelas": [
+    "contas_pagar",
+    "contas_receber"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/boletos/NovoBoletoForm.tsx",
+    "src/components/contas-pagar/ContaPagarFormFields.tsx",
+    "src/components/contas-receber/ContaReceberFormFields.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/financial/useRbt12PorEmpresa.ts",
    "hooks_exportados": [
     "useRbt12PorEmpresa"
    ],
-   "linhas": 27,
+   "linhas": 57,
    "dominio": "hooks/financial",
    "tabelas": [
+    "contas_receber",
     "regimes_simulados"
    ],
    "rpcs": [],
@@ -1309,7 +1335,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 19,
+   "usado_por": 17,
    "usado_por_arquivos": [
     "src/components/clientes/ClienteForm.tsx",
     "src/components/contas-pagar/ContaPagarForm.tsx",
@@ -1321,12 +1347,10 @@
     "src/components/fornecedores/FornecedorForm.tsx",
     "src/components/relatorios/RelatoriosAgendados.tsx",
     "src/components/relatorios/VisualizarRelatorioDialog.tsx",
-    "src/hooks/useBitrix24.ts",
     "src/hooks/useFechamentoTributario.ts",
     "src/hooks/useReformaTributaria.ts",
     "src/hooks/useRelatoriosAgendados.ts",
     "src/hooks/useWebPushSubscription.ts",
-    "src/pages/Bitrix24.tsx",
     "src/pages/Configuracoes.tsx",
     "src/pages/Empresas.tsx",
     "src/pages/Relatorios.tsx"
@@ -1777,7 +1801,7 @@
     "useReabrirAnomaliasLote",
     "useRevisarAnomalia"
    ],
-   "linhas": 365,
+   "linhas": 366,
    "dominio": "hooks",
    "tabelas": [
     "anomalias_detectadas"
@@ -2010,7 +2034,7 @@
    "hooks_exportados": [
     "useAsaas"
    ],
-   "linhas": 403,
+   "linhas": 401,
    "dominio": "hooks",
    "tabelas": [
     "asaas_config",
@@ -2337,7 +2361,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 181,
+   "usado_por": 179,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/AvisoAlertasSemSair.tsx",
@@ -2554,61 +2578,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useBitrix24.ts",
-   "hooks_exportados": [
-    "useBitrix24"
-   ],
-   "linhas": 307,
-   "dominio": "hooks",
-   "tabelas": [
-    "bitrix_field_mappings",
-    "bitrix_sync_logs",
-    "clientes",
-    "contas_receber"
-   ],
-   "rpcs": [],
-   "edges": [
-    "bitrix24-sync"
-   ],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useMutation",
-    "useQuery",
-    "useState",
-    "useToast"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/pages/Bitrix24.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/useBitrixConexao.ts",
-   "hooks_exportados": [
-    "useBitrixConexao"
-   ],
-   "linhas": 36,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [
-    "bitrix24-sync"
-   ],
-   "hooks_internos": [
-    "useAuth",
-    "useQuery"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/integracoes/BitrixConexaoStatus.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/useBling.ts",
    "hooks_exportados": [],
    "linhas": 1,
@@ -2707,7 +2676,7 @@
    "hooks_exportados": [
     "useBoletos"
    ],
-   "linhas": 400,
+   "linhas": 449,
    "dominio": "hooks",
    "tabelas": [
     "asaas_customers",
@@ -2719,7 +2688,7 @@
    "rpcs": [],
    "edges": [
     "asaas-proxy",
-    "bitrix24-sync"
+    "registro-operacional"
    ],
    "hooks_internos": [
     "useMutation",
@@ -2739,7 +2708,7 @@
   {
    "arquivo": "src/hooks/useBoletos.types.ts",
    "hooks_exportados": [],
-   "linhas": 60,
+   "linhas": 58,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4543,7 +4512,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "usado_por_arquivos": [
     "src/components/empresas/EmpresaCardView.types.ts",
     "src/components/empresas/EmpresaForm.tsx",
@@ -4559,6 +4528,7 @@
     "src/components/reforma-tributaria/SplitPaymentPanel.tsx",
     "src/pages/Empresas.tsx",
     "src/pages/EmpresasConteudo.tsx",
+    "src/pages/RegistroOperacional.tsx",
     "src/pages/tributario/CalculadoraTributaria.tsx",
     "src/pages/tributario/DashboardTributario.tsx",
     "src/pages/tributario/HistoricoFinanceiro.tsx",
@@ -6569,7 +6539,7 @@
    "hooks_exportados": [
     "useOportunidadesElisao"
    ],
-   "linhas": 345,
+   "linhas": 348,
    "dominio": "hooks",
    "tabelas": [
     "elisao_alertas",
@@ -6582,7 +6552,7 @@
    ],
    "rpcs": [],
    "edges": [
-    "bitrix24-sync"
+    "sincronizar-elisao-tarefa"
    ],
    "hooks_internos": [
     "useAuth",
@@ -6816,16 +6786,16 @@
   {
    "arquivo": "src/hooks/usePdfTributario.ts",
    "hooks_exportados": [
-    "useEnviarBitrix24Tributario",
+    "useEnviarAnaliseTributaria",
     "useGerarPdfTributario"
    ],
-   "linhas": 90,
+   "linhas": 115,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [
-    "enviar-bitrix24-tributario",
-    "gerar-pdf-tributario"
+    "gerar-pdf-tributario",
+    "registro-operacional"
    ],
    "hooks_internos": [],
    "canais_realtime": [],
@@ -8434,12 +8404,14 @@
    "hooks_exportados": [
     "useSincronizarAnomaliaBitrix"
    ],
-   "linhas": 65,
+   "linhas": 168,
    "dominio": "hooks",
-   "tabelas": [],
+   "tabelas": [
+    "anomalias_detectadas"
+   ],
    "rpcs": [],
    "edges": [
-    "sincronizar-anomalia-bitrix24"
+    "registro-operacional"
    ],
    "hooks_internos": [
     "useLogAudit"
@@ -8487,7 +8459,7 @@
    "hooks_exportados": [
     "useSituacaoCadastral"
    ],
-   "linhas": 35,
+   "linhas": 36,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8628,7 +8600,7 @@
     "useSpedEcdValidacao",
     "useSpedEcfValidacao"
    ],
-   "linhas": 293,
+   "linhas": 320,
    "dominio": "hooks",
    "tabelas": [
     "empresas",
@@ -8638,7 +8610,7 @@
    "edges": [
     "gerar-sped-ecd",
     "gerar-sped-ecf",
-    "log-sped-bitrix24"
+    "registro-operacional"
    ],
    "hooks_internos": [
     "useJobsOptional",

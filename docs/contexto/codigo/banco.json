@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1303,
+ "migrations": 1310,
  "seeds": [],
  "avisos": [
-  "246 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "247 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -521,6 +521,7 @@
   "has_role_in_empresa",
   "increment_failed_attempts",
   "increment_pix_template_uso",
+  "indicadores_360_finance",
   "internal_job_secret",
   "invocar_digest_conformidade",
   "invocar_digest_silenciamentos",
@@ -602,6 +603,9 @@
   "registrar_pagamento_titulo",
   "registrar_recebimento_titulo",
   "registrar_tentativa_sso",
+  "registro_operacional_carimba",
+  "registro_operacional_evento_carimba",
+  "registro_operacional_publicar",
   "reprocess_dlq",
   "reprocessar_creditos_nfe",
   "reprocessar_evento_recebido",
@@ -2617,6 +2621,20 @@
    "funcao": "sync_regime_tributario_empresa"
   },
   {
+   "nome": "registro_operacional_carimba",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "registro_operacional",
+   "funcao": "registro_operacional_carimba"
+  },
+  {
+   "nome": "registro_operacional_evento_carimba",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "registro_operacional_eventos",
+   "funcao": "registro_operacional_evento_carimba"
+  },
+  {
    "nome": "update_regras_conciliacao_updated_at",
    "quando": "before",
    "evento": "update",
@@ -4568,7 +4586,8 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "credito-analise"
+    "credito-analise",
+    "sincronizar-elisao-tarefa"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -5421,7 +5440,6 @@
    "criada_em": "20260712223141_stub-alerts-tables.sql",
    "colunas_types": {
     "alert_type": "Database[\"public\"][\"Enums\"][\"alert_type\"]",
-    "bitrix24_user_ids": "number[] | null",
     "channel": "string",
     "conditions": "Json | null",
     "config": "Json | null",
@@ -5435,7 +5453,6 @@
     "min_interval_seconds": "number | null",
     "n8n_webhook_url": "string | null",
     "name": "string | null",
-    "notify_bitrix24_task": "boolean | null",
     "notify_email": "boolean | null",
     "notify_n8n_webhook": "boolean | null",
     "notify_slack": "boolean | null",
@@ -5448,7 +5465,10 @@
     "whatsapp_numbers": "string[] | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "notify_bitrix24_task",
+     "bitrix24_user_ids"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -8307,6 +8327,13 @@
      "default": "'pendente'",
      "ref": null
     },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tipo": {
      "tipo": "text",
      "nn": true,
@@ -8367,6 +8394,11 @@
    ],
    "indices": [
     {
+     "nome": "anomalias_detectadas_tarefa_id_idx",
+     "colunas": "tarefa_id",
+     "unico": false
+    },
+    {
      "nome": "idx_anomalias_centro_custo",
      "colunas": "centro_custo_id",
      "unico": false
@@ -8393,11 +8425,11 @@
     }
    ],
    "fks": [
+    "tarefa_id->tarefas",
     "user_id->auth"
    ],
    "criada_em": "20260418144137_f011cbc3-54a2-4dce-ab15-ab21a2398463.sql",
    "colunas_types": {
-    "bitrix_task_id": "string | null",
     "centro_custo_id": "string | null",
     "centro_custo_nome": "string | null",
     "created_at": "string | null",
@@ -8428,18 +8460,19 @@
    },
    "drift": {
     "so_na_migration": [
+     "bitrix_task_id",
      "resumo_executivo",
      "alertas_gerados",
-     "score_saude_financeira"
+     "score_saude_financeira",
+     "tarefa_id"
     ],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "detectar-anomalias-financeiras",
     "gerar-acoes-recomendadas",
-    "relatorio-diario-anomalias",
-    "sincronizar-anomalia-bitrix24"
+    "relatorio-diario-anomalias"
    ],
    "triggers": [
     "set_updated_at_f7bd4a317caf2651584f",
@@ -11531,11 +11564,11 @@
    "usada_no_front": 9,
    "usada_em_edges": [
     "_shared",
-    "log-sped-bitrix24",
+    "perfil-sincronizar",
     "processar-solicitacao-lgpd",
+    "registro-operacional",
     "sso-callback",
-    "sso-logout",
-    "sync-profile-to-bitrix"
+    "sso-logout"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -12631,23 +12664,6 @@
     "order_id->lalamove_orders"
    ],
    "criada_em": "20260825110000_reconciliar_schema_v3_completo.sql",
-   "colunas_types": {
-    "activity_id": "number",
-    "activity_type": "string",
-    "created_at": "string",
-    "deal_id": "number",
-    "id": "string",
-    "order_id": "string | null",
-    "subject": "string"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": [
-     "activity_id",
-     "deal_id",
-     "subject"
-    ]
-   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -12756,15 +12772,13 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "bitrix24-sync"
-   ],
+   "usada_no_front": 0,
+   "usada_em_edges": [],
    "triggers": [
     "trg_bitrix_stage_mappings_sync_status"
    ],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "bitrix24_tokens": {
    "colunas": {
@@ -12848,19 +12862,6 @@
    "indices": [],
    "fks": [],
    "criada_em": "20260825110000_reconciliar_schema_v3_completo.sql",
-   "colunas_types": {
-    "access_token": "string",
-    "created_at": "string",
-    "domain": "string",
-    "expires_at": "string",
-    "id": "string",
-    "refresh_token": "string",
-    "updated_at": "string"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -12995,35 +12996,13 @@
     "empresa_id->empresas"
    ],
    "criada_em": "20251214201733_c19cef4d-a574-4450-8f54-5e15063f7ac4.sql",
-   "colunas_types": {
-    "ativo": "boolean | null",
-    "bitrix_field_name": "string",
-    "campo_bitrix": "string | null",
-    "campo_sistema": "string | null",
-    "created_at": "string | null",
-    "empresa_id": "string | null",
-    "entidade": "string | null",
-    "entity_type": "string",
-    "id": "string",
-    "internal_field_name": "string",
-    "obrigatorio": "boolean | null",
-    "transformacao": "string | null"
-   },
-   "drift": {
-    "so_na_migration": [
-     "updated_at"
-    ],
-    "so_no_types": []
-   },
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "bitrix24-sync"
-   ],
+   "usada_no_front": 0,
+   "usada_em_edges": [],
    "triggers": [
     "update_bitrix_field_mappings_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "bitrix_oauth_tokens": {
    "colunas": {
@@ -13109,39 +13088,14 @@
    "indices": [],
    "fks": [],
    "criada_em": "20251214201733_c19cef4d-a574-4450-8f54-5e15063f7ac4.sql",
-   "colunas_types": {
-    "access_token": "string | null",
-    "created_at": "string",
-    "domain": "string | null",
-    "empresa_id": "string | null",
-    "expires_at": "string | null",
-    "id": "string",
-    "invalidado_em": "string | null",
-    "invalidado_motivo": "string | null",
-    "refresh_token": "string | null",
-    "scope": "string | null",
-    "updated_at": "string",
-    "user_id": "string | null"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": [
-     "empresa_id",
-     "scope",
-     "user_id"
-    ]
-   },
    "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix24-sync",
-    "sync-profile-to-bitrix"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "trg_bitrix_tokens_updated_at",
     "update_bitrix_oauth_tokens_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "bitrix_sync_logs": {
    "colunas": {
@@ -13284,35 +13238,11 @@
     "empresa_id->empresas"
    ],
    "criada_em": "20251214201733_c19cef4d-a574-4450-8f54-5e15063f7ac4.sql",
-   "colunas_types": {
-    "created_at": "string | null",
-    "detalhes": "Json | null",
-    "empresa_id": "string | null",
-    "entidade": "string | null",
-    "entidade_id": "string | null",
-    "entidade_tipo": "string | null",
-    "finalizado_em": "string | null",
-    "id": "string",
-    "iniciado_em": "string | null",
-    "mensagem_erro": "string | null",
-    "registros_com_erro": "number | null",
-    "registros_processados": "number | null",
-    "status": "string | null",
-    "tipo": "string | null"
-   },
-   "drift": {
-    "so_na_migration": [
-     "created_by"
-    ],
-    "so_no_types": []
-   },
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "bitrix24-sync"
-   ],
+   "usada_no_front": 0,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "bitrix_webhook_events": {
    "colunas": {
@@ -13408,26 +13338,11 @@
    ],
    "fks": [],
    "criada_em": "20251220141340_4d50d738-9819-4787-8ecd-0851d427629d.sql",
-   "colunas_types": {
-    "created_at": "string | null",
-    "event_type": "string",
-    "id": "string",
-    "payload": "Json | null",
-    "processed": "boolean | null",
-    "received_at": "string | null"
-   },
-   "drift": {
-    "so_na_migration": [
-     "processed_at",
-     "error_message"
-    ],
-    "so_no_types": []
-   },
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "bling_sync_logs": {
    "colunas": {
@@ -14687,8 +14602,6 @@
     "asaas_id": "string | null",
     "banco": "string | null",
     "banco_nome": "string | null",
-    "bitrix_id": "string | null",
-    "bitrix_status": "string | null",
     "cedente_cnpj": "string | null",
     "cedente_nome": "string | null",
     "codigo_barras": "string | null",
@@ -14725,7 +14638,9 @@
    },
    "drift": {
     "so_na_migration": [
-     "transacao_conciliada_id"
+     "transacao_conciliada_id",
+     "bitrix_id",
+     "bitrix_status"
     ],
     "so_no_types": []
    },
@@ -16622,8 +16537,6 @@
    "criada_em": "001_create_tables.sql",
    "colunas_types": {
     "ativo": "boolean | null",
-    "bitrix_company_id": "string | null",
-    "bitrix_contact_id": "string | null",
     "cidade": "string | null",
     "cnpj_cpf": "string | null",
     "contato": "string | null",
@@ -16657,6 +16570,8 @@
      "vendedor_id",
      "contato_financeiro_id",
      "asaas_customer_id",
+     "bitrix_contact_id",
+     "bitrix_company_id",
      "custom_fields",
      "serasa_score",
      "boa_vista_score",
@@ -16665,11 +16580,10 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "analise-preditiva",
     "asaas-proxy",
-    "bitrix24-sync",
     "credito-analise",
     "credito-solicitacao",
     "enviar-sms-cobranca",
@@ -19070,7 +18984,7 @@
      "avaliar_regras_duplicidade_pagar"
     ]
    },
-   "usada_no_front": 21,
+   "usada_no_front": 22,
    "usada_em_edges": [
     "analise-preditiva",
     "copilot-global",
@@ -19811,8 +19725,6 @@
    "criada_em": "001_create_tables.sql",
    "colunas_types": {
     "anexo_url": "string | null",
-    "bitrix_deal_id": "string | null",
-    "bitrix_exportado_em": "string | null",
     "categoria_id": "string | null",
     "categoria_nome": "string | null",
     "centro_custo_id": "string | null",
@@ -19863,6 +19775,7 @@
    "drift": {
     "so_na_migration": [
      "categoria",
+     "bitrix_deal_id",
      "created_by",
      "valor_original",
      "valor_juros",
@@ -19885,16 +19798,16 @@
      "data_credito",
      "valor_liquido",
      "taxa_gateway",
-     "custom_fields"
+     "custom_fields",
+     "bitrix_exportado_em"
     ],
     "so_no_types": []
    },
-   "usada_no_front": 32,
+   "usada_no_front": 33,
    "usada_em_edges": [
     "analise-preditiva",
     "asaas-proxy",
     "asaas-webhook",
-    "bitrix24-sync",
     "calcular-health-score-operacional",
     "copilot-global",
     "enviar-sms-cobranca",
@@ -23272,6 +23185,13 @@
      "default": "'pendente'",
      "ref": null
     },
+    "tarefa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tipo_oportunidade": {
      "tipo": "text",
      "nn": true,
@@ -23316,16 +23236,20 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "elisao_tarefas_acionaveis_tarefa_id_idx",
+     "colunas": "tarefa_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "empresa_id->empresas",
-    "responsavel_id->auth"
+    "responsavel_id->auth",
+    "tarefa_id->tarefas"
    ],
    "criada_em": "20260508141018_3734da48-26e4-4973-8f1d-5838ebb235c4.sql",
    "colunas_types": {
-    "bitrix_sync_erro": "string | null",
-    "bitrix_sync_status": "string | null",
-    "bitrix_task_id": "string | null",
     "checklist": "NonNullable<Json>",
     "created_at": "string",
     "data_vencimento": "string | null",
@@ -23345,7 +23269,11 @@
    },
    "drift": {
     "so_na_migration": [
-     "bitrix_error_message"
+     "bitrix_task_id",
+     "bitrix_sync_status",
+     "bitrix_error_message",
+     "bitrix_sync_erro",
+     "tarefa_id"
     ],
     "so_no_types": [
      "data_vencimento",
@@ -23355,7 +23283,7 @@
    },
    "usada_no_front": 4,
    "usada_em_edges": [
-    "bitrix24-sync"
+    "sincronizar-elisao-tarefa"
    ],
    "triggers": [
     "trg_tarefas_elisao_updated_at",
@@ -32203,6 +32131,152 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "indicadores_chaves_leitura": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "chave_hash": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave_prefixo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "consumidor": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "revogada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_uso_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "indicadores_chaves_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_indicadores_chaves_criada_por",
+     "colunas": "criada_por",
+     "unico": false
+    },
+    {
+     "nome": "idx_indicadores_chaves_hash_ativo",
+     "colunas": "chave_hash",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "criada_por->auth"
+   ],
+   "criada_em": "20261229203900_porta_indicadores_360_finance.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "indicadores_fonte_config": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_de_estreia": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fonte": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "observacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "''",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "indicadores_fonte_config_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261229203900_porta_indicadores_360_finance.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "indices_uso_excecoes": {
    "colunas": {
@@ -43037,11 +43111,11 @@
     "enviar-digest-conformidade",
     "monitor-health",
     "monitorar-erros-frontend",
+    "perfil-sincronizar",
     "processar-solicitacao-lgpd",
     "relatorio-diario-anomalias",
     "scim-server",
-    "sso-callback",
-    "sync-profile-to-bitrix"
+    "sso-callback"
    ],
    "triggers": [
     "audit_profiles",
@@ -45059,6 +45133,309 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "registro_operacional": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "chave_unica": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "concluido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "origem_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem_tabela": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prioridade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'media'",
+     "ref": null
+    },
+    "responsavel_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "resumo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aberto'",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "titulo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "registro_operacional_membro",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "registro_operacional_criado_por_idx",
+     "colunas": "criado_por",
+     "unico": false
+    },
+    {
+     "nome": "registro_operacional_empresa_chave_uidx",
+     "colunas": "empresa_id, chave_unica",
+     "unico": true
+    },
+    {
+     "nome": "registro_operacional_empresa_idx",
+     "colunas": "empresa_id, criado_em DESC",
+     "unico": false
+    },
+    {
+     "nome": "registro_operacional_origem_idx",
+     "colunas": "origem_tabela, origem_id",
+     "unico": false
+    },
+    {
+     "nome": "registro_operacional_responsavel_idx",
+     "colunas": "responsavel_id",
+     "unico": false
+    },
+    {
+     "nome": "registro_operacional_tipo_idx",
+     "colunas": "tipo, status, criado_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "criado_por->auth",
+    "empresa_id->empresas",
+    "responsavel_id->auth"
+   ],
+   "criada_em": "20261229203000_bitrix24_substituicao_nativa.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "chave_unica": "string | null",
+    "concluido_em": "string | null",
+    "criado_em": "string",
+    "criado_por": "string | null",
+    "dados": "Json",
+    "empresa_id": "string",
+    "id": "string",
+    "origem_id": "string | null",
+    "origem_tabela": "string | null",
+    "prioridade": "string",
+    "responsavel_id": "string | null",
+    "resumo": "string | null",
+    "status": "string",
+    "tipo": "string",
+    "titulo": "string",
+    "valor": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "registro-operacional"
+   ],
+   "triggers": [
+    "registro_operacional_carimba"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "registro_operacional_eventos": {
+   "colunas": {
+    "autor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "mensagem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "registro_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "registro_operacional"
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "registro_operacional_eventos_membro",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "registro_operacional_eventos_autor_idx",
+     "colunas": "autor_id",
+     "unico": false
+    },
+    {
+     "nome": "registro_operacional_eventos_registro_idx",
+     "colunas": "registro_id, criado_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "autor_id->auth",
+    "registro_id->registro_operacional"
+   ],
+   "criada_em": "20261229203000_bitrix24_substituicao_nativa.sql",
+   "colunas_types": {
+    "autor_id": "string | null",
+    "criado_em": "string",
+    "dados": "Json",
+    "id": "number",
+    "mensagem": "string | null",
+    "registro_id": "string",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "registro-operacional"
+   ],
+   "triggers": [
+    "registro_operacional_evento_carimba"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "registros_arquivados": {
    "colunas": {
     "arquivado_em": {
@@ -45973,6 +46350,11 @@
      "unico": false
     },
     {
+     "nome": "regras_tarefa_coluna_idx",
+     "colunas": "coluna_id",
+     "unico": false
+    },
+    {
      "nome": "regras_tarefa_conclusao_idx",
      "colunas": "evento_conclusao",
      "unico": false
@@ -45984,6 +46366,11 @@
     },
     {
      "nome": "regras_tarefa_quadro_id_idx",
+     "colunas": "quadro_id",
+     "unico": false
+    },
+    {
+     "nome": "regras_tarefa_quadro_idx",
      "colunas": "quadro_id",
      "unico": false
     }
@@ -53436,6 +53823,11 @@
      "unico": false
     },
     {
+     "nome": "tarefa_motivos_cancelamento_quadro_idx",
+     "colunas": "quadro_id",
+     "unico": false
+    },
+    {
      "nome": "tarefa_motivos_cancelamento_uidx",
      "colunas": "coalesce(quadro_id, '00000000-0000-0000-0000-000000000000'::uuid",
      "unico": true
@@ -54698,7 +55090,17 @@
      "unico": false
     },
     {
+     "nome": "tarefas_coluna_idx",
+     "colunas": "coluna_id",
+     "unico": false
+    },
+    {
      "nome": "tarefas_coluna_retida_id_idx",
+     "colunas": "coluna_retida_id",
+     "unico": false
+    },
+    {
+     "nome": "tarefas_coluna_retida_idx",
      "colunas": "coluna_retida_id",
      "unico": false
     },
@@ -54787,7 +55189,9 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "sincronizar-elisao-tarefa"
+   ],
    "triggers": [
     "tarefas_antes_de_gravar",
     "tarefas_conferir_checklist",
@@ -54797,7 +55201,7 @@
     "tarefas_robos_disparar"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "tax_audit_trail": {
    "colunas": {
@@ -57367,7 +57771,6 @@
     "contabilizar-evento",
     "convidar-contador",
     "credito-analise",
-    "enviar-bitrix24-tributario",
     "executar-analise-preditiva",
     "executar-relatorios",
     "exportar-sped-contribuicoes",
@@ -57380,6 +57783,7 @@
     "gerar-sped-ecd",
     "gerar-sped-ecf",
     "prever-carga-tributaria",
+    "registro-operacional",
     "scim-server",
     "sefaz-manifestar",
     "sso-callback",
@@ -60368,6 +60772,11 @@
    "usada_em": 17
   },
   {
+   "nome": "indicadores_360_finance",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "is_country_allowed_for_login",
    "definida": true,
    "usada_em": 1
@@ -60511,6 +60920,11 @@
    "nome": "registrar_recebimento_titulo",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "registro_operacional_publicar",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "reprocess_dlq",
