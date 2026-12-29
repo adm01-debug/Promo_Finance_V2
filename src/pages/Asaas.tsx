@@ -98,6 +98,7 @@ export default function Asaas() {
 }
 
 function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
+  const navigate = useNavigate();
   const abrirDownload = useAbrirDownload();
   const [tab, setTab] = useUrlTab('cobrancas', ASAAS_TABS);
   const empresaId = empresa.id;
