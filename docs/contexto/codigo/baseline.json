@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "845342fb845db6a754101507403e6ec1567541e3",
+  "commit": "b1639015a1167f42ad217625d247706026de6ff0",
   "branch": "main",
-  "data_commit": "2026-12-29T12:18:42Z",
+  "data_commit": "2026-12-29T10:51:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b163901",
+    "data": "2026-12-29",
+    "assunto": "chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)"
+   },
    {
     "sha": "845342f",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "aa45a84",
     "data": "2026-12-27",
     "assunto": "fix: funções do banco param de usar colunas que não existem [DDL] (#1436)"
-   },
-   {
-    "sha": "8aa6acc",
-    "data": "2026-12-27",
-    "assunto": "feat: kit de integração 0.23.0, tela de Tarefas e lote de 6 entregas [DDL] (#1431)"
    }
   ],
-  "arquivos_mudados_7d": 1281,
+  "arquivos_mudados_7d": 1283,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "package.json",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5595,
   "arquivos_codigo": 3646,
-  "linhas_codigo": 609192,
+  "linhas_codigo": 611381,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -576,7 +576,7 @@
   },
   "scripts/ci": {
    "arquivos": 36,
-   "linhas": 9591
+   "linhas": 9624
   },
   "scripts/data": {
    "arquivos": 3,
@@ -740,7 +740,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 22945
+   "linhas": 25144
   },
   "src/lib": {
    "arquivos": 640,
@@ -752,7 +752,7 @@
   },
   "src/pages": {
    "arquivos": 336,
-   "linhas": 55149
+   "linhas": 55106
   },
   "src/routes": {
    "arquivos": 20,
@@ -790,7 +790,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 22809
+   "linhas": 25008
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1014,7 +1014,6 @@
    "alertas_preditivos",
    "alertas_tributarios",
    "allowed_countries",
-   "analises_credito",
    "anexos_financeiros",
    "anomalia_detection_runs",
    "anomalia_toast_eventos",
@@ -1029,6 +1028,7 @@
    "asaas_reconciliation_suggestions",
    "asaas_sync_queue",
    "asaas_transfers",
+   "audit_logs_arquivo",
    "auditoria_financeira",
    "auditoria_tributaria",
    "benchmarks_setoriais",
@@ -1070,9 +1070,6 @@
    "elisao_tarefas_acionaveis",
    "email_verifications",
    "empresas",
-   "evento_destinos",
-   "evento_inbox",
-   "evento_publicacao_falha",
    "eventos_contabilizacao_log",
    "evidencias_pacotes",
    "execucoes_cobranca",
@@ -1138,7 +1135,6 @@
    "regras_roteamento_financeiro",
    "regua_cobranca",
    "regua_cobranca_status",
-   "relatorios_tributarios_agendados",
    "resumos_executivos_semanais",
    "retencoes_fonte",
    "saved_filter_subscriptions",

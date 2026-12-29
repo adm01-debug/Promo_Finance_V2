@@ -382,11 +382,11 @@
   {
    "arquivo": "scripts/ci/check-colunas-select.unit.mjs",
    "tipo": "unit",
-   "linhas": 146,
+   "linhas": 169,
    "testa": [
     "scripts/ci/check-colunas-select.mjs"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/check-papel-vocabulario.unit.mjs",

@@ -10909,7 +10909,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 22907,
+   "linhas": 25106,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12573,7 +12573,7 @@
    "modulo": "pages",
    "arquivos": 113,
    "testes": 1,
-   "linhas": 21546,
+   "linhas": 21503,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",

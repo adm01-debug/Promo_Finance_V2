@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `845342fb84` · branch `main` · 2026-12-29 12:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1639015a1` · branch `main` · 2026-12-29 14:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -60,7 +60,7 @@
 | `asaas_sync_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `asaas_transfers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `audit_logs_arquivo` | Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui. | 1 colunas | migration |
+| `audit_logs_arquivo` | Arquivo frio da trilha de auditoria (FIN-13). Nada é apagado de audit_logs sem cópia aqui. | 13 colunas | migration |
 | `auditoria_financeira` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `auditoria_tributaria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `ausencias_alcada` | Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias). | 9 colunas | migration |
@@ -276,7 +276,7 @@
 | `regras_contabilizacao_automatica` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `regras_duplicidade` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `regras_roteamento_financeiro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `regua_cobranca` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `regua_cobranca_etapas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `regua_cobranca_status` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "845342fb845db6a754101507403e6ec1567541e3",
+  "sha": "b1639015a1167f42ad217625d247706026de6ff0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-29 12:34 UTC",
+  "generated_at": "2026-12-29 14:01 UTC",
   "files_total": 5628,
   "code_files": 5068,
-  "code_lines": 738660
+  "code_lines": 738650
  },
  "version": "1.3.2",
- "facts_hash": "8c4411102dfaf4cc",
+ "facts_hash": "c568bb6c4f25ae28",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -32298,6 +32298,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "checklist_modelo",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -33683,6 +33690,90 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261224000700_fin13_auditoria_arquivada_em_vez_de_apagada.sql"
+     },
+     {
+      "name": "action",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "details",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ip_address",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "new_data",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "old_data",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "record_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "table_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_agent",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_email",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "user_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -98768,7 +98859,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 57239,
+   "lines": 57272,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -98826,6 +98917,7 @@
     "tabela_morta",
     "tabela_nova",
     "tabela_velha",
+    "tarefa_motivos_cancelamento",
     "tools_runtime",
     "tx",
     "uploads",
@@ -99990,7 +100082,7 @@
   {
    "module": "src/pages",
    "files": 336,
-   "lines": 55485,
+   "lines": 55442,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -137305,6 +137397,11 @@
    },
    {
     "table": "regras_tarefa",
+    "column": "checklist_modelo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "regras_tarefa",
     "column": "(tabela)",
     "rule": "checklist_modelo jsonb not null default '[]'::jsonb check (jsonb_typeof(checklist_modelo) = 'array')"
    },
@@ -137982,6 +138079,21 @@
     "table": "audit_logs_arquivo",
     "column": "arquivado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "audit_logs_arquivo",
+    "column": "action",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_logs_arquivo",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_logs_arquivo",
+    "column": "id",
+    "rule": "obrigatório"
    },
    {
     "table": "audit_logs_arquivo",
@@ -255314,7 +255426,9 @@
    "tarefa_robo_passos": [
     "criado_em"
    ],
-   "audit_logs_arquivo": [],
+   "audit_logs_arquivo": [
+    "created_at"
+   ],
    "registros_arquivados": [],
    "acesso_delegacao": [
     "criado_em"
@@ -255615,6 +255729,10 @@
    [
     "acesso_usuario",
     "email"
+   ],
+   [
+    "audit_logs_arquivo",
+    "ip_address"
    ]
   ],
   "money_float": [
@@ -260800,7 +260918,7 @@
   },
   "scripts/ci/check-colunas-select.mjs": {
    "path": "scripts/ci/check-colunas-select.mjs",
-   "lines": 230,
+   "lines": 240,
    "exports": [
     "const EXCECOES",
     "function tiraEmbeds",
@@ -260812,9 +260930,13 @@
     {
      "table": "tabela",
      "op": "ref"
+    },
+    {
+     "table": "tarefa_motivos_cancelamento",
+     "op": "ref"
     }
    ],
-   "dyn_from": 1,
+   "dyn_from": 2,
    "params": [
     {
      "name": "TYPES",
@@ -260825,7 +260947,7 @@
   },
   "scripts/ci/check-colunas-select.unit.mjs": {
    "path": "scripts/ci/check-colunas-select.unit.mjs",
-   "lines": 147,
+   "lines": 170,
    "exports": [
     "type Database"
    ],
@@ -260857,6 +260979,10 @@
     {
      "table": "faturamento_mensal",
      "op": "ref"
+    },
+    {
+     "table": "tarefa_motivos_cancelamento",
+     "op": "ref"
     }
    ],
    "table_cols": {
@@ -260874,6 +261000,7 @@
      "razao_social"
     ]
    },
+   "dyn_from": 2,
    "rule_comments": [
     "o `.order('mes')` da segunda cadeia nao pode ser atribuido a primeira"
    ],
@@ -326116,7 +326243,7 @@
   },
   "src/pages/CentroCustosArvore.tsx": {
    "path": "src/pages/CentroCustosArvore.tsx",
-   "lines": 341,
+   "lines": 298,
    "exports": [
     "function CentroCustosArvore"
    ]
@@ -359142,10 +359269,22 @@
   }
  },
  "git": {
-  "sha": "845342fb845db6a754101507403e6ec1567541e3",
+  "sha": "b1639015a1167f42ad217625d247706026de6ff0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b163901",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)",
+    "files": [
+     "scripts/ci/check-colunas-select.mjs",
+     "scripts/ci/check-colunas-select.unit.mjs",
+     "src/integrations/supabase/types.ts",
+     "src/pages/CentroCustosArvore.tsx"
+    ]
+   },
    {
     "sha": "845342f",
     "date": "2026-12-29",
@@ -359901,15 +360040,6 @@
      "supabase/functions/gerar-pdf-tributario/index.ts",
      "supabase/functions/gerar-pdf-tributario/schema.ts"
     ]
-   },
-   {
-    "sha": "a8ddfb3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore: registra MCP disponível e corrige a premissa do polling em aba oculta (#1440)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -359920,6 +360050,10 @@
    [
     "package.json",
     10
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    5
    ],
    [
     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
@@ -359939,10 +360073,6 @@
    ],
    [
     "src/hooks/useSituacaoAprovacaoConta.ts",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     4
    ],
    [

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `845342fb84` · branch `main` · 2026-12-29 12:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1639015a1` · branch `main` · 2026-12-29 14:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1610,6 +1610,7 @@ Middleware matcher (Next.js): nenhum
 | `tarefa_robos` | `atualizado_em`, `criado_em` |
 | `tarefa_robo_execucoes` | `criado_em` |
 | `tarefa_robo_passos` | `criado_em` |
+| `audit_logs_arquivo` | `created_at` |
 | `acesso_delegacao` | `criado_em` |
 | `acesso_auditoria` | `criado_em` |
 | `contratos_produzidos` | `criado_em` |
@@ -1620,8 +1621,7 @@ Middleware matcher (Next.js): nenhum
 | `pagamentos_sem_cadastro` | `criado_em` |
 | `chave_mestra_registro` | `criado_em` |
 | `chave_mestra_alvo` | `criado_em` |
-| `frontend_error_logs_2026_01` | `created_at` |
-| … +3 linhas — lista completa em `context.json` | |
+| … +4 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 
@@ -1685,6 +1685,7 @@ Middleware matcher (Next.js): nenhum
 | `espelho_colaboradores` | `email` |
 | `espelho_colaboradores` | `telefone` |
 | `acesso_usuario` | `email` |
+| `audit_logs_arquivo` | `ip_address` |
 
 ## Colunas de dinheiro (tipo importa: numeric ✅ / float ❌)
 
