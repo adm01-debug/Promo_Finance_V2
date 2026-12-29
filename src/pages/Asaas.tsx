@@ -1,5 +1,6 @@
 // PÁGINA: ASAAS - Cobranças & Pagamentos (Full)
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AntecipacaoDialog } from '@/components/asaas/AntecipacaoDialog';
@@ -17,7 +18,6 @@ import { useEmpresaEmUso, type EmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { EscolhaDaEmpresa } from '@/components/empresa/EscolhaDaEmpresa';
 import { supabase } from '@/integrations/supabase/client';
 import { NovaCobrancaDialog } from '@/components/asaas/NovaCobrancaDialog';
-import { TransferenciaPixDialog } from '@/components/asaas/TransferenciaPixDialog';
 import { PixQrCodeDialog } from '@/components/asaas/PixQrCodeDialog';
 import { ClientesAsaasDialog } from '@/components/asaas/ClientesAsaasDialog';
 import { AssinaturaDialog } from '@/components/asaas/AssinaturaDialog';
@@ -59,6 +59,7 @@ const ASAAS_TABS = [
 ] as const;
 
 export default function Asaas() {
+  const navigate = useNavigate();
   const { empresa, opcoes, isLoading } = useEmpresaEmUso();
 
   if (isLoading) {
@@ -127,7 +128,6 @@ function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
 
   // Dialog states
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [pixTransferOpen, setPixTransferOpen] = useState(false);
   const [clientesOpen, setClientesOpen] = useState(false);
   const [assinaturaOpen, setAssinaturaOpen] = useState(false);
   const [linkPagamentoOpen, setLinkPagamentoOpen] = useState(false);
@@ -228,7 +228,7 @@ function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
           loadingSaldo={loadingSaldo}
           onConsultarSaldo={handleConsultarSaldo}
           onOpenClientes={() => setClientesOpen(true)}
-          onOpenPix={() => setPixTransferOpen(true)}
+          onIrParaContasPagar={() => navigate('/contas-pagar')}
           onNovaCobranca={() => setDialogOpen(true)}
         />
 
@@ -332,11 +332,6 @@ function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
         </Tabs>
         {/* Dialogs */}
         <NovaCobrancaDialog open={dialogOpen} onOpenChange={setDialogOpen} empresaId={empresaId} />
-        <TransferenciaPixDialog
-          open={pixTransferOpen}
-          onOpenChange={setPixTransferOpen}
-          empresaId={empresaId}
-        />
         <ClientesAsaasDialog
           open={clientesOpen}
           onOpenChange={setClientesOpen}
