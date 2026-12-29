@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2e046a20549b37b81b2318f9e44f6a81f44669f7",
+  "sha": "1861ff901bd581641fc38f4a67d8c9767ee38930",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-29 23:04 UTC",
-  "files_total": 5645,
-  "code_files": 5081,
-  "code_lines": 741293
+  "generated_at": "2026-12-29 23:14 UTC",
+  "files_total": 5648,
+  "code_files": 5083,
+  "code_lines": 741455
  },
  "version": "1.3.2",
- "facts_hash": "f708183827182e5d",
+ "facts_hash": "352cd1ba29e957fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1934,
    ".tsx": 1549,
-   ".sql": 1444,
+   ".sql": 1446,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -56392,7 +56392,7 @@
     "args": "p_singu_empresa_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE k private.singu_chaves_pix%ROWTYPE; f record; n integer := 0; c_singu constant uuid := '00000000-0000-0000-0000-000000000000'; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended('singu_pix:' || p_singu_empresa_id, 0)); SELECT * INTO k FROM private.singu_chaves_pix x WHERE x.singu_empresa_id = p_singu_empresa_id AND x.validada_em IS NOT NULL ORDER BY x.validada_em DESC, x.singu_chave_pix_id LIMIT 1; IF k.bloqueada_em IS NOT NULL OR EXISTS ( SELECT 1 FROM private.singu_chaves_pix b WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em >= k.validada_em AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(k.chave_pix, k.tipo_chave)) THEN …",
@@ -69438,6 +69438,7 @@
    "supabase/migrations/20261229203500_g35_isencao_acesso_auditoria.sql",
    "supabase/migrations/20261229203600_vw_navegacao_7d.sql",
    "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql",
+   "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69494,6 +69495,7 @@
    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
+   "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -84756,6 +84758,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.titular_documento_valido",
+    "objkind": "function",
+    "roles": "postgres, supabase_admin, service_role",
+    "src": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.titular_documento_valido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql"
    },
    {
     "kind": "revoke",
@@ -102402,8 +102420,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1310,
-   "lines": 131607,
+   "files": 1311,
+   "lines": 131704,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102607,15 +102625,16 @@
   },
   {
    "module": "supabase/volta",
-   "files": 1,
-   "lines": 70,
+   "files": 2,
+   "lines": 135,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql"
+    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
+    "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql"
    ]
   }
  ],
@@ -221568,7 +221587,7 @@
     "args": "p_singu_empresa_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE k private.singu_chaves_pix%ROWTYPE; f record; n integer := 0; c_singu constant uuid := '00000000-0000-0000-0000-000000000000'; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended('singu_pix:' || p_singu_empresa_id, 0)); SELECT * INTO k FROM private.singu_chaves_pix x WHERE x.singu_empresa_id = p_singu_empresa_id AND x.validada_em IS NOT NULL ORDER BY x.validada_em DESC, x.singu_chave_pix_id LIMIT 1; IF k.bloqueada_em IS NOT NULL OR EXISTS ( SELECT 1 FROM private.singu_chaves_pix b WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em >= k.validada_em AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(k.chave_pix, k.tipo_chave)) THEN …",
@@ -237848,6 +237867,7 @@
    "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
    "supabase/migrations/20261229203600_vw_navegacao_7d.sql",
    "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql",
+   "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -253335,6 +253355,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.titular_documento_valido",
+    "objkind": "function",
+    "roles": "postgres, supabase_admin, service_role",
+    "src": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.titular_documento_valido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql"
    },
    {
     "kind": "revoke",
@@ -361220,6 +361256,11 @@
    "lines": 346,
    "uses_service_role": true
   },
+  "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql": {
+   "path": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
+   "lines": 97,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -361757,13 +361798,28 @@
   "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql": {
    "path": "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
    "lines": 70
+  },
+  "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql": {
+   "path": "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
+   "lines": 65
   }
  },
  "git": {
-  "sha": "2e046a20549b37b81b2318f9e44f6a81f44669f7",
+  "sha": "1861ff901bd581641fc38f4a67d8c9767ee38930",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1861ff9",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)",
+    "files": [
+     "ENSAIO-E266.md",
+     "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
+     "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql"
+    ]
+   },
    {
     "sha": "2e046a2",
     "date": "2026-12-29",
@@ -362355,23 +362411,6 @@
      "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
      "supabase/tests/sql/papeis_so_de_leitura.test.sql"
     ]
-   },
-   {
-    "sha": "ab13161",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: confirmação por cima de outra janela e aviso de faixa sem aprovador (#1444)",
-    "files": [
-     "src/components/admin/AvisoFaixaSemAprovador.tsx",
-     "src/components/admin/__tests__/AvisoFaixaSemAprovador.test.tsx",
-     "src/components/contabilidade/__tests__/ImportLancamentosCSVDialog.guarda.test.tsx",
-     "src/components/ui/__tests__/confirm-dialog.foco.test.tsx",
-     "src/components/ui/confirm-dialog.tsx",
-     "src/components/ui/confirmation-dialog.tsx",
-     "src/components/ui/use-devolve-foco.ts",
-     "src/pages/Index.tsx",
-     "src/pages/admin/AlcadaPagamentoAdmin.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -362392,10 +362431,6 @@
     5
    ],
    [
-    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    4
-   ],
-   [
     "src/pages/Aprovacoes.tsx",
     3
    ],
@@ -362409,6 +362444,10 @@
    ],
    [
     "src/hooks/useSituacaoAprovacaoConta.ts",
+    3
+   ],
+   [
+    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
     3
    ],
    [

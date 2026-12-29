@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (3484)",
-   "SQL (1444)",
-   "Markdown (279)",
+   "SQL (1446)",
+   "Markdown (280)",
    "JSON (118)",
    "JavaScript (109)",
    "Python (46)",
@@ -1052,6 +1052,11 @@
    "arquivo": "CONTRIBUTING.md",
    "titulo": "🤝 Guia de Contribuição",
    "linhas": 285
+  },
+  {
+   "arquivo": "ENSAIO-E266.md",
+   "titulo": "Ensaio E266 — chave do Singu sem titular não derruba a sincronização",
+   "linhas": 35
   },
   {
    "arquivo": "ESTADO_ATUAL.md",

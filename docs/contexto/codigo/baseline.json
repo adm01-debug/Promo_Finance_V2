@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e046a20549b37b81b2318f9e44f6a81f44669f7",
+  "commit": "1861ff901bd581641fc38f4a67d8c9767ee38930",
   "branch": "main",
-  "data_commit": "2026-12-29T20:01:43-03:00",
+  "data_commit": "2026-12-29T20:02:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1861ff9",
+    "data": "2026-12-29",
+    "assunto": "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)"
+   },
    {
     "sha": "2e046a2",
     "data": "2026-12-29",
@@ -126,186 +131,181 @@
     "sha": "fc159b9",
     "data": "2026-12-28",
     "assunto": "feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)"
-   },
-   {
-    "sha": "324e11f",
-    "data": "2026-12-27",
-    "assunto": "ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)"
    }
   ],
-  "arquivos_mudados_7d": 1401,
+  "arquivos_mudados_7d": 1404,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 1443
+    "mudancas": 1207
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 971
+    "mudancas": 833
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 951
+    "mudancas": 799
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 764
+    "mudancas": 645
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 762
+    "mudancas": 641
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 729
+    "mudancas": 618
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 668
+    "mudancas": 562
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 657
+    "mudancas": 553
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 625
+    "mudancas": 529
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 563
+    "mudancas": 481
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 334
+    "mudancas": 284
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 265
+    "mudancas": 225
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 259
+    "mudancas": 219
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 242
+    "mudancas": 205
    },
    {
-    "pasta": "src/components/cobranca",
-    "mudancas": 215
+    "pasta": "src/vendor/promo-tarefas",
+    "mudancas": 200
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 25
-   },
-   {
-    "arquivo": "env.manifest.json",
     "mudancas": 24
    },
    {
+    "arquivo": "env.manifest.json",
+    "mudancas": 23
+   },
+   {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 18
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 17
    },
    {
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 16
+   },
+   {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/lib/navigation.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "docs/ci/kpi.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/hooks/useConciliacaoTributaria.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Aprovacoes.tsx",
-    "mudancas": 11
+    "arquivo": "supabase/config.toml",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 348
+    "commits": 345
    },
    {
     "autor": "Copilot",
-    "commits": 63
+    "commits": 61
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5612,
+  "arquivos_total": 5615,
   "arquivos_codigo": 3636,
   "linhas_codigo": 609583,
   "rotas": 138,
@@ -338,12 +338,12 @@
   "hooks": 366,
   "edge_functions": 126,
   "tabelas": 392,
-  "migrations": 1310,
+  "migrations": 1311,
   "cron_jobs": 42,
   "testes": 1134,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 279
+  "docs_md": 280
  },
  "por_pasta": {
   "docs/auditoria": {

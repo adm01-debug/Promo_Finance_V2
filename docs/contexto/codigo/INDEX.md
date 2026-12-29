@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e046a20549b37b81b2318f9e44f6a81f44669f7` (2026-12-29T20:01:43-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1861ff901bd581641fc38f4a67d8c9767ee38930` (2026-12-29T20:02:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3484), SQL (1444), Markdown (279), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3484), SQL (1446), Markdown (280), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5612 |
+| arquivos_total | 5615 |
 | arquivos_codigo | 3636 |
 | linhas_codigo | 609583 |
 | rotas | 138 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 366 |
 | edge_functions | 126 |
 | tabelas | 392 |
-| migrations | 1310 |
+| migrations | 1311 |
 | cron_jobs | 42 |
 | testes | 1134 |
 | workflows | 25 |
 | scripts | 140 |
-| docs_md | 279 |
+| docs_md | 280 |
 
 ## Onde ficam as coisas
 - telas: src/pages (135)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
-- docs: docs (64), (raiz) (19), .github (2)
+- docs: docs (64), (raiz) (20), .github (2)
 - nomenclatura: {"componentes":"PascalCase (92%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
@@ -507,21 +507,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (25)
-- env.manifest.json (24)
-- package.json (20)
-- bun.lock (18)
-- scripts/integrity/baseline/schema-counts.json (18)
-- .github/workflows/ci.yml (17)
-- docs/ci/README.md (15)
-- .env.example (14)
-- supabase/functions/_shared/create-handler-gate_test.ts (14)
-- supabase/functions/_shared/testing/contracts.registry.ts (14)
-- scripts/integrity/baseline/expected-policies.json (13)
-- src/pages/Relatorios.tsx (13)
-- scripts/automation.config.json (12)
-- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (12)
-- src/components/layout/sidebar/sidebarNavGroupsData.ts (12)
+- src/integrations/supabase/types.ts (24)
+- env.manifest.json (23)
+- package.json (19)
+- bun.lock (17)
+- scripts/integrity/baseline/schema-counts.json (17)
+- .github/workflows/ci.yml (16)
+- docs/ci/README.md (14)
+- .env.example (13)
+- supabase/functions/_shared/create-handler-gate_test.ts (13)
+- supabase/functions/_shared/testing/contracts.registry.ts (13)
+- scripts/integrity/baseline/expected-policies.json (12)
+- src/pages/Relatorios.tsx (12)
+- scripts/automation.config.json (11)
+- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
+- src/components/layout/sidebar/sidebarNavGroupsData.ts (11)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -618,6 +618,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CHANGELOG.md` — Changelog (123 linhas)
 - `CLAUDE.md` (1 linhas)
 - `CONTRIBUTING.md` — 🤝 Guia de Contribuição (285 linhas)
+- `ENSAIO-E266.md` — Ensaio E266 — chave do Singu sem titular não derruba a sincronização (35 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Finance v2 (778 linhas)
 - `EXECAO_RESTYLE_METRONIC_V9.md` — EXCEÇÃO FORMAL: Epic de Restyle Metronic v9 (118 linhas)
 - `EXECAO_VELA_DARK.md` — EXCEÇÃO FORMAL: Epic de Restyle Vela-dark (137 linhas)
@@ -699,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `1861ff9` fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)
 - 2026-12-29 `2e046a2` feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)
 - 2026-12-29 `0615a52` feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)
 - 2026-12-29 `5f40715` feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)
@@ -713,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `adc9197` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)
 - 2026-12-28 `1784ca5` chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)
 - 2026-12-28 `c3f70d5` chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)
-- 2026-12-28 `744e39b` chore(deps): bump the radix-ui group with 25 updates (#1462)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
