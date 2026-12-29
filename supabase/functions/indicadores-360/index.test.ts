@@ -34,7 +34,7 @@ Deno.test('sem chave responde 401 e nao chama o banco', async () => {
   const { deps, chamadas } = depsDeTeste();
   const resposta = await createHandler(deps)(new Request('https://x/indicadores-360'));
   assertEquals(resposta.status, 401);
-  assertEquals((await resposta.json()).error, 'credencial_ausente');
+  assertEquals((await resposta.json()).motivo, 'credencial_ausente');
   assertEquals(chamadas.length, 0);
 });
 
@@ -44,7 +44,7 @@ Deno.test('chave invalida no banco responde 401 credencial_recusada', async () =
     new Request('https://x/indicadores-360', { headers: { [CABECALHO]: 'pfv2_errada' } })
   );
   assertEquals(resposta.status, 401);
-  assertEquals((await resposta.json()).error, 'credencial_recusada');
+  assertEquals((await resposta.json()).motivo, 'credencial_recusada');
 });
 
 Deno.test('metodo diferente de GET responde 405', async () => {
@@ -76,7 +76,7 @@ Deno.test('erro desconhecido do banco responde 500 sem vazar detalhe', async () 
   );
   assertEquals(resposta.status, 500);
   const corpo = await resposta.json();
-  assertEquals(corpo.error, 'erro_interno');
+  assertEquals(corpo.code, 'INTERNAL');
   assertEquals(JSON.stringify(corpo).includes('relation'), false);
 });
 

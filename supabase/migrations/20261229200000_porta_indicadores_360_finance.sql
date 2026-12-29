@@ -28,6 +28,10 @@ COMMENT ON TABLE public.indicadores_chaves_leitura IS
 CREATE INDEX IF NOT EXISTS idx_indicadores_chaves_hash_ativo
   ON public.indicadores_chaves_leitura(chave_hash) WHERE ativo;
 
+-- Toda FK nasce com indice na coluna que referencia.
+CREATE INDEX IF NOT EXISTS idx_indicadores_chaves_criada_por
+  ON public.indicadores_chaves_leitura(criada_por);
+
 GRANT SELECT ON public.indicadores_chaves_leitura TO authenticated;
 GRANT ALL ON public.indicadores_chaves_leitura TO service_role;
 
