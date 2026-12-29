@@ -5,7 +5,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(21);
+SELECT plan(25);
 -- Numa transação só, `now()` não anda: a hora de chegada precisa andar.
 ALTER TABLE public.evento_inbox ALTER COLUMN recebido_em SET DEFAULT clock_timestamp();
 
@@ -109,7 +109,19 @@ SELECT pg_temp.pedido('D', 100), pg_temp.reenvia('D', 1200, gen_random_uuid());
 SELECT public.eventos_reprocessar_entrada(i.evento_id) FROM public.evento_inbox i WHERE i.tipo = 'pagamento.solicitado' AND i.ids ->> 'supply_pedido_compra_id' = pg_temp.oc('D')::text AND i.dados #>> '{compra,valor_total}' = '1000';
 SELECT is(pg_temp.alertas(), 2::bigint, 'reprocessar o pedido antigo, já aceito, não fecha a recusa que veio depois');
 
--- 7. Falha no alerta não perde o registro da recusa -----------------------------------------------------
+-- 7. A ordem de chegada não é a ordem dos fatos ----------------------------------------------------------
+CREATE FUNCTION pg_temp.solucao(p_oc text, p_id text, p_min int, p_certa boolean) RETURNS boolean LANGUAGE sql AS $$
+  SELECT pg_temp.receber('ocorrencia.resolvida', pg_temp.oc($1), jsonb_strip_nulls(jsonb_build_object('ocorrencia_id', $2, 'desfecho', 'reposicao', 'resolvida_em', CASE WHEN $4 THEN '2027-01-10T12:00:00Z' END)), now() + make_interval(mins => $3), '{}', 'supply') $$;
+SELECT pg_temp.solucao('D', 'v1', 10, false), pg_temp.solucao('D', 'v1', 5, true);
+SELECT is(pg_temp.alertas(), 3::bigint, 'a recusada é a mais nova; uma mais velha, aceita depois, não fecha o alerta');
+SELECT pg_temp.solucao('D', 'v1', 20, true);
+SELECT is(pg_temp.alertas(), 2::bigint, 'a mais nova de todas, aceita, fecha');
+SELECT pg_temp.solucao('D', 'v1', 15, false);
+SELECT is(pg_temp.alertas(), 2::bigint, 'recusada velha, que chega depois da certa: não abre alerta que ninguém fecharia');
+SELECT pg_temp.solucao('D', 'v1', 30, false);
+SELECT is(pg_temp.alertas(), 3::bigint, 'recusada mais nova que a certa: abre');
+
+-- 8. Falha no alerta não perde o registro da recusa -----------------------------------------------------
 CREATE FUNCTION pg_temp.quebra() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'alerta fora do ar'; END $$;
 CREATE TRIGGER quebra BEFORE INSERT ON public.alertas FOR EACH ROW EXECUTE FUNCTION pg_temp.quebra();
 SELECT pg_temp.receber('ocorrencia.resolvida', pg_temp.oc('A'), '{"ocorrencia_id": "o2", "desfecho": "nenhum"}', now(), '{}', 'supply');

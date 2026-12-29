@@ -4,8 +4,10 @@
 -- mandou recebe "ok", as parcelas não mudam, e o motivo fica só em `evento_inbox_erros`, que o Financeiro não vê.
 --
 -- Agora a recusa abre um alerta com a compra, o motivo e o que fazer. A mesma recusa não repete o alerta. Ele fecha
--- sozinho quando o aviso é aceito, ou quando chega outro, corrigido, sobre o mesmo assunto. Nenhuma conta, parcela ou
--- valor muda.
+-- sozinho quando o aviso é aceito, ou quando é aceito outro, mais novo, sobre o mesmo assunto. Nenhuma conta, parcela
+-- ou valor muda.
+--
+-- "Mais novo" é pela hora em que o fato aconteceu, e não pela chegada: os avisos chegam em qualquer ordem.
 
 -- O assunto de um aviso: a compra e, quando houver, a ocorrência, a triagem ou o recebimento. Um aviso aceito só encerra
 -- a recusa do mesmo tipo e do mesmo assunto.
@@ -43,6 +45,14 @@ BEGIN
 
   SELECT * INTO i FROM public.evento_inbox x WHERE x.evento_id = NEW.evento_id;
   v_oc := private.oc_do_evento(i.ids, i.dados);
+  -- Aviso velho que chega depois do certo, já aceito: não há o que corrigir.
+  IF v_oc IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public.evento_inbox o
+     WHERE o.tipo = i.tipo AND o.processado_em IS NOT NULL AND private.oc_do_evento(o.ids, o.dados) = v_oc
+       AND private.assunto_do_aviso(o.ids, o.dados) = private.assunto_do_aviso(i.ids, i.dados)
+       AND (COALESCE(o.ocorrido_em, o.recebido_em), o.recebido_em) > (COALESCE(i.ocorrido_em, i.recebido_em), i.recebido_em)) THEN
+    RETURN NULL;
+  END IF;
   SELECT (array_agg(p.empresa_id))[1], max(p.compra_numero) INTO v_empresa, v_compra
     FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = v_oc;
   v_compra := COALESCE(v_compra, NULLIF(btrim(i.dados #>> '{compra,numero}'), ''), NULLIF(btrim(i.dados ->> 'compra_numero'), ''), v_oc::text, 'sem número');
@@ -70,7 +80,8 @@ BEGIN
   -- Sem empresa conhecida, avisa todo o Financeiro: melhor do que ninguém saber.
   INSERT INTO public.alertas (user_id, empresa_id, tipo, titulo, mensagem, prioridade, entidade_id, entidade_tipo, acao_url, metadata)
   SELECT DISTINCT u.user_id, v_empresa, 'aviso_recusado', 'Aviso de compra recusado', v_mensagem, 'alta', v_oc, 'compra', '/contas-pagar',
-         jsonb_build_object('evento_id', NEW.evento_id, 'tipo', NEW.tipo, 'motivo', NEW.erro, 'assunto', private.assunto_do_aviso(i.ids, i.dados), 'recebido_em', i.recebido_em)
+         jsonb_build_object('evento_id', NEW.evento_id, 'tipo', NEW.tipo, 'motivo', NEW.erro, 'assunto', private.assunto_do_aviso(i.ids, i.dados),
+                            'ocorrido_em', COALESCE(i.ocorrido_em, i.recebido_em), 'recebido_em', i.recebido_em)
     FROM public.user_empresas u
    WHERE (v_empresa IS NULL OR u.empresa_id = v_empresa) AND u.ativo
      AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = u.user_id AND r.role IN ('admin', 'financeiro') AND r.is_active);
@@ -82,7 +93,7 @@ EXCEPTION WHEN OTHERS THEN
 END
 $function$;
 
--- Compras corrigiu e mandou outro aviso, com outro código: aceito o novo, a recusa do antigo perde o motivo.
+-- Compras corrigiu e mandou outro aviso, com outro código: aceito o mais novo, a recusa do antigo perde o motivo.
 CREATE OR REPLACE FUNCTION private.recusa_superada()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -94,7 +105,7 @@ BEGIN
    WHERE tipo = 'aviso_recusado' AND status IS DISTINCT FROM 'resolvido' AND metadata ->> 'tipo' = NEW.tipo
      AND private.oc_do_evento(NEW.ids, NEW.dados) IS NOT NULL
      AND metadata ->> 'assunto' = private.assunto_do_aviso(NEW.ids, NEW.dados)
-     AND (metadata ->> 'recebido_em')::timestamptz < NEW.recebido_em;
+     AND ((metadata ->> 'ocorrido_em')::timestamptz, (metadata ->> 'recebido_em')::timestamptz) < (COALESCE(NEW.ocorrido_em, NEW.recebido_em), NEW.recebido_em);
   RETURN NULL;
 EXCEPTION WHEN OTHERS THEN
   -- Aceitar o aviso vale mais que fechar o alerta.
