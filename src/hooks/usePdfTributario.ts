@@ -57,6 +57,12 @@ interface EnvioAnaliseResponse {
   registroId: string | null;
   /** `zapp` = recado entregue ao time; `bitrix24` = legado; `interno`/`registro_interno` = só o registro no histórico saiu. */
   canal: 'zapp' | 'bitrix24' | 'interno' | 'registro_interno';
+  /**
+   * Desfecho do envio ao Zapp: `enviado`, `desligado` (sem WhatsApp configurado)
+   * ou `erro`. `null` quando não houve recado (reenvio idempotente). Sem isso o
+   * toast dizia "enviado ao time" mesmo quando a porta recusou.
+   */
+  recado?: 'enviado' | 'desligado' | 'erro' | null;
 }
 
 export function useEnviarAnaliseTributaria() {
@@ -85,8 +91,18 @@ export function useEnviarAnaliseTributaria() {
       return data as EnvioAnaliseResponse;
     },
     onSuccess: (data) => {
-      if (data.canal === 'zapp') {
+      if (data.recado === 'erro') {
+        toast.warning('Análise registrada no Finance, mas o aviso ao time falhou', {
+          description: 'O registro está no histórico; reenvie o recado pelo Registro Operacional.',
+        });
+        return;
+      }
+      if (data.canal === 'zapp' && data.recado === 'enviado') {
         toast.success('Análise enviada ao time pelo WhatsApp (Zapp Web V2)');
+        return;
+      }
+      if (data.canal === 'zapp' && !data.recado) {
+        toast.success('Análise já registrada — o aviso ao time não é reenviado');
         return;
       }
       toast.success('Análise registrada no Finance', {
