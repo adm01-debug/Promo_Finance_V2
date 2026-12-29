@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25d430d9cd236d1773c95d81d8860ab462cd3fd8` (2026-12-29T16:14:20Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `745f446b096de738e4249c7a179f4d19cf122b20` (2026-12-29T16:40:17Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3499), SQL (1425), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3499), SQL (1428), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5604 |
+| arquivos_total | 5607 |
 | arquivos_codigo | 3651 |
-| linhas_codigo | 611773 |
+| linhas_codigo | 611884 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1126 |
 | hooks | 367 |
 | edge_functions | 126 |
-| tabelas | 387 |
-| migrations | 1299 |
+| tabelas | 388 |
+| migrations | 1300 |
 | cron_jobs | 42 |
-| testes | 1129 |
+| testes | 1131 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 276 |
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/admin | 0 | 0 | 133 | 140 | 14 | 77 |
 | components/analytics | 0 | 0 | 6 | 14 | 0 | 14 |
-| components/aprovacoes | 0 | 0 | 14 | 37 | 0 | 14 |
+| components/aprovacoes | 0 | 0 | 14 | 37 | 0 | 15 |
 | components/asaas | 0 | 0 | 28 | 20 | 3 | 19 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
 | components/auth | 0 | 0 | 14 | 17 | 6 | 9 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/tesouraria | 0 | 0 | 6 | 24 | 1 | 17 |
 | components/tributario | 0 | 0 | 79 | 71 | 13 | 52 |
 | components/ui | 0 | 0 | 94 | 18 | 0 | 5 |
-| hooks | 0 | 0 | 312 | 626 | 65 | 243 |
+| hooks | 0 | 0 | 312 | 626 | 65 | 244 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 14 | 37 | 1 | 18 |
 | lib | 0 | 0 | 101 | 17 | 4 | 13 |
@@ -121,7 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 137 | 0 | 0 | 14 |
-| pages | 11 | 67 | 113 | 495 | 55 | 218 |
+| pages | 11 | 67 | 113 | 495 | 55 | 219 |
 | pages/admin | 0 | 17 | 26 | 170 | 18 | 89 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
 | pages/tributario | 0 | 43 | 98 | 128 | 21 | 76 |
-| routes | 0 | 0 | 17 | 654 | 76 | 263 |
+| routes | 0 | 0 | 17 | 654 | 76 | 264 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -508,14 +508,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (23)
-- src/integrations/supabase/types.ts (22)
+- src/integrations/supabase/types.ts (23)
+- env.manifest.json (22)
 - package.json (19)
 - scripts/integrity/baseline/schema-counts.json (18)
 - bun.lock (17)
 - .github/workflows/ci.yml (16)
 - docs/ci/README.md (14)
-- .env.example (13)
+- .env.example (12)
 - scripts/integrity/baseline/expected-policies.json (12)
 - src/pages/Relatorios.tsx (12)
 - supabase/functions/_shared/create-handler-gate_test.ts (12)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `745f446` feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)
 - 2026-12-29 `25d430d` fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)
 - 2026-12-29 `35ce96c` feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)
 - 2026-12-29 `d45d31a` fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `31f2e0a` chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)
 - 2026-12-28 `9d70af3` chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)
 - 2026-12-28 `ab0cf56` chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)
-- 2026-12-28 `23c4cf3` chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

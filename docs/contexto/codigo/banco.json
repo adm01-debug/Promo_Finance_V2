@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1299,
+ "migrations": 1300,
  "seeds": [],
  "avisos": [
-  "245 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "246 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -17071,6 +17071,121 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "compras_ajustes": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "compra_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "supply_pedido_compra_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "valor_a_completar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "valor_a_pagar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_a_recuperar": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "valor_abatido": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "valor_faltante": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "valor_total": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "compras_ajustes_ler",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "compras_ajustes_empresa",
+     "colunas": "empresa_id, atualizado_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261229190300_ocorrencia_segura_o_saldo.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "compra_numero": "string | null",
+    "empresa_id": "string",
+    "supply_pedido_compra_id": "string",
+    "valor_a_completar": "number",
+    "valor_a_pagar": "number",
+    "valor_a_recuperar": "number",
+    "valor_abatido": "number",
+    "valor_faltante": "number",
+    "valor_total": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "compras_encerradas": {
    "colunas": {

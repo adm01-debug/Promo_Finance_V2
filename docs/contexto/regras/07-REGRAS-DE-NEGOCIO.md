@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25d430d9cd` · branch `main` · 2026-12-29 16:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `745f446b09` · branch `main` · 2026-12-29 17:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +622 linhas — lista completa em `context.json` | | | | | | |
+| … +623 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_conciliacao_ia` | `motivos` | default '[]' |
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
-| … +2979 linhas — lista completa em `context.json` | | |
+| … +2989 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1228,8 +1228,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `buscar_fornecedor_do_singu` | sem_permissao | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 | `usar_fornecedor_do_singu` | sem_permissao | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 | `usar_fornecedor_do_singu` | Fornecedor não encontrado na lista do Singu | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
-| `encerrar_compra` | compra.encerrada de origem não aceita: % | `supabase/migrations/20261229170200_saldo_so_com_compra_completa.sql` |
-| … +178 linhas — lista completa em `context.json` | | |
+| `movimentacao_desfeita_protegida` | Pagamento desfeito não se altera | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| … +188 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1364,6 +1364,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pagamentos_sem_cadastro` | `situacao` | `avisado`, `isento` |  |
 | `pagamentos_desfeitos` | `status` | `cancelado`, `confirmado`, `pendente`, `recusado` | `pendente` |
 | `transferencias_canceladas` | `status` | `cancelado`, `confirmado`, `pendente`, `recusado` | `pendente` |
+| `_res` | `estado` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
 
@@ -6380,7 +6381,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8218 testes em 863 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8221 testes em 863 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -7002,7 +7003,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_performance_alert_trigger` | `supabase/migrations/20260712194438_59fca68e-c1d7-46ba-98c1-b84f68d4c48f.sql` |
 | `asaas` | `supabase/migrations/20260712215738_9b315482-89ce-40b1-8d45-d8307a89edd9.sql` |
 | `notify_bitrix24_task` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +84 linhas — lista completa em `context.json` | |
+| … +85 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
@@ -7064,6 +7065,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | o que foi purgado por tabela — antes essa informação existia apenas dentro de | `src/components/admin/telemetry/RetentionHistoryPanel.tsx` |
 | * Estado do formulário: listas e JSON ficam como texto até a validação. */ | `src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts` |
 | Ajuste para prazo desde emissão | `src/components/analytics/BenchmarkingSetorial.tsx` |
+| * Compras que fecharam por menos: com menos peças, com desconto de ocorrência, ou os dois. */ | `src/components/aprovacoes/ComprasEncerradasCard.tsx` |
+| Desconto que foi retirado deixa a compra pelo valor cheio: não há o que mostrar. | `src/components/aprovacoes/ComprasEncerradasCard.tsx` |
 | andam juntas (senao o limite salvo nao faz efeito) e as faixas de outro | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | Valor Mínimo */} | `src/components/aprovacoes/ConfiguracaoAprovacaoCard.tsx` |
 | DIALOG: Estorno de Cobrança ASAAS | `src/components/asaas/EstornoDialog.tsx` |
@@ -7306,6 +7309,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
 | antes pelo mesmo usuário não deve ser recarregada. | `src/hooks/useImportacaoXMLNFe.ts` |
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
-| Postgres; o cliente apenas divide os agregados (`calcularIndices`). | `src/hooks/useIndicesContabeis.ts` |
-| * Limite máximo de requests realmente executando em paralelo. | `src/hooks/useLancamentosContabeis.ts` |
-| … +956 linhas — lista completa em `context.json` | |
+| … +958 linhas — lista completa em `context.json` | |

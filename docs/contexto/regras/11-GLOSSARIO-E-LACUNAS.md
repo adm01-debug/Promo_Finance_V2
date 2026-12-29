@@ -1,12 +1,13 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25d430d9cd` · branch `main` · 2026-12-29 16:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `745f446b09` · branch `main` · 2026-12-29 17:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
 
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
+| `_av` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_contas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `_envios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
@@ -18,7 +19,9 @@
 | `_pares` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `_r` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_rep` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `_res` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_s` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `_sinal` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_t` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `_v` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -99,6 +102,7 @@
 | `cnpja_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `cnpja_rate_limit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `competencias_arquivadas` | Meses de folha e faturamento retirados da tela: linha inteira, quem e quando. So inclui, nunca apaga. | 9 colunas | migration |
+| `compras_ajustes` | Quanto se deve na compra encerrada com menos peças ou com desconto de ocorrência. Escrita só pelo banco. | 10 colunas | migration |
 | `compras_encerradas` | Compra encerrada pelo Supply com menos peças: o que se paga, a diferença e o que já saiu a mais. Só o servidor grava. | 14 colunas | migration |
 | `conciliacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `conciliacoes_parciais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -303,11 +307,7 @@
 | `simulacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `slo_metrics_diarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `slow_query_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `solicitacoes_aprovacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `solicitacoes_lgpd` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `sped_contabil_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
-| `split_payment_transacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
-| … +440 linhas — lista completa em `context.json` | | | |
+| … +444 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -578,7 +578,8 @@
 - `pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 327/358 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- `_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- 330/362 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -2533,6 +2533,7 @@
    "tabelas": [
     "aprovacao_comentarios",
     "ausencias_alcada",
+    "compras_ajustes",
     "compras_encerradas",
     "configuracoes_aprovacao",
     "empresas",

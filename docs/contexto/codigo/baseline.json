@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25d430d9cd236d1773c95d81d8860ab462cd3fd8",
+  "commit": "745f446b096de738e4249c7a179f4d19cf122b20",
   "branch": "main",
-  "data_commit": "2026-12-29T16:14:20Z",
+  "data_commit": "2026-12-29T16:40:17Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "745f446",
+    "data": "2026-12-29",
+    "assunto": "feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)"
+   },
    {
     "sha": "25d430d",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "1f56842",
     "data": "2026-12-27",
     "assunto": "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)"
-   },
-   {
-    "sha": "ab13161",
-    "data": "2026-12-27",
-    "assunto": "fix: confirmação por cima de outra janela e aviso de faixa sem aprovador (#1444)"
    }
   ],
-  "arquivos_mudados_7d": 1294,
+  "arquivos_mudados_7d": 1297,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 617
+    "mudancas": 615
    },
    {
     "pasta": "src/components/ui",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 216
+    "mudancas": 217
    },
    {
     "pasta": "src/components/conciliacao",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 23
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "env.manifest.json",
     "mudancas": 22
    },
    {
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -282,10 +282,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/lib/arquitetura/grafo-observado.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/lib/navigation.ts",
     "mudancas": 10
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "supabase/functions/copilot-global/index.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/decidir-regime/index.ts",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 370
+    "commits": 366
    },
    {
     "autor": "Copilot",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5604,
+  "arquivos_total": 5607,
   "arquivos_codigo": 3651,
-  "linhas_codigo": 611773,
+  "linhas_codigo": 611884,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -337,10 +337,10 @@
   "componentes": 1126,
   "hooks": 367,
   "edge_functions": 126,
-  "tabelas": 387,
-  "migrations": 1299,
+  "tabelas": 388,
+  "migrations": 1300,
   "cron_jobs": 42,
-  "testes": 1129,
+  "testes": 1131,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276
@@ -720,7 +720,7 @@
   },
   "src/components": {
    "arquivos": 1324,
-   "linhas": 214531
+   "linhas": 214598
   },
   "src/config": {
    "arquivos": 3,
@@ -732,7 +732,7 @@
   },
   "src/hooks": {
    "arquivos": 512,
-   "linhas": 72017
+   "linhas": 72022
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 25202
+   "linhas": 25241
   },
   "src/lib": {
    "arquivos": 640,
@@ -790,7 +790,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 25066
+   "linhas": 25105
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

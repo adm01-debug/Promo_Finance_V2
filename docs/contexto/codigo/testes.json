@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1129,
+ "total": 1131,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -1244,11 +1244,11 @@
   {
    "arquivo": "src/components/aprovacoes/__tests__/ComprasEncerradasCard.test.tsx",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 91,
    "testa": [
     "src/components/aprovacoes/ComprasEncerradasCard.tsx"
    ],
-   "casos": 2
+   "casos": 5
   },
   {
    "arquivo": "src/components/aprovacoes/__tests__/ConfiguracaoAprovacaoCard.editar-nivel.test.tsx",
@@ -10204,6 +10204,8 @@
   "supabase/tests/sql/kit_0230_adocao.test.sql",
   "supabase/tests/sql/lint_function_repairs.test.sql",
   "supabase/tests/sql/notas_fiscais_totais_ibscbs.test.sql",
+  "supabase/tests/sql/ocorrencia_em_qualquer_ordem.test.sql",
+  "supabase/tests/sql/ocorrencia_segura_saldo.test.sql",
   "supabase/tests/sql/overloads.test.sql",
   "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
   "supabase/tests/sql/pagamento_manual_comprovante.test.sql",

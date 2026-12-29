@@ -6768,7 +6768,7 @@
    "hooks_exportados": [
     "useParcelaEmEspera"
    ],
-   "linhas": 40,
+   "linhas": 45,
    "dominio": "hooks",
    "tabelas": [
     "pagamento_solicitado_parcelas"
