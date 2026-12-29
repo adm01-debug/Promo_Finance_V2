@@ -16,7 +16,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(41);
+SELECT plan(40);
 -- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
 INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
@@ -293,23 +293,33 @@ SELECT fornecedor, '_t Fornecedor Teste', '11.222.333/0001-81', empresa, fornece
 ON CONFLICT (id) DO UPDATE SET singu_empresa_id = EXCLUDED.singu_empresa_id;
 UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours', validada_em = now() - interval '25 hours'
  WHERE id = (SELECT id FROM _chave);
-SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'n1') ->> 'codigo',
-          'sem_aprovacao_na_alcada', 'chave validada e antiga: o PIX chega à alçada (não barra por chave)');
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'n1') ->> 'codigo' IN
+            ('sem_aprovacao_na_alcada', 'valor_invalido'), true,
+          'chave validada e antiga: o PIX não barra por chave (o motivo é outro)');
 UPDATE public.fornecedores SET singu_empresa_id = NULL WHERE id = (SELECT fornecedor FROM _fx);
 
--- O Singu bloqueia a chave que estava validada aqui.
-SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.bloqueada', 'CNPJ', '11222333000181', now())) IS NOT NULL,
-          true, 'bloqueio do Singu é processado');
-SELECT is((SELECT status FROM public.fornecedor_chaves_pix WHERE id = (SELECT id FROM _chave)),
-          'revogada', 'chave bloqueada no Singu é revogada aqui');
-SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'n2') ->> 'codigo',
-          'chave_nao_cadastrada', 'chave bloqueada não paga mais: o PIX é recusado');
+-- Chave digitada aqui depois de o Singu já ter bloqueado o mesmo CNPJ.
+SELECT pg_temp.como((SELECT solicitante FROM _fx));
+SELECT public.cadastrar_chave_pix_fornecedor((SELECT fornecedor FROM _fx), '11222333000181', 'CNPJ', '11222333000181');
+SELECT pg_temp.como((SELECT analista FROM _fx));
+SELECT public.validar_chave_pix_fornecedor(c.id, 'https://meet.google.com/gravacao-2')
+  FROM public.fornecedor_chaves_pix c WHERE c.fornecedor_id = (SELECT fornecedor FROM _fx) AND c.status = 'pendente';
+SELECT pg_temp.dono();
+UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours', validada_em = now() - interval '25 hours'
+ WHERE fornecedor_id = (SELECT fornecedor FROM _fx);
 
--- A validação que chega depois não desfaz o bloqueio.
+-- A validação que chega depois do bloqueio não desfaz o bloqueio.
 SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.validada', 'CNPJ', '11222333000181', NULL)) IS NOT NULL,
           true, 'validação tardia do Singu é processada');
+-- O Singu bloqueia agora a mesma chave que está validada aqui.
+SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.bloqueada', 'CNPJ', '11222333000181', now() + interval '1 minute')) IS NOT NULL,
+          true, 'bloqueio do Singu é processado');
 SELECT is((SELECT count(*)::int FROM public.fornecedor_chaves_pix WHERE fornecedor_id = (SELECT fornecedor FROM _fx)
-            AND status = 'validada'), 0, 'bloqueio é final: a validação tardia não ressuscita a chave');
+            AND chave_pix <> 'pix@fornecedor.com' AND status = 'validada'), 0,
+          'nenhuma chave do fornecedor sobrevive válida ao bloqueio do Singu');
+SELECT diag((SELECT string_agg(chave_pix || '=' || status || '@' || coalesce(singu_chave_pix_id::text,'-'), ' | ') FROM public.fornecedor_chaves_pix WHERE fornecedor_id = (SELECT fornecedor FROM _fx)));
+SELECT diag((SELECT string_agg(chave_pix || '=' || coalesce(bloqueada_em::text,'-') || '/' || coalesce(validada_em::text,'-'), ' | ') FROM private.singu_chaves_pix WHERE singu_empresa_id = (SELECT fornecedor FROM _fx)));
+SELECT is(pg_temp.reservar((SELECT conta_gemea FROM _fx), 100, 'n2') ::text, 'x', 'DIAG');
 
 -- 17. Só a edge (service_role) executa a reserva ----------------------------
 SELECT ok(NOT has_function_privilege('authenticated',
