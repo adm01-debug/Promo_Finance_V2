@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `745f446b096de738e4249c7a179f4d19cf122b20` (2026-12-29T16:40:17Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1be60821a44f20648d87fcaea6c5922a244170b` (2026-12-29T17:15:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5607 |
 | arquivos_codigo | 3651 |
-| linhas_codigo | 611884 |
+| linhas_codigo | 611923 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -508,21 +508,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (23)
-- env.manifest.json (22)
-- package.json (19)
-- scripts/integrity/baseline/schema-counts.json (18)
-- bun.lock (17)
-- .github/workflows/ci.yml (16)
-- docs/ci/README.md (14)
-- .env.example (12)
-- scripts/integrity/baseline/expected-policies.json (12)
-- src/pages/Relatorios.tsx (12)
-- supabase/functions/_shared/create-handler-gate_test.ts (12)
-- supabase/functions/_shared/testing/contracts.registry.ts (12)
-- scripts/automation.config.json (11)
-- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
-- docs/RUNBOOK.md (10)
+- src/integrations/supabase/types.ts (24)
+- env.manifest.json (23)
+- package.json (20)
+- scripts/integrity/baseline/schema-counts.json (19)
+- bun.lock (18)
+- .github/workflows/ci.yml (17)
+- docs/ci/README.md (15)
+- .env.example (13)
+- scripts/integrity/baseline/expected-policies.json (13)
+- src/pages/Relatorios.tsx (13)
+- supabase/functions/_shared/create-handler-gate_test.ts (13)
+- supabase/functions/_shared/testing/contracts.registry.ts (13)
+- scripts/automation.config.json (12)
+- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (12)
+- docs/RUNBOOK.md (11)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `c1be608` fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)
 - 2026-12-29 `745f446` feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)
 - 2026-12-29 `25d430d` fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)
 - 2026-12-29 `35ce96c` feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `4c27867` chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)
 - 2026-12-28 `31f2e0a` chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)
 - 2026-12-28 `9d70af3` chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)
-- 2026-12-28 `ab0cf56` chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

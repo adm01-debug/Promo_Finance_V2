@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "745f446b096de738e4249c7a179f4d19cf122b20",
+  "commit": "c1be60821a44f20648d87fcaea6c5922a244170b",
   "branch": "main",
-  "data_commit": "2026-12-29T16:40:17Z",
+  "data_commit": "2026-12-29T17:15:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "c1be608",
+    "data": "2026-12-29",
+    "assunto": "fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)"
+   },
    {
     "sha": "745f446",
     "data": "2026-12-29",
@@ -126,182 +131,177 @@
     "sha": "65b46e2",
     "data": "2026-12-27",
     "assunto": "fix: cancelamento de transferência sai da tela até ter duas pessoas (#1454)"
-   },
-   {
-    "sha": "1f56842",
-    "data": "2026-12-27",
-    "assunto": "fix: regras de acesso seguem a matriz de papéis e o vínculo com a empresa [DDL] (#1447)"
    }
   ],
   "arquivos_mudados_7d": 1297,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 1202
+    "mudancas": 1438
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 824
+    "mudancas": 962
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 794
+    "mudancas": 946
    },
    {
     "pasta": "src/components/contabilidade",
-    "mudancas": 645
+    "mudancas": 764
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 641
+    "mudancas": 762
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 615
+    "mudancas": 726
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 562
+    "mudancas": 668
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 551
+    "mudancas": 655
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 529
+    "mudancas": 625
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 482
+    "mudancas": 564
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 282
+    "mudancas": 332
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 224
+    "mudancas": 264
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 217
+    "mudancas": 258
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 205
+    "mudancas": 242
    },
    {
-    "pasta": "src/vendor/promo-tarefas",
-    "mudancas": 200
+    "pasta": "src/components/cobranca",
+    "mudancas": 215
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/ci/kpi.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/hooks/useConciliacaoTributaria.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/lib/navigation.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Aprovacoes.tsx",
-    "mudancas": 10
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/copilot-global/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/decidir-regime/index.ts",
-    "mudancas": 10
+    "mudancas": 11
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 366
+    "commits": 362
    },
    {
     "autor": "Copilot",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5607,
   "arquivos_codigo": 3651,
-  "linhas_codigo": 611884,
+  "linhas_codigo": 611923,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -768,7 +768,7 @@
   },
   "supabase/functions": {
    "arquivos": 539,
-   "linhas": 88877
+   "linhas": 88916
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -802,7 +802,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1614
+   "linhas": 1623
   },
   {
    "arquivo": "scripts/security/test-canonical-db-gates.mjs",

@@ -467,7 +467,7 @@
    "nome": "asaas-proxy",
    "entrada": "supabase/functions/asaas-proxy/index.ts",
    "arquivos": 5,
-   "linhas": 1696,
+   "linhas": 1705,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

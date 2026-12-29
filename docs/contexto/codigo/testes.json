@@ -9126,11 +9126,11 @@
   {
    "arquivo": "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 215,
    "testa": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/credit-risk.test.ts",
