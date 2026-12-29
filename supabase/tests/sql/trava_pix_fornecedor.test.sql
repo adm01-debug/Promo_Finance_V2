@@ -315,11 +315,11 @@ SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.val
 SELECT is(private.singu_chave_pix(pg_temp.singu_evento('fornecedor.chave_pix.bloqueada', 'CNPJ', '11222333000181', now() + interval '1 minute')) IS NOT NULL,
           true, 'bloqueio do Singu é processado');
 SELECT is((SELECT count(*)::int FROM public.fornecedor_chaves_pix WHERE fornecedor_id = (SELECT fornecedor FROM _fx)
-            AND chave_pix <> 'pix@fornecedor.com' AND status = 'validada'), 0,
-          'nenhuma chave do fornecedor sobrevive válida ao bloqueio do Singu');
-SELECT diag((SELECT string_agg(chave_pix || '=' || status || '@' || coalesce(singu_chave_pix_id::text,'-'), ' | ') FROM public.fornecedor_chaves_pix WHERE fornecedor_id = (SELECT fornecedor FROM _fx)));
-SELECT diag((SELECT string_agg(chave_pix || '=' || coalesce(bloqueada_em::text,'-') || '/' || coalesce(validada_em::text,'-'), ' | ') FROM private.singu_chaves_pix WHERE singu_empresa_id = (SELECT fornecedor FROM _fx)));
-SELECT is(pg_temp.reservar((SELECT conta_gemea FROM _fx), 100, 'n2') ::text, 'x', 'DIAG');
+            AND status = 'validada'), 1,
+          'só a chave digitada aqui (que o Singu não conhece) segue válida');
+SELECT lives_ok(format('UPDATE public.asaas_transfers SET status = ''FAILED'' WHERE idempotency_key = %L', 'n3'), 'limpa o PIX de diagnóstico');
+SELECT is(pg_temp.reservar((SELECT conta_gemea FROM _fx), 100, 'n4')::jsonb ? 'reserva', false,
+          'chave bloqueada no Singu não paga: o PIX é recusado, com motivo');
 
 -- 17. Só a edge (service_role) executa a reserva ----------------------------
 SELECT ok(NOT has_function_privilege('authenticated',
