@@ -18452,6 +18452,56 @@ export type Database = {
           },
         ]
       }
+      transferencias_canceladas: {
+        Row: {
+          decidido_em: string | null
+          decidido_por: string | null
+          empresa_id: string
+          id: string
+          motivo: string
+          motivo_decisao: string | null
+          pedido_em: string
+          pedido_por: string
+          status: string
+          transferencia_id: string
+          valor: number
+        }
+        Insert: {
+          decidido_em?: string | null
+          decidido_por?: string | null
+          empresa_id: string
+          id?: string
+          motivo: string
+          motivo_decisao?: string | null
+          pedido_em?: string
+          pedido_por: string
+          status?: string
+          transferencia_id: string
+          valor: number
+        }
+        Update: {
+          decidido_em?: string | null
+          decidido_por?: string | null
+          empresa_id?: string
+          id?: string
+          motivo?: string
+          motivo_decisao?: string | null
+          pedido_em?: string
+          pedido_por?: string
+          status?: string
+          transferencia_id?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transferencias_canceladas_transferencia_id_fkey"
+            columns: ["transferencia_id"]
+            isOneToOne: false
+            referencedRelation: "transferencias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ufs: {
         Row: {
           aliquota_fcp: number
@@ -20818,6 +20868,10 @@ export type Database = {
             }
           }
         | { Args: { p_payload: Json }; Returns: Json }
+      decidir_cancelar_transferencia: {
+        Args: { p_confirmar: boolean; p_motivo?: string; p_pedido_id: string }
+        Returns: Json
+      }
       decidir_desfazer_pagamento: {
         Args: { p_confirmar: boolean; p_motivo?: string; p_pedido_id: string }
         Returns: Json
@@ -21781,6 +21835,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      pedir_cancelar_transferencia: {
+        Args: { p_motivo: string; p_transferencia_id: string }
+        Returns: string
       }
       pedir_desfazer_pagamento: {
         Args: { p_motivo: string; p_movimentacao_id: string }
