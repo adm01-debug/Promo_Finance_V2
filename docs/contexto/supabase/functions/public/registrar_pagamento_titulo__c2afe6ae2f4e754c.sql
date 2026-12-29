@@ -15,6 +15,10 @@ BEGIN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
   END IF;
 
+  IF NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN
+    RAISE EXCEPTION 'Só o financeiro ou o administrador registra pagamento' USING ERRCODE = '42501';
+  END IF;
+
   IF p_valor IS NULL OR p_valor <= 0 THEN
     RAISE EXCEPTION 'valor_invalido' USING ERRCODE = '22023';
   END IF;

@@ -83,6 +83,7 @@
 | public.categorias | categorias_empresa_id_fkey | empresa_id | NO ACTION |
 | public.clientes | fk_clientes_empresa | empresa_id | CASCADE |
 | public.competencias_arquivadas | competencias_arquivadas_empresa_id_fkey | empresa_id | NO ACTION |
+| public.compras_ajustes | compras_ajustes_empresa_id_fkey | empresa_id | CASCADE |
 | public.compras_encerradas | compras_encerradas_empresa_id_fkey | empresa_id | CASCADE |
 | public.conciliacoes | fk_conciliacoes_empresa | empresa_id | CASCADE |
 | public.configuracoes_aprovacao | configuracoes_aprovacao_empresa_id_fkey | empresa_id | NO ACTION |
@@ -170,6 +171,7 @@
 | public.sso_providers | sso_providers_empresa_id_fkey | empresa_id | SET NULL |
 | public.tax_audit_trail | tax_audit_trail_empresa_id_fkey | empresa_id | CASCADE |
 | public.transferencias | transferencias_empresa_id_fkey | empresa_id | NO ACTION |
+| public.transferencias_canceladas | transferencias_canceladas_empresa_id_fkey | empresa_id | CASCADE |
 | public.user_empresas | user_empresas_empresa_id_fkey | empresa_id | CASCADE |
 | public.user_filter_presets | user_filter_presets_empresa_id_fkey | empresa_id | CASCADE |
 | public.vendedores | vendedores_empresa_id_fkey | empresa_id | NO ACTION |

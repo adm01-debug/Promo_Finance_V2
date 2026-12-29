@@ -21,6 +21,11 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- O desconto que tinha zerado a parcela diminuiu: ela volta a ser devida.
+  IF current_setting('app.ajuste_da_compra', true) = NEW.id::text AND OLD.status = 'cancelado' AND NEW.status = 'pendente' THEN
+    RETURN NEW;
+  END IF;
+
   v_permitidos := CASE OLD.status
     WHEN 'pendente' THEN ARRAY['pago','parcial','cancelado','vencido']
     WHEN 'vencido'  THEN ARRAY['pago','parcial','cancelado','pendente']

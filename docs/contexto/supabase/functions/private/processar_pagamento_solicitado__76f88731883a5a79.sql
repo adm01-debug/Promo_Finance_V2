@@ -197,10 +197,11 @@ BEGIN
     IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
                 WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k) THEN
       v_ja_existiam := v_ja_existiam + 1;   -- nunca duas contas para a mesma parcela
-      -- O valor também é o do primeiro; se veio outro, quem cuida do pagamento precisa ver.
-      UPDATE public.pagamento_solicitado_parcelas p
-         SET pendencias = array_append(array_remove(p.pendencias, 'valor_mudou_no_supply'), 'valor_mudou_no_supply')
-       WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k AND p.valor_solicitado <> v_valor;
+      -- Pedido registrado não muda de valor: o Supply cancela e refaz.
+      IF EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p
+                  WHERE p.supply_pedido_compra_id = v_oc AND p.parcela = v_k AND p.valor_solicitado <> v_valor) THEN
+        RAISE EXCEPTION 'OC %: a parcela % já está registrada com outro valor. Cancele e refaça o pedido de pagamento', v_oc, v_k;
+      END IF;
       CONTINUE;
     END IF;
 
@@ -324,12 +325,10 @@ BEGIN
     v_criadas := v_criadas + 1;
   END LOOP;
 
-  -- O Supply reenviou o pedido com outra quantidade. Valor e parcelas seguem os do primeiro;
-  -- quem cuida do pagamento precisa ver.
+  -- Nem de quantidade. Pedido que não a informou pode recebê-la depois.
   IF v_ja_existiam > 0 AND private.numero_ou_zero(v_compra ->> 'quantidade_total') <> private.quantidade_da_compra(v_oc) THEN
-    UPDATE public.pagamento_solicitado_parcelas p
-       SET pendencias = array_append(array_remove(p.pendencias, 'quantidade_mudou_no_supply'), 'quantidade_mudou_no_supply')
-     WHERE p.supply_pedido_compra_id = v_oc;
+    RAISE EXCEPTION 'OC %: o pedido já está registrado com % peças, e chegou outro com %. Cancele e refaça o pedido de pagamento',
+      v_oc, private.quantidade_da_compra(v_oc), v_compra ->> 'quantidade_total';
   END IF;
   -- Compra encerrada antes deste pedido: as parcelas nascem e já são ajustadas.
   PERFORM private.aplica_encerramento(v_oc);

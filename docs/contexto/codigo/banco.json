@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1301,
+ "migrations": 1303,
  "seeds": [],
  "avisos": [
   "246 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1763,11 +1763,25 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "recusa_superada",
+   "quando": "after",
+   "evento": "update of processado_em",
+   "tabela": "evento_inbox",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_evento_inbox_processar",
    "quando": "after",
    "evento": "insert",
    "tabela": "evento_inbox",
    "funcao": "evento_inbox_ao_receber"
+  },
+  {
+   "nome": "avisa_recusa_de_compra",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "evento_inbox_erros",
+   "funcao": "private"
   },
   {
    "nome": "trg_finance_falha_republicada_entrega",
@@ -25467,6 +25481,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "recusa_superada",
     "trg_evento_inbox_processar"
    ],
    "sem_rls": false,
@@ -25552,7 +25567,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "avisa_recusa_de_compra"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

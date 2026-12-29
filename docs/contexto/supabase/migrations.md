@@ -1301,3 +1301,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229180000 | [assinatura_dupla_na_ausencia](migrations/20261229180000_assinatura_dupla_na_ausencia.sql) | 67 |
 | 20261229180100 | [quem_pediu_para_quem_assina](migrations/20261229180100_quem_pediu_para_quem_assina.sql) | 3 |
 | 20261229190100 | [soma_por_recebedor_pelo_registro](migrations/20261229190100_soma_por_recebedor_pelo_registro.sql) | 21 |
+| 20261229190200 | [cancelar_transferencia_com_duas_pessoas](migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql) | 26 |
+| 20261229190210 | [baixa_e_acordo_conferem_papel](migrations/20261229190210_baixa_e_acordo_conferem_papel.sql) | 3 |
+| 20261229190300 | [ocorrencia_segura_o_saldo](migrations/20261229190300_ocorrencia_segura_o_saldo.sql) | 24 |
+| 20261229190400 | [pix_confirmado_entra_no_caixa](migrations/20261229190400_pix_confirmado_entra_no_caixa.sql) | 11 |
+| 20261229190410 | [alerta_de_decisao_atrasada_fecha](migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql) | 3 |
+| 20261229190420 | [recusa_de_aviso_de_compra_avisa_o_financeiro](migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql) | 8 |

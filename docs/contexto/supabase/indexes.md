@@ -238,6 +238,8 @@ Uso e tamanho em `stats.md`.
 | public.cnpja_rate_limit | idx_cnpja_rate_limit_window | btree | window_start | não | sim |  |
 | public.competencias_arquivadas | competencias_arquivadas_pkey | btree | id | sim | sim |  |
 | public.competencias_arquivadas | idx_competencias_arquivadas_empresa | btree | empresa_id, tabela, ano, mes | não | sim |  |
+| public.compras_ajustes | compras_ajustes_empresa | btree | empresa_id, atualizado_em | não | sim |  |
+| public.compras_ajustes | compras_ajustes_pkey | btree | supply_pedido_compra_id | sim | sim |  |
 | public.compras_encerradas | compras_encerradas_empresa | btree | empresa_id | não | sim |  |
 | public.compras_encerradas | compras_encerradas_pkey | btree | supply_pedido_compra_id | sim | sim |  |
 | public.conciliacoes | conciliacoes_pkey | btree | id | sim | sim |  |
@@ -591,6 +593,7 @@ Uso e tamanho em `stats.md`.
 | public.movimentacoes | idx_movimentacoes_transferencia_id_fk | btree | transferencia_id | não | sim |  |
 | public.movimentacoes | movimentacoes_conta_desfeita | btree | conta_pagar_desfeita_id | não | sim | `(conta_pagar_desfeita_id IS NOT NULL)` |
 | public.movimentacoes | movimentacoes_estorno_unico | btree | estorno_de | sim | sim | `(estorno_de IS NOT NULL)` |
+| public.movimentacoes | movimentacoes_pix_unico | btree | ref_origem | sim | sim | `(ref_origem ~~ 'pix:%'::text)` |
 | public.movimentacoes | movimentacoes_pkey | btree | id | sim | sim |  |
 | public.mv_performance_alerts_weekly | idx_mv_performance_alerts_weekly_pkey | btree | week_start, source, severity | sim | sim |  |
 | public.n8n_dispatch_logs | idx_n8n_dispatch_logs_config_id | btree | config_id | não | sim | `(config_id IS NOT NULL)` |
@@ -966,6 +969,10 @@ Uso e tamanho em `stats.md`.
 | public.transferencias | idx_transferencias_movimentacao_id_fk | btree | movimentacao_id | não | sim |  |
 | public.transferencias | idx_transferencias_user_id_fk | btree | user_id | não | sim |  |
 | public.transferencias | transferencias_pkey | btree | id | sim | sim |  |
+| public.transferencias_canceladas | transferencias_canceladas_empresa | btree | empresa_id, status, pedido_em | não | sim |  |
+| public.transferencias_canceladas | transferencias_canceladas_pkey | btree | id | sim | sim |  |
+| public.transferencias_canceladas | transferencias_canceladas_transferencia | btree | transferencia_id | não | sim |  |
+| public.transferencias_canceladas | transferencias_canceladas_uma | btree | transferencia_id | sim | sim | `(status = ANY (ARRAY['pendente'::text, 'confirmado'::text]))` |
 | public.ufs | ufs_codigo_ibge_unq | btree | codigo_ibge | sim | sim |  |
 | public.ufs | ufs_pkey | btree | id | sim | sim |  |
 | public.ufs | ufs_sigla_key | btree | sigla | sim | sim |  |

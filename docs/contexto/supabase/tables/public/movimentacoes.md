@@ -90,6 +90,7 @@
 | idx_movimentacoes_transferencia_id_fk | btree | transferencia_id | não | sim |  | `CREATE INDEX idx_movimentacoes_transferencia_id_fk ON public.movimentacoes USING btree (transferencia_id)` |
 | movimentacoes_conta_desfeita | btree | conta_pagar_desfeita_id | não | sim | `(conta_pagar_desfeita_id IS NOT NULL)` | `CREATE INDEX movimentacoes_conta_desfeita ON public.movimentacoes USING btree (conta_pagar_desfeita_id) WHERE (conta_pagar_desfeita_id IS NOT NULL)` |
 | movimentacoes_estorno_unico | btree | estorno_de | sim | sim | `(estorno_de IS NOT NULL)` | `CREATE UNIQUE INDEX movimentacoes_estorno_unico ON public.movimentacoes USING btree (estorno_de) WHERE (estorno_de IS NOT NULL)` |
+| movimentacoes_pix_unico | btree | ref_origem | sim | sim | `(ref_origem ~~ 'pix:%'::text)` | `CREATE UNIQUE INDEX movimentacoes_pix_unico ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem ~~ 'pix:%'::text)` |
 | movimentacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX movimentacoes_pkey ON public.movimentacoes USING btree (id)` |
 
 
@@ -142,9 +143,11 @@
 |---|---|---|---|---|---|
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_contabilizar_movimentacao | AFTER | INSERT | ROW | enabled | public.contabilizar_movimentacao |
+| trg_lancamento_de_pix_protegido | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.lancamento_de_pix_protegido |
 | trg_movimentacao_de_pagamento | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_de_pagamento |
 | trg_movimentacao_desfeita_protegida | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_desfeita_protegida |
 | trg_movimentacao_origem_guard | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_movimentacao_origem_guard |
+| trg_movimentacao_transferencia_protegida | BEFORE | DELETE OR UPDATE | ROW | enabled | private.movimentacao_de_transferencia_protegida |
 | trg_pagamento_manual_exige_comprovante | BEFORE | INSERT OR UPDATE | ROW | enabled | private.pagamento_manual_exige_comprovante |
 | trg_saldo_movimentacao | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_saldo_movimentacao |
 | trg_sync_valor_pago | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_sync_valor_pago_movimentacao |

@@ -158,6 +158,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cnpja_rate_limit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencias_arquivadas | authenticated | SELECT |
 | public.competencias_arquivadas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.compras_ajustes | authenticated | SELECT |
+| public.compras_ajustes | service_role | SELECT |
 | public.compras_encerradas | authenticated | SELECT |
 | public.compras_encerradas | service_role | SELECT |
 | public.conciliacoes | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -413,7 +415,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.pagamento_nao_realizado_motivos | authenticated | SELECT |
 | public.pagamento_nao_realizado_motivos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pagamento_solicitado_parcelas | authenticated | SELECT |
-| public.pagamento_solicitado_parcelas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.pagamento_solicitado_parcelas | service_role | REFERENCES, SELECT, TRIGGER |
 | public.pagamentos_desfeitos | authenticated | SELECT |
 | public.pagamentos_desfeitos | service_role | SELECT |
 | public.pagamentos_nao_realizados | authenticated | SELECT |
@@ -614,8 +616,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.templates_cobranca | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.transacoes_bancarias | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.transacoes_bancarias | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.transferencias | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.transferencias | authenticated | INSERT, SELECT, UPDATE |
 | public.transferencias | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.transferencias_canceladas | authenticated | SELECT |
+| public.transferencias_canceladas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ufs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ufs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_action_audit | authenticated | DELETE, INSERT, SELECT, UPDATE |

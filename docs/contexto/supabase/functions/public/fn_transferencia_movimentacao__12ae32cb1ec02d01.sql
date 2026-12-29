@@ -86,20 +86,16 @@ BEGIN
   END IF;
 
   IF TG_OP = 'UPDATE' AND NEW.status = 'cancelado' AND OLD.status IN ('realizado', 'concluido') THEN
-    -- Estorna o lançamento da saída externa ANTES de remover a movimentação:
-    -- lancamentos_contabeis referencia a movimentação por origem_id sem FK
-    -- em cascata e o gatilho contábil só reage a INSERT — sem este passo a
-    -- despesa e o crédito bancário ficariam confirmados no razão após o
-    -- cancelamento.
-    UPDATE public.lancamentos_contabeis
-       SET status = 'cancelado'
-     WHERE origem = 'financeiro_movimentacao'
-       AND origem_id IN (
-         SELECT id FROM public.movimentacoes WHERE transferencia_id = NEW.id
-       )
-       AND status IS DISTINCT FROM 'cancelado';
-    DELETE FROM movimentacoes WHERE transferencia_id = NEW.id;
-    UPDATE transferencias SET movimentacao_id = NULL WHERE id = NEW.id;
+    -- O par contrário devolve o saldo (fn_saldo_movimentacao), e os originais ficam no caixa. Data: hoje em
+    -- São Paulo, sem hora como os originais, e nunca antes deles.
+    INSERT INTO movimentacoes (empresa_id, conta_bancaria_id, tipo, descricao, valor, data_movimentacao, transferencia_id, created_by, origem, estorno_de, categoria_id, centro_custo_id)
+    SELECT m.empresa_id, m.conta_bancaria_id, CASE m.tipo WHEN 'saida' THEN 'entrada' ELSE 'saida' END,
+           left('Estorno: ' || COALESCE(m.descricao, 'transferência'), 255), m.valor,
+           GREATEST((now() AT TIME ZONE 'America/Sao_Paulo')::date::timestamptz, m.data_movimentacao),
+           NEW.id, COALESCE(auth.uid(), v_autor), m.origem, m.id, m.categoria_id, m.centro_custo_id
+      FROM movimentacoes m
+     WHERE m.transferencia_id = NEW.id AND m.deleted_at IS NULL AND m.estorno_de IS NULL
+       AND NOT EXISTS (SELECT 1 FROM movimentacoes e WHERE e.estorno_de = m.id);
   END IF;
 
   RETURN NEW;

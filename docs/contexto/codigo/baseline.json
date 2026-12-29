@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f40715fda222e6f21829d91b05b93e7cadfd4c7",
+  "commit": "0615a52e686a0d8ceb75ba9cd6c1abef5ee86839",
   "branch": "main",
-  "data_commit": "2026-12-29T17:19:05Z",
+  "data_commit": "2026-12-29T18:06:51Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "0615a52",
+    "data": "2026-12-29",
+    "assunto": "feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)"
+   },
    {
     "sha": "5f40715",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "0c88d1f",
     "data": "2026-12-27",
     "assunto": "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)"
-   },
-   {
-    "sha": "a0f2bba",
-    "data": "2026-12-27",
-    "assunto": "fix(aprovações): o valor aparece inteiro, com o nome de quem pediu (#1455)"
    }
   ],
-  "arquivos_mudados_7d": 1299,
+  "arquivos_mudados_7d": 1304,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -210,11 +210,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 19
+    "arquivo": "bun.lock",
+    "mudancas": 18
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 18
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 357
+    "commits": 352
    },
    {
     "autor": "Copilot",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5609,
+  "arquivos_total": 5614,
   "arquivos_codigo": 3651,
   "linhas_codigo": 611923,
   "rotas": 138,
@@ -338,9 +338,9 @@
   "hooks": 367,
   "edge_functions": 126,
   "tabelas": 388,
-  "migrations": 1301,
+  "migrations": 1303,
   "cron_jobs": 42,
-  "testes": 1132,
+  "testes": 1135,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276

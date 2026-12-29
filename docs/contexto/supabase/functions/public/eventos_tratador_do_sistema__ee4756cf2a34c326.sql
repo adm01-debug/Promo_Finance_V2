@@ -33,6 +33,10 @@ begin
     return jsonb_build_object('tratador', 'finance', 'tipo', e.tipo, 'resultado', v_ret);
   end if;
 
+  if e.tipo in ('ocorrencia.aberta', 'ocorrencia.resolvida') then
+    return jsonb_build_object('tratador', 'finance', 'tipo', e.tipo, 'resultado', private.processa_ocorrencia(e.evento_id));
+  end if;
+
   v_gatilho := private.gatilho_do_evento(e.tipo);
   if v_gatilho is not null then
     v_oc := private.oc_do_evento(e.ids, e.dados);

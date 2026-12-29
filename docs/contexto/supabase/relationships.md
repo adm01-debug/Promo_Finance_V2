@@ -70,6 +70,7 @@
 | public.clientes | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.clientes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.competencias_arquivadas | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.compras_ajustes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.compras_encerradas | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.conciliacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.conciliacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -341,6 +342,8 @@
 | public.transferencias | conta_origem_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.transferencias | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.transferencias | user_id | auth.users | id | NO ACTION | NO ACTION |
+| public.transferencias_canceladas | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.transferencias_canceladas | transferencia_id | public.transferencias | id | RESTRICT | NO ACTION |
 | public.user_action_audit | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.user_active_filters | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.user_anomalia_preferences | user_id | auth.users | id | CASCADE | NO ACTION |

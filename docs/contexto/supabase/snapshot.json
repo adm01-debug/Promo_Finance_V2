@@ -317,7 +317,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402874482,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -329,7 +329,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402876057,
         "verify_jwt": false,
-        "version": 186
+        "version": 187
       },
       {
         "created_at": 1787655368587,
@@ -341,7 +341,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200884822,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -353,7 +353,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200886302,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1789232363492,
@@ -365,7 +365,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402877586,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1785325583131,
@@ -377,7 +377,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444632565,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -389,7 +389,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444635109,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1787655368587,
@@ -401,7 +401,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200887728,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -413,7 +413,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444638282,
         "verify_jwt": true,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -425,7 +425,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444639825,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1787655368587,
@@ -437,7 +437,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402879156,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -449,7 +449,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444643253,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -461,7 +461,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200889234,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -473,7 +473,7 @@
         "status": "ACTIVE",
         "updated_at": 1798487971335,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -485,7 +485,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402880679,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -497,7 +497,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402882271,
         "verify_jwt": false,
-        "version": 185
+        "version": 186
       },
       {
         "created_at": 1787655368587,
@@ -509,7 +509,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402883756,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -521,7 +521,7 @@
         "status": "ACTIVE",
         "updated_at": 1798302573956,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1785349017739,
@@ -533,7 +533,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402886411,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -545,7 +545,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105387786,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -557,7 +557,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402888081,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -569,7 +569,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402889660,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -581,7 +581,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402891235,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -593,7 +593,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444654227,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -605,7 +605,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402855958,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1789217313886,
@@ -617,7 +617,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105402734,
         "verify_jwt": false,
-        "version": 167
+        "version": 168
       },
       {
         "created_at": 1787655368587,
@@ -629,7 +629,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402893079,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -641,7 +641,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402894686,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1796096211970,
@@ -653,7 +653,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402854385,
         "verify_jwt": false,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1796096210067,
@@ -665,7 +665,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402857639,
         "verify_jwt": false,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1787416826942,
@@ -677,7 +677,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402859171,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -689,7 +689,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402896225,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -701,7 +701,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402897727,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -713,7 +713,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444663343,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -725,7 +725,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402899210,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -737,7 +737,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402900655,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -749,7 +749,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402902149,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -761,7 +761,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200904697,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1797027259162,
@@ -773,7 +773,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402903653,
         "verify_jwt": false,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1796950145796,
@@ -785,7 +785,7 @@
         "status": "ACTIVE",
         "updated_at": 1798487965323,
         "verify_jwt": false,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1796953250576,
@@ -797,7 +797,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402860966,
         "verify_jwt": false,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1787655368587,
@@ -809,7 +809,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200909149,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -821,7 +821,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402905156,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787410714411,
@@ -833,7 +833,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402906666,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -845,7 +845,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402908207,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -857,7 +857,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200910632,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655421259,
@@ -869,7 +869,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402909667,
         "verify_jwt": true,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1785267975129,
@@ -881,7 +881,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200914367,
         "verify_jwt": false,
-        "version": 185
+        "version": 186
       },
       {
         "created_at": 1787655368587,
@@ -893,7 +893,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402911229,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -905,7 +905,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402913087,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -917,7 +917,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402914647,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -929,7 +929,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444679224,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1785349068086,
@@ -941,7 +941,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402916116,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1785349108621,
@@ -953,7 +953,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402917601,
         "verify_jwt": false,
-        "version": 185
+        "version": 186
       },
       {
         "created_at": 1787655368587,
@@ -965,7 +965,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402919246,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -977,7 +977,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402863854,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -989,7 +989,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402920847,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1001,7 +1001,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402922405,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -1013,7 +1013,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105481051,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -1025,7 +1025,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402923949,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1037,7 +1037,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402925425,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1049,7 +1049,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402926928,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1061,7 +1061,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105490601,
         "verify_jwt": true,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787655368587,
@@ -1073,7 +1073,7 @@
         "status": "ACTIVE",
         "updated_at": 1796105492873,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1795611057744,
@@ -1085,7 +1085,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402865469,
         "verify_jwt": false,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1787655368587,
@@ -1097,7 +1097,7 @@
         "status": "ACTIVE",
         "updated_at": 1798487967268,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1109,7 +1109,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402928409,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1787655368587,
@@ -1121,7 +1121,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402929994,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1133,7 +1133,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402866991,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1796815515081,
@@ -1145,7 +1145,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444690863,
         "verify_jwt": true,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1794586833536,
@@ -1157,7 +1157,7 @@
         "status": "ACTIVE",
         "updated_at": 1798487968597,
         "verify_jwt": false,
-        "version": 161
+        "version": 162
       },
       {
         "created_at": 1787655368587,
@@ -1169,7 +1169,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402931487,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -1181,7 +1181,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444693826,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1193,7 +1193,7 @@
         "status": "ACTIVE",
         "updated_at": 1798200932656,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1205,7 +1205,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402933108,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -1217,7 +1217,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402934594,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1229,7 +1229,7 @@
         "status": "ACTIVE",
         "updated_at": 1798487969996,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1241,7 +1241,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402936134,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1796813552857,
@@ -1253,7 +1253,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444702972,
         "verify_jwt": true,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785410693262,
@@ -1265,7 +1265,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402937708,
         "verify_jwt": true,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1277,7 +1277,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402868453,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1798302576182,
@@ -1289,7 +1289,7 @@
         "status": "ACTIVE",
         "updated_at": 1798302576182,
         "verify_jwt": false,
-        "version": 3
+        "version": 4
       },
       {
         "created_at": 1785348804189,
@@ -1301,7 +1301,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402939235,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -1313,7 +1313,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444704152,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1325,7 +1325,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402940857,
         "verify_jwt": true,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655426108,
@@ -1337,7 +1337,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402942399,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1787655368587,
@@ -1349,7 +1349,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402943891,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1796993754275,
@@ -1361,7 +1361,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402869976,
         "verify_jwt": false,
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1787655368587,
@@ -1373,7 +1373,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402945420,
         "verify_jwt": true,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1795611059706,
@@ -1385,7 +1385,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402946872,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1787655368587,
@@ -1397,7 +1397,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212348024,
         "verify_jwt": false,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1787655368587,
@@ -1409,7 +1409,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212351251,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1421,7 +1421,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402948431,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -1433,7 +1433,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402950066,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1445,7 +1445,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402951686,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1457,7 +1457,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402953281,
         "verify_jwt": false,
-        "version": 179
+        "version": 180
       },
       {
         "created_at": 1787655368587,
@@ -1469,7 +1469,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444717645,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1481,7 +1481,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444719155,
         "verify_jwt": true,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1787655368587,
@@ -1493,7 +1493,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444720716,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1505,7 +1505,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402954821,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1797027257665,
@@ -1517,7 +1517,7 @@
         "status": "ACTIVE",
         "updated_at": 1797027257665,
         "verify_jwt": false,
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1787655368587,
@@ -1529,7 +1529,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444722333,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1787655368587,
@@ -1541,7 +1541,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402956233,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1553,7 +1553,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402957657,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1565,7 +1565,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444726932,
         "verify_jwt": false,
-        "version": 174
+        "version": 175
       },
       {
         "created_at": 1787418259817,
@@ -1577,7 +1577,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402959318,
         "verify_jwt": true,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1589,7 +1589,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402960881,
         "verify_jwt": true,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1796095446834,
@@ -1601,7 +1601,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402962331,
         "verify_jwt": false,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1795611011397,
@@ -1613,7 +1613,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402963851,
         "verify_jwt": false,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1796095452029,
@@ -1625,7 +1625,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402965416,
         "verify_jwt": false,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1796095454795,
@@ -1637,7 +1637,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402966863,
         "verify_jwt": false,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1787655368587,
@@ -1649,7 +1649,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402968327,
         "verify_jwt": true,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1798200946203,
@@ -1661,7 +1661,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402871414,
         "verify_jwt": false,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1798200947704,
@@ -1673,7 +1673,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402873083,
         "verify_jwt": false,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1791907976432,
@@ -1685,7 +1685,7 @@
         "status": "ACTIVE",
         "updated_at": 1797212430547,
         "verify_jwt": true,
-        "version": 164
+        "version": 165
       },
       {
         "created_at": 1787655368587,
@@ -1697,7 +1697,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402970189,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       },
       {
         "created_at": 1787655368587,
@@ -1709,7 +1709,7 @@
         "status": "ACTIVE",
         "updated_at": 1796815529448,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1787655368587,
@@ -1721,7 +1721,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402971653,
         "verify_jwt": true,
-        "version": 175
+        "version": 176
       },
       {
         "created_at": 1796815519089,
@@ -1733,7 +1733,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444736063,
         "verify_jwt": true,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1796815521734,
@@ -1745,7 +1745,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444737707,
         "verify_jwt": true,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1787655368587,
@@ -1757,7 +1757,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402973266,
         "verify_jwt": false,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -1769,7 +1769,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444740502,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1781,7 +1781,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402974782,
         "verify_jwt": true,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1787655368587,
@@ -1793,7 +1793,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402976358,
         "verify_jwt": true,
-        "version": 183
+        "version": 184
       },
       {
         "created_at": 1787655368587,
@@ -1805,7 +1805,7 @@
         "status": "ACTIVE",
         "updated_at": 1798402977882,
         "verify_jwt": false,
-        "version": 184
+        "version": 185
       },
       {
         "created_at": 1787655368587,
@@ -1817,7 +1817,7 @@
         "status": "ACTIVE",
         "updated_at": 1797444745280,
         "verify_jwt": false,
-        "version": 182
+        "version": 183
       }
     ],
     "enabled": true,
@@ -1891,6 +1891,7 @@
       "N8N_DISPATCH_SECRET",
       "NFE_CERT_MASTER_KEY",
       "OPEN_FINANCE_REDIRECT_URI",
+      "PROMO_EVENTOS_DE_CHAMPIONS",
       "PROMO_EVENTOS_LOGGI",
       "PROMO_EVENTOS_SUPPLY",
       "PROMO_EVENTOS_WEBHOOK_SECRETS",
@@ -16243,6 +16244,136 @@
         "position": 9,
         "schema": "public",
         "table": "competencias_arquivadas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "supply_pedido_compra_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "compra_numero",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_total",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_faltante",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_abatido",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_a_pagar",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_a_recuperar",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_a_completar",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "compras_ajustes",
         "type": "timestamp with time zone"
       },
       {
@@ -56858,6 +56989,149 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "transferencia_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_por",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_por",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "decidido_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo_decisao",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "text"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.ufs. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -67332,6 +67606,42 @@
         "schema": "public",
         "table": "competencias_arquivadas",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE",
+        "name": "compras_ajustes_empresa_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "supply_pedido_compra_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (supply_pedido_compra_id)",
+        "name": "compras_ajustes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "compras_ajustes",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -82758,6 +83068,113 @@
       },
       {
         "columns": [
+          "status",
+          "decidido_em"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((status = 'pendente'::text) = (decidido_em IS NULL))",
+        "name": "transferencias_canceladas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE",
+        "name": "transferencias_canceladas_empresa_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(motivo)) >= 5)",
+        "name": "transferencias_canceladas_motivo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "transferencias_canceladas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'confirmado'::text, 'recusado'::text, 'cancelado'::text]))",
+        "name": "transferencias_canceladas_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "transferencia_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (transferencia_id) REFERENCES transferencias(id) ON DELETE RESTRICT",
+        "name": "transferencias_canceladas_transferencia_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "transferencias",
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "aliquota_fcp"
         ],
         "deferrable": false,
@@ -84711,15 +85128,20 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
             "private.contas_pagar_alcada_aprovacao",
             "private.quem_aprova",
             "public.aprovar_solicitacao_pagamento",
+            "public.decidir_cancelar_transferencia",
             "public.decidir_desfazer_pagamento",
             "public.reservar_pix_fornecedor",
             "public.situacao_aprovacao_conta"
@@ -84769,7 +85191,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "79ca0ca14659c25b",
+        "definition_sha": "f8a58aabe1751fa0",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -84944,12 +85366,21 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.encerrar_compra",
+            "private.processa_ocorrencia",
             "private.processar_pagamento_solicitado",
             "private.refaz_encerramento"
           ],
@@ -84961,7 +85392,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "40fc51ba26f7ac1b",
+        "definition_sha": "183e2e7dd0d782ad",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -85019,15 +85450,20 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
             "private.assinatura_grava_valor_visto",
             "private.pagamento_na_alcada",
             "public.aprovar_solicitacao_pagamento",
+            "public.decidir_cancelar_transferencia",
             "public.decidir_desfazer_pagamento",
             "public.quem_pediu_aprovacao"
           ],
@@ -85127,6 +85563,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.avisa_recusa_de_compra",
+            "private.recusa_superada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a1d5d140c399e057",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "assunto_do_aviso",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -85275,6 +85749,90 @@
         "name": "avisa_ausencia",
         "owner": "postgres",
         "returns": "void",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa uuid, p_id uuid, p_tipo text, p_titulo text, p_mensagem text, p_entidade text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "private.aplica_encerramento",
+            "private.pix_entra_no_caixa",
+            "private.processa_ocorrencia"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a1b6daa608637316",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "avisa_financeiro",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox_erros.avisa_recusa_de_compra"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b82a6c85159f806f",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "avisa_recusa_de_compra",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "private",
         "security_definer": true,
         "strict": false,
@@ -85655,9 +86213,13 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.pagamento_dentro_do_devido"
@@ -85670,7 +86232,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "752362460fc16425",
+        "definition_sha": "bab11ac4c7a5c468",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86052,7 +86614,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "87c6423ab5393cb4",
+        "definition_sha": "3de500bcd9e796e0",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -86228,14 +86790,19 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.contas_que_somam",
             "private.impedimento_desfazer",
             "private.pagamento_manual_exige_comprovante",
+            "private.pix_entra_no_caixa",
             "public.decidir_desfazer_pagamento"
           ],
           "triggers": [],
@@ -86452,9 +87019,13 @@
             {
               "file": "supabase/migrations/20261229170000_avisos_que_chegam.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.alerta_empresa_da_conta",
@@ -86529,9 +87100,13 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.liberar_parcelas"
@@ -86544,7 +87119,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7fd9bd744f1eca14",
+        "definition_sha": "061439421bec5cc4",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86782,9 +87357,13 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.liberar_parcelas",
@@ -86957,9 +87536,13 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "private.processar_pagamento_solicitado",
@@ -86988,6 +87571,44 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_transferencia_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.decidir_cancelar_transferencia",
+            "public.pedir_cancelar_transferencia"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "2f5bc89d276ea815",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "impedimento_cancelar_transferencia",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_movimentacao_id uuid",
@@ -87039,13 +87660,27 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.confere_devido_da_compra",
+            "private.liberar_parcelas",
             "private.pagamento_dentro_do_devido",
+            "private.processa_ocorrencia",
             "private.saldo_ajustavel",
             "public.reservar_pix_fornecedor"
           ],
@@ -87057,7 +87692,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7c00d48ffc6f07cd",
+        "definition_sha": "c8e98cd6e68198bf",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -87071,6 +87706,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.movimentacoes.trg_lancamento_de_pix_protegido"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "d71d163f18b4bd9e",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lancamento_de_pix_protegido",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_evento_id uuid, p_oc uuid, p_gatilho text",
@@ -87103,11 +87775,20 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
+            "private.processa_ocorrencia",
             "public.eventos_tratador_do_sistema"
           ],
           "triggers": [],
@@ -87118,7 +87799,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a44b58c4dd66ce25",
+        "definition_sha": "e989c4f57e72cfdf",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -87201,6 +87882,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "movimentacao_de_pagamento",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.movimentacoes.trg_movimentacao_transferencia_protegida"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1c20ada5f79aa32f",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "movimentacao_de_transferencia_protegida",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "private",
@@ -87358,12 +88076,22 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.encerrar_compra",
+            "private.ocorrencias_da_compra",
+            "private.processa_ocorrencia",
             "private.processar_pagamento_solicitado",
             "private.quantidade_da_compra",
             "private.saldo_retido",
@@ -87423,13 +88151,30 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 10,
           "cron": [],
           "db": [
+            "private.assunto_do_aviso",
+            "private.avisa_recusa_de_compra",
+            "private.ocorrencias_da_compra",
+            "private.processa_ocorrencia",
             "private.processar_pagamento_solicitado",
             "private.quantidade_da_compra",
+            "private.recusa_superada",
             "private.saldo_retido",
             "public.eventos_tratador_do_sistema"
           ],
@@ -87455,6 +88200,49 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_oc uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "private.aplica_encerramento",
+            "private.processa_ocorrencia",
+            "private.saldo_retido"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5eb2e0e5ad747084",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ocorrencias_da_compra",
+        "owner": "postgres",
+        "returns": "TABLE(ocorrencia_id text, aberta boolean, sem_valor boolean, espera_encerramento boolean, abatido numeric, aberta_em timestamp with time zone)",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -87516,7 +88304,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "d2573c46ba240279",
+        "definition_sha": "a2f7219269d26431",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -87846,6 +88634,80 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.asaas_transfers.trg_pix_entra_no_caixa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7bf7d59e6f0328f7",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pix_entra_no_caixa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_tratador_do_sistema"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f689eb41b6c152bc",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "processa_ocorrencia",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_evento_id uuid",
         "callers": {
           "code": [
@@ -87909,9 +88771,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.eventos_tratador_do_sistema"
@@ -87924,7 +88790,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "9c45e67f0fce608d",
+        "definition_sha": "053d788e896272ae",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -87950,9 +88816,13 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.aplica_encerramento",
@@ -88162,6 +89032,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.evento_inbox.recusa_superada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e986e7c832b6af09",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "recusa_superada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 2
             }
@@ -88180,7 +89087,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "d461189ba3ca6f12",
+        "definition_sha": "a65e78f368c16215",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -88243,13 +89150,16 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
-            "private.aplica_encerramento",
-            "private.liberar_parcelas"
+            "private.aplica_encerramento"
           ],
           "triggers": [],
           "views": []
@@ -88285,11 +89195,16 @@
             {
               "file": "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
+            "private.confere_devido_da_compra",
             "private.liberar_parcelas",
             "private.processar_pagamento_solicitado"
           ],
@@ -88301,7 +89216,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "48fb2ea847ced1f9",
+        "definition_sha": "75fc38a4cffb298c",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -88415,9 +89330,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.eventos_tratador_do_sistema"
@@ -88452,9 +89371,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.eventos_tratador_do_sistema"
@@ -88847,6 +89770,43 @@
         "returns": "trigger",
         "schema": "private",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.transferencias.trg_transferencia_protegida"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "346a4806f065c12f",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "transferencia_protegida",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -92180,7 +93140,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "132fe4ef60814f32",
+        "definition_sha": "abc760b0554784c8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92188,6 +93148,41 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "criar_acordo_parcelamento",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pedido_id uuid, p_confirmar boolean, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCancelarTransferencia.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3182960de156d2e5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "decidir_cancelar_transferencia",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -92867,7 +93862,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 131,
+          "code_total_files": 134,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -92880,6 +93875,7 @@
             "public.certificado_get_password",
             "public.contabilizar_movimentacao_registro",
             "public.criar_acordo_parcelamento",
+            "public.decidir_cancelar_transferencia",
             "public.decidir_desfazer_pagamento",
             "public.definir_empresa_padrao",
             "public.definir_exigencia_fornecedor",
@@ -92898,6 +93894,7 @@
             "public.nfe_suggest_contas_pagar",
             "public.nfe_unlink_conta_pagar",
             "public.pagamentos_da_conta",
+            "public.pedir_cancelar_transferencia",
             "public.pedir_desfazer_pagamento",
             "public.processar_regua_cobranca",
             "public.quem_pediu_aprovacao",
@@ -94360,7 +95357,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6ff6b2fd3d40b841",
+        "definition_sha": "686fae84316fee62",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -95162,7 +96159,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "41b347ab5da5e368",
+        "definition_sha": "7750db2c44eef85d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -95923,9 +96920,13 @@
             {
               "file": "supabase/migrations/20261205180000_rpc_criar_acordo_parcelamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.criar_acordo_parcelamento"
@@ -97461,7 +98462,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 72,
+          "code_total_files": 75,
           "cron": [],
           "db": [
             "public.alterar_modo_fiscal_pedido",
@@ -97469,12 +98470,17 @@
             "public.arquivar_competencia_financeira",
             "public.buscar_fornecedor_do_singu",
             "public.cadastrar_chave_pix_fornecedor",
+            "public.criar_acordo_parcelamento",
+            "public.decidir_cancelar_transferencia",
             "public.gerar_alertas_pendencias_conciliacao",
             "public.pagamentos_da_conta",
+            "public.pedir_cancelar_transferencia",
             "public.pedir_desfazer_pagamento",
             "public.quem_pediu_aprovacao",
             "public.registrar_devolucao_sinal",
             "public.registrar_pagamento_nao_realizado",
+            "public.registrar_pagamento_titulo",
+            "public.registrar_recebimento_titulo",
             "public.resolver_pagamento_nao_realizado",
             "public.usar_fornecedor_do_singu"
           ],
@@ -97661,7 +98667,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 240,
+          "code_total_files": 241,
           "cron": [],
           "db": [
             "private.categoria_dispensada_so_admin",
@@ -99638,6 +100644,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_transferencia_id uuid, p_motivo text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useCancelarTransferencia.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "fd66c277b1222c47",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pedir_cancelar_transferencia",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_movimentacao_id uuid, p_motivo text",
         "callers": {
           "code": [
@@ -101213,7 +102254,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e24580eaf4ae67eb",
+        "definition_sha": "262fbf59fbdc4d3e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -101260,7 +102301,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "6c921eb96cdab89b",
+        "definition_sha": "accd8aa5d2fea86f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104762,9 +105803,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "private.outbox_alimenta_tarefas",
@@ -109121,6 +110166,18 @@
           "grantee": "authenticated",
           "privileges": "SELECT",
           "schema": "public",
+          "table": "compras_ajustes"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "compras_ajustes"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
           "table": "compras_encerradas"
         },
         {
@@ -110649,7 +111706,7 @@
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "REFERENCES, SELECT, TRIGGER",
           "schema": "public",
           "table": "pagamento_solicitado_parcelas"
         },
@@ -111855,7 +112912,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "transferencias"
         },
@@ -111864,6 +112921,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "transferencias"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "transferencias_canceladas"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "transferencias_canceladas"
         },
         {
           "grantee": "authenticated",
@@ -115855,6 +116924,35 @@
         "predicate": null,
         "schema": "public",
         "table": "competencias_arquivadas"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "atualizado_em"
+        ],
+        "definition": "CREATE INDEX compras_ajustes_empresa ON public.compras_ajustes USING btree (empresa_id, atualizado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "compras_ajustes_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "compras_ajustes"
+      },
+      {
+        "columns": [
+          "supply_pedido_compra_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX compras_ajustes_pkey ON public.compras_ajustes USING btree (supply_pedido_compra_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "compras_ajustes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "compras_ajustes"
       },
       {
         "columns": [
@@ -120888,6 +121986,20 @@
         "method": "btree",
         "name": "movimentacoes_estorno_unico",
         "predicate": "(estorno_de IS NOT NULL)",
+        "schema": "public",
+        "table": "movimentacoes"
+      },
+      {
+        "columns": [
+          "ref_origem"
+        ],
+        "definition": "CREATE UNIQUE INDEX movimentacoes_pix_unico ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem ~~ 'pix:%'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "movimentacoes_pix_unico",
+        "predicate": "(ref_origem ~~ 'pix:%'::text)",
         "schema": "public",
         "table": "movimentacoes"
       },
@@ -126217,6 +127329,64 @@
         "predicate": null,
         "schema": "public",
         "table": "transferencias"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "status",
+          "pedido_em"
+        ],
+        "definition": "CREATE INDEX transferencias_canceladas_empresa ON public.transferencias_canceladas USING btree (empresa_id, status, pedido_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "transferencias_canceladas_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "transferencias_canceladas"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX transferencias_canceladas_pkey ON public.transferencias_canceladas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "transferencias_canceladas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "transferencias_canceladas"
+      },
+      {
+        "columns": [
+          "transferencia_id"
+        ],
+        "definition": "CREATE INDEX transferencias_canceladas_transferencia ON public.transferencias_canceladas USING btree (transferencia_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "transferencias_canceladas_transferencia",
+        "predicate": null,
+        "schema": "public",
+        "table": "transferencias_canceladas"
+      },
+      {
+        "columns": [
+          "transferencia_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX transferencias_canceladas_uma ON public.transferencias_canceladas USING btree (transferencia_id) WHERE (status = ANY (ARRAY['pendente'::text, 'confirmado'::text]))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "transferencias_canceladas_uma",
+        "predicate": "(status = ANY (ARRAY['pendente'::text, 'confirmado'::text]))",
+        "schema": "public",
+        "table": "transferencias_canceladas"
       },
       {
         "columns": [
@@ -135473,6 +136643,42 @@
         "statements": 21,
         "statements_sha": "623136dc79bfbf3e",
         "version": "20261229190100"
+      },
+      {
+        "name": "cancelar_transferencia_com_duas_pessoas",
+        "statements": 26,
+        "statements_sha": "3c88fcc8ec263c06",
+        "version": "20261229190200"
+      },
+      {
+        "name": "baixa_e_acordo_conferem_papel",
+        "statements": 3,
+        "statements_sha": "69f31a733b19f606",
+        "version": "20261229190210"
+      },
+      {
+        "name": "ocorrencia_segura_o_saldo",
+        "statements": 24,
+        "statements_sha": "8b4b7e62a931c904",
+        "version": "20261229190300"
+      },
+      {
+        "name": "pix_confirmado_entra_no_caixa",
+        "statements": 11,
+        "statements_sha": "ca67cff40d48d0b7",
+        "version": "20261229190400"
+      },
+      {
+        "name": "alerta_de_decisao_atrasada_fecha",
+        "statements": 3,
+        "statements_sha": "dd0b3d2bdb74f05b",
+        "version": "20261229190410"
+      },
+      {
+        "name": "recusa_de_aviso_de_compra_avisa_o_financeiro",
+        "statements": 8,
+        "statements_sha": "3f162121c641a03f",
+        "version": "20261229190420"
       }
     ],
     "policies": [
@@ -137813,6 +139019,18 @@
         ],
         "schema": "public",
         "table": "competencias_arquivadas",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "compras_ajustes_ler",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "compras_ajustes",
         "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
         "with_check": null
       },
@@ -144658,6 +145876,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "transferencias_canceladas_ler",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "transferencias_canceladas",
+        "using": "(has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role]) AND empresa_acessivel(empresa_id))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "admin_all",
         "permissive": "PERMISSIVE",
@@ -147500,6 +148730,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "competencias_arquivadas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Quanto se deve na compra encerrada com menos peças ou com desconto de ocorrência. Escrita só pelo banco.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "compras_ajustes",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -150975,6 +152220,21 @@
         "schema": "public"
       },
       {
+        "comment": "Pedidos para cancelar transferência entre contas. Quem pede não confirma.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "transferencias_canceladas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dicionário estrutural de public.ufs (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: CHECK (aliquota_fcp >= 0::numeric AND aliquota_fcp <= 0.05); CHECK (aliquota_interna_padrao >= 0::numeric AND aliquota_interna_padrao <= 0.35); CHECK (codigo_ibge >= 11 AND codigo_ibge <= 53); PRIMARY KEY (id); UNIQUE (sigla); CHECK (vigente_ate IS NULL OR vigente_ate >= vigente_de). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
         "from_extension": false,
         "is_partition": false,
@@ -151763,6 +153023,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_pix_entra_no_caixa AFTER INSERT OR UPDATE OF status ON asaas_transfers FOR EACH ROW WHEN (new.status = ANY (ARRAY['DONE'::text, 'FAILED'::text, 'CANCELLED'::text])) EXECUTE FUNCTION private.pix_entra_no_caixa()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.pix_entra_no_caixa",
+        "level": "ROW",
+        "name": "trg_pix_entra_no_caixa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "asaas_transfers",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_transferencia_dentro_do_devido BEFORE INSERT ON asaas_transfers FOR EACH ROW EXECUTE FUNCTION private.pagamento_dentro_do_devido()",
         "events": "INSERT",
         "function": "private.pagamento_dentro_do_devido",
@@ -152522,6 +153793,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER recusa_superada AFTER UPDATE OF processado_em ON evento_inbox FOR EACH ROW WHEN (old.processado_em IS NULL AND new.processado_em IS NOT NULL AND (new.tipo = ANY (ARRAY['pagamento.solicitado'::text, 'compra.encerrada'::text, 'ocorrencia.aberta'::text, 'ocorrencia.resolvida'::text, 'triagem.ok'::text, 'recebimento.conferido'::text, 'compra.coleta_autorizada'::text]))) EXECUTE FUNCTION private.recusa_superada()",
+        "events": "UPDATE",
+        "function": "private.recusa_superada",
+        "level": "ROW",
+        "name": "recusa_superada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_evento_inbox_processar AFTER INSERT ON evento_inbox FOR EACH ROW EXECUTE FUNCTION evento_inbox_ao_receber()",
         "events": "INSERT",
         "function": "public.evento_inbox_ao_receber",
@@ -152530,6 +153812,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "evento_inbox",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER avisa_recusa_de_compra AFTER INSERT OR UPDATE ON evento_inbox_erros FOR EACH ROW WHEN (new.tipo = ANY (ARRAY['pagamento.solicitado'::text, 'compra.encerrada'::text, 'ocorrencia.aberta'::text, 'ocorrencia.resolvida'::text, 'triagem.ok'::text, 'recebimento.conferido'::text, 'compra.coleta_autorizada'::text])) EXECUTE FUNCTION private.avisa_recusa_de_compra()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.avisa_recusa_de_compra",
+        "level": "ROW",
+        "name": "avisa_recusa_de_compra",
+        "schema": "public",
+        "status": "enabled",
+        "table": "evento_inbox_erros",
         "timing": "AFTER"
       },
       {
@@ -152918,6 +154211,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_lancamento_de_pix_protegido BEFORE INSERT OR DELETE OR UPDATE OF empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, deleted_at, conta_pagar_id, conta_receber_id, ref_origem, origem ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.lancamento_de_pix_protegido()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "private.lancamento_de_pix_protegido",
+        "level": "ROW",
+        "name": "trg_lancamento_de_pix_protegido",
+        "schema": "public",
+        "status": "enabled",
+        "table": "movimentacoes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_movimentacao_de_pagamento BEFORE INSERT OR DELETE OR UPDATE ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.movimentacao_de_pagamento()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "private.movimentacao_de_pagamento",
@@ -152945,6 +154249,17 @@
         "function": "public.fn_movimentacao_origem_guard",
         "level": "ROW",
         "name": "trg_movimentacao_origem_guard",
+        "schema": "public",
+        "status": "enabled",
+        "table": "movimentacoes",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_movimentacao_transferencia_protegida BEFORE DELETE OR UPDATE OF empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, deleted_at, conta_pagar_id, conta_receber_id, transferencia_id, origem, estorno_de, created_by ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.movimentacao_de_transferencia_protegida()",
+        "events": "DELETE OR UPDATE",
+        "function": "private.movimentacao_de_transferencia_protegida",
+        "level": "ROW",
+        "name": "trg_movimentacao_transferencia_protegida",
         "schema": "public",
         "status": "enabled",
         "table": "movimentacoes",
@@ -153961,6 +155276,17 @@
         "status": "enabled",
         "table": "transferencias",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_transferencia_protegida BEFORE INSERT OR DELETE OR UPDATE ON transferencias FOR EACH ROW EXECUTE FUNCTION private.transferencia_protegida()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "private.transferencia_protegida",
+        "level": "ROW",
+        "name": "trg_transferencia_protegida",
+        "schema": "public",
+        "status": "enabled",
+        "table": "transferencias",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_ufs_updated_at BEFORE UPDATE ON ufs FOR EACH ROW EXECUTE FUNCTION set_updated_at()",

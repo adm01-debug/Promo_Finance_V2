@@ -17,9 +17,8 @@ BEGIN
   END IF;
   v_antes := GREATEST(COALESCE(OLD.valor_pago, 0), CASE WHEN OLD.status = 'pago' THEN OLD.valor ELSE 0 END);
   v_depois := GREATEST(COALESCE(NEW.valor_pago, 0), CASE WHEN NEW.status = 'pago' THEN NEW.valor ELSE 0 END);
-  -- Lançar no caixa um PIX que o banco já confirmou só registra o que aconteceu.
-  IF v_depois > v_antes
-     AND v_depois > COALESCE((SELECT sum(t.valor) FROM public.asaas_transfers t WHERE t.conta_pagar_id = NEW.id AND t.status = 'DONE'), 0) + 0.01 THEN
+  -- O PIX que o banco confirmou só registra o que aconteceu.
+  IF v_depois > v_antes AND COALESCE(current_setting('app.pix_confirmado', true), '') <> NEW.id::text THEN
     PERFORM private.confere_devido_da_compra(NEW.id, private.ja_saiu(NEW.id, v_depois));
   END IF;
   RETURN NEW;

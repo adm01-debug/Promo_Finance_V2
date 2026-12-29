@@ -50,7 +50,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| avisa_recusa_de_compra | AFTER | INSERT OR UPDATE | ROW | enabled | private.avisa_recusa_de_compra |
 
 
 ## Grants

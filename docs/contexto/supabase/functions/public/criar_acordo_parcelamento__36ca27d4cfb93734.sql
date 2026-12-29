@@ -20,6 +20,10 @@ BEGIN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
   END IF;
 
+  IF NOT public.has_any_role(v_uid, ARRAY['admin', 'financeiro']::public.app_role[]) THEN
+    RAISE EXCEPTION 'Só o financeiro ou o administrador cria acordo' USING ERRCODE = '42501';
+  END IF;
+
   IF v_empresa_id IS NULL OR NOT public.empresa_acessivel(v_empresa_id) THEN
     RAISE EXCEPTION 'empresa_inacessivel' USING ERRCODE = '42501';
   END IF;

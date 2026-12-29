@@ -33,9 +33,24 @@ AS $function$
                                  CASE WHEN count(*) FILTER (WHERE primeira) > 1 THEN 0 END)
   ),
   resumo AS (
+    -- Peça com defeito aceita com desconto só conta quando o Estoque a aprova numa nova triagem.
     SELECT count(*) AS n, COALESCE(sum(pecas), 0) AS pecas,
            COALESCE((array_agg(inteiro ORDER BY ocorrido_em DESC))[1], false) AS ultimo_inteiro
       FROM avisos
+  ),
+  ocorrencias AS (
+    SELECT COALESCE(bool_or(o.aberta), false) AS aberta, COALESCE(bool_or(o.sem_valor), false) AS sem_valor,
+           COALESCE(bool_or(o.espera_encerramento), false) AS espera
+      FROM private.ocorrencias_da_compra(p_oc) o
+  ),
+  -- Coleta: Compras pode autorizar mesmo com a ocorrência aberta, com o motivo, depois que ela abriu.
+  autorizada AS (
+    SELECT EXISTS (
+      SELECT 1 FROM public.evento_inbox i
+       WHERE private.gatilho_do_evento(i.tipo) = 'coleta_liberada' AND private.oc_do_evento(i.ids, i.dados) = p_oc
+         AND i.origem IN ('supply', 'promo_supply') AND i.dados ->> 'apesar_da_ocorrencia' = 'true'
+         AND NULLIF(btrim(i.dados ->> 'motivo_codigo'), '') IS NOT NULL
+         AND i.ocorrido_em > (SELECT max(o.aberta_em) FROM private.ocorrencias_da_compra(p_oc) o WHERE o.aberta)) AS sim
   ),
   compra AS (
     SELECT q.quantidade, e.quantidade_final AS encerrada_com,
@@ -45,8 +60,12 @@ AS $function$
       LEFT JOIN public.compras_encerradas e ON e.supply_pedido_compra_id = p_oc
   )
   SELECT CASE
-    WHEN p_gatilho IS NULL OR p_gatilho NOT IN ('triagem_aprovada', 'recebimento_conferido') THEN NULL
+    WHEN p_gatilho IS NULL OR p_gatilho NOT IN ('triagem_aprovada', 'recebimento_conferido', 'coleta_liberada') THEN NULL
     WHEN r.n = 0 THEN 'sem_aviso'
+    WHEN p_gatilho = 'coleta_liberada' THEN CASE WHEN o.aberta AND NOT a.sim THEN 'ocorrencia_aberta' END
+    WHEN o.aberta THEN 'ocorrencia_aberta'
+    WHEN o.sem_valor THEN 'ocorrencia_sem_valor'
+    WHEN o.espera THEN 'aguarda_encerramento'
     WHEN c.divergente THEN 'encerramento_com_outra_quantidade'
     WHEN EXISTS (SELECT 1 FROM repetidas) THEN 'triagem_repetida'
     -- Encerrada por Compras: basta ter chegado e sido aprovado o que ela aceitou.
@@ -58,5 +77,5 @@ AS $function$
     WHEN COALESCE(c.quantidade, 0) <= 0 THEN 'quantidade_da_compra_nao_informada'
     WHEN r.pecas < c.quantidade THEN 'compra_incompleta'
   END
-    FROM resumo r, compra c
+    FROM resumo r, compra c, ocorrencias o, autorizada a
 $function$

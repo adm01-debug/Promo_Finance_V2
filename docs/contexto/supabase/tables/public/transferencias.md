@@ -56,6 +56,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.movimentacoes | fk_movimentacoes_transferencia | transferencia_id | SET NULL |
+| public.transferencias_canceladas | transferencias_canceladas_transferencia_id_fkey | transferencia_id | RESTRICT |
 
 
 ## Índices
@@ -118,11 +119,12 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_transferencia_movimentacao | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_transferencia_movimentacao |
+| trg_transferencia_protegida | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.transferencia_protegida |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

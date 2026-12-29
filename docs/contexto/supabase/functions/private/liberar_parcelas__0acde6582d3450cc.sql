@@ -8,7 +8,7 @@ DECLARE
   r record;
   n integer := 0;
   v_retido text;
-  c_motivos constant text[] := ARRAY['triagem_parcial', 'triagem_repetida', 'recebimento_com_divergencia',
+  c_motivos constant text[] := ARRAY['ocorrencia_aberta', 'ocorrencia_sem_valor', 'aguarda_encerramento', 'triagem_parcial', 'triagem_repetida', 'recebimento_com_divergencia',
                                      'quantidade_da_compra_nao_informada', 'compra_incompleta',
                                      'encerramento_com_outra_quantidade'];
 BEGIN
@@ -31,7 +31,8 @@ BEGIN
          SET liberacao_status = 'aguardando_gatilho', liberada_em = NULL, liberada_por_evento_id = NULL
         FROM public.contas_pagar c
        WHERE c.id = p.conta_pagar_id AND p.supply_pedido_compra_id = p_oc AND p.gatilho = p_gatilho
-         AND p.liberacao_status = 'liberada' AND private.saldo_ajustavel(p, c)
+         AND p.liberacao_status = 'liberada'
+         AND c.status IN ('pendente', 'vencido', 'parcial') AND private.ja_saiu(c.id, c.valor_pago) <= COALESCE(c.valor_pago, 0)
       RETURNING p.conta_pagar_id
     LOOP
       UPDATE public.contas_pagar c
@@ -42,7 +43,8 @@ BEGIN
        WHERE c.id = r.conta_pagar_id;
       UPDATE public.solicitacoes_aprovacao s
          SET status = 'rejeitado', aprovado_por = NULL,   -- ninguém recusou; quem assinou segue em aprovacao_assinaturas
-             motivo_rejeicao = 'A compra deixou de estar completa: confira e aprove de novo quando o saldo voltar a ser liberado.'
+             motivo_rejeicao = CASE WHEN v_retido LIKE 'ocorrencia%' THEN 'Abriu uma ocorrência nesta compra' ELSE 'A compra deixou de estar completa' END
+                || ': confira e aprove de novo quando o saldo voltar a ser liberado.'
        WHERE s.conta_pagar_id = r.conta_pagar_id AND s.status = 'aprovado';
     END LOOP;
   END IF;

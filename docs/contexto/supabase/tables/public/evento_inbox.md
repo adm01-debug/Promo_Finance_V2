@@ -63,6 +63,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| recusa_superada | AFTER | UPDATE | ROW | enabled | private.recusa_superada |
 | trg_evento_inbox_processar | AFTER | INSERT | ROW | enabled | public.evento_inbox_ao_receber |
 
 

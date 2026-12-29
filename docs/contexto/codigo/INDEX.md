@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f40715fda222e6f21829d91b05b93e7cadfd4c7` (2026-12-29T17:19:05Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0615a52e686a0d8ceb75ba9cd6c1abef5ee86839` (2026-12-29T18:06:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3499), SQL (1430), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3499), SQL (1435), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5609 |
+| arquivos_total | 5614 |
 | arquivos_codigo | 3651 |
 | linhas_codigo | 611923 |
 | rotas | 138 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 367 |
 | edge_functions | 126 |
 | tabelas | 388 |
-| migrations | 1301 |
+| migrations | 1303 |
 | cron_jobs | 42 |
-| testes | 1132 |
+| testes | 1135 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 276 |
@@ -511,8 +511,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (24)
 - env.manifest.json (23)
 - package.json (20)
-- scripts/integrity/baseline/schema-counts.json (19)
 - bun.lock (18)
+- scripts/integrity/baseline/schema-counts.json (18)
 - .github/workflows/ci.yml (17)
 - docs/ci/README.md (15)
 - .env.example (13)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `0615a52` feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)
 - 2026-12-29 `5f40715` feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)
 - 2026-12-29 `c1be608` fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)
 - 2026-12-29 `745f446` feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `c3f70d5` chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)
 - 2026-12-28 `744e39b` chore(deps): bump the radix-ui group with 25 updates (#1462)
 - 2026-12-28 `4c27867` chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)
-- 2026-12-28 `31f2e0a` chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

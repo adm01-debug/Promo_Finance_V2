@@ -48,6 +48,13 @@ BEGIN
       v_total, private.quantidade_da_compra(p_oc);
   END IF;
 
+  -- O preço é o do pedido de pagamento já registrado. Só frete e outros custos ficam por cima das peças.
+  IF (SELECT sum(p.valor_solicitado) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = p_oc) + 0.01
+     < COALESCE((SELECT sum((x ->> 'quantidade_comprada')::numeric * (x ->> 'preco_unitario')::numeric) FROM jsonb_array_elements(v_itens) x),
+                CASE WHEN i.dados ->> 'preco_unitario' ~ '^[0-9]+([.][0-9]+)?$' THEN v_total * (i.dados ->> 'preco_unitario')::numeric END) THEN
+    RAISE EXCEPTION 'compra.encerrada com preço maior que o do pedido de pagamento já registrado';
+  END IF;
+
   INSERT INTO public.compras_encerradas
     (supply_pedido_compra_id, evento_id, compra_numero, quantidade_total, quantidade_final, motivo, valor_faltante, encerrada_em)
   VALUES (p_oc, p_evento_id, NULLIF(btrim(i.dados ->> 'compra_numero'), ''), v_total, v_final,
