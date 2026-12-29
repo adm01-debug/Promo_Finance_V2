@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0d8707c21b511b6e0c906504872bf165b53737f",
+  "commit": "845342fb845db6a754101507403e6ec1567541e3",
   "branch": "main",
-  "data_commit": "2026-12-29T01:52:41Z",
+  "data_commit": "2026-12-29T12:18:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "845342f",
+    "data": "2026-12-29",
+    "assunto": "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)"
+   },
    {
     "sha": "b0d8707",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "8aa6acc",
     "data": "2026-12-27",
     "assunto": "feat: kit de integração 0.23.0, tela de Tarefas e lote de 6 entregas [DDL] (#1431)"
-   },
-   {
-    "sha": "ee5939e",
-    "data": "2026-12-27",
-    "assunto": "ci: verificações de interface e automação só quando a PR as alcança (#1429)"
    }
   ],
-  "arquivos_mudados_7d": 1321,
+  "arquivos_mudados_7d": 1281,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -185,15 +185,15 @@
    },
    {
     "pasta": "src/components/contas-pagar",
-    "mudancas": 68
+    "mudancas": 72
+   },
+   {
+    "pasta": "supabase/tests/sql",
+    "mudancas": 66
    },
    {
     "pasta": "src/components/layout",
     "mudancas": 64
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 63
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "bun.lock",
@@ -250,6 +250,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 6
    },
@@ -270,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/lib/navigation.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
     "mudancas": 6
    }
   ],
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5592,
-  "arquivos_codigo": 3645,
-  "linhas_codigo": 609119,
+  "arquivos_total": 5595,
+  "arquivos_codigo": 3646,
+  "linhas_codigo": 609192,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -337,10 +337,10 @@
   "componentes": 1123,
   "hooks": 366,
   "edge_functions": 126,
-  "tabelas": 385,
-  "migrations": 1296,
+  "tabelas": 386,
+  "migrations": 1297,
   "cron_jobs": 42,
-  "testes": 1125,
+  "testes": 1127,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 276
@@ -719,8 +719,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1319,
-   "linhas": 214249
+   "arquivos": 1320,
+   "linhas": 214320
   },
   "src/config": {
    "arquivos": 3,
@@ -732,7 +732,7 @@
   },
   "src/hooks": {
    "arquivos": 511,
-   "linhas": 71974
+   "linhas": 71976
   },
   "src/i18n.ts": {
    "arquivos": 1,

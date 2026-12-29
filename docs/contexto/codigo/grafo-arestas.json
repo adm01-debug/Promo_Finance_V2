@@ -4055,6 +4055,9 @@
    "src/lib/edge-function-error.ts",
    "src/lib/formatters.ts"
   ],
+  "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": [
+   "src/lib/formatters.ts"
+  ],
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": [
    "src/components/aprovacoes/QuemAssina.tsx",
    "src/components/contas-pagar/EscolherFornecedorDialog.tsx",

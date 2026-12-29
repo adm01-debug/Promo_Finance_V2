@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1125,
+ "total": 1127,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 998
+  "unit": 999
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 754
+   "arquivos": 755
   },
   {
    "padrao": "outro",
@@ -1282,11 +1282,11 @@
   {
    "arquivo": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 86,
    "testa": [
     "src/components/aprovacoes/QuemAssina.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/asaas/__tests__/FilaTab.exportar.test.tsx",
@@ -1947,6 +1947,16 @@
     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
+    "src/lib/formatters.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
@@ -10194,6 +10204,7 @@
   "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
   "supabase/tests/sql/rls_multi_empresa.sql",
   "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+  "supabase/tests/sql/soma_por_recebedor.test.sql",
   "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
   "supabase/tests/sql/trava_pix_fornecedor.test.sql"
  ],
@@ -10366,6 +10377,7 @@
   "src/components/contas-pagar/EscolherFornecedorDialog.tsx": 1,
   "src/components/contas-pagar/PagamentosDaContaDialog.tsx": 1,
   "src/components/contas-pagar/PagarViaPixDialog.tsx": 1,
+  "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": 1,
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": 2,
   "src/components/contas-receber/AplicarDescontoDialog.tsx": 1,
   "src/components/contas-receber/BaixaAutomaticaDialog.tsx": 1,
@@ -10775,7 +10787,7 @@
   "src/lib/financeiro/divergencias-pendentes.ts": 1,
   "src/lib/financeiro/status-titulo.ts": 1,
   "src/lib/format-filter-value.ts": 1,
-  "src/lib/formatters.ts": 9,
+  "src/lib/formatters.ts": 10,
   "src/lib/helloWeb.ts": 1,
   "src/lib/import-checkpoint.ts": 3,
   "src/lib/ip-mask.ts": 1,

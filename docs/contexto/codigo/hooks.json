@@ -8430,7 +8430,7 @@
    "hooks_exportados": [
     "useSituacaoAprovacaoConta"
    ],
-   "linhas": 51,
+   "linhas": 53,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [

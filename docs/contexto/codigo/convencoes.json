@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (754)",
+   "co-localizado (__tests__) (755)",
    "outro (170)",
    "co-localizado (*.test) (123)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)",
    "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)",
    "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)",
    "chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)",
-   "chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)",
-   "chore(deps): bump the radix-ui group with 25 updates (#1462)"
+   "chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

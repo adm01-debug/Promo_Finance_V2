@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b0d8707c21b511b6e0c906504872bf165b53737f",
+  "sha": "845342fb845db6a754101507403e6ec1567541e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-29 01:53 UTC",
-  "files_total": 5625,
-  "code_files": 5065,
-  "code_lines": 737656
+  "generated_at": "2026-12-29 12:34 UTC",
+  "files_total": 5628,
+  "code_files": 5068,
+  "code_lines": 738660
  },
  "version": "1.3.2",
- "facts_hash": "8168c843712b066b",
+ "facts_hash": "8c4411102dfaf4cc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1936,
+   ".ts": 1937,
    ".tsx": 1556,
-   ".sql": 1419,
+   ".sql": 1421,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -34881,6 +34881,56 @@
     "comment": "Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.",
     "origin": "migration"
    },
+   "private.saidas_registradas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+     },
+     {
+      "name": "conta_pagar_id",
+      "type": "uuid NOT NULL REFERENCES public.contas_pagar(id) ON DELETE CASCADE",
+      "fk": "contas_pagar.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric NOT NULL CHECK (valor > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+     },
+     {
+      "name": "data_informada",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+     },
+     {
+      "name": "registrado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+     },
+     {
+      "name": "registrado_em",
+      "type": "timestamptz NOT NULL DEFAULT clock_timestamp()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "comment": "Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -34969,18 +35019,18 @@
       "type": "text PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql"
+      "src": "supabase/tests/sql/soma_por_recebedor.test.sql"
      },
      {
       "name": "id",
       "type": "uuid DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql"
+      "src": "supabase/tests/sql/soma_por_recebedor.test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -34991,25 +35041,18 @@
       "type": "text PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+      "src": "supabase/tests/sql/soma_por_recebedor.test.sql"
      },
      {
       "name": "id",
       "type": "uuid DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
-     },
-     {
-      "name": "cnpj",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/alcada_pela_api.test.sql"
+      "src": "supabase/tests/sql/soma_por_recebedor.test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -48007,6 +48050,15 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "name": "trg_registra_saida",
+    "when": "AFTER UPDATE OF STATUS, VALOR_PAGO",
+    "table": "contas_pagar",
+    "function": "registra_saida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -51542,7 +51594,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; v_substituto boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON …",
@@ -52035,7 +52087,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_dispensa boolean; v_do_extrato numeric; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagame …",
@@ -52045,6 +52097,7 @@
      "A categoria muda antes do pagamento, com nova aprovação",
      "Pagamento maior que o saldo da conta",
      "A data do pagamento não pode ser futura",
+     "Data anterior a hoje só pela tela de pagamento, com o motivo",
      "%",
      "Quem pediu o pagamento não pode pagar",
      "Pagamento acima da alçada exige aprovação"
@@ -52428,7 +52481,7 @@
     "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL::text, p_descricao text DEFAULT NULL::text, p_confirmar_duplicado …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; v_gatilho text; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FO …",
@@ -53037,11 +53090,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_ultimo_pagamento timestamptz; v_tem_comprovante boolean; BEGIN IF NEW.tipo IS DISTINCT FROM 'saida' OR NEW.conta_pagar_id IS NULL OR NEW.origem IS DISTINCT FROM 'manual' OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0)); SELECT max(m.created_at) INTO v_ultimo_pagamento FROM public.movimentacoes m WHERE (m.conta_pagar_id = NEW.conta_pagar_id OR m.conta_pagar_desfeita_id = NEW.conta_pagar_id) AND m.tipo = 'saida' AND m.origem = 'manual' AND m.deleted_at IS NULL AND m.id IS DISTINCT FROM NEW.id; SELECT EXISTS ( SELECT 1 FROM public.anexos_financeiros a WHERE a.entidade_id = NE …",
+    "body": "DECLARE v_ultimo_pagamento timestamptz; v_tem_comprovante boolean; BEGIN IF NEW.tipo IS DISTINCT FROM 'saida' OR NEW.conta_pagar_id IS NULL OR NEW.origem IS DISTINCT FROM 'manual' OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; IF private.dia_do_lancamento(NEW.data_movimentacao) < (now() AT TIME ZONE 'America/Sao_Paulo')::date AND length(btrim(COALESCE(NEW.observacoes, ''))) < 5 THEN RAISE EXCEPTION 'Diga por que a data é anterior a hoje' USING ERRCODE = '22023', HINT = 'Escreva o motivo nas observações do pagamento.'; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0)); SELECT max(m.created_at) INTO v_ultimo_pagamento FROM …",
     "raises": [
+     "Diga por que a data é anterior a hoje",
      "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo"
     ],
     "tables": [
@@ -54811,21 +54865,14 @@
     "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
     "returns": "numeric",
     "lang": "sql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH conta AS ( SELECT c.id, c.data_vencimento, private.chaves_do_recebedor(c.fornecedor_id, c.fornecedor_nome, c.fornecedor_documento, c.categoria_id) AS chaves, COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id ), candidatas AS ( SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento = k.data_vencimento UNION SELECT o.id FROM conta k JOIN public.contas_pagar o ON (COALESCE(o.valor_pago, 0) > 0 OR o.status IN ('pago', 'parcial')) AND COALESCE(o.data_pagamento, (o.updated_at AT TIME ZONE 'America/Sao_Paulo')::date) = k.dia UNION SELECT COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) FROM con …",
+    "body": "SELECT GREATEST( p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.no_dia), 0), p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.na_semana), 0), (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1))) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q",
     "raises": [],
     "tables": [
-     "LATERAL",
-     "asaas_transfers",
-     "candidatas",
-     "conta",
-     "contas_pagar",
-     "movimentacoes",
-     "ordem",
-     "outras",
-     "pagamento_solicitado_parcelas"
+     "pagamento_solicitado_parcelas",
+     "private"
     ]
    },
    "assinatura_grava_valor_visto": {
@@ -54866,7 +54913,7 @@
     "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL::date",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; v_na_alcada numeric; v_exige boolean; v_ausente jsonb := private.titulares_fora(p_conta_pagar_id); v_solicitacao uuid; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia); v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id) OR v_na_alcada > private.alcada_limite_analista(); SELECT x.id INTO v_solicitacao FROM public.solicitacoes_aprovacao x WHERE x.conta_p …",
@@ -55345,14 +55392,16 @@
     "args": "p_fornecedor_id uuid, p_nome text, p_documento text, p_categoria_id uuid",
     "returns": "text[]",
     "lang": "sql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH digitadas AS ( SELECT v.chave FROM (VALUES (private.chave_documento(p_documento)), ('nome:' || private.nome_normalizado(p_nome))) v(chave) WHERE v.chave IS NOT NULL ), cadastros AS ( SELECT p_fornecedor_id AS id WHERE p_fornecedor_id IS NOT NULL UNION SELECT c.fornecedor_id FROM digitadas d JOIN private.fornecedor_chaves c ON c.chave = d.chave ), k AS ( SELECT chave FROM digitadas UNION SELECT 'forn:' || x.id FROM cadastros x UNION SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id UNION SELECT 'tarifa-bancaria' WHERE private.categoria_sem_aprovacao(p_categoria_id) ) SELECT COALESCE( (SELECT array_agg(chave ORDER BY chave) FROM k), ARRAY[CASE WHEN …",
+    "body": "WITH digitadas AS ( SELECT v.chave FROM (VALUES (private.chave_documento(p_documento)), ('nome:' || private.nome_normalizado(p_nome))) v(chave) WHERE v.chave IS NOT NULL ), cadastros AS ( SELECT p_fornecedor_id AS id WHERE p_fornecedor_id IS NOT NULL UNION SELECT c.fornecedor_id FROM digitadas d JOIN private.fornecedor_chaves c ON c.chave = d.chave ), k AS ( SELECT chave FROM digitadas UNION SELECT 'forn:' || x.id FROM cadastros x UNION SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id UNION SELECT 'raiz:' || left(d.doc, 8) FROM ( SELECT upper(regexp_replace(COALESCE(p_documento, ''), '[^0-9A-Za-z]', '', 'g')) AS doc UNION ALL SELECT upper(regexp_repl …",
     "raises": [],
     "tables": [
      "cadastros",
      "digitadas",
+     "fornecedor_chaves_pix",
+     "fornecedores",
      "k",
      "private"
     ]
@@ -56238,6 +56287,59 @@
      "solicitacoes_aprovacao"
     ]
    },
+   "registra_saida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_antes numeric := GREATEST(COALESCE(OLD.valor_pago, 0), CASE WHEN OLD.status = 'pago' THEN OLD.valor ELSE 0 END); v_depois numeric := GREATEST(COALESCE(NEW.valor_pago, 0), CASE WHEN NEW.status = 'pago' THEN NEW.valor ELSE 0 END); BEGIN IF v_depois > v_antes THEN INSERT INTO private.saidas_registradas (conta_pagar_id, valor, data_informada, registrado_por) VALUES (NEW.id, v_depois - v_antes, NEW.data_pagamento, auth.uid()); END IF; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "private"
+    ]
+   },
+   "tem_lastro": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p WHERE p.conta_pagar_id = p_conta_pagar_id) OR EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id) OR EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.fornecedor_id IS NULL AND private.situacao_do_cadastro(c.id, NULL, c.categoria_id) = 'isento')",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "devolucoes_sinal",
+     "pagamento_solicitado_parcelas"
+    ]
+   },
+   "contas_que_somam": {
+    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL",
+    "returns": "TABLE (conta_pagar_id uuid, valor numeric, no_dia boolean, na_semana boolean)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH conta AS ( SELECT c.id, c.data_vencimento AS vence, private.tem_lastro(c.id) AS lastro, h.hoje, GREATEST(private.parametro_pagamento('soma_dias')::int - 1, 0) AS n, LEAST(COALESCE(p_dia, h.hoje), h.hoje) AS dia, private.chaves_do_recebedor(c.fornecedor_id, c.fornecedor_nome, c.fornecedor_documento, c.categoria_id) AS chaves FROM public.contas_pagar c, (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje) h WHERE c.id = p_conta_pagar_id ), candidatas AS ( SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento BETWEEN k.vence - k.n AND k.vence + k.n UNION SELECT s.conta_pagar_id FROM conta k JOIN private.saidas_registradas s ON s.registrado_em >= ((k.hoje - k.n …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "asaas_transfers",
+     "candidatas",
+     "conta",
+     "contas_pagar",
+     "marcadas",
+     "mesmos",
+     "movimentacoes",
+     "o",
+     "outras",
+     "private",
+     "recebedores",
+     "unnest"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -56361,16 +56463,23 @@
     "tables": []
    },
    "conta": {
-    "args": "p text, p_parcela int DEFAULT 1",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "args": "p text, p_valor numeric, p_forn text, p_vence int",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc(p) AND parcela = p_parcela",
+    "body": "DECLARE v uuid; r text; v_doc text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO _c (nome) VALUES (p) RETURNING id INTO v; r := pg_temp.api('compras', format('INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, fornecedor_nome, user_id, numero_documento) VALUES (%L, %L, %s, %L, ''pendente'', %L, %L, %L, %L, %L) RETURNING ''ok''', v, '_t ' || p, p_valor, (SELECT hoje + p_vence FROM _fx), (SELECT empresa FROM _fx), (SELECT id FROM _f WHERE nome = p_forn), '_t ' || p_forn, (SELECT compras FROM _fx), p)); IF r <> 'ok' THEN RETURN r; END IF; PERFORM pg_temp.api('compras', format('INSERT INTO public.solicitacoes_aprovacao (conta_p …",
     "raises": [],
     "tables": [
-     "pagamento_solicitado_parcelas"
+     "_c",
+     "_f",
+     "_fx",
+     "anexos_financeiros",
+     "contas_pagar",
+     "solicitacoes_aprovacao",
+     "storage",
+     "v"
     ]
    },
    "pede": {
@@ -56388,38 +56497,40 @@
     ]
    },
    "aprova": {
-    "args": "p_quem text, p_nome text",
+    "args": "p text, p_quem text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome)))",
-    "raises": [],
-    "tables": []
-   },
-   "paga": {
-    "args": "p text, p_parcela int DEFAULT 2",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN UPDATE public.contas_pagar SET status = 'pago', valor_pago = valor WHERE id = (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc(p) AND parcela = p_parcela); RETURN 'pagou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L) ->> ''status''', (SELECT s.id FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = pg_temp.id(p) ORDER BY s.solicitado_em DESC LIMIT 1)))",
     "raises": [],
     "tables": [
-     "contas_pagar",
-     "pagamento_solicitado_parcelas"
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "paga": {
+    "args": "p text, p_dia int DEFAULT 0, p_motivo text DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api('otto', format('SELECT public.registrar_pagamento_titulo(%L, (SELECT valor FROM public.contas_pagar WHERE id = %L), %L, NULL, %L)::text', pg_temp.id(p), pg_temp.id(p), (SELECT hoje + p_dia FROM _fx), p_motivo)), ''), 'pago')",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "contas_pagar"
     ]
    },
    "api": {
     "args": "p_quem text, p_sql text, OUT r text",
     "returns": "?",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); v_papel text := CASE p_quem WHEN 'anon' THEN 'anon' ELSE 'authenticated' END; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_papel, true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', v_papel)::text, true); EXECUTE 'SET LOCAL ROLE ' || v_papel; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
+    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
     "raises": [],
     "tables": [
      "_p",
@@ -56442,13 +56553,13 @@
     ]
    },
    "id": {
-    "args": "p_nome text",
+    "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT id FROM _c WHERE nome = p_nome",
+    "body": "SELECT id FROM _c WHERE nome = p",
     "raises": [],
     "tables": [
      "_c"
@@ -56498,7 +56609,7 @@
     "src": "supabase/tests/sql/alcada_pela_api.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v); INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at) SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx; RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia)); END",
+    "body": "DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v); INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at) SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx; RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L, NULL, ''saiu no banco ontem'')', pg_temp.id(p_nome), p_valor, p_dia)); END",
     "raises": [],
     "tables": [
      "_fx",
@@ -57297,6 +57408,32 @@
     "tables": [
      "contas_pagar",
      "pagamento_solicitado_parcelas"
+    ]
+   },
+   "na_alcada": {
+    "args": "p text",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT (pg_temp.api('otto', format('SELECT public.situacao_aprovacao_conta(%L) ->> ''valor_na_alcada''', pg_temp.id(p))))::numeric",
+    "raises": [],
+    "tables": []
+   },
+   "passam_dias": {
+    "args": "p text, n int",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN SET LOCAL session_replication_role = replica; UPDATE private.saidas_registradas SET registrado_em = registrado_em - make_interval(days => n), data_informada = data_informada - n WHERE conta_pagar_id = pg_temp.id(p); UPDATE public.movimentacoes SET data_movimentacao = data_movimentacao - make_interval(days => n), created_at = created_at - make_interval(days => n) WHERE conta_pagar_id = pg_temp.id(p); UPDATE public.contas_pagar SET data_pagamento = data_pagamento - n, data_vencimento = data_vencimento - n WHERE id = pg_temp.id(p); SET LOCAL session_replication_role = origin; END",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "movimentacoes",
+     "private"
     ]
    },
    "tarefa": {
@@ -65766,6 +65903,22 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "name": "saidas_registradas_conta",
+    "table": "private.saidas_registradas",
+    "columns": "conta_pagar_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "name": "saidas_registradas_em",
+    "table": "private.saidas_registradas",
+    "columns": "registrado_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -67926,6 +68079,7 @@
    "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
    "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
    "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
+   "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -67969,6 +68123,7 @@
    "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
    "supabase/tests/sql/rls_multi_empresa.sql",
    "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+   "supabase/tests/sql/soma_por_recebedor.test.sql",
    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "src/integrations/supabase/types.ts"
@@ -82979,6 +83134,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.saidas_registradas",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.registra_saida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -86412,11 +86583,6 @@
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
    },
    {
-    "function": "pagamento_manual_exige_comprovante",
-    "msg": "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
-   },
-   {
     "function": "singu_empresa",
     "msg": "% sem singu_empresa_id ou versao_registro",
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
@@ -86542,94 +86708,109 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "ja_assinou",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A categoria muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento maior que o saldo da conta",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A data do pagamento não pode ser futura",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "%",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Quem pediu o pagamento não pode pagar",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
     "function": "assinatura_devolucao_na_alcada",
     "msg": "alcada_insuficiente",
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "function": "pagamento_manual_exige_comprovante",
+    "msg": "Diga por que a data é anterior a hoje",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "pagamento_manual_exige_comprovante",
+    "msg": "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A categoria muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento maior que o saldo da conta",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A data do pagamento não pode ser futura",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Data anterior a hoje só pela tela de pagamento, com o motivo",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "%",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Quem pediu o pagamento não pode pagar",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "ja_assinou",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
     "function": "situacao_aprovacao_conta",
     "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
     "function": "acesso_pode",
@@ -87075,6 +87256,7 @@
    "table:ausencias_alcada": "Ausência de quem tem papel na alçada, com quem registrou. As férias vêm do Departamento Pessoal (tarefa_ferias).",
    "table:parametros_pagamento": "Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave.",
    "column:aprovacao_assinaturas.como": "titular = tinha alçada para o valor; substituto = assinou com a titular ausente.",
+   "table:private.saidas_registradas": "Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -94983,7 +95165,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1322,
+  "components_count": 1323,
   "hooks": [
    {
     "name": "useContacts",
@@ -98896,8 +99078,8 @@
   },
   {
    "module": "src/components",
-   "files": 1319,
-   "lines": 215568,
+   "files": 1320,
+   "lines": 215640,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -99197,7 +99379,7 @@
   {
    "module": "src/hooks",
    "files": 511,
-   "lines": 72485,
+   "lines": 72487,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -100485,8 +100667,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1296,
-   "lines": 127941,
+   "files": 1297,
+   "lines": 128731,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -100609,8 +100791,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 42,
-   "lines": 9007,
+   "files": 43,
+   "lines": 9147,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -100662,6 +100844,7 @@
     "supabase/tests/sql/reservar_pix_parcela_liberada.test.sql",
     "supabase/tests/sql/rls_multi_empresa.sql",
     "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "supabase/tests/sql/soma_por_recebedor.test.sql",
     "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
    ]
@@ -106869,6 +107052,7 @@
     "contas_pagar",
     "pagamentos_sem_cadastro",
     "private.contas_dispensadas_depois",
+    "private.saidas_registradas",
     "contas_receber",
     "execucoes_regua_cobranca",
     "asaas_reconciliation_suggestions",
@@ -106890,6 +107074,7 @@
     "contas_pagar",
     "pagamentos_sem_cadastro",
     "private.contas_dispensadas_depois",
+    "private.saidas_registradas",
     "contas_receber",
     "execucoes_regua_cobranca",
     "asaas_reconciliation_suggestions",
@@ -107036,7 +107221,8 @@
    ],
    "contas_pagar": [
     "pagamentos_sem_cadastro",
-    "private.contas_dispensadas_depois"
+    "private.contas_dispensadas_depois",
+    "private.saidas_registradas"
    ],
    "fornecedores": [
     "private.fornecedor_chaves"
@@ -107116,6 +107302,7 @@
    "registros_arquivados",
    "regras_tarefa",
    "retencao_politicas",
+   "saidas_registradas",
    "singu_chaves_pix",
    "slo_metrics_diarias",
    "tarefa_anexos",
@@ -107253,8 +107440,12 @@
     "name": "pagamentoSchema",
     "kind": "object",
     "body": "{ valor_pago: z.number().positive('Valor deve ser maior que zero'), data_pagamento: z.string().min(1, 'Data é obrigatória'), conta_bancaria_id: z.string().optional(), observacoes: z.string().max(500, 'Observações muito longas').optional(), }",
-    "refines": [],
-    "chain": []
+    "refines": [
+     "Diga por que a data é anterior a hoje."
+    ],
+    "chain": [
+     "refine"
+    ]
    },
    {
     "file": "src/components/contas-receber/ContaReceberForm.tsx",
@@ -138363,6 +138554,26 @@
     "rule": "default now()"
    },
    {
+    "table": "private.saidas_registradas",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "private.saidas_registradas",
+    "column": "conta_pagar_id",
+    "rule": "obrigatório; FK → contas_pagar.id ON DELETE CASCADE"
+   },
+   {
+    "table": "private.saidas_registradas",
+    "column": "valor",
+    "rule": "obrigatório; CHECK valor > 0"
+   },
+   {
+    "table": "private.saidas_registradas",
+    "column": "registrado_em",
+    "rule": "default clock_timestamp()"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -163064,6 +163275,14 @@
     "line": "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
    },
    {
+    "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "line": "'liberada_em', v_chave.cadastrada_em + interval '24 hours');"
+   },
+   {
+    "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "line": "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -166589,6 +166808,10 @@
    },
    {
     "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+    "name": "mostra as contas que somam com esta"
+   },
+   {
+    "file": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
     "name": "com a titular fora, diz quem pode assinar e quem já assinou"
    },
    {
@@ -168234,6 +168457,18 @@
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
     "name": "alcada lida e sem workflow ativo: Confirmar liberado"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
+    "name": "pagamentoSchema: data anterior a hoje"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
+    "name": "pede o motivo"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
+    "name": "com a data de hoje, o motivo é livre"
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
@@ -199550,6 +199785,10 @@
    {
     "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -211907,6 +212146,15 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "name": "trg_registra_saida",
+    "when": "AFTER UPDATE OF STATUS, VALOR_PAGO",
+    "table": "contas_pagar",
+    "function": "registra_saida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -215442,7 +215690,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; v_substituto boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON …",
@@ -215935,7 +216183,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_caixa numeric; v_dia_caixa date; v_conciliada boolean; v_saida numeric; v_dia date; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_montante numeric; v_pix numeric; v_limite numeric; v_quorum integer; v_dispensa boolean; v_do_extrato numeric; v_solicitacao_id uuid; v_solicitacao_status text; v_assinaturas integer; BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por AND NOT ( current_setting('app.aprovacao_rpc', true) IS NOT DISTINCT FROM 'on' AND NEW.aprovado_por IS NOT DISTINCT FROM v_uid ) THEN RAISE EXCEPTION 'aprovado_por só pode ser gravado pela aprovação formal do pagame …",
@@ -215945,6 +216193,7 @@
      "A categoria muda antes do pagamento, com nova aprovação",
      "Pagamento maior que o saldo da conta",
      "A data do pagamento não pode ser futura",
+     "Data anterior a hoje só pela tela de pagamento, com o motivo",
      "%",
      "Quem pediu o pagamento não pode pagar",
      "Pagamento acima da alçada exige aprovação"
@@ -216328,7 +216577,7 @@
     "args": "p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text DEFAULT NULL::text, p_descricao text DEFAULT NULL::text, p_confirmar_duplicado …",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_existente public.asaas_transfers%ROWTYPE; v_reserva public.asaas_transfers%ROWTYPE; v_conta record; v_chave public.fornecedor_chaves_pix%ROWTYPE; v_cnpj text; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_duplicado boolean; v_gatilho text; BEGIN IF p_user_id IS NULL OR p_empresa_id IS NULL OR p_conta_pagar_id IS NULL OR btrim(coalesce(p_idempotency_key, '')) = '' THEN RETURN jsonb_build_object('liberado', false, 'codigo', 'dados_incompletos', 'mensagem', 'Informe a conta a pagar, a empresa e a chave de idempotência.'); END IF; SELECT * INTO v_existente FROM public.asaas_transfers t WHERE t.empresa_id = p_empresa_id AND t.idempotency_key = p_idempotency_key; IF FO …",
@@ -216937,11 +217186,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_ultimo_pagamento timestamptz; v_tem_comprovante boolean; BEGIN IF NEW.tipo IS DISTINCT FROM 'saida' OR NEW.conta_pagar_id IS NULL OR NEW.origem IS DISTINCT FROM 'manual' OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0)); SELECT max(m.created_at) INTO v_ultimo_pagamento FROM public.movimentacoes m WHERE (m.conta_pagar_id = NEW.conta_pagar_id OR m.conta_pagar_desfeita_id = NEW.conta_pagar_id) AND m.tipo = 'saida' AND m.origem = 'manual' AND m.deleted_at IS NULL AND m.id IS DISTINCT FROM NEW.id; SELECT EXISTS ( SELECT 1 FROM public.anexos_financeiros a WHERE a.entidade_id = NE …",
+    "body": "DECLARE v_ultimo_pagamento timestamptz; v_tem_comprovante boolean; BEGIN IF NEW.tipo IS DISTINCT FROM 'saida' OR NEW.conta_pagar_id IS NULL OR NEW.origem IS DISTINCT FROM 'manual' OR NEW.deleted_at IS NOT NULL THEN RETURN NEW; END IF; IF private.dia_do_lancamento(NEW.data_movimentacao) < (now() AT TIME ZONE 'America/Sao_Paulo')::date AND length(btrim(COALESCE(NEW.observacoes, ''))) < 5 THEN RAISE EXCEPTION 'Diga por que a data é anterior a hoje' USING ERRCODE = '22023', HINT = 'Escreva o motivo nas observações do pagamento.'; END IF; PERFORM pg_advisory_xact_lock(hashtextextended('comprovante_pagamento:' || NEW.conta_pagar_id::text, 0)); SELECT max(m.created_at) INTO v_ultimo_pagamento FROM …",
     "raises": [
+     "Diga por que a data é anterior a hoje",
      "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo"
     ],
     "tables": [
@@ -218711,21 +218961,14 @@
     "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL",
     "returns": "numeric",
     "lang": "sql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH conta AS ( SELECT c.id, c.data_vencimento, private.chaves_do_recebedor(c.fornecedor_id, c.fornecedor_nome, c.fornecedor_documento, c.categoria_id) AS chaves, COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id ), candidatas AS ( SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento = k.data_vencimento UNION SELECT o.id FROM conta k JOIN public.contas_pagar o ON (COALESCE(o.valor_pago, 0) > 0 OR o.status IN ('pago', 'parcial')) AND COALESCE(o.data_pagamento, (o.updated_at AT TIME ZONE 'America/Sao_Paulo')::date) = k.dia UNION SELECT COALESCE(x.conta_pagar_id, x.conta_pagar_desfeita_id) FROM con …",
+    "body": "SELECT GREATEST( p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.no_dia), 0), p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.na_semana), 0), (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1))) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q",
     "raises": [],
     "tables": [
-     "LATERAL",
-     "asaas_transfers",
-     "candidatas",
-     "conta",
-     "contas_pagar",
-     "movimentacoes",
-     "ordem",
-     "outras",
-     "pagamento_solicitado_parcelas"
+     "pagamento_solicitado_parcelas",
+     "private"
     ]
    },
    "assinatura_grava_valor_visto": {
@@ -218766,7 +219009,7 @@
     "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL::date",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_conta public.contas_pagar%ROWTYPE; v_na_alcada numeric; v_exige boolean; v_ausente jsonb := private.titulares_fora(p_conta_pagar_id); v_solicitacao uuid; BEGIN SELECT * INTO v_conta FROM public.contas_pagar WHERE id = p_conta_pagar_id; IF NOT FOUND OR NOT public.empresa_acessivel(v_conta.empresa_id) THEN RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501'; END IF; v_na_alcada := private.valor_para_alcada(v_conta.id, v_conta.valor, p_dia); v_exige := NOT private.dispensa_aprovacao(v_conta.id, v_conta.fornecedor_id, v_conta.categoria_id) OR v_na_alcada > private.alcada_limite_analista(); SELECT x.id INTO v_solicitacao FROM public.solicitacoes_aprovacao x WHERE x.conta_p …",
@@ -219245,14 +219488,16 @@
     "args": "p_fornecedor_id uuid, p_nome text, p_documento text, p_categoria_id uuid",
     "returns": "text[]",
     "lang": "sql",
-    "src": "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH digitadas AS ( SELECT v.chave FROM (VALUES (private.chave_documento(p_documento)), ('nome:' || private.nome_normalizado(p_nome))) v(chave) WHERE v.chave IS NOT NULL ), cadastros AS ( SELECT p_fornecedor_id AS id WHERE p_fornecedor_id IS NOT NULL UNION SELECT c.fornecedor_id FROM digitadas d JOIN private.fornecedor_chaves c ON c.chave = d.chave ), k AS ( SELECT chave FROM digitadas UNION SELECT 'forn:' || x.id FROM cadastros x UNION SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id UNION SELECT 'tarifa-bancaria' WHERE private.categoria_sem_aprovacao(p_categoria_id) ) SELECT COALESCE( (SELECT array_agg(chave ORDER BY chave) FROM k), ARRAY[CASE WHEN …",
+    "body": "WITH digitadas AS ( SELECT v.chave FROM (VALUES (private.chave_documento(p_documento)), ('nome:' || private.nome_normalizado(p_nome))) v(chave) WHERE v.chave IS NOT NULL ), cadastros AS ( SELECT p_fornecedor_id AS id WHERE p_fornecedor_id IS NOT NULL UNION SELECT c.fornecedor_id FROM digitadas d JOIN private.fornecedor_chaves c ON c.chave = d.chave ), k AS ( SELECT chave FROM digitadas UNION SELECT 'forn:' || x.id FROM cadastros x UNION SELECT c.chave FROM cadastros x JOIN private.fornecedor_chaves c ON c.fornecedor_id = x.id UNION SELECT 'raiz:' || left(d.doc, 8) FROM ( SELECT upper(regexp_replace(COALESCE(p_documento, ''), '[^0-9A-Za-z]', '', 'g')) AS doc UNION ALL SELECT upper(regexp_repl …",
     "raises": [],
     "tables": [
      "cadastros",
      "digitadas",
+     "fornecedor_chaves_pix",
+     "fornecedores",
      "k",
      "private"
     ]
@@ -220138,6 +220383,59 @@
      "solicitacoes_aprovacao"
     ]
    },
+   "registra_saida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_antes numeric := GREATEST(COALESCE(OLD.valor_pago, 0), CASE WHEN OLD.status = 'pago' THEN OLD.valor ELSE 0 END); v_depois numeric := GREATEST(COALESCE(NEW.valor_pago, 0), CASE WHEN NEW.status = 'pago' THEN NEW.valor ELSE 0 END); BEGIN IF v_depois > v_antes THEN INSERT INTO private.saidas_registradas (conta_pagar_id, valor, data_informada, registrado_por) VALUES (NEW.id, v_depois - v_antes, NEW.data_pagamento, auth.uid()); END IF; RETURN NULL; END",
+    "raises": [],
+    "tables": [
+     "private"
+    ]
+   },
+   "tem_lastro": {
+    "args": "p_conta_pagar_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.pagamento_solicitado_parcelas p WHERE p.conta_pagar_id = p_conta_pagar_id) OR EXISTS (SELECT 1 FROM public.devolucoes_sinal d WHERE d.conta_pagar_id = p_conta_pagar_id) OR EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND c.fornecedor_id IS NULL AND private.situacao_do_cadastro(c.id, NULL, c.categoria_id) = 'isento')",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "devolucoes_sinal",
+     "pagamento_solicitado_parcelas"
+    ]
+   },
+   "contas_que_somam": {
+    "args": "p_conta_pagar_id uuid, p_dia date DEFAULT NULL",
+    "returns": "TABLE (conta_pagar_id uuid, valor numeric, no_dia boolean, na_semana boolean)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH conta AS ( SELECT c.id, c.data_vencimento AS vence, private.tem_lastro(c.id) AS lastro, h.hoje, GREATEST(private.parametro_pagamento('soma_dias')::int - 1, 0) AS n, LEAST(COALESCE(p_dia, h.hoje), h.hoje) AS dia, private.chaves_do_recebedor(c.fornecedor_id, c.fornecedor_nome, c.fornecedor_documento, c.categoria_id) AS chaves FROM public.contas_pagar c, (SELECT (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje) h WHERE c.id = p_conta_pagar_id ), candidatas AS ( SELECT o.id FROM conta k JOIN public.contas_pagar o ON o.data_vencimento BETWEEN k.vence - k.n AND k.vence + k.n UNION SELECT s.conta_pagar_id FROM conta k JOIN private.saidas_registradas s ON s.registrado_em >= ((k.hoje - k.n …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "asaas_transfers",
+     "candidatas",
+     "conta",
+     "contas_pagar",
+     "marcadas",
+     "mesmos",
+     "movimentacoes",
+     "o",
+     "outras",
+     "private",
+     "recebedores",
+     "unnest"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -220261,16 +220559,23 @@
     "tables": []
    },
    "conta": {
-    "args": "p text, p_parcela int DEFAULT 1",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "args": "p text, p_valor numeric, p_forn text, p_vence int",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc(p) AND parcela = p_parcela",
+    "body": "DECLARE v uuid; r text; v_doc text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO _c (nome) VALUES (p) RETURNING id INTO v; r := pg_temp.api('compras', format('INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, fornecedor_nome, user_id, numero_documento) VALUES (%L, %L, %s, %L, ''pendente'', %L, %L, %L, %L, %L) RETURNING ''ok''', v, '_t ' || p, p_valor, (SELECT hoje + p_vence FROM _fx), (SELECT empresa FROM _fx), (SELECT id FROM _f WHERE nome = p_forn), '_t ' || p_forn, (SELECT compras FROM _fx), p)); IF r <> 'ok' THEN RETURN r; END IF; PERFORM pg_temp.api('compras', format('INSERT INTO public.solicitacoes_aprovacao (conta_p …",
     "raises": [],
     "tables": [
-     "pagamento_solicitado_parcelas"
+     "_c",
+     "_f",
+     "_fx",
+     "anexos_financeiros",
+     "contas_pagar",
+     "solicitacoes_aprovacao",
+     "storage",
+     "v"
     ]
    },
    "pede": {
@@ -220288,38 +220593,40 @@
     ]
    },
    "aprova": {
-    "args": "p_quem text, p_nome text",
+    "args": "p text, p_quem text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome)))",
-    "raises": [],
-    "tables": []
-   },
-   "paga": {
-    "args": "p text, p_parcela int DEFAULT 2",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN UPDATE public.contas_pagar SET status = 'pago', valor_pago = valor WHERE id = (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc(p) AND parcela = p_parcela); RETURN 'pagou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L) ->> ''status''', (SELECT s.id FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = pg_temp.id(p) ORDER BY s.solicitado_em DESC LIMIT 1)))",
     "raises": [],
     "tables": [
-     "contas_pagar",
-     "pagamento_solicitado_parcelas"
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "paga": {
+    "args": "p text, p_dia int DEFAULT 0, p_motivo text DEFAULT NULL",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api('otto', format('SELECT public.registrar_pagamento_titulo(%L, (SELECT valor FROM public.contas_pagar WHERE id = %L), %L, NULL, %L)::text', pg_temp.id(p), pg_temp.id(p), (SELECT hoje + p_dia FROM _fx), p_motivo)), ''), 'pago')",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "contas_pagar"
     ]
    },
    "api": {
     "args": "p_quem text, p_sql text, OUT r text",
     "returns": "?",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); v_papel text := CASE p_quem WHEN 'anon' THEN 'anon' ELSE 'authenticated' END; BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_papel, true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', v_papel)::text, true); EXECUTE 'SET LOCAL ROLE ' || v_papel; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
+    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
     "raises": [],
     "tables": [
      "_p",
@@ -220342,13 +220649,13 @@
     ]
    },
    "id": {
-    "args": "p_nome text",
+    "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT id FROM _c WHERE nome = p_nome",
+    "body": "SELECT id FROM _c WHERE nome = p",
     "raises": [],
     "tables": [
      "_c"
@@ -220398,7 +220705,7 @@
     "src": "supabase/tests/sql/alcada_pela_api.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v); INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at) SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx; RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia)); END",
+    "body": "DECLARE v text := '_t/' || gen_random_uuid() || '.pdf'; BEGIN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v); INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at) SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx; RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L, NULL, ''saiu no banco ontem'')', pg_temp.id(p_nome), p_valor, p_dia)); END",
     "raises": [],
     "tables": [
      "_fx",
@@ -221197,6 +221504,32 @@
     "tables": [
      "contas_pagar",
      "pagamento_solicitado_parcelas"
+    ]
+   },
+   "na_alcada": {
+    "args": "p text",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT (pg_temp.api('otto', format('SELECT public.situacao_aprovacao_conta(%L) ->> ''valor_na_alcada''', pg_temp.id(p))))::numeric",
+    "raises": [],
+    "tables": []
+   },
+   "passam_dias": {
+    "args": "p text, n int",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN SET LOCAL session_replication_role = replica; UPDATE private.saidas_registradas SET registrado_em = registrado_em - make_interval(days => n), data_informada = data_informada - n WHERE conta_pagar_id = pg_temp.id(p); UPDATE public.movimentacoes SET data_movimentacao = data_movimentacao - make_interval(days => n), created_at = created_at - make_interval(days => n) WHERE conta_pagar_id = pg_temp.id(p); UPDATE public.contas_pagar SET data_pagamento = data_pagamento - n, data_vencimento = data_vencimento - n WHERE id = pg_temp.id(p); SET LOCAL session_replication_role = origin; END",
+    "raises": [],
+    "tables": [
+     "contas_pagar",
+     "movimentacoes",
+     "private"
     ]
    },
    "tarefa": {
@@ -223355,11 +223688,6 @@
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
    },
    {
-    "function": "pagamento_manual_exige_comprovante",
-    "msg": "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
-   },
-   {
     "function": "singu_empresa",
     "msg": "% sem singu_empresa_id ou versao_registro",
     "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
@@ -223485,94 +223813,109 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "ja_assinou",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A categoria muda antes do pagamento, com nova aprovação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento maior que o saldo da conta",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "A data do pagamento não pode ser futura",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "%",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Quem pediu o pagamento não pode pagar",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "contas_pagar_alcada_aprovacao",
-    "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
     "function": "assinatura_devolucao_na_alcada",
     "msg": "alcada_insuficiente",
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
+    "function": "pagamento_manual_exige_comprovante",
+    "msg": "Diga por que a data é anterior a hoje",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "pagamento_manual_exige_comprovante",
+    "msg": "Pagamento manual só fecha com comprovante: anexe o comprovante deste pagamento (PDF ou imagem) à conta e registre de novo",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "aprovado_por só pode ser gravado pela aprovação formal do pagamento",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "O fornecedor muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A categoria muda antes do pagamento, com nova aprovação",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento maior que o saldo da conta",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "A data do pagamento não pode ser futura",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Data anterior a hoje só pela tela de pagamento, com o motivo",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "%",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Quem pediu o pagamento não pode pagar",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "contas_pagar_alcada_aprovacao",
+    "msg": "Pagamento acima da alçada exige aprovação",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "ja_assinou",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
     "function": "situacao_aprovacao_conta",
     "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
     "function": "acesso_pode",
@@ -232758,6 +233101,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "private.saidas_registradas": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "private.singu_chaves_pix": {
     "rls": "enabled",
     "SELECT": [],
@@ -234975,6 +235325,7 @@
    "supabase/migrations/20261229170200_saldo_so_com_compra_completa.sql",
    "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
    "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+   "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -235094,6 +235445,7 @@
    "contas_pagar_reabre_alcada",
    "contas_pagar_registro_da_alcada",
    "contas_pagar_transicao_status",
+   "contas_que_somam",
    "contas_receber_transicao_status",
    "decidir_desfazer_pagamento",
    "definir_empresa_padrao",
@@ -235291,6 +235643,7 @@
    "record_failed_login_v2",
    "refaz_encerramento",
    "refresh_performance_alerts_weekly",
+   "registra_saida",
    "registrar_auditoria_config",
    "registrar_bloqueio_duplicidade_pagar",
    "registrar_bloqueio_duplicidade_pagar_remoto",
@@ -235396,6 +235749,7 @@
    "tarefas_rodizio_escolher",
    "tarefas_trata_tipo",
    "tarefas_varrer_atrasos",
+   "tem_lastro",
    "testar_aviso_externo",
    "titulares_fora",
    "toggle_cron_job",
@@ -250187,6 +250541,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.saidas_registradas",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.registra_saida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -254980,6 +255350,7 @@
    "private.singu_chaves_pix": [],
    "ausencias_alcada": [],
    "parametros_pagamento": [],
+   "private.saidas_registradas": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -255244,10 +255615,6 @@
    [
     "acesso_usuario",
     "email"
-   ],
-   [
-    "_f",
-    "cnpj"
    ]
   ],
   "money_float": [
@@ -256150,6 +256517,11 @@
    ],
    [
     "parametros_pagamento",
+    "valor",
+    "numeric"
+   ],
+   [
+    "private.saidas_registradas",
     "valor",
     "numeric"
    ],
@@ -257264,7 +257636,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "327/356 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "327/357 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -267111,7 +267483,7 @@
   },
   "src/components/aprovacoes/QuemAssina.tsx": {
    "path": "src/components/aprovacoes/QuemAssina.tsx",
-   "lines": 64,
+   "lines": 82,
    "exports": [
     "function QuemAssina"
    ]
@@ -267242,11 +267614,12 @@
   },
   "src/components/aprovacoes/__tests__/QuemAssina.test.tsx": {
    "path": "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
-   "lines": 73,
+   "lines": 87,
    "is_test": true,
    "tests": [
     "QuemAssina",
     "com todos em serviço e nenhuma assinatura, não aparece",
+    "mostra as contas que somam com esta",
     "com a titular fora, diz quem pode assinar e quem já assinou",
     "avisa quando falta gente para a dupla",
     "avisa quem pediu que não aprova nem paga",
@@ -275050,8 +275423,9 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-   "lines": 27,
+   "lines": 36,
    "exports": [
+    "const dataAnterior",
     "const pagamentoSchema",
     "const tiposPagamento",
     "const MSG_ALCADA_NAO_LIDA",
@@ -275064,8 +275438,12 @@
      "name": "pagamentoSchema",
      "kind": "object",
      "body": "{ valor_pago: z.number().positive('Valor deve ser maior que zero'), data_pagamento: z.string().min(1, 'Data é obrigatória'), conta_bancaria_id: z.string().optional(), observacoes: z.string().max(500, 'Observações muito longas').optional(), }",
-     "refines": [],
-     "chain": []
+     "refines": [
+      "Diga por que a data é anterior a hoje."
+     ],
+     "chain": [
+      "refine"
+     ]
     }
    ],
    "params": [
@@ -275077,7 +275455,7 @@
   },
   "src/components/contas-pagar/RegistrarPagamentoDialog.tsx": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-   "lines": 603,
+   "lines": 612,
    "exports": [
     "function RegistrarPagamentoDialog"
    ],
@@ -275228,6 +275606,19 @@
     "erro: oferece nova tentativa e refaz a consulta da alcada",
     "alcada lida e titulo acima da faixa: pede aprovacao",
     "alcada lida e sem workflow ativo: Confirmar liberado"
+   ]
+  },
+  "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts": {
+   "path": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "temporal": [
+    "const ontem = format(subDays(new Date(`${todayISOLocal()}T12:00:00`), 1), 'yyyy-MM-dd');"
+   ],
+   "tests": [
+    "pagamentoSchema: data anterior a hoje",
+    "pede o motivo",
+    "com a data de hoje, o motivo é livre"
    ]
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx": {
@@ -301653,7 +302044,7 @@
   },
   "src/hooks/useSituacaoAprovacaoConta.ts": {
    "path": "src/hooks/useSituacaoAprovacaoConta.ts",
-   "lines": 52,
+   "lines": 54,
    "exports": [
     "type SituacaoCadastro",
     "interface SituacaoAprovacaoConta",
@@ -358271,6 +358662,18 @@
    "path": "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
    "lines": 24
   },
+  "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql": {
+   "path": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+   "lines": 790,
+   "temporal": [
+    "'liberada_em', v_chave.cadastrada_em + interval '24 hours');",
+    "IF v_chave.cadastrada_em > now() - interval '24 hours' THEN"
+   ],
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -358393,7 +358796,7 @@
   },
   "supabase/tests/sql/alcada_pela_api.test.sql": {
    "path": "supabase/tests/sql/alcada_pela_api.test.sql",
-   "lines": 287,
+   "lines": 289,
    "is_test": true,
    "side_effects": [
     "asaas"
@@ -358521,7 +358924,7 @@
   },
   "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql": {
    "path": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-   "lines": 294,
+   "lines": 296,
    "is_test": true,
    "uses_service_role": true
   },
@@ -358705,6 +359108,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/sql/soma_por_recebedor.test.sql": {
+   "path": "supabase/tests/sql/soma_por_recebedor.test.sql",
+   "lines": 127,
+   "is_test": true,
+   "rule_comments": [
+    ")::text FROM private.saidas_registradas'), 'permission denied for table saidas_registradas', 'o registro não se lê nem se muda pela API');"
+   ]
+  },
   "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql": {
    "path": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "lines": 319,
@@ -358719,7 +359130,7 @@
   },
   "supabase/tests/sql/trava_pix_fornecedor.test.sql": {
    "path": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
-   "lines": 278,
+   "lines": 287,
    "is_test": true,
    "temporal": [
     "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours'"
@@ -358731,10 +359142,32 @@
   }
  },
  "git": {
-  "sha": "b0d8707c21b511b6e0c906504872bf165b53737f",
+  "sha": "845342fb845db6a754101507403e6ec1567541e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "845342f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)",
+    "files": [
+     "src/components/aprovacoes/QuemAssina.tsx",
+     "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
+     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
+     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+     "src/hooks/useSituacaoAprovacaoConta.ts",
+     "src/lib/alcadaPagamento.ts",
+     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+     "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+     "supabase/tests/sql/alcada_pela_api.test.sql",
+     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+     "supabase/tests/sql/soma_por_recebedor.test.sql",
+     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
+    ]
+   },
    {
     "sha": "b0d8707",
     "date": "2026-12-28",
@@ -359477,16 +359910,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "beea246",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: portal do cliente copia o link completo, não só o token (#1441)",
-    "files": [
-     "src/components/clientes/PortalClientePanel.tsx",
-     "src/components/clientes/__tests__/PortalClientePanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -359499,16 +359922,40 @@
     10
    ],
    [
+    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+    5
+   ],
+   [
+    "supabase/tests/sql/alcada_pela_api.test.sql",
+    5
+   ],
+   [
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
+    4
+   ],
+   [
+    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
+    4
+   ],
+   [
+    "src/hooks/useSituacaoAprovacaoConta.ts",
+    4
+   ],
+   [
     "src/integrations/supabase/types.ts",
     4
    ],
    [
-    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    4
+    "src/lib/alcadaPagamento.ts",
+    3
    ],
    [
-    "supabase/tests/sql/alcada_pela_api.test.sql",
-    4
+    "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    3
+   ],
+   [
+    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    3
    ],
    [
     "src/components/aprovacoes/AprovacoesPendentes.tsx",
@@ -359519,19 +359966,7 @@
     3
    ],
    [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    3
-   ],
-   [
     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-    3
-   ],
-   [
-    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-    3
-   ],
-   [
-    "src/hooks/useSituacaoAprovacaoConta.ts",
     3
    ],
    [
@@ -359555,19 +359990,7 @@
     3
    ],
    [
-    "src/hooks/useAprovacoes.ts",
-    2
-   ],
-   [
-    "src/hooks/usePapeisAlcadaPagamento.ts",
-    2
-   ],
-   [
-    "src/lib/alcadaPagamento.ts",
-    2
-   ],
-   [
-    "src/pages/Aprovacoes.tsx",
+    "src/components/aprovacoes/QuemAssina.tsx",
     2
    ]
   ]

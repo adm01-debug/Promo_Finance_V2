@@ -2186,7 +2186,7 @@
     "QuemAssina"
    ],
    "export_default": null,
-   "linhas": 63,
+   "linhas": 81,
    "dominio": "components/aprovacoes",
    "hooks_locais": [
     "useSituacaoAprovacaoConta"
@@ -6683,7 +6683,7 @@
     "RegistrarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 602,
+   "linhas": 611,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useConfiguracaoAprovacao",

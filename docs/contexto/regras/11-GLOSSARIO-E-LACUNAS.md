@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0d8707c21` · branch `main` · 2026-12-29 01:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `845342fb84` · branch `main` · 2026-12-29 12:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -10,7 +10,7 @@
 | `_c` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_contas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `_envios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
-| `_f` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `_f` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `_k` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `_m` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -254,6 +254,7 @@
 | `prejuizos_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `private.contas_dispensadas_depois` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `private.fornecedor_chaves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `private.saidas_registradas` | Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação. | 6 colunas | migration |
 | `private.singu_chaves_pix` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `produto_cclasstrib_padrao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -306,8 +307,7 @@
 | `solicitacoes_lgpd` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sped_contabil_arquivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `split_payment_transacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
-| `sso_login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| … +438 linhas — lista completa em `context.json` | | | |
+| … +439 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -577,7 +577,7 @@
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 327/356 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 327/357 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

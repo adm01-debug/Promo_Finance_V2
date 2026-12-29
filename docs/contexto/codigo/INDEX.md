@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0d8707c21b511b6e0c906504872bf165b53737f` (2026-12-29T01:52:41Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `845342fb845db6a754101507403e6ec1567541e3` (2026-12-29T12:18:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3493), SQL (1419), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3494), SQL (1421), Markdown (276), JSON (117), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5592 |
-| arquivos_codigo | 3645 |
-| linhas_codigo | 609119 |
+| arquivos_total | 5595 |
+| arquivos_codigo | 3646 |
+| linhas_codigo | 609192 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1123 |
 | hooks | 366 |
 | edge_functions | 126 |
-| tabelas | 385 |
-| migrations | 1296 |
+| tabelas | 386 |
+| migrations | 1297 |
 | cron_jobs | 42 |
-| testes | 1125 |
+| testes | 1127 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 276 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (891), src/pages (225), src/contexts (2)
 - hooks: src/hooks (326), src/components (28), src/pages (6)
 - servicos_logica: src/lib (352), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (754), outro (170), co-localizado (*.test) (123)
+- testes: co-localizado (__tests__) (755), outro (170), co-localizado (*.test) (123)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -511,7 +511,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env.manifest.json (19)
 - src/integrations/supabase/types.ts (16)
 - package.json (15)
-- scripts/integrity/baseline/schema-counts.json (15)
+- scripts/integrity/baseline/schema-counts.json (14)
 - bun.lock (13)
 - .github/workflows/ci.yml (12)
 - docs/ci/README.md (10)
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/create-handler-gate_test.ts (8)
 - supabase/functions/_shared/testing/contracts.registry.ts (8)
 - scripts/automation.config.json (7)
-- docs/FUNCIONALIDADES_SEM_UI.md (6)
-- docs/RUNBOOK.md (6)
+- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (7)
+- src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `845342f` feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)
 - 2026-12-29 `b0d8707` fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)
 - 2026-12-28 `adc9197` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)
 - 2026-12-28 `1784ca5` chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `b8b753c` feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)
 - 2026-12-28 `6ff21dc` feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)
 - 2026-12-28 `fc159b9` feat: avisos que chegam, um por problema, e leitura de saúde das rotinas [DDL] (#1450)
-- 2026-12-27 `324e11f` ci: aviso de main vermelha só para quatro verificações e guarda exige a trava de banco (#1460)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
