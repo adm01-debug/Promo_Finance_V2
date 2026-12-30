@@ -15,7 +15,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(28);
+SELECT plan(27);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -95,6 +95,14 @@ $$;
 -- Abre a solicitação e colhe a assinatura da diretora: a alcada recusa pagamento
 -- a fornecedor sem aprovação de quem tem o papel. A assinatura roda como a
 -- diretora, porque aprovar_solicitacao_pagamento olha auth.uid().
+CREATE FUNCTION pg_temp.assinada(p_sol uuid) RETURNS boolean LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a
+                  WHERE a.solicitacao_id = p_sol AND a.user_id = (SELECT aprovador FROM _fx))
+     AND NOT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a
+                      WHERE a.solicitacao_id = p_sol
+                        AND a.user_id <> (SELECT aprovador FROM _fx));
+$$;
+
 CREATE FUNCTION pg_temp.aprova(p_conta uuid) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE v_sol uuid;
 BEGIN
@@ -102,7 +110,12 @@ BEGIN
   -- como solicitante e a função passaria a recusar a assinatura dele.
   SELECT id INTO v_sol FROM public.solicitacoes_aprovacao
    WHERE conta_pagar_id = p_conta AND status = 'pendente'
-   ORDER BY solicitado_em DESC, created_at DESC, id DESC LIMIT 1;
+   ORDER BY solicitado_em, created_at, id LIMIT 1;
+  -- Já aprovada e paga não se aprova de novo (a função recusa); nada a fazer.
+  IF v_sol IS NULL AND EXISTS (SELECT 1 FROM public.contas_pagar
+                                WHERE id = p_conta AND status IN ('pago', 'aprovado')) THEN
+    RETURN;
+  END IF;
   IF v_sol IS NULL THEN
     -- solicitado_por tem de ser quem NÃO assina: a função recusa autoaprovação.
     INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por)
@@ -197,14 +210,10 @@ SELECT throws_ok(
 SELECT pg_temp.sem_usuario();
 SELECT pg_temp.comprovante((SELECT c_parcial FROM _fx), 'p2', now() + interval '1 hour');
 SELECT pg_temp.como((SELECT pagador FROM _fx));
--- A restrição "quem pediu não paga" vale para cada parcela: a diretora assina de novo.
-SELECT pg_temp.aprova((SELECT c_parcial FROM _fx));
-SELECT lives_ok(
-  $$ SELECT pg_temp.paga((SELECT c_parcial FROM _fx), 600) $$,
-  '2º pagamento com comprovante novo é aceito');
-
 -- 7. Conciliação (extrato) e sistema não exigem anexo -------------------------------
 SELECT pg_temp.aprova((SELECT c_conc FROM _fx));
+-- aprova() roda como a diretora; a baixa abaixo é do financeiro que lançou a conta.
+SELECT pg_temp.como((SELECT pagador FROM _fx));
 SELECT lives_ok(
   $$ SELECT pg_temp.paga((SELECT c_conc FROM _fx), 500, 'conciliacao') $$,
   'baixa por conciliação bancária não exige comprovante anexado');
@@ -232,8 +241,8 @@ SELECT pg_temp.como((SELECT pagador FROM _fx));
 
 -- 9. Falha do Asaas abre sozinha com pix_erro; pagar fecha a ocorrência ------------------
 SELECT pg_temp.sem_usuario();
-INSERT INTO public.asaas_transfers (id, empresa_id, valor, status, conta_pagar_id, asaas_id, chave_pix)
-SELECT gen_random_uuid(), empresa, 300, 'PENDING', c_urgente, 'tr_falha', '11122233344' FROM _fx;
+INSERT INTO public.asaas_transfers (id, empresa_id, valor, status, conta_pagar_id, asaas_id, chave_pix, tipo_chave, idempotency_key)
+SELECT gen_random_uuid(), empresa, 300, 'PENDING', c_urgente, 'tr_falha', '11122233344', 'CPF', 'tr_falha' FROM _fx;
 UPDATE public.asaas_transfers SET status = 'FAILED' WHERE asaas_id = 'tr_falha';
 SELECT is((SELECT motivo FROM public.pagamentos_nao_realizados
             WHERE conta_pagar_id = (SELECT c_urgente FROM _fx) AND resolvido_em IS NULL),

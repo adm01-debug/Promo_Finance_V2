@@ -155,11 +155,18 @@ echo "aplicados=$((N - F))  falharam=$F  total=$N"
 # nenhum: o replay fecha repetindo os GRANT de plataforma. Sem eles, qualquer teste
 # que chame funcao pela API (SET LOCAL ROLE authenticated/service_role) morre em
 # "permission denied for table" — um erro de fixture, nao de migration.
+# TABELAS e SEQUENCIAS vao para anon tambem: os testes de RLS esperam o anon
+# alcancando a tabela e sendo barrado pela policy (se o privilegio falta, o
+# erro e "permission denied", nao o resultado que o teste afirma).
+# FUNCOES e' o oposto: migration de security hardening revoga EXECUTE de
+# authenticated/anon e deixa service_role (ex.: eventos_publicar, que so o
+# servidor chama). Dar EXECUTE a esmo aqui apagaria justamente o privilegio que
+# o teste confere — o replay passaria a acusar furo que a migration nao tem.
 psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c "
   GRANT USAGE ON SCHEMA public TO authenticated, anon, service_role;
-  GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated, service_role;
-  GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated, service_role;
-  GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated, service_role;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated, anon, service_role;
+  GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated, anon, service_role;
+  GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO service_role;
 " 1>/dev/null
 
 # 20260317000928 cria valor_pago/vencimento (contas_receber), nome (fornecedores)
