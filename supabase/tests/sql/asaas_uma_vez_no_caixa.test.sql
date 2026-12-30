@@ -18,14 +18,13 @@ INSERT INTO public.contas_bancarias (id, empresa_id, banco, codigo_banco, nome, 
 SELECT asaas, empresa, 'Asaas', '461', '_t Asaas', '1', '1', 'corrente', 10000 FROM _fx UNION ALL SELECT itau, empresa, 'Itaú', '341', '_t Itaú', '1', '2', 'corrente', 500 FROM _fx;
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT forn, '_t Fornecedor', '20000001000199', empresa FROM _fx;
 CREATE FUNCTION pg_temp.api(p_quem text, p_sql text, OUT r text) LANGUAGE plpgsql AS $$
-DECLARE v_uid text := CASE p_quem WHEN 'servidor' THEN '11111111-1111-1111-1111-111111111111' ELSE (SELECT id::text from _p where nome = p_quem) end; v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
+DECLARE v_uid text := CASE p_quem WHEN 'servidor' THEN (SELECT otto::text FROM _fx) ELSE (SELECT id::text from _p where nome = p_quem) end; v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
 BEGIN
-  PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true),
-          set_config('request.jwt.claims', jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role)::text, true);
+  PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role)::text, true);
   EXECUTE format('SET LOCAL ROLE %I', v_role);
   EXECUTE p_sql INTO r;
   RESET ROLE;
-  PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claims', '', true);
 EXCEPTION WHEN OTHERS THEN r := SQLERRM;
 END $$;
 CREATE TEMP TABLE _c (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid(), n serial);
