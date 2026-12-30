@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9553377447312e5219a382ca67c536cf3f6732d4",
+  "commit": "b9da47cada767f3742bbfccf88719dc29a1cfae8",
   "branch": "main",
-  "data_commit": "2026-12-30T16:23:13-03:00",
+  "data_commit": "2026-12-30T16:59:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9da47c",
+    "data": "2026-12-30",
+    "assunto": "feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)"
+   },
    {
     "sha": "9553377",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "b163901",
     "data": "2026-12-29",
     "assunto": "chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)"
-   },
-   {
-    "sha": "845342f",
-    "data": "2026-12-29",
-    "assunto": "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)"
    }
   ],
-  "arquivos_mudados_7d": 1432,
+  "arquivos_mudados_7d": 1433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -222,11 +222,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 13
+    "arquivo": ".env.example",
+    "mudancas": 12
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 12
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 316
+    "commits": 314
    },
    {
     "autor": "Copilot",
-    "commits": 37
+    "commits": 35
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5646,
+  "arquivos_total": 5648,
   "arquivos_codigo": 3637,
-  "linhas_codigo": 609890,
+  "linhas_codigo": 609910,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,7 +338,7 @@
   "hooks": 366,
   "edge_functions": 126,
   "tabelas": 393,
-  "migrations": 1320,
+  "migrations": 1321,
   "cron_jobs": 42,
   "testes": 1137,
   "workflows": 25,
@@ -772,7 +772,7 @@
   },
   "supabase/provas": {
    "arquivos": 1,
-   "linhas": 249
+   "linhas": 269
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -894,7 +894,7 @@
   }
  ],
  "qualidade": {
-  "any": 404,
+  "any": 405,
   "console_log": 261,
   "ts_ignore": 2,
   "eslint_disable": 1,

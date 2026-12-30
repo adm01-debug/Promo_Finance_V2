@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9553377447312e5219a382ca67c536cf3f6732d4",
+  "sha": "b9da47cada767f3742bbfccf88719dc29a1cfae8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 19:26 UTC",
-  "files_total": 5679,
-  "code_files": 5112,
-  "code_lines": 744934
+  "generated_at": "2026-12-30 20:00 UTC",
+  "files_total": 5681,
+  "code_files": 5114,
+  "code_lines": 744991
  },
  "version": "1.3.2",
- "facts_hash": "2d76c022c45ae29c",
+ "facts_hash": "e9cce201b8990bce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1935,
    ".tsx": 1549,
-   ".sql": 1474,
+   ".sql": 1476,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -69143,6 +69143,7 @@
    "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
    "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
    "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
+   "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69219,6 +69220,7 @@
    "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
    "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
    "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
+   "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -100334,7 +100336,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 57295,
+   "lines": 57304,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -102232,8 +102234,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1320,
-   "lines": 133187,
+   "files": 1321,
+   "lines": 133209,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102357,7 +102359,7 @@
   {
    "module": "supabase/provas",
    "files": 1,
-   "lines": 250,
+   "lines": 270,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102459,8 +102461,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 18,
-   "lines": 1395,
+   "files": 19,
+   "lines": 1401,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102484,7 +102486,8 @@
     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
     "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
     "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
-    "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql"
+    "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
+    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql"
    ]
   }
  ],
@@ -264255,7 +264258,7 @@
   },
   "scripts/db/replay-bootstrap.sql": {
    "path": "scripts/db/replay-bootstrap.sql",
-   "lines": 142,
+   "lines": 151,
    "uses_service_role": true
   },
   "scripts/db/test-vw-fluxo-caixa.sql": {
@@ -361152,6 +361155,10 @@
     "asaas"
    ]
   },
+  "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql": {
+   "path": "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
+   "lines": 22
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -361200,7 +361207,7 @@
   },
   "supabase/provas/e270-2/prova_r13_rota.ts": {
    "path": "supabase/provas/e270-2/prova_r13_rota.ts",
-   "lines": 250,
+   "lines": 270,
    "env": [
     "DB_URL"
    ],
@@ -361830,13 +361837,29 @@
    "side_effects": [
     "asaas"
    ]
+  },
+  "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql": {
+   "path": "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
+   "lines": 6
   }
  },
  "git": {
-  "sha": "9553377447312e5219a382ca67c536cf3f6732d4",
+  "sha": "b9da47cada767f3742bbfccf88719dc29a1cfae8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "b9da47c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)",
+    "files": [
+     "scripts/db/replay-bootstrap.sql",
+     "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
+     "supabase/provas/e270-2/prova_r13_rota.ts",
+     "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql"
+    ]
+   },
    {
     "sha": "9553377",
     "date": "2026-12-30",
@@ -362333,16 +362356,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "744e39b",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the radix-ui group with 25 updates (#1462)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -362352,11 +362365,19 @@
    ],
    [
     "bun.lock",
-    4
+    3
    ],
    [
     "package.json",
-    4
+    3
+   ],
+   [
+    "scripts/db/replay-bootstrap.sql",
+    2
+   ],
+   [
+    "supabase/provas/e270-2/prova_r13_rota.ts",
+    2
    ],
    [
     "supabase/functions/asaas-webhook/index.test.ts",
@@ -362391,7 +362412,11 @@
     2
    ],
    [
-    "scripts/db/replay-bootstrap.sql",
+    "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
     1
    ],
    [
@@ -362412,18 +362437,6 @@
    ],
    [
     "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
     1
    ]
   ]

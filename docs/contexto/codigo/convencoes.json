@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)",
    "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)",
    "fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)",
    "fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)",
-   "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)",
-   "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)"
+   "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

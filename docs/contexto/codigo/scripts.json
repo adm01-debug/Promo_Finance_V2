@@ -510,7 +510,7 @@
   {
    "arquivo": "scripts/db/replay-bootstrap.sql",
    "descricao": null,
-   "linhas": 141,
+   "linhas": 150,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
