@@ -30,7 +30,12 @@ INSERT INTO auth.users (id, email) VALUES
   ((SELECT user_pediu FROM _fx), 'e266.pediu@teste.invalid'),
   ((SELECT user_paga FROM _fx), 'e266.paga@teste.invalid');
 
-INSERT INTO public.empresas (id, razao_social, user_id) SELECT empresa, '_t Empresa E266', user_pediu FROM _fx;
+INSERT INTO public.empresas (id, cnpj, razao_social, user_id) SELECT empresa, cnpj, '_t Empresa E266', user_pediu FROM _fx;
+
+-- O gatilho de duplicidade le a configuracao da empresa; sem ela o insert da
+-- conta a pagar aborta antes de a reserva de PIX ser exercitada.
+INSERT INTO public.configuracoes_duplicidade (empresa_id, campos_validacao, ativo, tolerancia_dias)
+SELECT empresa, ARRAY['fornecedor_id', 'valor', 'data_vencimento']::text[], true, 0 FROM _fx;
 
 -- Fornecedor sem ligacao com o Singu: singu_empresa_id fica NULL de proposito.
 INSERT INTO public.fornecedores (id, empresa_id, razao_social, cnpj, singu_empresa_id)
