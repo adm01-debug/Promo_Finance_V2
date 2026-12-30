@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 19:15 UTC
+
+- **functions** alterado (1): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`
+
 ## 2026-12-30 02:21 UTC
 
 - **colunas** adicionado (9): `public.nota_fiscal_pedidos.champions_pedido_id`, `public.nota_fiscal_pedidos.criado_em`, `public.nota_fiscal_pedidos.despacho_limite`, `public.nota_fiscal_pedidos.evento_id`, `public.nota_fiscal_pedidos.id`, `public.nota_fiscal_pedidos.nota_fiscal_id`, `public.nota_fiscal_pedidos.pedido_numero`, `public.nota_fiscal_pedidos.remessa_id`, `public.notas_fiscais.nf_autorizada_evento_id`

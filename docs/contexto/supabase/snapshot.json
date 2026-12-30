@@ -96011,9 +96011,13 @@
             {
               "file": "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "private.finance_fato_publicar",
