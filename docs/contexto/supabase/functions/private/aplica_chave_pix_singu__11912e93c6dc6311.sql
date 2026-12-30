@@ -40,8 +40,8 @@ BEGIN
     -- Chave sem titular: dado incompleto do Singu. Nao entra no vinculo e nao
     -- derruba o lote. Registra e segue.
     IF k.singu_chave_pix_id IS NOT NULL
-       AND NOT private.titular_documento_valido(k.titular_documento) THEN
-      RAISE WARNING 'Chave PIX % do Singu sem titular valido (fornecedor %): ficou de fora do vinculo',
+       AND NOT private.chave_pix_singu_vinculavel(k.titular_documento, k.video_validacao_ref, k.validada_por, k.validada_em) THEN
+      RAISE WARNING 'Chave PIX % do Singu incompleta (titular/video/validacao) para o fornecedor %: ficou de fora do vinculo',
         k.singu_chave_pix_id, f.id;
       CONTINUE;
     END IF;

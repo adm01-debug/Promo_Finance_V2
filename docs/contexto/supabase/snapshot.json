@@ -86118,7 +86118,7 @@
           "search_path=public, private, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9f063464102f12c3",
+        "definition_sha": "0f3bb75193704a89",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86898,6 +86898,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_titular_documento text, p_video_validacao_ref text, p_validada_por uuid, p_validada_em timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "private.aplica_chave_pix_singu"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E266: espelha o CHECK fornecedor_chaves_pix_validacao_completa. Usado para pular chave do Singu incompleta sem derrubar a sincronizacao.",
+        "config": null,
+        "definition": null,
+        "definition_sha": "c440e4ab1b54353a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "chave_pix_singu_vinculavel",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "f fornecedores",
@@ -90487,7 +90517,7 @@
           "code_total_files": 1,
           "cron": [],
           "db": [
-            "private.aplica_chave_pix_singu"
+            "private.chave_pix_singu_vinculavel"
           ],
           "triggers": [],
           "views": []
@@ -138067,6 +138097,12 @@
         "statements": 5,
         "statements_sha": "f1e0bc4d2ebd15f1",
         "version": "20261229230000"
+      },
+      {
+        "name": "e266_chave_sem_video_nao_derruba_sincronizacao",
+        "statements": 5,
+        "statements_sha": "37d0c89c813cee06",
+        "version": "20261230030000"
       }
     ],
     "policies": [

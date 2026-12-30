@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 01:32 UTC
+
+- **functions** adicionado (1): `private.chave_pix_singu_vinculavel(p_titular_documento text, p_video_validacao_ref text, p_validada_por uuid, p_validada_em timestamp with time zone)`
+- **functions** alterado (2): `private.aplica_chave_pix_singu(p_singu_empresa_id uuid)`, `private.titular_documento_valido(p text)`
+- **migrations** adicionado (1): `20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao`
+
 ## 2026-12-29 23:20 UTC
 
 - **colunas** adicionado (39): `public.anomalias_detectadas.tarefa_id`, `public.elisao_tarefas_acionaveis.tarefa_id`, `public.indicadores_chaves_leitura.ativo`, `public.indicadores_chaves_leitura.chave_hash`, `public.indicadores_chaves_leitura.chave_prefixo`, `public.indicadores_chaves_leitura.consumidor`, `public.indicadores_chaves_leitura.criada_em`, `public.indicadores_chaves_leitura.criada_por`, `public.indicadores_chaves_leitura.id`, `public.indicadores_chaves_leitura.revogada_em`, `public.indicadores_chaves_leitura.ultimo_uso_em`, `public.indicadores_fonte_config.atualizado_em`, `public.indicadores_fonte_config.data_de_estreia`, `public.indicadores_fonte_config.fonte`, `public.indicadores_fonte_config.observacao`, `public.registro_operacional.atualizado_em`, `public.registro_operacional.chave_unica`, `public.registro_operacional.concluido_em`, `public.registro_operacional.criado_em`, `public.registro_operacional.criado_por`, `public.registro_operacional.dados`, `public.registro_operacional.empresa_id`, `public.registro_operacional.id`, `public.registro_operacional.origem_id`, `public.registro_operacional.origem_tabela`, `public.registro_operacional.prioridade`, `public.registro_operacional.responsavel_id`, `public.registro_operacional.resumo`, `public.registro_operacional.status`, `public.registro_operacional.tipo`, `public.registro_operacional.titulo`, `public.registro_operacional.valor`, `public.registro_operacional_eventos.autor_id`, `public.registro_operacional_eventos.criado_em`, `public.registro_operacional_eventos.dados`, `public.registro_operacional_eventos.id`, `public.registro_operacional_eventos.mensagem`, `public.registro_operacional_eventos.registro_id`, `public.registro_operacional_eventos.tipo`
