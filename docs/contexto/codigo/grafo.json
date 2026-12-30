@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2551,
- "arestas": 11000,
+ "nos": 2552,
+ "arestas": 11001,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -285,7 +285,8 @@
   "supabase/functions/sso-test-login/mocks.ts",
   "supabase/functions/sync-profile-to-bitrix/schema.ts",
   "supabase/functions/whatsapp-ia-proativo/schema.ts",
-  "supabase/functions/whatsapp-webhook/schema.ts"
+  "supabase/functions/whatsapp-webhook/schema.ts",
+  "supabase/provas/e270-2/prova_r13_rota.ts"
  ],
  "modulos_mais_acoplados": [
   {

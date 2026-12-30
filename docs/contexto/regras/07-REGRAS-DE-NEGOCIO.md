@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b587d5ee95` · branch `main` · 2026-12-30 02:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84dd9a502c` · branch `main` · 2026-12-30 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1675,7 +1675,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
 | `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| … +333 linhas — lista completa em `context.json` | | | |
+| … +334 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5519,7 +5519,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `PESO_CST` | `1` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `TJLP_ANUAL` | `0.0712` | `src/lib/tributario/elisao/types.ts` |
 | `SUBLIMITE_SIMPLES` | `3` | `src/lib/tributario/elisao/types.ts` |
-| … +265 linhas — lista completa em `context.json` | | |
+| … +267 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -7305,4 +7305,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
 | antes pelo mesmo usuário não deve ser recarregada. | `src/hooks/useImportacaoXMLNFe.ts` |
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
-| … +958 linhas — lista completa em `context.json` | |
+| … +959 linhas — lista completa em `context.json` | |

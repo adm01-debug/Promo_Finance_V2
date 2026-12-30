@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b587d5ee95614f8a56a00d374d4cd2706399cafd",
+  "commit": "84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa",
   "branch": "main",
-  "data_commit": "2026-12-29T23:27:45-03:00",
+  "data_commit": "2026-12-30T11:07:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "84dd9a5",
+    "data": "2026-12-30",
+    "assunto": "fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)"
+   },
    {
     "sha": "b587d5e",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "adc9197",
     "data": "2026-12-28",
     "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)"
-   },
-   {
-    "sha": "1784ca5",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)"
    }
   ],
-  "arquivos_mudados_7d": 1414,
+  "arquivos_mudados_7d": 1411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 473
+    "mudancas": 474
    },
    {
     "pasta": "src/components/contas-receber",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 217
+    "mudancas": 215
    },
    {
     "pasta": "src/components/conciliacao",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 322
+    "commits": 320
    },
    {
     "autor": "Copilot",
-    "commits": 43
+    "commits": 41
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5628,
-  "arquivos_codigo": 3636,
-  "linhas_codigo": 609601,
+  "arquivos_total": 5629,
+  "arquivos_codigo": 3637,
+  "linhas_codigo": 609860,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -720,7 +720,7 @@
   },
   "src/components": {
    "arquivos": 1314,
-   "linhas": 213028
+   "linhas": 213038
   },
   "src/config": {
    "arquivos": 3,
@@ -769,6 +769,10 @@
   "supabase/functions": {
    "arquivos": 538,
    "linhas": 88275
+  },
+  "supabase/provas": {
+   "arquivos": 1,
+   "linhas": 249
   },
   "supabase/tests": {
    "arquivos": 2,
@@ -890,8 +894,8 @@
   }
  ],
  "qualidade": {
-  "any": 399,
-  "console_log": 258,
+  "any": 404,
+  "console_log": 261,
   "ts_ignore": 2,
   "eslint_disable": 1,
   "todos": 11,

@@ -2758,7 +2758,7 @@
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 146,
    "testa": [
     "src/components/reforma-tributaria/HeroKPIs.tsx"
    ],

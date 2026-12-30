@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b587d5ee95614f8a56a00d374d4cd2706399cafd` (2026-12-29T23:27:45-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa` (2026-12-30T11:07:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3484), SQL (1457), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3485), SQL (1457), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5628 |
-| arquivos_codigo | 3636 |
-| linhas_codigo | 609601 |
+| arquivos_total | 5629 |
+| arquivos_codigo | 3637 |
+| linhas_codigo | 609860 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -509,10 +509,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/integrations/supabase/types.ts (22)
 - env.manifest.json (21)
-- package.json (17)
+- package.json (18)
 - scripts/integrity/baseline/schema-counts.json (17)
-- bun.lock (15)
-- .github/workflows/ci.yml (14)
+- bun.lock (16)
+- .github/workflows/ci.yml (15)
 - docs/ci/README.md (13)
 - .env.example (12)
 - scripts/integrity/baseline/expected-policies.json (12)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `84dd9a5` fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)
 - 2026-12-29 `b587d5e` fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)
 - 2026-12-29 `3b6736c` fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)
 - 2026-12-29 `5b06b62` fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `1861ff9` fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)
 - 2026-12-29 `2e046a2` feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)
 - 2026-12-29 `0615a52` feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)
-- 2026-12-29 `5f40715` feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

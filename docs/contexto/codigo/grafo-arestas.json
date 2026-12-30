@@ -15219,6 +15219,9 @@
   ],
   "supabase/functions/whatsapp-webhook/schema.ts": [
    "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/provas/e270-2/prova_r13_rota.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ]
  }
 }

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b587d5ee95614f8a56a00d374d4cd2706399cafd",
+  "sha": "84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 02:33 UTC",
-  "files_total": 5661,
-  "code_files": 5094,
-  "code_lines": 742278
+  "generated_at": "2026-12-30 14:20 UTC",
+  "files_total": 5662,
+  "code_files": 5095,
+  "code_lines": 742538
  },
  "version": "1.3.2",
- "facts_hash": "51af324809e41e44",
+ "facts_hash": "f39a9ef039a3b79c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,7 +384,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1934,
+   ".ts": 1935,
    ".tsx": 1549,
    ".sql": 1457,
    ".mjs": 91,
@@ -100341,7 +100341,7 @@
   {
    "module": "src/components",
    "files": 1314,
-   "lines": 214342,
+   "lines": 214352,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -102047,6 +102047,25 @@
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   ]
+  },
+  {
+   "module": "supabase/provas",
+   "files": 1,
+   "lines": 250,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [
+    "node:child_process",
+    "node:crypto",
+    "node:http"
+   ],
+   "imports_modules": [
+    "supabase/functions"
+   ],
+   "file_list": [
+    "supabase/provas/e270-2/prova_r13_rota.ts"
    ]
   },
   {
@@ -106975,6 +106994,9 @@
    ],
    "CRON_DISPATCH_SECRET": [
     "supabase/functions/sefaz-dfe-dispatcher/index.ts"
+   ],
+   "DB_URL": [
+    "supabase/provas/e270-2/prova_r13_rota.ts"
    ],
    "DEEPSEEK_API_KEY": [
     "supabase/functions/analise-fluxo-ia/index.ts",
@@ -123596,6 +123618,10 @@
    {
     "file": "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
     "text": "as 6 colunas de negócio (`clientes.bitrix_contact_id`,"
+   },
+   {
+    "file": "supabase/provas/e270-2/prova_r13_rota.ts",
+    "text": "Cliente minimo no formato do supabase-js: so o que o kit usa (rpc)."
    },
    {
     "file": "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
@@ -142874,6 +142900,16 @@
     "file": "supabase/functions/whatsapp-ia-proativo/index_test.ts",
     "name": "CONTA_ALHEIA",
     "value": "'66666666-6666-4666-8666-666666666666'"
+   },
+   {
+    "file": "supabase/provas/e270-2/prova_r13_rota.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-supply-de-teste'"
+   },
+   {
+    "file": "supabase/provas/e270-2/prova_r13_rota.ts",
+    "name": "SEGREDO_ENTRADA",
+    "value": "'segredo-entrada-de-teste'"
    }
   ],
   "transition_maps": [],
@@ -160192,6 +160228,12 @@
     "file": "supabase/migrations/20261229110100_duplicidade_diz_qual_conta.sql",
     "field": "status",
     "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/provas/e270-2/prova_r13_rota.ts",
+    "field": "tipo",
+    "value": "emitir_boleto_sinal",
     "kind": "compara"
    }
   ],
@@ -230790,6 +230832,9 @@
      ],
      "conformidade_baixa": [
       "escreve:supabase/functions/verificar-conformidade-fiscal/index.ts"
+     ],
+     "emitir_boleto_sinal": [
+      "compara:supabase/provas/e270-2/prova_r13_rota.ts"
      ]
     },
     "estado": {
@@ -285413,7 +285458,7 @@
   },
   "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
-   "lines": 137,
+   "lines": 147,
    "is_test": true,
    "temporal": [
     "await waitFor(() => expect(screen.getByText('100%')).toBeInTheDocument(), { timeout: 5000 });",
@@ -360496,6 +360541,33 @@
    "lines": 170,
    "uses_service_role": true
   },
+  "supabase/provas/e270-2/prova_r13_rota.ts": {
+   "path": "supabase/provas/e270-2/prova_r13_rota.ts",
+   "lines": 250,
+   "env": [
+    "DB_URL"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-supply-de-teste'"
+    },
+    {
+     "name": "SEGREDO_ENTRADA",
+     "value": "'segredo-entrada-de-teste'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "emitir_boleto_sinal",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Cliente minimo no formato do supabase-js: so o que o kit usa (rpc)."
+   ]
+  },
   "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql": {
    "path": "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
    "lines": 277
@@ -361037,10 +361109,23 @@
   }
  },
  "git": {
-  "sha": "b587d5ee95614f8a56a00d374d4cd2706399cafd",
+  "sha": "84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "84dd9a5",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "bun.lock",
+     "package.json",
+     "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
+     "supabase/provas/e270-2/prova_r13_rota.ts"
+    ]
+   },
    {
     "sha": "b587d5e",
     "date": "2026-12-29",
@@ -361511,16 +361596,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "9d70af3",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @hookform/resolvers from 5.2.2 to 7.0.29 (#1464)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -361557,6 +361632,18 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
+    1
+   ],
+   [
+    "supabase/provas/e270-2/prova_r13_rota.ts",
+    1
+   ],
+   [
     "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql",
     1
    ],
@@ -361590,18 +361677,6 @@
    ],
    [
     "ENSAIO-E266-VIDEO.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     1
    ]
   ]
