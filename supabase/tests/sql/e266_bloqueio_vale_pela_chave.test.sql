@@ -30,7 +30,7 @@ INSERT INTO auth.users (id, email) VALUES
   ((SELECT user_pediu FROM _fx), 'e266.pediu@teste.invalid'),
   ((SELECT user_paga FROM _fx), 'e266.paga@teste.invalid');
 
-INSERT INTO public.empresas (id, razao_social, user_id) SELECT empresa, '_t Empresa E266', user_pediu FROM _fx;
+INSERT INTO public.empresas (id, cnpj, razao_social, user_id) SELECT empresa, cnpj, '_t Empresa E266', user_pediu FROM _fx;
 
 -- Fornecedor sem ligacao com o Singu: singu_empresa_id fica NULL de proposito.
 INSERT INTO public.fornecedores (id, empresa_id, razao_social, cnpj, singu_empresa_id)
