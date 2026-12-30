@@ -248,32 +248,6 @@ jobs:
         # devDependency; `glob` não está em `dependencies`. A glob@14.0.6
         # também instalada já não é afetada. Revisitar quando sucrase e
         # @sentry/bundler-plugins subirem para glob >=14.0.6.
-        # GHSA-rfgr-cjwv-66j6 (semver >=7.0.0 <7.8.6, ReDoS no parse de
-        # range): so entra por ferramentas de build/lint (eslint-plugin-
-        # import/-react, typescript-eslint, @vitest/coverage-v8 > make-dir).
-        # Os ranges auditados sao os nossos, nunca input de usuario. Sem
-        # consumidor direto de `semver`, forcar o bump exigiria overrides
-        # sobre 4 transitivas. Revisitar quando essas ferramentas pedirem
-        # semver >=7.8.6.
-        # GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, DoS por pareamento
-        # incorreto de low-surrogate): entra só por `jsdom` (devDependency,
-        # ambiente de teste). O jsdom 23.2.0 exige parse5 ^7 — o parse5 8 é
-        # ESM puro (quebra `require` do jsdom 23) — e o fix só entra com
-        # jsdom >=28 (31.3.0 usa parse5 ^8.1.1). Bump 23 → 31.3.0 foi medido:
-        # zera o audit (parse5 8.1.1), mas quebra 10 testes em 4 arquivos
-        # (ex.: scrollIntoView do Radix em jsdom 31). Migração própria,
-        # fora deste diff. Além disso a entrada é HTML controlado (fixtures
-        # de teste), nunca de terceiro; prod é build estático na Vercel,
-        # sem jsdom. Revisitar no bump do jsdom para a linha >=28.
-        # GHSA-3924-r96c-gp9w (minimatch >=11.0.6 <=11.0.9): chave de
-        # prototype contorna a ponderação do cache compartilhado do matcher.
-        # Mesmos caminhos devDependency do GHSA-c859-jr93-m5j4 acima (eslint,
-        # eslint-plugin-import/-jsx-a11y/-react, typescript-eslint,
-        # @sentry/vite-plugin, tailwindcss > sucrase). O fix saiu na 11.0.10,
-        # fora da faixa que os consumidores pedem: forçar exigiria `overrides`
-        # sobre dependência transitiva, com os outros majors instalados
-        # (3.1.x, 9.0.9, 10.2.5) no mesmo override. Revisitar quando essas
-        # ferramentas pedirem minimatch >=11.0.10.
         run: >
           bun audit
           --ignore=GHSA-vfj7-8cjw-p6xm
@@ -290,12 +264,6 @@ jobs:
           --ignore=GHSA-xp26-3454-mjgp
           --ignore=GHSA-g3hv-75wg-m249
           --ignore=GHSA-c859-jr93-m5j4
-          --ignore=GHSA-3g3m-2fjr-6pw4
-          --ignore=GHSA-fc5q-39xc-vjpf
-          --ignore=GHSA-c6wh-w8c3-cv3g
-          --ignore=GHSA-3924-r96c-gp9w
-          --ignore=GHSA-rfgr-cjwv-66j6
-          --ignore=GHSA-wp8c-jm64-5g84
 
       - name: External secret isolation guard
         # Impede que EXTERNAL_SUPABASE_SERVICE_ROLE_KEY seja lido fora da
