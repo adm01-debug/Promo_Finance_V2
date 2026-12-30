@@ -8,6 +8,8 @@ export interface ContaPagar {
   /** Pagamento a fornecedor passa sempre pela alçada. */
   fornecedor_id?: string | null;
   fornecedor_nome: string;
+  /** CNPJ ou CPF digitado enquanto não há cadastro. */
+  fornecedor_documento?: string | null;
   descricao: string;
   valor: number;
   valor_pago: number | null;

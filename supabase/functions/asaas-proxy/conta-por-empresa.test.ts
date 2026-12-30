@@ -18,6 +18,7 @@ async function chamar(
   desligadas: string[] = []
 ) {
   const asaas: { caminho: string; chave: string | null }[] = [];
+  const enviados: Record<string, unknown>[] = [];
   const json = (corpo: unknown, status = 200) =>
     new Response(JSON.stringify(corpo), {
       status,
@@ -38,6 +39,7 @@ async function chamar(
     if (url.startsWith('https://api.asaas.com/')) {
       const chave = new Headers(init?.headers).get('access_token');
       asaas.push({ caminho: new URL(url).pathname, chave });
+      if (init?.body) enviados.push(JSON.parse(String(init.body)));
       return Promise.resolve(json({ id: 'x_1', balance: 10, data: [], customer: 'cus_A' }));
     }
     const filtro = new URL(url).searchParams;
@@ -66,7 +68,7 @@ async function chamar(
         body: JSON.stringify({ action, data }),
       })
     );
-    return { status: res.status, corpo: await res.json(), asaas };
+    return { status: res.status, corpo: await res.json(), asaas, enviados };
   } finally {
     Deno.env.get = envOriginal;
     globalThis.fetch = fetchOriginal;
@@ -183,3 +185,31 @@ Deno.test({
     assertEquals([ligada.status, ligada.asaas.length > 0], [200, true]);
   },
 });
+
+// O Asaas liga sozinho e-mail, SMS e ligação de robô para todo cliente novo.
+const SEM_AVISO: [string, Record<string, unknown>, Record<string, unknown>][] = [
+  ['criar_cliente', { nome: 'X', cpf_cnpj: '1' }, { notificationDisabled: true }],
+  [
+    'editar_cliente',
+    { asaas_id: 'cus_A', email: 'x@teste.invalid' },
+    { notificationDisabled: true },
+  ],
+  [
+    'criar_link_pagamento',
+    { nome: 'X', valor: 10, notificacoes: true },
+    { notificationEnabled: false },
+  ],
+];
+
+for (const [action, data, esperado] of SEM_AVISO) {
+  Deno.test({
+    name: `avisos do Asaas: ${action} deixa o cliente sem aviso automático`,
+    ...opcoes,
+    async fn() {
+      const r = await chamar(action, { ...data, empresa_id: A });
+      assertEquals(r.enviados.length, 1);
+      const [campo, valor] = Object.entries(esperado)[0];
+      assertEquals(r.enviados[0][campo], valor);
+    },
+  });
+}

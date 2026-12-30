@@ -493,7 +493,16 @@ export const useAprovarSolicitacao = () => {
         'aprovar a solicitação de pagamento'
       );
     },
-    onSuccess: (_data, solicitacaoId) => {
+    onSuccess: (data, solicitacaoId) => {
+      void queryClient.invalidateQueries({ queryKey: ['situacao-aprovacao-conta'] });
+      // Falta assinatura: nada foi liberado ainda.
+      if ((data as { status?: string } | null)?.status === 'pendente') {
+        void queryClient.invalidateQueries({ queryKey: ['solicitacoes-pendentes'] });
+        notify.ok('Assinatura registrada', {
+          description: 'O pagamento sai quando a outra pessoa também assinar.',
+        });
+        return;
+      }
       // Conta aprovada, lida do cache antes de invalidar: o toast ganha
       // "Ver conta" até a linha na lista de contas a pagar (N-077).
       const contaPagarId = queryClient

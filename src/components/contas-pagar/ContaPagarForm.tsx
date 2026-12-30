@@ -8,7 +8,6 @@ import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
 import { useFunilFormulario } from '@/hooks/useFunilFormulario';
 import {
-  useFornecedores,
   useCentrosCusto,
   useContasBancarias,
   useEmpresas,
@@ -30,12 +29,12 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ContaPagarFormFields } from './ContaPagarFormFields';
+import type { FornecedorEscolhido } from './EscolherFornecedorDialog';
 import type { ContaPagarFormProps, ContaPagarFormData } from './ContaPagarForm.types';
 import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
-import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -46,8 +45,14 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   // em ConflitoVersaoError recarregamos o updated_at para a proxima tentativa.
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
+  // N-157: o hook cuida do ciclo iniciar/concluir/abandonar do funil.
+  const [funilConcluido, setFunilConcluido] = useState(false);
+  useFunilFormulario('conta_pagar_nova', {
+    aberto: open,
+    editando: isEditing,
+    concluida: funilConcluido,
+  });
 
-  const { data: fornecedores = [] } = useFornecedores();
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: contasBancarias = [] } = useContasBancarias();
   const { data: empresas = [] } = useEmpresas();
@@ -85,7 +90,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const requestClose = (next: boolean) => {
     if (!next) {
       // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
-      if (!isEditing) abandonarTarefa('conta_pagar_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -103,6 +107,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       form.reset({
         fornecedor_id: conta.fornecedor_id || undefined,
         fornecedor_nome: conta.fornecedor_nome,
+        fornecedor_documento: conta.fornecedor_documento || undefined,
         descricao: conta.descricao,
         valor: conta.valor,
         data_vencimento: conta.data_vencimento,
@@ -174,6 +179,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
                   form.reset({
                     fornecedor_id: row.fornecedor_id || undefined,
                     fornecedor_nome: row.fornecedor_nome || '',
+                    fornecedor_documento: row.fornecedor_documento || undefined,
                     descricao: row.descricao || '',
                     valor: row.valor ?? 0,
                     data_vencimento: row.data_vencimento || '',
@@ -210,7 +216,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       createMutation.mutate(data, {
         onSuccess: () => {
           celebrateSuccess('Conta criada com sucesso!');
-          concluirTarefa('conta_pagar_nova');
+          setFunilConcluido(true);
           rascunho.limpar();
           form.reset();
           onOpenChange(false);
@@ -219,12 +225,11 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
     }
   };
 
-  const handleFornecedorSelect = (fornecedorId: string) => {
-    const fornecedor = fornecedores.find((f) => f.id === fornecedorId);
-    if (fornecedor) {
-      form.setValue('fornecedor_id', fornecedorId, { shouldDirty: true });
-      form.setValue('fornecedor_nome', fornecedor.razao_social, { shouldDirty: true });
-    }
+  const handleFornecedorEscolhido = (fornecedor: FornecedorEscolhido) => {
+    form.setValue('fornecedor_id', fornecedor.id, { shouldDirty: true });
+    form.setValue('fornecedor_nome', fornecedor.nome, { shouldDirty: true });
+    form.setValue('fornecedor_documento', undefined, { shouldDirty: true });
+    setShowFornecedorSelect(true);
   };
 
   const handleBoletoDetected = (dados: DadosBoleto) => {
@@ -269,8 +274,9 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
         if (dados.descricao) form.setValue('descricao', dados.descricao, { shouldDirty: true });
         if (dados.razao_social_emissor) {
           form.setValue('fornecedor_nome', dados.razao_social_emissor, { shouldDirty: true });
-          // Tenta encontrar fornecedor pelo nome ou CNPJ se disponível futuramente
         }
+        if (dados.cnpj_emissor)
+          form.setValue('fornecedor_documento', dados.cnpj_emissor, { shouldDirty: true });
 
         toast({
           title: 'IA: Extração concluída',
@@ -392,8 +398,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
             onSubmit={onSubmit}
             setShowFornecedorSelect={setShowFornecedorSelect}
             showFornecedorSelect={showFornecedorSelect}
-            handleFornecedorSelect={handleFornecedorSelect}
-            fornecedores={fornecedores}
+            onFornecedorEscolhido={handleFornecedorEscolhido}
             formForFields={formForFields}
             empresas={empresas}
             centrosCustoOptions={centrosCustoOptions}

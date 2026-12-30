@@ -24,7 +24,9 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(21);
+SELECT plan(22);
+-- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
+CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -68,14 +70,17 @@ SELECT u, empresa, 'financeiro', true FROM _fx, LATERAL (VALUES (u1), (u2)) v(u)
 INSERT INTO public.user_roles (user_id, role, is_active)
 SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (u1), (u2)) v(u) ON CONFLICT DO NOTHING;
 
+-- Acima de R$ 5.000 quem aprova é a Diretora Financeira, com ou sem fornecedor cadastrado.
+INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT u2, 'diretora_financeira' FROM _fx;
+
 INSERT INTO public.configuracoes_aprovacao
   (empresa_id, modulo, valor_minimo, valor_minimo_aprovacao, aprovadores_obrigatorios, ativo)
 SELECT empresa, 'pagamento', 0, 5000, 1, true FROM _fx;
 
-INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, user_id)
-SELECT conta_alta, '_t conta alta', 10000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx
+INSERT INTO public.contas_pagar (id, fornecedor_nome, descricao, valor, data_vencimento, status, empresa_id, user_id)
+SELECT conta_alta, '_t alta', '_t conta alta', 10000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx
 UNION ALL
-SELECT conta_baixa, '_t conta baixa', 1000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx;
+SELECT conta_baixa, '_t baixa', '_t conta baixa', 1000, DATE '2001-01-10', 'pendente', empresa, u1 FROM _fx;
 
 -- ---------------------------------------------------------------------------
 -- 1) Estrutura
@@ -106,28 +111,29 @@ SELECT pg_temp.como((SELECT u1 FROM _fx));
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'pagar título acima da alçada sem solicitação é recusado'
 );
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET valor_pago = 100 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'aumentar valor_pago sem mudar status também é pagamento'
 );
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET valor = 4000, status = 'pago', valor_pago = 4000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'baixar o valor no mesmo UPDATE do pagamento não fura a alçada'
 );
 
-SELECT lives_ok(
+SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 1000 WHERE id = %L$$,
          (SELECT conta_baixa FROM _fx)),
-  'título abaixo da alçada é pago sem aprovação'
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
+  'título abaixo do limite, com fornecedor digitado, também pede aprovação'
 );
 
 SELECT throws_ok(
@@ -146,20 +152,21 @@ SELECT sol_pendente, u1, conta_alta, u1, 'pendente', now() - interval '1 hour' F
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'solicitação pendente não libera o pagamento'
 );
 
 -- status 'aprovado' gravado direto na solicitação por outra pessoa, sem assinatura da RPC
 SELECT pg_temp.como((SELECT u2 FROM _fx));
-UPDATE public.solicitacoes_aprovacao SET status = 'aprovado'
- WHERE id = (SELECT sol_pendente FROM _fx);
+SELECT throws_ok(
+  $$UPDATE public.solicitacoes_aprovacao SET status = 'aprovado' WHERE id = (SELECT sol_pendente FROM _fx)$$,
+  '42501', 'O pagamento é aprovado pela tela de aprovações', 'ninguém grava "aprovado" fora da função de aprovar');
 SELECT pg_temp.como((SELECT u1 FROM _fx));
 
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'solicitação marcada aprovada sem assinaturas (fora da RPC) não libera'
 );
 
@@ -214,7 +221,7 @@ SELECT pg_temp.como((SELECT u1 FROM _fx));
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'rejeição mais recente bloqueia mesmo com aprovação anterior'
 );
 
@@ -226,7 +233,7 @@ SELECT pg_temp.como_servico();
 SELECT throws_ok(
   format($$UPDATE public.contas_pagar SET status = 'pago', valor_pago = 10000 WHERE id = %L$$,
          (SELECT conta_alta FROM _fx)),
-  '42501', 'Pagamento acima da alçada exige aprovação',
+  '42501', 'Pagamento a fornecedor exige aprovação na alçada',
   'chamada de serviço também passa pela alçada'
 );
 

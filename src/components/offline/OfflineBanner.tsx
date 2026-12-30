@@ -58,9 +58,13 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
     return null;
   }
 
+  // Depois do early return, o banner offline so aparece quando a conexao caiu
+  // de verdade: a condicao fica nomeada para o leitor e para o CodeQL.
+  const isOfflineBannerVisible = !showReconnected || !isOnline;
+
   return (
     <AnimatePresence>
-      {!isOnline && (
+      {isOfflineBannerVisible && (
         <motion.div
           initial={{ opacity: 0, y: position === 'top' ? -50 : 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -110,8 +114,14 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                     size="sm"
                     className="bg-background/20 hover:bg-background/30 border-0"
                     onClick={handleSync}
-                    disabled={isSyncing || totalPendentes === 0}
-                    title={totalPendentes === 0 ? 'Nada pendente para sincronizar' : undefined}
+                    disabled={isSyncing || !isOnline || totalPendentes === 0}
+                    title={
+                      !isOnline
+                        ? 'Aguarde a conexão voltar para sincronizar'
+                        : totalPendentes === 0
+                          ? 'Nada pendente para sincronizar'
+                          : undefined
+                    }
                   >
                     <RefreshCw className={cn('h-4 w-4 mr-1.5', isSyncing && 'animate-spin')} />
                     {isSyncing ? 'Sincronizando...' : 'Sincronizar'}

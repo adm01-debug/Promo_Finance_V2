@@ -19,3 +19,16 @@ recriação de crons (E26/E27), grants (E12), partições de log (E34) e dados (
 
 Esses não são bloqueios de código: exigem conexão ao projeto de origem, que não existe mais
 como fonte de verdade. A convergência continuou por migrations incrementais no destino.
+
+## Bitrix24 → registro operacional nativo (2026-12-21)
+
+Medido em produção (`bwwbeyolnnzppeuhgkcd`): 0 linhas nas 7 tabelas `bitrix%*`, 0 valores nas
+colunas de negócio `bitrix_*`, `notify_bitrix24_task = false`, 0 `bitrix24_user_ids`. O hub
+nunca foi conectado — nada de negócio mora lá.
+
+O substituto nativo (`registro_operacional` + `registro_operacional_eventos` + edge
+`registro-operacional` + tela `/registro-operacional`) está na migration
+`20261221120000_bitrix24_substituicao_nativa.sql` e troca os 5 consumidores (tributário, SPED,
+anomalia, boleto, elisão). Detalhes, evidências de validação e o procedimento da Fase 4
+(aposentar colunas/tabelas `bitrix_*`) em `docs/migracao/BITRIX24-SUBSTITUICAO.md`.
+As colunas e tabelas `bitrix%*` permanecem intactas até a Fase 4.

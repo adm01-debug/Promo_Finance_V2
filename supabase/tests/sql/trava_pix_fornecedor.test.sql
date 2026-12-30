@@ -16,7 +16,11 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(33);
+SELECT plan(37);
+-- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
+INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
+-- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
+CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -207,6 +211,13 @@ UPDATE public.asaas_transfers SET status = 'FAILED' WHERE idempotency_key IN ('k
 SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 4000, 'k10') ->> 'liberado',
           'true', 'PIX anterior que falhou não bloqueia');
 
+-- Parte paga à mão e parte por PIX: o que está a caminho soma com o que já foi pago.
+UPDATE public.asaas_transfers SET status = 'FAILED' WHERE idempotency_key = 'k10';
+UPDATE public.contas_pagar SET valor_pago = 1500, status = 'parcial' WHERE id = (SELECT conta_baixa FROM _fx);
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 1500, 'm1', NULL, true) ->> 'liberado', 'true', 'R$ 1.500 à mão e R$ 1.500 por PIX, de R$ 4.000');
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 1500, 'm2', NULL, true) ->> 'codigo', 'valor_invalido', 'outro PIX de R$ 1.500 passaria do valor da conta');
+SELECT is(pg_temp.reservar((SELECT conta_baixa FROM _fx), 1000, 'm3', NULL, true) ->> 'liberado', 'true', 'o que falta, R$ 1.000, sai');
+
 -- 12. Acima de R$ 5.000: analista não aprova --------------------------------
 SELECT pg_temp.como((SELECT solicitante FROM _fx));
 INSERT INTO public.solicitacoes_aprovacao (id, user_id, conta_pagar_id, solicitado_por)
@@ -218,16 +229,16 @@ SELECT throws_ok(
   '42501', 'alcada_insuficiente', 'analista não aprova pagamento acima de 5.000');
 
 -- Aprovação forjada só pelo analista (fora da RPC) também não libera.
-UPDATE public.solicitacoes_aprovacao SET status = 'aprovado', aprovado_por = (SELECT analista FROM _fx)
- WHERE id = (SELECT sol_alta FROM _fx);
+SELECT throws_ok(
+  $$ UPDATE public.solicitacoes_aprovacao SET status = 'aprovado', aprovado_por = (SELECT analista FROM _fx)
+      WHERE id = (SELECT sol_alta FROM _fx) $$,
+  '42501', 'O pagamento é aprovado pela tela de aprovações', 'aprovação não se grava fora da função');
 INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
 SELECT sol_alta, analista FROM _fx;
 SELECT is(pg_temp.reservar((SELECT conta_alta FROM _fx), 8000, 'k11') ->> 'codigo',
           'sem_aprovacao_na_alcada', 'acima de 5.000 aprovado só pelo analista: recusa');
 
 -- 13. Acima de R$ 5.000 aprovado pelo coordenador: paga ---------------------
-UPDATE public.solicitacoes_aprovacao SET status = 'pendente', aprovado_por = NULL
- WHERE id = (SELECT sol_alta FROM _fx);
 DELETE FROM public.aprovacao_assinaturas WHERE solicitacao_id = (SELECT sol_alta FROM _fx);
 SELECT pg_temp.como((SELECT coordenador FROM _fx));
 SELECT is(public.aprovar_solicitacao_pagamento((SELECT sol_alta FROM _fx)) ->> 'status',
