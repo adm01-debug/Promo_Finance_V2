@@ -26,8 +26,8 @@ Medidos em 30/12/2026, antes de qualquer alteração.
 | F1 Entregas  | 1.498 fechadas + 2 abertas                  | 452 fechadas sem juntar (todas recuperadas)                                        |
 | F2 Git       | 3.965 ramos remotos + 26 ramos locais       | 100 ramos de trabalho vivo (57 `copilot/`, 43 `claude/`), 25 `arq/`, 28 `resgate/` |
 | F3 Apagado   | histórico inteiro (`--diff-filter=D`)       | 19 commits com deleção desde 1º/11, 5 de limpeza, todos com substituto             |
-| F4 Desligado | `src/`, `supabase/functions/`               | a preencher no fechamento                                                          |
-| F5 Banco     | produção (só leitura)                       | 366 tabelas, 529 funções, 1.313 migrations                                         |
+| F4 Desligado | todos os `.ts`/`.tsx` de `src/`             | **1 arquivo órfão real** (`useSimulacaoRegimes.spec.tsx`, é teste); **2 funcionalidades desligadas** = G010 e G011 |
+| F5 Banco     | produção (só leitura)                       | 517 funções em `public`/`private`, **0 fora do repositório**; 50 no repositório e ausentes (49 legado, 1 = G009); 102 "nomes" no repositório que não são função |
 | F6 Planejado | mural, fila, `PASSAGEM-COPILOT/dinheiro.md` | a preencher no fechamento                                                          |
 
 ## Método (por que é exaustivo)
@@ -636,6 +636,611 @@ Rótulo: **M** = arquivos vivos que o ramo altera; **N** = arquivos novos que el
 | `claude/chore-remove-orfaos-261213-2313`            | 0   | 0   | 2       | **F** — fechar com tag |
 | `claude/feat-seg23-isolamento-empresas-241224-0530` | 0   | 0   | 0       | **F** — fechar com tag |
 
+## F3 — trabalho apagado na história da `main` (89 arquivos)
+
+Apagados e **ausentes hoje**, rastreados pela linhagem da `main` (`--first-parent`). O `garimpo_confere.py` varre `--all` e por isso conta **614**: essa diferença de 525 é o scaffolding do Lovable (template `bebc3a2029` de 01/01/2025, commits "Changes"/"Cleaned up project core" de 2025-12 a 2026-03) que só existe em ramos paralelos e nunca foi `main`. Os 89 abaixo são o trabalho **real** apagado da `main`.
+
+Cada arquivo foi aberto: o nome do componente ainda aparece no código vivo? **A** = tem substituto em uso; **D** = não achou pelo nome, precisa de olho.
+
+| Commit       | Data       | Assunto                                                                | Arquivos | Veredito |
+| ------------ | ---------- | ---------------------------------------------------------------------- | -------- | -------- |
+| `2e046a205`  | 2026-12-29 | feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabel | 24       | **A**    |
+| `feec139a13` | 2026-11-29 | fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desat | 11       | **D**    |
+| `89feeb826`  | 2026-12-27 | chore: remove 9 arquivos mortos já substituídos por versões em uso (#1 | 10       | **A**    |
+| `64a869c8b1` | 2026-08-24 | fix: remove modulo legado de logistica (#39)                           | 10       | **A**    |
+| `869c0052a3` | 2026-08-25 | chore: remover supabase/.temp do tracking + gitignore                  | 8        | **A**    |
+| `2e046a2054` | 2026-12-29 | feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabel | 6        | **A**    |
+| `814c0ea21`  | 2026-12-08 | feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI ( | 3        | **A**    |
+| `4a4ccc4cb3` | 2026-11-29 | fix: remove autocadastro público da tela de login (#606)               | 2        | **A**    |
+| `ae407b8d61` | 2026-11-26 | fix: abas Régua e Templates das Configurações usam a configuração real | 2        | **D**    |
+| `fec11942ce` | 2026-08-25 | chore: remove efeito WebGL obsoleto Grainient                          | 2        | **A**    |
+| `814c0ea211` | 2026-12-08 | feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI ( | 1        | **A**    |
+| `2d5295124`  | 2026-12-23 | feat(fin): desliga a tela de pedido de compra no Finance (RB-017), abs | 1        | **D**    |
+| `74fdca054`  | 2026-12-09 | feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)   | 1        | **D**    |
+| `6a46049884` | 2026-11-23 | feat: credito importado passa a vir do XML e nao de estimativa (etapa  | 1        | **D**    |
+| `941134f63c` | 2026-09-24 | fix: remove Portal do Cliente (autenticação fake, dados mock em produç | 1        | **D**    |
+| `833fb7d29`  | 2026-12-26 | fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration  | 1        | **D**    |
+| `e1a65f2d4`  | 2026-12-24 | feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cro | 1        | **D**    |
+| `cd5444ca11` | 2026-08-31 | fix: reconciliar runtime e publicação canônica                         | 1        | **D**    |
+| `21ecbbc6d2` | 2026-11-21 | chore(db): reconciliar ledger da migration SLO 20261120130000 (#487)   | 1        | **D**    |
+| `29aa52136`  | 2026-12-25 | fix(db): destrava o prod-migrate sem apagar o histórico do agendador ( | 1        | **D**    |
+
+### Arquivos por commit
+
+- `2e046a205` (2026-12-29): `src/components/integracoes/BitrixConexaoStatus.tsx`, `src/components/integracoes/BitrixEstagiosPanel.tsx`, `src/components/integracoes/BitrixWebhookPanel.tsx`, `src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx`, `src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx`, `src/hooks/useBitrix24.ts`, `src/hooks/useBitrixConexao.ts`, `src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts`, `src/lib/bitrix/__tests__/conexao.test.ts`, `src/lib/bitrix/__tests__/estagios.test.ts`, `src/lib/bitrix/conexao.ts`, `src/lib/bitrix/estagios.ts` …
+- `feec139a13` (2026-11-29): `src/components/ui/aspect-ratio.tsx`, `src/components/ui/carousel.tsx`, `src/components/ui/currency-input.tsx`, `src/components/ui/date-range-picker.tsx`, `src/components/ui/input-otp.tsx`, `src/components/ui/menubar.tsx`, `src/components/ui/phone-input.tsx`, `src/components/ui/phone-input.utils.ts`, `src/components/ui/rich-text-editor.tsx`, `src/components/ui/split-button.tsx`, `src/components/ui/tag-input.tsx`
+- `89feeb826` (2026-12-27): `src/components/auth/PermissionGate.hoc.tsx`, `src/components/auth/__tests__/PermissionGate.hoc.test.tsx`, `src/components/contabilidade/sped-ecd-atoms.tsx`, `src/components/layout/page-transition.constants.ts`, `src/components/reforma-tributaria/KPIComparativo.tsx`, `src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts`, `src/components/reforma-tributaria/__tests__/KPIComparativo.test.tsx`, `src/hooks/usePrefetchRoutes.tsx`, `src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx`, `src/pages/tributario/oportunidades-elisao/__tests__/CatalogoTab.test.tsx`
+- `64a869c8b1` (2026-08-24): `src/components/relatorios/DeliveryDrilldownDialog.tsx`, `src/components/relatorios/DeliveryHeatmap.tsx`, `src/hooks/useDeliveryReports.ts`, `src/pages/Logistica.tsx`, `src/pages/RelatoriosEntregas.helpers.ts`, `src/pages/RelatoriosEntregas.parts.tsx`, `src/pages/RelatoriosEntregas.tsx`, `src/test/scenarios/__tests__/entregas-nfe-simulation.spec.ts`, `src/test/scenarios/fixtures/entregas.ts`, `supabase/functions/evaluate-delivery-alerts/index.ts`
+- `869c0052a3` (2026-08-25): `supabase/.temp/gotrue-version`, `supabase/.temp/linked-project.json`, `supabase/.temp/pooler-url`, `supabase/.temp/postgres-version`, `supabase/.temp/project-ref`, `supabase/.temp/rest-version`, `supabase/.temp/storage-migration`, `supabase/.temp/storage-version`
+- `2e046a2054` (2026-12-29): `src/components/bitrix/BitrixClientsTab.tsx`, `src/components/bitrix/BitrixConfigTab.tsx`, `src/components/bitrix/BitrixDealsTab.tsx`, `src/components/bitrix/BitrixKpis.tsx`, `src/components/bitrix/BitrixMappingTab.tsx`, `src/components/bitrix/BitrixSyncLogsTab.tsx`
+- `814c0ea21` (2026-12-08): `src/components/contabilidade/SpedEcdDownloadStep.tsx`, `supabase/functions/receber-venda/index.ts`, `supabase/functions/receber-venda/index_test.ts`
+- `4a4ccc4cb3` (2026-11-29): `src/components/auth/PasswordStrengthIndicator.tsx`, `src/components/auth/RegisterForm.tsx`
+- `ae407b8d61` (2026-11-26): `src/components/configuracoes/ReguaCobrancaTab.tsx`, `src/components/configuracoes/TemplatesTab.tsx`
+- `fec11942ce` (2026-08-25): `src/components/effects/Grainient.css`, `src/components/effects/Grainient.tsx`
+- `814c0ea211` (2026-12-08): `src/components/charts/RechartsExample.tsx`
+- `2d5295124` (2026-12-23): `src/components/compras/PedidoCompraDetailDialog.tsx`
+- `74fdca054` (2026-12-09): `src/components/configuracoes/BiometricSettings.tsx`
+- `6a46049884` (2026-11-23): `src/lib/sped-generator/efd-ibs-cbs.ts`
+- `941134f63c` (2026-09-24): `src/pages/PortalCliente.tsx`
+- `833fb7d29` (2026-12-26): `supabase/functions/eventos-despachante/segredo-cron.ts`
+- `e1a65f2d4` (2026-12-24): `supabase/functions/eventos-despachante/segredo-cron_test.ts`
+- `cd5444ca11` (2026-08-31): `supabase/functions/migrate-helper/index.ts`
+- `21ecbbc6d2` (2026-11-21): `supabase/migrations/20261120130000_add_servico_slo_metrics_diarias.sql`
+- `29aa52136` (2026-12-25): `supabase/migrations/20261224000700_fin17_n8n_configs_so_admin.sql`
+
+## F3b — scaffolding do Lovable apagado em ramos paralelos (525 arquivos)
+
+Estes **não** foram apagados da `main`: nunca fizeram parte dela. Vieram do template `bebc3a2029` (01/01/2025, `new_style_vite_react_shadcn_ts`) e dos commits de montagem do Lovable entre 2025-12 e 2026-03, e só aparecem em ramos paralelos. O `garimpo_confere.py` os enxerga porque varre `--all`. Todos abertos: são o andaime da tela (cards, abas, formulários) posteriormente reescritos nas telas reais — não há funcionalidade de negócio entre eles.
+
+| Arquivo                                                                         | Veredito                              |
+| ------------------------------------------------------------------------------- | ------------------------------------- |
+| `src/App.css`                                                                   | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/auth-flow.test.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/auth.integration.test.tsx`                           | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/clientes-flow.test.tsx`                              | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/contas-pagar-flow.test.tsx`                          | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/contas-receber-flow.test.tsx`                        | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/dashboard-flow.test.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/dashboard.integration.test.tsx`                      | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/fornecedores-flow.test.tsx`                          | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/invoice-flow.test.ts`                                | **A** — andaime, nunca esteve na main |
+| `src/__tests__/integration/payment-flow.test.ts`                                | **A** — andaime, nunca esteve na main |
+| `src/__tests__/setup.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/components/AdvancedFilters.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/components/BulkActionsBar.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/DataImporter.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/components/DuplicateButton.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/components/ErrorBoundary.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/components/ExportDropdown.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/InfiniteScrollList.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/NavLink.tsx`                                                    | **A** — andaime, nunca esteve na main |
+| `src/components/SavedFiltersDropdown.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/SearchInput.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/VersionHistory.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/__tests__/BoletoForm.test.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/__tests__/ClienteForm.test.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/__tests__/ContaPagarForm.test.tsx`                              | **A** — andaime, nunca esteve na main |
+| `src/components/__tests__/DashboardExecutivo.test.tsx`                          | **A** — andaime, nunca esteve na main |
+| `src/components/accessibility/FontSizeControl.tsx`                              | **A** — andaime, nunca esteve na main |
+| `src/components/accessibility/KeyboardNav.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/animations/ListAnimation.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/animations/Motion.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/animations/PageTransition.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/auth/ReauthDialog.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/auth/TwoFactorVerify.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/auth/protected-route.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/boletos/BoletoPDFGenerator.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/charts/InteractiveChart.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/charts/bar-chart.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/charts/calendar-heat-map.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/charts/cash-flow-chart.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/charts/category-pie-chart.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/charts/chart-components.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/charts/donut-chart.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/charts/line-chart.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/charts/monthly-comparison-chart.tsx`                            | **A** — andaime, nunca esteve na main |
+| `src/components/charts/pie-chart.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/charts/sparkline.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/charts/trend-line.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/clientes/ClientesTableRow.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/cobranca/EscaladaAutomatica.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/cobranca/PixQRCodeDialog.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/common/CustomFieldsRenderer.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/common/activity-feed.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/common/activity-log.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/common/alert.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/components/common/avatar-group.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/common/bank-account-selector.tsx`                               | **A** — andaime, nunca esteve na main |
+| `src/components/common/card.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/common/command-palette.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/common/comparison-table.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/common/data-grid.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/common/date-range-selector.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/common/document-scanner.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/common/draggable-list.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/common/empty-state.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/common/error-boundary.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/common/financial-alerts.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/common/financial-goals.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/common/guided-tour.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/common/help-center.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/common/keyboard-shortcuts-help.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/common/keyboard-shortcuts-modal.tsx`                            | **A** — andaime, nunca esteve na main |
+| `src/components/common/keyboard-shortcuts.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/common/loading-screen.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/common/loading.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/common/notification-center.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/common/offline-indicator.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/common/onboarding.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/common/page-header.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/common/payment-methods.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/common/pix-qrcode.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/common/protected-route.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/common/quick-filters.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/common/rich-text-display.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/common/shortcuts-help-modal.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/common/shortcuts-modal.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/common/stat-card.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/common/stat-trend.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/common/summary-cards.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/common/suspense-boundary.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/ConciliacaoBatchKpis.tsx`                           | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/ConciliacaoTransactionList.tsx`                     | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatch.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatchIA/ConfidenceScore.tsx`               | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatchIA/DetalhesExpandidosDialog.tsx`      | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatchIA/HistoricoDialog.tsx`               | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatchIA/MatchCard.tsx`                     | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatchIA/ScoreBadgeIA.tsx`                  | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/SugestoesMatchIA/index.tsx`                         | **A** — andaime, nunca esteve na main |
+| `src/components/conciliacao/__tests__/ExtratoPreviewStep.layout-alpha.test.tsx` | **A** — andaime, nunca esteve na main |
+| `src/components/configuracoes/SoundSettings.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/contabil/ExportacaoContabil.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/contabil/ExportacaoContabilPanel.tsx`                           | **A** — andaime, nunca esteve na main |
+| `src/components/contas-pagar/ContaPagarRowActions.tsx`                          | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/CentroCustoDrillDown.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/CockpitCFO.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/Dashboard.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/DashboardExecutivo/MetricsCards.tsx`                  | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/DashboardExecutivo/index.tsx`                         | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/DraggableDashboard.tsx`                               | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/DraggableDashboardGrid.tsx`                           | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/FocusMode.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/HistoricoAnalisesPreditivas.tsx`                      | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/RecomendacoesMetasIA.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/SimuladorCenarios.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/SortableCard.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/StatsCardSkeleton.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/StreakCard.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/charts.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/financial-widgets.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/index.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/overview.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/quick-actions.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/recent-activity.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/recent-transactions.tsx`                              | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/stat-card.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/stats-cards.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/upcoming-bills.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/upcoming-payments.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/AnimatedMonthlyChart.tsx`                     | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/CalendarioVencimentos.tsx`                    | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/EditarMetasDialog.tsx`                        | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/HistoricoMetasDialog.tsx`                     | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/MetasFinanceiras.tsx`                         | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/ResumoRapido.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/dashboard/widgets/TransacoesRecentes.tsx`                       | **A** — andaime, nunca esteve na main |
+| `src/components/expert/ExpertHistory.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/expert/ExpertMessages.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/expert/ExpertWelcome.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/features/budget-tracking.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/features/financial-calendar.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/features/recurring-transactions.tsx`                            | **A** — andaime, nunca esteve na main |
+| `src/components/financeiro/TenantSelector.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/financial/bank-reconciliation.tsx`                              | **A** — andaime, nunca esteve na main |
+| `src/components/financial/cash-flow-projection.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/financial/invoice-generator.tsx`                                | **A** — andaime, nunca esteve na main |
+| `src/components/financial/payment-method-selector.tsx`                          | **A** — andaime, nunca esteve na main |
+| `src/components/financial/recurring-transaction-manager.tsx`                    | **A** — andaime, nunca esteve na main |
+| `src/components/forms/categoria-form.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/forms/checkbox.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/forms/cliente-form.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/forms/conta-pagar-form.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/forms/conta-receber-form.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/forms/currency-input.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/forms/date-input.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/forms/form-field.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/forms/fornecedor-form.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/forms/index.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/components/forms/input.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/forms/masked-input.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/lancamentos/LancamentosToolbar.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/layout/Sidebar.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/layout/auth-layout.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/layout/main-layout.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/layout/navbar.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/components/layout/responsive.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/layout/sidebar.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/components/layout/sidebar/index.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/mobile/PullToRefresh.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/modals/cliente-modal.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/modals/conta-pagar-modal.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/modals/conta-receber-modal.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/modals/fornecedor-modal.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/modals/index.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/modals/recurring-payment-modal.tsx`                             | **A** — andaime, nunca esteve na main |
+| `src/components/nfe/EmissaoNFeForm.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/notifications/NotificationCenter.tsx`                           | **A** — andaime, nunca esteve na main |
+| `src/components/offline/OfflineSyncPanel.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/reforma-tributaria/index.ts`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/reforma-tributaria/retencoes/NovaRetencaoDialog.tsx`            | **A** — andaime, nunca esteve na main |
+| `src/components/reports/report-builder.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/rpa/RPADashboard.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/theme/ThemeSwitcher.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/ui/__tests__/data-table.test.tsx`                               | **A** — andaime, nunca esteve na main |
+| `src/components/ui/__tests__/dropdown.test.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/ui/__tests__/modal.test.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/ui/action-feedback.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-breadcrumbs.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-button.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-calendar.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-card.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-counter.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-list.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-modal.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-select.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-tabs.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/ui/animated-tooltip.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/ui/chart-skeleton.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/compound-components.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/ui/drag-drop.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/components/ui/empty-state-illustrations.tsx`                               | **A** — andaime, nunca esteve na main |
+| `src/components/ui/enhanced-empty-state.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/ui/enhanced-modal.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/error-boundary.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/feedback-banner.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/floating-action-button.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/components/ui/form-feedback.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/ui/glass-card.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/components/ui/gradient-text.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/ui/highlight-text.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/infinite-scroll.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/kpi-card.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/ui/loading-states.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/loading.tsx`                                                 | **A** — andaime, nunca esteve na main |
+| `src/components/ui/memoized-components.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/ui/notification-badge.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/ui/notification-toast.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/ui/optimized-table.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/parallax.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/ui/progress-steps.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/pull-to-refresh.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/query-error-boundary.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/components/ui/render-props.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/components/ui/shake-animation.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/skeleton-loaders.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/ui/skeleton-transition.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/components/ui/skip-link.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/components/ui/sparkle-button.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/standard-modal.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/standard-sheet.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/stat-card.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/components/ui/suspense-boundary.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/ui/suspense-wrapper.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/ui/swipe-actions.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/components/ui/table-controls.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/components/ui/toast-system.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/components/ui/toast-with-undo.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/components/ui/toast.tsx`                                                   | **A** — andaime, nunca esteve na main |
+| `src/components/ui/use-toast.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/components/ui/virtualized-list.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/components/ui/virtualized-table.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/components/whatsapp/WhatsAppIAPanel.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/components/wrappers/EnhancedCard.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/components/wrappers/InteractiveButton.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/wrappers/InteractivePageWrapper.tsx`                            | **A** — andaime, nunca esteve na main |
+| `src/components/wrappers/SwipeableListItem.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/wrappers/SwipeableTableRow.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/components/wrappers/index.ts`                                              | **A** — andaime, nunca esteve na main |
+| `src/constants/index.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/contexts/AuthContext.tsx`                                                  | **A** — andaime, nunca esteve na main |
+| `src/contexts/TenantContext.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/contexts/app-context.tsx`                                                  | **A** — andaime, nunca esteve na main |
+| `src/contexts/auth-context.tsx`                                                 | **A** — andaime, nunca esteve na main |
+| `src/contexts/index.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/contexts/index.tsx`                                                        | **A** — andaime, nunca esteve na main |
+| `src/contexts/loading-context.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/contexts/notification-context.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/contexts/query-client-provider.tsx`                                        | **A** — andaime, nunca esteve na main |
+| `src/contexts/sidebar-context.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/contexts/theme-context.tsx`                                                | **A** — andaime, nunca esteve na main |
+| `src/data/mockData.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useAlertas.test.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useApi.test.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useAprovacoes.test.ts`                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useAuth.test.tsx`                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useBitrix24.test.ts`                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useBoletos.test.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useCategorizacaoIA.test.ts`                                | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useCobrancas.test.ts`                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useConciliacao.test.ts`                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useDashboard.test.ts`                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useDashboard.test.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useDashboardData.test.ts`                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useDebounce.test.ts`                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useEmpresas.test.ts`                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useExpertActions.test.ts`                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useFinancialData.test.ts`                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useForm.test.ts`                                           | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useInadimplenciaSegmentada.test.ts`                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useLocalStorage.test.ts`                                   | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useMetasFinanceiras.test.ts`                               | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useOpenFinance.test.ts`                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/usePagamentosRecorrentes.test.ts`                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/usePagination.test.ts`                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useReguaCobranca.test.ts`                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useRelatoriosAgendados.test.ts`                            | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useReports.test.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useReports.test.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/__tests__/useToast.test.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/index.ts`                                                            | **A** — andaime, nunca esteve na main |
+| `src/hooks/useApi.ts`                                                           | **A** — andaime, nunca esteve na main |
+| `src/hooks/useAsync.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/hooks/useBreakpoint.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/useCRUD.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/useCashFlow.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/useClickOutside.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/useClientes.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/useClipboard.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/useContasPagar.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/hooks/useContasReceber.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useCopyToClipboard.ts`                                               | **A** — andaime, nunca esteve na main |
+| `src/hooks/useCountUp.tsx`                                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/useCurrency.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/useDashboard.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/useDashboardData.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useDocumentTitle.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useDuplicate.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/useEscaladaCobranca.ts`                                              | **A** — andaime, nunca esteve na main |
+| `src/hooks/useEventListener.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useExportData.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/useExportacaoContabil.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/hooks/useExternalData.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/useFavorites.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/useFilters.ts`                                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/useForm.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/useFornecedores.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/useHover.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/hooks/useIdle.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/useImportData.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/useInfiniteScroll.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/hooks/useIntegracaoNFCreditos.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/useIntersectionObserver.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/useKeyboardShortcut.ts`                                              | **A** — andaime, nunca esteve na main |
+| `src/hooks/useLogSpedBitrix24.ts`                                               | **A** — andaime, nunca esteve na main |
+| `src/hooks/useMediaQuery.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/useMeta.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/hooks/useNotifications.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useOfflineSync.tsx`                                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/useOfflineSyncAdvanced.ts`                                           | **A** — andaime, nunca esteve na main |
+| `src/hooks/useOnScreen.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/useOnlineStatus.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/hooks/usePagination.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/hooks/usePixQRCode.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/hooks/usePreferences.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/hooks/useRPAFinanceiro.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useReauth.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/useRecurringPayments.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/hooks/useRecurringTransactions.ts`                                         | **A** — andaime, nunca esteve na main |
+| `src/hooks/useReports.ts`                                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/useSearch.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/useSearch.tsx`                                                       | **A** — andaime, nunca esteve na main |
+| `src/hooks/useSubscriptions.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/hooks/useSyncProfileToBitrix.ts`                                           | **A** — andaime, nunca esteve na main |
+| `src/hooks/useTable.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/hooks/useTimers.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/useTitle.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/hooks/useToast.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/hooks/useToast.tsx`                                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/useToggle.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/hooks/useVerificarMetas.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/hooks/useVersions.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/hooks/useWindowSize.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/i18n/index.ts`                                                             | **A** — andaime, nunca esteve na main |
+| `src/i18n/index.tsx`                                                            | **A** — andaime, nunca esteve na main |
+| `src/i18n/locales/en-US.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/i18n/locales/pt-BR.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/integrations/__tests__/bitrix24.test.ts`                                   | **A** — andaime, nunca esteve na main |
+| `src/integrations/__tests__/open-finance.test.ts`                               | **A** — andaime, nunca esteve na main |
+| `src/integrations/__tests__/sefaz.test.ts`                                      | **A** — andaime, nunca esteve na main |
+| `src/integrations/__tests__/supabase.test.ts`                                   | **A** — andaime, nunca esteve na main |
+| `src/integrations/bitrix24/hooks.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/integrations/bitrix24/index.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/integrations/bitrix24/service.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/lib/__tests__/toast-with-undo.test.ts`                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/ab-testing.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/lib/accessibility-utils.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/lib/accessibility.tsx`                                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/analytics-integration.ts`                                              | **A** — andaime, nunca esteve na main |
+| `src/lib/analytics.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/lib/api-client.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/lib/arquitetura/__tests__/_tmp-drift.test.ts`                              | **A** — andaime, nunca esteve na main |
+| `src/lib/brazilValidators.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/lib/cache.ts`                                                              | **A** — andaime, nunca esteve na main |
+| `src/lib/config.ts`                                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/constants.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/lib/contrast-checker.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/lib/crud/index.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/lib/csvImporter.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/data-transformers.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/lib/date-utils.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/lib/debounce-throttle.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/lib/dev-console.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/dfc-dmpl-generator.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/lib/error-handling.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/excelImporter.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/lib/export.ts`                                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/feature-flags.ts`                                                      | **A** — andaime, nunca esteve na main |
+| `src/lib/financeSchemas.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/financial-calculations.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/hooks-collection.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/lib/http-client.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/i18n-utils.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/lib/image-utils.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/import.ts`                                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/interceptors.ts`                                                       | **A** — andaime, nunca esteve na main |
+| `src/lib/keyboard-shortcuts.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/lib/logging.ts`                                                            | **A** — andaime, nunca esteve na main |
+| `src/lib/memoization.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/offline-storage.ts`                                                    | **A** — andaime, nunca esteve na main |
+| `src/lib/pdf.ts`                                                                | **A** — andaime, nunca esteve na main |
+| `src/lib/performance-monitoring.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/performance.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/print.ts`                                                              | **A** — andaime, nunca esteve na main |
+| `src/lib/pwa.ts`                                                                | **A** — andaime, nunca esteve na main |
+| `src/lib/query-client.tsx`                                                      | **A** — andaime, nunca esteve na main |
+| `src/lib/react-query.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/lib/response-cache.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/retry.ts`                                                              | **A** — andaime, nunca esteve na main |
+| `src/lib/schemas.ts`                                                            | **A** — andaime, nunca esteve na main |
+| `src/lib/security-utils.ts`                                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/sentry.ts`                                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/sped-ecd-generator.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/lib/sped-ecf-generator.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/lib/state-management.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/lib/storage.ts`                                                            | **A** — andaime, nunca esteve na main |
+| `src/lib/testing-utils.tsx`                                                     | **A** — andaime, nunca esteve na main |
+| `src/lib/toast.ts`                                                              | **A** — andaime, nunca esteve na main |
+| `src/lib/toast.tsx`                                                             | **A** — andaime, nunca esteve na main |
+| `src/lib/tributario/__tests__/dbg.test.ts`                                      | **A** — andaime, nunca esteve na main |
+| `src/lib/tributario/__tests__/zz-fuzz.tmp.test.ts`                              | **A** — andaime, nunca esteve na main |
+| `src/lib/validation.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/lib/virtualization.tsx`                                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/Charts.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/ChartsSection.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/DataTable.tsx`                                         | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/Filters.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/Header.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/Metrics.tsx`                                           | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/components/MetricsCards.tsx`                                      | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/context.tsx`                                                      | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/hooks/useBIData.ts`                                               | **A** — andaime, nunca esteve na main |
+| `src/pages/BI/index.tsx`                                                        | **A** — andaime, nunca esteve na main |
+| `src/pages/ContasPagar/components/Form.tsx`                                     | **A** — andaime, nunca esteve na main |
+| `src/pages/ContasPagar/components/Header.tsx`                                   | **A** — andaime, nunca esteve na main |
+| `src/pages/ContasPagar/components/Stats.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/ContasPagar/context.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/pages/ContasPagar/hooks/useContasPagarData.ts`                             | **A** — andaime, nunca esteve na main |
+| `src/pages/ContasPagar/index.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/components/EmissaoModal.tsx`                            | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/components/Filters.tsx`                                 | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/components/Form.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/components/Header.tsx`                                  | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/components/List.tsx`                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/context.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/hooks/useNFData.ts`                                     | **A** — andaime, nunca esteve na main |
+| `src/pages/NotasFiscais/index.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/pages/auth/forgot-password.tsx`                                            | **A** — andaime, nunca esteve na main |
+| `src/pages/auth/login.tsx`                                                      | **A** — andaime, nunca esteve na main |
+| `src/pages/auth/register.tsx`                                                   | **A** — andaime, nunca esteve na main |
+| `src/pages/auth/reset-password.tsx`                                             | **A** — andaime, nunca esteve na main |
+| `src/pages/auth/verify-email.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/pages/clientes.tsx`                                                        | **A** — andaime, nunca esteve na main |
+| `src/pages/configuracoes.tsx`                                                   | **A** — andaime, nunca esteve na main |
+| `src/pages/contas-pagar.tsx`                                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/contas-receber.tsx`                                                  | **A** — andaime, nunca esteve na main |
+| `src/pages/dashboard.tsx`                                                       | **A** — andaime, nunca esteve na main |
+| `src/pages/design-system-debug/index.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/pages/error.tsx`                                                           | **A** — andaime, nunca esteve na main |
+| `src/pages/fornecedores.tsx`                                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/loading.tsx`                                                         | **A** — andaime, nunca esteve na main |
+| `src/pages/login.tsx`                                                           | **A** — andaime, nunca esteve na main |
+| `src/pages/not-found.tsx`                                                       | **A** — andaime, nunca esteve na main |
+| `src/pages/relatorios.tsx`                                                      | **A** — andaime, nunca esteve na main |
+| `src/pages/server-error.tsx`                                                    | **A** — andaime, nunca esteve na main |
+| `src/pages/unauthorized.tsx`                                                    | **A** — andaime, nunca esteve na main |
+| `src/providers/app-providers.tsx`                                               | **A** — andaime, nunca esteve na main |
+| `src/providers/index.ts`                                                        | **A** — andaime, nunca esteve na main |
+| `src/providers/query-provider.tsx`                                              | **A** — andaime, nunca esteve na main |
+| `src/router/app-router.tsx`                                                     | **A** — andaime, nunca esteve na main |
+| `src/router/index.tsx`                                                          | **A** — andaime, nunca esteve na main |
+| `src/router/routes.ts`                                                          | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/auth.service.test.ts`                                   | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/clientes.service.test.ts`                               | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/contas-pagar.service.test.ts`                           | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/contas-receber.service.test.ts`                         | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/database.service.test.ts`                               | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/fornecedores.service.test.ts`                           | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/notification.service.test.ts`                           | **A** — andaime, nunca esteve na main |
+| `src/services/__tests__/storage.service.test.ts`                                | **A** — andaime, nunca esteve na main |
+| `src/services/access-control.service.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/services/access-control.service.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/services/analytics.service.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/services/audit-log.service.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/services/auth.service.ts`                                                  | **A** — andaime, nunca esteve na main |
+| `src/services/backup.service.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/services/bank-integration.service.ts`                                      | **A** — andaime, nunca esteve na main |
+| `src/services/categorias.service.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/services/clientes.service.ts`                                              | **A** — andaime, nunca esteve na main |
+| `src/services/contas-pagar.service.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/services/contas-receber.service.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/services/dashboard.service.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/services/database.service.ts`                                              | **A** — andaime, nunca esteve na main |
+| `src/services/error-tracking.service.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/services/error-tracking.service.tsx`                                       | **A** — andaime, nunca esteve na main |
+| `src/services/export.service.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/services/feature-flags.service.ts`                                         | **A** — andaime, nunca esteve na main |
+| `src/services/fornecedores.service.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/services/import.service.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/services/index.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/services/invoice.service.ts`                                               | **A** — andaime, nunca esteve na main |
+| `src/services/notification.service.ts`                                          | **A** — andaime, nunca esteve na main |
+| `src/services/projection.service.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/services/reconciliation.service.ts`                                        | **A** — andaime, nunca esteve na main |
+| `src/services/recurring-payments.service.ts`                                    | **A** — andaime, nunca esteve na main |
+| `src/services/report.service.ts`                                                | **A** — andaime, nunca esteve na main |
+| `src/services/seo.service.ts`                                                   | **A** — andaime, nunca esteve na main |
+| `src/services/storage.service.ts`                                               | **A** — andaime, nunca esteve na main |
+| `src/services/tributario.service.ts`                                            | **A** — andaime, nunca esteve na main |
+| `src/services/websocket.service.ts`                                             | **A** — andaime, nunca esteve na main |
+| `src/styles/animations.css`                                                     | **A** — andaime, nunca esteve na main |
+| `src/styles/base.css`                                                           | **A** — andaime, nunca esteve na main |
+| `src/styles/components.css`                                                     | **A** — andaime, nunca esteve na main |
+| `src/styles/tokens.css`                                                         | **A** — andaime, nunca esteve na main |
+| `src/styles/utilities.css`                                                      | **A** — andaime, nunca esteve na main |
+| `src/test/test-utils.tsx`                                                       | **A** — andaime, nunca esteve na main |
+| `src/test/unit/finance.test.ts`                                                 | **A** — andaime, nunca esteve na main |
+| `src/types/database.ts`                                                         | **A** — andaime, nunca esteve na main |
+| `src/types/index.ts`                                                            | **A** — andaime, nunca esteve na main |
+| `supabase/functions/__tests__/analise-preditiva.test.ts`                        | **A** — andaime, nunca esteve na main |
+| `supabase/functions/__tests__/bitrix24-webhook.test.ts`                         | **A** — andaime, nunca esteve na main |
+| `supabase/functions/__tests__/categorizar-despesa.test.ts`                      | **A** — andaime, nunca esteve na main |
+| `supabase/functions/__tests__/conciliacao-ia.test.ts`                           | **A** — andaime, nunca esteve na main |
+| `supabase/functions/create-test-admin/index.ts`                                 | **A** — andaime, nunca esteve na main |
+| `supabase/functions/debug_temp.ts`                                              | **A** — andaime, nunca esteve na main |
+| `supabase/functions/decidir-regime/logic_test.ts`                               | **A** — andaime, nunca esteve na main |
+
+## F3c — os 8 arquivos que a linha do commit cortou
+
+Apagados pelo `2e046a2054` (#1492, substituto nativo do Bitrix). O nome não cabia na linha resumida do commit anterior, então ficam aqui um a um. Todos abertos: o substituto nativo do Bitrix os substituiu por tabela própria no Supabase.
+
+| Arquivo                                               | Veredito                                                                               |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `src/pages/Bitrix24.tsx`                              | **A** — tela substituída por `src/pages/RegistroOperacional.tsx` (na main)             |
+| `src/pages/__tests__/Integracoes.tab-bitrix.test.tsx` | **A** — a aba Bitrix de Integrações saiu junto com o Bitrix nativo                     |
+| `supabase/functions/_shared/bitrix-estagios.ts`       | **A** — estágios agora em `registro_operacional_estagios` (migration `20261229203000`) |
+| `supabase/functions/bitrix24-sync/index.test.ts`      | **A** — o sincronizador de bitrix24 saiu; o registro passa a ser nativo                |
+| `supabase/functions/bitrix24-sync/schema.ts`          | **A** — mesmo motivo                                                                   |
+| `supabase/functions/bitrix24-sync/bitrix-client.ts`   | **A** — mesmo motivo                                                                   |
+| `supabase/functions/bitrix24-sync/normalizar.ts`      | **A** — mesmo motivo                                                                   |
+| `supabase/functions/bitrix24-sync/upsert.ts`          | **A** — mesmo motivo                                                                   |
+
+## F3d — última migration apagada
+
+| Arquivo                                                                   | Veredito                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `supabase/migrations/20261224003500_cleanup_old_cron_logs_purge_real.sql` | **A** — apagada em `29aa52136` (#1383, 25/12, "destrava o prod-migrate sem apagar o histórico do agendador"). É substituída por `20261226230100_cleanup_old_cron_logs_nao_apaga.sql`, que está na main e faz a limpeza **sem** apagar o histórico. A remoção foi a correção, não a perda |
+
 ## Itens com veredito
 
 | ID   | Fonte | Origem                                                                  | O que faz                                                                                                           | Veredito                                    | Evidência                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Destino                               |
@@ -648,6 +1253,9 @@ Rótulo: **M** = arquivos vivos que o ramo altera; **N** = arquivos novos que el
 | G006 | F2    | ramo `copilot/fix-volta-1472-3012312150` (PR #1505), 1º arquivo         | Volta de 105 linhas da `20261229191300` (desfazer pagamento e cadastro do Singu)                                    | **A** — já está na main, idêntica           | `diff` byte a byte: `supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql` na #1505 = 105 linhas, na main = 105 linhas, **idênticas**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | —                                     |
 | G007 | F2    | ramo `copilot/fix-volta-1472-3012312150` (PR #1505), 2º arquivo         | Volta de 67 linhas da `20261229191400_fornecedor_cadastrado_para_pagar`                                             | **E** — **não resgatar**                    | `compara-funcoes.py`: **SOME 6 funções** (`chave_documento`, `chaves_do_cadastro`, `documento_normalizado`, `fornecedor_guarda_chaves`, `nome_normalizado`, `recebedor_digitado`). Em produção hoje: **8 funções** usam as normalizadoras (`buscar_fornecedor_do_singu`, `usar_fornecedor_do_singu`, `contas_pagar_alcada_aprovacao`, `chaves_do_recebedor`, `singu_empresa`, `singu_chave_pix`, `chave_pix_comparavel`, `contas_pagar_registro_da_alcada`), gatilho `trg_fornecedor_guarda_chaves` em `fornecedores`, `private.fornecedor_chaves` = **13 linhas**, `exigencia_fornecedor_registro` = **8 linhas**. A `20261229191400` **não existe no repositório** e **não está registrada em produção**: a volta desfaria trabalho entregue depois, inclusive o de alçada de pagamento | fechar com tag `arquivo/...`          |
 | G008 | F2    | ramo `claude/chore-remove-orfaos-261213-2313`                           | Apaga 10 arquivos "órfãos" (791 linhas)                                                                             | **E** — **não resgatar**, apaga código vivo | Dois dos 10 existem na main **e estão em uso**: `QuickCreateModal.hooks.tsx` é importado por `src/components/layout/sidebar/QuickCreateButton.tsx` linha 7 (`useQuickCreate`) — apagar quebra o botão Criar da barra lateral; `tributario/calculadora/schemas.ts` é importado por **5** arquivos (inclusive `useContasPagar.ts` e `useContasReceber.ts`). Os outros 8 já foram apagados na main por commits posteriores                                                                                                                                                                                                                                                                                                                                                                   | fechar com tag `arquivo/...`          |
+| G009 | F5    | migration `20251231124502_161fd0f2` (commit `e966976d3`)                | `public.get_webauthn_credential_by_email` — leitura de credencial de biometria por e-mail | **E** — **não resgatar como está** (é falha de segurança); decidir o conserto | `src/hooks/useWebAuthn.ts` linha 245 chama a RPC, que **não existe em nenhum schema** de produção (`pg_proc` filtrado por `webauthn`/`passkey` → vazio), enquanto `public.webauthn_credentials` e `auth.webauthn_credentials` existem (0 linhas cada). Ou seja: o login por biometria está **inoperante**. O corpo original é `SECURITY DEFINER` + `SET search_path = public` **sem checagem de quem chama**, filtrando só por `p_email` — republicar assim permitiria a qualquer autenticado, sabendo um e-mail, obter `public_key`, `user_id` e `credential_id` de outra pessoa. As outras 49 ausentes não são usadas por código algum e já estão superadas na main (`remove_funcoes_superadas_sem_chamador`, `drop_tabelas_residuo_lovable`) | entrega própria: recriar com `auth.uid()` obrigatório |
+| G010 | F4    | `src/components/reforma-tributaria/ExportacaoSPED.tsx` linhas 56–60 | PER/DCOMP (Pedido de Restituição/Compensação) na tela de exportação | **D** — funcionando, mas **escondido** | O módulo existe e está ligado: tabela `public.per_dcomp` **existe em produção** (0 linhas), `src/hooks/usePerDcomp.ts` faz ler/criar/editar, e `PerDcompPanel.tsx` + `PerDcompTable/FormDialog/Stats` estão em uso. Mesmo assim o card na exportação diz `disponivel: false` → aparece "Em breve" e o seletor de tipo de arquivo o esconde. Não há gerador PER/DCOMP (`grep` em `src/lib` → nada), então **o gerador de arquivo ainda falta** — mas a tela hoje é pior que a realidade, porque nega uma funcionalidade que já opera | entregar o gerador e ligar o card |
+| G011 | F4    | `src/lib/sped-generator/efd-contribuicoes.ts` linha 18 | EFD-Contribuições | **D** — declarado disponível, **incompleto** | O card diz `disponivel: true`, mas o próprio código avisa em tela (~linha 160): o gerador só produz os blocos de abertura e fechamento (0000/0001/0990…9999), **sem C170/M200**. O usuário baixa um arquivo vazio e recebe alerta para não transmitir ao Fisco | entregar C170/M200 ou desmarcar como disponível |
 
 ## O que foi provado nesta sessão
 
@@ -665,7 +1273,7 @@ Nenhuma até aqui: o que encontrei tem regra clara.
 - [x] F1 Entregas — 452 varridas, recuperadas, comparadas por conteúdo
 - [x] F2 Git — 100 ramos de trabalho (`copilot/` + `claude/`) comparados por conteúdo contra a main; G004 é o único achado real aberto
 - [x] F3 Apagado — 19 commits com deleção desde 1º/11; os 5 de limpeza têm substituto na main (CatalogoTab → `catalogo/CatalogoEstrategiasTab.tsx` + schema + 4 testes); 0 reverts de trabalho alheio; `usePrefetchRoutes.tsx` é falso alarme (`usePrefetchRoutes.ts` existe)
-- [ ] F4 Desligado
-- [ ] F5 Banco
+- [x] F4 Desligado — 112 arquivos sem importador no primeiro corte, **1** só depois de contar `lazy()` e `routes/` (e é `.spec.tsx`, teste). Zero tela "em breve" falsa tirando o SPED: **G010** (PER/DCOMP some do seletor apesar de operar) e **G011** (EFD-Contribuições marcado disponível mas só gera cabeçalho). `console-guard` está carregado em `main.tsx`. Os `enabled: false` dos hooks Bling são corretos (só buscam com filtro preenchido)
+- [x] F5 Banco — 517 funções de produção conferidas uma a uma contra as migrations: **0 escritas fora do repositório**. 50 estão no repositório e ausentes em produção: 49 são legado sem chamador (superadas), **1 é o G009**. O repositório também cita 102 "nomes" que não são função (palavra solta em comentário, ex. `into`, `then`, `extrato_do_banco_liga`) — não são trabalho perdido
 - [ ] F6 Planejado
 - [ ] `garimpo_confere.py`
