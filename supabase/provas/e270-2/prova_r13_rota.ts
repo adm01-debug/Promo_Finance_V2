@@ -33,13 +33,12 @@ function erro(m: string): never {
 }
 
 // Resposta HTTP e mensagem de erro sao entrada externa: quebra de linha nelas
-// forja linha falsa no relatorio (CodeQL js/log-injection). Achata e corta.
+// forja linha falsa no relatorio (CodeQL js/log-injection).
 function seguro(v: unknown): string {
-  let fora = '';
-  for (const ch of String(v).slice(0, 500)) {
-    fora += ch < ' ' || ch === '\u007f' ? ' ' : ch;
-  }
-  return fora;
+  // Percent-encoding remove CR/LF e todo caractere de controle numa passada
+  // (padrao que o CodeQL reconhece como barreira de log injection); % nao
+  // aparece num relatorio de prova, entao nao polui a leitura.
+  return encodeURIComponent(String(v).slice(0, 500));
 }
 
 function falhou(nome: string) {
