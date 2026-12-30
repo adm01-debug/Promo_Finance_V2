@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3095102730872fbd22151c8f77fbd0d0101aecc0",
+  "commit": "05e136fa64dec446f3d4041333050d40876f2e14",
   "branch": "main",
-  "data_commit": "2026-12-29T20:32:10-03:00",
+  "data_commit": "2026-12-29T21:23:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "05e136f",
+    "data": "2026-12-29",
+    "assunto": "fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)"
+   },
    {
     "sha": "3095102",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "b8b753c",
     "data": "2026-12-28",
     "assunto": "feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)"
-   },
-   {
-    "sha": "6ff21dc",
-    "data": "2026-12-28",
-    "assunto": "feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)"
    }
   ],
   "arquivos_mudados_7d": 1401,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 205
+    "mudancas": 203
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 342
+    "commits": 340
    },
    {
     "autor": "Copilot",
-    "commits": 60
+    "commits": 58
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5615,
   "arquivos_codigo": 3636,
-  "linhas_codigo": 609587,
+  "linhas_codigo": 609601,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -720,7 +720,7 @@
   },
   "src/components": {
    "arquivos": 1314,
-   "linhas": 213013
+   "linhas": 213028
   },
   "src/config": {
    "arquivos": 3,
@@ -752,7 +752,7 @@
   },
   "src/pages": {
    "arquivos": 335,
-   "linhas": 55358
+   "linhas": 55357
   },
   "src/routes": {
    "arquivos": 20,

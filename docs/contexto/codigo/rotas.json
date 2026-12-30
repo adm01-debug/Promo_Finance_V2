@@ -2611,6 +2611,7 @@
     "useJobsOptional",
     "useMotionValue",
     "useMutation",
+    "useNavigate",
     "useQuery",
     "useQueryClient",
     "useReenfileirarWebhooks",

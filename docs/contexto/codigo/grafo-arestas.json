@@ -1458,6 +1458,7 @@
    "src/lib/validators.ts"
   ],
   "src/components/asaas/TransferenciaPixHistoryPanel.tsx": [
+   "src/components/asaas/TransferenciaPixDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -10688,7 +10689,6 @@
    "src/components/asaas/NovaCobrancaDialog.tsx",
    "src/components/asaas/PixQrCodeDialog.tsx",
    "src/components/asaas/SegundaViaDialog.tsx",
-   "src/components/asaas/TransferenciaPixDialog.tsx",
    "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
    "src/components/asaas/WebhooksLogPanel.tsx",
    "src/components/asaas/tabs/CobrancasTab.tsx",
