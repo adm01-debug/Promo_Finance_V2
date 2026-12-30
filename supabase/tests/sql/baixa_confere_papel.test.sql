@@ -18,13 +18,16 @@ CREATE TEMP VIEW _p AS SELECT nome, id FROM _fx, LATERAL (VALUES ('admin', admin
   ('operacional', operacional), ('sem_papel', sem_papel), ('inativo', inativo), ('outra_empresa', outra_empresa), ('analista', analista)) v(nome, id);
 INSERT INTO auth.users (id, email) SELECT id, id::text || '@teste.invalid' FROM _p;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT empresa, admin, '_t baixa', '11444777000161' FROM _fx;
-DELETE FROM public.user_empresas u USING _p WHERE u.user_id = _p.id;
-INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
-SELECT id, empresa, 'financeiro', true FROM _p, _fx WHERE nome <> 'outra_empresa';
+-- Ordem importa: o gatilho trg_auto_vincular_empresa_padrao (em user_roles) liga cada
+-- usuário novo à PRIMEIRA empresa por created_at. Gravar user_roles DEPOIS de user_empresas
+-- devolvia esse vínculo indevido ao `outra_empresa`, que precisa ficar fora desta empresa.
 DELETE FROM public.user_roles r USING _p WHERE r.user_id = _p.id;
 INSERT INTO public.user_roles (user_id, role, is_active)
 SELECT id, (CASE WHEN nome IN ('inativo', 'outra_empresa', 'analista') THEN 'financeiro' ELSE nome END)::public.app_role, nome <> 'inativo'
   FROM _p WHERE nome <> 'sem_papel';
+DELETE FROM public.user_empresas u USING _p WHERE u.user_id = _p.id;
+INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo)
+SELECT id, empresa, 'financeiro', true FROM _p, _fx WHERE nome <> 'outra_empresa';
 
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel) SELECT analista, 'analista_financeiro' FROM _fx;
 INSERT INTO storage.buckets (id, name) VALUES ('financeiro', 'financeiro') ON CONFLICT DO NOTHING;

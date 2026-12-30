@@ -13,7 +13,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(29);
+SELECT plan(30);
 
 CREATE TEMP TABLE _fx AS
 SELECT
@@ -33,14 +33,16 @@ SELECT
   gen_random_uuid() AS oc1, gen_random_uuid() AS oc2, gen_random_uuid() AS oc3,
   gen_random_uuid() AS pgto1;
 
-INSERT INTO public.users (id) SELECT usuario FROM _fx;
+INSERT INTO auth.users (id, email) SELECT usuario, usuario::text || '@teste.invalid' FROM _fx;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
 SELECT empresa, usuario, '_t Promo', '12345678000199' FROM _fx;
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id)
 SELECT fornecedor, '_t Fabrica', '11.222.333/0001-81', empresa FROM _fx;
 
-INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id)
-SELECT c, '_t ' || n, 1000, DATE '2031-01-10', 'pendente', empresa, fornecedor, usuario
+-- numero_documento distinto: o gatilho trg_validar_duplicidade_pagamento recusa
+-- quatro contas com o mesmo fornecedor, valor e vencimento.
+INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento)
+SELECT c, '_t ' || n, 1000, DATE '2031-01-10', 'pendente', empresa, fornecedor, usuario, 'DOC-' || n
 FROM _fx, LATERAL (VALUES (c_ok, 'ok'), (c_pend, 'pend'), (c_avulsa, 'avulsa'), (c_dupla, 'dupla')) v(c, n);
 
 INSERT INTO public.evento_inbox (evento_id, tipo, origem) SELECT ev1, 'teste.nada', 'supply' FROM _fx;
@@ -73,12 +75,21 @@ FROM _fx, LATERAL (VALUES
 INSERT INTO public.evento_destinos (nome, url, segredo_env, tipos)
 VALUES ('supply_teste_rb012', 'https://exemplo.invalido/eventos-inbox', 'PROMO_EVENTOS_SUPPLY_TESTE', ARRAY['pagamento.efetuado']);
 
+-- A função é só do servidor e checa auth.role(), que lê
+-- request.jwt.claim.role. No replay essa variável nasce vazia e auth.role()
+-- devolve 'authenticated' (não NULL), então o COALESCE da função nunca chega
+-- em 'service_role': quem chama no papel de servidor precisa declarar isso.
 CREATE FUNCTION pg_temp.registra(p_t uuid, p_sha text DEFAULT repeat('a', 64), p_expira interval DEFAULT interval '7 days',
                                  p_mime text DEFAULT 'application/pdf')
-RETURNS jsonb LANGUAGE sql AS $$
+RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v jsonb;
+BEGIN
+  PERFORM set_config('request.jwt.claim.role', 'service_role', true);
   SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096,
-           p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09');
-$$;
+           p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09') INTO v;
+  PERFORM set_config('request.jwt.claim.role', '', true);
+  RETURN v;
+END $$;
 
 -- 1. Sem confirmação do banco não há evento ---------------------------------------------------
 SELECT throws_ok(
@@ -104,12 +115,15 @@ SELECT is((SELECT count(*)::int FROM public.outbox WHERE tipo = 'pagamento.efetu
 SELECT is((SELECT origem FROM public.outbox WHERE tipo = 'pagamento.efetuado'), 'finance', 'origem = finance');
 SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
           (SELECT oc1::text FROM _fx), 'ids.supply_pedido_compra_id = pedido de compra do Supply');
-SELECT is((SELECT ids ->> 'supply_pagamento_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
-          (SELECT pgto1::text FROM _fx), 'ids.supply_pagamento_id = pagamento do pedido, quando o Supply mandou');
-SELECT is((SELECT ids ->> 'finance_conta_pagar_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
-          (SELECT c_ok::text FROM _fx), 'ids.finance_conta_pagar_id');
-SELECT is((SELECT ids ->> 'finance_transferencia_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
-          (SELECT t_ok::text FROM _fx), 'ids.finance_transferencia_id');
+-- Contrato v1: supply_pagamento_id e finance_transferencia_id não têm campo em
+-- `ids` (conjunto fechado) e viajam em `dados`. A migration 20261216120000 fez
+-- essa troca; o teste é que ficou no formato anterior.
+SELECT is((SELECT dados ->> 'supply_pagamento_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
+          (SELECT pgto1::text FROM _fx), 'dados.supply_pagamento_id = pagamento do pedido, quando o Supply mandou');
+SELECT is((SELECT ids ->> 'finance_titulo_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
+          (SELECT c_ok::text FROM _fx), 'ids.finance_titulo_id');
+SELECT is((SELECT dados ->> 'finance_transferencia_id' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
+          (SELECT t_ok::text FROM _fx), 'dados.finance_transferencia_id');
 SELECT is((SELECT (dados ->> 'parcela') || '/' || (dados ->> 'total_parcelas') FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
           '2/3', 'dados.parcela e total_parcelas');
 SELECT is((SELECT (dados ->> 'valor')::numeric FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
@@ -118,12 +132,15 @@ SELECT is((SELECT dados ->> 'data_pagamento' FROM public.outbox WHERE tipo = 'pa
           '2031-01-09', 'dados.data_pagamento');
 SELECT is((SELECT dados ->> 'compra_numero' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
           'OC-2026-0001', 'dados.compra_numero');
-SELECT is((SELECT dados #>> '{comprovante,sha256}' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
-          repeat('a', 64), 'dados.comprovante.sha256');
-SELECT is((SELECT dados #>> '{comprovante,caminho}' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
-          'emp/pagamentos/x/' || (SELECT t_ok FROM _fx) || '.pdf', 'dados.comprovante.caminho');
-SELECT ok((SELECT dados #>> '{comprovante,url_assinada}' FROM public.outbox WHERE tipo = 'pagamento.efetuado') IS NOT NULL,
-          'dados.comprovante.url_assinada presente');
+SELECT is((SELECT dados #>> '{comprovante_arquivo,sha256}' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
+          repeat('a', 64), 'dados.comprovante_arquivo.sha256');
+SELECT is((SELECT dados #>> '{comprovante_arquivo,caminho}' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
+          'emp/pagamentos/x/' || (SELECT t_ok FROM _fx) || '.pdf', 'dados.comprovante_arquivo.caminho');
+-- `dados.comprovante` é o link assinado (string), como o contrato v1 pede.
+SELECT ok((SELECT dados ->> 'comprovante' FROM public.outbox WHERE tipo = 'pagamento.efetuado') IS NOT NULL,
+          'dados.comprovante é o link assinado');
+SELECT ok((SELECT dados #>> '{comprovante_arquivo,url_assinada}' FROM public.outbox WHERE tipo = 'pagamento.efetuado') IS NOT NULL,
+          'dados.comprovante_arquivo.url_assinada presente');
 SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE tipo = 'pagamento.efetuado'),
           'pagamento.efetuado:' || (SELECT oc1 FROM _fx) || ':2', 'idempotency_key = chave da parcela');
 SELECT is((SELECT count(*)::int FROM public.outbox_entregas e JOIN public.outbox o USING (evento_id)
