@@ -44,7 +44,15 @@ END
 $guarda$;
 
 DROP TRIGGER IF EXISTS notas_fiscais_publica_nf_autorizada ON public.notas_fiscais;
-DROP POLICY IF EXISTS nota_fiscal_pedidos_da_empresa ON public.nota_fiscal_pedidos;
+-- A policy cai junto com a tabela; este DROP so vale quando a tabela ainda existe
+-- (voltar duas vezes nao pode estourar por causa de uma policy orfa).
+DO $drop_policy$
+BEGIN
+  IF to_regclass('public.nota_fiscal_pedidos') IS NOT NULL THEN
+    DROP POLICY IF EXISTS nota_fiscal_pedidos_da_empresa ON public.nota_fiscal_pedidos;
+  END IF;
+END
+$drop_policy$;
 DROP FUNCTION IF EXISTS public.notas_fiscais_publica_nf_autorizada();
 DROP TABLE IF EXISTS public.nota_fiscal_pedidos;
 ALTER TABLE IF EXISTS public.notas_fiscais
