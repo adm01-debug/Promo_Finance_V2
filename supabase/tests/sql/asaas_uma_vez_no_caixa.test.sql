@@ -1,5 +1,5 @@
 -- ============================================================
--- pgTAP: cobrança recebida no caixa, e o mesmo dinheiro uma vez só (migration 20261229190500)
+-- pgTAP: cobrança recebida no caixa, e o mesmo dinheiro uma vez só (migration 20261229190600)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql
 -- ============================================================
 BEGIN;
