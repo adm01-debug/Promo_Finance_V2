@@ -34,6 +34,11 @@
 -- Nenhum GRANT/REVOKE é alterado: `authenticated` e `service_role` continuam
 -- com EXECUTE.
 --
+-- ATENCAO (30/12/2026): o corpo abaixo reproduz EXATAMENTE a versao que esta no
+-- ar, inclusive a marca `context.caller_scope = 'no_session'` gravada quando nao
+-- ha sessao (cron e Edge Function). Sem ela, o registro perde a informacao de
+-- que veio de rotina sem sessao. Conferido com `pg_get_functiondef` em producao.
+--
 -- Reverter: reaplicar o corpo anterior (só o INSERT, sem o bloco IF), com o
 -- mesmo cabeçalho de função.
 
@@ -53,8 +58,12 @@ SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
   v_caller text := lower(btrim(auth.email()));
+  v_context jsonb := coalesce(_context, '{}'::jsonb);
 BEGIN
-  IF v_caller IS NOT NULL AND lower(btrim(_email)) <> v_caller THEN
+  IF v_caller IS NULL OR v_caller = '' THEN
+    -- cron e Edge Function gravam sem sessão: não há e-mail a comparar.
+    v_context := v_context || jsonb_build_object('caller_scope', 'no_session');
+  ELSIF lower(btrim(_email)) <> v_caller THEN
     RAISE EXCEPTION 'Acesso negado: so pode registrar evento do proprio e-mail'
       USING ERRCODE = '42501';
   END IF;
@@ -71,7 +80,7 @@ BEGIN
     _email,
     _event_type,
     _provider_id,
-    _context,
+    v_context,
     _success,
     _error_code,
     _error_message
