@@ -111,10 +111,8 @@ BEGIN
        AND abs(NEW.valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data) <= 5
      ORDER BY abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE;
     IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN
-      PERFORM private.liga_ao_extrato(NEW.id, v_par);
-    END IF;
+    PERFORM private.liga_ao_extrato(NEW.id, v_par);
   END IF;
-  RETURN;
 END
 $function$;
 -- O gatilho do extrato existe so em `movimentacoes`: e ali que ref_origem e estorno_de
