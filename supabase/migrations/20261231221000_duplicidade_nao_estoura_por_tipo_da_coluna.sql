@@ -52,24 +52,24 @@ BEGIN
       -- Sem checar o tipo da coluna (text[] no replay, jsonb em produção): a linha vira
       -- jsonb e os campos saem de um caminho que serve para os dois formatos.
       SELECT COALESCE(
-               CASE WHEN btrim(x.campos) LIKE '[%'
-                    THEN ARRAY(SELECT e.v FROM jsonb_array_elements_text(x.campos::jsonb) e(v))
-                    ELSE btrim(x.campos, '{}')::text[] END,
+               -- to_jsonb() converte text[] e jsonb para o MESMO array JSON; não há
+               -- adivinhação de tipo nem cast que só valha em um dos ambientes.
+               ARRAY(SELECT e.v FROM jsonb_array_elements_text(
+                       CASE jsonb_typeof(to_jsonb(c0) -> 'campos_validacao')
+                         WHEN 'array' THEN to_jsonb(c0) -> 'campos_validacao'
+                         WHEN 'string' THEN (to_jsonb(c0) ->> 'campos_validacao')::jsonb
+                         ELSE NULL END) e(v)),
                ARRAY[]::text[]) AS campos,
-             x.tolerancia_dias * 1440 AS tempo,
-             'configuracoes_duplicidade'::text AS origem, x.created_at, x.id
+             c0.tolerancia_dias * 1440 AS tempo,
+             'configuracoes_duplicidade'::text AS origem, c0.created_at, c0.id
       FROM (
-        SELECT c0.*,
-               COALESCE(to_jsonb(c0) ->> 'campos_validacao', '') AS campos
-          FROM (
-            SELECT c1.* FROM public.configuracoes_duplicidade c1
-            WHERE c1.empresa_id = p_novo.empresa_id AND c1.ativo
-            ORDER BY c1.versao DESC, c1.created_at DESC
-            LIMIT 1
-          ) c0
-      ) c
-      CROSS JOIN LATERAL (SELECT c.campos AS campos, c.tolerancia_dias AS tolerancia_dias,
-                                 c.created_at AS created_at, c.id AS id) x
+        SELECT c1.* FROM public.configuracoes_duplicidade c1
+        WHERE c1.empresa_id = p_novo.empresa_id AND c1.ativo
+        ORDER BY c1.versao DESC, c1.created_at DESC
+        LIMIT 1
+      ) c0
+      CROSS JOIN LATERAL (SELECT c0.tolerancia_dias AS tolerancia_dias,
+                                 c0.created_at AS created_at, c0.id AS id) x
       WHERE x.tolerancia_dias > 0
         AND NOT EXISTS (SELECT 1 FROM ativas)
     )
