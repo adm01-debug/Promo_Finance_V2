@@ -10,7 +10,12 @@
 -- (Etapa 221): o PostgREST corta a leitura crua em 1.000 linhas sem avisar.
 -- security_invoker = true herda a RLS de admin da tabela base.
 --
--- Reverter: DROP VIEW public.vw_navegacao_7d; DROP VIEW public.vw_navegacao_voltar_7d;
+-- Reverter: as duas views JA existiam antes desta migration (vieram junto com
+-- o hook useNavegacao7d). Ela so reescreve a definicao, entao a volta e
+-- restaurar a definicao anterior — NUNCA dropar as views, que continuariam
+-- sendo usadas pelo painel de navegacao.
+-- Volta: CREATE OR REPLACE VIEW public.vw_navegacao_7d / _voltar_7d com a
+-- definicao da versao anterior da branch claude/feat-recupera-funil-offline-261224-2350.
 --
 -- Recuperada da branch local claude/feat-recupera-funil-offline-261224-2350:
 -- o hook useNavegacao7d (N-151/N-152) consulta estas views, mas a migration
