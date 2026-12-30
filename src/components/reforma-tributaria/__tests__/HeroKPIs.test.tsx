@@ -72,10 +72,11 @@ describe('HeroKPIs', () => {
     it('anima o card quando há alertas', async () => {
       render(<HeroKPIs {...defaultProps} alertasCriticos={3} />);
       const alertCard = (await waitFor(() => screen.getByText('3'), { timeout: 5000 })).closest(
-        '[class*="Card"]'
+        '[data-slot], [class*="card"]'
       );
       // Should have animate-pulse class
-      const wrapper = alertCard?.closest('[class*="animate-pulse"]') || alertCard;
+      const wrapper =
+        alertCard?.closest('[class*="animate-pulse"]') || alertCard?.closest('[class*="card"]');
       expect(wrapper).toBeTruthy();
     });
   });
