@@ -5,6 +5,11 @@ create extension if not exists pgtap;
 
 select plan(4);
 
+-- O replay nao tem notas_fiscais.xml_url (existe em producao, veio por fora das
+-- migrations). A coluna e criada aqui so para o teste rodar nos dois ambientes;
+-- o gatilho real a le e a migration nao a toca.
+alter table public.notas_fiscais add column if not exists xml_url text;
+
 -- 1. o destino assina o tipo
 select ok(
   exists (select 1 from public.evento_destinos d
@@ -27,10 +32,11 @@ values ('e2720000-0000-4000-8000-0000000000aa', 'CH-E272-1', 'PED-9272');
 
 -- 2. o aviso entrou na outbox para o supply
 select ok(
-  exists (select 1 from public.outbox o
-           join public.notas_fiscais n on o.chave_unica like 'nf.autorizada:' || n.id::text || ':%'
-          where n.id = 'e2720000-0000-4000-8000-0000000000aa'
-            and o.destino = 'supply'),
+  exists (select 1 from public.outbox_entregas e
+            join public.outbox o on o.evento_id = e.evento_id
+           where o.tipo = 'nf.autorizada'
+             and o.chave_unica like 'nf.autorizada:e2720000-0000-4000-8000-0000000000aa:%'
+             and e.destino = 'supply'),
   'a NF autorizada enfileirou o aviso para o supply');
 
 -- 3. o fato nao se perdeu e o vinculo ficou marcado
@@ -45,7 +51,8 @@ update public.nota_fiscal_pedidos
  where nota_fiscal_id = 'e2720000-0000-4000-8000-0000000000aa';
 select is(
   (select count(*)::int from public.outbox o
-    where o.chave_unica like 'nf.autorizada:e2720000-0000-4000-8000-0000000000aa:%'),
+    where o.tipo = 'nf.autorizada'
+      and o.chave_unica like 'nf.autorizada:e2720000-0000-4000-8000-0000000000aa:%'),
   1,
   'a mesma NF nao publica duas vezes');
 
