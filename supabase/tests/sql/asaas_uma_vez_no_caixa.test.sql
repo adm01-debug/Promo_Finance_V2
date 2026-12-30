@@ -4,7 +4,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(40);
+SELECT plan(43);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, gen_random_uuid() AS semconta,
   gen_random_uuid() AS asaas, gen_random_uuid() AS itau, gen_random_uuid() AS forn, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
@@ -109,6 +109,26 @@ SELECT pg_temp.conta('pb', 500), pg_temp.apr('pb');
 SELECT is(pg_temp.concilia('pa1', 'pb') || ' ' || pg_temp.caixa('pb'), 'Esta linha do extrato já foi conciliada nada', 'nem serve para pagar outra conta');
 SELECT is(pg_temp.linha('ra1', 1000) || ' ' || pg_temp.linha('ra2', -1.99) || ' ' || pg_temp.linha('ra3', 1000), 'ligada ligada ligada', 'cobrança, tarifa e a primeira entrada devolvida acham as linhas delas');
 SELECT is(pg_temp.linha('ra4', -1000) || ' ' || pg_temp.linha('ra5', 1000), 'ligada solta', 'a devolução também; uma linha a mais fica para uma pessoa');
+
+-- 3b. O gatilho do extrato roda de verdade, pelo banco ----------------------------------------------------------------------
+-- O INSERT e a UPDATE abaixo passam pelo gatilho, nao pela API. Se ele chamasse uma funcao de gatilho por
+-- PERFORM, nada se ligaria e a linha ficaria "solta" -- o teste acusaria.
+CREATE TEMP TABLE _g AS SELECT gen_random_uuid() AS trx, gen_random_uuid() AS mov;
+-- Extrato JA importado, sem lancamento ligado: o lancamento de entrada que chega depois se liga a ele.
+INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
+SELECT _g.trx, asaas, hoje, '_t extrato antes do lancamento', 45.45, 'credito', false, 'pendente' FROM _g, _fx;
+INSERT INTO public.movimentacoes (id, empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, origem, ref_origem)
+SELECT _g.mov, empresa, asaas, 'entrada', 45.45, hoje, '_t lancamento depois do extrato', 'teste', 'pix:' || gen_random_uuid() FROM _g, _fx;
+SELECT is((SELECT COUNT(*)::int FROM public.movimentacoes m, _g WHERE m.id = _g.mov AND m.transacao_bancaria_id = _g.trx), 1,
+  'lancamento que chega depois se liga ao extrato ja importado (gatilho de movimentacoes)');
+SELECT is((SELECT COUNT(*)::int FROM public.transacoes_bancarias t, _g WHERE t.id = _g.trx AND t.conciliada), 1,
+  'e a linha do extrato fica conciliada com ele');
+-- Pagamento por PIX JA lancado dentro da conta, sem extrato: a linha que chega depois se liga a ele.
+SELECT pg_temp.conta('px', 55.55), pg_temp.apr('px'), pg_temp.pix('px', 55.55), pg_temp.banco('px55.55', 'DONE');
+INSERT INTO public.transacoes_bancarias (conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
+SELECT asaas, hoje, '_t extrato do pagamento por pix', -55.55, 'debito', false, 'pendente' FROM _fx;
+SELECT is((SELECT COUNT(*)::int FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id('px') AND m.transacao_bancaria_id IS NOT NULL), 1,
+  'extrato que chega depois se liga ao pagamento ja lancado (gatilho de transacoes_bancarias)');
 
 -- 4. Extrato ANTES do aviso do banco ------------------------------------------------------------------------------------------
 SELECT pg_temp.conta('pc', 120), pg_temp.apr('pc'), pg_temp.pix('pc', 120);
