@@ -263,6 +263,8 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
                 status: statusOrfao,
                 link_fatura: payment.invoiceUrl ?? null,
                 link_boleto: payment.bankSlipUrl ?? null,
+                // O número do título vai para a coluna que a tela lê (`nosso_numero`).
+                nosso_numero: payment.invoiceNumber ?? null,
                 metadata: {
                   origem: 'webhook_sem_titulo',
                   evento: event,

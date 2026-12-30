@@ -272,6 +272,7 @@ Deno.test(
           dueDate: '2026-12-10',
           paymentDate: '2026-12-09',
           externalReference: 'pedido-9981',
+          invoiceNumber: 'inv_123',
         },
       },
       headers: headersAsaas(),
@@ -285,6 +286,9 @@ Deno.test(
     assertEquals(orfao?.tipo, 'pix');
     assertEquals(orfao?.valor, 320.5);
     assertEquals(orfao?.data_pagamento, '2026-12-09');
+
+    // O número do título vai para a coluna que a tela lê (`nosso_numero`).
+    assertEquals((orfao as Record<string, unknown> | undefined)?.nosso_numero, 'inv_123');
     // Empresa é obrigatória no banco e o cliente é o id local, não o `cus_…`.
     assertEquals(orfao?.empresa_id, 'emp-2');
     assertEquals(orfao?.asaas_customer_id, 'cli-9');

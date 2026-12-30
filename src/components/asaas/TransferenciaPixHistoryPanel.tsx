@@ -11,8 +11,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, RefreshCw, Download } from 'lucide-react';
+import { Search, RefreshCw, Download, Send } from 'lucide-react';
 import { useAsaas } from '@/hooks/useAsaas';
+import { TransferenciaPixDialog } from './TransferenciaPixDialog';
 import { formatCurrency } from '@/lib/currency';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -40,6 +41,7 @@ interface TransferenciaPixItem {
 }
 
 export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
+  const [transferirOpen, setTransferirOpen] = useState(false);
   const { transfers, loadingTransfers, sincronizarTransferencia } = useAsaas(empresaId);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -118,10 +120,18 @@ export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Histórico de Cashout Pix</CardTitle>
-          <CardDescription>
-            Visualização de todas as transferências realizadas via Asaas
-          </CardDescription>
+          <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+            <div>
+              <CardTitle>Histórico de Cashout Pix</CardTitle>
+              <CardDescription>
+                Visualização de todas as transferências realizadas via Asaas
+              </CardDescription>
+            </div>
+            <Button size="sm" onClick={() => setTransferirOpen(true)}>
+              <Send className="mr-2 h-4 w-4" />
+              Nova transferência Pix
+            </Button>
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
@@ -194,6 +204,11 @@ export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
           </Table>
         </CardContent>
       </Card>
+      <TransferenciaPixDialog
+        open={transferirOpen}
+        onOpenChange={setTransferirOpen}
+        empresaId={empresaId}
+      />
     </div>
   );
 }

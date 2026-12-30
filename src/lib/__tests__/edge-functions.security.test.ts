@@ -98,6 +98,12 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // não o nome do helper.
   'eventos-inbox':
     /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+  // index.ts:46-64 — chave do consumidor em X-Indicadores-Chave; sem ela 401
+  // (`credencial_ausente`) e, quando o RPC recusa o hash, 401
+  // (`credencial_recusada`). A comparação real é o RPC contra
+  // `indicadores_chaves_leitura`; o gate cobra que a ausência e a recusa
+  // virem 401, não que o cabeçalho seja lido.
+  'indicadores-360': /UNAUTHORIZED[\s\S]{0,600}(?:credencial_ausente|credencial_recusada)/,
   // tarefas-api/index.ts:16 e tarefas-inbox/index.ts:18 — handlers do kit
   // promo-tarefas autenticados pela assinatura HMAC (a comparação vive em
   // promo-tarefas/assinatura.ts, chamada pelo handler); o segredo vem de

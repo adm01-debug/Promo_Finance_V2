@@ -45,14 +45,14 @@ export function AsaasHeader({
   loadingSaldo,
   onConsultarSaldo,
   onOpenClientes,
-  onOpenPix,
+  onIrParaContasPagar,
   onNovaCobranca,
 }: {
   saldo: SaldoAsaas | null;
   loadingSaldo: boolean;
   onConsultarSaldo: () => void;
   onOpenClientes: () => void;
-  onOpenPix: () => void;
+  onIrParaContasPagar: () => void;
   onNovaCobranca: () => void;
 }) {
   return (
@@ -71,7 +71,11 @@ export function AsaasHeader({
         <Button variant="outline" size="sm" onClick={onOpenClientes}>
           <Users className="h-4 w-4 mr-1" /> Clientes
         </Button>
-        <Button variant="outline" size="sm" onClick={onOpenPix}>
+        {/* Pagamento sai só por Contas a Pagar: lá a chave é conferida contra a cadastrada e
+            validada (24 h + videochamada), a conta a pagar é obrigatória e a alçada vale.
+            O atalho "Pix" que existia aqui mandava valor e chave digitados direto ao Asaas,
+            sem título e sem chave validada, e contornava essas travas. Ver E266. */}
+        <Button variant="outline" size="sm" onClick={onIrParaContasPagar}>
           <Send className="h-4 w-4 mr-1" /> Pix
         </Button>
         <Button onClick={onNovaCobranca}>
