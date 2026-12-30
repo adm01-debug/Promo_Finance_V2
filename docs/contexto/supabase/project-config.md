@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 0 |
 
 ```json
 {
@@ -18,32 +18,7 @@
     "region": "us-east-1",
     "walg_enabled": true
   },
-  "branches": [
-    {
-      "git_branch": "claude/fix-entrada-contada-no-servidor-261227-0951",
-      "id": "d983912d-00a1-468e-9556-19a9fb9e6f12",
-      "is_default": false,
-      "name": "claude/fix-entrada-contada-no-servidor-261227-0951",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "copilot/fix-bitrix24-fase4-renumera-3012310250",
-      "id": "9fa690c9-3488-4034-8b39-3886ebbe9e54",
-      "is_default": false,
-      "name": "copilot/fix-bitrix24-fase4-renumera-3012310250",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
-      "git_branch": "main",
-      "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",
-      "is_default": true,
-      "name": "main",
-      "persistent": false,
-      "status": "FUNCTIONS_FAILED"
-    }
-  ],
+  "branches": [],
   "custom_hostname": null,
   "network_restrictions": {
     "config": {
