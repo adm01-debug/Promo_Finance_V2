@@ -42,8 +42,11 @@ INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
 SELECT empresa, pagador, '_t Promo', '12345678000199' FROM _fx;
 INSERT INTO public.user_empresas (user_id, empresa_id, ativo)
 SELECT u, empresa, true FROM _fx, LATERAL (VALUES (pagador), (leitor)) v(u);
-INSERT INTO public.user_roles (user_id, role) SELECT pagador, 'financeiro' FROM _fx;
-INSERT INTO public.user_roles (user_id, role) SELECT leitor, 'visualizador' FROM _fx;
+-- handle_new_user (gatilho em auth.users) já cria o papel de todo usuário novo:
+-- 'admin' para o primeiro do banco e 'visualizador' para os demais. Por isso aqui
+-- não se insere papel, ajusta-se o que o gatilho deixou (a chave é user_id+role).
+UPDATE public.user_roles SET role = 'financeiro' WHERE user_id = (SELECT pagador FROM _fx);
+UPDATE public.user_roles SET role = 'visualizador' WHERE user_id = (SELECT leitor FROM _fx);
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id)
 SELECT fornecedor, '_t Fabrica', '11.222.333/0001-81', empresa FROM _fx;
 
