@@ -1,4 +1,4 @@
---- Desfaz 20261231090000_e266_bloqueio_vale_pela_chave.sql
+--- Desfaz 20261231223000_e266_bloqueio_vale_pela_chave.sql
 -- Volta reservar_pix_fornecedor e aplica_chave_pix_singu ao comportamento
 -- anterior (bloqueio so no fornecedor ligado ao Singu) e remove o predicado.
 -- Reconstroi as funcoes a partir do proprio pg_get_functiondef, sem assinatura
