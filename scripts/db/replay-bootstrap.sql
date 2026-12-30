@@ -87,8 +87,17 @@ CREATE TABLE IF NOT EXISTS storage.objects (
 CREATE OR REPLACE FUNCTION storage.foldername(name text) RETURNS text[] LANGUAGE sql IMMUTABLE AS $f$ SELECT string_to_array(name, '/') $f$;
 -- vault (secrets)
 CREATE TABLE IF NOT EXISTS vault.secrets (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text UNIQUE, secret text, created_at timestamptz DEFAULT now()
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text UNIQUE, secret text, description text, created_at timestamptz DEFAULT now()
 );
+-- A plataforma Supabase entrega vault.create_secret; sem ela a migration e as
+-- provas que gravam segredo de destino abortam no replay.
+CREATE OR REPLACE FUNCTION vault.create_secret(new_secret text, new_name text, new_description text DEFAULT NULL)
+RETURNS uuid LANGUAGE sql AS $f$
+  INSERT INTO vault.secrets (name, secret, description)
+  VALUES (new_name, new_secret, new_description)
+  ON CONFLICT (name) DO UPDATE SET secret = EXCLUDED.secret
+  RETURNING id
+$f$;
 -- controle de migrations: criado pelo CLI do Supabase, não por migration
 CREATE SCHEMA IF NOT EXISTS supabase_migrations;
 CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (
