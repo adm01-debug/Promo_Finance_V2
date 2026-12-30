@@ -7,7 +7,7 @@
 -- Prova o defeito do laudo do Comex (#1512): o gatilho de log de contas_receber
 -- chamava registrar_evento_receber, que exigia auth.uid(); sem JWT o RAISE
 -- abortava a transacao e o dinheiro nao entrava. Cada caso abaixo e um caminho
--- de dinheiro que so passa depois da 20261231090000.
+-- de dinheiro que so passa depois da 20261231200100.
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;

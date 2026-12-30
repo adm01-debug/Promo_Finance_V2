@@ -1,4 +1,4 @@
--- Desfazer de 20261229190600_asaas_entra_uma_vez_no_caixa.sql (#1512, sucede #1483 e #1503).
+-- Desfazer de 20261231200000_asaas_entra_uma_vez_no_caixa.sql (#1512, sucede #1483 e #1503).
 \set ON_ERROR_STOP on
 BEGIN;
 DROP TRIGGER IF EXISTS "trg_cobranca_entra_no_caixa" ON public.asaas_payments;
