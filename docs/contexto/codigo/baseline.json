@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9692f07b45bcf633730d52ee80d082976a6850f",
+  "commit": "7401648b3b9d4ce20d7e5b38166b154a7a1af18a",
   "branch": "main",
-  "data_commit": "2026-12-29T21:41:49-03:00",
+  "data_commit": "2026-12-29T22:16:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "7401648",
+    "data": "2026-12-29",
+    "assunto": "fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)"
+   },
    {
     "sha": "b9692f0",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "23c4cf3",
     "data": "2026-12-28",
     "assunto": "chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)"
-   },
-   {
-    "sha": "8fd7822",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump react-day-picker from 10.0.2 to 10.0.3 (#1471)"
    }
   ],
-  "arquivos_mudados_7d": 1402,
+  "arquivos_mudados_7d": 1405,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 799
+    "mudancas": 797
    },
    {
     "pasta": "src/components/contabilidade",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 618
+    "mudancas": 617
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 562
+    "mudancas": 561
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 529
+    "mudancas": 522
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 481
+    "mudancas": 474
    },
    {
     "pasta": "src/components/contas-receber",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/nfe",
-    "mudancas": 219
+    "mudancas": 217
    },
    {
     "pasta": "src/components/conciliacao",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": ".env.example",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 338
+    "commits": 336
    },
    {
     "autor": "Copilot",
-    "commits": 56
+    "commits": 54
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5616,
+  "arquivos_total": 5619,
   "arquivos_codigo": 3636,
   "linhas_codigo": 609601,
   "rotas": 138,
@@ -338,12 +338,12 @@
   "hooks": 366,
   "edge_functions": 126,
   "tabelas": 392,
-  "migrations": 1311,
+  "migrations": 1312,
   "cron_jobs": 42,
   "testes": 1134,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 280
+  "docs_md": 281
  },
  "por_pasta": {
   "docs/auditoria": {

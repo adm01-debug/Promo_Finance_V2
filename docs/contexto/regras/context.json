@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9692f07b45bcf633730d52ee80d082976a6850f",
+  "sha": "7401648b3b9d4ce20d7e5b38166b154a7a1af18a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 01:04 UTC",
-  "files_total": 5649,
-  "code_files": 5084,
-  "code_lines": 741534
+  "generated_at": "2026-12-30 01:36 UTC",
+  "files_total": 5652,
+  "code_files": 5086,
+  "code_lines": 741650
  },
  "version": "1.3.2",
- "facts_hash": "4457289cc6d01046",
+ "facts_hash": "92906807d1982b7a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1934,
    ".tsx": 1549,
-   ".sql": 1447,
+   ".sql": 1449,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -69439,6 +69439,7 @@
    "supabase/migrations/20261229203600_vw_navegacao_7d.sql",
    "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql",
    "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
+   "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69497,6 +69498,7 @@
    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
    "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
    "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
+   "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -84775,6 +84777,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.chave_pix_singu_vinculavel",
+    "objkind": "function",
+    "roles": "postgres, supabase_admin, service_role",
+    "src": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.chave_pix_singu_vinculavel",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql"
    },
    {
     "kind": "revoke",
@@ -102421,8 +102439,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1311,
-   "lines": 131704,
+   "files": 1312,
+   "lines": 131772,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102626,8 +102644,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 3,
-   "lines": 196,
+   "files": 4,
+   "lines": 244,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102636,7 +102654,8 @@
    "file_list": [
     "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
     "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
-    "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql"
+    "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
+    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql"
    ]
   }
  ],
@@ -237870,6 +237889,7 @@
    "supabase/migrations/20261229203600_vw_navegacao_7d.sql",
    "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql",
    "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
+   "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -253373,6 +253393,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.chave_pix_singu_vinculavel",
+    "objkind": "function",
+    "roles": "postgres, supabase_admin, service_role",
+    "src": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.chave_pix_singu_vinculavel",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql"
    },
    {
     "kind": "revoke",
@@ -361266,6 +361302,11 @@
    "lines": 97,
    "uses_service_role": true
   },
+  "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql": {
+   "path": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+   "lines": 68,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -361811,13 +361852,28 @@
   "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql": {
    "path": "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
    "lines": 65
+  },
+  "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql": {
+   "path": "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+   "lines": 48
   }
  },
  "git": {
-  "sha": "b9692f07b45bcf633730d52ee80d082976a6850f",
+  "sha": "7401648b3b9d4ce20d7e5b38166b154a7a1af18a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7401648",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)",
+    "files": [
+     "ENSAIO-E266-VIDEO.md",
+     "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql"
+    ]
+   },
    {
     "sha": "b9692f0",
     "date": "2026-12-29",
@@ -362394,21 +362450,6 @@
      "scripts/ci/github-settings-baseline.json",
      "scripts/ci/github-settings-guard.mjs",
      "scripts/ci/github-settings-guard.unit.mjs"
-    ]
-   },
-   {
-    "sha": "0c88d1f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix: administrador segue o vínculo com a empresa em todas as tabelas [DDL] (#1449)",
-    "files": [
-     "scripts/integrity/16_isolamento_empresa.sql",
-     "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-     "scripts/security/test-canonical-db-gates.mjs",
-     "scripts/security/test-canonical-db-gates.test.mjs",
-     "supabase/migrations/20261229160100_escopo_do_administrador.sql",
-     "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
-     "supabase/tests/sql/escopo_do_administrador.test.sql"
     ]
    }
   ],

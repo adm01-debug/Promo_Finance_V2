@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b9692f07b45bcf633730d52ee80d082976a6850f` (2026-12-29T21:41:49-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7401648b3b9d4ce20d7e5b38166b154a7a1af18a` (2026-12-29T22:16:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3484), SQL (1447), Markdown (280), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3484), SQL (1449), Markdown (281), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5616 |
+| arquivos_total | 5619 |
 | arquivos_codigo | 3636 |
 | linhas_codigo | 609601 |
 | rotas | 138 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 366 |
 | edge_functions | 126 |
 | tabelas | 392 |
-| migrations | 1311 |
+| migrations | 1312 |
 | cron_jobs | 42 |
 | testes | 1134 |
 | workflows | 25 |
 | scripts | 140 |
-| docs_md | 280 |
+| docs_md | 281 |
 
 ## Onde ficam as coisas
 - telas: src/pages (135)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
-- docs: docs (64), (raiz) (20), .github (2)
+- docs: docs (64), (raiz) (21), .github (2)
 - nomenclatura: {"componentes":"PascalCase (92%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
@@ -509,10 +509,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/integrations/supabase/types.ts (24)
 - env.manifest.json (23)
-- package.json (18)
+- package.json (17)
 - scripts/integrity/baseline/schema-counts.json (17)
 - .github/workflows/ci.yml (16)
-- bun.lock (16)
+- bun.lock (15)
 - .env.example (13)
 - docs/ci/README.md (13)
 - supabase/functions/_shared/create-handler-gate_test.ts (13)
@@ -618,6 +618,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CHANGELOG.md` — Changelog (123 linhas)
 - `CLAUDE.md` (1 linhas)
 - `CONTRIBUTING.md` — 🤝 Guia de Contribuição (285 linhas)
+- `ENSAIO-E266-VIDEO.md` — ENSAIO — E266 (ressalva do Comex na #1497): chave sem video nao derruba o lote (71 linhas)
 - `ENSAIO-E266.md` — Ensaio E266 — chave do Singu sem titular não derruba a sincronização (35 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Finance v2 (778 linhas)
 - `EXECAO_RESTYLE_METRONIC_V9.md` — EXCEÇÃO FORMAL: Epic de Restyle Metronic v9 (118 linhas)
@@ -700,6 +701,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `7401648` fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)
 - 2026-12-29 `b9692f0` fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)
 - 2026-12-29 `05e136f` fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)
 - 2026-12-29 `3095102` fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)
@@ -714,7 +716,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `d45d31a` fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)
 - 2026-12-29 `b163901` chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)
 - 2026-12-29 `845342f` feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)
-- 2026-12-29 `b0d8707` fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

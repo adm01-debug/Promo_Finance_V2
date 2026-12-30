@@ -34,7 +34,7 @@
   ],
   "docs": [
    "docs (64)",
-   "(raiz) (20)",
+   "(raiz) (21)",
    ".github (2)"
   ]
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)",
    "fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)",
    "fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)",
    "fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)",
-   "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)",
-   "feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)"
+   "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

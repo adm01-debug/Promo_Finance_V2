@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (3484)",
-   "SQL (1447)",
-   "Markdown (280)",
+   "SQL (1449)",
+   "Markdown (281)",
    "JSON (118)",
    "JavaScript (109)",
    "Python (46)",
@@ -1052,6 +1052,11 @@
    "arquivo": "CONTRIBUTING.md",
    "titulo": "🤝 Guia de Contribuição",
    "linhas": 285
+  },
+  {
+   "arquivo": "ENSAIO-E266-VIDEO.md",
+   "titulo": "ENSAIO — E266 (ressalva do Comex na #1497): chave sem video nao derruba o lote",
+   "linhas": 71
   },
   {
    "arquivo": "ENSAIO-E266.md",
