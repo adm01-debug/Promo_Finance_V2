@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa` (2026-12-30T11:07:29-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db8f109010ac137effa60ab8de9462edd13d05f5` (2026-12-30T15:44:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3485), SQL (1457), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3485), SQL (1459), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5629 |
+| arquivos_total | 5631 |
 | arquivos_codigo | 3637 |
 | linhas_codigo | 609860 |
 | rotas | 138 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 366 |
 | edge_functions | 126 |
 | tabelas | 393 |
-| migrations | 1313 |
+| migrations | 1314 |
 | cron_jobs | 42 |
 | testes | 1134 |
 | workflows | 25 |
@@ -512,16 +512,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (18)
 - scripts/integrity/baseline/schema-counts.json (17)
 - bun.lock (16)
-- .github/workflows/ci.yml (15)
+- .github/workflows/ci.yml (14)
 - docs/ci/README.md (13)
 - .env.example (12)
 - scripts/integrity/baseline/expected-policies.json (12)
 - src/pages/Relatorios.tsx (12)
 - supabase/functions/_shared/create-handler-gate_test.ts (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
-- scripts/automation.config.json (11)
 - src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
 - docs/FUNCIONALIDADES_SEM_UI.md (10)
+- docs/RUNBOOK.md (10)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `db8f109` fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)
 - 2026-12-30 `84dd9a5` fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)
 - 2026-12-29 `b587d5e` fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)
 - 2026-12-29 `3b6736c` fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `3095102` fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)
 - 2026-12-29 `1861ff9` fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)
 - 2026-12-29 `2e046a2` feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)
-- 2026-12-29 `0615a52` feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

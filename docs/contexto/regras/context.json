@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa",
+  "sha": "db8f109010ac137effa60ab8de9462edd13d05f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 14:20 UTC",
-  "files_total": 5662,
-  "code_files": 5095,
-  "code_lines": 742538
+  "generated_at": "2026-12-30 18:52 UTC",
+  "files_total": 5664,
+  "code_files": 5097,
+  "code_lines": 742726
  },
  "version": "1.3.2",
- "facts_hash": "f39a9ef039a3b79c",
+ "facts_hash": "95493e871583e936",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1935,
    ".tsx": 1549,
-   ".sql": 1457,
+   ".sql": 1459,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -58224,6 +58224,22 @@
      "private"
     ]
    },
+   "notas_fiscais_publica_nf_autorizada_do_vinculo": {
+    "args": "p_nota_fiscal_id uuid, p_champions_pedido_id text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_nf record; v_vinculo record; v_saiu text; v_evento_id uuid; begin select id, numero, serie, chave_acesso, data_emissao, valor_total, xml_url, empresa_id into v_nf from public.notas_fiscais where id = p_nota_fiscal_id and status = 'autorizada'; if not found then return null; end if; select champions_pedido_id, remessa_id, pedido_numero, despacho_limite, evento_id into v_vinculo from public.nota_fiscal_pedidos where nota_fiscal_id = p_nota_fiscal_id and champions_pedido_id = p_champions_pedido_id; if not found or v_vinculo.evento_id is not null then return null; end if; v_saiu := public.eventos_publicar( 'nf.autorizada', 'finance', jsonb_strip_nulls(jsonb_build_object( 'numero', v_nf …",
+    "raises": [],
+    "tables": [
+     "nota_fiscal_pedidos",
+     "notas_fiscais",
+     "v_nf",
+     "v_vinculo"
+    ]
+   },
    "decidir_desfazer_pagamento": {
     "args": "",
     "returns": "?",
@@ -68851,6 +68867,7 @@
    "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
    "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+   "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -68917,6 +68934,7 @@
    "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
    "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+   "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -101927,8 +101945,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1313,
-   "lines": 131988,
+   "files": 1314,
+   "lines": 132089,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102151,8 +102169,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 11,
-   "lines": 656,
+   "files": 12,
+   "lines": 743,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102169,7 +102187,8 @@
     "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
-    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql"
+    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+    "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql"
    ]
   }
  ],
@@ -223032,6 +223051,22 @@
      "private"
     ]
    },
+   "notas_fiscais_publica_nf_autorizada_do_vinculo": {
+    "args": "p_nota_fiscal_id uuid, p_champions_pedido_id text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_nf record; v_vinculo record; v_saiu text; v_evento_id uuid; begin select id, numero, serie, chave_acesso, data_emissao, valor_total, xml_url, empresa_id into v_nf from public.notas_fiscais where id = p_nota_fiscal_id and status = 'autorizada'; if not found then return null; end if; select champions_pedido_id, remessa_id, pedido_numero, despacho_limite, evento_id into v_vinculo from public.nota_fiscal_pedidos where nota_fiscal_id = p_nota_fiscal_id and champions_pedido_id = p_champions_pedido_id; if not found or v_vinculo.evento_id is not null then return null; end if; v_saiu := public.eventos_publicar( 'nf.autorizada', 'finance', jsonb_strip_nulls(jsonb_build_object( 'numero', v_nf …",
+    "raises": [],
+    "tables": [
+     "nota_fiscal_pedidos",
+     "notas_fiscais",
+     "v_nf",
+     "v_vinculo"
+    ]
+   },
    "decidir_desfazer_pagamento": {
     "args": "",
     "returns": "?",
@@ -237291,6 +237326,7 @@
    "nfe_link_conta_pagar",
    "nfe_suggest_contas_pagar",
    "nfe_unlink_conta_pagar",
+   "notas_fiscais_publica_nf_autorizada_do_vinculo",
    "notificar_bloqueio_duplicidade",
    "notify_performance_alert_trigger",
    "ocorrencias_da_compra",
@@ -360495,6 +360531,10 @@
    "lines": 68,
    "uses_service_role": true
   },
+  "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql": {
+   "path": "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
+   "lines": 101
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -361106,13 +361146,27 @@
   "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql": {
    "path": "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
    "lines": 48
+  },
+  "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql": {
+   "path": "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+   "lines": 87
   }
  },
  "git": {
-  "sha": "84dd9a502c2a81fff7c2efe68ec4ef3985ae96aa",
+  "sha": "db8f109010ac137effa60ab8de9462edd13d05f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "db8f109",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)",
+    "files": [
+     "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
+     "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql"
+    ]
+   },
    {
     "sha": "84dd9a5",
     "date": "2026-12-30",
@@ -361586,26 +361640,16 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "31f2e0a",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "bun.lock",
-    6
+    5
    ],
    [
     "package.json",
-    6
+    5
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -361630,6 +361674,14 @@
    [
     "supabase/tests/sql/alcada_pela_api.test.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -361669,14 +361721,6 @@
    ],
    [
     "ENSAIO-1494.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
-    1
-   ],
-   [
-    "ENSAIO-E266-VIDEO.md",
     1
    ]
   ]

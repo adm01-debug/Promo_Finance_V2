@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84dd9a502c` · branch `main` · 2026-12-30 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db8f109010` · branch `main` · 2026-12-30 18:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -735,6 +735,7 @@
 - `nfe_link_conta_pagar`
 - `nfe_suggest_contas_pagar`
 - `nfe_unlink_conta_pagar`
+- `notas_fiscais_publica_nf_autorizada_do_vinculo`
 - `notificar_bloqueio_duplicidade`
 - `notify_performance_alert_trigger`
 - `ocorrencias_da_compra`
