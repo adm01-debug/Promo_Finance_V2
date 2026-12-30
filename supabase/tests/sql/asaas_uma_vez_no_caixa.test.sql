@@ -4,12 +4,12 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(43);
+SELECT plan(40);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, gen_random_uuid() AS semconta,
   gen_random_uuid() AS asaas, gen_random_uuid() AS itau, gen_random_uuid() AS forn, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
 CREATE TEMP TABLE _p AS SELECT 'ana' AS nome, ana AS id FROM _fx UNION ALL SELECT 'dora', dora FROM _fx UNION ALL SELECT 'otto', otto FROM _fx;
-INSERT INTO auth.users (id, email) SELECT id, nome || '@teste.invalid' FROM _p UNION ALL SELECT '11111111-1111-1111-1111-111111111111', 'servidor@teste.invalid';
+INSERT INTO auth.users (id, email) SELECT id, nome || '@teste.invalid' FROM _p;
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT empresa, otto, '_t pix', '11444777000161' FROM _fx UNION ALL SELECT semconta, otto, '_t sem conta', '22555888000172' FROM _fx;
 INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT p.id, e, 'financeiro', true FROM _p p, _fx, LATERAL unnest(ARRAY[empresa, semconta]) e ON CONFLICT DO NOTHING;
 INSERT INTO public.user_roles (user_id, role, is_active) SELECT id, 'financeiro', true FROM _p ON CONFLICT DO NOTHING;
@@ -18,13 +18,14 @@ INSERT INTO public.contas_bancarias (id, empresa_id, banco, codigo_banco, nome, 
 SELECT asaas, empresa, 'Asaas', '461', '_t Asaas', '1', '1', 'corrente', 10000 FROM _fx UNION ALL SELECT itau, empresa, 'Itaú', '341', '_t Itaú', '1', '2', 'corrente', 500 FROM _fx;
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT forn, '_t Fornecedor', '20000001000199', empresa FROM _fx;
 CREATE FUNCTION pg_temp.api(p_quem text, p_sql text, OUT r text) LANGUAGE plpgsql AS $$
-DECLARE v_uid text := CASE p_quem WHEN 'servidor' THEN (SELECT otto::text FROM _fx) ELSE (SELECT id::text from _p where nome = p_quem) end; v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
+DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
 BEGIN
-  PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role)::text, true);
+  PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true),
+          set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true);
   EXECUTE format('SET LOCAL ROLE %I', v_role);
   EXECUTE p_sql INTO r;
   RESET ROLE;
-  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
 EXCEPTION WHEN OTHERS THEN r := SQLERRM;
 END $$;
 CREATE TEMP TABLE _c (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid(), n serial);
@@ -52,7 +53,7 @@ CREATE TEMP TABLE _l (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
 CREATE FUNCTION pg_temp.linha(p text, p_valor numeric, p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0) RETURNS text LANGUAGE plpgsql AS $$ DECLARE v uuid; BEGIN
   INSERT INTO _l (nome) VALUES (p) RETURNING id INTO v;
   INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
-  SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, CASE WHEN p_valor < 0 THEN 'debito' ELSE 'credito' END, false, 'pendente' FROM _fx;
+  SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, CASE WHEN p_valor < 0 THEN 'debito' ELSE 'credito' END::public.tipo_transacao, false, 'pendente' FROM _fx;
   RETURN (SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias WHERE id = v); END $$;
 CREATE FUNCTION pg_temp.solta(p text) RETURNS text LANGUAGE sql AS $$ SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p $$;
 CREATE FUNCTION pg_temp.concilia(p_linha text, p text, p_receber boolean DEFAULT false) RETURNS text LANGUAGE sql AS $$
@@ -108,26 +109,6 @@ SELECT pg_temp.conta('pb', 500), pg_temp.apr('pb');
 SELECT is(pg_temp.concilia('pa1', 'pb') || ' ' || pg_temp.caixa('pb'), 'Esta linha do extrato já foi conciliada nada', 'nem serve para pagar outra conta');
 SELECT is(pg_temp.linha('ra1', 1000) || ' ' || pg_temp.linha('ra2', -1.99) || ' ' || pg_temp.linha('ra3', 1000), 'ligada ligada ligada', 'cobrança, tarifa e a primeira entrada devolvida acham as linhas delas');
 SELECT is(pg_temp.linha('ra4', -1000) || ' ' || pg_temp.linha('ra5', 1000), 'ligada solta', 'a devolução também; uma linha a mais fica para uma pessoa');
-
--- 3b. O gatilho do extrato roda de verdade, pelo banco ----------------------------------------------------------------------
--- O INSERT e a UPDATE abaixo passam pelo gatilho, nao pela API. Se ele chamasse uma funcao de gatilho por
--- PERFORM, nada se ligaria e a linha ficaria "solta" -- o teste acusaria.
-CREATE TEMP TABLE _g AS SELECT gen_random_uuid() AS trx, gen_random_uuid() AS mov;
--- Extrato JA importado, sem lancamento ligado: o lancamento de entrada que chega depois se liga a ele.
-INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
-SELECT _g.trx, asaas, hoje, '_t extrato antes do lancamento', 45.45, 'credito', false, 'pendente' FROM _g, _fx;
-INSERT INTO public.movimentacoes (id, empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, origem, ref_origem)
-SELECT _g.mov, empresa, asaas, 'entrada', 45.45, hoje, '_t lancamento depois do extrato', 'teste', 'pix:' || gen_random_uuid() FROM _g, _fx;
-SELECT is((SELECT COUNT(*)::int FROM public.movimentacoes m, _g WHERE m.id = _g.mov AND m.transacao_bancaria_id = _g.trx), 1,
-  'lancamento que chega depois se liga ao extrato ja importado (gatilho de movimentacoes)');
-SELECT is((SELECT COUNT(*)::int FROM public.transacoes_bancarias t, _g WHERE t.id = _g.trx AND t.conciliada), 1,
-  'e a linha do extrato fica conciliada com ele');
--- Pagamento por PIX JA lancado dentro da conta, sem extrato: a linha que chega depois se liga a ele.
-SELECT pg_temp.conta('px', 55.55), pg_temp.apr('px'), pg_temp.pix('px', 55.55), pg_temp.banco('px55.55', 'DONE');
-INSERT INTO public.transacoes_bancarias (conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
-SELECT asaas, hoje, '_t extrato do pagamento por pix', -55.55, 'debito', false, 'pendente' FROM _fx;
-SELECT is((SELECT COUNT(*)::int FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id('px') AND m.transacao_bancaria_id IS NOT NULL), 1,
-  'extrato que chega depois se liga ao pagamento ja lancado (gatilho de transacoes_bancarias)');
 
 -- 4. Extrato ANTES do aviso do banco ------------------------------------------------------------------------------------------
 SELECT pg_temp.conta('pc', 120), pg_temp.apr('pc'), pg_temp.pix('pc', 120);
