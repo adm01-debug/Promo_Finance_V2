@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: volta da migration da #1486 (registro operacional) (#1507)",
    "chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)",
    "fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)",
    "fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)",
-   "fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)",
-   "fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)"
+   "fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

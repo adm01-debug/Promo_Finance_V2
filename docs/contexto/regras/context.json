@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9dba2f445554bd1fd84d37590617f289188cbb60",
+  "sha": "0b79238e2f8919ce155129bd2d74531741c3f8cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 02:05 UTC",
-  "files_total": 5656,
-  "code_files": 5089,
-  "code_lines": 741984
+  "generated_at": "2026-12-30 02:07 UTC",
+  "files_total": 5657,
+  "code_files": 5090,
+  "code_lines": 742039
  },
  "version": "1.3.2",
- "facts_hash": "6ca0d33cc12dddab",
+ "facts_hash": "5eb0a3688759b062",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1934,
    ".tsx": 1549,
-   ".sql": 1452,
+   ".sql": 1453,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -68907,6 +68907,7 @@
    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql",
+   "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql",
    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
    "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
    "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
@@ -102111,8 +102112,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 6,
-   "lines": 362,
+   "files": 7,
+   "lines": 417,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102120,6 +102121,7 @@
    "imports_modules": [],
    "file_list": [
     "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql",
+    "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql",
     "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
     "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
@@ -360937,6 +360939,10 @@
    "path": "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql",
    "lines": 106
   },
+  "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql": {
+   "path": "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql",
+   "lines": 55
+  },
   "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql": {
    "path": "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
    "lines": 70
@@ -360959,10 +360965,19 @@
   }
  },
  "git": {
-  "sha": "9dba2f445554bd1fd84d37590617f289188cbb60",
+  "sha": "0b79238e2f8919ce155129bd2d74531741c3f8cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "0b79238",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix: volta da migration da #1486 (registro operacional) (#1507)",
+    "files": [
+     "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql"
+    ]
+   },
    {
     "sha": "9dba2f4",
     "date": "2026-12-29",
@@ -361466,66 +361481,6 @@
      "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
      "supabase/tests/sql/trava_pix_fornecedor.test.sql"
     ]
-   },
-   {
-    "sha": "6ff21dc",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat: saldo da compra, desfazer pagamento e fornecedor com cadastro [DDL] (#1459)",
-    "files": [
-     "docs/contratos/saldo-da-compra.md",
-     "scripts/integrity/baseline/allowed-empresa-id-nullable.json",
-     "src/components/admin/ExigenciaFornecedorCard.tsx",
-     "src/components/admin/__tests__/ExigenciaFornecedorCard.test.tsx",
-     "src/components/aprovacoes/AprovacoesPendentes.tsx",
-     "src/components/aprovacoes/ComprasEncerradasCard.tsx",
-     "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
-     "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
-     "src/components/aprovacoes/__tests__/ComprasEncerradasCard.test.tsx",
-     "src/components/aprovacoes/__tests__/PedidosDesfazerPagamento.test.tsx",
-     "src/components/contas-pagar/ContaPagarForm.helpers.ts",
-     "src/components/contas-pagar/ContaPagarForm.tsx",
-     "src/components/contas-pagar/ContaPagarForm.types.ts",
-     "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
-     "src/components/contas-pagar/ContasPagarTableRow.tsx",
-     "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
-     "src/components/contas-pagar/PagamentosDaContaDialog.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.types.ts",
-     "src/components/contas-pagar/__tests__/EscolherFornecedorDialog.test.tsx",
-     "src/components/contas-pagar/__tests__/PagamentosDaContaDialog.test.tsx",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.linkToast.test.tsx",
-     "src/components/contas-pagar/registrar-pagamento/AvisoFornecedorCadastro.tsx",
-     "src/components/contas-pagar/registrar-pagamento/AvisoParcelaEmEspera.tsx",
-     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-     "src/hooks/useDesfazerPagamento.ts",
-     "src/hooks/useExigenciaFornecedor.ts",
-     "src/hooks/useFornecedorDaConta.ts",
-     "src/hooks/useParcelaEmEspera.ts",
-     "src/hooks/useQuemPediu.ts",
-     "src/hooks/useSituacaoAprovacaoConta.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/singuWeb.ts",
-     "src/pages/Aprovacoes.tsx",
-     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-     "supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql",
-     "supabase/migrations/20261229170200_saldo_so_com_compra_completa.sql",
-     "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
-     "supabase/migrations/20261229170400_saldo_pelas_pecas_aprovadas_e_quem_pediu.sql",
-     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
-     "supabase/tests/sql/alcada_pela_api.test.sql",
-     "supabase/tests/sql/cadastro_do_singu.test.sql",
-     "supabase/tests/sql/desfazer_pagamento.test.sql",
-     "supabase/tests/sql/devolucao_sinal.test.sql",
-     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-     "supabase/tests/sql/ida_e_volta_supply.test.sql",
-     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
-     "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
-     "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-     "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -361539,42 +361494,14 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "supabase/tests/sql/alcada_pela_api.test.sql",
-    4
-   ],
-   [
-    "src/pages/Aprovacoes.tsx",
-    3
-   ],
-   [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    3
-   ],
-   [
-    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-    3
-   ],
-   [
-    "src/hooks/useSituacaoAprovacaoConta.ts",
-    3
-   ],
-   [
-    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    3
-   ],
-   [
-    "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
     3
    ],
    [
     "src/components/offline/OfflineBanner.tsx",
-    2
-   ],
-   [
-    "src/components/contas-pagar/ContaPagarForm.tsx",
     2
    ],
    [
@@ -361586,28 +361513,56 @@
     2
    ],
    [
-    "supabase/tests/sql/desfazer_pagamento.test.sql",
+    "src/pages/Aprovacoes.tsx",
     2
    ],
    [
-    "docs/contratos/saldo-da-compra.md",
+    "src/components/aprovacoes/QuemAssina.tsx",
     2
    ],
    [
-    "src/components/aprovacoes/ComprasEncerradasCard.tsx",
+    "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
     2
    ],
    [
-    "src/components/aprovacoes/__tests__/ComprasEncerradasCard.test.tsx",
+    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     2
    ],
    [
-    "src/hooks/useParcelaEmEspera.ts",
+    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
     2
    ],
    [
-    "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "src/hooks/useSituacaoAprovacaoConta.ts",
     2
+   ],
+   [
+    "src/lib/alcadaPagamento.ts",
+    2
+   ],
+   [
+    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+    2
+   ],
+   [
+    "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
+    2
+   ],
+   [
+    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    2
+   ],
+   [
+    "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql",
+    1
+   ],
+   [
+    "ENSAIO-1494.md",
+    1
    ]
   ]
  }
