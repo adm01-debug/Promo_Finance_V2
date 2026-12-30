@@ -220,6 +220,7 @@
     "@vitest/expect": "4.1.12",
     "@vitest/snapshot": "4.1.12",
     "@vitest/utils": "4.1.12",
-    "postcss-selector-parser": "7.2.1"
+    "postcss-selector-parser": "7.2.1",
+    "minimatch": "11.0.31"
   }
 }
