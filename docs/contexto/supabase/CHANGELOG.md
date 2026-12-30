@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 20:16 UTC
+
+- **functions** alterado (9): `private.alcada_limite_analista()`, `private.avisa_financeiro(p_empresa uuid, p_id uuid, p_tipo text, p_titulo text, p_mensagem text, p_entidade text)`, `private.confere_devido_da_compra(p_conta_pagar_id uuid, p_total_da_conta numeric)`, `private.dia_do_lancamento(p timestamp with time zone)`, `private.ja_saiu(p_conta_pagar_id uuid, p_pago numeric, p_menos uuid)`, `private.lancamento_de_pix_protegido()`, `public.empresa_acessivel(_empresa_id uuid)`, `public.reservar_pix_fornecedor(p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text, p_descricao text, p_confirmar_duplicado boolean)`, `public.saldo_aberto_titulo(p_conta_pagar_id uuid, p_conta_receber_id uuid)`
+
 ## 2026-12-30 19:15 UTC
 
 - **functions** alterado (1): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`

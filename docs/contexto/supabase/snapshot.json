@@ -86056,9 +86056,13 @@
             {
               "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
@@ -86697,9 +86701,13 @@
             {
               "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.aplica_encerramento",
@@ -87184,9 +87192,13 @@
             {
               "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.pagamento_dentro_do_devido"
@@ -87761,9 +87773,13 @@
             {
               "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.contas_que_somam",
@@ -88639,9 +88655,13 @@
             {
               "file": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "private.confere_devido_da_compra",
@@ -88681,9 +88701,13 @@
             {
               "file": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -94906,7 +94930,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 136,
+          "code_total_files": 138,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -103699,9 +103723,17 @@
             {
               "file": "supabase/functions/asaas-proxy/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104226,9 +104258,13 @@
             {
               "file": "supabase/migrations/20261224002000_seg_fecha_rpcs_expostas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.confirmar_conciliacao_manual"
