@@ -115,14 +115,7 @@ BEGIN
   END IF;
 END
 $function$;
--- Um gatilho por tabela, cada um com o WHEN so das colunas que aquela tabela tem.
--- O despacho fica em private.extrato_encontra_lancamento(), que so olha TG_TABLE_NAME.
-DROP TRIGGER IF EXISTS trg_extrato_encontra_lancamento ON public.transacoes_bancarias;
-DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
-CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON public.movimentacoes
-  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento();
-CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON public.transacoes_bancarias
-  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL) EXECUTE FUNCTION private.extrato_encontra_lancamento();
+
 
 CREATE OR REPLACE FUNCTION public.confirmar_conciliacao_manual(p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0)
  RETURNS void
@@ -350,6 +343,15 @@ BEGIN
   RETURN NULL;
 END
 $function$;
+
+-- Um gatilho por tabela, cada um com o WHEN so das colunas que aquela tabela tem.
+-- O despacho fica em private.extrato_encontra_lancamento(), que so olha TG_TABLE_NAME.
+DROP TRIGGER IF EXISTS trg_extrato_encontra_lancamento ON public.transacoes_bancarias;
+DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
+CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON public.movimentacoes
+  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento();
+CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON public.transacoes_bancarias
+  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL) EXECUTE FUNCTION private.extrato_encontra_lancamento();
 
 CREATE OR REPLACE FUNCTION public.desfazer_conciliacao_manual(p_transacao_id uuid, p_user_id uuid)
  RETURNS void
