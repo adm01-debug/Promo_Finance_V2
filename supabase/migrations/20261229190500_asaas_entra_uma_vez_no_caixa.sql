@@ -66,8 +66,8 @@ BEGIN
 END
 $function$;
 
-CREATE OR REPLACE FUNCTION private.extrato_encontra_lancamento()
-RETURNS trigger
+CREATE OR REPLACE FUNCTION private.extrato_do_banco_liga()
+RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
@@ -76,11 +76,10 @@ DECLARE
   v_par uuid;
   v_empresa uuid;
 BEGIN
-  IF TG_TABLE_NAME = 'transacoes_bancarias' THEN
-    IF COALESCE(NEW.conciliada, false) OR NEW.deleted_at IS NOT NULL OR NOT private.e_conta_asaas(NEW.conta_bancaria_id) THEN
-      RETURN NULL;
-    END IF;
-    -- Extrato e aviso do banco ao mesmo tempo: um espera o outro, e o segundo encontra o primeiro.
+  IF COALESCE(NEW.conciliada, false) OR NEW.deleted_at IS NOT NULL OR NOT private.e_conta_asaas(NEW.conta_bancaria_id) THEN
+    RETURN;
+  END IF;
+  -- Extrato e aviso do banco ao mesmo tempo: um espera o outro, e o segundo encontra o primeiro.
     SELECT b.empresa_id INTO v_empresa FROM public.contas_bancarias b WHERE b.id = NEW.conta_bancaria_id;
     PERFORM pg_advisory_xact_lock(hashtextextended('caixa_asaas:' || v_empresa, 0));
     SELECT m.id INTO v_par FROM public.movimentacoes m
@@ -93,8 +92,20 @@ BEGIN
     IF FOUND THEN
       PERFORM private.liga_ao_extrato(v_par, NEW.id);
     END IF;
-  ELSIF TG_TABLE_NAME = 'movimentacoes' AND private.lancado_pelo_asaas(NEW.ref_origem, NEW.estorno_de) THEN
-    SELECT t.id INTO v_par FROM public.transacoes_bancarias t
+END
+$function$;
+
+CREATE OR REPLACE FUNCTION private.lancamento_encontra_extrato()
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_par uuid;
+  v_empresa uuid;
+BEGIN
+  SELECT t.id INTO v_par FROM public.transacoes_bancarias t
      WHERE t.conta_bancaria_id = NEW.conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
        AND NEW.tipo = CASE WHEN t.tipo::text IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
        AND abs(NEW.valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data) <= 5
@@ -103,7 +114,7 @@ BEGIN
       PERFORM private.liga_ao_extrato(NEW.id, v_par);
     END IF;
   END IF;
-  RETURN NULL;
+  RETURN;
 END
 $function$;
 -- O gatilho do extrato existe so em `movimentacoes`: e ali que ref_origem e estorno_de
@@ -319,7 +330,25 @@ BEGIN
        WHERE id = p_conta_receber_id
          AND status IN ('pago', 'parcial');
     END IF;
+END
+$function$;
+
+CREATE OR REPLACE FUNCTION private.extrato_encontra_lancamento()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+BEGIN
+  -- Cada ramo mora numa funcao propria: plpgsql resolve NEW.<coluna> na compilacao do comando,
+  -- entao referenciar coluna de uma tabela dentro do mesmo corpo quebra a outra.
+  IF TG_TABLE_NAME = 'transacoes_bancarias' THEN
+    PERFORM private.extrato_do_banco_liga();
+  ELSIF TG_TABLE_NAME = 'movimentacoes' THEN
+    PERFORM private.lancamento_encontra_extrato();
   END IF;
+  RETURN NULL;
 END
 $function$;
 
