@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05e136fa64dec446f3d4041333050d40876f2e14` (2026-12-29T21:23:29-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b9692f07b45bcf633730d52ee80d082976a6850f` (2026-12-29T21:41:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3484), SQL (1446), Markdown (280), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3484), SQL (1447), Markdown (280), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5615 |
+| arquivos_total | 5616 |
 | arquivos_codigo | 3636 |
 | linhas_codigo | 609601 |
 | rotas | 138 |
@@ -509,10 +509,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/integrations/supabase/types.ts (24)
 - env.manifest.json (23)
-- package.json (19)
-- bun.lock (17)
+- package.json (18)
 - scripts/integrity/baseline/schema-counts.json (17)
 - .github/workflows/ci.yml (16)
+- bun.lock (16)
 - .env.example (13)
 - docs/ci/README.md (13)
 - supabase/functions/_shared/create-handler-gate_test.ts (13)
@@ -700,6 +700,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `b9692f0` fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)
 - 2026-12-29 `05e136f` fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)
 - 2026-12-29 `3095102` fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)
 - 2026-12-29 `1861ff9` fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)
@@ -714,7 +715,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `b163901` chore(db): regenera types.ts do schema real e tira tipos manuais duplicados (#1484)
 - 2026-12-29 `845342f` feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)
 - 2026-12-29 `b0d8707` fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)
-- 2026-12-28 `adc9197` chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

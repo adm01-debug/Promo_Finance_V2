@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05e136fa64dec446f3d4041333050d40876f2e14",
+  "commit": "b9692f07b45bcf633730d52ee80d082976a6850f",
   "branch": "main",
-  "data_commit": "2026-12-29T21:23:29-03:00",
+  "data_commit": "2026-12-29T21:41:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9692f0",
+    "data": "2026-12-29",
+    "assunto": "fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)"
+   },
    {
     "sha": "05e136f",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "8fd7822",
     "data": "2026-12-28",
     "assunto": "chore(deps): bump react-day-picker from 10.0.2 to 10.0.3 (#1471)"
-   },
-   {
-    "sha": "b8b753c",
-    "data": "2026-12-28",
-    "assunto": "feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)"
    }
   ],
-  "arquivos_mudados_7d": 1401,
+  "arquivos_mudados_7d": 1402,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -207,11 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
@@ -219,6 +215,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 16
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 340
+    "commits": 338
    },
    {
     "autor": "Copilot",
-    "commits": 58
+    "commits": 56
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5615,
+  "arquivos_total": 5616,
   "arquivos_codigo": 3636,
   "linhas_codigo": 609601,
   "rotas": 138,
