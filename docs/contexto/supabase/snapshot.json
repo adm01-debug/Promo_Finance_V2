@@ -86256,9 +86256,13 @@
             {
               "file": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.fornecedor_recebe_chave_singu",
@@ -86990,9 +86994,13 @@
             {
               "file": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.aplica_chave_pix_singu"
