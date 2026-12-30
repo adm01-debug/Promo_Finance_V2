@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 2 |
+| branches | 3 |
 
 ```json
 {
@@ -28,12 +28,20 @@
       "status": "MIGRATIONS_FAILED"
     },
     {
+      "git_branch": "copilot/fix-bitrix24-fase4-renumera-3012310250",
+      "id": "9fa690c9-3488-4034-8b39-3886ebbe9e54",
+      "is_default": false,
+      "name": "copilot/fix-bitrix24-fase4-renumera-3012310250",
+      "persistent": false,
+      "status": "MIGRATIONS_FAILED"
+    },
+    {
       "git_branch": "main",
       "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "CREATING_PROJECT"
+      "status": "FUNCTIONS_FAILED"
     }
   ],
   "custom_hostname": null,
