@@ -37,7 +37,7 @@ SELECT
   gen_random_uuid() AS oc_d;
 GRANT SELECT ON _fx TO anon, authenticated;
 
-INSERT INTO public.users (id) SELECT pagador FROM _fx UNION ALL SELECT leitor FROM _fx;
+INSERT INTO auth.users (id, email) SELECT v.id, v.id::text || '@teste.invalid' FROM _fx, LATERAL (VALUES (pagador), (leitor)) v(id);
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
 SELECT empresa, pagador, '_t Promo', '12345678000199' FROM _fx;
 INSERT INTO public.user_empresas (user_id, empresa_id, ativo)
