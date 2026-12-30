@@ -27,13 +27,18 @@ if (!DB_URL) erro('falta DB_URL (banco de ensaio)');
 const SEGREDO = 'segredo-supply-de-teste';
 const SEGREDO_ENTRADA = 'segredo-entrada-de-teste';
 
+// Resposta HTTP e entrada externa: quebra de linha vira escape e some, CR/LF nao chegam ao log.
+function seguro(v: unknown): string {
+  return encodeURIComponent(String(v)).replace(/%0[0-9A-Fa-f]/g, '');
+}
+
 function erro(m: string): never {
-  console.error(encodeURIComponent('FALHOU: ' + m));
+  console.error(encodeURIComponent('FALHOU: ' + m).replace(/%0[0-9A-Fa-f]/g, ''));
   Deno.exit(1);
 }
 
 function falhou(nome: string) {
-  console.log(encodeURIComponent(marcas.join('\n')));
+  console.log(seguro(marcas.join('\n')));
   limpar();
   erro(nome);
 }
@@ -235,7 +240,7 @@ try {
   );
   conferir('kit.rota.teste entra na inbox ja processado', inbox === '1', String(inbox));
 
-  console.log(encodeURIComponent(marcas.join('\n')));
+  console.log(seguro(marcas.join('\n')));
   console.log('PASSOU: ' + marcas.length + ' marcas');
   limpar();
   Deno.exit(0);
