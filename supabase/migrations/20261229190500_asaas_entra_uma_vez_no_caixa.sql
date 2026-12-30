@@ -322,6 +322,7 @@ BEGIN
        WHERE id = p_conta_receber_id
          AND status IN ('pago', 'parcial');
     END IF;
+  END IF;
 END
 $function$;
 
