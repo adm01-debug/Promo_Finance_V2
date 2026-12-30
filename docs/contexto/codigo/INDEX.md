@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf0f6290e667a109ddaf614bbb6196aff1ecd421` (2026-12-29T23:20:57-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b587d5ee95614f8a56a00d374d4cd2706399cafd` (2026-12-29T23:27:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3484), SQL (1453), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3484), SQL (1457), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5624 |
+| arquivos_total | 5628 |
 | arquivos_codigo | 3636 |
 | linhas_codigo | 609601 |
 | rotas | 138 |
@@ -507,7 +507,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (23)
+- src/integrations/supabase/types.ts (22)
 - env.manifest.json (21)
 - package.json (17)
 - scripts/integrity/baseline/schema-counts.json (17)
@@ -702,6 +702,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `b587d5e` fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)
+- 2026-12-29 `3b6736c` fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)
+- 2026-12-29 `5b06b62` fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)
 - 2026-12-29 `bf0f629` fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)
 - 2026-12-29 `0b79238` fix: volta da migration da #1486 (registro operacional) (#1507)
 - 2026-12-29 `9dba2f4` chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)
@@ -714,9 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `2e046a2` feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)
 - 2026-12-29 `0615a52` feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)
 - 2026-12-29 `5f40715` feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)
-- 2026-12-29 `c1be608` fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)
-- 2026-12-29 `745f446` feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)
-- 2026-12-29 `25d430d` fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)",
+   "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)",
+   "fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)",
    "fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)",
-   "fix: volta da migration da #1486 (registro operacional) (#1507)",
-   "chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)",
-   "fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)",
-   "fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)"
+   "fix: volta da migration da #1486 (registro operacional) (#1507)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf0f6290e6` · branch `main` · 2026-12-30 02:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b587d5ee95` · branch `main` · 2026-12-30 02:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1069,7 +1069,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_saved_filter_subscription_rules` | severidades_criticas contém valor inválido: % | `supabase/migrations/20261130041500_valida_saved_filter_subscription_rules.sql` |
 | `fn_valida_aprovacao_pedido_compra` | Quem solicitou o pedido não pode aprovar o próprio pedido (segregação de funções). | `supabase/migrations/20261130160000_segregacao_aprovacao_pedidos_compra.sql` |
 | `get_retencao_politicas_status` | Acesso negado | `supabase/migrations/20261204130000_get_retencao_politicas_status_exige_admin.sql` |
-| `log_sso_onboarding_event` | Acesso negado: so pode registrar evento do proprio e-mail | `supabase/migrations/20261204150000_log_sso_onboarding_event_exige_email_do_chamador.sql` |
 | `processar_regua_cobranca` | Sem permissão para esta empresa | `supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql` |
 | `processar_regua_cobranca` | Execução manual da régua não disponível: a régua roda pelo agendamento diário (cron executar-regua-cobranca-diaria). | `supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
@@ -1229,6 +1228,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `usar_fornecedor_do_singu` | sem_permissao | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 | `usar_fornecedor_do_singu` | Fornecedor não encontrado na lista do Singu | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 | `movimentacao_desfeita_protegida` | Pagamento desfeito não se altera | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `movimentacao_desfeita_protegida` | Pagamento só se desfaz com pedido e confirmação | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | … +192 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -3059,8 +3059,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `vw_metricas_cobranca` | `SELECT empresa_id, date_trunc('month'::text, data_vencimento) AS mes, count(*) AS total_titulos, count(*) FILTER (WHERE status = ANY (ARRAY['pago'::text, 'recebido'::text])) AS titulos_recebidos, count(*) FILTER (WHERE status <> ALL (ARRAY['pago'::text, 'recebido'::text, 'cancelado'::text])) AS titu …` |
 | `vw_fluxo_caixa_diario` | `SELECT md5(empresa_id::text \|\| dia::text)::uuid AS id, empresa_id, dia, entradas_reais, saidas_reais, entradas_reais - saidas_reais AS saldo_final FROM (SELECT empresa_id, data_movimentacao::date AS dia, COALESCE(sum(valor) FILTER (WHERE tipo = 'entrada'), 0::numeric) AS entradas_reais, COALESCE(sum …` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
-| `vw_navegacao_7d` | `SELECT url, count(*)::bigint AS visitas, avg(value) AS permanencia_media_ms FROM public.frontend_performance_logs WHERE metric_name = 'nav_page_view' AND created_at >= now() - interval '7 days' GROUP BY url ORDER BY visitas DESC` |
-| `vw_navegacao_voltar_7d` | `SELECT url AS origem, rating AS metodo, count(*)::bigint AS voltas FROM public.frontend_performance_logs WHERE metric_name = 'nav_back' AND created_at >= now() - interval '7 days' GROUP BY url, rating ORDER BY voltas DESC` |
+| `vw_navegacao_7d` | `SELECT url, count(*)::bigint AS visitas, avg(value) AS permanencia_media_ms FROM public.frontend_performance_logs WHERE metric_name = 'nav_page_view' AND created_at >= now() - interval '7 days' GROUP BY url ORDER BY count(*) DESC` |
+| `vw_navegacao_voltar_7d` | `SELECT url AS origem, rating AS metodo, count(*)::bigint AS voltas FROM public.frontend_performance_logs WHERE metric_name = 'nav_back' AND created_at >= now() - interval '7 days' GROUP BY url, rating ORDER BY count(*) DESC` |
 | `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
 | `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
 | `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
@@ -5825,7 +5825,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +71 linhas — lista completa em `context.json` | |
+| … +72 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -7305,4 +7305,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
 | antes pelo mesmo usuário não deve ser recarregada. | `src/hooks/useImportacaoXMLNFe.ts` |
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
-| … +957 linhas — lista completa em `context.json` | |
+| … +958 linhas — lista completa em `context.json` | |

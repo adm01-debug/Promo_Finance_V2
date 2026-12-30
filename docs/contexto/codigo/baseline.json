@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf0f6290e667a109ddaf614bbb6196aff1ecd421",
+  "commit": "b587d5ee95614f8a56a00d374d4cd2706399cafd",
   "branch": "main",
-  "data_commit": "2026-12-29T23:20:57-03:00",
+  "data_commit": "2026-12-29T23:27:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "b587d5e",
+    "data": "2026-12-29",
+    "assunto": "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)"
+   },
+   {
+    "sha": "3b6736c",
+    "data": "2026-12-29",
+    "assunto": "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)"
+   },
+   {
+    "sha": "5b06b62",
+    "data": "2026-12-29",
+    "assunto": "fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)"
+   },
    {
     "sha": "bf0f629",
     "data": "2026-12-29",
@@ -116,24 +131,9 @@
     "sha": "1784ca5",
     "data": "2026-12-28",
     "assunto": "chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)"
-   },
-   {
-    "sha": "c3f70d5",
-    "data": "2026-12-28",
-    "assunto": "chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)"
-   },
-   {
-    "sha": "744e39b",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump the radix-ui group with 25 updates (#1462)"
-   },
-   {
-    "sha": "4c27867",
-    "data": "2026-12-28",
-    "assunto": "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)"
    }
   ],
-  "arquivos_mudados_7d": 1410,
+  "arquivos_mudados_7d": 1414,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 831
+    "mudancas": 833
    },
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 641
+    "mudancas": 640
    },
    {
     "pasta": "src/pages/tributario",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/tributario",
-    "mudancas": 522
+    "mudancas": 514
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "env.manifest.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 328
+    "commits": 322
    },
    {
     "autor": "Copilot",
-    "commits": 48
+    "commits": 43
    },
    {
     "autor": "dependabot[bot]",
@@ -313,7 +313,7 @@
    },
    {
     "autor": "Copilot App",
-    "commits": 4
+    "commits": 3
    },
    {
     "autor": "Claude",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5624,
+  "arquivos_total": 5628,
   "arquivos_codigo": 3636,
   "linhas_codigo": 609601,
   "rotas": 138,
