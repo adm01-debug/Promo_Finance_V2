@@ -35,9 +35,11 @@ DECLARE
   v_dep integer;
 BEGIN
   SELECT count(*) INTO v_dep
-    FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-   WHERE n.nspname = 'private' AND p.proname <> 'chave_pix_singu_vinculavel'
-     AND pg_get_functiondef(p.oid::regprocedure) LIKE '%chave_pix_singu_vinculavel%';
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+   WHERE n.nspname IN ('public', 'private')
+     AND p.proname <> 'chave_pix_singu_vinculavel'
+     AND strpos(coalesce(p.prosrc, ''), 'chave_pix_singu_vinculavel') > 0;
   IF v_dep > 0 THEN
     RAISE EXCEPTION 'chave_pix_singu_vinculavel ainda e usada por % funcao(oes) - nao removo', v_dep;
   END IF;

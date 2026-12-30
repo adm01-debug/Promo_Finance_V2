@@ -46,6 +46,11 @@ BEGIN
   IF v_def IS NULL THEN
     RAISE EXCEPTION 'private.aplica_chave_pix_singu(uuid) nao existe - base divergente, abortando';
   END IF;
+  -- Reaplicar a migration nao pode falhar: se a guarda nova ja esta no lugar,
+  -- a migration ja foi aplicada e este bloco vira no-op.
+  IF v_def LIKE '%chave_pix_singu_vinculavel(k.titular_documento%' THEN
+    RETURN;
+  END IF;
   IF v_def NOT LIKE '%titular_documento_valido(k.titular_documento)%' THEN
     RAISE EXCEPTION 'guarda esperada do E266 nao encontrada em aplica_chave_pix_singu - abortando para nao sobrescrever';
   END IF;
