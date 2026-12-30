@@ -48,7 +48,12 @@ CREATE TABLE IF NOT EXISTS auth.identities (
 -- request.jwt.claim.sub. O stub daqui lia so o fallback, entao teste que autentica
 -- do jeito do PostgREST (set_config('request.jwt.claims', '{"sub":...}')) via auth.uid()
 -- nulo e batia no trigger "Acesso negado: autenticacao requerida".
-CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $f$
+-- VOLATILE, nao STABLE: numa funcao SQL STABLE o corrente_setting() da clausula
+-- entra no plano cacheado e a leitura fica presa ao valor de quando a funcao foi
+-- planejada. Teste que faz set_config(...), SET LOCAL ROLE e RESET ROLE dentro da
+-- mesma transacao lia o claim ja limpo e auth.uid() voltava nulo. No Supabase real
+-- a funcao e stable mas nao ha plano reaproveitado entre os requests do PostgREST.
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql VOLATILE AS $f$
   SELECT COALESCE(
     NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub',
     NULLIF(current_setting('request.jwt.claim.sub', true), '')

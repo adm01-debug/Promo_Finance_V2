@@ -21,12 +21,12 @@ CREATE FUNCTION pg_temp.api(p_quem text, p_sql text, OUT r text) LANGUAGE plpgsq
 DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true),
-          set_config('request.jwt.claims', jsonb_strip_nulls(jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role))::text, true);
+          set_config('request.jwt.claims', jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role)::text, true);
   EXECUTE format('SET LOCAL ROLE %I', v_role);
   EXECUTE p_sql INTO r;
   RESET ROLE;
   PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
-EXCEPTION WHEN OTHERS THEN r := SQLERRM;
+EXCEPTION WHEN OTHERS THEN r := SQLERRM; RAISE NOTICE 'DBG quem=% sql=% erro=%', p_quem, p_sql, SQLERRM;
 END $$;
 CREATE TEMP TABLE _c (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid(), n serial);
 CREATE FUNCTION pg_temp.id(p text) RETURNS uuid LANGUAGE sql AS $$ SELECT id FROM _c WHERE nome = p $$;
