@@ -107,6 +107,11 @@ DECLARE
   v_par uuid;
   v_empresa uuid;
 BEGIN
+  -- So o lancamento que nasceu do Asaas procura linha no extrato (#1483/#1503): um
+  -- lancamento posicionado a mao nao pode ser sequestrado por uma linha parecida.
+  IF NOT private.lancado_pelo_asaas(p_mov.ref_origem, p_mov.estorno_de) THEN
+    RETURN;
+  END IF;
   SELECT t.id INTO v_par FROM public.transacoes_bancarias t
      WHERE t.conta_bancaria_id = p_mov.conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
        AND p_mov.tipo = CASE WHEN t.tipo::text IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
