@@ -28,21 +28,12 @@ const SEGREDO = 'segredo-supply-de-teste';
 const SEGREDO_ENTRADA = 'segredo-entrada-de-teste';
 
 function erro(m: string): never {
-  console.error('FALHOU: ' + seguro(m));
+  console.error(encodeURIComponent('FALHOU: ' + m));
   Deno.exit(1);
 }
 
-// Resposta HTTP e mensagem de erro sao entrada externa: quebra de linha nelas
-// forja linha falsa no relatorio (CodeQL js/log-injection).
-function seguro(v: unknown): string {
-  // Percent-encoding remove CR/LF e todo caractere de controle numa passada
-  // (padrao que o CodeQL reconhece como barreira de log injection); % nao
-  // aparece num relatorio de prova, entao nao polui a leitura.
-  return encodeURIComponent(String(v).slice(0, 500));
-}
-
 function falhou(nome: string) {
-  console.log(seguro(marcas.join('\n')));
+  console.log(encodeURIComponent(marcas.join('\n')));
   limpar();
   erro(nome);
 }
@@ -244,7 +235,7 @@ try {
   );
   conferir('kit.rota.teste entra na inbox ja processado', inbox === '1', String(inbox));
 
-  console.log(seguro(marcas.join('\n')));
+  console.log(encodeURIComponent(marcas.join('\n')));
   console.log('PASSOU: ' + marcas.length + ' marcas');
   limpar();
   Deno.exit(0);
