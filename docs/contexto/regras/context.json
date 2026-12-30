@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0b79238e2f8919ce155129bd2d74531741c3f8cf",
+  "sha": "bf0f6290e667a109ddaf614bbb6196aff1ecd421",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 02:07 UTC",
+  "generated_at": "2026-12-30 02:28 UTC",
   "files_total": 5657,
   "code_files": 5090,
-  "code_lines": 742039
+  "code_lines": 742081
  },
  "version": "1.3.2",
- "facts_hash": "5eb0a3688759b062",
+ "facts_hash": "552e96969d315fad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -102113,7 +102113,7 @@
   {
    "module": "supabase/volta",
    "files": 7,
-   "lines": 417,
+   "lines": 459,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -360957,7 +360957,7 @@
   },
   "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql": {
    "path": "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
-   "lines": 12
+   "lines": 54
   },
   "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql": {
    "path": "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
@@ -360965,10 +360965,19 @@
   }
  },
  "git": {
-  "sha": "0b79238e2f8919ce155129bd2d74531741c3f8cf",
+  "sha": "bf0f6290e667a109ddaf614bbb6196aff1ecd421",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "bf0f629",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)",
+    "files": [
+     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql"
+    ]
+   },
    {
     "sha": "0b79238",
     "date": "2026-12-29",
@@ -361443,44 +361452,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "b8b753c",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat: assinatura na ausência da Diretora Financeira [DDL] (#1457)",
-    "files": [
-     "src/components/aprovacoes/AprovacoesPendentes.tsx",
-     "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx",
-     "src/components/aprovacoes/LiberadosPelaDuplaCard.tsx",
-     "src/components/aprovacoes/QuemAssina.tsx",
-     "src/components/aprovacoes/__tests__/AprovacoesPendentes.confirmacao.test.tsx",
-     "src/components/aprovacoes/__tests__/AusenciasDaAlcadaCard.test.tsx",
-     "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
-     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-     "src/hooks/__tests__/useAprovarSolicitacao.link.test.tsx",
-     "src/hooks/useAprovacoes.ts",
-     "src/hooks/useAusenciaAlcada.ts",
-     "src/hooks/usePapeisAlcadaPagamento.ts",
-     "src/hooks/useSituacaoAprovacaoConta.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/alcadaPagamento.ts",
-     "src/pages/Aprovacoes.tsx",
-     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-     "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
-     "supabase/migrations/20261229180100_quem_pediu_para_quem_assina.sql",
-     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
-     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
-     "supabase/tests/sql/alcada_pela_api.test.sql",
-     "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
-     "supabase/tests/sql/devolucao_sinal.test.sql",
-     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-     "supabase/tests/sql/ida_e_volta_supply.test.sql",
-     "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
-     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -361494,11 +361465,11 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    4
    ],
    [
-    "supabase/tests/sql/alcada_pela_api.test.sql",
-    3
+    "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
+    2
    ],
    [
     "src/components/offline/OfflineBanner.tsx",
@@ -361513,43 +361484,7 @@
     2
    ],
    [
-    "src/pages/Aprovacoes.tsx",
-    2
-   ],
-   [
-    "src/components/aprovacoes/QuemAssina.tsx",
-    2
-   ],
-   [
-    "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
-    2
-   ],
-   [
-    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    2
-   ],
-   [
-    "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-    2
-   ],
-   [
-    "src/hooks/useSituacaoAprovacaoConta.ts",
-    2
-   ],
-   [
-    "src/lib/alcadaPagamento.ts",
-    2
-   ],
-   [
-    "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-    2
-   ],
-   [
-    "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
+    "supabase/tests/sql/alcada_pela_api.test.sql",
     2
    ],
    [
@@ -361562,6 +361497,42 @@
    ],
    [
     "ENSAIO-1494.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
+    1
+   ],
+   [
+    "ENSAIO-E266-VIDEO.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
+    1
+   ],
+   [
+    "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/Asaas.parts.tsx",
+    1
+   ],
+   [
+    "src/pages/Asaas.tsx",
+    1
+   ],
+   [
+    "ENSAIO-E266.md",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b79238e2f8919ce155129bd2d74531741c3f8cf` (2026-12-29T23:04:51-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf0f6290e667a109ddaf614bbb6196aff1ecd421` (2026-12-29T23:20:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -507,21 +507,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (24)
-- env.manifest.json (22)
+- src/integrations/supabase/types.ts (23)
+- env.manifest.json (21)
 - package.json (17)
 - scripts/integrity/baseline/schema-counts.json (17)
 - bun.lock (15)
 - .github/workflows/ci.yml (14)
-- .env.example (13)
 - docs/ci/README.md (13)
-- supabase/functions/_shared/create-handler-gate_test.ts (13)
-- supabase/functions/_shared/testing/contracts.registry.ts (13)
+- .env.example (12)
 - scripts/integrity/baseline/expected-policies.json (12)
 - src/pages/Relatorios.tsx (12)
+- supabase/functions/_shared/create-handler-gate_test.ts (12)
+- supabase/functions/_shared/testing/contracts.registry.ts (12)
 - scripts/automation.config.json (11)
 - src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
-- src/components/layout/sidebar/sidebarNavGroupsData.ts (11)
+- docs/FUNCIONALIDADES_SEM_UI.md (10)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `bf0f629` fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)
 - 2026-12-29 `0b79238` fix: volta da migration da #1486 (registro operacional) (#1507)
 - 2026-12-29 `9dba2f4` chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)
 - 2026-12-29 `ded2d86` fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `c1be608` fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)
 - 2026-12-29 `745f446` feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)
 - 2026-12-29 `25d430d` fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)
-- 2026-12-29 `35ce96c` feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

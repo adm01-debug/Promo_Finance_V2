@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b79238e2f8919ce155129bd2d74531741c3f8cf",
+  "commit": "bf0f6290e667a109ddaf614bbb6196aff1ecd421",
   "branch": "main",
-  "data_commit": "2026-12-29T23:04:51-03:00",
+  "data_commit": "2026-12-29T23:20:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf0f629",
+    "data": "2026-12-29",
+    "assunto": "fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)"
+   },
    {
     "sha": "0b79238",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "4c27867",
     "data": "2026-12-28",
     "assunto": "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)"
-   },
-   {
-    "sha": "31f2e0a",
-    "data": "2026-12-28",
-    "assunto": "chore(deps-dev): bump @playwright/test from 1.58.2 to 1.66.1 (#1465)"
    }
   ],
   "arquivos_mudados_7d": 1410,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 833
+    "mudancas": 831
    },
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 553
+    "mudancas": 552
    },
    {
     "pasta": "src/components/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 225
+    "mudancas": 224
    },
    {
     "pasta": "src/components/nfe",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "package.json",
@@ -222,20 +222,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 13
-   },
-   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 13
+    "arquivo": ".env.example",
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -246,19 +238,19 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/lib/navigation.ts",
     "mudancas": 11
    },
    {
@@ -278,6 +270,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
     "mudancas": 10
    },
@@ -286,26 +282,30 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/lib/__tests__/edge-functions.security.test.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/lib/navigation.ts",
     "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
     "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 330
+    "commits": 328
    },
    {
     "autor": "Copilot",
-    "commits": 49
+    "commits": 48
    },
    {
     "autor": "dependabot[bot]",
@@ -313,7 +313,7 @@
    },
    {
     "autor": "Copilot App",
-    "commits": 5
+    "commits": 4
    },
    {
     "autor": "Claude",
