@@ -67,7 +67,7 @@ END
 $function$;
 
 CREATE OR REPLACE FUNCTION private.extrato_do_banco_liga()
-RETURNS void
+RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
@@ -77,7 +77,7 @@ DECLARE
   v_empresa uuid;
 BEGIN
   IF COALESCE(NEW.conciliada, false) OR NEW.deleted_at IS NOT NULL OR NOT private.e_conta_asaas(NEW.conta_bancaria_id) THEN
-    RETURN;
+    RETURN NULL;
   END IF;
   -- Extrato e aviso do banco ao mesmo tempo: um espera o outro, e o segundo encontra o primeiro.
   SELECT b.empresa_id INTO v_empresa FROM public.contas_bancarias b WHERE b.id = NEW.conta_bancaria_id;
@@ -92,11 +92,12 @@ BEGIN
   IF FOUND THEN
     PERFORM private.liga_ao_extrato(v_par, NEW.id);
   END IF;
+  RETURN NULL;
 END
 $function$;
 
 CREATE OR REPLACE FUNCTION private.lancamento_encontra_extrato()
-RETURNS void
+RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
@@ -113,6 +114,7 @@ BEGIN
     IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN
     PERFORM private.liga_ao_extrato(NEW.id, v_par);
   END IF;
+  RETURN NULL;
 END
 $function$;
 
