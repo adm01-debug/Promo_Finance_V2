@@ -392,6 +392,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.nfe_eventos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.nfe_recebidas | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.nfe_recebidas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.nota_fiscal_pedidos | authenticated | SELECT |
+| public.nota_fiscal_pedidos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notas_fiscais | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.notas_fiscais | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notas_fiscais_itens | authenticated | DELETE, INSERT, SELECT, UPDATE |

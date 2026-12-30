@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 02:21 UTC
+
+- **colunas** adicionado (9): `public.nota_fiscal_pedidos.champions_pedido_id`, `public.nota_fiscal_pedidos.criado_em`, `public.nota_fiscal_pedidos.despacho_limite`, `public.nota_fiscal_pedidos.evento_id`, `public.nota_fiscal_pedidos.id`, `public.nota_fiscal_pedidos.nota_fiscal_id`, `public.nota_fiscal_pedidos.pedido_numero`, `public.nota_fiscal_pedidos.remessa_id`, `public.notas_fiscais.nf_autorizada_evento_id`
+- **constraints** adicionado (3): `public.nota_fiscal_pedidos.nota_fiscal_pedidos_nota_fiscal_id_fkey`, `public.nota_fiscal_pedidos.nota_fiscal_pedidos_pkey`, `public.nota_fiscal_pedidos.nota_fiscal_pedidos_unico`
+- **functions** adicionado (3): `private.notas_fiscais_publica_nf_autorizada_do_vinculo(p_nota_fiscal_id uuid, p_champions_pedido_id text)`, `public.nota_fiscal_pedidos_publica_para_nf_autorizada()`, `public.notas_fiscais_publica_nf_autorizada()`
+- **functions** alterado (5): `private.aplica_chave_pix_singu(p_singu_empresa_id uuid)`, `private.chave_pix_singu_vinculavel(p_titular_documento text, p_video_validacao_ref text, p_validada_por uuid, p_validada_em timestamp with time zone)`, `private.titular_documento_valido(p text)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`
+- **grants** adicionado (2): `public.nota_fiscal_pedidos:authenticated`, `public.nota_fiscal_pedidos:service_role`
+- **indexes** adicionado (3): `public.nota_fiscal_pedidos_pedido_idx`, `public.nota_fiscal_pedidos_pkey`, `public.nota_fiscal_pedidos_unico`
+- **migrations** adicionado (1): `20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido`
+- **policies (RLS)** adicionado (1): `public.nota_fiscal_pedidos.nota_fiscal_pedidos_da_empresa`
+- **tabelas** adicionado (1): `public.nota_fiscal_pedidos`
+- **triggers** adicionado (2): `public.nota_fiscal_pedidos.nota_fiscal_pedidos_publica_para_nf_autorizada`, `public.notas_fiscais.notas_fiscais_publica_nf_autorizada`
+
 ## 2026-12-30 01:32 UTC
 
 - **functions** adicionado (1): `private.chave_pix_singu_vinculavel(p_titular_documento text, p_video_validacao_ref text, p_validada_por uuid, p_validada_em timestamp with time zone)`

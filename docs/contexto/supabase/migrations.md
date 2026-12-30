@@ -1315,4 +1315,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229203600 | [vw_navegacao_7d](migrations/20261229203600_vw_navegacao_7d.sql) | 6 |
 | 20261229203900 | [porta_indicadores_360_finance](migrations/20261229203900_porta_indicadores_360_finance.sql) | 23 |
 | 20261229230000 | [e266_chave_sem_titular_nao_derruba_sincronizacao](migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql) | 5 |
+| 20261229235000 | [nf_autorizada_publica_e_vinculo_ao_pedido](migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql) | 23 |
 | 20261230030000 | [e266_chave_sem_video_nao_derruba_sincronizacao](migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql) | 5 |

@@ -214,6 +214,7 @@
 | public.nfe_eventos | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.nfe_recebidas | conta_pagar_id | public.contas_pagar | id | SET NULL | NO ACTION |
 | public.nfe_recebidas | empresa_id | public.empresas | id | SET NULL | NO ACTION |
+| public.nota_fiscal_pedidos | nota_fiscal_id | public.notas_fiscais | id | CASCADE | NO ACTION |
 | public.notas_fiscais | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.notas_fiscais_itens | nota_fiscal_id | public.notas_fiscais | id | CASCADE | NO ACTION |
 | public.notas_fiscais_ocr | conta_pagar_id | public.contas_pagar | id | SET NULL | NO ACTION |

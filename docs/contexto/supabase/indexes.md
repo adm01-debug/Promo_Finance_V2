@@ -628,6 +628,9 @@ Uso e tamanho em `stats.md`.
 | public.nfe_recebidas | nfe_recebidas_chave_acesso_key | btree | chave_acesso | sim | sim |  |
 | public.nfe_recebidas | nfe_recebidas_pkey | btree | id | sim | sim |  |
 | public.nfe_recebidas | uq_nfe_rec_conta_pagar | btree | conta_pagar_id | sim | sim | `(conta_pagar_id IS NOT NULL)` |
+| public.nota_fiscal_pedidos | nota_fiscal_pedidos_pedido_idx | btree | champions_pedido_id | não | sim |  |
+| public.nota_fiscal_pedidos | nota_fiscal_pedidos_pkey | btree | id | sim | sim |  |
+| public.nota_fiscal_pedidos | nota_fiscal_pedidos_unico | btree | nota_fiscal_id, champions_pedido_id | sim | sim |  |
 | public.notas_fiscais | idx_nfe_data_emissao | btree | data_emissao | não | sim |  |
 | public.notas_fiscais | idx_nfe_numero | btree | numero | não | sim |  |
 | public.notas_fiscais | idx_notas_fiscais_ativos | btree | empresa_id | não | sim | `(deleted_at IS NULL)` |

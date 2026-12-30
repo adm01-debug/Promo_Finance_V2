@@ -289,20 +289,12 @@
         "status": "MIGRATIONS_FAILED"
       },
       {
-        "git_branch": "copilot/feat-tabela-registro-operacional-291226",
-        "id": "0de72201-2686-4065-b4ef-c3c3fd08fc5f",
-        "is_default": false,
-        "name": "copilot/feat-tabela-registro-operacional-291226",
-        "persistent": false,
-        "status": "MIGRATIONS_FAILED"
-      },
-      {
         "git_branch": "main",
         "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_FAILED"
+        "status": "CREATING_PROJECT"
       }
     ],
     "custom_hostname": null,
@@ -36280,6 +36272,110 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nota_fiscal_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "champions_pedido_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "remessa_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_numero",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "despacho_limite",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "date"
+      },
+      {
+        "comment": "Evento nf.autorizada ja publicado para ESTE vinculo. A chave unica e o pedido: duas NFs (ou dois pedidos na mesma chave) nao se bloqueiam.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": "Dicionário estrutural da coluna id em public.notas_fiscais. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
         "default": "gen_random_uuid()",
         "generated": null,
@@ -36590,6 +36686,19 @@
         "schema": "public",
         "table": "notas_fiscais",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Evento nf.autorizada ja publicado para esta NF. Preenchido uma vez pelo gatilho; e a marca de idempotencia.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nf_autorizada_evento_id",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "notas_fiscais",
+        "type": "uuid"
       },
       {
         "comment": "Dicionário estrutural da coluna id em public.notas_fiscais_itens. Papel funcional indicado pelo identificador: id; o catálogo não especifica significado adicional. Tipo: uuid. Nulabilidade: NOT NULL. Geração: não declarada como gerada. Default: gen_random_uuid(). Valores de enum: não aplicável. Restrições que envolvem a coluna: PRIMARY KEY (id). Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum",
@@ -75742,6 +75851,60 @@
       },
       {
         "columns": [
+          "nota_fiscal_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (nota_fiscal_id) REFERENCES notas_fiscais(id) ON DELETE CASCADE",
+        "name": "nota_fiscal_pedidos_nota_fiscal_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "notas_fiscais",
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "nota_fiscal_pedidos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nota_fiscal_id",
+          "champions_pedido_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (nota_fiscal_id, champions_pedido_id)",
+        "name": "nota_fiscal_pedidos_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "chave_acesso"
         ],
         "deferrable": false,
@@ -86102,9 +86265,13 @@
             {
               "file": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.fornecedor_recebe_chave_singu",
@@ -86902,8 +87069,13 @@
       {
         "args": "p_titular_documento text, p_video_validacao_ref text, p_validada_por uuid, p_validada_em timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "private.aplica_chave_pix_singu"
@@ -88874,6 +89046,44 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_nota_fiscal_id uuid, p_champions_pedido_id text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.nota_fiscal_pedidos_publica_para_nf_autorizada",
+            "public.notas_fiscais_publica_nf_autorizada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "ceb6d91b734910e2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notas_fiscais_publica_nf_autorizada_do_vinculo",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p text",
         "callers": {
           "code": [
@@ -90512,9 +90722,13 @@
             {
               "file": "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.chave_pix_singu_vinculavel"
@@ -94709,7 +94923,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 135,
+          "code_total_files": 136,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -95810,12 +96024,17 @@
             {
               "file": "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "private.finance_fato_publicar",
+            "private.notas_fiscais_publica_nf_autorizada_do_vinculo",
             "public.eventos_republicar_sem_destino",
             "public.registro_operacional_publicar",
             "public.tarefas_publicar_ponte",
@@ -101373,6 +101592,80 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.nota_fiscal_pedidos.nota_fiscal_pedidos_publica_para_nf_autorizada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "dd3f7d5f0a28429b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "nota_fiscal_pedidos_publica_para_nf_autorizada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.notas_fiscais.notas_fiscais_publica_nf_autorizada"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "727b405d3194a274",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notas_fiscais_publica_nf_autorizada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -112576,6 +112869,18 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "nota_fiscal_pedidos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "nota_fiscal_pedidos"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "notas_fiscais"
@@ -123540,6 +123845,49 @@
         "predicate": "(conta_pagar_id IS NOT NULL)",
         "schema": "public",
         "table": "nfe_recebidas"
+      },
+      {
+        "columns": [
+          "champions_pedido_id"
+        ],
+        "definition": "CREATE INDEX nota_fiscal_pedidos_pedido_idx ON public.nota_fiscal_pedidos USING btree (champions_pedido_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "nota_fiscal_pedidos_pedido_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX nota_fiscal_pedidos_pkey ON public.nota_fiscal_pedidos USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "nota_fiscal_pedidos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos"
+      },
+      {
+        "columns": [
+          "nota_fiscal_id",
+          "champions_pedido_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX nota_fiscal_pedidos_unico ON public.nota_fiscal_pedidos USING btree (nota_fiscal_id, champions_pedido_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "nota_fiscal_pedidos_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "nota_fiscal_pedidos"
       },
       {
         "columns": [
@@ -138099,6 +138447,12 @@
         "version": "20261229230000"
       },
       {
+        "name": "nf_autorizada_publica_e_vinculo_ao_pedido",
+        "statements": 23,
+        "statements_sha": "82879b3b8cdf3a13",
+        "version": "20261229235000"
+      },
+      {
         "name": "e266_chave_sem_video_nao_derruba_sincronizacao",
         "statements": 5,
         "statements_sha": "37d0c89c813cee06",
@@ -143781,6 +144135,18 @@
         "schema": "public",
         "table": "nfe_recebidas",
         "using": "( SELECT has_any_role(( SELECT auth.uid() AS uid), ARRAY['admin'::app_role, 'financeiro'::app_role, 'operacional'::app_role]) AS has_any_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "nota_fiscal_pedidos_da_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "nota_fiscal_pedidos",
+        "using": "(EXISTS ( SELECT 1\n   FROM notas_fiscais n\n  WHERE ((n.id = nota_fiscal_pedidos.nota_fiscal_id) AND empresa_acessivel(n.empresa_id))))",
         "with_check": null
       },
       {
@@ -152033,6 +152399,21 @@
         "schema": "public"
       },
       {
+        "comment": "Amarra a NF ao pedido do Champions. O contrato nf.autorizada@1 leva champions_pedido_id e remessa_id daqui; sem o vinculo a tarefa de faturar daquela remessa nao fecha sozinha.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "nota_fiscal_pedidos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dicionário estrutural de public.notas_fiscais (tabela). Chave primária declarada: id. Restrições declaradas no catálogo: UNIQUE (chave_acesso); FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE; PRIMARY KEY (id). A finalidade de negócio não está formalizada além do nome da relação e de suas colunas; não inferir regras adicionais. Comentário anterior no catálogo: nenhum",
         "from_extension": false,
         "is_partition": false,
@@ -155943,6 +156324,28 @@
         "status": "enabled",
         "table": "nfe_recebidas",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER nota_fiscal_pedidos_publica_para_nf_autorizada AFTER INSERT OR UPDATE OF champions_pedido_id, nota_fiscal_id ON nota_fiscal_pedidos FOR EACH ROW EXECUTE FUNCTION nota_fiscal_pedidos_publica_para_nf_autorizada()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.nota_fiscal_pedidos_publica_para_nf_autorizada",
+        "level": "ROW",
+        "name": "nota_fiscal_pedidos_publica_para_nf_autorizada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "nota_fiscal_pedidos",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER notas_fiscais_publica_nf_autorizada AFTER INSERT OR UPDATE OF status ON notas_fiscais FOR EACH ROW EXECUTE FUNCTION notas_fiscais_publica_nf_autorizada()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.notas_fiscais_publica_nf_autorizada",
+        "level": "ROW",
+        "name": "notas_fiscais_publica_nf_autorizada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "notas_fiscais",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER notas_fiscais_verifica_totais_ibscbs BEFORE INSERT OR UPDATE OF v_bc_ibscbs, v_ibs, v_ibs_uf, v_ibs_mun, v_cbs, v_is ON notas_fiscais FOR EACH ROW EXECUTE FUNCTION verificar_totais_ibscbs_nota()",

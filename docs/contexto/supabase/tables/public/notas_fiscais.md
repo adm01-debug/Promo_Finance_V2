@@ -42,6 +42,7 @@
 | 22 | `v_is` | `numeric(15,2)` | sim |  |  | Dicionário estrutural da coluna v_is em public.notas_fiscais. Papel funcional indicado pelo identificador: v_is; o catálogo não especifica significado adicional. Tipo: numeric(15,2). Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: nenhum. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. Comentário anterior no catálogo: nenhum |
 | 23 | `deleted_at` | `timestamp with time zone` | sim |  |  | Arquivamento (FIN-12). NULL = ativo. Nunca apagar o registro: preserva o histórico fiscal. |
 | 24 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 25 | `nf_autorizada_evento_id` | `uuid` | sim |  |  | Evento nf.autorizada ja publicado para esta NF. Preenchido uma vez pelo gatilho; e a marca de idempotencia. |
 
 
 ## Constraints
@@ -58,6 +59,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.creditos_tributarios | creditos_tributarios_nota_fiscal_id_fkey | nota_fiscal_id | NO ACTION |
+| public.nota_fiscal_pedidos | nota_fiscal_pedidos_nota_fiscal_id_fkey | nota_fiscal_id | CASCADE |
 | public.notas_fiscais_itens | notas_fiscais_itens_nota_fiscal_id_fkey | nota_fiscal_id | CASCADE |
 
 
@@ -111,6 +113,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| notas_fiscais_publica_nf_autorizada | AFTER | INSERT OR UPDATE | ROW | enabled | public.notas_fiscais_publica_nf_autorizada |
 | notas_fiscais_verifica_totais_ibscbs | BEFORE | INSERT OR UPDATE | ROW | enabled | public.verificar_totais_ibscbs_nota |
 
 

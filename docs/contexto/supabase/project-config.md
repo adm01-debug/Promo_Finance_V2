@@ -9,7 +9,7 @@
 | max_rows (PostgREST) | 1000 |
 | extra_search_path | public, extensions |
 | PITR | não |
-| branches | 3 |
+| branches | 2 |
 
 ```json
 {
@@ -28,20 +28,12 @@
       "status": "MIGRATIONS_FAILED"
     },
     {
-      "git_branch": "copilot/feat-tabela-registro-operacional-291226",
-      "id": "0de72201-2686-4065-b4ef-c3c3fd08fc5f",
-      "is_default": false,
-      "name": "copilot/feat-tabela-registro-operacional-291226",
-      "persistent": false,
-      "status": "MIGRATIONS_FAILED"
-    },
-    {
       "git_branch": "main",
       "id": "4600eae2-5170-4f08-a9cc-9d90181dc192",
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "FUNCTIONS_FAILED"
+      "status": "CREATING_PROJECT"
     }
   ],
   "custom_hostname": null,
