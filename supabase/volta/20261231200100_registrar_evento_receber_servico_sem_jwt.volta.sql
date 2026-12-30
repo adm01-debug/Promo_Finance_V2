@@ -1,4 +1,4 @@
--- Volta da 20261231090000: restaura registrar_evento_receber exigindo JWT.
+-- Volta da 20261231200100: restaura registrar_evento_receber exigindo JWT.
 BEGIN;
 CREATE OR REPLACE FUNCTION public.registrar_evento_receber(
   p_conta_id uuid,

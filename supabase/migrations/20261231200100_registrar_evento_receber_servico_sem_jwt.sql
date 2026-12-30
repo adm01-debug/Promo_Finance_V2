@@ -17,7 +17,7 @@
 -- user_id (a coluna e nullable; o evento fica com conta_receber_id e detalhes).
 -- Nada e afrouxado para pessoa: usuario continua preso a empresa do titulo.
 --
--- Volta: supabase/volta/20261231090000_registrar_evento_receber_servico_sem_jwt.volta.sql
+-- Volta: supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql
 
 BEGIN;
 
