@@ -22,7 +22,7 @@ Medidos em 30/12/2026, antes de qualquer alteração.
 ## Contagem por fonte
 
 | Fonte        | Varridos                                    | Itens                                                                              |
-| ------------ | ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ------------ | ------------------------------------------- | ---------------------------------------------------------------------------------- | --- |
 | F1 Entregas  | 1.498 fechadas + 2 abertas                  | 452 fechadas sem juntar (todas recuperadas)                                        |
 | F2 Git       | 3.965 ramos remotos + 26 ramos locais       | 100 ramos de trabalho vivo (57 `copilot/`, 43 `claude/`), 25 `arq/`, 28 `resgate/` |
 | F3 Apagado   | histórico inteiro (`--diff-filter=D`)       | 19 commits com deleção desde 1º/11, 5 de limpeza, todos com substituto             |
@@ -51,467 +51,482 @@ Cada PR fechada sem juntar foi comparada **arquivo por arquivo** contra a `main`
 
 | PR    | M   | N   | Assunto                                                                          | Veredito |
 | ----- | --- | --- | -------------------------------------------------------------------------------- | -------- |
-| #1190 | 0   | 0   | fix(contabil): contabilizar-evento nao duplica lancamento quando a chamada se re | **A**    |
-| #1188 | 0   | 0   | fix(auditoria): trilha de auditoria deixa de ser exportavel (FIN-07)             | **A**    |
-| #1157 | 0   | 0   | fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia  | **A**    |
-| #1135 | 0   | 0   | _fix(auditoria):_ trilha deixa de ser exportavel (FIN-07)                        | **A**    |
-| #1021 | 0   | 0   | chore: remove 10 arquivos órfãos confirmados (B/C)                               | **A**    |
-| #963  | 0   | 0   | infra(db,ci): integra as 10 PRs de DDL e workflow paradas pela regra 8           | **A**    |
-| #852  | 0   | 0   | Resgate: integra 4 PRs travadas por branch desatualizada (#847, #848, #849, #850 | **A**    |
+| #1190 | 0 | 0 | fix(contabil): contabilizar-evento nao duplica lancamento quando a chamada se re | **A** | conteudo conferido na main, arquivo por arquivo |
+| #1188 | 0 | 0 | fix(auditoria): trilha de auditoria deixa de ser exportavel (FIN-07) | **A** | conteudo conferido na main, arquivo por arquivo |
+| #1157 | 0 | 0 | fix(contabil): contabilizar-evento nao duplica lancamento quando a idempotencia | **A** | conteudo conferido na main, arquivo por arquivo |
+| #1135 | 0 | 0 | _fix(auditoria):_ trilha deixa de ser exportavel (FIN-07) | **A** | conteudo conferido na main, arquivo por arquivo |
+| #1021 | 0 | 0 | chore: remove 10 arquivos órfãos confirmados (B/C) | **A** | conteudo conferido na main, arquivo por arquivo |
+| #963 | 0 | 0 | infra(db,ci): integra as 10 PRs de DDL e workflow paradas pela regra 8 | **A** | conteudo conferido na main, arquivo por arquivo |
+| #852 | 0 | 0 | Resgate: integra 4 PRs travadas por branch desatualizada (#847, #848, #849, #850 | **A** | conteudo conferido na main, arquivo por arquivo |
 
 ### Mudança pequena (384)
+**C = trabalho real que falta.** Não são 384 decisões: são **10 assuntos**. Atualização de biblioteca, por exemplo, é um item só — entra um lote, ou fica de fora inteiro. O veredito continua **C** em cada linha; o que falta é a escolha do dono por grupo, e a coluna *Por que* de cada linha diz a que grupo ela pertence.
 
-| PR    | M   | N   | Assunto                                                                          | Veredito |
-| ----- | --- | --- | -------------------------------------------------------------------------------- | -------- |
-| #1178 | 5   | 10  | feat(fis35): selo de situacao cadastral no cadastro de cliente e fornecedor      | **C**    |
-| #1062 | 6   | 9   | feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral | **C**    |
-| #868  | 4   | 11  | fix(observabilidade): destrava typecheck do Deno no painel de observabilidade do | **C**    |
-| #1397 | 10  | 4   | chore: sincroniza kit promo-tarefas de v0.20.2 para v0.22.0 (formato 422 único e | **C**    |
-| #1134 | 12  | 2   | _fix(seguranca):_ exportacao auditada, papel no cadastro externo e mcp-query so  | **C**    |
-| #1401 | 10  | 3   | fix: /status exige admin, endereco de suporte real e divergencia de conciliacao  | **C**    |
-| #1269 | 11  | 2   | feat(bitrix24): substitui espelho de perfil do Bitrix24 por persistência nativa  | **C**    |
-| #69   | 10  | 3   | fix: protege integrações e remove dados simulados                                | **C**    |
-| #1515 | 2   | 10  | fix(e266): bloqueio de chave PIX do Singu vale pela chave, não pela ligação do f | **C**    |
-| #1113 | 10  | 2   | fix(seguranca): exportacao de contas a pagar/receber passa por papel e trilha (F | **C**    |
-| #1184 | 11  | 0   | fix(seguranca): links sensiveis curtos e convite do contador de uso unico        | **C**    |
-| #1175 | 11  | 0   | fix(seguranca): encurta links sensiveis e fecha reuso do convite do contador     | **C**    |
-| #1130 | 8   | 3   | fix(fin02): mcp-query nao aceita escrita em producao, nem com MCP_ALLOW_WRITE    | **C**    |
-| #1057 | 0   | 11  | docs(auditoria): órfãos de código e o que falta no sistema (14/12) — 213 itens r | **C**    |
-| #1044 | 11  | 0   | chore(docs): resgata a reconferencia de producao da #1018                        | **C**    |
-| #1018 | 11  | 0   | docs: reconfere os planos antigos contra o codigo e o banco reais                | **C**    |
-| #978  | 8   | 3   | feat(tributario): sugestão de CNPJ usa o RBT12 real das simulações de regime     | **C**    |
-| #748  | 3   | 8   | ci: gate estatico contra DDL silenciado em migration nova (etapa 146)            | **C**    |
-| #1355 | 6   | 4   | feat(telemetria): recupera o funil das tarefas-nucleo (N-151/N-152/N-157)        | **C**    |
-| #1284 | 6   | 4   | feat: funil de tarefas-nucleo com p50/p75 e taxa de conclusao (N-157)            | **C**    |
-| #1283 | 8   | 2   | feat(nav): telemetria própria de navegação nav_page_view e nav_back (N-151/N-152 | **C**    |
-| #1265 | 7   | 3   | feat(finance): tarefa de elisão no módulo próprio, sem Bitrix24                  | **C**    |
-| #1165 | 6   | 4   | feat(cobranca): portal publico do cliente para as faturas abertas                | **C**    |
-| #1110 | 8   | 2   | fix(seguranca): exportacao de clientes/fornecedores so para admin/financeiro e a | **C**    |
-| #1080 | 6   | 4   | feat(cobranca): portal publico do cliente com link por token                     | **C**    |
-| #747  | 3   | 7   | feat(db): trava anti-duplicata de conta a pagar sem fornecedor cadastrado (etapa | **C**    |
-| #732  | 8   | 2   | fix: registrar pagamento e recebimento lança movimentação no caixa (etapa 121)   | **C**    |
-| #1296 | 9   | 0   | fix(sefaz): recusa chave de NF-e que nao fecha o digito verificador              | **C**    |
-| #1219 | 5   | 4   | feat(cobranca): portal publico do cliente para as faturas abertas                | **C**    |
-| #1180 | 5   | 4   | feat(cobranca): portal publico do cliente para as faturas abertas                | **C**    |
-| #1160 | 9   | 0   | fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador            | **C**    |
-| #1068 | 9   | 0   | fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador            | **C**    |
-| #746  | 3   | 6   | feat(ci): gate de drift de índice no caminho financeiro (etapas 142 e 143)       | **C**    |
-| #734  | 6   | 3   | feat(db): remove sinônimos de status em contas_receber (etapa 124)               | **C**    |
-| #1473 | 4   | 4   | feat(indicadores-360): publicar a porta de leitura do Finance                    | **C**    |
-| #1307 | 6   | 2   | feat(fis35): selo de situacao cadastral na abertura do cadastro (resgate de trab | **C**    |
-| #1236 | 3   | 5   | fix(ci): replay nao depende mais do repo da Microsoft no runner                  | **C**    |
-| #1203 | 8   | 0   | fix(sefaz): chave da NF-e exige digito verificador valido                        | **C**    |
-| #1014 | 7   | 1   | fix(arquitetura): regenera snapshot do grafo e substitui a cumulativa #1004      | **C**    |
-| #753  | 5   | 3   | feat: campos customizados passam a ser preenchidos nos cinco cadastros           | **C**    |
-| #1279 | 4   | 3   | feat(fis35): selo de situação cadastral na abertura do cadastro lendo só o cache | **C**    |
-| #1263 | 7   | 0   | feat(revisao-anomalia): tarefa da revisao nasce no modulo de tarefas, sem Bitrix | **C**    |
-| #1176 | 6   | 1   | fix(dados): acao em massa arquiva historico financeiro em vez de apagar          | **C**    |
-| #1162 | 2   | 5   | feat(tributario): catalogo oficial de aliquotas IBS/CBS passa a ser usado e comp | **C**    |
-| #1154 | 6   | 1   | feat(tributario): regimes especiais entram no comparativo pela ordem de benefici | **C**    |
-| #1142 | 7   | 0   | feat(seguranca): consolida FIN-01/FIN-02/FIN-03/FIN-04 sobre a main atual        | **C**    |
-| #1079 | 6   | 1   | feat(tributario): regimes especiais entram no comparativo pela ordem de benefici | **C**    |
-| #1066 | 2   | 5   | feat(tributario): catálogo oficial de alíquotas IBS/CBS passa a ser usado e comp | **C**    |
-| #998  | 6   | 1   | fix(edge): rate limit nas edges de IA que faltavam + fecha proxy aberto do whats | **C**    |
-| #939  | 3   | 4   | fix(n8n): create_task valida activity_id e deal_id obrigatórios                  | **C**    |
-| #815  | 7   | 0   | chore(db): regenera tipos Supabase a partir de producao                          | **C**    |
-| #803  | 2   | 5   | feat: CRUD de regras de risco (risk_rules) em Configurações                      | **C**    |
-| #232  | 0   | 7   | chore: PLANO_50 steps 12-16, 19, 21 — RLS, índices duplicados, autovacuum, FK in | **C**    |
-| #1514 | 3   | 3   | fix(extrato): gatilho do extrato deixa de ser chamado por PERFORM                | **C**    |
-| #1512 | 3   | 3   | fix: asaas entra uma vez no caixa (extrato nao quebra) — sucede #1483 e #1503    | **C**    |
-| #1504 | 3   | 3   | fix: resolve conflito da #1488 com a main (Bitrix24 fase 4) [DDL - exige dono]   | **C**    |
-| #1477 | 2   | 4   | fix(ci): prova de origem e versão do supabase-js em indicadores-360 (#1473)      | **C**    |
-| #1400 | 5   | 1   | chore: consolida medicao E004/E005, status do plano 200 e versao canonica do sup | **C**    |
-| #1393 | 4   | 2   | feat(contrato): envelope único 422 e testes de contrato nos três webhooks HMAC   | **C**    |
-| #1389 | 5   | 1   | fix(conciliacao): decisao e justificativa de divergencia passam a ser gravadas ( | **C**    |
-| #1347 | 6   | 0   | resgate: style: aplica Prettier nos arquivos alterados por esta PR               | **C**    |
-| #1314 | 3   | 3   | fix(ux04): destrava o type check da fila offline (criadoEm no teste)             | **C**    |
-| #1311 | 3   | 3   | feat(ux04): fila offline com IndexedDB e banner de sincronizacao real (resgate)  | **C**    |
-| #1245 | 5   | 1   | feat(fis35): situacao cadastral do CNPJ no cadastro (recupera branch orfa)       | **C**    |
-| #1242 | 6   | 0   | fix(fin15-16): tela nao apaga log nem dado de negocio em massa                   | **C**    |
-| #1218 | 5   | 1   | feat(fis35): selo de situacao cadastral no cadastro de cliente e fornecedor      | **C**    |
-| #1200 | 6   | 0   | fix(fin15-16): log de rate limit nao e apagado pela tela                         | **C**    |
-| #1147 | 3   | 3   | feat(offline): fila IndexedDB sincroniza metas ao reconectar (UX-04)             | **C**    |
-| #1145 | 6   | 0   | fix(fin15/fin16): tira apagamento de log e exclusao em massa do acesso comum     | **C**    |
-| #1129 | 4   | 2   | fix(fin17): corta redirecionamento e recusa porta/credencial na allowlist do n8n | **C**    |
-| #1128 | 4   | 2   | fix(fin18): Bitrix24 recebe so identificador, sem CNPJ/URL assinada/parecer      | **C**    |
-| #802  | 2   | 4   | feat: histórico de operações ICMS/ST/DIFAL (operacoes_icms)                      | **C**    |
-| #798  | 2   | 4   | feat: histórico de manifestações SEFAZ vindo de nfe_eventos                      | **C**    |
-| #797  | 4   | 2   | feat: religar fila de retentativas e trilha de auditoria do Asaas                | **C**    |
-| #775  | 3   | 3   | refactor(contas-receber): extrai refs de credito e passo de upload do BaixaAutom | **C**    |
-| #719  | 4   | 2   | feat(telemetria): Core Web Vitals agregados no banco (etapa 221)                 | **C**    |
-| #714  | 5   | 1   | feat(gate): reprovar policy de escrita sem papel ao lado de policy com papel (et | **C**    |
-| #130  | 6   | 0   | chore(deps): bump supabase/setup-cli from 1.7.3 to 3.0.1                         | **C**    |
-| #1483 | 3   | 2   | feat: cobrança recebida entra no caixa e o extrato se liga ao lançamento do Asaa | **C**    |
-| #1390 | 3   | 2   | fix(seguranca): /status exige admin e botoes de ajuda usam o e-mail real (E011/E | **C**    |
-| #1361 | 2   | 3   | feat(offline): recupera a fila de sincronizacao offline (UX-04)                  | **C**    |
-| #1354 | 2   | 3   | feat(ux04): recupera a fila offline de mutacoes (IndexedDB + idempotencia)       | **C**    |
-| #1346 | 2   | 3   | resgate: fix(test): remove criadoEm do payload de enfileirarOperacao             | **C**    |
-| #1308 | 3   | 2   | fix(fin17): allowlist de host no n8n-dispatch corta SSRF por redirect            | **C**    |
-| #1297 | 4   | 1   | feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota       | **C**    |
-| #1267 | 5   | 0   | feat(fin): create_task do n8n abre tarefa no modulo proprio, sem Bitrix24        | **C**    |
-| #1220 | 2   | 3   | feat(offline): fila persistente nas metas e banner de sincronizacao              | **C**    |
-| #1198 | 4   | 1   | fix(fin02): mcp-query fica somente leitura                                       | **C**    |
-| #1182 | 2   | 3   | feat(offline): fila persistente nas metas e banner que sincroniza                | **C**    |
-| #1171 | 2   | 3   | feat(offline): fila persistente nas metas e banner que sincroniza de verdade     | **C**    |
-| #1167 | 2   | 3   | infra(ci): auditoria semanal de branches sem apagar nada (substitui #991 e #1081 | **C**    |
-| #1153 | 5   | 0   | fix(fiscal): heatmap tributario le a apuracao real (FIS-09)                      | **C**    |
-| #1144 | 3   | 2   | fix(fin18): Bitrix24 recebe so identificador, sem CNPJ/URL assinada/parecer      | **C**    |
-| #1139 | 5   | 0   | _fix(seguranca):_ download do SPED e PDF tributario vale 10 minutos (FIN-11)     | **C**    |
-| #1115 | 5   | 0   | fix(seguranca): link de download do SPED e PDF tributario cai para 10 minutos (F | **C**    |
-| #1107 | 2   | 3   | feat: fila de sincronização offline real substitui o setTimeout (UX-04)          | **C**    |
-| #1096 | 5   | 0   | fix(fiscal): heatmap tributário lê a apuração real em vez de alíquotas fixas     | **C**    |
-| #1081 | 2   | 3   | infra(ci): auditoria semanal de branches (resgate da #991)                       | **C**    |
-| #991  | 2   | 3   | infra(ci): auditoria semanal de branches sem apagar nada                         | **C**    |
-| #960  | 3   | 2   | fix(status): pagina /status mostra o realtime e o teste conta os sete servicos   | **C**    |
-| #801  | 2   | 3   | feat: logs de disparo n8n (n8n_dispatch_logs) na aba Automações                  | **C**    |
-| #800  | 1   | 4   | feat: trilha de decisões de regime tributário com IA (tax_audit_trail)           | **C**    |
-| #770  | 1   | 4   | feat(contas-receber): recebe venda aprovada do Promo Champions                   | **C**    |
-| #756  | 1   | 4   | feat: catálogo de estratégias de elisão na aba Catálogo                          | **C**    |
-| #735  | 3   | 2   | fix(db): resgata o GRANT de INSERT em frontend_error_logs e alinha o baseline ao | **C**    |
-| #733  | 3   | 2   | feat: vocabulário canônico de status de título nos leitores (etapa 123)          | **C**    |
-| #724  | 3   | 2   | fix(db): historico_cobranca ganha CHECK de status e webhook nao rebaixa lido (et | **C**    |
-| #707  | 3   | 2   | fix(db): versiona a guarda de e-mail de log_sso_onboarding_event (etapa 045)     | **C**    |
-| #246  | 4   | 1   | feat: integração Sentry steps 44-45 (bun.lock corrigido)                         | **C**    |
-| #226  | 3   | 2   | feat: step 10+20 — adiciona colunas boletos no types.ts e SECURITY_RULES.md      | **C**    |
-| #188  | 5   | 0   | docs(ci): prova final — todos os workflows com conclusion=success                | **C**    |
-| #1517 | 2   | 2   | feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber        | **C**    |
-| #1448 | 2   | 2   | fix(sentry): mascara dado pessoal no envio de erro das funções                   | **C**    |
-| #1396 | 4   | 0   | fix(edge): alinha as 4 funcoes a versao canonica do supabase-js 2.49.4           | **C**    |
-| #1350 | 3   | 1   | resgate: fix(fin02): preserva operacoes de storage e alinha testes ao modo leitu | **C**    |
-| #1348 | 3   | 1   | resgate: style: aplica Prettier nos arquivos alterados por esta PR               | **C**    |
-| #1216 | 2   | 2   | fix(seguranca): n8n-dispatch so entrega em host autorizado (FIN-17)              | **C**    |
-| #1212 | 4   | 0   | fix(seguranca): link do contador vale 7 dias e um unico acesso (FIN-21)          | **C**    |
-| #1204 | 3   | 1   | fix(seg): sefaz-manifestar respeita o isolamento entre empresas                  | **C**    |
-| #1197 | 3   | 1   | feat(fin23): organizacao desativa em vez de apagar                               | **C**    |
-| #1193 | 1   | 3   | fix(metas): painel mostra o realizado real do mes (REL-02)                       | **C**    |
-| #1183 | 2   | 2   | fix(seguranca): n8n-dispatch so dispara para host da allowlist                   | **C**    |
-| #1181 | 4   | 0   | fix(relatorios): botoes dos modelos abrem a tela que gera o relatorio            | **C**    |
-| #1174 | 2   | 2   | fix(seguranca): n8n-dispatch so dispara para host da allowlist                   | **C**    |
-| #1170 | 4   | 0   | fix(relatorios): botoes dos modelos abrem a tela que gera o relatorio            | **C**    |
-| #1161 | 3   | 1   | test(seguranca): prova 403 entre empresas nas guardas de asaas-proxy e sefaz-man | **C**    |
-| #1159 | 2   | 2   | fix(tributario): conciliacao compara o IBS/CBS da nota, nao o ICMS antigo        | **C**    |
-| #1158 | 1   | 3   | fix(pagamento): pedido de pagamento do Supply volta a virar conta (jsonb_typeof  | **C**    |
-| #1150 | 1   | 3   | fix(metas): painel mostra o realizado real do mes (REL-02)                       | **C**    |
-| #1148 | 3   | 1   | fix(organizacao): desativar em vez de apagar, com vinculos em RESTRICT (FIN-23)  | **C**    |
-| #1140 | 2   | 2   | _fix(seguranca):_ n8n-dispatch com allowlist de destino e sem redirect (FIN-17)  | **C**    |
-| #1136 | 4   | 0   | _fix(seguranca):_ link do contador vale 7 dias e um unico acesso (FIN-21)        | **C**    |
-| #1127 | 4   | 0   | fix(fin15): remove botoes que apagavam log tecnico em massa                      | **C**    |
-| #1124 | 3   | 1   | fix(fin23): organizacao e desativada, apagar deixa de cascatear                  | **C**    |
-| #1123 | 2   | 2   | feat(fin06): exportação exige permissão explícita e deixa trilha em audit_logs   | **C**    |
-| #1120 | 4   | 0   | fix(seguranca): link do contador expira em 7 dias e vale um único acesso (FIN-21 | **C**    |
-| #1117 | 2   | 2   | fix(seguranca): allowlist de destino e cadastro só admin no despacho para n8n (F | **C**    |
-| #1109 | 4   | 0   | fix(seguranca): external-data exige papel e devolve so as colunas da UI (FIN-01) | **C**    |
-| #1106 | 1   | 3   | fix: metas financeiras exibem realizado real do mês (REL-02)                     | **C**    |
-| #1103 | 1   | 3   | fix(pagamento): pedido de pagamento volta a virar conta (jsonb_typeof sobre text | **C**    |
-| #1067 | 3   | 1   | test(seguranca): prova 403 entre empresas nas guardas de asaas-proxy e sefaz-man | **C**    |
-| #1063 | 2   | 2   | fix(tributario): conciliacao compara o IBS/CBS da nota, nao o ICMS antigo        | **C**    |
-| #1048 | 4   | 0   | docs(auditoria): reconferência 2026-12-14 do plano financeiro e métricas do exce | **C**    |
-| #1024 | 3   | 1   | fix(edge): dispatcher com guarda interna, no formato que o gate exige (resgata # | **C**    |
-| #804  | 1   | 3   | feat: card de risco de crédito do cliente (asaas_credit_risk_analysis)           | **C**    |
-| #799  | 1   | 3   | feat: painel de erros de runtime agrupados por fingerprint (runtime_error_logs)  | **C**    |
-| #796  | 1   | 3   | feat: lista e CRUD de países bloqueados (geo_blocks) em Segurança                | **C**    |
-| #795  | 1   | 3   | feat: tendência diária de bloat (bloat_snapshots) no monitor de bloat            | **C**    |
-| #755  | 1   | 3   | feat: painel de retenção de dados no Centro de Privacidade                       | **C**    |
-| #754  | 1   | 3   | feat: projeção da Reforma Tributária passa a ser salva e recarregada             | **C**    |
-| #752  | 3   | 1   | fix(ci): devolve os checks obrigatórios ao verde (Gate #26 + Supabase DB Linter) | **C**    |
-| #739  | 3   | 1   | feat(movimentacoes): link para a origem e remocao das mutations orfas (etapas 13 | **C**    |
-| #738  | 0   | 4   | feat(db): FKs ausentes, conciliação simétrica, gatilhos duplicados e fluxo de ca | **C**    |
-| #731  | 2   | 2   | feat: gate de integridade da chave de tenant (etapa 111)                         | **C**    |
-| #723  | 3   | 1   | fix: regua e fila nao registram sucesso para WhatsApp que so gerou link (etapa 1 | **C**    |
-| #722  | 3   | 1   | fix: whatsapp-webhook grava status em historico_cobranca e para de entupir o ret | **C**    |
-| #720  | 3   | 1   | fix: tela de Usuarios nao cai mais com papel legado do enum (etapa 192)          | **C**    |
-| #717  | 3   | 1   | fix(rls): get_retencao_politicas_status exige papel admin (etapa 046)            | **C**    |
-| #716  | 3   | 1   | fix(rls): remove escape empresa_id IS NULL das policies de leitura (043 e 044)   | **C**    |
-| #702  | 4   | 0   | fix(qa-038): liga os gates de integridade 07_exec_grants e 02_rls no CI          | **C**    |
-| #661  | 3   | 1   | fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005)  | **C**    |
-| #264  | 1   | 3   | docs: completa docs/agentes com perímetro GitHub, Vercel e mapa do repo          | **C**    |
-| #256  | 1   | 3   | fix: monitor-health aplica revisão PR #240 (20 review comments)                  | **C**    |
-| #233  | 3   | 1   | feat(observabilidade): steps 44+45 — Sentry source maps e erros de edge function | **C**    |
-| #229  | 4   | 0   | fix(step-36): rate limit 30 req/min em analise-preditiva, copilot-global, asaas- | **C**    |
-| #112  | 3   | 1   | feat: vincula links de pagamento Asaas à empresa e fecha vazamento cross-tenant  | **C**    |
-| #1490 | 0   | 3   | feat: registro operacional e porta de indicadores no banco [DDL]                 | **C**    |
-| #1446 | 3   | 0   | ci: rascunho não roda o E2E financeiro nem o CodeQL                              | **C**    |
-| #1349 | 3   | 0   | resgate: style: aplica Prettier nos arquivos alterados por esta PR               | **C**    |
-| #1313 | 2   | 1   | fix(seg23): prova de isolamento entre empresas no sefaz-manifestar (handler test | **C**    |
-| #1272 | 3   | 0   | fix(cob-06): pagamento sem titulo local volta a ser registrado (empresa do clien | **C**    |
-| #1260 | 3   | 0   | feat(fin): analise tributaria sai do Bitrix24 e usa registro proprio + Zapp      | **C**    |
-| #1255 | 3   | 0   | feat(fin): desliga a tela de pedido de compra no Finance (RB-017)                | **C**    |
-| #1209 | 3   | 0   | fix(fin01): external-data fica somente leitura                                   | **C**    |
-| #1208 | 2   | 1   | feat(fin12): acao em massa arquiva em vez de apagar historico                    | **C**    |
-| #1191 | 3   | 0   | fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06)        | **C**    |
-| #1189 | 3   | 0   | fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) | **C**    |
-| #1177 | 0   | 3   | feat(infra): auditoria semanal de branches diz o que ja esta na main             | **C**    |
-| #1152 | 3   | 0   | fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) | **C**    |
-| #1151 | 3   | 0   | fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06)        | **C**    |
-| #1143 | 2   | 1   | fix(fin12): acao em massa arquiva contas, notas e cadastros em vez de apagar     | **C**    |
-| #1137 | 1   | 2   | _fix(seguranca):_ relatorio agendado so vai para e-mail interno (FIN-09)         | **C**    |
-| #1125 | 1   | 2   | fix(fin09): relatorio tributario agendado so envia para e-mail interno           | **C**    |
-| #1111 | 2   | 1   | fix(financeiro): acao em massa arquiva contas, notas e cadastros em vez de apaga | **C**    |
-| #1097 | 3   | 0   | fix(cobranca): webhook Asaas registra pagamento sem título local em vez de desca | **C**    |
-| #1095 | 3   | 0   | fix: DRE tributária avisa erro de leitura em vez de sair zerada                  | **C**    |
-| #1025 | 2   | 1   | fix(ui): acoes de API com destino real, no formato que o gate exige (resgata #10 | **C**    |
-| #985  | 3   | 0   | fix(ci): contratos do despachante acompanham o segredo do cron vindo do banco (# | **C**    |
-| #984  | 3   | 0   | fix(tributario): projeções salvas param de derrubar a tela de Projeção da Reform | **C**    |
-| #972  | 3   | 0   | fix(ci): fallback de issue de drift usa a URL do gh issue create                 | **C**    |
-| #966  | 1   | 2   | fix(eventos): despachante lê o segredo do cron do banco (elimina 500 sem_segredo | **C**    |
-| #938  | 1   | 2   | fix(conciliacao): mapeamento de extrato gravado em coluna existente              | **C**    |
-| #882  | 2   | 1   | fix(ci): dropdown de deploy estava 12 Edge Functions atras                       | **C**    |
-| #774  | 3   | 0   | fix(hooks): conclui os 2 TODOs residuais de src e corrige o status de conclusao  | **C**    |
-| #740  | 2   | 1   | chore(integridade): medidor de drift da migration 20260508200043 (etapa 138)     | **C**    |
-| #726  | 3   | 0   | fix(ci): RBAC negativo volta ao gate E2E e falha em CI sem credencial (etapa 106 | **C**    |
-| #675  | 3   | 0   | [experimento, não mergear] fix de cache + bump de axe-core, para comparar com a  | **C**    |
-| #442  | 3   | 0   | fix: aplica findings de review das PRs #240/#248 (n8n-callback, vite.config, DB_ | **C**    |
-| #230  | 2   | 1   | chore(step-31): consolidar timingSafeEqual em _shared/string-utils.ts            | **C**    |
-| #64   | 3   | 0   | fix(security): exigirPapel() não respeitava is_active em user_roles              | **C**    |
-| #1505 | 0   | 2   | chore: volta das 3 migrations da #1472 (desfazer pagamento, fornecedor Singu, ca | **C**    |
-| #1474 | 2   | 0   | feat(tarefas): tela de Tarefas do Finance com o quadro Contas a Pagar            | **C**    |
-| #1469 | 2   | 0   | chore(deps): bump @lovable.dev/cloud-auth-js from 1.1.1 to 1.3.0                 | **C**    |
-| #1452 | 2   | 0   | fix: tira o botão de cancelar transferência até o banco estornar                 | **C**    |
-| #1404 | 1   | 1   | docs(plano): medição E004/E005 e 9 etapas do plano 200 concluídas                | **C**    |
-| #1353 | 2   | 0   | resgate: WIP on copilot/feat-fin20-gerar-modelos-relatorios-261221-2040: b17d1f9 | **C**    |
-| #1302 | 2   | 0   | fix(ci): gate de policy ignora RESTRICTIVE ao procurar escrita frouxa            | **C**    |
-| #1246 | 1   | 1   | test(seg23): isolamento de empresa no sefaz-manifestar (recupera branch orfa)    | **C**    |
-| #1192 | 1   | 1   | fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25)            | **C**    |
-| #1173 | 1   | 1   | feat(seguranca): mcp-query somente leitura, inclusive em producao                | **C**    |
-| #1169 | 0   | 2   | fix(db): quorum de aprovacao passa a vir da faixa de valor (substitui #1005)     | **C**    |
-| #1156 | 1   | 1   | fix(seguranca): whatsapp-ai-analyzer valida empresa antes do update (SEG-02)     | **C**    |
-| #1155 | 1   | 1   | fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25)            | **C**    |
-| #1138 | 2   | 0   | _fix(seguranca):_ link do dump LGPD vale 10 minutos (FIN-22)                     | **C**    |
-| #1132 | 2   | 0   | fix(seguranca): external-data exige papel e devolve so as colunas da UI (FIN-01) | **C**    |
-| #1126 | 2   | 0   | fix(fin16): tira a acao de exclusao em massa do hook generico                    | **C**    |
-| #1121 | 1   | 1   | fix(db): auditoria e histórico financeiro deixam de ser apagados por idade       | **C**    |
-| #1108 | 2   | 0   | fix(seguranca): mcp-query somente leitura por padrao e rotas destrutivas bloquea | **C**    |
-| #1102 | 2   | 0   | fix: contabilizar-evento não duplica lançamento quando a idempotência falha      | **C**    |
-| #1099 | 1   | 1   | fix(seguranca): relatorio-diario-anomalias exige prova de origem e nao aceita de | **C**    |
-| #1098 | 1   | 1   | fix(seguranca): whatsapp-ai-analyzer valida empresa do registro antes do update  | **C**    |
-| #1078 | 2   | 0   | chore(deps-dev): bump rollup-plugin-visualizer from 7.0.1 to 7.3.0               | **C**    |
-| #1077 | 2   | 0   | chore(deps-dev): bump vite from 8.3.8 to 8.4.2                                   | **C**    |
-| #1076 | 2   | 0   | chore(deps-dev): bump typescript-eslint from 8.72.2 to 8.75.0                    | **C**    |
-| #1075 | 2   | 0   | chore(deps-dev): bump jsdom from 23.2.0 to 31.2.0                                | **C**    |
-| #1074 | 2   | 0   | chore(deps-dev): bump postcss from 8.5.32 to 8.5.34                              | **C**    |
-| #1073 | 2   | 0   | chore(deps): bump react-window from 2.5.4 to 2.5.5                               | **C**    |
-| #1072 | 2   | 0   | chore(deps): bump i18next from 27.1.1 to 27.2.12                                 | **C**    |
-| #1071 | 2   | 0   | chore(deps): bump @tanstack/react-query from 5.90.21 to 5.108.7                  | **C**    |
-| #1070 | 2   | 0   | chore(deps): bump sonner from 1.7.4 to 2.0.8                                     | **C**    |
-| #1069 | 2   | 0   | chore(deps): bump the radix-ui group with 25 updates                             | **C**    |
-| #1054 | 0   | 2   | docs(auditoria): atualização 2026-12-14 — reconcilia os 3 planos da auditoria de | **C**    |
-| #1034 | 2   | 0   | feat(menu): sete telas tributarias prontas passam a ter entrada no menu Fiscal   | **C**    |
-| #1028 | 2   | 0   | fix(a11y): rotula campos de cobranca e conciliacao (resgata #1011)               | **C**    |
-| #1012 | 2   | 0   | chore(format): Prettier nos 2 arquivos que o gate incremental do CI reprovava    | **C**    |
-| #1011 | 2   | 0   | fix(a11y): 19 rótulos de formulário passam a apontar para o campo real           | **C**    |
-| #1005 | 0   | 2   | fix(db): quorum de aprovacao passa a vir da faixa de valor do pagamento          | **C**    |
-| #982  | 2   | 0   | fix(tributario): colisão de queryKey derrubava a página de Projeção da Reforma   | **C**    |
-| #981  | 1   | 1   | fix(conciliacao): botão "Revisar Pendentes" leva à fila de pendências (CO-09)    | **C**    |
-| #980  | 2   | 0   | fix(ci): SUPABASE_DB_URL e TEST_ADMIN_JWT deixam de ser falso [MISSING] no audit | **C**    |
-| #979  | 2   | 0   | fix(ci): falha em qualquer cofre supabase não vira [MISSING] falso               | **C**    |
-| #945  | 2   | 0   | ci: lint:strict, suíte Vitest uma vez só, linter sem master/develop              | **C**    |
-| #926  | 1   | 1   | fix(integracoes): painel do WhatsApp para de anunciar integracao que nao existe  | **C**    |
-| #844  | 0   | 2   | feat(compras): conferência pedido × recebimento × nota com as tolerâncias do DD- | **C**    |
-| #832  | 2   | 0   | chore(deps): Bump recharts from 2.15.4 to 3.11.3                                 | **C**    |
-| #831  | 2   | 0   | chore(deps): Bump lucide-react from 1.80.0 to 1.87.0                             | **C**    |
-| #830  | 2   | 0   | chore(deps-dev): Bump autoprefixer from 10.4.21 to 10.7.1                        | **C**    |
-| #829  | 2   | 0   | chore(deps-dev): Bump eslint-config-prettier from 10.1.8 to 10.1.9               | **C**    |
-| #828  | 2   | 0   | chore(deps): Bump react-window from 2.2.7 to 2.5.4                               | **C**    |
-| #827  | 2   | 0   | chore(deps): Bump dompurify from 3.5.0 to 3.5.1                                  | **C**    |
-| #826  | 2   | 0   | chore(deps): Bump framer-motion from 14.14.0 to 15.0.1                           | **C**    |
-| #824  | 0   | 2   | chore(ci): abre a sequencia de integracao lote-261208                            | **C**    |
-| #758  | 2   | 0   | chore: resolve sucrase 3.35.1 e minimatch 11.0.10 para destravar o bun audit     | **C**    |
-| #757  | 2   | 0   | fix: criação de acordo de parcelamento em uma única transação                    | **C**    |
-| #751  | 0   | 2   | docs: relatório de pendências catalogadas nos docs x estado real (2026-12-05)    | **C**    |
-| #745  | 1   | 1   | feat(db): escritor de bloqueios_duplicidade em BEFORE INSERT (etapa 141)         | **C**    |
-| #742  | 1   | 1   | infra(db): bloqueios_duplicidade declara a policy real e aposenta a inexistente  | **C**    |
-| #741  | 1   | 1   | feat(db): contas_pagar ganha idempotency_key com unicidade por empresa (etapa 13 | **C**    |
-| #725  | 2   | 0   | fix(ci): gate E2E recebe as credenciais de nao-admin e reprova sem elas (etapa 1 | **C**    |
-| #698  | 2   | 0   | fix: fixar cookie 1.x no msw para destravar mocks do react-router (CI vermelho)  | **C**    |
-| #696  | 1   | 1   | fix(db): log_sso_onboarding_event recusa evento de e-mail de terceiro + etapas 0 | **C**    |
-| #634  | 2   | 0   | chore(deps-dev): bump tailwindcss from 3.4.17 to 4.3.5                           | **C**    |
-| #633  | 2   | 0   | fix: bump react-hook-form from 7.91.0 to 7.92.0                                  | **C**    |
-| #632  | 2   | 0   | fix: bump @vitest/ui from 4.1.11 to 5.1.2                                        | **C**    |
-| #631  | 2   | 0   | fix: bump web-vitals from 3.5.2 to 6.2.3                                         | **C**    |
-| #630  | 2   | 0   | fix: bump i18next-browser-languagedetector from 8.2.1 to 8.3.1                   | **C**    |
-| #629  | 2   | 0   | fix: bump lint-staged from 17.6.1 to 17.6.2                                      | **C**    |
-| #628  | 2   | 0   | fix: bump mapbox-gl from 3.35.0 to 3.36.0                                        | **C**    |
-| #627  | 2   | 0   | fix: bump jspdf-autotable from 5.0.7 to 5.0.9                                    | **C**    |
-| #626  | 2   | 0   | fix: bump prettier from 3.8.0 to 3.10.1                                          | **C**    |
-| #625  | 2   | 0   | fix: bump axe-core from 4.14.0 to 4.14.1                                         | **C**    |
-| #560  | 2   | 0   | fix: regenera bun.lock no bump de react-router-dom (restaura cookie 1.x)         | **C**    |
-| #541  | 2   | 0   | chore(deps): bump react-router-dom from 7.18.2 to 7.18.6                         | **C**    |
-| #539  | 2   | 0   | chore(deps): bump lucide-react from 0.577.0 to 1.77.0                            | **C**    |
-| #538  | 2   | 0   | chore(deps-dev): bump @vitest/coverage-v8 from 4.1.11 to 5.1.1                   | **C**    |
-| #373  | 2   | 0   | chore(deps): bump react and @types/react                                         | **C**    |
-| #371  | 2   | 0   | chore(deps): bump the radix-ui group with 19 updates                             | **C**    |
-| #296  | 2   | 0   | fix: bump @vitest/ui from 4.1.11 to 5.1.0                                        | **C**    |
-| #294  | 2   | 0   | fix: bump react-joyride from 2.9.3 to 3.2.0                                      | **C**    |
-| #293  | 2   | 0   | fix: bump mapbox-gl from 3.26.0 to 3.34.2                                        | **C**    |
-| #257  | 2   | 0   | fix: monitor-health aplica revisão do PR #240 (rebase sobre main)                | **C**    |
-| #227  | 2   | 0   | fix(n8n-callback): corrige tipo BufferSource e testes readBytes [STEP 33]        | **C**    |
-| #216  | 2   | 0   | chore(deps-dev): bump vitest from 4.1.11 to 5.0.5                                | **C**    |
-| #215  | 2   | 0   | chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.7           | **C**    |
-| #214  | 2   | 0   | chore(deps-dev): bump eslint-config-prettier from 9.1.2 to 10.1.8                | **C**    |
-| #213  | 2   | 0   | chore(deps): bump @dnd-kit/sortable from 7.0.2 to 10.0.0                         | **C**    |
-| #212  | 2   | 0   | fix: bump react-dom and @types/react-dom                                         | **C**    |
-| #211  | 2   | 0   | fix: bump zod from 3.25.76 to 4.6.7                                              | **C**    |
-| #210  | 2   | 0   | chore(deps): bump @sentry/react from 11.0.0 to 11.9.0                            | **C**    |
-| #209  | 2   | 0   | fix: bump framer-motion from 11.18.2 to 14.9.1                                   | **C**    |
-| #200  | 2   | 0   | docs(ci): corrige inventário — functions-deploy e npm_and_yarn históricos docume | **C**    |
-| #183  | 2   | 0   | chore(deps): bump @radix-ui/react-tabs from 1.1.12 to 1.2.1                      | **C**    |
-| #182  | 2   | 0   | chore(deps-dev): bump postcss from 8.5.23 to 8.5.31                              | **C**    |
-| #181  | 2   | 0   | chore(deps): bump nanoid from 5.1.16 to 6.0.2                                    | **C**    |
-| #180  | 2   | 0   | chore(deps): bump @tanstack/react-query-devtools from 5.91.2 to 5.105.0          | **C**    |
-| #179  | 2   | 0   | chore(deps): bump react-hook-form from 7.61.1 to 7.91.0                          | **C**    |
-| #178  | 2   | 0   | chore(deps): bump @radix-ui/react-progress from 1.1.7 to 1.2.1                   | **C**    |
-| #177  | 2   | 0   | chore(deps): bump @radix-ui/react-toggle-group from 1.1.11 to 1.2.1              | **C**    |
-| #176  | 2   | 0   | chore(deps): bump @radix-ui/react-hover-card from 1.1.15 to 1.2.1                | **C**    |
-| #175  | 2   | 0   | chore(deps): bump recharts from 2.15.4 to 3.10.1                                 | **C**    |
-| #174  | 2   | 0   | chore(deps): bump @radix-ui/react-slot from 1.2.3 to 1.5.0                       | **C**    |
-| #166  | 2   | 0   | chore(deps): bump @radix-ui/react-toggle from 1.1.10 to 1.2.1                    | **C**    |
-| #165  | 2   | 0   | chore(deps-dev): bump typescript from 5.9.3 to 7.0.2                             | **C**    |
-| #164  | 2   | 0   | chore(deps-dev): bump eslint-plugin-react-hooks from 5.2.0 to 7.1.1              | **C**    |
-| #163  | 2   | 0   | chore(deps): bump tailwind-merge from 2.6.0 to 3.7.0                             | **C**    |
-| #161  | 2   | 0   | chore(deps-dev): bump husky from 8.0.3 to 9.1.7                                  | **C**    |
-| #159  | 2   | 0   | chore(deps): bump lovable-tagger from 1.1.13 to 1.3.5                            | **C**    |
-| #1503 | 0   | 1   | fix: gatilho do extrato nao le colunas que nao existem (#1483)                   | **C**    |
-| #1494 | 0   | 1   | feat(nf): o Finance publica nf.autorizada para o kit e amarra a NF ao pedido [E2 | **C**    |
-| #1486 | 0   | 1   | [DDL] feat(registro-operacional): tabela nativa que substitui as tarefas do Bitr | **C**    |
-| #1453 | 0   | 1   | [NÃO APLICAR] fix: cancelar transferência estorna em vez de apagar               | **C**    |
-| #1394 | 0   | 1   | chore(plano200): mede Edge Functions e ledger de migrations em producao (E004/E0 | **C**    |
-| #1392 | 0   | 1   | chore(auditoria): relatório exaustivo do front-end com 59 achados verificados    | **C**    |
-| #1391 | 1   | 0   | chore(plano200): marca as 9 etapas da Onda 1 ja implementadas                    | **C**    |
-| #1371 | 0   | 1   | fix(gate35): isenta audit_logs_arquivo da purga ? destrava 5 PRs vermelhas       | **C**    |
-| #1277 | 1   | 0   | chore(db): resgata tipos do Supabase defasados na main (drift de 21/12)          | **C**    |
-| #1275 | 0   | 1   | fix(db): declara retenção de tarefa_eventos no Gate #35                          | **C**    |
-| #1266 | 0   | 1   | feat(db): vinculo tarefa_id em anomalias e elisao + motivo de cancelamento Falso | **C**    |
-| #1261 | 1   | 0   | feat(fin): log SPED deixa de chamar o Bitrix24 e grava so no audit_logs + Zapp   | **C**    |
-| #1241 | 0   | 1   | feat(fin13): arquiva audit_logs em vez de apagar na retencao                     | **C**    |
-| #1240 | 1   | 0   | feat(relatorios): liga geracao e exportacao dos modelos (FIN-20)                 | **C**    |
-| #1201 | 0   | 1   | feat(fin13): auditoria vencida e arquivada, nao apagada                          | **C**    |
-| #1187 | 1   | 0   | fix(seguranca): remove unsafe-eval da CSP (E-005)                                | **C**    |
-| #1168 | 1   | 0   | fix(ci): evita tempestade de runs do auto-update de branches (substitui #1038)   | **C**    |
-| #1164 | 1   | 0   | fix(seguranca): remove 'unsafe-eval' da CSP (E-005)                              | **C**    |
-| #1149 | 0   | 1   | fix(seguranca): trilha de auditoria e arquivada em vez de apagada (FIN-13)       | **C**    |
-| #1146 | 1   | 0   | fix(fin20): removido window.print do relatorio executivo                         | **C**    |
-| #1131 | 0   | 1   | fix(seguranca): trilha de auditoria arquivada em vez de apagada (FIN-13)         | **C**    |
-| #1119 | 1   | 0   | fix(seguranca): removido window.print do relatório aberto (FIN-20)               | **C**    |
-| #1118 | 1   | 0   | fix(seguranca): link do dump LGPD passa de 24h para 10 minutos (FIN-22)          | **C**    |
-| #1116 | 0   | 1   | fix(seguranca): auditoria arquivada em vez de apagada e folha/faturamento restri | **C**    |
-| #1114 | 1   | 0   | fix(seguranca): exportacao completa da trilha de auditoria so para admin global  | **C**    |
-| #1053 | 1   | 0   | docs: api-keys-manage ja esta em producao — remove a nota vencida de 'requer dep | **C**    |
-| #1051 | 1   | 0   | docs(auditoria): corrige o doc de órfãos — EmpresaActionPicker já está ligado    | **C**    |
-| #1045 | 1   | 0   | chore(docs): resgata a reconferencia final das 50 etapas da #1016                | **C**    |
-| #1041 | 1   | 0   | docs(frontend): reconfere etapas de seguranca E-006 a E-009 (todas ja na main)   | **C**    |
-| #1040 | 1   | 0   | docs(ux): reconfere as 5 etapas P0 do plano de navegacao — todas ja na main      | **C**    |
-| #1039 | 1   | 0   | fix(seguranca): remove 'unsafe-eval' da CSP (E-005), provado por varredura do bu | **C**    |
-| #1038 | 1   | 0   | fix(ci): evita tempestade de runs do auto-update-pr-branch (92 de 100 runs cance | **C**    |
-| #1030 | 0   | 1   | fix(db): renumera migration do FK de OCR (20261219140000 -> 20261219140300)      | **C**    |
-| #1023 | 0   | 1   | fix(db): guarda do gate #25 recorta as 3 policies (substitui #1019)              | **C**    |
-| #1019 | 0   | 1   | fix(db): fecha os 3 gaps do gate #25 que sobraram em producao                    | **C**    |
-| #1016 | 1   | 0   | docs(auditoria): reconfere as 50 etapas da REAUDITORIA_FINAL contra o código de  | **C**    |
-| #1002 | 0   | 1   | fix(db): índice na FK notas_fiscais_ocr.conta_pagar_id (DB_HEALTH query 1)       | **C**    |
-| #983  | 1   | 0   | chore(db): regenera tipos Supabase após drift de schema                          | **C**    |
-| #977  | 0   | 1   | fix(db): evento_fila_saude com security_invoker = true — AGUARDA APROVAÇÃO (DDL  | **C**    |
-| #974  | 1   | 0   | fix(ci): baseline de integridade com 19 views (Gate #26 do CI Pipeline)          | **C**    |
-| #916  | 0   | 1   | fix(eventos): resgata alinhamento do pagamento.efetuado ao contrato v1 (DDL, reg | **C**    |
-| #904  | 0   | 1   | NÃO APLICAR — fix(eventos): alinha payload de pagamento.efetuado ao contrato v1  | **C**    |
-| #867  | 1   | 0   | chore(ci): regera baseline de integridade (16 funcoes e 1 indice novos em produc | **C**    |
-| #766  | 1   | 0   | infra: libera no CI as 2 advisories novas de devDependency do bun audit          | **C**    |
-| #743  | 1   | 0   | docs(qa): dossiê dos 5 títulos quitados sem valor pago (etapa 132)               | **C**    |
-| #737  | 0   | 1   | fix(db): views de cobrança e fluxo de caixa usam o vocabulário canônico de statu | **C**    |
-| #736  | 0   | 1   | perf(db): índice por created_at em login_attempts (etapa 126)                    | **C**    |
-| #721  | 1   | 0   | chore: ledger de QA registra 191 (dispensada, ja aplicada) e 192 (#720)          | **C**    |
-| #663  | 1   | 0   | chore(deps): Bump github/codeql-action/autobuild from 4.39.3 to 4.39.5           | **C**    |
-| #635  | 0   | 1   | fix: liga cleanup_log_tables() na governança data-driven do Gate #35             | **C**    |
-| #604  | 1   | 0   | chore(temp): régua para regerar baselines                                        | **C**    |
-| #465  | 0   | 1   | [FECHADA — ERRADA] fix(db): devolve INSERT em frontend_error_logs ao papel authe | **C**    |
-| #461  | 0   | 1   | fix(db): remove trigger de boleto órfão deixado pela #435                        | **C**    |
-| #430  | 0   | 1   | [FECHADA — diagnóstico errado] fix: grant de insert em frontend_error_logs       | **C**    |
-| #349  | 1   | 0   | chore: registra análise do log anexado (403 em audit_logs → fix #348; 503/boleto | **C**    |
-| #348  | 0   | 1   | fix(db): reaplica GRANTs de authenticated em audit_logs, frontend_error_logs e p | **C**    |
-| #345  | 0   | 1   | fix: rotina diária marca contas a pagar/receber vencidas                         | **C**    |
-| #340  | 0   | 1   | [substituída pela #366] fix: estorno contábil de movimentação excluída/alterada  | **C**    |
-| #332  | 0   | 1   | fix(migrations): publicar performance_alerts no supabase_realtime em prod        | **C**    |
-| #302  | 1   | 0   | fix(automacao): registra github-settings-guard no contrato (CI #255 verde)       | **C**    |
-| #254  | 1   | 0   | fix: corrige TS2345 na edge function gerar-pacote-evidencias                     | **C**    |
-| #231  | 1   | 0   | chore(ci): adiciona GHSA-g3hv-75wg-m249 e GHSA-3g3m-2fjr-6pw4 ao bun audit ignor | **C**    |
-| #228  | 0   | 1   | feat(step-24): migration 20261031154800 ? recriar obter_totais_movimentacoes com | **C**    |
-| #225  | 1   | 0   | fix(n8n-callback): [STEP 33] HMAC-SHA256 com fallback para segredo estático      | **C**    |
-| #224  | 1   | 0   | fix(types): [STEP 25] Adiciona conta_ids ao TopDevedor                           | **C**    |
-| #223  | 1   | 0   | fix(ci): [STEP 38] Adiciona ::warning:: quando DATABASE_URL ausente              | **C**    |
-| #205  | 1   | 0   | fix: bump github/codeql-action/autobuild from 4.38.2 to 4.39.3                   | **C**    |
-| #204  | 1   | 0   | fix: bump github/codeql-action/init from 4.38.2 to 4.39.3                        | **C**    |
-| #203  | 1   | 0   | fix: bump github/codeql-action/analyze from 4.38.2 to 4.39.3                     | **C**    |
-| #202  | 1   | 0   | chore(deps): bump graphifyy from 0.9.91 to 0.9.96 in /scripts/graphify           | **C**    |
-| #155  | 1   | 0   | chore(deps): bump graphifyy from 0.9.56 to 0.9.91 in /scripts/graphify           | **C**    |
-| #132  | 1   | 0   | chore(deps): bump graphifyy from 0.9.56 to 0.9.80 in /scripts/graphify           | **C**    |
-| #129  | 1   | 0   | chore(deps): bump github/codeql-action/upload-sarif from 3.38.2 to 4.38.2        | **C**    |
-| #128  | 1   | 0   | chore(deps): bump github/codeql-action/init from 3.38.2 to 4.38.2                | **C**    |
-| #126  | 1   | 0   | chore(deps): bump github/codeql-action/analyze from 3.38.2 to 4.38.2             | **C**    |
-| #125  | 1   | 0   | chore(deps): bump graphifyy from 0.9.56 to 0.9.67 in /scripts/graphify           | **C**    |
-| #115  | 0   | 1   | docs: plano de 100 etapas — correção e melhoria dos workflows GitHub             | **C**    |
+| Assunto | PRs | Arquivos (M) |
+|---|---|---|
+| Seguranca e isolamento | 66 | 211 |
+| Financeiro | 56 | 152 |
+| Atualizacao de biblioteca | 78 | 151 |
+| Fiscal e tributario | 38 | 148 |
+| Tarefas e integracoes | 25 | 88 |
+| CI e gates | 32 | 68 |
+| Front e UX | 18 | 58 |
+| Documentacao | 25 | 51 |
+| Banco e permissoes | 36 | 43 |
+| Entrega unica | 10 | 12 |
+
+
+| PR    | M   | N   | Assunto                                                                          | Veredito | Por que (o que fazer) |
+| ----- | --- | --- | -------------------------------------------------------------------------------- | -------- | --- |
+| #1178 | 5 | 10 | feat(fis35): selo de situacao cadastral no cadastro de cliente e fornecedor | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1062 | 6 | 9 | feat(cadastros): busca de CNPJ preenche o cadastro e mostra a situacao cadastral | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #868 | 4 | 11 | fix(observabilidade): destrava typecheck do Deno no painel de observabilidade do | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1397 | 10 | 4 | chore: sincroniza kit promo-tarefas de v0.20.2 para v0.22.0 (formato 422 único e | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1134 | 12 | 2 | _fix(seguranca):_ exportacao auditada, papel no cadastro externo e mcp-query so | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1401 | 10 | 3 | fix: /status exige admin, endereco de suporte real e divergencia de conciliacao | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1269 | 11 | 2 | feat(bitrix24): substitui espelho de perfil do Bitrix24 por persistência nativa | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #69 | 10 | 3 | fix: protege integrações e remove dados simulados | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1515 | 2 | 10 | fix(e266): bloqueio de chave PIX do Singu vale pela chave, não pela ligação do f | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1113 | 10 | 2 | fix(seguranca): exportacao de contas a pagar/receber passa por papel e trilha (F | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1184 | 11 | 0 | fix(seguranca): links sensiveis curtos e convite do contador de uso unico | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1175 | 11 | 0 | fix(seguranca): encurta links sensiveis e fecha reuso do convite do contador | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1130 | 8 | 3 | fix(fin02): mcp-query nao aceita escrita em producao, nem com MCP_ALLOW_WRITE | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1057 | 0 | 11 | docs(auditoria): órfãos de código e o que falta no sistema (14/12) — 213 itens r | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1044 | 11 | 0 | chore(docs): resgata a reconferencia de producao da #1018 | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1018 | 11 | 0 | docs: reconfere os planos antigos contra o codigo e o banco reais | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #978 | 8 | 3 | feat(tributario): sugestão de CNPJ usa o RBT12 real das simulações de regime | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #748 | 3 | 8 | ci: gate estatico contra DDL silenciado em migration nova (etapa 146) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1355 | 6 | 4 | feat(telemetria): recupera o funil das tarefas-nucleo (N-151/N-152/N-157) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1284 | 6 | 4 | feat: funil de tarefas-nucleo com p50/p75 e taxa de conclusao (N-157) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1283 | 8 | 2 | feat(nav): telemetria própria de navegação nav_page_view e nav_back (N-151/N-152 | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1265 | 7 | 3 | feat(finance): tarefa de elisão no módulo próprio, sem Bitrix24 | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1165 | 6 | 4 | feat(cobranca): portal publico do cliente para as faturas abertas | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1110 | 8 | 2 | fix(seguranca): exportacao de clientes/fornecedores so para admin/financeiro e a | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1080 | 6 | 4 | feat(cobranca): portal publico do cliente com link por token | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #747 | 3 | 7 | feat(db): trava anti-duplicata de conta a pagar sem fornecedor cadastrado (etapa | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #732 | 8 | 2 | fix: registrar pagamento e recebimento lança movimentação no caixa (etapa 121) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1296 | 9 | 0 | fix(sefaz): recusa chave de NF-e que nao fecha o digito verificador | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1219 | 5 | 4 | feat(cobranca): portal publico do cliente para as faturas abertas | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1180 | 5 | 4 | feat(cobranca): portal publico do cliente para as faturas abertas | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1160 | 9 | 0 | fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1068 | 9 | 0 | fix(sefaz): chave de acesso de NF-e passa a exigir digito verificador | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #746 | 3 | 6 | feat(ci): gate de drift de índice no caminho financeiro (etapas 142 e 143) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #734 | 6 | 3 | feat(db): remove sinônimos de status em contas_receber (etapa 124) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1473 | 4 | 4 | feat(indicadores-360): publicar a porta de leitura do Finance | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1307 | 6 | 2 | feat(fis35): selo de situacao cadastral na abertura do cadastro (resgate de trab | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1236 | 3 | 5 | fix(ci): replay nao depende mais do repo da Microsoft no runner | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1203 | 8 | 0 | fix(sefaz): chave da NF-e exige digito verificador valido | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1014 | 7 | 1 | fix(arquitetura): regenera snapshot do grafo e substitui a cumulativa #1004 | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #753 | 5 | 3 | feat: campos customizados passam a ser preenchidos nos cinco cadastros | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1279 | 4 | 3 | feat(fis35): selo de situação cadastral na abertura do cadastro lendo só o cache | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1263 | 7 | 0 | feat(revisao-anomalia): tarefa da revisao nasce no modulo de tarefas, sem Bitrix | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1176 | 6 | 1 | fix(dados): acao em massa arquiva historico financeiro em vez de apagar | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1162 | 2 | 5 | feat(tributario): catalogo oficial de aliquotas IBS/CBS passa a ser usado e comp | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1154 | 6 | 1 | feat(tributario): regimes especiais entram no comparativo pela ordem de benefici | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1142 | 7 | 0 | feat(seguranca): consolida FIN-01/FIN-02/FIN-03/FIN-04 sobre a main atual | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1079 | 6 | 1 | feat(tributario): regimes especiais entram no comparativo pela ordem de benefici | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1066 | 2 | 5 | feat(tributario): catálogo oficial de alíquotas IBS/CBS passa a ser usado e comp | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #998 | 6 | 1 | fix(edge): rate limit nas edges de IA que faltavam + fecha proxy aberto do whats | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #939 | 3 | 4 | fix(n8n): create_task valida activity_id e deal_id obrigatórios | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #815 | 7 | 0 | chore(db): regenera tipos Supabase a partir de producao | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #803 | 2 | 5 | feat: CRUD de regras de risco (risk_rules) em Configurações | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #232 | 0 | 7 | chore: PLANO_50 steps 12-16, 19, 21 — RLS, índices duplicados, autovacuum, FK in | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1514 | 3 | 3 | fix(extrato): gatilho do extrato deixa de ser chamado por PERFORM | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1512 | 3 | 3 | fix: asaas entra uma vez no caixa (extrato nao quebra) — sucede #1483 e #1503 | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1504 | 3 | 3 | fix: resolve conflito da #1488 com a main (Bitrix24 fase 4) [DDL - exige dono] | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1477 | 2 | 4 | fix(ci): prova de origem e versão do supabase-js em indicadores-360 (#1473) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1400 | 5 | 1 | chore: consolida medicao E004/E005, status do plano 200 e versao canonica do sup | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1393 | 4 | 2 | feat(contrato): envelope único 422 e testes de contrato nos três webhooks HMAC | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1389 | 5 | 1 | fix(conciliacao): decisao e justificativa de divergencia passam a ser gravadas ( | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1347 | 6 | 0 | resgate: style: aplica Prettier nos arquivos alterados por esta PR | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1314 | 3 | 3 | fix(ux04): destrava o type check da fila offline (criadoEm no teste) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1311 | 3 | 3 | feat(ux04): fila offline com IndexedDB e banner de sincronizacao real (resgate) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1245 | 5 | 1 | feat(fis35): situacao cadastral do CNPJ no cadastro (recupera branch orfa) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1242 | 6 | 0 | fix(fin15-16): tela nao apaga log nem dado de negocio em massa | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1218 | 5 | 1 | feat(fis35): selo de situacao cadastral no cadastro de cliente e fornecedor | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1200 | 6 | 0 | fix(fin15-16): log de rate limit nao e apagado pela tela | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1147 | 3 | 3 | feat(offline): fila IndexedDB sincroniza metas ao reconectar (UX-04) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1145 | 6 | 0 | fix(fin15/fin16): tira apagamento de log e exclusao em massa do acesso comum | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1129 | 4 | 2 | fix(fin17): corta redirecionamento e recusa porta/credencial na allowlist do n8n | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1128 | 4 | 2 | fix(fin18): Bitrix24 recebe so identificador, sem CNPJ/URL assinada/parecer | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #802 | 2 | 4 | feat: histórico de operações ICMS/ST/DIFAL (operacoes_icms) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #798 | 2 | 4 | feat: histórico de manifestações SEFAZ vindo de nfe_eventos | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #797 | 4 | 2 | feat: religar fila de retentativas e trilha de auditoria do Asaas | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #775 | 3 | 3 | refactor(contas-receber): extrai refs de credito e passo de upload do BaixaAutom | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #719 | 4 | 2 | feat(telemetria): Core Web Vitals agregados no banco (etapa 221) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #714 | 5 | 1 | feat(gate): reprovar policy de escrita sem papel ao lado de policy com papel (et | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #130 | 6 | 0 | chore(deps): bump supabase/setup-cli from 1.7.3 to 3.0.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1483 | 3 | 2 | feat: cobrança recebida entra no caixa e o extrato se liga ao lançamento do Asaa | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1390 | 3 | 2 | fix(seguranca): /status exige admin e botoes de ajuda usam o e-mail real (E011/E | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1361 | 2 | 3 | feat(offline): recupera a fila de sincronizacao offline (UX-04) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1354 | 2 | 3 | feat(ux04): recupera a fila offline de mutacoes (IndexedDB + idempotencia) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1346 | 2 | 3 | resgate: fix(test): remove criadoEm do payload de enfileirarOperacao | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1308 | 3 | 2 | fix(fin17): allowlist de host no n8n-dispatch corta SSRF por redirect | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1297 | 4 | 1 | feat(fis35): cadastro le a situacao cadastral so do cache, sem gastar cota | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1267 | 5 | 0 | feat(fin): create_task do n8n abre tarefa no modulo proprio, sem Bitrix24 | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1220 | 2 | 3 | feat(offline): fila persistente nas metas e banner de sincronizacao | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1198 | 4 | 1 | fix(fin02): mcp-query fica somente leitura | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1182 | 2 | 3 | feat(offline): fila persistente nas metas e banner que sincroniza | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1171 | 2 | 3 | feat(offline): fila persistente nas metas e banner que sincroniza de verdade | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1167 | 2 | 3 | infra(ci): auditoria semanal de branches sem apagar nada (substitui #991 e #1081 | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1153 | 5 | 0 | fix(fiscal): heatmap tributario le a apuracao real (FIS-09) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1144 | 3 | 2 | fix(fin18): Bitrix24 recebe so identificador, sem CNPJ/URL assinada/parecer | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1139 | 5 | 0 | _fix(seguranca):_ download do SPED e PDF tributario vale 10 minutos (FIN-11) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1115 | 5 | 0 | fix(seguranca): link de download do SPED e PDF tributario cai para 10 minutos (F | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1107 | 2 | 3 | feat: fila de sincronização offline real substitui o setTimeout (UX-04) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1096 | 5 | 0 | fix(fiscal): heatmap tributário lê a apuração real em vez de alíquotas fixas | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1081 | 2 | 3 | infra(ci): auditoria semanal de branches (resgate da #991) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #991 | 2 | 3 | infra(ci): auditoria semanal de branches sem apagar nada | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #960 | 3 | 2 | fix(status): pagina /status mostra o realtime e o teste conta os sete servicos | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #801 | 2 | 3 | feat: logs de disparo n8n (n8n_dispatch_logs) na aba Automações | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #800 | 1 | 4 | feat: trilha de decisões de regime tributário com IA (tax_audit_trail) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #770 | 1 | 4 | feat(contas-receber): recebe venda aprovada do Promo Champions | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #756 | 1 | 4 | feat: catálogo de estratégias de elisão na aba Catálogo | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #735 | 3 | 2 | fix(db): resgata o GRANT de INSERT em frontend_error_logs e alinha o baseline ao | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #733 | 3 | 2 | feat: vocabulário canônico de status de título nos leitores (etapa 123) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #724 | 3 | 2 | fix(db): historico_cobranca ganha CHECK de status e webhook nao rebaixa lido (et | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #707 | 3 | 2 | fix(db): versiona a guarda de e-mail de log_sso_onboarding_event (etapa 045) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #246 | 4 | 1 | feat: integração Sentry steps 44-45 (bun.lock corrigido) | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #226 | 3 | 2 | feat: step 10+20 — adiciona colunas boletos no types.ts e SECURITY_RULES.md | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #188 | 5 | 0 | docs(ci): prova final — todos os workflows com conclusion=success | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1517 | 2 | 2 | feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1448 | 2 | 2 | fix(sentry): mascara dado pessoal no envio de erro das funções | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1396 | 4 | 0 | fix(edge): alinha as 4 funcoes a versao canonica do supabase-js 2.49.4 | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #1350 | 3 | 1 | resgate: fix(fin02): preserva operacoes de storage e alinha testes ao modo leitu | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1348 | 3 | 1 | resgate: style: aplica Prettier nos arquivos alterados por esta PR | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1216 | 2 | 2 | fix(seguranca): n8n-dispatch so entrega em host autorizado (FIN-17) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1212 | 4 | 0 | fix(seguranca): link do contador vale 7 dias e um unico acesso (FIN-21) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1204 | 3 | 1 | fix(seg): sefaz-manifestar respeita o isolamento entre empresas | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1197 | 3 | 1 | feat(fin23): organizacao desativa em vez de apagar | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1193 | 1 | 3 | fix(metas): painel mostra o realizado real do mes (REL-02) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1183 | 2 | 2 | fix(seguranca): n8n-dispatch so dispara para host da allowlist | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1181 | 4 | 0 | fix(relatorios): botoes dos modelos abrem a tela que gera o relatorio | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1174 | 2 | 2 | fix(seguranca): n8n-dispatch so dispara para host da allowlist | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1170 | 4 | 0 | fix(relatorios): botoes dos modelos abrem a tela que gera o relatorio | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1161 | 3 | 1 | test(seguranca): prova 403 entre empresas nas guardas de asaas-proxy e sefaz-man | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1159 | 2 | 2 | fix(tributario): conciliacao compara o IBS/CBS da nota, nao o ICMS antigo | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1158 | 1 | 3 | fix(pagamento): pedido de pagamento do Supply volta a virar conta (jsonb_typeof | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1150 | 1 | 3 | fix(metas): painel mostra o realizado real do mes (REL-02) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1148 | 3 | 1 | fix(organizacao): desativar em vez de apagar, com vinculos em RESTRICT (FIN-23) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1140 | 2 | 2 | _fix(seguranca):_ n8n-dispatch com allowlist de destino e sem redirect (FIN-17) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1136 | 4 | 0 | _fix(seguranca):_ link do contador vale 7 dias e um unico acesso (FIN-21) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1127 | 4 | 0 | fix(fin15): remove botoes que apagavam log tecnico em massa | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1124 | 3 | 1 | fix(fin23): organizacao e desativada, apagar deixa de cascatear | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1123 | 2 | 2 | feat(fin06): exportação exige permissão explícita e deixa trilha em audit_logs | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1120 | 4 | 0 | fix(seguranca): link do contador expira em 7 dias e vale um único acesso (FIN-21 | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1117 | 2 | 2 | fix(seguranca): allowlist de destino e cadastro só admin no despacho para n8n (F | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1109 | 4 | 0 | fix(seguranca): external-data exige papel e devolve so as colunas da UI (FIN-01) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1106 | 1 | 3 | fix: metas financeiras exibem realizado real do mês (REL-02) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1103 | 1 | 3 | fix(pagamento): pedido de pagamento volta a virar conta (jsonb_typeof sobre text | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1067 | 3 | 1 | test(seguranca): prova 403 entre empresas nas guardas de asaas-proxy e sefaz-man | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1063 | 2 | 2 | fix(tributario): conciliacao compara o IBS/CBS da nota, nao o ICMS antigo | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1048 | 4 | 0 | docs(auditoria): reconferência 2026-12-14 do plano financeiro e métricas do exce | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1024 | 3 | 1 | fix(edge): dispatcher com guarda interna, no formato que o gate exige (resgata # | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #804 | 1 | 3 | feat: card de risco de crédito do cliente (asaas_credit_risk_analysis) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #799 | 1 | 3 | feat: painel de erros de runtime agrupados por fingerprint (runtime_error_logs) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #796 | 1 | 3 | feat: lista e CRUD de países bloqueados (geo_blocks) em Segurança | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #795 | 1 | 3 | feat: tendência diária de bloat (bloat_snapshots) no monitor de bloat | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #755 | 1 | 3 | feat: painel de retenção de dados no Centro de Privacidade | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #754 | 1 | 3 | feat: projeção da Reforma Tributária passa a ser salva e recarregada | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #752 | 3 | 1 | fix(ci): devolve os checks obrigatórios ao verde (Gate #26 + Supabase DB Linter) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #739 | 3 | 1 | feat(movimentacoes): link para a origem e remocao das mutations orfas (etapas 13 | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #738 | 0 | 4 | feat(db): FKs ausentes, conciliação simétrica, gatilhos duplicados e fluxo de ca | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #731 | 2 | 2 | feat: gate de integridade da chave de tenant (etapa 111) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #723 | 3 | 1 | fix: regua e fila nao registram sucesso para WhatsApp que so gerou link (etapa 1 | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #722 | 3 | 1 | fix: whatsapp-webhook grava status em historico_cobranca e para de entupir o ret | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #720 | 3 | 1 | fix: tela de Usuarios nao cai mais com papel legado do enum (etapa 192) | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #717 | 3 | 1 | fix(rls): get_retencao_politicas_status exige papel admin (etapa 046) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #716 | 3 | 1 | fix(rls): remove escape empresa_id IS NULL das policies de leitura (043 e 044) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #702 | 4 | 0 | fix(qa-038): liga os gates de integridade 07_exec_grants e 02_rls no CI | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #661 | 3 | 1 | fix: clientes sem empresa deixam de ser possíveis e as owner_* saem (etapa 005) | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #264 | 1 | 3 | docs: completa docs/agentes com perímetro GitHub, Vercel e mapa do repo | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #256 | 1 | 3 | fix: monitor-health aplica revisão PR #240 (20 review comments) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #233 | 3 | 1 | feat(observabilidade): steps 44+45 — Sentry source maps e erros de edge function | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #229 | 4 | 0 | fix(step-36): rate limit 30 req/min em analise-preditiva, copilot-global, asaas- | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #112 | 3 | 1 | feat: vincula links de pagamento Asaas à empresa e fecha vazamento cross-tenant | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1490 | 0 | 3 | feat: registro operacional e porta de indicadores no banco [DDL] | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #1446 | 3 | 0 | ci: rascunho não roda o E2E financeiro nem o CodeQL | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1349 | 3 | 0 | resgate: style: aplica Prettier nos arquivos alterados por esta PR | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1313 | 2 | 1 | fix(seg23): prova de isolamento entre empresas no sefaz-manifestar (handler test | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1272 | 3 | 0 | fix(cob-06): pagamento sem titulo local volta a ser registrado (empresa do clien | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1260 | 3 | 0 | feat(fin): analise tributaria sai do Bitrix24 e usa registro proprio + Zapp | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1255 | 3 | 0 | feat(fin): desliga a tela de pedido de compra no Finance (RB-017) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1209 | 3 | 0 | fix(fin01): external-data fica somente leitura | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1208 | 2 | 1 | feat(fin12): acao em massa arquiva em vez de apagar historico | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1191 | 3 | 0 | fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1189 | 3 | 0 | fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1177 | 0 | 3 | feat(infra): auditoria semanal de branches diz o que ja esta na main | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1152 | 3 | 0 | fix(fiscal): DRE tributaria avisa erro de leitura em vez de sair zerada (FIS-10) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1151 | 3 | 0 | fix(cobranca): webhook Asaas registra pagamento sem titulo local (COB-06) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1143 | 2 | 1 | fix(fin12): acao em massa arquiva contas, notas e cadastros em vez de apagar | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1137 | 1 | 2 | _fix(seguranca):_ relatorio agendado so vai para e-mail interno (FIN-09) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1125 | 1 | 2 | fix(fin09): relatorio tributario agendado so envia para e-mail interno | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1111 | 2 | 1 | fix(financeiro): acao em massa arquiva contas, notas e cadastros em vez de apaga | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1097 | 3 | 0 | fix(cobranca): webhook Asaas registra pagamento sem título local em vez de desca | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1095 | 3 | 0 | fix: DRE tributária avisa erro de leitura em vez de sair zerada | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #1025 | 2 | 1 | fix(ui): acoes de API com destino real, no formato que o gate exige (resgata #10 | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #985 | 3 | 0 | fix(ci): contratos do despachante acompanham o segredo do cron vindo do banco (# | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #984 | 3 | 0 | fix(tributario): projeções salvas param de derrubar a tela de Projeção da Reform | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #972 | 3 | 0 | fix(ci): fallback de issue de drift usa a URL do gh issue create | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #966 | 1 | 2 | fix(eventos): despachante lê o segredo do cron do banco (elimina 500 sem_segredo | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #938 | 1 | 2 | fix(conciliacao): mapeamento de extrato gravado em coluna existente | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #882 | 2 | 1 | fix(ci): dropdown de deploy estava 12 Edge Functions atras | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #774 | 3 | 0 | fix(hooks): conclui os 2 TODOs residuais de src e corrige o status de conclusao | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #740 | 2 | 1 | chore(integridade): medidor de drift da migration 20260508200043 (etapa 138) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #726 | 3 | 0 | fix(ci): RBAC negativo volta ao gate E2E e falha em CI sem credencial (etapa 106 | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #675 | 3 | 0 | [experimento, não mergear] fix de cache + bump de axe-core, para comparar com a | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #442 | 3 | 0 | fix: aplica findings de review das PRs #240/#248 (n8n-callback, vite.config, DB_ | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #230 | 2 | 1 | chore(step-31): consolidar timingSafeEqual em _shared/string-utils.ts | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #64 | 3 | 0 | fix(security): exigirPapel() não respeitava is_active em user_roles | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1505 | 0 | 2 | chore: volta das 3 migrations da #1472 (desfazer pagamento, fornecedor Singu, ca | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1474 | 2 | 0 | feat(tarefas): tela de Tarefas do Finance com o quadro Contas a Pagar | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1469 | 2 | 0 | chore(deps): bump @lovable.dev/cloud-auth-js from 1.1.1 to 1.3.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1452 | 2 | 0 | fix: tira o botão de cancelar transferência até o banco estornar | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #1404 | 1 | 1 | docs(plano): medição E004/E005 e 9 etapas do plano 200 concluídas | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1353 | 2 | 0 | resgate: WIP on copilot/feat-fin20-gerar-modelos-relatorios-261221-2040: b17d1f9 | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1302 | 2 | 0 | fix(ci): gate de policy ignora RESTRICTIVE ao procurar escrita frouxa | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1246 | 1 | 1 | test(seg23): isolamento de empresa no sefaz-manifestar (recupera branch orfa) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1192 | 1 | 1 | fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1173 | 1 | 1 | feat(seguranca): mcp-query somente leitura, inclusive em producao | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1169 | 0 | 2 | fix(db): quorum de aprovacao passa a vir da faixa de valor (substitui #1005) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1156 | 1 | 1 | fix(seguranca): whatsapp-ai-analyzer valida empresa antes do update (SEG-02) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1155 | 1 | 1 | fix(seguranca): relatorio de anomalias exige prova de origem (SEG-25) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1138 | 2 | 0 | _fix(seguranca):_ link do dump LGPD vale 10 minutos (FIN-22) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1132 | 2 | 0 | fix(seguranca): external-data exige papel e devolve so as colunas da UI (FIN-01) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1126 | 2 | 0 | fix(fin16): tira a acao de exclusao em massa do hook generico | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1121 | 1 | 1 | fix(db): auditoria e histórico financeiro deixam de ser apagados por idade | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1108 | 2 | 0 | fix(seguranca): mcp-query somente leitura por padrao e rotas destrutivas bloquea | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1102 | 2 | 0 | fix: contabilizar-evento não duplica lançamento quando a idempotência falha | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1099 | 1 | 1 | fix(seguranca): relatorio-diario-anomalias exige prova de origem e nao aceita de | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1098 | 1 | 1 | fix(seguranca): whatsapp-ai-analyzer valida empresa do registro antes do update | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1078 | 2 | 0 | chore(deps-dev): bump rollup-plugin-visualizer from 7.0.1 to 7.3.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1077 | 2 | 0 | chore(deps-dev): bump vite from 8.3.8 to 8.4.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1076 | 2 | 0 | chore(deps-dev): bump typescript-eslint from 8.72.2 to 8.75.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1075 | 2 | 0 | chore(deps-dev): bump jsdom from 23.2.0 to 31.2.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1074 | 2 | 0 | chore(deps-dev): bump postcss from 8.5.32 to 8.5.34 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1073 | 2 | 0 | chore(deps): bump react-window from 2.5.4 to 2.5.5 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1072 | 2 | 0 | chore(deps): bump i18next from 27.1.1 to 27.2.12 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1071 | 2 | 0 | chore(deps): bump @tanstack/react-query from 5.90.21 to 5.108.7 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1070 | 2 | 0 | chore(deps): bump sonner from 1.7.4 to 2.0.8 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1069 | 2 | 0 | chore(deps): bump the radix-ui group with 25 updates | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1054 | 0 | 2 | docs(auditoria): atualização 2026-12-14 — reconcilia os 3 planos da auditoria de | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1034 | 2 | 0 | feat(menu): sete telas tributarias prontas passam a ter entrada no menu Fiscal | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1028 | 2 | 0 | fix(a11y): rotula campos de cobranca e conciliacao (resgata #1011) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1012 | 2 | 0 | chore(format): Prettier nos 2 arquivos que o gate incremental do CI reprovava | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1011 | 2 | 0 | fix(a11y): 19 rótulos de formulário passam a apontar para o campo real | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1005 | 0 | 2 | fix(db): quorum de aprovacao passa a vir da faixa de valor do pagamento | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #982 | 2 | 0 | fix(tributario): colisão de queryKey derrubava a página de Projeção da Reforma | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #981 | 1 | 1 | fix(conciliacao): botão "Revisar Pendentes" leva à fila de pendências (CO-09) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #980 | 2 | 0 | fix(ci): SUPABASE_DB_URL e TEST_ADMIN_JWT deixam de ser falso [MISSING] no audit | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #979 | 2 | 0 | fix(ci): falha em qualquer cofre supabase não vira [MISSING] falso | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #945 | 2 | 0 | ci: lint:strict, suíte Vitest uma vez só, linter sem master/develop | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #926 | 1 | 1 | fix(integracoes): painel do WhatsApp para de anunciar integracao que nao existe | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #844 | 0 | 2 | feat(compras): conferência pedido × recebimento × nota com as tolerâncias do DD- | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #832 | 2 | 0 | chore(deps): Bump recharts from 2.15.4 to 3.11.3 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #831 | 2 | 0 | chore(deps): Bump lucide-react from 1.80.0 to 1.87.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #830 | 2 | 0 | chore(deps-dev): Bump autoprefixer from 10.4.21 to 10.7.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #829 | 2 | 0 | chore(deps-dev): Bump eslint-config-prettier from 10.1.8 to 10.1.9 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #828 | 2 | 0 | chore(deps): Bump react-window from 2.2.7 to 2.5.4 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #827 | 2 | 0 | chore(deps): Bump dompurify from 3.5.0 to 3.5.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #826 | 2 | 0 | chore(deps): Bump framer-motion from 14.14.0 to 15.0.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #824 | 0 | 2 | chore(ci): abre a sequencia de integracao lote-261208 | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #758 | 2 | 0 | chore: resolve sucrase 3.35.1 e minimatch 11.0.10 para destravar o bun audit | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #757 | 2 | 0 | fix: criação de acordo de parcelamento em uma única transação | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #751 | 0 | 2 | docs: relatório de pendências catalogadas nos docs x estado real (2026-12-05) | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #745 | 1 | 1 | feat(db): escritor de bloqueios_duplicidade em BEFORE INSERT (etapa 141) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #742 | 1 | 1 | infra(db): bloqueios_duplicidade declara a policy real e aposenta a inexistente | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #741 | 1 | 1 | feat(db): contas_pagar ganha idempotency_key com unicidade por empresa (etapa 13 | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #725 | 2 | 0 | fix(ci): gate E2E recebe as credenciais de nao-admin e reprova sem elas (etapa 1 | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #698 | 2 | 0 | fix: fixar cookie 1.x no msw para destravar mocks do react-router (CI vermelho) | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #696 | 1 | 1 | fix(db): log_sso_onboarding_event recusa evento de e-mail de terceiro + etapas 0 | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #634 | 2 | 0 | chore(deps-dev): bump tailwindcss from 3.4.17 to 4.3.5 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #633 | 2 | 0 | fix: bump react-hook-form from 7.91.0 to 7.92.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #632 | 2 | 0 | fix: bump @vitest/ui from 4.1.11 to 5.1.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #631 | 2 | 0 | fix: bump web-vitals from 3.5.2 to 6.2.3 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #630 | 2 | 0 | fix: bump i18next-browser-languagedetector from 8.2.1 to 8.3.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #629 | 2 | 0 | fix: bump lint-staged from 17.6.1 to 17.6.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #628 | 2 | 0 | fix: bump mapbox-gl from 3.35.0 to 3.36.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #627 | 2 | 0 | fix: bump jspdf-autotable from 5.0.7 to 5.0.9 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #626 | 2 | 0 | fix: bump prettier from 3.8.0 to 3.10.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #625 | 2 | 0 | fix: bump axe-core from 4.14.0 to 4.14.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #560 | 2 | 0 | fix: regenera bun.lock no bump de react-router-dom (restaura cookie 1.x) | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #541 | 2 | 0 | chore(deps): bump react-router-dom from 7.18.2 to 7.18.6 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #539 | 2 | 0 | chore(deps): bump lucide-react from 0.577.0 to 1.77.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #538 | 2 | 0 | chore(deps-dev): bump @vitest/coverage-v8 from 4.1.11 to 5.1.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #373 | 2 | 0 | chore(deps): bump react and @types/react | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #371 | 2 | 0 | chore(deps): bump the radix-ui group with 19 updates | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #296 | 2 | 0 | fix: bump @vitest/ui from 4.1.11 to 5.1.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #294 | 2 | 0 | fix: bump react-joyride from 2.9.3 to 3.2.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #293 | 2 | 0 | fix: bump mapbox-gl from 3.26.0 to 3.34.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #257 | 2 | 0 | fix: monitor-health aplica revisão do PR #240 (rebase sobre main) | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #227 | 2 | 0 | fix(n8n-callback): corrige tipo BufferSource e testes readBytes [STEP 33] | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #216 | 2 | 0 | chore(deps-dev): bump vitest from 4.1.11 to 5.0.5 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #215 | 2 | 0 | chore(deps-dev): bump eslint-plugin-react-refresh from 0.4.20 to 0.5.7 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #214 | 2 | 0 | chore(deps-dev): bump eslint-config-prettier from 9.1.2 to 10.1.8 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #213 | 2 | 0 | chore(deps): bump @dnd-kit/sortable from 7.0.2 to 10.0.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #212 | 2 | 0 | fix: bump react-dom and @types/react-dom | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #211 | 2 | 0 | fix: bump zod from 3.25.76 to 4.6.7 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #210 | 2 | 0 | chore(deps): bump @sentry/react from 11.0.0 to 11.9.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #209 | 2 | 0 | fix: bump framer-motion from 11.18.2 to 14.9.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #200 | 2 | 0 | docs(ci): corrige inventário — functions-deploy e npm_and_yarn históricos docume | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #183 | 2 | 0 | chore(deps): bump @radix-ui/react-tabs from 1.1.12 to 1.2.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #182 | 2 | 0 | chore(deps-dev): bump postcss from 8.5.23 to 8.5.31 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #181 | 2 | 0 | chore(deps): bump nanoid from 5.1.16 to 6.0.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #180 | 2 | 0 | chore(deps): bump @tanstack/react-query-devtools from 5.91.2 to 5.105.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #179 | 2 | 0 | chore(deps): bump react-hook-form from 7.61.1 to 7.91.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #178 | 2 | 0 | chore(deps): bump @radix-ui/react-progress from 1.1.7 to 1.2.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #177 | 2 | 0 | chore(deps): bump @radix-ui/react-toggle-group from 1.1.11 to 1.2.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #176 | 2 | 0 | chore(deps): bump @radix-ui/react-hover-card from 1.1.15 to 1.2.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #175 | 2 | 0 | chore(deps): bump recharts from 2.15.4 to 3.10.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #174 | 2 | 0 | chore(deps): bump @radix-ui/react-slot from 1.2.3 to 1.5.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #166 | 2 | 0 | chore(deps): bump @radix-ui/react-toggle from 1.1.10 to 1.2.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #165 | 2 | 0 | chore(deps-dev): bump typescript from 5.9.3 to 7.0.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #164 | 2 | 0 | chore(deps-dev): bump eslint-plugin-react-hooks from 5.2.0 to 7.1.1 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #163 | 2 | 0 | chore(deps): bump tailwind-merge from 2.6.0 to 3.7.0 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #161 | 2 | 0 | chore(deps-dev): bump husky from 8.0.3 to 9.1.7 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #159 | 2 | 0 | chore(deps): bump lovable-tagger from 1.1.13 to 1.3.5 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #1503 | 0 | 1 | fix: gatilho do extrato nao le colunas que nao existem (#1483) | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1494 | 0 | 1 | feat(nf): o Finance publica nf.autorizada para o kit e amarra a NF ao pedido [E2 | **C** | Fiscal e tributario: arquivos vivos que a main nao tem |
+| #1486 | 0 | 1 | [DDL] feat(registro-operacional): tabela nativa que substitui as tarefas do Bitr | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1453 | 0 | 1 | [NÃO APLICAR] fix: cancelar transferência estorna em vez de apagar | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #1394 | 0 | 1 | chore(plano200): mede Edge Functions e ledger de migrations em producao (E004/E0 | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1392 | 0 | 1 | chore(auditoria): relatório exaustivo do front-end com 59 achados verificados | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1391 | 1 | 0 | chore(plano200): marca as 9 etapas da Onda 1 ja implementadas | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1371 | 0 | 1 | fix(gate35): isenta audit_logs_arquivo da purga ? destrava 5 PRs vermelhas | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1277 | 1 | 0 | chore(db): resgata tipos do Supabase defasados na main (drift de 21/12) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1275 | 0 | 1 | fix(db): declara retenção de tarefa_eventos no Gate #35 | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1266 | 0 | 1 | feat(db): vinculo tarefa_id em anomalias e elisao + motivo de cancelamento Falso | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1261 | 1 | 0 | feat(fin): log SPED deixa de chamar o Bitrix24 e grava so no audit_logs + Zapp | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1241 | 0 | 1 | feat(fin13): arquiva audit_logs em vez de apagar na retencao | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1240 | 1 | 0 | feat(relatorios): liga geracao e exportacao dos modelos (FIN-20) | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1201 | 0 | 1 | feat(fin13): auditoria vencida e arquivada, nao apagada | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1187 | 1 | 0 | fix(seguranca): remove unsafe-eval da CSP (E-005) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1168 | 1 | 0 | fix(ci): evita tempestade de runs do auto-update de branches (substitui #1038) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1164 | 1 | 0 | fix(seguranca): remove 'unsafe-eval' da CSP (E-005) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1149 | 0 | 1 | fix(seguranca): trilha de auditoria e arquivada em vez de apagada (FIN-13) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1146 | 1 | 0 | fix(fin20): removido window.print do relatorio executivo | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1131 | 0 | 1 | fix(seguranca): trilha de auditoria arquivada em vez de apagada (FIN-13) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1119 | 1 | 0 | fix(seguranca): removido window.print do relatório aberto (FIN-20) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1118 | 1 | 0 | fix(seguranca): link do dump LGPD passa de 24h para 10 minutos (FIN-22) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1116 | 0 | 1 | fix(seguranca): auditoria arquivada em vez de apagada e folha/faturamento restri | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1114 | 1 | 0 | fix(seguranca): exportacao completa da trilha de auditoria so para admin global | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1053 | 1 | 0 | docs: api-keys-manage ja esta em producao — remove a nota vencida de 'requer dep | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #1051 | 1 | 0 | docs(auditoria): corrige o doc de órfãos — EmpresaActionPicker já está ligado | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1045 | 1 | 0 | chore(docs): resgata a reconferencia final das 50 etapas da #1016 | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1041 | 1 | 0 | docs(frontend): reconfere etapas de seguranca E-006 a E-009 (todas ja na main) | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1040 | 1 | 0 | docs(ux): reconfere as 5 etapas P0 do plano de navegacao — todas ja na main | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #1039 | 1 | 0 | fix(seguranca): remove 'unsafe-eval' da CSP (E-005), provado por varredura do bu | **C** | Seguranca e isolamento: arquivos vivos que a main nao tem |
+| #1038 | 1 | 0 | fix(ci): evita tempestade de runs do auto-update-pr-branch (92 de 100 runs cance | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #1030 | 0 | 1 | fix(db): renumera migration do FK de OCR (20261219140000 -> 20261219140300) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1023 | 0 | 1 | fix(db): guarda do gate #25 recorta as 3 policies (substitui #1019) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1019 | 0 | 1 | fix(db): fecha os 3 gaps do gate #25 que sobraram em producao | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #1016 | 1 | 0 | docs(auditoria): reconfere as 50 etapas da REAUDITORIA_FINAL contra o código de | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #1002 | 0 | 1 | fix(db): índice na FK notas_fiscais_ocr.conta_pagar_id (DB_HEALTH query 1) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #983 | 1 | 0 | chore(db): regenera tipos Supabase após drift de schema | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #977 | 0 | 1 | fix(db): evento_fila_saude com security_invoker = true — AGUARDA APROVAÇÃO (DDL | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #974 | 1 | 0 | fix(ci): baseline de integridade com 19 views (Gate #26 do CI Pipeline) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #916 | 0 | 1 | fix(eventos): resgata alinhamento do pagamento.efetuado ao contrato v1 (DDL, reg | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #904 | 0 | 1 | NÃO APLICAR — fix(eventos): alinha payload de pagamento.efetuado ao contrato v1 | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #867 | 1 | 0 | chore(ci): regera baseline de integridade (16 funcoes e 1 indice novos em produc | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #766 | 1 | 0 | infra: libera no CI as 2 advisories novas de devDependency do bun audit | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #743 | 1 | 0 | docs(qa): dossiê dos 5 títulos quitados sem valor pago (etapa 132) | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #737 | 0 | 1 | fix(db): views de cobrança e fluxo de caixa usam o vocabulário canônico de statu | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #736 | 0 | 1 | perf(db): índice por created_at em login_attempts (etapa 126) | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #721 | 1 | 0 | chore: ledger de QA registra 191 (dispensada, ja aplicada) e 192 (#720) | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #663 | 1 | 0 | chore(deps): Bump github/codeql-action/autobuild from 4.39.3 to 4.39.5 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #635 | 0 | 1 | fix: liga cleanup_log_tables() na governança data-driven do Gate #35 | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #604 | 1 | 0 | chore(temp): régua para regerar baselines | **C** | Documentacao: arquivos vivos que a main nao tem |
+| #465 | 0 | 1 | [FECHADA — ERRADA] fix(db): devolve INSERT em frontend_error_logs ao papel authe | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #461 | 0 | 1 | fix(db): remove trigger de boleto órfão deixado pela #435 | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #430 | 0 | 1 | [FECHADA — diagnóstico errado] fix: grant de insert em frontend_error_logs | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #349 | 1 | 0 | chore: registra análise do log anexado (403 em audit_logs → fix #348; 503/boleto | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #348 | 0 | 1 | fix(db): reaplica GRANTs de authenticated em audit_logs, frontend_error_logs e p | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #345 | 0 | 1 | fix: rotina diária marca contas a pagar/receber vencidas | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #340 | 0 | 1 | [substituída pela #366] fix: estorno contábil de movimentação excluída/alterada | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #332 | 0 | 1 | fix(migrations): publicar performance_alerts no supabase_realtime em prod | **C** | Banco e permissoes: arquivos vivos que a main nao tem |
+| #302 | 1 | 0 | fix(automacao): registra github-settings-guard no contrato (CI #255 verde) | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #254 | 1 | 0 | fix: corrige TS2345 na edge function gerar-pacote-evidencias | **C** | Entrega unica: arquivos vivos que a main nao tem |
+| #231 | 1 | 0 | chore(ci): adiciona GHSA-g3hv-75wg-m249 e GHSA-3g3m-2fjr-6pw4 ao bun audit ignor | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #228 | 0 | 1 | feat(step-24): migration 20261031154800 ? recriar obter_totais_movimentacoes com | **C** | Financeiro: arquivos vivos que a main nao tem |
+| #225 | 1 | 0 | fix(n8n-callback): [STEP 33] HMAC-SHA256 com fallback para segredo estático | **C** | Tarefas e integracoes: arquivos vivos que a main nao tem |
+| #224 | 1 | 0 | fix(types): [STEP 25] Adiciona conta_ids ao TopDevedor | **C** | Front e UX: arquivos vivos que a main nao tem |
+| #223 | 1 | 0 | fix(ci): [STEP 38] Adiciona ::warning:: quando DATABASE_URL ausente | **C** | CI e gates: arquivos vivos que a main nao tem |
+| #205 | 1 | 0 | fix: bump github/codeql-action/autobuild from 4.38.2 to 4.39.3 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #204 | 1 | 0 | fix: bump github/codeql-action/init from 4.38.2 to 4.39.3 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #203 | 1 | 0 | fix: bump github/codeql-action/analyze from 4.38.2 to 4.39.3 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #202 | 1 | 0 | chore(deps): bump graphifyy from 0.9.91 to 0.9.96 in /scripts/graphify | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #155 | 1 | 0 | chore(deps): bump graphifyy from 0.9.56 to 0.9.91 in /scripts/graphify | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #132 | 1 | 0 | chore(deps): bump graphifyy from 0.9.56 to 0.9.80 in /scripts/graphify | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #129 | 1 | 0 | chore(deps): bump github/codeql-action/upload-sarif from 3.38.2 to 4.38.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #128 | 1 | 0 | chore(deps): bump github/codeql-action/init from 3.38.2 to 4.38.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #126 | 1 | 0 | chore(deps): bump github/codeql-action/analyze from 3.38.2 to 4.38.2 | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #125 | 1 | 0 | chore(deps): bump graphifyy from 0.9.56 to 0.9.67 in /scripts/graphify | **C** | Atualizacao de biblioteca: arquivos vivos que a main nao tem |
+| #115 | 0 | 1 | docs: plano de 100 etapas — correção e melhoria dos workflows GitHub | **C** | Documentacao: arquivos vivos que a main nao tem |
 
 ### Volume grande — conferir antes de qualquer conclusão (60)
 
-| PR    | M   | N   | Assunto                                                                          | Veredito |
-| ----- | --- | --- | -------------------------------------------------------------------------------- | -------- |
-| #653  | 573 | 131 | feat: lote P1 de front-end — segurança, dados, acessibilidade, navegação e formu | **D**    |
-| #807  | 270 | 202 | infra: resgata a fila das PRs 696-751 e as etapas 026, 027, 178, 193 e 221       | **D**    |
-| #750  | 246 | 194 | infra: resgata a fila das PRs 707-749 e conclui as etapas 158 e 159              | **D**    |
-| #1428 | 19  | 204 | feat: recupera a tela de Tarefas do Finance e liga a rota                        | **D**    |
-| #1368 | 15  | 204 | feat: tela de Tarefas no Finance com o quadro Contas a Pagar                     | **D**    |
-| #1352 | 142 | 63  | resgate: WIP on copilot/chore-absorve-bitrix-pendentes-241208-0001: 210b9e905 fi | **D**    |
-| #1268 | 141 | 58  | feat(bitrix24): absorve tarefas nativas, SPED, tributario e vinculo das PRs #125 | **D**    |
-| #1278 | 143 | 54  | fix(ci): allowlist do gitleaks para os hashes SHA-256 do .promo-tarefas.lock     | **D**    |
-| #1320 | 141 | 54  | feat(bitrix24): resgate da #1268 sobre a main (substituição nativa + Fase 4 do b | **D**    |
-| #1318 | 139 | 54  | feat(bitrix24): resgata a #1268 com a main integrada (substituição nativa do Bit | **D**    |
-| #1370 | 114 | 33  | feat(bitrix): substitui o Bitrix24 por registro operacional nativo (recupera Clu | **D**    |
-| #65   | 139 | 4   | fix(security): multi-tenant isolation gaps — empresa_id em todas as mutations    | **D**    |
-| #1326 | 114 | 27  | feat(bitrix24): resgate final da substituição (#1318 + #1320), fase 4 com exceçã | **D**    |
-| #1488 | 92  | 28  | fix(bitrix24): resgata a #1445 resolvendo o conflito do types.ts preservando o s | **D**    |
-| #1458 | 96  | 22  | feat: resgate da substituição nativa do Bitrix24 (#1318 + #1320), fase 4 [DDL]   | **D**    |
-| #1408 | 96  | 22  | fix(bitrix24): resgate do substituto com migrations em ordem e merge da main res | **D**    |
-| #1496 | 89  | 28  | fix: volta da 20261229203600 sai de migrations e vai para supabase/volta         | **D**    |
-| #1476 | 91  | 23  | fix(ci): destrava o gate env.manifest da #1445 (BITRIX24_WEBHOOK_SECRET)         | **D**    |
-| #1445 | 91  | 23  | [DDL] feat(bitrix24): resgata a substituicao nativa do Bitrix24 e resolve os 15  | **D**    |
-| #589  | 99  | 2   | fix: retry nao repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/ | **D**    |
-| #728  | 49  | 34  | infra(ci): detectores de drift abrem issue com dedupe quando a PR nao nasce (eta | **D**    |
-| #730  | 46  | 36  | fix: conciliacao manual lanca movimentacao e corrige o status vencido (etapas 11 | **D**    |
-| #729  | 46  | 35  | fix: trava integridade do caixa e do razão (etapas 109, 110, 112, 113, 114 e 115 | **D**    |
-| #727  | 46  | 34  | chore(seguranca): incorpora o trabalho das PRs 707, 714, 717, 718, 719, 720, 721 | **D**    |
-| #718  | 38  | 25  | chore(seguranca): etapas 045, 047 e 048 — guarda de SSO, allowlist justificada e | **D**    |
-| #1456 | 29  | 31  | feat: assinatura dupla na ausência de quem aprova [DDL]                          | **D**    |
-| #1451 | 22  | 23  | feat: desfazer pagamento, cadastro do Singu e fornecedor da conta (unifica 2 ram | **D**    |
-| #1166 | 23  | 21  | feat(tarefas): modulo promo-tarefas integrado no finance (substitui #1094)       | **D**    |
-| #1094 | 21  | 22  | feat(promo-tarefas): adota kit 0.19.12 e eventos_publicar com versão (substitui  | **D**    |
-| #1027 | 18  | 24  | fix(merge): absorve #990 — elisão, créditos tributários, relatórios e simuladore | **D**    |
-| #1050 | 17  | 24  | fix: absorve a #1027 (resgate da #990) resolvendo o único conflito no doc de aud | **D**    |
-| #990  | 17  | 24  | fix(ui): liga botoes de export, relatorios e regua de elisao (inclui migration)  | **D**    |
-| #1026 | 16  | 23  | fix(ui+db): liga export, relatorios e regua de elisao sem regredir a main (resga | **D**    |
-| #1264 | 24  | 8   | feat(bitrix24): substitui o Bitrix24 por registro operacional nativo             | **D**    |
-| #1043 | 17  | 15  | feat(promo-tarefas): adota o modulo 0.17.1 no Finance (12 tabelas, 25 funcoes, p | **D**    |
-| #1351 | 20  | 11  | resgate: Merge remote-tracking branch 'origin/copilot/feat-fila-offline-metas-26 | **D**    |
-| #1294 | 14  | 17  | feat(promo-tarefas): vendoriza o kit 0.19.30 com eventos e despachante           | **D**    |
-| #1042 | 10  | 21  | feat: resgata UI de elisao, credito manual e acoes sem handler (#990)            | **D**    |
-| #1031 | 15  | 15  | feat(tarefas): motor promo-tarefas 0.17.1 e os 3 quadros do financeiro (resgata  | **D**    |
-| #1321 | 16  | 13  | feat(tarefas): adota promo-tarefas 0.17.1 — motor, contrato e quadros do Finance | **D**    |
-| #1262 | 11  | 18  | feat(tarefas): absorve de #1166 as edges e os quadros do Financeiro sobre 0.19.2 | **D**    |
-| #1020 | 14  | 15  | feat(tarefas): motor promo-tarefas 0.17.1 e os 3 quadros do Financeiro (E075)    | **D**    |
-| #1357 | 16  | 12  | feat(telemetria): recupera funil de tarefas (N-157), fila offline (UX-04) e nave | **D**    |
-| #116  | 16  | 12  | fix(ci): hardening completo — permissões, timeouts, CODEOWNERS, deploy, dependab | **D**    |
-| #1052 | 27  | 0   | feat(ia): migra as 17 edges de IA para OpenRouter (retoma e conclui a #1022)     | **D**    |
-| #1433 | 16  | 10  | feat: pagar exige fornecedor cadastrado, começando por aviso [DDL]               | **D**    |
-| #1186 | 24  | 2   | feat(fin06): porta unica de exportacao com papel e trilha de auditoria           | **D**    |
-| #1141 | 24  | 2   | feat(fin06): porta única de exportação com papel e trilha de auditoria           | **D**    |
-| #749  | 14  | 10  | feat: acordos de parcelamento visiveis e acionaveis (etapas 147-152)             | **D**    |
-| #1004 | 17  | 5   | feat: absorve 10 PRs livres do Finance em uma cumulativa                         | **D**    |
-| #564  | 12  | 10  | feat: painel de saude mede frescor dos catalogos RFB (etapa 83)                  | **D**    |
-| #253  | 1   | 21  | feat: verificação pós-deploy + redação de log no deploy de edge functions        | **D**    |
-| #1300 | 11  | 8   | feat(telemetria): funil das tarefas-nucleo e rotas mais visitadas (N-151/N-152/N | **D**    |
-| #1249 | 13  | 6   | feat(fis): fecha lacunas do motor tributario (credito_icms cadastral + RBT12 do  | **D**    |
-| #879  | 9   | 10  | feat: painel do barramento de eventos no admin (fila, rotas e erros)             | **D**    |
-| #878  | 13  | 5   | feat: chave PIX de fornecedor com verificacao + types.ts regenerado (resgata 3 b | **D**    |
-| #259  | 3   | 15  | feat(contexto): sistema autônomo de contexto do estado real para agentes de IA   | **D**    |
-| #1022 | 17  | 0   | chore: troca o gateway de IA Lovable pela API da OpenRouter                      | **D**    |
-| #1406 | 15  | 1   | style(reforma-tributaria): prettier no teste de exportação SPED                  | **D**    |
-| #1381 | 15  | 1   | feat(barramento): adota o kit de eventos e tarefas 0.20.7 [DDL]                  | **D**    |
+| PR    | M   | N   | Assunto                                                                          | Veredito | Por que (o que fazer) |
+| ----- | --- | --- | -------------------------------------------------------------------------------- | -------- | --- |
+| #653 | 573 | 131 | feat: lote P1 de front-end — segurança, dados, acessibilidade, navegação e formu | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #807 | 270 | 202 | infra: resgata a fila das PRs 696-751 e as etapas 026, 027, 178, 193 e 221 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #750 | 246 | 194 | infra: resgata a fila das PRs 707-749 e conclui as etapas 158 e 159 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1428 | 19 | 204 | feat: recupera a tela de Tarefas do Finance e liga a rota | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1368 | 15 | 204 | feat: tela de Tarefas no Finance com o quadro Contas a Pagar | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1352 | 142 | 63 | resgate: WIP on copilot/chore-absorve-bitrix-pendentes-241208-0001: 210b9e905 fi | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1268 | 141 | 58 | feat(bitrix24): absorve tarefas nativas, SPED, tributario e vinculo das PRs #125 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1278 | 143 | 54 | fix(ci): allowlist do gitleaks para os hashes SHA-256 do .promo-tarefas.lock | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1320 | 141 | 54 | feat(bitrix24): resgate da #1268 sobre a main (substituição nativa + Fase 4 do b | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1318 | 139 | 54 | feat(bitrix24): resgata a #1268 com a main integrada (substituição nativa do Bit | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1370 | 114 | 33 | feat(bitrix): substitui o Bitrix24 por registro operacional nativo (recupera Clu | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #65 | 139 | 4 | fix(security): multi-tenant isolation gaps — empresa_id em todas as mutations | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1326 | 114 | 27 | feat(bitrix24): resgate final da substituição (#1318 + #1320), fase 4 com exceçã | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1488 | 92 | 28 | fix(bitrix24): resgata a #1445 resolvendo o conflito do types.ts preservando o s | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1458 | 96 | 22 | feat: resgate da substituição nativa do Bitrix24 (#1318 + #1320), fase 4 [DDL] | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1408 | 96 | 22 | fix(bitrix24): resgate do substituto com migrations em ordem e merge da main res | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1496 | 89 | 28 | fix: volta da 20261229203600 sai de migrations e vai para supabase/volta | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1476 | 91 | 23 | fix(ci): destrava o gate env.manifest da #1445 (BITRIX24_WEBHOOK_SECRET) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1445 | 91 | 23 | [DDL] feat(bitrix24): resgata a substituicao nativa do Bitrix24 e resolve os 15 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #589 | 99 | 2 | fix: retry nao repete RLS/4xx e refetch ao remontar respeita o staleTime (E-042/ | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #728 | 49 | 34 | infra(ci): detectores de drift abrem issue com dedupe quando a PR nao nasce (eta | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #730 | 46 | 36 | fix: conciliacao manual lanca movimentacao e corrige o status vencido (etapas 11 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #729 | 46 | 35 | fix: trava integridade do caixa e do razão (etapas 109, 110, 112, 113, 114 e 115 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #727 | 46 | 34 | chore(seguranca): incorpora o trabalho das PRs 707, 714, 717, 718, 719, 720, 721 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #718 | 38 | 25 | chore(seguranca): etapas 045, 047 e 048 — guarda de SSO, allowlist justificada e | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1456 | 29 | 31 | feat: assinatura dupla na ausência de quem aprova [DDL] | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1451 | 22 | 23 | feat: desfazer pagamento, cadastro do Singu e fornecedor da conta (unifica 2 ram | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1166 | 23 | 21 | feat(tarefas): modulo promo-tarefas integrado no finance (substitui #1094) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1094 | 21 | 22 | feat(promo-tarefas): adota kit 0.19.12 e eventos_publicar com versão (substitui | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1027 | 18 | 24 | fix(merge): absorve #990 — elisão, créditos tributários, relatórios e simuladore | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1050 | 17 | 24 | fix: absorve a #1027 (resgate da #990) resolvendo o único conflito no doc de aud | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #990 | 17 | 24 | fix(ui): liga botoes de export, relatorios e regua de elisao (inclui migration) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1026 | 16 | 23 | fix(ui+db): liga export, relatorios e regua de elisao sem regredir a main (resga | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1264 | 24 | 8 | feat(bitrix24): substitui o Bitrix24 por registro operacional nativo | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1043 | 17 | 15 | feat(promo-tarefas): adota o modulo 0.17.1 no Finance (12 tabelas, 25 funcoes, p | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1351 | 20 | 11 | resgate: Merge remote-tracking branch 'origin/copilot/feat-fila-offline-metas-26 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1294 | 14 | 17 | feat(promo-tarefas): vendoriza o kit 0.19.30 com eventos e despachante | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1042 | 10 | 21 | feat: resgata UI de elisao, credito manual e acoes sem handler (#990) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1031 | 15 | 15 | feat(tarefas): motor promo-tarefas 0.17.1 e os 3 quadros do financeiro (resgata | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1321 | 16 | 13 | feat(tarefas): adota promo-tarefas 0.17.1 — motor, contrato e quadros do Finance | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1262 | 11 | 18 | feat(tarefas): absorve de #1166 as edges e os quadros do Financeiro sobre 0.19.2 | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1020 | 14 | 15 | feat(tarefas): motor promo-tarefas 0.17.1 e os 3 quadros do Financeiro (E075) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1357 | 16 | 12 | feat(telemetria): recupera funil de tarefas (N-157), fila offline (UX-04) e nave | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #116 | 16 | 12 | fix(ci): hardening completo — permissões, timeouts, CODEOWNERS, deploy, dependab | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1052 | 27 | 0 | feat(ia): migra as 17 edges de IA para OpenRouter (retoma e conclui a #1022) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1433 | 16 | 10 | feat: pagar exige fornecedor cadastrado, começando por aviso [DDL] | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1186 | 24 | 2 | feat(fin06): porta unica de exportacao com papel e trilha de auditoria | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1141 | 24 | 2 | feat(fin06): porta única de exportação com papel e trilha de auditoria | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #749 | 14 | 10 | feat: acordos de parcelamento visiveis e acionaveis (etapas 147-152) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1004 | 17 | 5 | feat: absorve 10 PRs livres do Finance em uma cumulativa | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #564 | 12 | 10 | feat: painel de saude mede frescor dos catalogos RFB (etapa 83) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #253 | 1 | 21 | feat: verificação pós-deploy + redação de log no deploy de edge functions | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1300 | 11 | 8 | feat(telemetria): funil das tarefas-nucleo e rotas mais visitadas (N-151/N-152/N | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1249 | 13 | 6 | feat(fis): fecha lacunas do motor tributario (credito_icms cadastral + RBT12 do | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #879 | 9 | 10 | feat: painel do barramento de eventos no admin (fila, rotas e erros) | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #878 | 13 | 5 | feat: chave PIX de fornecedor com verificacao + types.ts regenerado (resgata 3 b | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #259 | 3 | 15 | feat(contexto): sistema autônomo de contexto do estado real para agentes de IA | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1022 | 17 | 0 | chore: troca o gateway de IA Lovable pela API da OpenRouter | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1406 | 15 | 1 | style(reforma-tributaria): prettier no teste de exportação SPED | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
+| #1381 | 15 | 1 | feat(barramento): adota o kit de eventos e tarefas 0.20.7 [DDL] | **D** | não se aproveita — ver a coluna Assunto (fechada errada, substituída ou NÃO APLICAR) |
 
 ## F2 — ramos de trabalho (102 varridos)
 
@@ -642,28 +657,28 @@ Apagados e **ausentes hoje**, rastreados pela linhagem da `main` (`--first-paren
 
 Cada arquivo foi aberto: o nome do componente ainda aparece no código vivo? **A** = tem substituto em uso; **D** = não achou pelo nome, precisa de olho.
 
-| Commit       | Data       | Assunto                                                                | Arquivos | Veredito |
-| ------------ | ---------- | ---------------------------------------------------------------------- | -------- | -------- |
-| `2e046a205`  | 2026-12-29 | feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabel | 24       | **A**    |
-| `feec139a13` | 2026-11-29 | fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desat | 11       | **D**    |
-| `89feeb826`  | 2026-12-27 | chore: remove 9 arquivos mortos já substituídos por versões em uso (#1 | 10       | **A**    |
-| `64a869c8b1` | 2026-08-24 | fix: remove modulo legado de logistica (#39)                           | 10       | **A**    |
-| `869c0052a3` | 2026-08-25 | chore: remover supabase/.temp do tracking + gitignore                  | 8        | **A**    |
-| `2e046a2054` | 2026-12-29 | feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabel | 6        | **A**    |
-| `814c0ea21`  | 2026-12-08 | feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI ( | 3        | **A**    |
-| `4a4ccc4cb3` | 2026-11-29 | fix: remove autocadastro público da tela de login (#606)               | 2        | **A**    |
-| `ae407b8d61` | 2026-11-26 | fix: abas Régua e Templates das Configurações usam a configuração real | 2        | **D**    |
-| `fec11942ce` | 2026-08-25 | chore: remove efeito WebGL obsoleto Grainient                          | 2        | **A**    |
-| `814c0ea211` | 2026-12-08 | feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI ( | 1        | **A**    |
-| `2d5295124`  | 2026-12-23 | feat(fin): desliga a tela de pedido de compra no Finance (RB-017), abs | 1        | **D**    |
-| `74fdca054`  | 2026-12-09 | feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854)   | 1        | **D**    |
-| `6a46049884` | 2026-11-23 | feat: credito importado passa a vir do XML e nao de estimativa (etapa  | 1        | **D**    |
-| `941134f63c` | 2026-09-24 | fix: remove Portal do Cliente (autenticação fake, dados mock em produç | 1        | **D**    |
-| `833fb7d29`  | 2026-12-26 | fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration  | 1        | **D**    |
-| `e1a65f2d4`  | 2026-12-24 | feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cro | 1        | **D**    |
-| `cd5444ca11` | 2026-08-31 | fix: reconciliar runtime e publicação canônica                         | 1        | **D**    |
-| `21ecbbc6d2` | 2026-11-21 | chore(db): reconciliar ledger da migration SLO 20261120130000 (#487)   | 1        | **D**    |
-| `29aa52136`  | 2026-12-25 | fix(db): destrava o prod-migrate sem apagar o histórico do agendador ( | 1        | **D**    |
+| Commit       | Data       | Assunto                                                                | Arquivos | Veredito | Por que (o que fazer) |
+| ------------ | ---------- | ---------------------------------------------------------------------- | -------- | -------- | --- |
+| `2e046a205` | 2026-12-29 | feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabel | 24 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `feec139a13` | 2026-11-29 | fix: 3 achados da varredura — boleto Asaas, SMS fake e contagens desat | 11 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `89feeb826` | 2026-12-27 | chore: remove 9 arquivos mortos já substituídos por versões em uso (#1 | 10 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `64a869c8b1` | 2026-08-24 | fix: remove modulo legado de logistica (#39) | 10 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `869c0052a3` | 2026-08-25 | chore: remover supabase/.temp do tracking + gitignore | 8 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `2e046a2054` | 2026-12-29 | feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabel | 6 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `814c0ea21` | 2026-12-08 | feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI ( | 3 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `4a4ccc4cb3` | 2026-11-29 | fix: remove autocadastro público da tela de login (#606) | 2 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `ae407b8d61` | 2026-11-26 | fix: abas Régua e Templates das Configurações usam a configuração real | 2 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `fec11942ce` | 2026-08-25 | chore: remove efeito WebGL obsoleto Grainient | 2 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `814c0ea211` | 2026-12-08 | feat: resgate da #807 — 76 migrations, RLS, outbox e correcoes de CI ( | 1 | **A** | tem substituto vivo no codigo: nada se perdeu |
+| `2d5295124` | 2026-12-23 | feat(fin): desliga a tela de pedido de compra no Finance (RB-017), abs | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `74fdca054` | 2026-12-09 | feat: passkeys (WebAuthn) e sessões MFA ligadas ponta a ponta (#854) | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `6a46049884` | 2026-11-23 | feat: credito importado passa a vir do XML e nao de estimativa (etapa | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `941134f63c` | 2026-09-24 | fix: remove Portal do Cliente (autenticação fake, dados mock em produç | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `833fb7d29` | 2026-12-26 | fix(barramento): kit 0.20.7 fixa o supabase-js canônico e a migration | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `e1a65f2d4` | 2026-12-24 | feat(promo-tarefas): kit 0.19.31 — segredo de destino pelo Vault e cro | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `cd5444ca11` | 2026-08-31 | fix: reconciliar runtime e publicação canônica | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `21ecbbc6d2` | 2026-11-21 | chore(db): reconciliar ledger da migration SLO 20261120130000 (#487) | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
+| `29aa52136` | 2026-12-25 | fix(db): destrava o prod-migrate sem apagar o histórico do agendador ( | 1 | **D** | nome do componente nao aparece no codigo vivo: precisa de olho humano antes de descartar |
 
 ### Arquivos por commit
 
@@ -1253,12 +1268,13 @@ Apagados pelo `2e046a2054` (#1492, substituto nativo do Bitrix). O nome não cab
 | G006 | F2    | ramo `copilot/fix-volta-1472-3012312150` (PR #1505), 1º arquivo         | Volta de 105 linhas da `20261229191300` (desfazer pagamento e cadastro do Singu)                                    | **A** — já está na main, idêntica           | `diff` byte a byte: `supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql` na #1505 = 105 linhas, na main = 105 linhas, **idênticas**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | —                                     |
 | G007 | F2    | ramo `copilot/fix-volta-1472-3012312150` (PR #1505), 2º arquivo         | Volta de 67 linhas da `20261229191400_fornecedor_cadastrado_para_pagar`                                             | **E** — **não resgatar**                    | `compara-funcoes.py`: **SOME 6 funções** (`chave_documento`, `chaves_do_cadastro`, `documento_normalizado`, `fornecedor_guarda_chaves`, `nome_normalizado`, `recebedor_digitado`). Em produção hoje: **8 funções** usam as normalizadoras (`buscar_fornecedor_do_singu`, `usar_fornecedor_do_singu`, `contas_pagar_alcada_aprovacao`, `chaves_do_recebedor`, `singu_empresa`, `singu_chave_pix`, `chave_pix_comparavel`, `contas_pagar_registro_da_alcada`), gatilho `trg_fornecedor_guarda_chaves` em `fornecedores`, `private.fornecedor_chaves` = **13 linhas**, `exigencia_fornecedor_registro` = **8 linhas**. A `20261229191400` **não existe no repositório** e **não está registrada em produção**: a volta desfaria trabalho entregue depois, inclusive o de alçada de pagamento | fechar com tag `arquivo/...`          |
 | G008 | F2    | ramo `claude/chore-remove-orfaos-261213-2313`                           | Apaga 10 arquivos "órfãos" (791 linhas)                                                                             | **E** — **não resgatar**, apaga código vivo | Dois dos 10 existem na main **e estão em uso**: `QuickCreateModal.hooks.tsx` é importado por `src/components/layout/sidebar/QuickCreateButton.tsx` linha 7 (`useQuickCreate`) — apagar quebra o botão Criar da barra lateral; `tributario/calculadora/schemas.ts` é importado por **5** arquivos (inclusive `useContasPagar.ts` e `useContasReceber.ts`). Os outros 8 já foram apagados na main por commits posteriores                                                                                                                                                                                                                                                                                                                                                                   | fechar com tag `arquivo/...`          |
-| G009 | F5    | migration `20251231124502_161fd0f2` (commit `e966976d3`)                | `public.get_webauthn_credential_by_email` — leitura de credencial de biometria por e-mail | **E** — **não resgatar como está** (é falha de segurança); decidir o conserto | `src/hooks/useWebAuthn.ts` linha 245 chama a RPC, que **não existe em nenhum schema** de produção (`pg_proc` filtrado por `webauthn`/`passkey` → vazio), enquanto `public.webauthn_credentials` e `auth.webauthn_credentials` existem (0 linhas cada). Ou seja: o login por biometria está **inoperante**. O corpo original é `SECURITY DEFINER` + `SET search_path = public` **sem checagem de quem chama**, filtrando só por `p_email` — republicar assim permitiria a qualquer autenticado, sabendo um e-mail, obter `public_key`, `user_id` e `credential_id` de outra pessoa. As outras 49 ausentes não são usadas por código algum e já estão superadas na main (`remove_funcoes_superadas_sem_chamador`, `drop_tabelas_residuo_lovable`) | entrega própria: recriar com `auth.uid()` obrigatório |
+| G009 | F5    | migration `20251231124502_161fd0f2` (commit `e966976d3`) | `public.get_webauthn_credential_by_email` com veredito **E** | **A** — código morto, não quebra nada | Medi em produção (leitura): `pg_proc` → a função **não existe em schema nenhum**; `has_function_privilege` → `does not exist`, então não dá para executar nem vazar nada; `public.webauthn_credentials` e `auth.webauthn_credentials` existem com **0 linhas**. No front, `src/hooks/useWebAuthn.ts:21` tem `WEBAUTHN_SERVER_VERIFICATION_DISPONIVEL = false` e o caminho que chama a RPC (linha 245) começa com `if (!WEBAUTHN_SERVER_VERIFICATION_DISPONIVEL) return` — **falha fechado**, o login por biometria nunca esteve ligado. CORREÇÃO DO MEU LAUDO ANTERIOR: eu tinha marcado **E** por ler só o corpo da migration; o corpo é inseguro de verdade (`SECURITY DEFINER` sem checar quem chama, filtra só por `p_email`), por isso **não pode ser republicado como está**, mas como não está aplicado não há exposição | não fazer nada; se um dia ligarem o WebAuthn, a RPC nasce com `auth.uid()` obrigatório |
 | G010 | F4    | `src/components/reforma-tributaria/ExportacaoSPED.tsx` linhas 56–60 | PER/DCOMP (Pedido de Restituição/Compensação) na tela de exportação | **D** — funcionando, mas **escondido** | O módulo existe e está ligado: tabela `public.per_dcomp` **existe em produção** (0 linhas), `src/hooks/usePerDcomp.ts` faz ler/criar/editar, e `PerDcompPanel.tsx` + `PerDcompTable/FormDialog/Stats` estão em uso. Mesmo assim o card na exportação diz `disponivel: false` → aparece "Em breve" e o seletor de tipo de arquivo o esconde. Não há gerador PER/DCOMP (`grep` em `src/lib` → nada), então **o gerador de arquivo ainda falta** — mas a tela hoje é pior que a realidade, porque nega uma funcionalidade que já opera | entregar o gerador e ligar o card |
 | G011 | F4    | `src/lib/sped-generator/efd-contribuicoes.ts` linha 18 | EFD-Contribuições | **D** — declarado disponível, **incompleto** | O card diz `disponivel: true`, mas o próprio código avisa em tela (~linha 160): o gerador só produz os blocos de abertura e fechamento (0000/0001/0990…9999), **sem C170/M200**. O usuário baixa um arquivo vazio e recebe alerta para não transmitir ao Fisco | entregar C170/M200 ou desmarcar como disponível |
 | G012 | F6    | `dinheiro.md` §2, §3, §4 — 4 ramos de 29/12 (`dinheiro-chave`, `dinheiro-r13liga`, `dinheiro-r13desliga`, `dinheiro-recusa`) | Chave do Champions no `eventos-inbox`, ligar/desligar a regra R-13, alertas de compra | **C** — **estavam só no disco; resgatados hoje** | `git rev-parse refs/heads/<ramo>` existia e `origin/<ramo>` **não existia** nos 4: nenhum backup no GitHub. `git branch -r --contains` → **0** continham `origin/main`, ou seja, nada estava incorporado. Enviei os 4 e criei 6 tags `arquivo/2026-12-30/...` (conferido: local == remoto nos 4). O `dinheiro-recusa` (#1491) **já estava na main**: 4 dos 5 arquivos byte-idênticos e o 5º está **melhor** na main (corrigiu a ordem do `user_empresas` no teste). Faltam PRs para os 3 restantes | abrir PR de cada um |
 | G013 | F6    | `dinheiro.md` §4 — PR #1490 / `claude/feat-registro-e-indicadores-261229-1250` | Migration do Bitrix nativo (304 linhas) e porta de indicadores 360 do Finance (335 linhas) + teste | **A** — já está na main, **melhorada** | A #1490 foi fechada como "absorvida na #1492". Conferi por hash SHA-256: `20261229194000` → main `20261229203000`, **hash idêntico** (`92bb5050…`). A porta de indicadores ficou **345 linhas** (não 335): a main corrigiu um bug real medido em produção — `competencia` está **nula em 100%** das apurações, então o item P04.F6.I01 **nunca aparecia**; agora cai para `ano`/`mes`. O teste foi de `plan(41)` para `plan(43)`, com 2 asserções novas, inclusive o caso do banco de verdade | — |
 | G014 | F6    | `dinheiro.md` §9, §10, §11 — devolução do Estoki, meta do Supply, produtos-sync | Trabalho **privado de outro repositório** (Estoki_V2, Supply_V2) | **F** — bloqueado, não é meu escopo | A meta do Supply está declarada **NÃO PROVADA**: "a prova de quem pode mudar recusou TODOS, até o administrador" — quem aplicasse confiando nela levaria um defeito para produção. A devolução do Estoki só tem prova de papel (16/16). São de outro chat; registrado aqui para não se perder, **não resgueto** | avisar o chat do Supply/Estoki |
+| G015 | F1 | PR #1511 `copilot/fix-bitrix24-fase4-renumera-3012310250` (`1ac98cbbd`) | Fase 4 do Bitrix que apagaria 7 tabelas e 16 colunas | **E** — recusada em definitivo, nao resgatar | Apaga estrutura: linha 114 `DROP COLUMN`, 169 `DELETE FROM bitrix_field_mappings`, 173 `DROP TABLE ... CASCADE`. Medicao do coordenador em producao: 7 tabelas e 16 colunas. Regra do dono, sem excecao: Bitrix aposentado nao se apaga. Fechada em 30/12 com tag `arquivo/2026-12-30/copilot/fix-bitrix24-fase4-renumera-3012310250` conferida no remoto | — |
 
 ## O que foi provado nesta sessão
 
