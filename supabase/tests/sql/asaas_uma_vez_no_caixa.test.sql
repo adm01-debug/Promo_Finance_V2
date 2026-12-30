@@ -52,8 +52,8 @@ CREATE TEMP TABLE _l (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
 -- Uma linha do extrato, como a importação grava.
 CREATE FUNCTION pg_temp.linha(p text, p_valor numeric, p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0) RETURNS text LANGUAGE plpgsql AS $$ DECLARE v uuid; BEGIN
   INSERT INTO _l (nome) VALUES (p) RETURNING id INTO v;
-  INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
-  SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, CASE WHEN p_valor < 0 THEN 'debito' ELSE 'credito' END, false, 'pendente' FROM _fx;
+  INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, saldo, tipo, conciliada, status)
+  SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, 0, CASE WHEN p_valor < 0 THEN 'despesa' ELSE 'receita' END::public.tipo_transacao, false, 'pendente' FROM _fx;
   RETURN (SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias WHERE id = v); END $$;
 CREATE FUNCTION pg_temp.solta(p text) RETURNS text LANGUAGE sql AS $$ SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p $$;
 CREATE FUNCTION pg_temp.concilia(p_linha text, p text, p_receber boolean DEFAULT false) RETURNS text LANGUAGE sql AS $$
