@@ -111,19 +111,18 @@ BEGIN
        AND abs(NEW.valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data) <= 5
      ORDER BY abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE;
     IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN
-      PERFORM private.liga_ao_extrato(NEW.id, v_par);
-    END IF;
+    PERFORM private.liga_ao_extrato(NEW.id, v_par);
   END IF;
-  RETURN;
 END
 $function$;
--- O gatilho do extrato existe so em `movimentacoes`: e ali que ref_origem e estorno_de
--- existem. Em `transacoes_bancarias` o WHEN leria colunas que nao existem e o gatilho
--- derrubaria todo INSERT do extrato.
+-- Um gatilho por tabela, cada um com o WHEN so das colunas que aquela tabela tem.
+-- O despacho fica em private.extrato_encontra_lancamento(), que so olha TG_TABLE_NAME.
 DROP TRIGGER IF EXISTS trg_extrato_encontra_lancamento ON public.transacoes_bancarias;
 DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
 CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON public.movimentacoes
   FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento();
+CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON public.transacoes_bancarias
+  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL) EXECUTE FUNCTION private.extrato_encontra_lancamento();
 
 CREATE OR REPLACE FUNCTION public.confirmar_conciliacao_manual(p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0)
  RETURNS void
@@ -847,7 +846,8 @@ BEGIN
 END;
 $function$;
 REVOKE ALL ON FUNCTION private.extrato_ja_lancou(uuid, uuid, numeric, text), private.liga_ao_extrato(uuid, uuid), private.extrato_encontra_lancamento(),
-  private.conta_asaas(uuid), private.cobranca_entra_no_caixa(), private.e_conta_asaas(uuid), private.lancado_pelo_asaas(text, uuid), private.tenta_de_novo_no_caixa() FROM PUBLIC, anon, authenticated;
+  private.conta_asaas(uuid), private.cobranca_entra_no_caixa(), private.e_conta_asaas(uuid), private.lancado_pelo_asaas(text, uuid), private.tenta_de_novo_no_caixa(),
+  private.extrato_do_banco_liga(), private.lancamento_encontra_extrato() FROM PUBLIC, anon, authenticated;
 
 -- 5. Cobrança já creditada antes desta migration, ainda sem lançamento -------------------------------------------------------
 UPDATE public.asaas_payments p SET status = 'RECEIVED'
