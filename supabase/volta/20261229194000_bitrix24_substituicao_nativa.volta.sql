@@ -30,12 +30,7 @@ $guarda$;
 
 DROP TRIGGER IF EXISTS registro_operacional_touch ON public.registro_operacional;
 DROP FUNCTION IF EXISTS public.registro_operacional_touch();
-DROP FUNCTION IF EXISTS public.registro_operacional_publicar(
-  p_empresa_id uuid, p_tipo text, p_titulo text, p_descricao text,
-  p_origem text, p_origem_id text, p_responsavel_id uuid, p_metadados jsonb,
-  p_visibilidade text, p_tags text[], p_criado_por uuid
-);
-DROP FUNCTION IF EXISTS public.registro_operacional_publicar();
+DROP FUNCTION IF EXISTS public.registro_operacional_publicar(text, text, jsonb, jsonb, text);
 
 REVOKE ALL ON public.registro_operacional, public.registro_operacional_eventos
   FROM PUBLIC, anon, authenticated;
