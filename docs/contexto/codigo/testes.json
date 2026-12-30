@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1137,
+ "total": 1139,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -10174,6 +10174,8 @@
   "supabase/tests/sql/decisao_do_pedido.test.sql",
   "supabase/tests/sql/desfazer_pagamento.test.sql",
   "supabase/tests/sql/devolucao_sinal.test.sql",
+  "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+  "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
   "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
   "supabase/tests/sql/escopo_do_administrador.test.sql",
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",

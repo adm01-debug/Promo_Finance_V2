@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7420aae99c4c12164c10f8042dcb97f71784ca5f",
+  "commit": "8616d7aa9c29e94129a7157058dbd9a23071d605",
   "branch": "main",
-  "data_commit": "2026-12-30T17:38:48-03:00",
+  "data_commit": "2026-12-30T19:10:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "8616d7a",
+    "data": "2026-12-30",
+    "assunto": "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)"
+   },
    {
     "sha": "7420aae",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "35ce96c",
     "data": "2026-12-29",
     "assunto": "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)"
-   },
-   {
-    "sha": "d45d31a",
-    "data": "2026-12-29",
-    "assunto": "fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)"
    }
   ],
-  "arquivos_mudados_7d": 1436,
+  "arquivos_mudados_7d": 1442,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 312
+    "commits": 310
    },
    {
     "autor": "Copilot",
-    "commits": 33
+    "commits": 31
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5650,
+  "arquivos_total": 5656,
   "arquivos_codigo": 3637,
   "linhas_codigo": 609910,
   "rotas": 138,
@@ -338,9 +338,9 @@
   "hooks": 366,
   "edge_functions": 126,
   "tabelas": 393,
-  "migrations": 1322,
+  "migrations": 1324,
   "cron_jobs": 42,
-  "testes": 1137,
+  "testes": 1139,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 282

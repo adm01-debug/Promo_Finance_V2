@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7420aae99c4c12164c10f8042dcb97f71784ca5f` (2026-12-30T17:38:48-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8616d7aa9c29e94129a7157058dbd9a23071d605` (2026-12-30T19:10:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3485), SQL (1478), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3485), SQL (1484), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5650 |
+| arquivos_total | 5656 |
 | arquivos_codigo | 3637 |
 | linhas_codigo | 609910 |
 | rotas | 138 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 366 |
 | edge_functions | 126 |
 | tabelas | 393 |
-| migrations | 1322 |
+| migrations | 1324 |
 | cron_jobs | 42 |
-| testes | 1137 |
+| testes | 1139 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 282 |
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `8616d7a` fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)
 - 2026-12-30 `7420aae` fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)
 - 2026-12-30 `b9da47c` feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)
 - 2026-12-30 `9553377` fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `ded2d86` fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)
 - 2026-12-29 `7401648` fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)
 - 2026-12-29 `b9692f0` fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)
-- 2026-12-29 `05e136f` fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7420aae99c4c12164c10f8042dcb97f71784ca5f",
+  "sha": "8616d7aa9c29e94129a7157058dbd9a23071d605",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 20:39 UTC",
-  "files_total": 5683,
-  "code_files": 5116,
-  "code_lines": 745324
+  "generated_at": "2026-12-30 22:15 UTC",
+  "files_total": 5689,
+  "code_files": 5122,
+  "code_lines": 745704
  },
  "version": "1.3.2",
- "facts_hash": "d98a13e01f1d3479",
+ "facts_hash": "dd79771ecd628e0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1935,
    ".tsx": 1549,
-   ".sql": 1478,
+   ".sql": 1484,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -69162,6 +69162,8 @@
    "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
    "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
    "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
+   "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
+   "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69186,6 +69188,8 @@
    "supabase/tests/sql/decisao_do_pedido.test.sql",
    "supabase/tests/sql/desfazer_pagamento.test.sql",
    "supabase/tests/sql/devolucao_sinal.test.sql",
+   "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+   "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
    "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
    "supabase/tests/sql/escopo_do_administrador.test.sql",
    "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
@@ -69240,6 +69244,8 @@
    "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
+   "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
+   "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -84585,6 +84591,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.chave_bloqueada_no_singu",
+    "objkind": "function",
+    "roles": "postgres, supabase_admin, service_role",
+    "src": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.chave_bloqueada_no_singu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql"
    },
    {
     "kind": "revoke",
@@ -102253,8 +102275,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1322,
-   "lines": 133342,
+   "files": 1324,
+   "lines": 133506,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102409,8 +102431,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 54,
-   "lines": 10756,
+   "files": 56,
+   "lines": 10922,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102442,6 +102464,8 @@
     "supabase/tests/sql/decisao_do_pedido.test.sql",
     "supabase/tests/sql/desfazer_pagamento.test.sql",
     "supabase/tests/sql/devolucao_sinal.test.sql",
+    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+    "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
     "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
     "supabase/tests/sql/escopo_do_administrador.test.sql",
     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
@@ -102480,8 +102504,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 20,
-   "lines": 1520,
+   "files": 22,
+   "lines": 1570,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102507,7 +102531,9 @@
     "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
     "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
     "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
-    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql"
+    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
+    "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
+    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql"
    ]
   }
  ],
@@ -237658,6 +237684,7 @@
    "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
    "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+   "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -253229,6 +253256,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "private.chave_bloqueada_no_singu",
+    "objkind": "function",
+    "roles": "postgres, supabase_admin, service_role",
+    "src": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.chave_bloqueada_no_singu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql"
    },
    {
     "kind": "revoke",
@@ -361207,6 +361250,15 @@
     "1515: avaliar_regras_duplicidade_pagar não pode estourar por causa do TIPO da coluna"
    ]
   },
+  "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql": {
+   "path": "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
+   "lines": 32
+  },
+  "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql": {
+   "path": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+   "lines": 132,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -361495,6 +361547,21 @@
    "lines": 153,
    "is_test": true,
    "uses_service_role": true
+  },
+  "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql": {
+   "path": "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+   "lines": 105,
+   "is_test": true,
+   "temporal": [
+    "'video/singu', user_pediu, now() - interval '40 days', user_pediu, now() - interval '39 days',",
+    "now() - interval '2 days', 'Conta encerrada por fraude'",
+    "user_pediu, now() - interval '30 days', 'video/_t', user_pediu, now() - interval '29 days', NULL"
+   ]
+  },
+  "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql": {
+   "path": "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
+   "lines": 61,
+   "is_test": true
   },
   "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql": {
    "path": "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
@@ -361893,13 +361960,35 @@
   "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql": {
    "path": "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
    "lines": 119
+  },
+  "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql": {
+   "path": "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
+   "lines": 7
+  },
+  "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql": {
+   "path": "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
+   "lines": 43
   }
  },
  "git": {
-  "sha": "7420aae99c4c12164c10f8042dcb97f71784ca5f",
+  "sha": "8616d7aa9c29e94129a7157058dbd9a23071d605",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8616d7a",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)",
+    "files": [
+     "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
+     "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+     "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+     "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
+     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
+     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql"
+    ]
+   },
    {
     "sha": "7420aae",
     "date": "2026-12-30",
@@ -362399,16 +362488,6 @@
     "files": [
      "vercel.json"
     ]
-   },
-   {
-    "sha": "1784ca5",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @tanstack/react-virtual from 3.14.4 to 3.15.4 (#1467)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -362437,14 +362516,6 @@
     2
    ],
    [
-    "bun.lock",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     2
    ],
@@ -362465,6 +362536,30 @@
     2
    ],
    [
+    "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
     1
    ],
@@ -362474,22 +362569,6 @@
    ],
    [
     "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
-    1
-   ],
-   [
-    "scripts/db/replay-migrations.sh",
-    1
-   ],
-   [
-    "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     1
    ]
   ]
