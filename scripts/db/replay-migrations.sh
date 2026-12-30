@@ -149,3 +149,57 @@ for f in "$MIGR"/*.sql; do
 done
 echo "aplicados=$((N - F))  falharam=$F  total=$N"
 [ "$F" -eq 0 ] || exit 1
+
+# O GRANT do bootstrap vale para as tabelas que existiam quando ele rodou. As
+# migrations criam tabela depois disso e, fora da Supabase, nao herdam privilegio
+# nenhum: o replay fecha repetindo os GRANT de plataforma. Sem eles, qualquer teste
+# que chame funcao pela API (SET LOCAL ROLE authenticated/service_role) morre em
+# "permission denied for table" — um erro de fixture, nao de migration.
+psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c "
+  GRANT USAGE ON SCHEMA public TO authenticated, anon, service_role;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated, service_role;
+  GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated, service_role;
+  GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated, service_role;
+" 1>/dev/null
+
+# 20260317000928 cria valor_pago/vencimento (contas_receber), nome (fornecedores)
+# e diferenca (conciliacoes) como GENERATED ALWAYS, imaginando um schema legado
+# que nao tem a coluna. Em producao a coluna ja existia como comum, o ALTER nao
+# fez nada e o caminho de escrita ao vivo (fn_sync_valor_pago_movimentacao,
+# confirmar_conciliacao) grava nela normalmente. No replay a gerada vence e todo
+# UPDATE que escreve nela morre em "can only be updated to DEFAULT" — defeito de
+# fixture, que esconde o de producao. Troca a gerada pela comum, como em producao.
+psql -h "$SOCK" -p 5433 -U postgres -d postgres -q -v ON_ERROR_STOP=1 -c "
+  DO \$\$
+  DECLARE
+    r RECORD;
+    v_def text;
+  BEGIN
+    FOR r IN
+      SELECT c.table_name, c.column_name,
+             CASE c.table_name
+               WHEN 'contas_receber' THEN CASE c.column_name
+                                            WHEN 'valor_pago' THEN 'NUMERIC DEFAULT 0'
+                                            WHEN 'vencimento' THEN 'DATE'
+                                          END
+               WHEN 'fornecedores'   THEN 'TEXT'
+               WHEN 'conciliacoes'   THEN 'NUMERIC'
+             END AS tipo
+        FROM information_schema.columns c
+       WHERE c.table_schema = 'public'
+         AND c.is_generated = 'ALWAYS'
+         AND ((c.table_name = 'contas_receber' AND c.column_name IN ('valor_pago', 'vencimento'))
+           OR (c.table_name = 'fornecedores'   AND c.column_name = 'nome')
+           OR (c.table_name = 'conciliacoes'   AND c.column_name = 'diferenca'))
+    LOOP
+      EXECUTE format('SELECT pg_get_expr(d.adbin, d.adrelid) FROM pg_attrdef d
+                       JOIN pg_class t ON t.oid = d.adrelid
+                       JOIN pg_namespace n ON n.oid = t.relnamespace
+                       JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = d.adnum
+                      WHERE n.nspname = ''public'' AND t.relname = %L AND a.attname = %L',
+                     r.table_name, r.column_name) INTO v_def;
+      EXECUTE format('ALTER TABLE public.%I ALTER COLUMN %I DROP EXPRESSION', r.table_name, r.column_name);
+      EXECUTE format('UPDATE public.%I SET %I = %s WHERE %I IS NULL', r.table_name, r.column_name, v_def, r.column_name);
+    END LOOP;
+  END \$\$;
+" 1>/dev/null
