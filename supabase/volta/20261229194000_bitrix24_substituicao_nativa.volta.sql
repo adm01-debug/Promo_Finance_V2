@@ -28,19 +28,25 @@ BEGIN
 END
 $guarda$;
 
-DROP TRIGGER IF EXISTS registro_operacional_touch ON public.registro_operacional;
+DO $g1$ BEGIN
+  IF to_regclass('public.registro_operacional') IS NOT NULL THEN
+    DROP TRIGGER IF EXISTS registro_operacional_touch ON public.registro_operacional;
+  END IF;
+END $g1$;
 DROP FUNCTION IF EXISTS public.registro_operacional_touch();
-DROP FUNCTION IF EXISTS public.registro_operacional_publicar(
-  p_empresa_id uuid, p_tipo text, p_titulo text, p_descricao text,
-  p_origem text, p_origem_id text, p_responsavel_id uuid, p_metadados jsonb,
-  p_visibilidade text, p_tags text[], p_criado_por uuid
-);
-DROP FUNCTION IF EXISTS public.registro_operacional_publicar();
+DROP FUNCTION IF EXISTS public.registro_operacional_publicar(text, text, jsonb, jsonb, text);
 
-REVOKE ALL ON public.registro_operacional, public.registro_operacional_eventos
-  FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON SEQUENCE public.registro_operacional_eventos_id_seq
-  FROM PUBLIC, anon, authenticated;
+DO $g2$ BEGIN
+  IF to_regclass('public.registro_operacional') IS NOT NULL THEN
+    REVOKE ALL ON public.registro_operacional FROM PUBLIC, anon, authenticated;
+  END IF;
+  IF to_regclass('public.registro_operacional_eventos') IS NOT NULL THEN
+    REVOKE ALL ON public.registro_operacional_eventos FROM PUBLIC, anon, authenticated;
+  END IF;
+  IF to_regclass('public.registro_operacional_eventos_id_seq') IS NOT NULL THEN
+    REVOKE ALL ON SEQUENCE public.registro_operacional_eventos_id_seq FROM PUBLIC, anon, authenticated;
+  END IF;
+END $g2$;
 
 DROP TABLE IF EXISTS public.registro_operacional_eventos;
 DROP TABLE IF EXISTS public.registro_operacional;
