@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9da47cada767f3742bbfccf88719dc29a1cfae8",
+  "sha": "7420aae99c4c12164c10f8042dcb97f71784ca5f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 20:00 UTC",
-  "files_total": 5681,
-  "code_files": 5114,
-  "code_lines": 744991
+  "generated_at": "2026-12-30 20:39 UTC",
+  "files_total": 5683,
+  "code_files": 5116,
+  "code_lines": 745324
  },
  "version": "1.3.2",
- "facts_hash": "e9cce201b8990bce",
+ "facts_hash": "d98a13e01f1d3479",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1935,
    ".tsx": 1549,
-   ".sql": 1476,
+   ".sql": 1478,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -35006,6 +35006,49 @@
     "comment": "",
     "origin": "migration"
    },
+   "_contas": {
+    "columns": [
+     {
+      "name": "rotulo",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "conta",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "sol",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     },
+     {
+      "name": "empresa",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_envios": {
     "columns": [
      {
@@ -35387,49 +35430,6 @@
     ],
     "constraints": [],
     "src": "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "_contas": {
-    "columns": [
-     {
-      "name": "rotulo",
-      "type": "text PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
-     },
-     {
-      "name": "conta",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
-     },
-     {
-      "name": "sol",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
-     },
-     {
-      "name": "valor",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
-     },
-     {
-      "name": "empresa",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -53160,13 +53160,13 @@
     ]
    },
    "avaliar_regras_duplicidade_pagar": {
-    "args": "p_novo contas_pagar",
+    "args": "p_novo public.contas_pagar",
     "returns": "TABLE(o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+    "src": "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos, c.tolerancia_dias * 1440 AS tempo, 'configuracoes_duplicidade'::text AS origem, …",
+    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND COALESCE(array_length(r.campos_validacao, 1), 0) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos, c.tolerancia_dias * 1440 AS tempo, 'configuracoes_duplicidade': …",
     "raises": [],
     "tables": [
      "ativas",
@@ -57513,6 +57513,23 @@
     "raises": [],
     "tables": [
      "solicitacoes_aprovacao"
+    ]
+   },
+   "nova": {
+    "args": "p_nome text, p_forn uuid, p_valor numeric, p_doc text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_id uuid; v_emp uuid; v_eu uuid; BEGIN SELECT empresa, eu INTO v_emp, v_eu FROM _ctx; INSERT INTO _contas (nome) VALUES (p_nome) RETURNING id INTO v_id; INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento) VALUES (v_id, '_t ' || p_nome, p_valor, current_date, 'pendente', v_emp, p_forn, v_eu, p_doc); RETURN 'gravou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_contas",
+     "_ctx",
+     "contas_pagar",
+     "v_emp",
+     "v_id"
     ]
    },
    "lento": {
@@ -69144,6 +69161,7 @@
    "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
    "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
    "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
+   "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69221,6 +69239,7 @@
    "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
    "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
+   "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -102234,8 +102253,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1321,
-   "lines": 133209,
+   "files": 1322,
+   "lines": 133342,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102391,7 +102410,7 @@
   {
    "module": "supabase/tests",
    "files": 54,
-   "lines": 10675,
+   "lines": 10756,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102461,8 +102480,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 19,
-   "lines": 1401,
+   "files": 20,
+   "lines": 1520,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102487,7 +102506,8 @@
     "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
     "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
     "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
-    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql"
+    "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
+    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql"
    ]
   }
  ],
@@ -123941,6 +123961,10 @@
     "text": "as 6 colunas de negócio (`clientes.bitrix_contact_id`,"
    },
    {
+    "file": "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
+    "text": "1515: avaliar_regras_duplicidade_pagar não pode estourar por causa do TIPO da coluna"
+   },
+   {
     "file": "supabase/provas/e270-2/prova_r13_rota.ts",
     "text": "Cliente minimo no formato do supabase-js: so o que o kit usa (rpc)."
    },
@@ -140106,6 +140130,11 @@
     "rule": "default gen_random_uuid()"
    },
    {
+    "table": "_contas",
+    "column": "rotulo",
+    "rule": "PK"
+   },
+   {
     "table": "_t",
     "column": "tabela",
     "rule": "PK"
@@ -140174,11 +140203,6 @@
     "table": "_s",
     "column": "id",
     "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "_contas",
-    "column": "rotulo",
-    "rule": "PK"
    },
    {
     "table": "exigencia_fornecedor_registro",
@@ -218280,13 +218304,13 @@
     ]
    },
    "avaliar_regras_duplicidade_pagar": {
-    "args": "p_novo contas_pagar",
+    "args": "p_novo public.contas_pagar",
     "returns": "TABLE(o_conflito_id uuid, o_origem text, o_campos text[], o_tempo_minutos integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+    "src": "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos, c.tolerancia_dias * 1440 AS tempo, 'configuracoes_duplicidade'::text AS origem, …",
+    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND COALESCE(array_length(r.campos_validacao, 1), 0) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos, c.tolerancia_dias * 1440 AS tempo, 'configuracoes_duplicidade': …",
     "raises": [],
     "tables": [
      "ativas",
@@ -222633,6 +222657,23 @@
     "raises": [],
     "tables": [
      "solicitacoes_aprovacao"
+    ]
+   },
+   "nova": {
+    "args": "p_nome text, p_forn uuid, p_valor numeric, p_doc text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_id uuid; v_emp uuid; v_eu uuid; BEGIN SELECT empresa, eu INTO v_emp, v_eu FROM _ctx; INSERT INTO _contas (nome) VALUES (p_nome) RETURNING id INTO v_id; INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento) VALUES (v_id, '_t ' || p_nome, p_valor, current_date, 'pendente', v_emp, p_forn, v_eu, p_doc); RETURN 'gravou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_contas",
+     "_ctx",
+     "contas_pagar",
+     "v_emp",
+     "v_id"
     ]
    },
    "lento": {
@@ -258030,6 +258071,7 @@
    "_fx": [],
    "_oc": [],
    "_l": [],
+   "_contas": [],
    "_envios": [],
    "_v": [],
    "_t": [],
@@ -258041,7 +258083,6 @@
    "_sinal": [],
    "_res": [],
    "_s": [],
-   "_contas": [],
    "exigencia_fornecedor_registro": [],
    "frontend_error_logs_2026_01": [
     "created_at"
@@ -259240,14 +259281,14 @@
     "numeric"
    ],
    [
-    "_t",
-    "valores",
-    "text"
-   ],
-   [
     "_contas",
     "valor",
     "numeric"
+   ],
+   [
+    "_t",
+    "valores",
+    "text"
    ],
    [
     "pagamentos_desfeitos",
@@ -361159,6 +361200,13 @@
    "path": "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
    "lines": 22
   },
+  "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql": {
+   "path": "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
+   "lines": 133,
+   "rule_comments": [
+    "1515: avaliar_regras_duplicidade_pagar não pode estourar por causa do TIPO da coluna"
+   ]
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -361361,7 +361409,7 @@
   },
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql": {
    "path": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
-   "lines": 47,
+   "lines": 128,
    "is_test": true
   },
   "supabase/tests/sql/avisos_que_chegam.test.sql": {
@@ -361841,13 +361889,28 @@
   "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql": {
    "path": "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
    "lines": 6
+  },
+  "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql": {
+   "path": "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
+   "lines": 119
   }
  },
  "git": {
-  "sha": "b9da47cada767f3742bbfccf88719dc29a1cfae8",
+  "sha": "7420aae99c4c12164c10f8042dcb97f71784ca5f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "7420aae",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)",
+    "files": [
+     "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
+     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+     "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql"
+    ]
+   },
    {
     "sha": "b9da47c",
     "date": "2026-12-30",
@@ -362346,30 +362409,12 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "c3f70d5",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump prettier-plugin-tailwindcss from 0.5.14 to 0.8.1 (#1466)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
     5
-   ],
-   [
-    "bun.lock",
-    3
-   ],
-   [
-    "package.json",
-    3
    ],
    [
     "scripts/db/replay-bootstrap.sql",
@@ -362389,6 +362434,14 @@
    ],
    [
     "supabase/tests/sql/baixa_confere_papel.test.sql",
+    2
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
     2
    ],
    [
@@ -362412,6 +362465,18 @@
     2
    ],
    [
+    "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
     1
    ],
@@ -362425,18 +362490,6 @@
    ],
    [
     "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
     1
    ]
   ]

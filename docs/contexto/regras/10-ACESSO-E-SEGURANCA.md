@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9da47cada` · branch `main` · 2026-12-30 20:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7420aae99c` · branch `main` · 2026-12-30 20:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1885,8 +1885,8 @@ Middleware matcher (Next.js): nenhum
 | `compras_ajustes` | `valor_a_pagar` | `numeric` |
 | `compras_ajustes` | `valor_a_recuperar` | `numeric` |
 | `compras_ajustes` | `valor_a_completar` | `numeric` |
-| `_t` | `valores` | `text` |
 | `_contas` | `valor` | `numeric` |
+| `_t` | `valores` | `text` |
 | `pagamentos_desfeitos` | `valor` | `number` |
 | `pagamentos_sem_cadastro` | `valor_pago` | `number` |
 | `registro_operacional` | `valor` | `number` |

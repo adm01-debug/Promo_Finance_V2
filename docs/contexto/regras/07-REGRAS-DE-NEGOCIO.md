@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9da47cada` · branch `main` · 2026-12-30 20:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7420aae99c` · branch `main` · 2026-12-30 20:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -7305,4 +7305,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
 | antes pelo mesmo usuário não deve ser recarregada. | `src/hooks/useImportacaoXMLNFe.ts` |
 | "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
-| … +959 linhas — lista completa em `context.json` | |
+| … +960 linhas — lista completa em `context.json` | |
