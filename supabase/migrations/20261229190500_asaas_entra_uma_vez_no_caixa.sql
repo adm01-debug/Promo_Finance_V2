@@ -93,7 +93,7 @@ BEGIN
     IF FOUND THEN
       PERFORM private.liga_ao_extrato(v_par, NEW.id);
     END IF;
-  ELSIF private.lancado_pelo_asaas(NEW.ref_origem, NEW.estorno_de) THEN
+  ELSIF TG_TABLE_NAME = 'movimentacoes' AND private.lancado_pelo_asaas(NEW.ref_origem, NEW.estorno_de) THEN
     SELECT t.id INTO v_par FROM public.transacoes_bancarias t
      WHERE t.conta_bancaria_id = NEW.conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
        AND NEW.tipo = CASE WHEN t.tipo::text IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
@@ -106,9 +106,10 @@ BEGIN
   RETURN NULL;
 END
 $function$;
+-- O gatilho do extrato existe so em `movimentacoes`: e ali que ref_origem e estorno_de
+-- existem. Em `transacoes_bancarias` o WHEN leria colunas que nao existem e o gatilho
+-- derrubaria todo INSERT do extrato.
 DROP TRIGGER IF EXISTS trg_extrato_encontra_lancamento ON public.transacoes_bancarias;
-CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON public.transacoes_bancarias
-  FOR EACH ROW EXECUTE FUNCTION private.extrato_encontra_lancamento();
 DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
 CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON public.movimentacoes
   FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento();
