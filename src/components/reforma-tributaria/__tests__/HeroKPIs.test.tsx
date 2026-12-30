@@ -86,14 +86,18 @@ describe('HeroKPIs', () => {
     it('clica em Carga Tributária navega para métricas', () => {
       const onClick = vi.fn();
       render(<HeroKPIs {...defaultProps} onKPIClick={onClick} />);
-      fireEvent.click(screen.getByText('Carga Tributária Efetiva').closest('[class*="card"], [data-slot="card"]')!);
+      fireEvent.click(
+        screen.getByText('Carga Tributária Efetiva').closest('[class*="card"], [data-slot="card"]')!
+      );
       expect(onClick).toHaveBeenCalledWith('metricas');
     });
 
     it('clica em Créditos navega para creditos', () => {
       const onClick = vi.fn();
       render(<HeroKPIs {...defaultProps} onKPIClick={onClick} />);
-      fireEvent.click(screen.getByText('Créditos Disponíveis').closest('[class*="card"], [data-slot="card"]')!);
+      fireEvent.click(
+        screen.getByText('Créditos Disponíveis').closest('[class*="card"], [data-slot="card"]')!
+      );
       expect(onClick).toHaveBeenCalledWith('creditos');
     });
 
@@ -131,7 +135,11 @@ describe('HeroKPIs', () => {
     it('sem onKPIClick não quebra ao clicar', () => {
       render(<HeroKPIs {...defaultProps} />);
       expect(() => {
-        fireEvent.click(screen.getByText('Carga Tributária Efetiva').closest('[class*="card"], [data-slot="card"]')!);
+        fireEvent.click(
+          screen
+            .getByText('Carga Tributária Efetiva')
+            .closest('[class*="card"], [data-slot="card"]')!
+        );
       }).not.toThrow();
     });
   });
