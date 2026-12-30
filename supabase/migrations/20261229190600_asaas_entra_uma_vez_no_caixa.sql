@@ -66,8 +66,11 @@ BEGIN
 END
 $function$;
 
-CREATE OR REPLACE FUNCTION private.extrato_do_banco_liga()
-RETURNS trigger
+-- As duas pontas tem corpo comum. Gatilho NAO se chama por PERFORM: o plpgsql exige uma variavel NEW
+-- do tipo certo no comando, e quem e chamado por PERFORM nao tem nenhuma -- o laco das linhas nunca roda e
+-- o extrato deixa de se ligar sozinho, calado. Os gatilhos chamam os corpos comuns por argumento.
+CREATE OR REPLACE FUNCTION private.extrato_do_banco_liga(p_conta_bancaria_id uuid, p_conciliada boolean, p_deleted_em timestamptz, p_id uuid, p_valor numeric, p_tipo text, p_data date)
+RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
@@ -76,45 +79,44 @@ DECLARE
   v_par uuid;
   v_empresa uuid;
 BEGIN
-  IF COALESCE(NEW.conciliada, false) OR NEW.deleted_at IS NOT NULL OR NOT private.e_conta_asaas(NEW.conta_bancaria_id) THEN
-    RETURN NULL;
+  IF COALESCE(p_conciliada, false) OR p_deleted_em IS NOT NULL OR NOT private.e_conta_asaas(p_conta_bancaria_id) THEN
+    RETURN;
   END IF;
   -- Extrato e aviso do banco ao mesmo tempo: um espera o outro, e o segundo encontra o primeiro.
-  SELECT b.empresa_id INTO v_empresa FROM public.contas_bancarias b WHERE b.id = NEW.conta_bancaria_id;
+  SELECT b.empresa_id INTO v_empresa FROM public.contas_bancarias b WHERE b.id = p_conta_bancaria_id;
     PERFORM pg_advisory_xact_lock(hashtextextended('caixa_asaas:' || v_empresa, 0));
     SELECT m.id INTO v_par FROM public.movimentacoes m
-     WHERE m.conta_bancaria_id = NEW.conta_bancaria_id AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL
+     WHERE m.conta_bancaria_id = p_conta_bancaria_id AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL
        AND m.origem <> 'conciliacao' AND private.lancado_pelo_asaas(m.ref_origem, m.estorno_de)
        -- `tipo` do extrato é texto no banco em uso e enum na montagem do zero: a conversão serve aos dois.
-       AND m.tipo = CASE WHEN NEW.tipo::text IN ('debito', 'saida', 'despesa') OR NEW.valor < 0 THEN 'saida' ELSE 'entrada' END
-       AND abs(m.valor - abs(NEW.valor)) <= 0.01 AND abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data) <= 5
-     ORDER BY abs(private.dia_do_lancamento(m.data_movimentacao) - NEW.data), m.created_at LIMIT 1;
+       AND m.tipo = CASE WHEN p_tipo::text IN ('debito', 'saida', 'despesa') OR p_valor < 0 THEN 'saida' ELSE 'entrada' END
+       AND abs(m.valor - abs(p_valor)) <= 0.01 AND abs(private.dia_do_lancamento(m.data_movimentacao) - p_data) <= 5
+     ORDER BY abs(private.dia_do_lancamento(m.data_movimentacao) - p_data), m.created_at LIMIT 1;
   IF FOUND THEN
-    PERFORM private.liga_ao_extrato(v_par, NEW.id);
+    PERFORM private.liga_ao_extrato(v_par, p_id);
   END IF;
-  RETURN NULL;
+  RETURN;
 END
 $function$;
 
-CREATE OR REPLACE FUNCTION private.lancamento_encontra_extrato()
-RETURNS trigger
+CREATE OR REPLACE FUNCTION private.lancamento_encontra_extrato(p_conta_bancaria_id uuid, p_id uuid, p_valor numeric, p_tipo text, p_data_movimentacao timestamptz)
+RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
 AS $function$
 DECLARE
   v_par uuid;
-  v_empresa uuid;
 BEGIN
   SELECT t.id INTO v_par FROM public.transacoes_bancarias t
-     WHERE t.conta_bancaria_id = NEW.conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
-       AND NEW.tipo = CASE WHEN t.tipo::text IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
-       AND abs(NEW.valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data) <= 5
-     ORDER BY abs(private.dia_do_lancamento(NEW.data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE;
-    IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN
-    PERFORM private.liga_ao_extrato(NEW.id, v_par);
+     WHERE t.conta_bancaria_id = p_conta_bancaria_id AND NOT COALESCE(t.conciliada, false) AND t.deleted_at IS NULL
+       AND p_tipo = CASE WHEN t.tipo::text IN ('debito', 'saida', 'despesa') OR t.valor < 0 THEN 'saida' ELSE 'entrada' END
+       AND abs(p_valor - abs(t.valor)) <= 0.01 AND abs(private.dia_do_lancamento(p_data_movimentacao) - t.data) <= 5
+     ORDER BY abs(private.dia_do_lancamento(p_data_movimentacao) - t.data), t.created_at LIMIT 1 FOR UPDATE;
+  IF FOUND AND NOT EXISTS (SELECT 1 FROM public.transacoes_bancarias t WHERE t.id = v_par AND t.conciliada) THEN
+    PERFORM private.liga_ao_extrato(p_id, v_par);
   END IF;
-  RETURN NULL;
+  RETURN;
 END
 $function$;
 
@@ -328,33 +330,42 @@ BEGIN
 END
 $function$;
 
-CREATE OR REPLACE FUNCTION private.extrato_encontra_lancamento()
+-- Um gatilho por tabela, cada um chamando o corpo comum da sua tabela. Nada de despacho por
+-- TG_TABLE_NAME: um comando so ve as colunas de uma tabela, entao o IF nunca acertava as duas.
+DROP TRIGGER IF EXISTS trg_extrato_encontra_lancamento ON public.transacoes_bancarias;
+DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
+-- Cascas de gatilho: um comando de gatilho nao recebe argumento, entao cada casca so le NEW e entrega ao corpo
+-- comum. O corpo roda igual, seja chamado daqui, seja da API ou de uma prova.
+CREATE OR REPLACE FUNCTION private.trg_lancamento_encontra_extrato()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path TO ''
 AS $function$
-DECLARE
 BEGIN
-  -- Cada ramo mora numa funcao propria: plpgsql resolve NEW.<coluna> na compilacao do comando,
-  -- entao referenciar coluna de uma tabela dentro do mesmo corpo quebra a outra.
-  IF TG_TABLE_NAME = 'transacoes_bancarias' THEN
-    PERFORM private.extrato_do_banco_liga();
-  ELSIF TG_TABLE_NAME = 'movimentacoes' THEN
-    PERFORM private.lancamento_encontra_extrato();
-  END IF;
+  PERFORM private.lancamento_encontra_extrato(NEW.conta_bancaria_id, NEW.id, NEW.valor, NEW.tipo::text, NEW.data_movimentacao);
   RETURN NULL;
 END
 $function$;
 
--- Um gatilho por tabela, cada um com o WHEN so das colunas que aquela tabela tem.
--- O despacho fica em private.extrato_encontra_lancamento(), que so olha TG_TABLE_NAME.
-DROP TRIGGER IF EXISTS trg_extrato_encontra_lancamento ON public.transacoes_bancarias;
-DROP TRIGGER IF EXISTS trg_lancamento_encontra_extrato ON public.movimentacoes;
+CREATE OR REPLACE FUNCTION private.trg_extrato_encontra_lancamento()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  PERFORM private.extrato_do_banco_liga(NEW.conta_bancaria_id, NEW.conciliada, NEW.deleted_at, NEW.id, NEW.valor, NEW.tipo::text, NEW.data);
+  RETURN NULL;
+END
+$function$;
+
 CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON public.movimentacoes
-  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento();
+  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL AND (NEW.ref_origem IS NOT NULL OR NEW.estorno_de IS NOT NULL))
+  EXECUTE FUNCTION private.trg_lancamento_encontra_extrato();
 CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON public.transacoes_bancarias
-  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL) EXECUTE FUNCTION private.extrato_encontra_lancamento();
+  FOR EACH ROW WHEN (NEW.conta_bancaria_id IS NOT NULL)
+  EXECUTE FUNCTION private.trg_extrato_encontra_lancamento();
 
 CREATE OR REPLACE FUNCTION public.desfazer_conciliacao_manual(p_transacao_id uuid, p_user_id uuid)
  RETURNS void
@@ -850,9 +861,10 @@ BEGIN
   END;
 END;
 $function$;
-REVOKE ALL ON FUNCTION private.extrato_ja_lancou(uuid, uuid, numeric, text), private.liga_ao_extrato(uuid, uuid), private.extrato_encontra_lancamento(),
-  private.conta_asaas(uuid), private.cobranca_entra_no_caixa(), private.e_conta_asaas(uuid), private.lancado_pelo_asaas(text, uuid), private.tenta_de_novo_no_caixa(),
-  private.extrato_do_banco_liga(), private.lancamento_encontra_extrato() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION private.extrato_ja_lancou(uuid, uuid, numeric, text), private.liga_ao_extrato(uuid, uuid), private.conta_asaas(uuid), private.cobranca_entra_no_caixa(), private.e_conta_asaas(uuid), private.lancado_pelo_asaas(text, uuid), private.tenta_de_novo_no_caixa(),
+  private.extrato_do_banco_liga(uuid, boolean, timestamp with time zone, uuid, numeric, text, date),
+  private.lancamento_encontra_extrato(uuid, uuid, numeric, text, timestamp with time zone),
+  private.trg_lancamento_encontra_extrato(), private.trg_extrato_encontra_lancamento() FROM PUBLIC, anon, authenticated;
 
 -- 5. Cobrança já creditada antes desta migration, ainda sem lançamento -------------------------------------------------------
 UPDATE public.asaas_payments p SET status = 'RECEIVED'
