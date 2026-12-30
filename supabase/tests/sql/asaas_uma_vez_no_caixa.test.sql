@@ -4,7 +4,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(40);
+SELECT plan(43);
 
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, gen_random_uuid() AS semconta,
   gen_random_uuid() AS asaas, gen_random_uuid() AS itau, gen_random_uuid() AS forn, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
@@ -52,8 +52,8 @@ CREATE TEMP TABLE _l (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid());
 -- Uma linha do extrato, como a importação grava.
 CREATE FUNCTION pg_temp.linha(p text, p_valor numeric, p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0) RETURNS text LANGUAGE plpgsql AS $$ DECLARE v uuid; BEGIN
   INSERT INTO _l (nome) VALUES (p) RETURNING id INTO v;
-  INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, conciliada, status)
-  SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, CASE WHEN p_valor < 0 THEN 'debito' ELSE 'credito' END::public.tipo_transacao, false, 'pendente' FROM _fx;
+  INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, saldo, tipo, conciliada, status)
+  SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, 0, CASE WHEN p_valor < 0 THEN 'despesa' ELSE 'receita' END::public.tipo_transacao, false, 'pendente' FROM _fx;
   RETURN (SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias WHERE id = v); END $$;
 CREATE FUNCTION pg_temp.solta(p text) RETURNS text LANGUAGE sql AS $$ SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p $$;
 CREATE FUNCTION pg_temp.concilia(p_linha text, p text, p_receber boolean DEFAULT false) RETURNS text LANGUAGE sql AS $$
@@ -130,6 +130,22 @@ SELECT is(pg_temp.concilia('pf1', 'pf') || ' ' || pg_temp.banco('pf140', 'DONE')
 CREATE FUNCTION pg_temp.vivo(p text) RETURNS text LANGUAGE sql AS $$ SELECT string_agg(m.valor::numeric(12, 2) || ' ' || m.origem, ', ') FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id($1) AND m.deleted_at IS NULL $$;
 SELECT is(pg_temp.solta_linha('pf1') || ' ' || pg_temp.vivo('pf') || ' ' || pg_temp.situacao('pf'), 'ok 140.00 pix pago 140.00', 'desfeita a conciliação errada, o PIX entra sozinho');
 SELECT is(pg_temp.linha('pa2', -500, 'asaas', 9), 'solta', 'linha de mais de cinco dias não se liga sozinha');
+
+-- 5b. O gatilho tambem enxerga o que chega antes dele (trabalho da #1514, resgatado) --------------------------------
+CREATE TEMP TABLE _g AS SELECT gen_random_uuid() AS trx, gen_random_uuid() AS mov;
+INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, saldo, tipo, conciliada, status)
+SELECT _g.trx, asaas, hoje, '_t extrato antes do lancamento', 45.45, 0, 'receita'::public.tipo_transacao, false, 'pendente' FROM _g, _fx;
+INSERT INTO public.movimentacoes (id, empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, origem, ref_origem)
+SELECT _g.mov, empresa, asaas, 'entrada', 45.45, hoje, '_t lancamento depois do extrato', 'teste', 'pix:' || gen_random_uuid() FROM _g, _fx;
+SELECT is((SELECT COUNT(*)::int FROM public.movimentacoes m, _g WHERE m.id = _g.mov AND m.transacao_bancaria_id = _g.trx), 1,
+  'lancamento que chega depois se liga ao extrato ja importado (gatilho de movimentacoes)');
+SELECT is((SELECT COUNT(*)::int FROM public.transacoes_bancarias t, _g WHERE t.id = _g.trx AND t.conciliada), 1,
+  'e a linha do extrato fica conciliada com ele');
+SELECT pg_temp.conta('px', 55.55), pg_temp.apr('px'), pg_temp.pix('px', 55.55), pg_temp.banco('px55.55', 'DONE');
+INSERT INTO public.transacoes_bancarias (conta_bancaria_id, data, descricao, valor, saldo, tipo, conciliada, status)
+SELECT asaas, hoje, '_t extrato do pagamento por pix', -55.55, 0, 'despesa'::public.tipo_transacao, false, 'pendente' FROM _fx;
+SELECT is((SELECT COUNT(*)::int FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id('px') AND m.transacao_bancaria_id IS NOT NULL), 1,
+  'extrato que chega depois se liga ao pagamento ja lancado (gatilho de transacoes_bancarias)');
 
 -- 6. À mão, com PIX na conta -----------------------------------------------------------------------------------------------------------
 SELECT pg_temp.conta('pg', 60), pg_temp.apr('pg'), pg_temp.pix('pg', 60);
