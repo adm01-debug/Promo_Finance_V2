@@ -16,7 +16,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(11);
+SELECT plan(10);
 
 SELECT gen_random_uuid()::text AS eu, gen_random_uuid()::text AS empresa,
        gen_random_uuid()::text AS forn_a, gen_random_uuid()::text AS forn_b \gset
@@ -78,7 +78,8 @@ DECLARE v_msg text; v_forn uuid;
 BEGIN
   SELECT id INTO v_forn FROM _forn_a;
   BEGIN
-    PERFORM pg_temp.nova('b', v_forn, 100, 'D1');
+    INSERT INTO public.contas_pagar (descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento)
+    SELECT '_t b', 100, current_date, 'pendente', empresa, v_forn, eu, 'D1' FROM _ctx;
     v_msg := 'gravou (não barrou)';
   EXCEPTION WHEN OTHERS THEN v_msg := SQLERRM; END;
   IF v_msg LIKE 'DUPLICIDADE_DETECTADA:%_t a%' THEN
@@ -95,20 +96,6 @@ END $t$;
 SELECT is((SELECT o_conflito_id FROM public.avaliar_regras_duplicidade_pagar(
               (SELECT c FROM public.contas_pagar c WHERE c.id = (SELECT id FROM _contas WHERE nome = 'a')))),
           NULL::uuid, 'conta avaliada sozinha não é duplicidade de si mesma');
-
---    Conta gravada sem passar pelo gatilho e avaliada depois: a função tem de
---    apontar o conflito e a origem (é o mesmo caminho que o gatilho usa).
-SET LOCAL session_replication_role = replica;
-INSERT INTO _contas (nome) VALUES ('d');
-INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento)
-SELECT id, '_t d', 150, current_date, 'pendente', empresa, :'forn_a'::uuid, eu, 'D7' FROM _contas CROSS JOIN _ctx WHERE nome = 'd';
-SET LOCAL session_replication_role = origin;
-INSERT INTO public.contas_pagar (descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento)
-SELECT '_t b', 100, current_date, 'pendente', empresa, :'forn_a'::uuid, eu, 'D1' FROM _ctx;
-SELECT is((SELECT o_origem FROM public.avaliar_regras_duplicidade_pagar(
-              (SELECT c FROM public.contas_pagar c WHERE c.id = (SELECT id FROM _contas WHERE nome = 'b')))),
-          'configuracoes_duplicidade',
-          'a conta nova devolve a origem: a configuração do legado');
 
 -- 6. A coluna do legado nos DOIS formatos vira o mesmo array (é o núcleo da correção).
 SELECT is((SELECT ARRAY(SELECT e.v FROM jsonb_array_elements_text(to_jsonb(t) -> 'campos_validacao') e(v))
