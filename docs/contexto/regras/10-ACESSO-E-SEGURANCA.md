@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ded2d8665b` · branch `main` · 2026-12-30 01:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9dba2f4455` · branch `main` · 2026-12-30 02:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -164,7 +164,7 @@
 | `evidencias_pacotes` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: (EXISTS ( SELECT 1 FROM verificacoes_conformidade vc WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELEC … | authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: (EXISTS ( SELECT 1 FROM verificacoes_conformidade vc WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELEC … | authenticated: (EXISTS ( SELECT 1 FROM verificacoes_conformidade vc WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELEC … | authenticated: (EXISTS ( SELECT 1 FROM verificacoes_conformidade vc WHERE ((vc.id = evidencias_pacotes.verificacao_id) AND (has_role(( SELEC … |
 | `execucoes_cobranca` | enabled | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) AND has_any_role((SELECT auth.uid()), ARRAY['admin','financei … | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) |
 | `execucoes_regua_cobranca` | enabled | public: true<br>authenticated: public.empresa_acessivel(empresa_id) | — | — | — |
-| `exigencia_fornecedor_registro` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND (categoria_id IS NULL OR EXISTS … | — | — | — |
+| `exigencia_fornecedor_registro` | não verificado | ? | ? | ? | ? |
 | `expert_conversations` | enabled | public: auth.uid() = user_id<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) | public: auth.uid() = user_id<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) | public: auth.uid() = user_id<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) | public: auth.uid() = user_id<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) |
 | `expert_messages` | enabled | public: EXISTS ( SELECT 1 FROM public.expert_conversations WHERE id = expert_messages.conversation_id AND user_id = auth.uid() )<br>authenticated: (EXISTS ( SELECT 1 FROM expert_conversations WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_c …<br>authenticated: (EXISTS ( SELECT 1 FROM expert_conversations WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_c … | public: EXISTS ( SELECT 1 FROM public.expert_conversations WHERE id = expert_messages.conversation_id AND user_id = auth.uid() )<br>authenticated: (EXISTS ( SELECT 1 FROM expert_conversations WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_c …<br>authenticated: (EXISTS ( SELECT 1 FROM expert_conversations WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_c … | public: EXISTS ( SELECT 1 FROM public.expert_conversations WHERE id = expert_messages.conversation_id AND user_id = auth.uid() )<br>authenticated: (EXISTS ( SELECT 1 FROM expert_conversations WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_c … | authenticated: (EXISTS ( SELECT 1 FROM expert_conversations WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_c … |
 | `extrato_bancario` | enabled | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro','operacional']::app_role[]) AND empresa_acessivel(empresa_id)<br>authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: public.has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: conta_bancaria_id IS NULL OR EXISTS (SELECT 1 FROM public.contas_bancarias x WHERE x.id = conta_bancaria_id) |
@@ -244,10 +244,10 @@
 | `overlay_rejeicoes_auditoria` | enabled | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) OR (has_role((SELECT auth.uid()), 'manager'::app_role) AND empresa_acessivel …<br>authenticated [RESTRICTIVE]: empresa_id IS NULL OR public.empresa_acessivel(empresa_id) |
 | `pagamento_nao_realizado_motivos` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) | — | — | — |
 | `pagamento_solicitado_parcelas` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres … | — | — | — |
-| `pagamentos_desfeitos` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres … | — | — | — |
+| `pagamentos_desfeitos` | não verificado | ? | ? | ? | ? |
 | `pagamentos_nao_realizados` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres … | — | — | — |
 | `pagamentos_recorrentes` | enabled | authenticated: has_any_role(auth.uid(), ARRAY['admin','financeiro','operacional']::app_role[]) AND empresa_acessivel(empresa_id) | authenticated: auth.uid() = created_by AND empresa_acessivel(empresa_id) | authenticated: has_any_role(auth.uid(), ARRAY['admin','financeiro']::app_role[]) AND empresa_acessivel(empresa_id) | authenticated: public.has_role(auth.uid(), 'admin') AND empresa_acessivel(empresa_id) |
-| `pagamentos_sem_cadastro` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empres … | — | — | — |
+| `pagamentos_sem_cadastro` | não verificado | ? | ? | ? | ? |
 | `papeis_alcada_pagamento` | enabled | authenticated: user_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::public.app_role) | authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) | authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) | authenticated: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) |
 | `parametros_pagamento` | enabled | authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) | — | — | — |
 | `parcelas_acordo` | enabled | authenticated: true<br>authenticated: (acordo_id IN ( SELECT a.id FROM acordos_parcelamento a WHERE public.empresa_acessivel(a.empresa_id)))<br>authenticated: ((has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'financ … | authenticated: true<br>authenticated: ((has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'financ … | authenticated: true<br>authenticated: ((has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'financ … | authenticated: true<br>authenticated: ((has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) OR has_role(( SELECT (SELECT auth.uid()) AS uid), 'financ … |
@@ -266,9 +266,7 @@
 | `portal_cliente_tokens` | enabled | authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND empresa_acessivel(empresa …<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: cliente_id IS NULL OR EXISTS (SELECT 1 FROM public.clientes x WHERE x.id = cliente_id) | authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND empresa_acessivel(empresa …<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: cliente_id IS NULL OR EXISTS (SELECT 1 FROM public.clientes x WHERE x.id = cliente_id) | authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND empresa_acessivel(empresa …<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: cliente_id IS NULL OR EXISTS (SELECT 1 FROM public.clientes x WHERE x.id = cliente_id) | authenticated: public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND empresa_acessivel(empresa …<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)<br>authenticated [RESTRICTIVE]: cliente_id IS NULL OR EXISTS (SELECT 1 FROM public.clientes x WHERE x.id = cliente_id) |
 | `prejuizos_fiscais` | enabled | authenticated: public.empresa_acessivel(empresa_id)<br>authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id)) | authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id)) | authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id)) | authenticated: (has_role(( SELECT (SELECT auth.uid()) AS uid), 'admin'::app_role) AND empresa_acessivel(empresa_id)) |
 | `private.contas_dispensadas_depois` | enabled | — | — | — | — |
-| `private.fornecedor_chaves` | enabled | — | — | — | — |
 | `private.saidas_registradas` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| `private.singu_chaves_pix` | enabled | — | — | — | — |
 | `produto_cclasstrib_padrao` | enabled | authenticated: public.has_any_role(auth.uid(), array['admin'::public.app_role, 'financeiro'::public.app_role]) | authenticated: public.has_any_role(auth.uid(), array['admin'::public.app_role, 'financeiro'::public.app_role]) | authenticated: public.has_any_role(auth.uid(), array['admin'::public.app_role, 'financeiro'::public.app_role]) | authenticated: public.has_any_role(auth.uid(), array['admin'::public.app_role, 'financeiro'::public.app_role]) |
 | `profiles` | enabled | authenticated: (has_role(auth.uid(), 'admin') AND empresa_acessivel(empresa_id))<br>authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id))<br>authenticated: (((SELECT auth.uid()) = id) OR ((SELECT auth.uid()) = user_id) OR (has_role((SELECT auth.uid()), 'admin'::app_role) AND empre … | authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)) | authenticated: (((SELECT auth.uid()) = id) OR ((SELECT auth.uid()) = user_id))<br>authenticated: (has_role(auth.uid(), 'admin') AND empresa_acessivel(empresa_id))<br>authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)) | authenticated: (has_role((SELECT auth.uid()), 'admin'::app_role) AND empresa_acessivel(empresa_id)) |
 | `projecoes_reforma` | enabled | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) |
@@ -316,7 +314,9 @@
 | `sessoes_conciliacao` | enabled | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) | authenticated: ((SELECT auth.uid()) = user_id)<br>authenticated: user_id = (SELECT auth.uid()) AND empresa_acessivel(empresa_id) |
 | `simulacao_tributos_detalhados` | enabled | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) |
 | `simulacoes` | enabled | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) |
-| … +64 linhas — lista completa em `context.json` | | | | | |
+| `slo_metrics_diarias` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) | service_role: true | service_role: true | service_role: true |
+| `slow_query_alerts` | enabled | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) | — | — | — |
+| … +62 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = tabela só conhecida pelo types.ts (sem migration no repo): RLS e políticas NÃO VERIFICADOS, confira no banco real.
 
@@ -535,13 +535,10 @@
 - `capture_index_usage_snapshot`
 - `capture_pg_stat_statements_baseline`
 - `capture_slow_queries`
-- `categoria_dispensada`
 - `categoria_dispensada_so_admin`
-- `categoria_sem_aprovacao`
 - `certificado_get_password`
 - `certificado_upsert`
 - `chave_anon_vault`
-- `chave_pix_do_singu`
 - `chaves_do_recebedor`
 - `check_asaas_queue_failures`
 - `check_catalogos_tributarios_invariants`
@@ -581,7 +578,6 @@
 - `contas_receber_transicao_status`
 - `criar_acordo_parcelamento`
 - `decidir_cancelar_transferencia`
-- `decidir_desfazer_pagamento`
 - `definir_empresa_padrao`
 - `definir_exigencia_fornecedor`
 - `delete_cron_job`
@@ -653,8 +649,6 @@
 - `fn_sync_valor_pago_movimentacao`
 - `fn_transferencia_movimentacao`
 - `fn_verificar_vencidos`
-- `fornecedor_guarda_chaves`
-- `fornecedor_recebe_chave_singu`
 - `frontend_error_logs_sanitize`
 - `gate_25_policies_sem_tenant`
 - `gate_27_secdef_sem_search_path`
@@ -706,7 +700,6 @@
 - `has_role`
 - `has_role_in_empresa`
 - `impedimento_cancelar_transferencia`
-- `impedimento_desfazer`
 - `increment_failed_attempts`
 - `internal_job_secret`
 - `invocar_digest_conformidade`
@@ -750,11 +743,9 @@
 - `pagamento_fornecedor_aprovado`
 - `pagamento_manual_exige_comprovante`
 - `pagamento_na_alcada`
-- `pagamentos_da_conta`
 - `papel_alcada_vincula_empresas`
 - `parametro_pagamento`
 - `pedir_cancelar_transferencia`
-- `pedir_desfazer_pagamento`
 - `pediu_a_conta`
 - `pediu_e_quer_pagar`
 - `pessoas_da_alcada`
@@ -908,7 +899,6 @@
 - `validar_chave_pix_fornecedor`
 - `validar_duplicidade_avancada`
 - `validar_duplicidade_financeira`
-- `valor_para_alcada`
 - `vincular_criador_empresa`
 - `watch_cron_failures`
 - `webhook_claim`
@@ -1252,7 +1242,7 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`empresa_id`** presente em 149 tabela(s): `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `saved_filters`, `profiles`, `contas_bancarias`, `centros_custo`, `notas_fiscais`, `alertas`, `configuracoes_aprovacao`, `relatorios_agendados`, `bitrix_sync_logs`, `bitrix_field_mappings`, `boletos`, `historico_cobranca`, `expert_conversations`, `metas_financeiras`, `historico_analises_preditivas`, `historico_score_saude`, `alertas_preditivos`, `recomendacoes_metas_ia`, `pagamentos_recorrentes`, `regua_cobranca`, `historico_cobranca_whatsapp`, `acordos_parcelamento`, `vendedores`, `security_alerts`, `apuracoes_tributarias`, `creditos_tributarios`, `operacoes_tributaveis`, `split_payment_transacoes`, `regimes_especiais_empresa`, `apuracoes_irpj_csll`, `prejuizos_fiscais`, `incentivos_fiscais`, `retencoes_fonte`, `darfs`, `alertas_tributarios`, `per_dcomp`, `regras_conciliacao`, `asaas_customers`, `asaas_payments`, `bling_tokens`, `bling_sync_logs`, `bling_webhook_events`, `plano_contas`, `formas_pagamento`, `movimentacoes`, `transferencias`, `conciliacoes`, `anexos_financeiros`, `auditoria_financeira`, `templates_cobranca`, `fila_cobrancas`, `execucoes_cobranca`, `negativacoes`, `protestos`, `pix_templates`, `query_telemetry`, `faturamento_mensal`, `folha_pagamento`, `regimes_simulados`, `convites_contador`, `regime_decision_cache`, `relatorios_tributarios_agendados`, `verificacoes_conformidade`, `auditoria_tributaria`, `fechamentos_tributarios`, `notas_fiscais_ocr`, `resumos_executivos_semanais`, `solicitacoes_lgpd`, `health_scores_operacionais`, `anomalias_detectadas`, `acoes_recomendadas`, `sso_providers`, `sso_login_attempts`, `sso_role_mappings`, `lancamentos_contabeis`, `partidas_contabeis`, `sped_contabil_arquivos`, `user_empresas`, `scim_tokens`, `scim_operations_log`, `execucoes_regua_cobranca`, `user_filter_presets`, `logs_conciliacao_retroativa`, `divergencias_conciliacao`, `regras_contabilizacao_automatica`, `eventos_contabilizacao_log`, `elisao_simulacoes_regime`, `elisao_creditos_auditoria`, `elisao_tarefas_acionaveis`, `elisao_alertas`, `regua_cobranca_status`, `asaas_config`, `asaas_transfers`, `asaas_reconciliation_suggestions`, `bloqueios_duplicidade`, `configuracoes_duplicidade`, `regras_roteamento_financeiro`, `api_keys`, `kpis_operacionais`, `pedidos_compra`, `whatsapp_conversas`, `fluxos_aprovacao_niveis`, `tax_audit_trail`, `sessoes_conciliacao`, `contratos`, `regimes_tributarios`, `custom_field_definitions`, `regras_duplicidade`, `alerts`, `alert_configurations`, `empresas_certificados`, `nfe_recebidas`, `entregas_obrigacoes`, `conformidade_snapshots`, `integration_secrets`, `overlay_rejeicoes_auditoria`, `simulacoes`, `simulacao_tributos_detalhados`, `operacoes_icms`, `projecoes_reforma`, `oportunidades_elisao`, `risk_rules`, `acessos_suspeitos`, `bitrix24_stage_mappings`, `asaas_payment_links`, `analises_credito`, `espelho_empresas`, `espelho_contatos`, `espelho_produtos`, `espelho_colaboradores`, `espelho_cargos`, `fornecedor_chaves_pix`, `pagamento_solicitado_parcelas`, `fornecedor_creditos`, `fornecedor_credito_usos`, `pagamentos_nao_realizados`, `competencias_arquivadas`, `devolucoes_sinal`, `pagamentos_sem_cadastro`, `compras_encerradas`, `pagamentos_desfeitos`, `transferencias_canceladas`, `compras_ajustes`, `registro_operacional`
+- Chave de tenant: **`empresa_id`** presente em 149 tabela(s): `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `saved_filters`, `profiles`, `contas_bancarias`, `centros_custo`, `notas_fiscais`, `alertas`, `configuracoes_aprovacao`, `relatorios_agendados`, `bitrix_sync_logs`, `bitrix_field_mappings`, `boletos`, `historico_cobranca`, `expert_conversations`, `metas_financeiras`, `historico_analises_preditivas`, `historico_score_saude`, `alertas_preditivos`, `recomendacoes_metas_ia`, `pagamentos_recorrentes`, `regua_cobranca`, `historico_cobranca_whatsapp`, `acordos_parcelamento`, `vendedores`, `security_alerts`, `apuracoes_tributarias`, `creditos_tributarios`, `operacoes_tributaveis`, `split_payment_transacoes`, `regimes_especiais_empresa`, `apuracoes_irpj_csll`, `prejuizos_fiscais`, `incentivos_fiscais`, `retencoes_fonte`, `darfs`, `alertas_tributarios`, `per_dcomp`, `regras_conciliacao`, `asaas_customers`, `asaas_payments`, `bling_tokens`, `bling_sync_logs`, `bling_webhook_events`, `plano_contas`, `formas_pagamento`, `movimentacoes`, `transferencias`, `conciliacoes`, `anexos_financeiros`, `auditoria_financeira`, `templates_cobranca`, `fila_cobrancas`, `execucoes_cobranca`, `negativacoes`, `protestos`, `pix_templates`, `query_telemetry`, `faturamento_mensal`, `folha_pagamento`, `regimes_simulados`, `convites_contador`, `regime_decision_cache`, `relatorios_tributarios_agendados`, `verificacoes_conformidade`, `auditoria_tributaria`, `fechamentos_tributarios`, `notas_fiscais_ocr`, `resumos_executivos_semanais`, `solicitacoes_lgpd`, `health_scores_operacionais`, `anomalias_detectadas`, `acoes_recomendadas`, `sso_providers`, `sso_login_attempts`, `sso_role_mappings`, `lancamentos_contabeis`, `partidas_contabeis`, `sped_contabil_arquivos`, `user_empresas`, `scim_tokens`, `scim_operations_log`, `execucoes_regua_cobranca`, `user_filter_presets`, `logs_conciliacao_retroativa`, `divergencias_conciliacao`, `regras_contabilizacao_automatica`, `eventos_contabilizacao_log`, `elisao_simulacoes_regime`, `elisao_creditos_auditoria`, `elisao_tarefas_acionaveis`, `elisao_alertas`, `regua_cobranca_status`, `asaas_config`, `asaas_transfers`, `asaas_reconciliation_suggestions`, `bloqueios_duplicidade`, `configuracoes_duplicidade`, `regras_roteamento_financeiro`, `api_keys`, `kpis_operacionais`, `pedidos_compra`, `whatsapp_conversas`, `fluxos_aprovacao_niveis`, `tax_audit_trail`, `sessoes_conciliacao`, `contratos`, `regimes_tributarios`, `custom_field_definitions`, `regras_duplicidade`, `alerts`, `alert_configurations`, `empresas_certificados`, `nfe_recebidas`, `entregas_obrigacoes`, `conformidade_snapshots`, `integration_secrets`, `overlay_rejeicoes_auditoria`, `simulacoes`, `simulacao_tributos_detalhados`, `operacoes_icms`, `projecoes_reforma`, `oportunidades_elisao`, `risk_rules`, `acessos_suspeitos`, `bitrix24_stage_mappings`, `asaas_payment_links`, `analises_credito`, `espelho_empresas`, `espelho_contatos`, `espelho_produtos`, `espelho_colaboradores`, `espelho_cargos`, `fornecedor_chaves_pix`, `pagamento_solicitado_parcelas`, `fornecedor_creditos`, `fornecedor_credito_usos`, `pagamentos_nao_realizados`, `competencias_arquivadas`, `devolucoes_sinal`, `compras_encerradas`, `transferencias_canceladas`, `compras_ajustes`, `pagamentos_desfeitos`, `pagamentos_sem_cadastro`, `registro_operacional`
 - Cobertura: 41% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
@@ -1635,9 +1625,9 @@ Middleware matcher (Next.js): nenhum
 | `devolucoes_sinal` | `criado_em`, `criado_por` |
 | `devolucoes_sinal_historico` | `criado_em` |
 | `tarefa_ferias` | `atualizado_em` |
-| `pagamentos_sem_cadastro` | `criado_em` |
 | `compras_ajustes` | `atualizado_em` |
 | `chave_mestra_registro` | `criado_em` |
+| `chave_mestra_alvo` | `criado_em` |
 | … +7 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
@@ -1880,12 +1870,10 @@ Middleware matcher (Next.js): nenhum
 | `tarefa_config` | `valor` | `jsonb` |
 | `devolucoes_sinal` | `valor` | `numeric(15,2)` |
 | `devolucoes_sinal_titulos` | `valor` | `numeric(15,2)` |
-| `pagamentos_sem_cadastro` | `valor_pago` | `numeric` |
 | `compras_encerradas` | `valor_faltante` | `numeric` |
 | `compras_encerradas` | `valor_total` | `numeric` |
 | `compras_encerradas` | `valor_a_pagar` | `numeric` |
 | `compras_encerradas` | `valor_a_recuperar` | `numeric` |
-| `pagamentos_desfeitos` | `valor` | `numeric` |
 | `parametros_pagamento` | `valor` | `numeric` |
 | `private.saidas_registradas` | `valor` | `numeric` |
 | `transferencias_canceladas` | `valor` | `numeric` |
@@ -1897,4 +1885,6 @@ Middleware matcher (Next.js): nenhum
 | `compras_ajustes` | `valor_a_completar` | `numeric` |
 | `_t` | `valores` | `text` |
 | `_contas` | `valor` | `numeric` |
+| `pagamentos_desfeitos` | `valor` | `number` |
+| `pagamentos_sem_cadastro` | `valor_pago` | `number` |
 | `registro_operacional` | `valor` | `number` |

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ded2d8665b` · branch `main` · 2026-12-30 01:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9dba2f4455` · branch `main` · 2026-12-30 02:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -155,7 +155,7 @@
 | `evidencias_pacotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `execucoes_cobranca` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `execucoes_regua_cobranca` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `exigencia_fornecedor_registro` | Categorias dispensadas de fornecedor cadastrado, a que paga sem aprovação e a chave do bloqueio, com quem mudou e quando. | 7 colunas | migration |
+| `exigencia_fornecedor_registro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `expert_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `expert_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `extrato_bancario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
@@ -235,10 +235,10 @@
 | `overlay_rejeicoes_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `pagamento_nao_realizado_motivos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `pagamento_solicitado_parcelas` | RB-009: cada parcela de um pagamento.solicitado do Supply e a conta a pagar criada para ela.  | 23 colunas | migration |
-| `pagamentos_desfeitos` | Pedido de desfazer um pagamento manual, com quem pediu e quem decidiu. Só as funções gravam. | 13 colunas | migration |
+| `pagamentos_desfeitos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `pagamentos_nao_realizados` | RB-011: pagamento que falhou ou foi barrado, com motivo padronizado. Uma ocorrência aberta (resolvido_em nulo) por conta. | 10 colunas | migration |
 | `pagamentos_recorrentes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
-| `pagamentos_sem_cadastro` | Pagamentos de conta sem fornecedor cadastrado: os avisados e os dispensados pela categoria. | 11 colunas | migration |
+| `pagamentos_sem_cadastro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `papeis_alcada_pagamento` | Quem aprova pagamento a fornecedor, por papel: analista_financeiro (até  | 7 colunas | migration |
 | `parametros_pagamento` | Limites e prazos das regras de pagamento. Só cresce: vale a linha mais nova de cada chave. | 6 colunas | migration |
 | `parcelas_acordo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -257,9 +257,7 @@
 | `portal_cliente_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `prejuizos_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `private.contas_dispensadas_depois` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `private.fornecedor_chaves` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `private.saidas_registradas` | Cada pagamento registrado, com a hora do servidor. Só cresce; a data informada pela pessoa é informação. | 6 colunas | migration |
-| `private.singu_chaves_pix` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `produto_cclasstrib_padrao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `projecoes_reforma` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
@@ -307,7 +305,9 @@
 | `sessoes_conciliacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `simulacao_tributos_detalhados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `simulacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
-| … +445 linhas — lista completa em `context.json` | | | |
+| `slo_metrics_diarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `slow_query_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| … +443 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -394,6 +394,7 @@
 | status | valor `verify` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/TwoFactorSetup.tsx` |
 | status | valor `result` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/contabilidade/ImportLancamentosCSVDialog.tsx` |
 | status | valor `excluir` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx`<br>`escreve:src/components/tributario/regime-tributario/RegimeTributarioSection.tsx` |
+| status | valor `avisado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useExigenciaFornecedor.ts` |
 | status | valor `abertas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useOverlayRejeicoesAuditoria.ts` |
 | status | valor `resolvidas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useOverlayRejeicoesAuditoria.ts` |
 | status | valor `ativa` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/credito/regras.ts` |
@@ -574,11 +575,9 @@
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `pagamentos_sem_cadastro.situacao` tem valores ['avisado', 'isento'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `pagamentos_desfeitos.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 332/364 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 333/362 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
