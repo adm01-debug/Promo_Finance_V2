@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db8f109010ac137effa60ab8de9462edd13d05f5",
+  "sha": "9553377447312e5219a382ca67c536cf3f6732d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 18:52 UTC",
-  "files_total": 5664,
-  "code_files": 5097,
-  "code_lines": 742726
+  "generated_at": "2026-12-30 19:26 UTC",
+  "files_total": 5679,
+  "code_files": 5112,
+  "code_lines": 744934
  },
  "version": "1.3.2",
- "facts_hash": "95493e871583e936",
+ "facts_hash": "2d76c022c45ae29c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1935,
    ".tsx": 1549,
-   ".sql": 1459,
+   ".sql": 1474,
    ".mjs": 91,
    ".py": 46,
    ".js": 16,
@@ -1857,10 +1857,10 @@
      },
      {
       "name": "updated_at",
-      "type": "timestamptz DEFAULT now()",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260711164723_create-security-tables-stub.sql"
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -4605,10 +4605,10 @@
      },
      {
       "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260519133426_10f6c8d3-39ba-4cb6-9f12-2eb69364c7e2.sql"
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -4861,10 +4861,10 @@
      },
      {
       "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260518165826_e969533a-d7d8-43b0-b080-14e45222dca9.sql"
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -10251,6 +10251,20 @@
       "fk": "movimentacoes.id ON DELETE RESTRICT",
       "generated": "",
       "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql"
+     },
+     {
+      "name": "conta_receber_desfeita_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "transacao_bancaria_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "contabilizar_movimentacao_registro",
@@ -16647,10 +16661,10 @@
      },
      {
       "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260518172859_d61ac530-adeb-4953-9d7d-cedc21e18483.sql"
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -18026,13 +18040,6 @@
       "src": "supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql"
      },
      {
-      "name": "metadata",
-      "type": "jsonb DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql"
-     },
-     {
       "name": "created_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
@@ -18122,6 +18129,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261215110000_pagamento_efetuado_evento.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -18188,13 +18202,6 @@
       "src": "supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql"
      },
      {
-      "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql"
-     },
-     {
       "name": "contas_receber_id",
       "type": "UUID REFERENCES public.contas_receber(id)",
       "fk": "contas_receber.id",
@@ -18228,6 +18235,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260518171613_cd715539-b99e-4b37-883d-315ae970ecc7.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -34970,6 +34984,28 @@
     "comment": "",
     "origin": "migration"
    },
+   "_l": {
+    "columns": [
+     {
+      "name": "nome",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql"
+     },
+     {
+      "name": "id",
+      "type": "uuid DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_envios": {
     "columns": [
      {
@@ -46318,15 +46354,6 @@
     "src": "supabase/migrations/20260509132829_55841dda-6108-4acd-88b5-07d9eced49ae.sql"
    },
    {
-    "name": "trigger_asaas_settlement",
-    "when": "AFTER UPDATE",
-    "table": "asaas_payments",
-    "function": "handle_asaas_payment_settlement",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260509132829_55841dda-6108-4acd-88b5-07d9eced49ae.sql"
-   },
-   {
     "name": "trigger_analisar_whatsapp",
     "when": "BEFORE INSERT",
     "table": "whatsapp_conversas",
@@ -48379,15 +48406,6 @@
     "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
    },
    {
-    "name": "trg_lancamento_de_pix_protegido",
-    "when": "BEFORE INSERT OR DELETE OR UPDATE OF EMPRESA_ID, CONTA_BANCARIA_ID, TIPO, VALOR, DATA_MOVIMENTACAO, DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, REF_ORIGEM, ORIGEM",
-    "table": "movimentacoes",
-    "function": "lancamento_de_pix_protegido",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql"
-   },
-   {
     "name": "trg_pix_entra_no_caixa",
     "when": "AFTER INSERT OR UPDATE OF STATUS",
     "table": "asaas_transfers",
@@ -48503,6 +48521,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "name": "trg_lancamento_de_pix_protegido",
+    "when": "BEFORE INSERT OR DELETE OR UPDATE OF EMPRESA_ID, CONTA_BANCARIA_ID, TIPO, VALOR, DATA_MOVIMENTACAO, DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, REF_ORIGEM, ORIGEM",
+    "table": "movimentacoes",
+    "function": "lancamento_de_pix_protegido",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
    }
   ],
   "functions": {
@@ -49526,10 +49553,10 @@
     ]
    },
    "confirmar_conciliacao_manual": {
-    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL, p_conta_receber_id uuid DEFAULT NULL, p_ajuste_centavos numeric DEFAULT 0",
+    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := coalesce(p_user_id, auth.uid()); v_empresa uuid; v_conta_bancaria uuid; v_data date; v_valor_transacao numeric; v_valor_titulo numeric; v_saldo_aberto numeric; v_ja_compensado numeric; v_diferenca numeric; v_tipo_mov text; c_tolerancia CONSTANT numeric := 0.01; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT cb.empresa_id, cb.id, tb.data, abs(coalesce(tb.valor, 0)) INTO v_empresa, v_conta_bancaria, v_data, v_valor_transacao FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.id = p_transacao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'transacao_not_found' …",
@@ -49557,7 +49584,7 @@
     "args": "p_transacao_id uuid, p_user_id uuid",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := coalesce(p_user_id, auth.uid()); v_empresa uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT cb.empresa_id INTO v_empresa FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.id = p_transacao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'transacao_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_empresa AND ue.ativo IS TRUE ) THEN RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501'; END IF; UPDATE public.movimentacoes SET deleted_at = now() WHERE …",
@@ -51748,7 +51775,7 @@
     "args": "p_conta_id uuid, p_evento text DEFAULT NULL::text, p_detalhes jsonb DEFAULT '{}'::jsonb, p_tipo text DEFAULT 'sistema'::text, p_mensagem text DEFAULT NULL::text, p_metadata jsonb DEFAULT '{}'::jsonb",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := (select auth.uid()); v_empresa uuid; v_found boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Acesso negado: autenticacao requerida'; END IF; IF p_conta_id IS NULL THEN RAISE EXCEPTION 'Conta nao informada'; END IF; SELECT true, cr.empresa_id INTO v_found, v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_id; IF NOT COALESCE(v_found, false) THEN RAISE EXCEPTION 'Conta a receber inexistente'; END IF; IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Acesso negado a empresa da conta informada'; END IF; INSERT INTO public.logs_baixa_automatica ( user_id, conta_receber_id, resultado, mensagem, detalhes, created_at ) …",
@@ -52148,7 +52175,7 @@
     "args": "m movimentacoes",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_categoria uuid; v_regra public.regras_contabilizacao_automatica%ROWTYPE; v_lanc uuid; v_hist text; v_conta_cat uuid; v_deb uuid; v_cred uuid; BEGIN IF m.deleted_at IS NOT NULL OR m.transferencia_id IS NOT NULL OR m.origem = 'transferencia' OR m.empresa_id IS NULL OR m.estorno_de IS NOT NULL OR m.conta_pagar_desfeita_id IS NOT NULL OR COALESCE(m.valor, 0) <= 0 THEN RETURN 'ignorada'; END IF; IF EXISTS (SELECT 1 FROM public.lancamentos_contabeis WHERE origem IN ('movimentacao', 'financeiro_movimentacao') AND origem_id = m.id AND status IS DISTINCT FROM 'cancelado') THEN RETURN 'duplicado'; END IF; BEGIN SELECT COALESCE( (SELECT categoria_id FROM public.contas_pagar WHERE id = m.conta …",
@@ -53139,7 +53166,7 @@
     "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array' THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao)) ELSE ARRAY[]::text[ …",
+    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos, c.tolerancia_dias * 1440 AS tempo, 'configuracoes_duplicidade'::text AS origem, …",
     "raises": [],
     "tables": [
      "ativas",
@@ -56018,7 +56045,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_antes numeric; v_depois numeric; BEGIN IF TG_TABLE_NAME = 'asaas_transfers' THEN IF NEW.conta_pagar_id IS NOT NULL AND COALESCE(NEW.status, '') NOT IN ('FAILED', 'CANCELLED') THEN SELECT private.ja_saiu(c.id, c.valor_pago, NEW.id) INTO v_antes FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id; PERFORM private.confere_devido_da_compra(NEW.conta_pagar_id, COALESCE(v_antes, 0) + NEW.valor); END IF; RETURN NEW; END IF; v_antes := GREATEST(COALESCE(OLD.valor_pago, 0), CASE WHEN OLD.status = 'pago' THEN OLD.valor ELSE 0 END); v_depois := GREATEST(COALESCE(NEW.valor_pago, 0), CASE WHEN NEW.status = 'pago' THEN NEW.valor ELSE 0 END); IF v_depois > v_antes AND COALESCE(current_sett …",
@@ -56632,7 +56659,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF current_user IN ('anon', 'authenticated', 'service_role') THEN IF TG_OP = 'UPDATE' AND OLD.ref_origem LIKE 'pix:%' AND OLD.conta_bancaria_id IS NULL AND NEW.conta_bancaria_id IS NOT NULL AND to_jsonb(NEW) - 'conta_bancaria_id' - 'observacoes' - 'updated_at' = to_jsonb(OLD) - 'conta_bancaria_id' - 'observacoes' - 'updated_at' THEN RETURN NEW; END IF; IF TG_OP <> 'INSERT' AND OLD.ref_origem LIKE 'pix:%' THEN RAISE EXCEPTION 'Lançamento confirmado pelo Asaas não muda nem se exclui' USING ERRCODE = '42501'; END IF; IF TG_OP <> 'DELETE' AND NEW.ref_origem LIKE 'pix:%' THEN RAISE EXCEPTION 'Este lançamento nasce com a confirmação do Asaas' USING ERRCODE = '42501'; END IF; END IF; RETURN C …",
@@ -56646,7 +56673,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_conta_bancaria uuid; v_descricao text; v_cancelada boolean; m public.movimentacoes%ROWTYPE; BEGIN IF NEW.empresa_id IS NULL OR NEW.valor IS NULL THEN RETURN NULL; END IF; SELECT * INTO m FROM public.movimentacoes x WHERE x.ref_origem = 'pix:' || NEW.id AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.estorno_de = x.id) FOR UPDATE; IF NEW.status <> 'DONE' THEN IF m.id IS NOT NULL THEN PERFORM set_config('app.desfazer_pagamento', COALESCE(m.conta_pagar_id::text, ''), true); UPDATE public.movimentacoes SET conta_pagar_desfeita_id = conta_pagar_id, conta_pagar_id = NULL, ref_origem = ref_origem || ':devolvido:' || id WHERE id = m.id; INSERT INTO public.movimentacoes (empres …",
@@ -57009,18 +57036,17 @@
     ]
    },
    "concilia": {
-    "args": "p_nome text, p_saiu numeric, p_ajuste numeric",
+    "args": "p_linha text, p text, p_receber boolean DEFAULT false",
     "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, saldo) SELECT v, banco, hoje, '_t', p_saiu, 'despesa', 0 FROM _b, _fx; RETURN pg_temp.api('servico', format('SELECT public.confirmar_conciliacao_manual(%L::uuid, %L::uuid, %L::uuid, NULL::uuid, %s::numeric)', v, (SELECT lanca FROM _fx), pg_temp.id(p_nome), p_ajuste)); END",
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api('servidor', format('SELECT public.confirmar_conciliacao_manual(%L, %L, %L::uuid, %L::uuid, 0::numeric)::text', (SELECT id FROM _l WHERE nome = p_linha), (SELECT otto FROM _fx), CASE WHEN NOT p_receber THEN pg_temp.id(p) END, CASE WHEN p_receber THEN pg_temp.id(p) END)), ''), 'ok')",
     "raises": [],
     "tables": [
-     "_b",
      "_fx",
-     "transacoes_bancarias"
+     "_l"
     ]
    },
    "oc": {
@@ -57131,6 +57157,229 @@
     "tables": [
      "_s",
      "quem_pediu_aprovacao"
+    ]
+   },
+   "cobra": {
+    "args": "p text, p_valor numeric, p_liquido numeric DEFAULT NULL, p_empresa uuid DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE c _c%ROWTYPE; BEGIN INSERT INTO _c (nome) VALUES (p) RETURNING * INTO c; PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', (SELECT otto FROM _fx), 'role', 'authenticated')::text, true); INSERT INTO public.contas_receber (id, descricao, valor, data_vencimento, status, empresa_id, cliente_nome, user_id) SELECT c.id, '_t ' || p, p_valor, hoje, 'pendente', COALESCE(p_empresa, empresa), '_t Cliente', otto FROM _fx; PERFORM set_config('request.jwt.claims', '', true); INSERT INTO public.asaas_payments (empresa_id, asaas_id, conta_receber_id, tipo, valor, valor_liquido, data_vencimento, status, descricao) SELECT COALESCE(p_empresa, empresa), 'pay_' || c.id, c.id, 'boleto', p …",
+    "raises": [],
+    "tables": [
+     "_c",
+     "_fx",
+     "asaas_payments",
+     "c",
+     "contas_receber"
+    ]
+   },
+   "aviso": {
+    "args": "p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at) VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas)); UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)), metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave; DELETE FROM _envios; END",
+    "raises": [],
+    "tables": [
+     "_envios",
+     "performance_alerts"
+    ]
+   },
+   "situacao": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pix_entra_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status || ' ' || COALESCE(valor_pago, 0)::numeric(12, 2) FROM public.contas_pagar WHERE id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
+   "no_caixa": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(m.tipo || ' ' || m.valor::numeric(12, 2), ', ' ORDER BY m.tipo DESC, m.valor), 'nada') FROM public.movimentacoes m WHERE m.conta_receber_id = (SELECT id FROM _c WHERE nome = p) AND m.deleted_at IS NULL",
+    "raises": [],
+    "tables": [
+     "_c",
+     "movimentacoes"
+    ]
+   },
+   "log": {
+    "args": "p text",
+    "returns": "int",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COUNT(*)::int FROM public.logs_baixa_automatica l WHERE l.conta_receber_id = (SELECT id FROM _c WHERE nome = p)",
+    "raises": [],
+    "tables": [
+     "_c",
+     "logs_baixa_automatica"
+    ]
+   },
+   "pix": {
+    "args": "p text, p_valor numeric",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.grava(format('INSERT INTO public.asaas_transfers (asaas_id, idempotency_key, conta_pagar_id, empresa_id, valor, status, user_id, chave_pix, tipo_chave) SELECT %1$L, %1$L, id, empresa_id, %2$s, ''PENDING'', %3$L, ''x'', ''EVP'' FROM public.contas_pagar WHERE id = %4$L', 'tr_' || gen_random_uuid(), p_valor, (SELECT dono FROM _fx), pg_temp.conta(p)))",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "asaas_transfers",
+     "contas_pagar"
+    ]
+   },
+   "banco": {
+    "args": "p text, p_status text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.grava(format('UPDATE public.asaas_transfers SET status = %L WHERE conta_pagar_id = %L', p_status, pg_temp.conta(p)))",
+    "raises": [],
+    "tables": [
+     "asaas_transfers"
+    ]
+   },
+   "apr": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('otto', format('INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, user_id, solicitado_por, status) SELECT %1$L, %2$L, %2$L, ''pendente'' RETURNING ''pediu''', pg_temp.id(p), (SELECT otto FROM _fx))) || ' ' || COALESCE(pg_temp.api('dora', format('SELECT public.aprovar_solicitacao_pagamento(id) ->> ''status'' FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = %L AND status = ''pendente''', pg_temp.id(p))), 'nulo')",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "linha": {
+    "args": "p text, p_valor numeric, p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid; BEGIN INSERT INTO _l (nome) VALUES (p) RETURNING id INTO v; INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, saldo, tipo, conciliada, status) SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, 0, CASE WHEN p_valor < 0 THEN 'despesa' ELSE 'receita' END::public.tipo_transacao, false, 'pendente' FROM _fx; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_l",
+     "transacoes_bancarias",
+     "v"
+    ]
+   },
+   "solta": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "solta_linha": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api('servidor', format('SELECT public.desfazer_conciliacao_manual(%L, %L)::text', (SELECT id FROM _l WHERE nome = p_linha), (SELECT otto FROM _fx))), ''), 'ok')",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_l"
+    ]
+   },
+   "avisos": {
+    "args": "",
+    "returns": "int",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'",
+    "raises": [],
+    "tables": [
+     "alertas"
+    ]
+   },
+   "cobranca": {
+    "args": "p text, p_status text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('servidor', format('UPDATE public.asaas_payments SET status = %L WHERE conta_receber_id = %L RETURNING status', p_status, pg_temp.id(p)))",
+    "raises": [],
+    "tables": [
+     "asaas_payments"
+    ]
+   },
+   "recebida": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status || ' ' || COALESCE(valor_recebido, 0)::numeric(12, 2) || ' ' || CASE WHEN data_recebimento IS NULL THEN 'sem data' ELSE 'com data' END FROM public.contas_receber WHERE id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "contas_receber"
+    ]
+   },
+   "entrou": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(m.tipo || ' ' || m.valor::numeric(12, 2) || ' ' || m.origem, ', ' ORDER BY m.tipo, m.valor DESC), 'nada') FROM public.movimentacoes m WHERE m.deleted_at IS NULL AND (m.descricao LIKE '%_t ' || $1 OR m.conta_receber_id = pg_temp.id($1))",
+    "raises": [],
+    "tables": [
+     "movimentacoes"
+    ]
+   },
+   "vivo": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT string_agg(m.valor::numeric(12, 2) || ' ' || m.origem, ', ') FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id($1) AND m.deleted_at IS NULL",
+    "raises": [],
+    "tables": [
+     "movimentacoes"
     ]
    },
    "assina": {
@@ -57293,20 +57542,6 @@
      "pg_temp"
     ]
    },
-   "aviso": {
-    "args": "p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at) VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas)); UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)), metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave; DELETE FROM _envios; END",
-    "raises": [],
-    "tables": [
-     "_envios",
-     "performance_alerts"
-    ]
-   },
    "repete": {
     "args": "p_chave text",
     "returns": "text",
@@ -57409,21 +57644,6 @@
      "espelho_empresas"
     ]
    },
-   "pix": {
-    "args": "p text, p_valor numeric",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.grava(format('INSERT INTO public.asaas_transfers (asaas_id, idempotency_key, conta_pagar_id, empresa_id, valor, status, user_id, chave_pix, tipo_chave) SELECT %1$L, %1$L, id, empresa_id, %2$s, ''PENDING'', %3$L, ''x'', ''EVP'' FROM public.contas_pagar WHERE id = %4$L', 'tr_' || gen_random_uuid(), p_valor, (SELECT dono FROM _fx), pg_temp.conta(p)))",
-    "raises": [],
-    "tables": [
-     "_fx",
-     "asaas_transfers",
-     "contas_pagar"
-    ]
-   },
    "transfere": {
     "args": "p text, p_valor numeric, p_destino boolean DEFAULT true, p_autor uuid DEFAULT NULL",
     "returns": "text",
@@ -57485,7 +57705,7 @@
     "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_path text := 'contas_pagar/' || p_conta || '/' || p_nome || '.pdf'; BEGIN IF p_arquivo_existe THEN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v_path); END IF; INSERT INTO public.anexos_financeiros (entidade_id, entidade_tipo, empresa_id, nome_arquivo, storage_path, finalidade, created_at) VALUES (p_conta, 'contas_pagar', (SELECT empresa FROM _fx), p_nome || '.pdf', v_path, 'comprovante_pagamento', p_quando); END",
+    "body": "DECLARE v_path text := 'contas_pagar/' || p_conta || '/' || p_nome || '.pdf'; BEGIN IF p_arquivo_existe THEN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v_path); END IF; INSERT INTO public.anexos_financeiros (entidade_id, entidade_tipo, empresa_id, nome_arquivo, url, storage_path, finalidade, created_at) VALUES (p_conta, 'contas_pagar', (SELECT empresa FROM _fx), p_nome || '.pdf', v_path, v_path, 'comprovante_pagamento', p_quando); END",
     "raises": [],
     "tables": [
      "_fx",
@@ -57530,24 +57750,6 @@
     "raises": [],
     "tables": []
    },
-   "linha": {
-    "args": "p_tabela text, p_emp text, p_quem text",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/escopo_do_administrador.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v text; m _m%ROWTYPE; BEGIN SELECT * INTO m FROM _m WHERE emp = p_emp; SELECT format('INSERT INTO public.%I (%s) SELECT %s', tabela, colunas, valores) INTO v FROM _t WHERE tabela = p_tabela; v := replace(replace(v, '{E}', quote_literal(m.empresa) || '::uuid'), '{U}', quote_literal((SELECT to_jsonb(f) ->> p_quem FROM _fx f)) || '::uuid'); RETURN replace(replace(replace(replace(replace(replace(v, '{def}', quote_literal(m.def) || '::uuid'), '{banco}', quote_literal(m.banco) || '::uuid'), '{cr}', quote_literal(m.cr) || '::uuid'), '{sol}', quote_literal(m.sol) || '::uuid'), '{filtro}', quote_literal(m.filtro) || '::uuid'), '{cli}', quote_literal(m.cli) || '::uuid') || '' ; END",
-    "raises": [],
-    "tables": [
-     "_fx",
-     "_m",
-     "_t",
-     "m",
-     "public",
-     "v"
-    ]
-   },
    "grava": {
     "args": "p_sql text, OUT r text",
     "returns": "?",
@@ -57570,6 +57772,87 @@
     "raises": [],
     "tables": [
      "_m"
+    ]
+   },
+   "lancamento": {
+    "args": "p_ref text, p_valor numeric, p_tipo text DEFAULT 'entrada', p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN INSERT INTO public.movimentacoes (id, empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, ref_origem, origem) SELECT v, CASE p_banco WHEN 'asaas' THEN empresa ELSE outra END, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, p_tipo, p_valor, hoje - p_dias, '_t ' || p_ref, p_ref, 'asaas' FROM _fx; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "movimentacoes"
+    ]
+   },
+   "par": {
+    "args": "p_linha text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE( (SELECT t.id FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p_linha AND t.conciliada), (SELECT t.id FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p_linha))",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "casar": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE( (SELECT CASE WHEN t.conciliada THEN 'ligado' ELSE 'solto' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p_linha), 'sem linha')",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "do_lancamento": {
+    "args": "p_mov uuid",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE( (SELECT m.transacao_bancaria_id::text FROM public.movimentacoes m WHERE m.id = p_mov), 'sem lancamento')",
+    "raises": [],
+    "tables": [
+     "movimentacoes"
+    ]
+   },
+   "desfaz": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN PERFORM public.desfazer_conciliacao_manual(pg_temp.par(p_linha), (SELECT otto FROM _fx)); RETURN 'desfez'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "concilia_sem_titulo": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN PERFORM public.confirmar_conciliacao_manual(pg_temp.par(p_linha), (SELECT dora FROM _fx), NULL, NULL, 0); RETURN 'conciliou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_fx"
     ]
    },
    "regra": {
@@ -57761,19 +58044,6 @@
      "a"
     ]
    },
-   "banco": {
-    "args": "p text, p_status text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.grava(format('UPDATE public.asaas_transfers SET status = %L WHERE conta_pagar_id = %L', p_status, pg_temp.conta(p)))",
-    "raises": [],
-    "tables": [
-     "asaas_transfers"
-    ]
-   },
    "erro": {
     "args": "p_evento uuid",
     "returns": "text",
@@ -57906,13 +58176,15 @@
    "registra": {
     "args": "p_t uuid, p_sha text DEFAULT repeat('a', 64",
     "returns": "jsonb",
-    "lang": "sql",
+    "lang": "plpgsql",
     "src": "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096, p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09');",
+    "body": "DECLARE v jsonb; BEGIN PERFORM set_config('request.jwt.claim.role', 'service_role', true); SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096, p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09') INTO v; PERFORM set_config('request.jwt.claim.role', '', true); RETURN v; END",
     "raises": [],
-    "tables": []
+    "tables": [
+     "v"
+    ]
    },
    "sem_usuario": {
     "args": "",
@@ -57924,6 +58196,20 @@
     "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '', true);",
     "raises": [],
     "tables": []
+   },
+   "assinada": {
+    "args": "p_sol uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_sol AND a.user_id = (SELECT aprovador FROM _fx)) AND NOT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_sol AND a.user_id <> (SELECT aprovador FROM _fx));",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "aprovacao_assinaturas"
+    ]
    },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_parcelas jsonb",
@@ -57974,19 +58260,6 @@
     "raises": [],
     "tables": [
      "_fx"
-    ]
-   },
-   "situacao": {
-    "args": "p text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/pix_entra_no_caixa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT status || ' ' || COALESCE(valor_pago, 0)::numeric(12, 2) FROM public.contas_pagar WHERE id = pg_temp.id(p)",
-    "raises": [],
-    "tables": [
-     "contas_pagar"
     ]
    },
    "como_usuario": {
@@ -58127,19 +58400,6 @@
      "compras_encerradas"
     ]
    },
-   "avisos": {
-    "args": "",
-    "returns": "int",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'",
-    "raises": [],
-    "tables": [
-     "alertas"
-    ]
-   },
    "contas": {
     "args": "p text",
     "returns": "text",
@@ -58238,6 +58498,23 @@
      "notas_fiscais",
      "v_nf",
      "v_vinculo"
+    ]
+   },
+   "impedimento_desfazer": {
+    "args": "p_movimentacao_id uuid",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object('codigo', x.codigo, 'motivo', x.motivo, 'rota', x.rota) FROM public.movimentacoes m LEFT JOIN public.contas_pagar c ON c.id = m.conta_pagar_id, LATERAL (VALUES (1, m.conta_pagar_desfeita_id IS NOT NULL, 'ja_desfeito', 'Este pagamento já foi desfeito.', NULL), (2, m.tipo <> 'saida' OR c.id IS NULL OR m.deleted_at IS NOT NULL, 'nao_e_pagamento', 'Este lançamento não paga uma conta.', NULL), (3, c.deleted_at IS NOT NULL OR c.status = 'cancelado', 'conta_fora_de_uso', 'A conta está cancelada ou na lixeira.', NULL), (4, m.origem = 'conciliacao' OR c.transacao_conciliada_id IS NOT NULL, 'conciliado', 'O pagamento está conciliado com o extrato. Desfaça primeiro na tela Con …",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "contas_pagar",
+     "fechamentos_tributarios",
+     "movimentacoes",
+     "private"
     ]
    },
    "decidir_desfazer_pagamento": {
@@ -60464,14 +60741,6 @@
     "unique": true,
     "where": "WHERE status = 'sucesso'",
     "src": "supabase/migrations/20260508131907_d09aae44-f71f-488e-ad66-55eff60866c0.sql"
-   },
-   {
-    "name": "idx_asaas_transfers_idempotency",
-    "table": "asaas_transfers",
-    "columns": "idempotency_key",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260508181512_4b79f7b1-c790-4c0e-b93a-106129f2702d.sql"
    },
    {
     "name": "idx_asaas_transfers_empresa_date",
@@ -64442,14 +64711,6 @@
     "src": "supabase/migrations/20261129040000_e168_webhook_nonce.sql"
    },
    {
-    "name": "idx_asaas_transfers_idempotency",
-    "table": "asaas_transfers",
-    "columns": "empresa_id, idempotency_key",
-    "unique": true,
-    "where": "",
-    "src": "supabase/migrations/20261201131000_unique_idempotency_asaas_transfers.sql"
-   },
-   {
     "name": "idx_contas_receber_bitrix_pendente_export",
     "table": "contas_receber",
     "columns": "empresa_id, bitrix_exportado_em",
@@ -67176,6 +67437,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "name": "idx_asaas_transfers_idempotency",
+    "table": "asaas_transfers",
+    "columns": "idempotency_key",
+    "unique": false,
+    "where": "",
+    "src": "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql"
    }
   ],
   "cron_jobs": [
@@ -68868,6 +69137,12 @@
    "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
    "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
+   "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+   "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql",
+   "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
+   "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
+   "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
+   "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -68879,6 +69154,8 @@
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
+   "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+   "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
    "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
    "supabase/tests/sql/avisos_que_chegam.test.sql",
@@ -68894,6 +69171,7 @@
    "supabase/tests/sql/escopo_do_administrador.test.sql",
    "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
    "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
+   "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
    "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
    "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
@@ -68935,6 +69213,12 @@
    "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
    "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+   "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+   "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
+   "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
+   "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
+   "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
+   "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -86679,41 +86963,6 @@
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    },
    {
-    "function": "registrar_evento_receber",
-    "msg": "Acesso negado: autenticacao requerida",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "registrar_evento_receber",
-    "msg": "Conta nao informada",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "registrar_evento_receber",
-    "msg": "Conta a receber inexistente",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "registrar_evento_receber",
-    "msg": "Acesso negado a empresa da conta informada",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "desfazer_conciliacao_manual",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
-   },
-   {
-    "function": "desfazer_conciliacao_manual",
-    "msg": "transacao_not_found",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
-   },
-   {
-    "function": "desfazer_conciliacao_manual",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
-   },
-   {
     "function": "registrar_bloqueio_duplicidade_pagar_remoto",
     "msg": "supabase.dblink_port não configurado; auditoria de duplicidade desligada",
     "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
@@ -86727,41 +86976,6 @@
     "function": "fn_sync_valor_pago_movimentacao",
     "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "transacao_not_found",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "forbidden_conta_pagar",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "forbidden_conta_receber",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "conciliacao_titulo_sem_saldo",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "conciliacao_valor_divergente: transacao=% saldo_aberto=% diferenca=%",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
    },
    {
     "function": "contas_receber_transicao_status",
@@ -87974,16 +88188,6 @@
     "src": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql"
    },
    {
-    "function": "lancamento_de_pix_protegido",
-    "msg": "Lançamento confirmado pelo Asaas não muda nem se exclui",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql"
-   },
-   {
-    "function": "lancamento_de_pix_protegido",
-    "msg": "Este lançamento nasce com a confirmação do Asaas",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql"
-   },
-   {
     "function": "processa_ocorrencia",
     "msg": "% sem a compra ou sem a ocorrência",
     "src": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql"
@@ -88422,6 +88626,86 @@
     "function": "log_sso_onboarding_event",
     "msg": "Acesso negado: so pode registrar evento do proprio e-mail",
     "src": "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "not_authenticated",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "transacao_not_found",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_pagar",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_receber",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "conciliacao_titulo_sem_saldo",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "conciliacao_valor_divergente: transacao=% saldo_aberto=% diferenca=%",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "desfazer_conciliacao_manual",
+    "msg": "not_authenticated",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "desfazer_conciliacao_manual",
+    "msg": "transacao_not_found",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "desfazer_conciliacao_manual",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "lancamento_de_pix_protegido",
+    "msg": "Lançamento confirmado pelo Asaas não muda nem se exclui",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "lancamento_de_pix_protegido",
+    "msg": "Este lançamento nasce com a confirmação do Asaas",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Acesso negado: autenticacao requerida",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Conta nao informada",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Conta a receber inexistente",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Acesso negado a empresa da conta informada",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
    }
   ],
   "seed": [
@@ -88580,6 +88864,9 @@
    "table:nota_fiscal_pedidos": "Amarra a NF ao pedido do Champions. O contrato nf.autorizada@1 leva champions_pedido_id e remessa_id daqui; sem o vinculo a tarefa de faturar daquela remessa nao fecha sozinha.",
    "column:nota_fiscal_pedidos.evento_id": "Evento nf.autorizada ja publicado para ESTE vinculo. A chave unica e o pedido: duas NFs (ou dois pedidos na mesma chave) nao se bloqueiam.",
    "column:notas_fiscais.nf_autorizada_evento_id": "Evento nf.autorizada ja publicado para esta NF. Preenchido uma vez pelo gatilho; e a marca de idempotencia.",
+   "column:movimentacoes.conta_receber_desfeita_id": "A conta que este recebimento quitava, antes de ser devolvido.",
+   "column:movimentacoes.transacao_bancaria_id": "A linha do extrato que mostra este lançamento automático do Asaas.",
+   "column:asaas_transfers.metadata": "Marcas da reserva do PIX a fornecedor. Hoje: {\"duplicidade_confirmada\": bool}.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -100047,7 +100334,7 @@
   {
    "module": "scripts",
    "files": 185,
-   "lines": 57270,
+   "lines": 57295,
    "tables": [
     "9comeca_com_digito",
     "a",
@@ -101655,7 +101942,7 @@
   {
    "module": "supabase/functions",
    "files": 538,
-   "lines": 88813,
+   "lines": 88837,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -101945,8 +102232,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1314,
-   "lines": 132089,
+   "files": 1320,
+   "lines": 133187,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102101,8 +102388,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 51,
-   "lines": 10266,
+   "files": 54,
+   "lines": 10675,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102121,6 +102408,8 @@
     "supabase/tests/sql/alcada_pela_api.test.sql",
     "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
     "supabase/tests/sql/arquivar_linha_removida.test.sql",
+    "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+    "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
     "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
     "supabase/tests/sql/avisos_que_chegam.test.sql",
@@ -102136,6 +102425,7 @@
     "supabase/tests/sql/escopo_do_administrador.test.sql",
     "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
     "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
+    "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
     "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
     "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
@@ -102169,8 +102459,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 12,
-   "lines": 743,
+   "files": 18,
+   "lines": 1395,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102188,7 +102478,13 @@
     "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
-    "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql"
+    "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+    "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+    "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
+    "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
+    "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
+    "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
+    "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql"
    ]
   }
  ],
@@ -102543,7 +102839,9 @@
      "supabase/functions/asaas-webhook/index.ts"
     ],
     "update": [
-     "supabase/functions/asaas-proxy/index.ts",
+     "supabase/functions/asaas-proxy/index.ts"
+    ],
+    "ref": [
      "supabase/functions/asaas-webhook/index.ts"
     ]
    },
@@ -108544,6 +108842,7 @@
    "_f",
    "_fx",
    "_k",
+   "_l",
    "_m",
    "_oc",
    "_pares",
@@ -124195,11 +124494,6 @@
    },
    {
     "table": "user_roles",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "user_roles",
     "column": "(tabela)",
     "rule": "CONSTRAINT user_roles_pkey PRIMARY KEY (id)"
    },
@@ -125299,11 +125593,6 @@
     "rule": "default now()"
    },
    {
-    "table": "alertas_preditivos",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
     "table": "recomendacoes_metas_ia",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -125411,7 +125700,7 @@
    {
     "table": "portal_cliente_tokens",
     "column": "updated_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "portal_cliente_acessos",
@@ -130801,7 +131090,7 @@
    {
     "table": "logs_conciliacao_retroativa",
     "column": "updated_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "divergencias_conciliacao",
@@ -131495,11 +131784,6 @@
    },
    {
     "table": "asaas_transfers",
-    "column": "metadata",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "asaas_transfers",
     "column": "created_at",
     "rule": "default now()"
    },
@@ -131555,11 +131839,6 @@
    },
    {
     "table": "asaas_reconciliation_suggestions",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "asaas_reconciliation_suggestions",
     "column": "contas_receber_id",
     "rule": "FK → contas_receber.id"
    },
@@ -131567,6 +131846,11 @@
     "table": "asaas_reconciliation_suggestions",
     "column": "contas_pagar_id",
     "rule": "FK → contas_pagar.id"
+   },
+   {
+    "table": "asaas_reconciliation_suggestions",
+    "column": "updated_at",
+    "rule": "obrigatório"
    },
    {
     "table": "asaas_reconciliation_suggestions",
@@ -139805,6 +140089,16 @@
    },
    {
     "table": "_oc",
+    "column": "id",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_l",
+    "column": "nome",
+    "rule": "PK"
+   },
+   {
+    "table": "_l",
     "column": "id",
     "rule": "default gen_random_uuid()"
    },
@@ -200904,6 +201198,38 @@
    {
     "file": "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
     "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
+    "call": "asaas"
    }
   ],
   "db_policies": [
@@ -211145,15 +211471,6 @@
     "src": "supabase/migrations/20260509132829_55841dda-6108-4acd-88b5-07d9eced49ae.sql"
    },
    {
-    "name": "trigger_asaas_settlement",
-    "when": "AFTER UPDATE",
-    "table": "asaas_payments",
-    "function": "handle_asaas_payment_settlement",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260509132829_55841dda-6108-4acd-88b5-07d9eced49ae.sql"
-   },
-   {
     "name": "trigger_analisar_whatsapp",
     "when": "BEFORE INSERT",
     "table": "whatsapp_conversas",
@@ -213206,15 +213523,6 @@
     "src": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql"
    },
    {
-    "name": "trg_lancamento_de_pix_protegido",
-    "when": "BEFORE INSERT OR DELETE OR UPDATE OF EMPRESA_ID, CONTA_BANCARIA_ID, TIPO, VALOR, DATA_MOVIMENTACAO, DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, REF_ORIGEM, ORIGEM",
-    "table": "movimentacoes",
-    "function": "lancamento_de_pix_protegido",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql"
-   },
-   {
     "name": "trg_pix_entra_no_caixa",
     "when": "AFTER INSERT OR UPDATE OF STATUS",
     "table": "asaas_transfers",
@@ -213330,6 +213638,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "name": "trg_lancamento_de_pix_protegido",
+    "when": "BEFORE INSERT OR DELETE OR UPDATE OF EMPRESA_ID, CONTA_BANCARIA_ID, TIPO, VALOR, DATA_MOVIMENTACAO, DELETED_AT, CONTA_PAGAR_ID, CONTA_RECEBER_ID, REF_ORIGEM, ORIGEM",
+    "table": "movimentacoes",
+    "function": "lancamento_de_pix_protegido",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
    }
   ],
   "db_functions": {
@@ -214353,10 +214670,10 @@
     ]
    },
    "confirmar_conciliacao_manual": {
-    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL, p_conta_receber_id uuid DEFAULT NULL, p_ajuste_centavos numeric DEFAULT 0",
+    "args": "p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid DEFAULT NULL::uuid, p_conta_receber_id uuid DEFAULT NULL::uuid, p_ajuste_centavos numeric DEFAULT 0",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := coalesce(p_user_id, auth.uid()); v_empresa uuid; v_conta_bancaria uuid; v_data date; v_valor_transacao numeric; v_valor_titulo numeric; v_saldo_aberto numeric; v_ja_compensado numeric; v_diferenca numeric; v_tipo_mov text; c_tolerancia CONSTANT numeric := 0.01; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT cb.empresa_id, cb.id, tb.data, abs(coalesce(tb.valor, 0)) INTO v_empresa, v_conta_bancaria, v_data, v_valor_transacao FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.id = p_transacao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'transacao_not_found' …",
@@ -214384,7 +214701,7 @@
     "args": "p_transacao_id uuid, p_user_id uuid",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := coalesce(p_user_id, auth.uid()); v_empresa uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT cb.empresa_id INTO v_empresa FROM public.transacoes_bancarias tb JOIN public.contas_bancarias cb ON cb.id = tb.conta_bancaria_id WHERE tb.id = p_transacao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'transacao_not_found' USING ERRCODE = 'P0002'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = v_uid AND ue.empresa_id = v_empresa AND ue.ativo IS TRUE ) THEN RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501'; END IF; UPDATE public.movimentacoes SET deleted_at = now() WHERE …",
@@ -216575,7 +216892,7 @@
     "args": "p_conta_id uuid, p_evento text DEFAULT NULL::text, p_detalhes jsonb DEFAULT '{}'::jsonb, p_tipo text DEFAULT 'sistema'::text, p_mensagem text DEFAULT NULL::text, p_metadata jsonb DEFAULT '{}'::jsonb",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := (select auth.uid()); v_empresa uuid; v_found boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Acesso negado: autenticacao requerida'; END IF; IF p_conta_id IS NULL THEN RAISE EXCEPTION 'Conta nao informada'; END IF; SELECT true, cr.empresa_id INTO v_found, v_empresa FROM public.contas_receber cr WHERE cr.id = p_conta_id; IF NOT COALESCE(v_found, false) THEN RAISE EXCEPTION 'Conta a receber inexistente'; END IF; IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN RAISE EXCEPTION 'Acesso negado a empresa da conta informada'; END IF; INSERT INTO public.logs_baixa_automatica ( user_id, conta_receber_id, resultado, mensagem, detalhes, created_at ) …",
@@ -216975,7 +217292,7 @@
     "args": "m movimentacoes",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_categoria uuid; v_regra public.regras_contabilizacao_automatica%ROWTYPE; v_lanc uuid; v_hist text; v_conta_cat uuid; v_deb uuid; v_cred uuid; BEGIN IF m.deleted_at IS NOT NULL OR m.transferencia_id IS NOT NULL OR m.origem = 'transferencia' OR m.empresa_id IS NULL OR m.estorno_de IS NOT NULL OR m.conta_pagar_desfeita_id IS NOT NULL OR COALESCE(m.valor, 0) <= 0 THEN RETURN 'ignorada'; END IF; IF EXISTS (SELECT 1 FROM public.lancamentos_contabeis WHERE origem IN ('movimentacao', 'financeiro_movimentacao') AND origem_id = m.id AND status IS DISTINCT FROM 'cancelado') THEN RETURN 'duplicado'; END IF; BEGIN SELECT COALESCE( (SELECT categoria_id FROM public.contas_pagar WHERE id = m.conta …",
@@ -217966,7 +218283,7 @@
     "src": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array' THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao)) ELSE ARRAY[]::text[ …",
+    "body": "DECLARE v_regra record; v_cnpj text; v_conflito uuid; BEGIN IF p_novo.empresa_id IS NULL THEN RETURN; END IF; FOR v_regra IN WITH ativas AS ( SELECT r.campos_validacao AS campos, r.tempo_bloqueio_minutos AS tempo, 'regras_duplicidade'::text AS origem, r.created_at, r.id FROM public.regras_duplicidade r WHERE r.empresa_id = p_novo.empresa_id AND COALESCE(r.ativa, true) AND cardinality(r.campos_validacao) > 0 AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[] ), legado AS ( SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos, c.tolerancia_dias * 1440 AS tempo, 'configuracoes_duplicidade'::text AS origem, …",
     "raises": [],
     "tables": [
      "ativas",
@@ -220845,7 +221162,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_antes numeric; v_depois numeric; BEGIN IF TG_TABLE_NAME = 'asaas_transfers' THEN IF NEW.conta_pagar_id IS NOT NULL AND COALESCE(NEW.status, '') NOT IN ('FAILED', 'CANCELLED') THEN SELECT private.ja_saiu(c.id, c.valor_pago, NEW.id) INTO v_antes FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id; PERFORM private.confere_devido_da_compra(NEW.conta_pagar_id, COALESCE(v_antes, 0) + NEW.valor); END IF; RETURN NEW; END IF; v_antes := GREATEST(COALESCE(OLD.valor_pago, 0), CASE WHEN OLD.status = 'pago' THEN OLD.valor ELSE 0 END); v_depois := GREATEST(COALESCE(NEW.valor_pago, 0), CASE WHEN NEW.status = 'pago' THEN NEW.valor ELSE 0 END); IF v_depois > v_antes AND COALESCE(current_sett …",
@@ -221459,7 +221776,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF current_user IN ('anon', 'authenticated', 'service_role') THEN IF TG_OP = 'UPDATE' AND OLD.ref_origem LIKE 'pix:%' AND OLD.conta_bancaria_id IS NULL AND NEW.conta_bancaria_id IS NOT NULL AND to_jsonb(NEW) - 'conta_bancaria_id' - 'observacoes' - 'updated_at' = to_jsonb(OLD) - 'conta_bancaria_id' - 'observacoes' - 'updated_at' THEN RETURN NEW; END IF; IF TG_OP <> 'INSERT' AND OLD.ref_origem LIKE 'pix:%' THEN RAISE EXCEPTION 'Lançamento confirmado pelo Asaas não muda nem se exclui' USING ERRCODE = '42501'; END IF; IF TG_OP <> 'DELETE' AND NEW.ref_origem LIKE 'pix:%' THEN RAISE EXCEPTION 'Este lançamento nasce com a confirmação do Asaas' USING ERRCODE = '42501'; END IF; END IF; RETURN C …",
@@ -221473,7 +221790,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_conta_bancaria uuid; v_descricao text; v_cancelada boolean; m public.movimentacoes%ROWTYPE; BEGIN IF NEW.empresa_id IS NULL OR NEW.valor IS NULL THEN RETURN NULL; END IF; SELECT * INTO m FROM public.movimentacoes x WHERE x.ref_origem = 'pix:' || NEW.id AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.estorno_de = x.id) FOR UPDATE; IF NEW.status <> 'DONE' THEN IF m.id IS NOT NULL THEN PERFORM set_config('app.desfazer_pagamento', COALESCE(m.conta_pagar_id::text, ''), true); UPDATE public.movimentacoes SET conta_pagar_desfeita_id = conta_pagar_id, conta_pagar_id = NULL, ref_origem = ref_origem || ':devolvido:' || id WHERE id = m.id; INSERT INTO public.movimentacoes (empres …",
@@ -221836,18 +222153,17 @@
     ]
    },
    "concilia": {
-    "args": "p_nome text, p_saiu numeric, p_ajuste numeric",
+    "args": "p_linha text, p text, p_receber boolean DEFAULT false",
     "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, tipo, saldo) SELECT v, banco, hoje, '_t', p_saiu, 'despesa', 0 FROM _b, _fx; RETURN pg_temp.api('servico', format('SELECT public.confirmar_conciliacao_manual(%L::uuid, %L::uuid, %L::uuid, NULL::uuid, %s::numeric)', v, (SELECT lanca FROM _fx), pg_temp.id(p_nome), p_ajuste)); END",
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api('servidor', format('SELECT public.confirmar_conciliacao_manual(%L, %L, %L::uuid, %L::uuid, 0::numeric)::text', (SELECT id FROM _l WHERE nome = p_linha), (SELECT otto FROM _fx), CASE WHEN NOT p_receber THEN pg_temp.id(p) END, CASE WHEN p_receber THEN pg_temp.id(p) END)), ''), 'ok')",
     "raises": [],
     "tables": [
-     "_b",
      "_fx",
-     "transacoes_bancarias"
+     "_l"
     ]
    },
    "oc": {
@@ -221958,6 +222274,229 @@
     "tables": [
      "_s",
      "quem_pediu_aprovacao"
+    ]
+   },
+   "cobra": {
+    "args": "p text, p_valor numeric, p_liquido numeric DEFAULT NULL, p_empresa uuid DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE c _c%ROWTYPE; BEGIN INSERT INTO _c (nome) VALUES (p) RETURNING * INTO c; PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', (SELECT otto FROM _fx), 'role', 'authenticated')::text, true); INSERT INTO public.contas_receber (id, descricao, valor, data_vencimento, status, empresa_id, cliente_nome, user_id) SELECT c.id, '_t ' || p, p_valor, hoje, 'pendente', COALESCE(p_empresa, empresa), '_t Cliente', otto FROM _fx; PERFORM set_config('request.jwt.claims', '', true); INSERT INTO public.asaas_payments (empresa_id, asaas_id, conta_receber_id, tipo, valor, valor_liquido, data_vencimento, status, descricao) SELECT COALESCE(p_empresa, empresa), 'pay_' || c.id, c.id, 'boleto', p …",
+    "raises": [],
+    "tables": [
+     "_c",
+     "_fx",
+     "asaas_payments",
+     "c",
+     "contas_receber"
+    ]
+   },
+   "aviso": {
+    "args": "p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at) VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas)); UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)), metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave; DELETE FROM _envios; END",
+    "raises": [],
+    "tables": [
+     "_envios",
+     "performance_alerts"
+    ]
+   },
+   "situacao": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pix_entra_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status || ' ' || COALESCE(valor_pago, 0)::numeric(12, 2) FROM public.contas_pagar WHERE id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
+   "no_caixa": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(m.tipo || ' ' || m.valor::numeric(12, 2), ', ' ORDER BY m.tipo DESC, m.valor), 'nada') FROM public.movimentacoes m WHERE m.conta_receber_id = (SELECT id FROM _c WHERE nome = p) AND m.deleted_at IS NULL",
+    "raises": [],
+    "tables": [
+     "_c",
+     "movimentacoes"
+    ]
+   },
+   "log": {
+    "args": "p text",
+    "returns": "int",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COUNT(*)::int FROM public.logs_baixa_automatica l WHERE l.conta_receber_id = (SELECT id FROM _c WHERE nome = p)",
+    "raises": [],
+    "tables": [
+     "_c",
+     "logs_baixa_automatica"
+    ]
+   },
+   "pix": {
+    "args": "p text, p_valor numeric",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.grava(format('INSERT INTO public.asaas_transfers (asaas_id, idempotency_key, conta_pagar_id, empresa_id, valor, status, user_id, chave_pix, tipo_chave) SELECT %1$L, %1$L, id, empresa_id, %2$s, ''PENDING'', %3$L, ''x'', ''EVP'' FROM public.contas_pagar WHERE id = %4$L', 'tr_' || gen_random_uuid(), p_valor, (SELECT dono FROM _fx), pg_temp.conta(p)))",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "asaas_transfers",
+     "contas_pagar"
+    ]
+   },
+   "banco": {
+    "args": "p text, p_status text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.grava(format('UPDATE public.asaas_transfers SET status = %L WHERE conta_pagar_id = %L', p_status, pg_temp.conta(p)))",
+    "raises": [],
+    "tables": [
+     "asaas_transfers"
+    ]
+   },
+   "apr": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('otto', format('INSERT INTO public.solicitacoes_aprovacao (conta_pagar_id, user_id, solicitado_por, status) SELECT %1$L, %2$L, %2$L, ''pendente'' RETURNING ''pediu''', pg_temp.id(p), (SELECT otto FROM _fx))) || ' ' || COALESCE(pg_temp.api('dora', format('SELECT public.aprovar_solicitacao_pagamento(id) ->> ''status'' FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = %L AND status = ''pendente''', pg_temp.id(p))), 'nulo')",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "solicitacoes_aprovacao"
+    ]
+   },
+   "linha": {
+    "args": "p text, p_valor numeric, p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid; BEGIN INSERT INTO _l (nome) VALUES (p) RETURNING id INTO v; INSERT INTO public.transacoes_bancarias (id, conta_bancaria_id, data, descricao, valor, saldo, tipo, conciliada, status) SELECT v, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, hoje - p_dias, '_t ' || p, p_valor, 0, CASE WHEN p_valor < 0 THEN 'despesa' ELSE 'receita' END::public.tipo_transacao, false, 'pendente' FROM _fx; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_l",
+     "transacoes_bancarias",
+     "v"
+    ]
+   },
+   "solta": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "solta_linha": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api('servidor', format('SELECT public.desfazer_conciliacao_manual(%L, %L)::text', (SELECT id FROM _l WHERE nome = p_linha), (SELECT otto FROM _fx))), ''), 'ok')",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "_l"
+    ]
+   },
+   "avisos": {
+    "args": "",
+    "returns": "int",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'",
+    "raises": [],
+    "tables": [
+     "alertas"
+    ]
+   },
+   "cobranca": {
+    "args": "p text, p_status text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api('servidor', format('UPDATE public.asaas_payments SET status = %L WHERE conta_receber_id = %L RETURNING status', p_status, pg_temp.id(p)))",
+    "raises": [],
+    "tables": [
+     "asaas_payments"
+    ]
+   },
+   "recebida": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status || ' ' || COALESCE(valor_recebido, 0)::numeric(12, 2) || ' ' || CASE WHEN data_recebimento IS NULL THEN 'sem data' ELSE 'com data' END FROM public.contas_receber WHERE id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "contas_receber"
+    ]
+   },
+   "entrou": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(m.tipo || ' ' || m.valor::numeric(12, 2) || ' ' || m.origem, ', ' ORDER BY m.tipo, m.valor DESC), 'nada') FROM public.movimentacoes m WHERE m.deleted_at IS NULL AND (m.descricao LIKE '%_t ' || $1 OR m.conta_receber_id = pg_temp.id($1))",
+    "raises": [],
+    "tables": [
+     "movimentacoes"
+    ]
+   },
+   "vivo": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT string_agg(m.valor::numeric(12, 2) || ' ' || m.origem, ', ') FROM public.movimentacoes m WHERE m.conta_pagar_id = pg_temp.id($1) AND m.deleted_at IS NULL",
+    "raises": [],
+    "tables": [
+     "movimentacoes"
     ]
    },
    "assina": {
@@ -222120,20 +222659,6 @@
      "pg_temp"
     ]
    },
-   "aviso": {
-    "args": "p_chave text, p_horas int, p_saiu boolean, p_visto int DEFAULT NULL",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/avisos_que_chegam.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN INSERT INTO public.performance_alerts (source, alert_key, alert_hour, severity, reason, current_value, created_at) VALUES ('cron', p_chave, date_trunc('hour', now()) - make_interval(hours => p_horas), 'critical', 'antigo', 1, now() - make_interval(hours => p_horas)); UPDATE public.performance_alerts SET notified_at = CASE WHEN p_saiu THEN created_at END, notified_channels = jsonb_build_object('email', jsonb_build_object('ok', p_saiu)), metadata = jsonb_build_object('visto_em', now() - make_interval(hours => COALESCE(p_visto, 1))) WHERE alert_key = p_chave; DELETE FROM _envios; END",
-    "raises": [],
-    "tables": [
-     "_envios",
-     "performance_alerts"
-    ]
-   },
    "repete": {
     "args": "p_chave text",
     "returns": "text",
@@ -222236,21 +222761,6 @@
      "espelho_empresas"
     ]
    },
-   "pix": {
-    "args": "p text, p_valor numeric",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.grava(format('INSERT INTO public.asaas_transfers (asaas_id, idempotency_key, conta_pagar_id, empresa_id, valor, status, user_id, chave_pix, tipo_chave) SELECT %1$L, %1$L, id, empresa_id, %2$s, ''PENDING'', %3$L, ''x'', ''EVP'' FROM public.contas_pagar WHERE id = %4$L', 'tr_' || gen_random_uuid(), p_valor, (SELECT dono FROM _fx), pg_temp.conta(p)))",
-    "raises": [],
-    "tables": [
-     "_fx",
-     "asaas_transfers",
-     "contas_pagar"
-    ]
-   },
    "transfere": {
     "args": "p text, p_valor numeric, p_destino boolean DEFAULT true, p_autor uuid DEFAULT NULL",
     "returns": "text",
@@ -222312,7 +222822,7 @@
     "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_path text := 'contas_pagar/' || p_conta || '/' || p_nome || '.pdf'; BEGIN IF p_arquivo_existe THEN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v_path); END IF; INSERT INTO public.anexos_financeiros (entidade_id, entidade_tipo, empresa_id, nome_arquivo, storage_path, finalidade, created_at) VALUES (p_conta, 'contas_pagar', (SELECT empresa FROM _fx), p_nome || '.pdf', v_path, 'comprovante_pagamento', p_quando); END",
+    "body": "DECLARE v_path text := 'contas_pagar/' || p_conta || '/' || p_nome || '.pdf'; BEGIN IF p_arquivo_existe THEN INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v_path); END IF; INSERT INTO public.anexos_financeiros (entidade_id, entidade_tipo, empresa_id, nome_arquivo, url, storage_path, finalidade, created_at) VALUES (p_conta, 'contas_pagar', (SELECT empresa FROM _fx), p_nome || '.pdf', v_path, v_path, 'comprovante_pagamento', p_quando); END",
     "raises": [],
     "tables": [
      "_fx",
@@ -222357,24 +222867,6 @@
     "raises": [],
     "tables": []
    },
-   "linha": {
-    "args": "p_tabela text, p_emp text, p_quem text",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/escopo_do_administrador.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v text; m _m%ROWTYPE; BEGIN SELECT * INTO m FROM _m WHERE emp = p_emp; SELECT format('INSERT INTO public.%I (%s) SELECT %s', tabela, colunas, valores) INTO v FROM _t WHERE tabela = p_tabela; v := replace(replace(v, '{E}', quote_literal(m.empresa) || '::uuid'), '{U}', quote_literal((SELECT to_jsonb(f) ->> p_quem FROM _fx f)) || '::uuid'); RETURN replace(replace(replace(replace(replace(replace(v, '{def}', quote_literal(m.def) || '::uuid'), '{banco}', quote_literal(m.banco) || '::uuid'), '{cr}', quote_literal(m.cr) || '::uuid'), '{sol}', quote_literal(m.sol) || '::uuid'), '{filtro}', quote_literal(m.filtro) || '::uuid'), '{cli}', quote_literal(m.cli) || '::uuid') || '' ; END",
-    "raises": [],
-    "tables": [
-     "_fx",
-     "_m",
-     "_t",
-     "m",
-     "public",
-     "v"
-    ]
-   },
    "grava": {
     "args": "p_sql text, OUT r text",
     "returns": "?",
@@ -222397,6 +222889,87 @@
     "raises": [],
     "tables": [
      "_m"
+    ]
+   },
+   "lancamento": {
+    "args": "p_ref text, p_valor numeric, p_tipo text DEFAULT 'entrada', p_banco text DEFAULT 'asaas', p_dias int DEFAULT 0",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); BEGIN INSERT INTO public.movimentacoes (id, empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, ref_origem, origem) SELECT v, CASE p_banco WHEN 'asaas' THEN empresa ELSE outra END, CASE p_banco WHEN 'asaas' THEN asaas ELSE itau END, p_tipo, p_valor, hoje - p_dias, '_t ' || p_ref, p_ref, 'asaas' FROM _fx; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "movimentacoes"
+    ]
+   },
+   "par": {
+    "args": "p_linha text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE( (SELECT t.id FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p_linha AND t.conciliada), (SELECT t.id FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p_linha))",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "casar": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE( (SELECT CASE WHEN t.conciliada THEN 'ligado' ELSE 'solto' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p_linha), 'sem linha')",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "do_lancamento": {
+    "args": "p_mov uuid",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE( (SELECT m.transacao_bancaria_id::text FROM public.movimentacoes m WHERE m.id = p_mov), 'sem lancamento')",
+    "raises": [],
+    "tables": [
+     "movimentacoes"
+    ]
+   },
+   "desfaz": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN PERFORM public.desfazer_conciliacao_manual(pg_temp.par(p_linha), (SELECT otto FROM _fx)); RETURN 'desfez'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "concilia_sem_titulo": {
+    "args": "p_linha text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN PERFORM public.confirmar_conciliacao_manual(pg_temp.par(p_linha), (SELECT dora FROM _fx), NULL, NULL, 0); RETURN 'conciliou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_fx"
     ]
    },
    "regra": {
@@ -222588,19 +223161,6 @@
      "a"
     ]
    },
-   "banco": {
-    "args": "p text, p_status text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.grava(format('UPDATE public.asaas_transfers SET status = %L WHERE conta_pagar_id = %L', p_status, pg_temp.conta(p)))",
-    "raises": [],
-    "tables": [
-     "asaas_transfers"
-    ]
-   },
    "erro": {
     "args": "p_evento uuid",
     "returns": "text",
@@ -222733,13 +223293,15 @@
    "registra": {
     "args": "p_t uuid, p_sha text DEFAULT repeat('a', 64",
     "returns": "jsonb",
-    "lang": "sql",
+    "lang": "plpgsql",
     "src": "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096, p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09');",
+    "body": "DECLARE v jsonb; BEGIN PERFORM set_config('request.jwt.claim.role', 'service_role', true); SELECT public.registrar_comprovante_pagamento_pix(p_t, 'emp/pagamentos/x/' || p_t || '.pdf', p_mime, 4096, p_sha, 'https://exemplo.invalido/assinado?token=abc', now() + p_expira, DATE '2031-01-09') INTO v; PERFORM set_config('request.jwt.claim.role', '', true); RETURN v; END",
     "raises": [],
-    "tables": []
+    "tables": [
+     "v"
+    ]
    },
    "sem_usuario": {
     "args": "",
@@ -222751,6 +223313,20 @@
     "body": "SELECT set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '', true);",
     "raises": [],
     "tables": []
+   },
+   "assinada": {
+    "args": "p_sol uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_sol AND a.user_id = (SELECT aprovador FROM _fx)) AND NOT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_sol AND a.user_id <> (SELECT aprovador FROM _fx));",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "aprovacao_assinaturas"
+    ]
    },
    "evento_supply": {
     "args": "p_oc uuid, p_numero text, p_total numeric, p_cnpj_forn text, p_razao text, p_parcelas jsonb",
@@ -222801,19 +223377,6 @@
     "raises": [],
     "tables": [
      "_fx"
-    ]
-   },
-   "situacao": {
-    "args": "p text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/pix_entra_no_caixa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT status || ' ' || COALESCE(valor_pago, 0)::numeric(12, 2) FROM public.contas_pagar WHERE id = pg_temp.id(p)",
-    "raises": [],
-    "tables": [
-     "contas_pagar"
     ]
    },
    "como_usuario": {
@@ -222954,19 +223517,6 @@
      "compras_encerradas"
     ]
    },
-   "avisos": {
-    "args": "",
-    "returns": "int",
-    "lang": "sql",
-    "src": "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'",
-    "raises": [],
-    "tables": [
-     "alertas"
-    ]
-   },
    "contas": {
     "args": "p text",
     "returns": "text",
@@ -223065,6 +223615,23 @@
      "notas_fiscais",
      "v_nf",
      "v_vinculo"
+    ]
+   },
+   "impedimento_desfazer": {
+    "args": "p_movimentacao_id uuid",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT jsonb_build_object('codigo', x.codigo, 'motivo', x.motivo, 'rota', x.rota) FROM public.movimentacoes m LEFT JOIN public.contas_pagar c ON c.id = m.conta_pagar_id, LATERAL (VALUES (1, m.conta_pagar_desfeita_id IS NOT NULL, 'ja_desfeito', 'Este pagamento já foi desfeito.', NULL), (2, m.tipo <> 'saida' OR c.id IS NULL OR m.deleted_at IS NOT NULL, 'nao_e_pagamento', 'Este lançamento não paga uma conta.', NULL), (3, c.deleted_at IS NOT NULL OR c.status = 'cancelado', 'conta_fora_de_uso', 'A conta está cancelada ou na lixeira.', NULL), (4, m.origem = 'conciliacao' OR c.transacao_conciliada_id IS NOT NULL, 'conciliado', 'O pagamento está conciliado com o extrato. Desfaça primeiro na tela Con …",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "contas_pagar",
+     "fechamentos_tributarios",
+     "movimentacoes",
+     "private"
     ]
    },
    "decidir_desfazer_pagamento": {
@@ -224160,41 +224727,6 @@
     "src": "supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql"
    },
    {
-    "function": "registrar_evento_receber",
-    "msg": "Acesso negado: autenticacao requerida",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "registrar_evento_receber",
-    "msg": "Conta nao informada",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "registrar_evento_receber",
-    "msg": "Conta a receber inexistente",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "registrar_evento_receber",
-    "msg": "Acesso negado a empresa da conta informada",
-    "src": "supabase/migrations/20261209160000_a7_colunas_inexistentes.sql"
-   },
-   {
-    "function": "desfazer_conciliacao_manual",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
-   },
-   {
-    "function": "desfazer_conciliacao_manual",
-    "msg": "transacao_not_found",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
-   },
-   {
-    "function": "desfazer_conciliacao_manual",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql"
-   },
-   {
     "function": "registrar_bloqueio_duplicidade_pagar_remoto",
     "msg": "supabase.dblink_port não configurado; auditoria de duplicidade desligada",
     "src": "supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql"
@@ -224208,41 +224740,6 @@
     "function": "fn_sync_valor_pago_movimentacao",
     "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "transacao_not_found",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "forbidden_empresa_access",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "forbidden_conta_pagar",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "forbidden_conta_receber",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "conciliacao_titulo_sem_saldo",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
-   },
-   {
-    "function": "confirmar_conciliacao_manual",
-    "msg": "conciliacao_valor_divergente: transacao=% saldo_aberto=% diferenca=%",
-    "src": "supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql"
    },
    {
     "function": "contas_receber_transicao_status",
@@ -225455,16 +225952,6 @@
     "src": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql"
    },
    {
-    "function": "lancamento_de_pix_protegido",
-    "msg": "Lançamento confirmado pelo Asaas não muda nem se exclui",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql"
-   },
-   {
-    "function": "lancamento_de_pix_protegido",
-    "msg": "Este lançamento nasce com a confirmação do Asaas",
-    "src": "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql"
-   },
-   {
     "function": "processa_ocorrencia",
     "msg": "% sem a compra ou sem a ocorrência",
     "src": "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql"
@@ -225903,6 +226390,86 @@
     "function": "log_sso_onboarding_event",
     "msg": "Acesso negado: so pode registrar evento do proprio e-mail",
     "src": "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "not_authenticated",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "transacao_not_found",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_pagar",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "forbidden_conta_receber",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "conciliacao_titulo_sem_saldo",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "confirmar_conciliacao_manual",
+    "msg": "conciliacao_valor_divergente: transacao=% saldo_aberto=% diferenca=%",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "desfazer_conciliacao_manual",
+    "msg": "not_authenticated",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "desfazer_conciliacao_manual",
+    "msg": "transacao_not_found",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "desfazer_conciliacao_manual",
+    "msg": "forbidden_empresa_access",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "lancamento_de_pix_protegido",
+    "msg": "Lançamento confirmado pelo Asaas não muda nem se exclui",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "lancamento_de_pix_protegido",
+    "msg": "Este lançamento nasce com a confirmação do Asaas",
+    "src": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Acesso negado: autenticacao requerida",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Conta nao informada",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Conta a receber inexistente",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_evento_receber",
+    "msg": "Acesso negado a empresa da conta informada",
+    "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
    }
   ],
   "db_generated": [
@@ -231307,6 +231874,13 @@
     "DELETE": []
    },
    "_k": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_l": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -237039,6 +237613,7 @@
    "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
    "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
+   "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -237049,6 +237624,7 @@
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
+   "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
    "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
    "supabase/tests/sql/avisos_que_chegam.test.sql",
    "supabase/tests/sql/cadastro_do_singu.test.sql",
@@ -237064,6 +237640,7 @@
    "supabase/tests/sql/lint_function_repairs.test.sql",
    "supabase/tests/sql/ocorrencia_em_qualquer_ordem.test.sql",
    "supabase/tests/sql/ocorrencia_segura_saldo.test.sql",
+   "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/papeis_so_de_leitura.test.sql",
    "supabase/tests/sql/pix_entra_no_caixa.test.sql",
@@ -237075,7 +237652,8 @@
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/tests/test_harness.js",
    "supabase/tests/test_harness_v2.js",
-   "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql"
+   "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
+   "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -237291,6 +237869,7 @@
    "has_role",
    "has_role_in_empresa",
    "impedimento_cancelar_transferencia",
+   "impedimento_desfazer",
    "increment_failed_attempts",
    "internal_job_secret",
    "invocar_digest_conformidade",
@@ -257447,6 +258026,7 @@
    "_f": [],
    "_fx": [],
    "_oc": [],
+   "_l": [],
    "_envios": [],
    "_v": [],
    "_t": [],
@@ -259783,7 +260363,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "333/362 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "334/363 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -263675,7 +264255,7 @@
   },
   "scripts/db/replay-bootstrap.sql": {
    "path": "scripts/db/replay-bootstrap.sql",
-   "lines": 117,
+   "lines": 142,
    "uses_service_role": true
   },
   "scripts/db/test-vw-fluxo-caixa.sql": {
@@ -341067,7 +341647,7 @@
   },
   "supabase/functions/asaas-webhook/index.test.ts": {
    "path": "supabase/functions/asaas-webhook/index.test.ts",
-   "lines": 368,
+   "lines": 376,
    "is_test": true,
    "rule_comments": [
     "E-171: rate limit roda antes do parse; nada além dele toca o banco."
@@ -341093,7 +341673,7 @@
   },
   "supabase/functions/asaas-webhook/index.ts": {
    "path": "supabase/functions/asaas-webhook/index.ts",
-   "lines": 425,
+   "lines": 441,
    "exports": [
     "function createHandler",
     "const handler"
@@ -341113,7 +341693,7 @@
     },
     {
      "table": "asaas_payments",
-     "op": "update"
+     "op": "ref"
     },
     {
      "table": "asaas_audit_trail",
@@ -360104,7 +360684,7 @@
   },
   "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql": {
    "path": "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
-   "lines": 142
+   "lines": 141
   },
   "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql": {
    "path": "supabase/migrations/20261224000100_fin12_soft_delete_tabelas_de_negocio.sql",
@@ -360535,6 +361115,43 @@
    "path": "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
    "lines": 101
   },
+  "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql": {
+   "path": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+   "lines": 874,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql": {
+   "path": "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql",
+   "lines": 78
+  },
+  "supabase/migrations/20261231200200_asaas_transfers_metadata.sql": {
+   "path": "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
+   "lines": 24,
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql": {
+   "path": "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
+   "lines": 54,
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql": {
+   "path": "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
+   "lines": 38
+  },
+  "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql": {
+   "path": "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
+   "lines": 31,
+   "side_effects": [
+    "asaas"
+   ]
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -360707,9 +361324,26 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql": {
+   "path": "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+   "lines": 63,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql": {
+   "path": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+   "lines": 171,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql": {
    "path": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
-   "lines": 249,
+   "lines": 251,
    "is_test": true,
    "temporal": [
     "SELECT c.forn, empresa, 'CNPJ', f.cnpj, f.cnpj, 'validada', now() - interval '3 days', compras, '_t', dora, now() - interval '2 days' FROM _c c JOIN public.forn …",
@@ -360746,7 +361380,7 @@
   },
   "supabase/tests/sql/baixa_confere_papel.test.sql": {
    "path": "supabase/tests/sql/baixa_confere_papel.test.sql",
-   "lines": 105,
+   "lines": 108,
    "is_test": true
   },
   "supabase/tests/sql/cadastro_do_singu.test.sql": {
@@ -360830,6 +361464,14 @@
    "lines": 156,
    "is_test": true,
    "uses_service_role": true
+  },
+  "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql": {
+   "path": "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+   "lines": 100,
+   "is_test": true,
+   "side_effects": [
+    "asaas"
+   ]
   },
   "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql": {
    "path": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
@@ -360947,7 +361589,7 @@
   },
   "supabase/tests/sql/pagamento_efetuado_evento.test.sql": {
    "path": "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
-   "lines": 159,
+   "lines": 176,
    "is_test": true,
    "temporal": [
     "CREATE FUNCTION pg_temp.registra(p_t uuid, p_sha text DEFAULT repeat('a', 64), p_expira interval DEFAULT interval '7 days',",
@@ -360955,11 +361597,12 @@
    ],
    "side_effects": [
     "asaas"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/tests/sql/pagamento_manual_comprovante.test.sql": {
    "path": "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
-   "lines": 238,
+   "lines": 291,
    "is_test": true,
    "temporal": [
     "SELECT pg_temp.comprovante((SELECT c_parcial FROM _fx), 'p1', now() - interval '3 hour');",
@@ -361150,13 +361793,83 @@
   "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql": {
    "path": "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
    "lines": 87
+  },
+  "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql": {
+   "path": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+   "lines": 550,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql": {
+   "path": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
+   "lines": 53
+  },
+  "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql": {
+   "path": "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
+   "lines": 15,
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql": {
+   "path": "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
+   "lines": 8,
+   "side_effects": [
+    "asaas"
+   ]
+  },
+  "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql": {
+   "path": "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
+   "lines": 10
+  },
+  "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql": {
+   "path": "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
+   "lines": 16,
+   "side_effects": [
+    "asaas"
+   ]
   }
  },
  "git": {
-  "sha": "db8f109010ac137effa60ab8de9462edd13d05f5",
+  "sha": "9553377447312e5219a382ca67c536cf3f6732d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "9553377",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)",
+    "files": [
+     "scripts/db/replay-bootstrap.sql",
+     "scripts/db/replay-migrations.sh",
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/asaas-webhook/index.test.ts",
+     "supabase/functions/asaas-webhook/index.ts",
+     "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
+     "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+     "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql",
+     "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
+     "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
+     "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
+     "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
+     "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+     "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+     "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+     "supabase/tests/sql/baixa_confere_papel.test.sql",
+     "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
+     "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
+     "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
+     "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+     "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
+     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
+     "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
+     "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
+     "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql"
+    ]
+   },
    {
     "sha": "db8f109",
     "date": "2026-12-30",
@@ -361630,30 +362343,32 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "4c27867",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump lucide-react from 1.88.0 to 1.96.0 (#1470)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "bun.lock",
+    "src/integrations/supabase/types.ts",
     5
+   ],
+   [
+    "bun.lock",
+    4
    ],
    [
     "package.json",
-    5
+    4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
+    "supabase/functions/asaas-webhook/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/asaas-webhook/index.ts",
+    2
+   ],
+   [
+    "supabase/tests/sql/baixa_confere_papel.test.sql",
+    2
    ],
    [
     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
@@ -361676,51 +362391,39 @@
     2
    ],
    [
-    "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
+    "scripts/db/replay-bootstrap.sql",
     1
    ],
    [
-    "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
+    "scripts/db/replay-migrations.sh",
     1
    ],
    [
-    ".github/workflows/ci.yml",
+    "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
     1
    ],
    [
-    "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
+    "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
     1
    ],
    [
-    "supabase/provas/e270-2/prova_r13_rota.ts",
+    "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql",
     1
    ],
    [
-    "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql",
+    "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
     1
    ],
    [
-    "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
+    "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
     1
    ],
    [
-    "supabase/volta/20261229193200_gate35_isencao_audit_logs_arquivo.volta.sql",
+    "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
     1
    ],
    [
-    "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql",
-    1
-   ],
-   [
-    "ENSAIO-1494.md",
+    "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
     1
    ]
   ]

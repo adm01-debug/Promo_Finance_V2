@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1314,
+ "migrations": 1320,
  "seeds": [],
  "avisos": [
-  "247 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "248 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -1034,11 +1034,11 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "trigger_asaas_settlement",
+   "nome": "trg_cobranca_entra_no_caixa",
    "quando": "after",
-   "evento": "update",
+   "evento": "insert or update of status",
    "tabela": "asaas_payments",
-   "funcao": "handle_asaas_payment_settlement"
+   "funcao": "private"
   },
   {
    "nome": "update_asaas_payments_updated_at",
@@ -1482,6 +1482,13 @@
    "funcao": "private"
   },
   {
+   "nome": "trg_pix_tenta_de_novo_no_caixa",
+   "quando": "after",
+   "evento": "update of valor_pago",
+   "tabela": "contas_pagar",
+   "funcao": "private"
+  },
+  {
    "nome": "trg_registrar_bloqueio_duplicidade_pagar",
    "quando": "before",
    "evento": "insert",
@@ -1557,6 +1564,13 @@
    "evento": "insert or update or delete",
    "tabela": "contas_receber",
    "funcao": "fn_auditoria_financeira"
+  },
+  {
+   "nome": "trg_cobranca_tenta_de_novo_no_caixa",
+   "quando": "after",
+   "evento": "update of valor_recebido",
+   "tabela": "contas_receber",
+   "funcao": "private"
   },
   {
    "nome": "trg_contas_receber_transicao_status",
@@ -2145,6 +2159,13 @@
    "evento": "insert",
    "tabela": "movimentacoes",
    "funcao": "contabilizar_movimentacao"
+  },
+  {
+   "nome": "trg_lancamento_encontra_extrato",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "movimentacoes",
+   "funcao": "private"
   },
   {
    "nome": "trg_movimentacao_de_pagamento",
@@ -3055,6 +3076,13 @@
    "evento": "insert or update or delete",
    "tabela": "transacoes_bancarias",
    "funcao": "audit_trigger_generic"
+  },
+  {
+   "nome": "trg_extrato_encontra_lancamento",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "transacoes_bancarias",
+   "funcao": "private"
   },
   {
    "nome": "trg_auditoria_transferencias",
@@ -5810,10 +5838,10 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": "now()",
+     "default": null,
      "ref": null
     },
     "user_id": {
@@ -10813,7 +10841,7 @@
    "triggers": [
     "audit_asaas_payments",
     "set_updated_at_60e90ad3dec9516f2ca9",
-    "trigger_asaas_settlement",
+    "trg_cobranca_entra_no_caixa",
     "update_asaas_payments_updated_at"
    ],
    "sem_rls": false,
@@ -10914,9 +10942,9 @@
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": true,
+     "nn": false,
      "pk": false,
-     "default": "now()",
+     "default": null,
      "ref": null
     },
     "valor": {
@@ -11267,7 +11295,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'{}'::jsonb",
+     "default": null,
      "ref": null
     },
     "pagamento_efetuado_evento_id": {
@@ -19018,6 +19046,7 @@
     "trg_contas_pagar_transicao_status",
     "trg_devolucao_acompanha_pagamento",
     "trg_pagamento_desfeito_refaz_encerramento",
+    "trg_pix_tenta_de_novo_no_caixa",
     "trg_registrar_bloqueio_duplicidade_pagar",
     "trg_sync_valor_cp",
     "trg_validar_duplicidade_pagar",
@@ -19836,6 +19865,7 @@
     "trg_anexos_sync_empresa",
     "trg_audit_contas_receber",
     "trg_auditoria_contas_receber",
+    "trg_cobranca_tenta_de_novo_no_caixa",
     "trg_contas_receber_transicao_status",
     "trg_log_receber_status",
     "trg_sync_valor_cr",
@@ -33755,9 +33785,9 @@
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": true,
+     "nn": false,
      "pk": false,
-     "default": "now()",
+     "default": null,
      "ref": null
     },
     "user_id": {
@@ -34197,6 +34227,13 @@
      "default": null,
      "ref": null
     },
+    "conta_receber_desfeita_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contas_receber"
+    },
     "conta_receber_id": {
      "tipo": "uuid",
      "nn": false,
@@ -34358,6 +34395,13 @@
      "default": null,
      "ref": null
     },
+    "transacao_bancaria_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "transacoes_bancarias"
+    },
     "transferencia_id": {
      "tipo": "uuid",
      "nn": false,
@@ -34496,9 +34540,19 @@
      "unico": false
     },
     {
+     "nome": "movimentacoes_cobranca_unica",
+     "colunas": "ref_origem",
+     "unico": true
+    },
+    {
      "nome": "movimentacoes_conta_desfeita",
      "colunas": "conta_pagar_desfeita_id",
      "unico": false
+    },
+    {
+     "nome": "movimentacoes_do_extrato",
+     "colunas": "transacao_bancaria_id",
+     "unico": true
     },
     {
      "nome": "movimentacoes_estorno_unico",
@@ -34509,6 +34563,11 @@
      "nome": "movimentacoes_pix_unico",
      "colunas": "ref_origem",
      "unico": true
+    },
+    {
+     "nome": "movimentacoes_receber_desfeita",
+     "colunas": "conta_receber_desfeita_id",
+     "unico": false
     }
    ],
    "fks": [
@@ -34517,9 +34576,11 @@
     "conta_bancaria_id->contas_bancarias",
     "conta_pagar_desfeita_id->contas_pagar",
     "conta_pagar_id->contas_pagar",
+    "conta_receber_desfeita_id->contas_receber",
     "conta_receber_id->contas_receber",
     "empresa_id->empresas",
     "estorno_de->movimentacoes",
+    "transacao_bancaria_id->transacoes_bancarias",
     "transferencia_id->transferencias"
    ],
    "criada_em": "20260317000749_a5a47522-0909-46d5-bc2e-1ee69a61a744.sql",
@@ -34529,6 +34590,7 @@
     "conta_bancaria_id": "string | null",
     "conta_pagar_desfeita_id": "string | null",
     "conta_pagar_id": "string | null",
+    "conta_receber_desfeita_id": "string | null",
     "conta_receber_id": "string | null",
     "contabilizar_movimentacao_registro": "string | null",
     "created_at": "string | null",
@@ -34543,6 +34605,7 @@
     "origem": "string | null",
     "ref_origem": "string | null",
     "tipo": "string",
+    "transacao_bancaria_id": "string | null",
     "transferencia_id": "string | null",
     "valor": "number"
    },
@@ -34583,6 +34646,7 @@
     "trg_anexos_sync_empresa",
     "trg_auditoria_movimentacoes",
     "trg_contabilizar_movimentacao",
+    "trg_lancamento_encontra_extrato",
     "trg_movimentacao_de_pagamento",
     "trg_movimentacao_desfeita_protegida",
     "trg_saldo_movimentacao",
@@ -42410,9 +42474,9 @@
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": true,
+     "nn": false,
      "pk": false,
-     "default": "now()",
+     "default": null,
      "ref": null
     },
     "usado": {
@@ -55992,7 +56056,8 @@
     "open-finance"
    ],
    "triggers": [
-    "trg_audit_transacoes_bancarias"
+    "trg_audit_transacoes_bancarias",
+    "trg_extrato_encontra_lancamento"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -58507,7 +58572,7 @@
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
-     "default": "now()",
+     "default": null,
      "ref": null
     },
     "user_id": {

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)",
    "fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)",
    "fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)",
    "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)",
-   "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)",
-   "fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)"
+   "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

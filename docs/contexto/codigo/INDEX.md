@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db8f109010ac137effa60ab8de9462edd13d05f5` (2026-12-30T15:44:22-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9553377447312e5219a382ca67c536cf3f6732d4` (2026-12-30T16:23:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3485), SQL (1459), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3485), SQL (1474), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5631 |
+| arquivos_total | 5646 |
 | arquivos_codigo | 3637 |
-| linhas_codigo | 609860 |
+| linhas_codigo | 609890 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 366 |
 | edge_functions | 126 |
 | tabelas | 393 |
-| migrations | 1314 |
+| migrations | 1320 |
 | cron_jobs | 42 |
-| testes | 1134 |
+| testes | 1137 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 282 |
@@ -507,7 +507,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (22)
+- src/integrations/supabase/types.ts (23)
 - env.manifest.json (21)
 - package.json (18)
 - scripts/integrity/baseline/schema-counts.json (17)
@@ -520,8 +520,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/create-handler-gate_test.ts (12)
 - supabase/functions/_shared/testing/contracts.registry.ts (12)
 - src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
-- docs/FUNCIONALIDADES_SEM_UI.md (10)
-- docs/RUNBOOK.md (10)
+- supabase/functions/asaas-webhook/index.test.ts (11)
+- supabase/functions/asaas-webhook/index.ts (11)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `9553377` fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)
 - 2026-12-30 `db8f109` fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)
 - 2026-12-30 `84dd9a5` fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)
 - 2026-12-29 `b587d5e` fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `05e136f` fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)
 - 2026-12-29 `3095102` fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)
 - 2026-12-29 `1861ff9` fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)
-- 2026-12-29 `2e046a2` feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

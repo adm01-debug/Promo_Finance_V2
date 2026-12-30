@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db8f109010` · branch `main` · 2026-12-30 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9553377447` · branch `main` · 2026-12-30 19:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -426,7 +426,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_roles` | `assigned_at` | default now() |
 | `user_roles` | `is_active` | default true |
 | `user_roles` | `created_at` | default now() |
-| `user_roles` | `updated_at` | default now() |
 | `user_roles` | `(tabela)` | CONSTRAINT user_roles_pkey PRIMARY KEY (id) |
 | `user_roles` | `(tabela)` | constraint user_roles_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE |
 | `user_roles` | `(tabela)` | constraint chk_user_roles_papel_canonico CHECK (role IN ('admin','financeiro','operacional','visualizador','contador')) NOT VALID |
@@ -617,7 +616,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_conciliacao_ia` | `motivos` | default '[]' |
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
-| … +2989 linhas — lista completa em `context.json` | | |
+| `feedback_conciliacao_ia` | `user_id` | FK → users.id |
+| … +2988 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -738,7 +738,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | audit_empresas | AFTER INSERT OR UPDATE OR DELETE | `empresas` | `audit_trigger_function` |  |
 | audit_asaas_payments | AFTER INSERT OR UPDATE OR DELETE | `asaas_payments` | `audit_trigger_function` |  |
 | audit_asaas_transfers | AFTER INSERT OR UPDATE OR DELETE | `asaas_transfers` | `audit_trigger_function` |  |
-| trigger_asaas_settlement | AFTER UPDATE | `asaas_payments` | `handle_asaas_payment_settlement` |  |
 | trigger_analisar_whatsapp | BEFORE INSERT | `whatsapp_conversas` | `analisar_sentimento_whatsapp` |  |
 | tr_alerta_webhook_falha | AFTER INSERT OR UPDATE | `webhooks_log` | `gerar_alerta_falha_processamento` | `NEW.erro_mensagem IS NOT NULL` |
 | tr_alerta_regua_falha | AFTER INSERT | `execucoes_regua_cobranca` | `gerar_alerta_falha_regua` | `NEW.status = 'falha'` |
@@ -923,7 +922,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_apuracoes_tributarias | AFTER INSERT OR UPDATE OR DELETE | `apuracoes_tributarias` | `fn_audit_tributario` |  |
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
-| … +58 linhas — lista completa em `context.json` | | | | |
+| trg_audit_relatorios_tributarios_agendados | AFTER INSERT OR UPDATE OR DELETE | `relatorios_tributarios_agendados` | `fn_audit_tributario` |  |
+| … +57 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1072,23 +1072,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `processar_regua_cobranca` | Sem permissão para esta empresa | `supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql` |
 | `processar_regua_cobranca` | Execução manual da régua não disponível: a régua roda pelo agendamento diário (cron executar-regua-cobranca-diaria). | `supabase/migrations/20261204310000_regua_producao_sem_sucesso_falso.sql` |
 | `get_isolamento_tenant_findings` | Acesso restrito a administradores | `supabase/migrations/20261208120000_rpc_admin_isolamento_tenant.sql` |
-| `registrar_evento_receber` | Acesso negado: autenticacao requerida | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
-| `registrar_evento_receber` | Conta nao informada | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
-| `registrar_evento_receber` | Conta a receber inexistente | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
-| `registrar_evento_receber` | Acesso negado a empresa da conta informada | `supabase/migrations/20261209160000_a7_colunas_inexistentes.sql` |
-| `desfazer_conciliacao_manual` | not_authenticated | `supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql` |
-| `desfazer_conciliacao_manual` | transacao_not_found | `supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql` |
-| `desfazer_conciliacao_manual` | forbidden_empresa_access | `supabase/migrations/20261209190000_co02_desfazer_conta_pagar.sql` |
 | `registrar_bloqueio_duplicidade_pagar_remoto` | supabase.dblink_port não configurado; auditoria de duplicidade desligada | `supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql` |
 | `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_pagar de outra empresa (%) | `supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql` |
 | `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_receber de outra empresa (%) | `supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql` |
-| `confirmar_conciliacao_manual` | not_authenticated | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `confirmar_conciliacao_manual` | transacao_not_found | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `confirmar_conciliacao_manual` | forbidden_empresa_access | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `confirmar_conciliacao_manual` | forbidden_conta_pagar | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `confirmar_conciliacao_manual` | forbidden_conta_receber | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `confirmar_conciliacao_manual` | conciliacao_titulo_sem_saldo | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
-| `confirmar_conciliacao_manual` | conciliacao_valor_divergente: transacao=% saldo_aberto=% diferenca=% | `supabase/migrations/20261210110000_conciliacao_manual_valida_valor.sql` |
 | `contas_receber_transicao_status` | Transicao de status invalida em contas_receber: % -> % | `supabase/migrations/20261211091000_maquinas_estado_titulos.sql` |
 | `invocar_sincronizar_espelho` | Secret sincronizar_espelho ausente ou inválido em integration_secrets | `supabase/migrations/20261211170000_agendar_sincronizar_espelho.sql` |
 | `cadastrar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
@@ -1229,6 +1215,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `usar_fornecedor_do_singu` | Fornecedor não encontrado na lista do Singu | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 | `movimentacao_desfeita_protegida` | Pagamento desfeito não se altera | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `movimentacao_desfeita_protegida` | Pagamento só se desfaz com pedido e confirmação | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `movimentacao_desfeita_protegida` | Quem registrou o lançamento não muda | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `pedir_desfazer_pagamento` | Pagamento não encontrado | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `pedir_desfazer_pagamento` | % | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `pedir_desfazer_pagamento` | Escreva o motivo | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `pedir_desfazer_pagamento` | Já existe um pedido para desfazer este pagamento | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | Pedido não encontrado | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | Este pedido já foi decidido | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | Quem pediu não confirma | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | Quem registrou o pagamento não confirma | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | alcada_insuficiente | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | Escreva o motivo da recusa | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `decidir_desfazer_pagamento` | % | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `pagamentos_da_conta` | Conta não encontrada | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `singu_empresa` | % sem singu_empresa_id ou versao_registro | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | … +192 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -6999,7 +6999,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +83 linhas — lista completa em `context.json` | |
+| … +91 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

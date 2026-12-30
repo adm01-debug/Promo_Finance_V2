@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db8f109010` · branch `main` · 2026-12-30 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9553377447` · branch `main` · 2026-12-30 19:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -23,6 +23,7 @@
 | `_f` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `_fx` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `_k` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `_l` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `_m` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `_oc` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `_pares` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
@@ -315,8 +316,7 @@
 | `simulacao_tributos_detalhados` | enabled | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) | authenticated: (EXISTS ( SELECT 1 FROM simulacoes s WHERE ((s.id = simulacao_tributos_detalhados.simulacao_id) AND empresa_acessivel(s.empre …<br>authenticated: empresa_acessivel(empresa_id) |
 | `simulacoes` | enabled | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) | authenticated: public.empresa_acessivel(empresa_id) |
 | `slo_metrics_diarias` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true<br>authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) | service_role: true | service_role: true | service_role: true |
-| `slow_query_alerts` | enabled | authenticated: has_role((SELECT auth.uid()), 'admin'::app_role) | — | — | — |
-| … +62 linhas — lista completa em `context.json` | | | | | |
+| … +63 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = tabela só conhecida pelo types.ts (sem migration no repo): RLS e políticas NÃO VERIFICADOS, confira no banco real.
 
@@ -331,7 +331,7 @@
 >
 > Origem: `supabase/migrations/20260314212617_0a1622f1-b87c-45b4-96af-b589c5f843e0.sql`, `supabase/migrations/20260314213748_9f7b6de3-00ed-4be1-a331-21da0a4ce4d2.sql`, `supabase/migrations/20260518165422_5d19ef90-1069-47a2-9850-897c841223f5.sql`, `supabase/migrations/20260531123734_e923a347-4d43-4af5-b68f-db154ca7f62b.sql`, `supabase/migrations/20260531123935_090ff7cb-3843-4573-a977-3eae18581dd7.sql`, `supabase/migrations/20260711183150_5cd96ae1-0804-4d73-b367-904722df8877.sql`, `supabase/migrations/20260728104255_519fc6e0-ce25-48fc-870f-064bbcff22cb.sql`, `supabase/migrations/20260728173440_c9548968-94e3-4c53-939e-2d7cf890be29.sql`, `supabase/migrations/20260728213519_18e89190-27ac-4f1a-9ec9-0fa78dd00208.sql`, `supabase/migrations/20260728215040_cc625266-ea37-4fa7-9fc3-02b304292281.sql`, `supabase/migrations/20260728215129_68943d1e-0b53-4955-980b-d5c220bdfc46.sql`, `supabase/migrations/20260825230000_initplan_rls_e67.sql`, `supabase/migrations/20260902240000_fix_rls_gaps_pos_pr54.sql`, `supabase/migrations/20261203190000_rls_ocr_e_fechamentos_exige_papel.sql`, `supabase/migrations/20261209110000_100_67_policies_to_public_e_tmp_probe.sql`, `supabase/migrations/20261209120000_rls_owner_policies_com_empresa.sql`, `supabase/migrations/20261210130000_policies_vocabulario_unico.sql`, `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql`, `supabase/migrations/20261221115000_promo_tarefas_modelo.sql`, `supabase/migrations/20261224000500_fin14_folha_faturamento_restrito_a_financeiro.sql`, `supabase/migrations/20261224000600_fin14_sem_delete_folha_faturamento.sql`, `supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql`, `supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql`, `supabase/migrations/20261229160050_papeis_so_de_leitura.sql`, `supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql`, `supabase/promo-tarefas/promo_tarefas_modelo.sql`
 
-## Onde o RLS é IGNORADO (service_role) — 552 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 556 arquivo(s)
 
 - `db/functions/observability/capture_slow_queries.sql`
 - `db/functions/retention/cleanup_log_tables.sql`
@@ -483,7 +483,7 @@
 - `supabase/functions/guardar-xml-nfe-autorizada/index.ts`
 - `supabase/functions/health/pulso.ts`
 - `supabase/functions/indicadores-360/index.ts`
-- … +402 (lista completa em `context.json`)
+- … +406 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -700,6 +700,7 @@
 - `has_role`
 - `has_role_in_empresa`
 - `impedimento_cancelar_transferencia`
+- `impedimento_desfazer`
 - `increment_failed_attempts`
 - `internal_job_secret`
 - `invocar_digest_conformidade`

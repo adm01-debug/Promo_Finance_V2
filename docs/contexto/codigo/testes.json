@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1134,
+ "total": 1137,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -9136,7 +9136,7 @@
   {
    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
    "tipo": "unit",
-   "linhas": 367,
+   "linhas": 375,
    "testa": [
     "supabase/functions/_shared/testing/contract-harness.ts",
     "supabase/functions/asaas-webhook/index.ts"
@@ -10161,6 +10161,8 @@
   "supabase/tests/sql/alcada_pela_api.test.sql",
   "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
   "supabase/tests/sql/arquivar_linha_removida.test.sql",
+  "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
+  "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
   "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
   "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
   "supabase/tests/sql/avisos_que_chegam.test.sql",
@@ -10176,6 +10178,7 @@
   "supabase/tests/sql/escopo_do_administrador.test.sql",
   "supabase/tests/sql/evento_inbox_tipo_nao_tratado.test.sql",
   "supabase/tests/sql/eventos_publicar_sem_destino.test.sql",
+  "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
   "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
   "supabase/tests/sql/funcoes_com_colunas_reais.test.sql",
   "supabase/tests/sql/funcoes_superadas_removidas.test.sql",

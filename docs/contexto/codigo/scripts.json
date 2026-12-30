@@ -510,7 +510,7 @@
   {
    "arquivo": "scripts/db/replay-bootstrap.sql",
    "descricao": null,
-   "linhas": 116,
+   "linhas": 141,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -519,7 +519,7 @@
   {
    "arquivo": "scripts/db/replay-migrations.sh",
    "descricao": "Replay das migrations do zero num Postgres local efêmero. Responde à issue #90: \"o replay do zero não completa\". Com este harness o",
-   "linhas": 151,
+   "linhas": 220,
    "env": [],
    "npm_scripts": [],
    "workflows": [

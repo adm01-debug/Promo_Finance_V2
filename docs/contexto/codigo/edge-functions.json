@@ -535,7 +535,7 @@
    "nome": "asaas-webhook",
    "entrada": "supabase/functions/asaas-webhook/index.ts",
    "arquivos": 2,
-   "linhas": 436,
+   "linhas": 452,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

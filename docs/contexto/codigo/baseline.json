@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db8f109010ac137effa60ab8de9462edd13d05f5",
+  "commit": "9553377447312e5219a382ca67c536cf3f6732d4",
   "branch": "main",
-  "data_commit": "2026-12-30T15:44:22-03:00",
+  "data_commit": "2026-12-30T16:23:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "9553377",
+    "data": "2026-12-30",
+    "assunto": "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)"
+   },
    {
     "sha": "db8f109",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "845342f",
     "data": "2026-12-29",
     "assunto": "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)"
-   },
-   {
-    "sha": "b0d8707",
-    "data": "2026-12-29",
-    "assunto": "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)"
    }
   ],
-  "arquivos_mudados_7d": 1413,
+  "arquivos_mudados_7d": 1432,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "env.manifest.json",
@@ -250,6 +250,14 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 10
    },
@@ -288,24 +296,16 @@
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 318
+    "commits": 316
    },
    {
     "autor": "Copilot",
-    "commits": 39
+    "commits": 37
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5631,
+  "arquivos_total": 5646,
   "arquivos_codigo": 3637,
-  "linhas_codigo": 609860,
+  "linhas_codigo": 609890,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -338,9 +338,9 @@
   "hooks": 366,
   "edge_functions": 126,
   "tabelas": 393,
-  "migrations": 1314,
+  "migrations": 1320,
   "cron_jobs": 42,
-  "testes": 1134,
+  "testes": 1137,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 282
@@ -740,7 +740,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 25035
+   "linhas": 25041
   },
   "src/lib": {
    "arquivos": 638,
@@ -768,7 +768,7 @@
   },
   "supabase/functions": {
    "arquivos": 538,
-   "linhas": 88275
+   "linhas": 88299
   },
   "supabase/provas": {
    "arquivos": 1,
@@ -794,7 +794,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 24899
+   "linhas": 24905
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
