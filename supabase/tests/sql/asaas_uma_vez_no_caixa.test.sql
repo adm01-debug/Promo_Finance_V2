@@ -9,7 +9,7 @@ SELECT plan(43);
 CREATE TEMP TABLE _fx AS SELECT gen_random_uuid() AS ana, gen_random_uuid() AS dora, gen_random_uuid() AS otto, gen_random_uuid() AS empresa, gen_random_uuid() AS semconta,
   gen_random_uuid() AS asaas, gen_random_uuid() AS itau, gen_random_uuid() AS forn, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS hoje;
 CREATE TEMP TABLE _p AS SELECT 'ana' AS nome, ana AS id FROM _fx UNION ALL SELECT 'dora', dora FROM _fx UNION ALL SELECT 'otto', otto FROM _fx;
-INSERT INTO auth.users (id, email) SELECT id, nome || '@teste.invalid' FROM _p;
+INSERT INTO auth.users (id, email) SELECT id, nome || '@teste.invalid' FROM _p UNION ALL SELECT '11111111-1111-1111-1111-111111111111', 'servidor@teste.invalid';
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj) SELECT empresa, otto, '_t pix', '11444777000161' FROM _fx UNION ALL SELECT semconta, otto, '_t sem conta', '22555888000172' FROM _fx;
 INSERT INTO public.user_empresas (user_id, empresa_id, role, ativo) SELECT p.id, e, 'financeiro', true FROM _p p, _fx, LATERAL unnest(ARRAY[empresa, semconta]) e ON CONFLICT DO NOTHING;
 INSERT INTO public.user_roles (user_id, role, is_active) SELECT id, 'financeiro', true FROM _p ON CONFLICT DO NOTHING;
@@ -18,16 +18,15 @@ INSERT INTO public.contas_bancarias (id, empresa_id, banco, codigo_banco, nome, 
 SELECT asaas, empresa, 'Asaas', '461', '_t Asaas', '1', '1', 'corrente', 10000 FROM _fx UNION ALL SELECT itau, empresa, 'Itaú', '341', '_t Itaú', '1', '2', 'corrente', 500 FROM _fx;
 INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT forn, '_t Fornecedor', '20000001000199', empresa FROM _fx;
 CREATE FUNCTION pg_temp.api(p_quem text, p_sql text, OUT r text) LANGUAGE plpgsql AS $$
-DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
+DECLARE v_uid text := CASE p_quem WHEN 'servidor' THEN '11111111-1111-1111-1111-111111111111' ELSE (SELECT id::text from _p where nome = p_quem) end; v_role text := CASE p_quem WHEN 'servidor' THEN 'service_role' ELSE 'authenticated' END;
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true),
           set_config('request.jwt.claims', jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role)::text, true);
-  RAISE NOTICE 'PRE claims=% uid=%', current_setting('request.jwt.claims',true), coalesce(auth.uid()::text,'NULO');
   EXECUTE format('SET LOCAL ROLE %I', v_role);
   EXECUTE p_sql INTO r;
   RESET ROLE;
   PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
-EXCEPTION WHEN OTHERS THEN r := SQLERRM; RAISE NOTICE 'DBG quem=% sql=% erro=%', p_quem, p_sql, SQLERRM;
+EXCEPTION WHEN OTHERS THEN r := SQLERRM;
 END $$;
 CREATE TEMP TABLE _c (nome text PRIMARY KEY, id uuid DEFAULT gen_random_uuid(), n serial);
 CREATE FUNCTION pg_temp.id(p text) RETURNS uuid LANGUAGE sql AS $$ SELECT id FROM _c WHERE nome = p $$;
