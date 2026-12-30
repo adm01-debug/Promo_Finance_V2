@@ -22,6 +22,7 @@ DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', v_role, true),
           set_config('request.jwt.claims', jsonb_build_object('sub', nullif(v_uid, ''), 'role', v_role)::text, true);
+  RAISE NOTICE 'PRE claims=% uid=%', current_setting('request.jwt.claims',true), coalesce(auth.uid()::text,'NULO');
   EXECUTE format('SET LOCAL ROLE %I', v_role);
   EXECUTE p_sql INTO r;
   RESET ROLE;
