@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1312,
+ "migrations": 1313,
  "seeds": [],
  "avisos": [
   "247 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -559,6 +559,8 @@
   "nfe_suggest_contas_pagar",
   "nfe_unlink_conta_pagar",
   "normalizar_tipo_partida",
+  "nota_fiscal_pedidos_publica_para_nf_autorizada",
+  "notas_fiscais_publica_nf_autorizada",
   "notificar_bloqueio_duplicidade",
   "notify_performance_alert_trigger",
   "obter_totais_movimentacoes",
@@ -2199,6 +2201,13 @@
    "evento": "update",
    "tabela": "nfe_recebidas",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "notas_fiscais_publica_nf_autorizada",
+   "quando": "after",
+   "evento": "insert or update of status",
+   "tabela": "notas_fiscais",
+   "funcao": "notas_fiscais_publica_nf_autorizada"
   },
   {
    "nome": "update_notas_fiscais_updated_at",
@@ -35900,6 +35909,91 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "nota_fiscal_pedidos": {
+   "colunas": {
+    "champions_pedido_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "despacho_limite": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nota_fiscal_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "notas_fiscais"
+    },
+    "pedido_numero": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "remessa_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "nota_fiscal_pedidos_da_empresa",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "nota_fiscal_pedidos_pedido_idx",
+     "colunas": "champions_pedido_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "nota_fiscal_id->notas_fiscais"
+   ],
+   "criada_em": "20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "notas_fiscais": {
    "colunas": {
     "aliquota_iss": {
@@ -36073,6 +36167,13 @@
     "natureza_operacao": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nf_autorizada_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -36357,7 +36458,8 @@
      "asaas_xml_url",
      "asaas_rps_number",
      "bitrix_deal_id",
-     "observacoes"
+     "observacoes",
+     "nf_autorizada_evento_id"
     ],
     "so_no_types": []
    },
@@ -36367,6 +36469,7 @@
     "verificar-conformidade-fiscal"
    ],
    "triggers": [
+    "notas_fiscais_publica_nf_autorizada",
     "update_notas_fiscais_updated_at"
    ],
    "sem_rls": false,

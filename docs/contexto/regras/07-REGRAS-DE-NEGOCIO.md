@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7401648b3b` · branch `main` · 2026-12-30 01:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ded2d8665b` · branch `main` · 2026-12-30 01:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6999,7 +6999,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +83 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

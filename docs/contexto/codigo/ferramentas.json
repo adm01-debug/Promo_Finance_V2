@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (3484)",
-   "SQL (1449)",
-   "Markdown (281)",
+   "SQL (1451)",
+   "Markdown (282)",
    "JSON (118)",
    "JavaScript (109)",
    "Python (46)",
@@ -1052,6 +1052,11 @@
    "arquivo": "CONTRIBUTING.md",
    "titulo": "🤝 Guia de Contribuição",
    "linhas": 285
+  },
+  {
+   "arquivo": "ENSAIO-1494.md",
+   "titulo": "Ensaio da correcao da #1494 (laudo do Comex)",
+   "linhas": 58
   },
   {
    "arquivo": "ENSAIO-E266-VIDEO.md",

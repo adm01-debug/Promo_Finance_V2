@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7401648b3b9d4ce20d7e5b38166b154a7a1af18a",
+  "commit": "ded2d8665bffd5984fb0f0e2a6d686349fd7f688",
   "branch": "main",
-  "data_commit": "2026-12-29T22:16:11-03:00",
+  "data_commit": "2026-12-29T22:52:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ded2d86",
+    "data": "2026-12-29",
+    "assunto": "fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)"
+   },
    {
     "sha": "7401648",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "ab0cf56",
     "data": "2026-12-28",
     "assunto": "chore(deps): bump i18next-browser-languagedetector from 8.3.1 to 8.3.2 (#1463)"
-   },
-   {
-    "sha": "23c4cf3",
-    "data": "2026-12-28",
-    "assunto": "chore(deps-dev): bump eslint-config-prettier from 10.1.9 to 10.2.0 (#1468)"
    }
   ],
-  "arquivos_mudados_7d": 1405,
+  "arquivos_mudados_7d": 1408,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "bun.lock",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 336
+    "commits": 334
    },
    {
     "autor": "Copilot",
-    "commits": 54
+    "commits": 52
    },
    {
     "autor": "dependabot[bot]",
@@ -326,7 +326,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5619,
+  "arquivos_total": 5622,
   "arquivos_codigo": 3636,
   "linhas_codigo": 609601,
   "rotas": 138,
@@ -337,13 +337,13 @@
   "componentes": 1118,
   "hooks": 366,
   "edge_functions": 126,
-  "tabelas": 392,
-  "migrations": 1312,
+  "tabelas": 393,
+  "migrations": 1313,
   "cron_jobs": 42,
   "testes": 1134,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 281
+  "docs_md": 282
  },
  "por_pasta": {
   "docs/auditoria": {
