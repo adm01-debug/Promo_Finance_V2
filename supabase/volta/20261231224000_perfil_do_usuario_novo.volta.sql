@@ -1,4 +1,4 @@
--- Desfaz 20270101110000_perfil_do_usuario_novo.sql
+-- Desfaz 20261231224000_perfil_do_usuario_novo.sql
 -- Os perfis já criados ficam: são dados de usuário.
 BEGIN;
 

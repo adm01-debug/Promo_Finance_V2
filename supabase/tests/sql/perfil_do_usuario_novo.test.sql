@@ -1,5 +1,5 @@
 -- ============================================================
--- pgTAP: usuário novo nasce com perfil (migration 20270101110000)
+-- pgTAP: usuário novo nasce com perfil (migration 20261231224000)
 --   psql "$DATABASE_URL" -f supabase/tests/sql/perfil_do_usuario_novo.test.sql
 -- ============================================================
 BEGIN;
