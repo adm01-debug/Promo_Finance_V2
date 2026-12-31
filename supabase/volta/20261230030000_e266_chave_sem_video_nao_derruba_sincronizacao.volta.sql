@@ -2,6 +2,8 @@
 -- Devolve private.aplica_chave_pix_singu a definicao da main (guarda so pelo
 -- titular) e remove a funcao auxiliar do video. Para se o auxiliar ainda tiver
 -- dependencia: nada e removido a forca.
+BEGIN;
+
 DO $bloco$
 DECLARE
   v_def text;
@@ -46,3 +48,5 @@ BEGIN
   DROP FUNCTION IF EXISTS private.chave_pix_singu_vinculavel(text, text, uuid, timestamptz);
 END
 $bloco$;
+
+COMMIT;
