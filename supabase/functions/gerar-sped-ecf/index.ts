@@ -324,10 +324,12 @@ Deno.serve(
         .from('relatorios-tributarios')
         .createSignedUrl(storage_path, VALIDADE_DOWNLOAD_SEGUNDOS);
 
-      const { data: inserted } = await supabase
+      const { data: inserted, error: erroHistorico } = await supabase
         .from('sped_contabil_arquivos')
         .insert({
           empresa_id,
+          // Obrigatória no banco: a escrituração anual fecha no fim do período.
+          competencia: periodo_fim,
           tipo: 'ECF',
           ano_calendario,
           periodo_inicio,
@@ -342,6 +344,7 @@ Deno.serve(
         })
         .select('id')
         .maybeSingle();
+      if (erroHistorico) console.error('[gerar-sped-ecf] histórico:', erroHistorico.message);
 
       return new Response(
         JSON.stringify({
