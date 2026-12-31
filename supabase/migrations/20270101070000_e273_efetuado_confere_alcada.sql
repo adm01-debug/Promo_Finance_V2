@@ -20,6 +20,44 @@
 -- trava de duplicidade e idempotência continuam.
 -- Volta em supabase/volta/20270101070000_e273_efetuado_confere_alcada.volta.sql.
 
+-- 1b. Alçada não conta duas vezes a mesma ordem de compra.
+--
+-- Por que: `private.valor_para_alcada` soma, para a conta, (a) o valor pedido, (b) o
+-- que já saiu para o mesmo recebedor e (c) o total da OC inteira. O item (b) já
+-- contém o PIX que saiu desta mesma OC (é o mesmo dinheiro do item (c)) e as outras
+-- parcelas da OC já são o resto do item (c). Numa OC de R$ 8.000 em duas parcelas de
+-- R$ 4.000, o primeiro PIX já somava R$ 12.000: acima do teto de R$ 5.000 sem nada
+-- errado ter acontecido, e a saída barrava pagamento que a entrada tinha aprovado.
+--
+-- O que muda: o item (b) só soma o que saiu em OUTRA conta do mesmo recebedor e,
+-- no total da OC, só as ordens que ainda não saíram. O restante do cálculo
+-- (quem soma, dia e semana, lastro, tolerância) fica como está no ar.
+-- Volta em supabase/volta/20270101070000_e273_efetuado_confere_alcada.volta.sql.
+CREATE OR REPLACE FUNCTION private.valor_para_alcada(p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date)
+ RETURNS numeric
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  SELECT GREATEST(
+    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q
+                         WHERE q.no_dia AND q.conta_pagar_id <> p_conta_pagar_id
+                           AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
+                                            WHERE t.conta_pagar_id = q.conta_pagar_id
+                                              AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))), 0),
+    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q
+                         WHERE q.na_semana AND q.conta_pagar_id <> p_conta_pagar_id
+                           AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
+                                            WHERE t.conta_pagar_id = q.conta_pagar_id
+                                              AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))), 0),
+    (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p
+      WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x
+                                          WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1)
+        AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
+                         WHERE t.conta_pagar_id = p_conta_pagar_id
+                           AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))))
+$function$;
+
 CREATE OR REPLACE FUNCTION public.registrar_comprovante_pagamento_pix(p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamp with time zone, p_data_pagamento date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
