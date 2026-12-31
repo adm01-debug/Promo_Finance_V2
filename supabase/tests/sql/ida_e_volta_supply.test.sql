@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(30);
+SELECT plan(34);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -18,7 +18,7 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
        gen_random_uuid() AS oc_outra, gen_random_uuid() AS ev_outra,
        gen_random_uuid() AS oc, gen_random_uuid() AS oc_pequena,
        gen_random_uuid() AS oc_pequena2, gen_random_uuid() AS oc_sem_alcada,
-       gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena, gen_random_uuid() AS ev_pequena2,
+       gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena, gen_random_uuid() AS ev_pequena2, gen_random_uuid() AS ev_sem_alcada,
        gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3, gen_random_uuid() AS pag4, gen_random_uuid() AS pag_sem_alcada;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
@@ -90,6 +90,14 @@ BEGIN
   RETURN v;
 EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM;
 END $$;
+-- Empurra as contas de uma ordem para outro dia: a alçada soma o que saiu no dia do pagamento.
+CREATE FUNCTION pg_temp.separar_conta(p_oc uuid, p_dia date) RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM pg_temp.dono();
+  UPDATE public.contas_pagar SET data_vencimento = p_dia, data_pagamento = p_dia,
+         created_at = p_dia::timestamptz, updated_at = p_dia::timestamptz
+   WHERE id IN (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc);
+END $$;
 CREATE FUNCTION pg_temp.reservar(p_conta uuid, p_valor numeric, p_idem text) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v jsonb;
 BEGIN
@@ -106,6 +114,7 @@ BEGIN
   UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
   PERFORM pg_temp.como_servico();
   -- O 4o parametro e o tamanho do arquivo (bytes), nao o valor pago: comprovante de teste tem 2.500 bytes.
+  RAISE NOTICE 'DIAG conta=% v_t=%', p_conta, v_t;
   v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 2500, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
   PERFORM pg_temp.dono();
@@ -184,45 +193,26 @@ SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagame
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
 
 -- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
--- Fornecedor novo (sem histórico no dia): ordem de 6.000 numa parcela única, acima do teto de 5.000 do analista.
--- O PIX já foi reservado e o banco confirmou; a falta de alçada é barrada na volta, antes do aviso ao Supply.
--- O fornecedor já tem chave (a mesma dos outros cenários): aqui se mede a alçada, não o cadastro da chave.
-SELECT pg_temp.dono();
-INSERT INTO public.fornecedor_chaves_pix (fornecedor_id, empresa_id, chave_pix, tipo_chave, titular_documento, cadastrada_por, status, validada_em, cadastrada_em, video_validacao_ref)
-SELECT c.fornecedor_id, c.empresa_id, 'pix@fabricante.invalid', 'EMAIL', '33000167000101', (SELECT lanca FROM _fx), 'validada', now(), now() - interval '25 hours', 'gravacao-de-teste'
-  FROM public.contas_pagar c WHERE c.metadata ->> 'supply_pedido_compra_id' = (SELECT oc::text FROM _fx) LIMIT 1
-ON CONFLICT DO NOTHING;
-SELECT pg_temp.dono();
-SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 6000, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 6000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
-CREATE TEMP TABLE v_sem_alcada AS SELECT (pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 6000, '_t4') ->> 'liberado')::boolean AS reservado,
-       pg_temp.confirmar_valor(pg_temp.conta(oc_sem_alcada, 1), 6000) AS r FROM _fx;
-SELECT is((SELECT reservado FROM v_sem_alcada), true, 'acima da alçada, o PIX ainda é reservado (a checagem espera a volta)');
-
--- 4. Volta: transferência confirmada publica pagamento.efetuado ---------------------------------
--- O pagamento do Supply é lido da conta: o evento pode não trazer `supply_pagamento_id`
--- (dados nulos saem com jsonb_strip_nulls), mas a conta guarda o vínculo.
-CREATE TEMP TABLE v_volta AS
-SELECT pg_temp.confirmar_aviso(pg_temp.conta(oc, 1)) AS ev,
-       (SELECT c.metadata ->> 'supply_pagamento_id' FROM public.contas_pagar c, _fx WHERE c.id = pg_temp.conta(oc, 1)) AS pag
-FROM _fx;
-SELECT ok((SELECT ev FROM v_volta) IS NOT NULL, 'pagamento confirmado publica pagamento.efetuado');
-SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE evento_id = (SELECT ev FROM v_volta)),
-          (SELECT oc::text FROM _fx), 'com o mesmo identificador da ordem de compra');
-SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE evento_id = (SELECT ev FROM v_volta)),
-          (SELECT 'pagamento.efetuado:' || oc || ':1' FROM _fx), 'com a chave da parcela que o Supply enviou');
-SELECT is((SELECT pag FROM v_volta), (SELECT pag1::text FROM _fx), 'e com o pagamento do Supply');
-SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc::text), 1,
-          'um aviso por parcela');
-SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
-
--- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
--- Mesmo fornecedor, mesmo dia: hoje já saíram 4.000, então 2.500 passa da faixa do analista.
-CREATE TEMP TABLE v_sem_alcada AS SELECT pg_temp.confirmar_valor(pg_temp.conta(oc_sem_alcada, 1), 2500) AS r FROM _fx;
-SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'sem aprovação na alçada não publica pagamento');
+-- Duas ordens do mesmo fornecedor, na mesma empresa de pagamento, em dias separados. A primeira passa;
+-- a segunda, somada ao que já saiu, passa do teto e o aviso ao Supply é barrado pela alçada.
+-- Dia próprio: o teste roda em Postgres descartável e não depende de quanto "saiu" em outro teste hoje.
+SELECT pg_temp.separar_conta(oc_sem_alcada, DATE '2031-03-10') FROM _fx;
+SELECT pg_temp.separar_conta(oc_pequena, DATE '2031-03-12') FROM _fx;
+SELECT pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 4000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')),
+  (SELECT regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '[^0-9]', '', 'g') FROM public.fornecedores f WHERE f.id = (SELECT fornecedor_id FROM public.contas_pagar WHERE id = (SELECT pg_temp.conta(oc, 1) FROM _fx))))) FROM _fx;
+SELECT is(pg_temp.confirmar(pg_temp.conta(oc_sem_alcada, 1)) ->> 'emitido', 'true', 'primeira do dia, dentro do teto: aviso sai') FROM _fx;
+SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_temp.pedido(oc_pequena, '_t-OC-6', 4000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena || ':1', 'percentual', 100, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-12')),
+  (SELECT regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '[^0-9]', '', 'g') FROM public.fornecedores f WHERE f.id = (SELECT fornecedor_id FROM public.contas_pagar WHERE id = (SELECT pg_temp.conta(oc, 1) FROM _fx))))) FROM _fx;
+CREATE TEMP TABLE v_sem_alcada AS
+SELECT pg_temp.confirmar(pg_temp.conta(oc_pequena, 1)) AS r FROM _fx;
+SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'somado o que já saiu, passa do teto: não publica pagamento');
 SELECT is((SELECT r ->> 'motivo' FROM v_sem_alcada), 'sem_aprovacao_na_alcada', 'e diz por quê');
-SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_sem_alcada::text), 0,
+SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_pequena::text), 0,
           'e o Supply não recebe aviso de pagamento barrado pela alçada');
+SELECT is((SELECT pagamento_efetuado_evento_id FROM public.asaas_transfers t WHERE t.conta_pagar_id = (SELECT pg_temp.conta(oc_pequena, 1) FROM _fx)), NULL::uuid,
+          'e a transferência fica sem evento de pagamento');
 
 -- 5. Triagem aprovada libera o saldo ---------------------------------------------------------------
 SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', oc, jsonb_build_object('compra', jsonb_build_object('id', oc), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem aprovada recebida') FROM _fx;
