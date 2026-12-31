@@ -28,9 +28,37 @@ A ponta de cada excluída foi conferida com o SHA analisado, e esse SHA foi a tr
 ## Criadas nesta auditoria
 
 - `claude/fix-cadastro-externo-fornecedores-261231-1218`, PR #1535: fornecedores e clientes do cadastro externo. Mergeada em 8b1ae12b6; branch excluída.
-- `claude/chore-auditoria-branches-261231-1253`: este relatório; excluída no merge.
+- `claude/chore-auditoria-branches-261231-1253`, PR #1536: este relatório; excluída no merge.
+- `claude/fix-funil-conta-salva-261231-1312`, PR #1537: funil de contas a pagar e a receber.
+- `claude/fix-expert-volta-deepseek-261231-1319`, PR #1538: provedor de IA do Expert.
+- `claude/fix-favorito-guarda-filtro-261231-1321`, PR #1539: filtro no favorito da barra lateral.
+- `claude/fix-cabecalho-quebra-no-celular-261231-1324`, PR #1540: cabeçalho de duas telas no celular.
+- `claude/feat-recusa-volta-ao-supply-261231-1328`, PR #1541: migration do Supply; espera o dono.
+- `claude/infra-replay-so-fontes-ubuntu-261231-1332`, PR #1542: P3; espera o dono.
 
 A função `external-data` ainda não foi publicada: `functions-deploy.yml` exige aprovação do dono no ambiente `Production-Ops`, e um pedido de 2026-12-30 (run 52648946837) já espera na mesma fila. Até lá, a versão sem a correção segue no ar.
+
+## Reanálise das 112 excluídas
+
+Segunda passada, por conteúdo e não por branch, à procura de trabalho perdido:
+
+| O que foi comparado                                                          | Resultado                                                                                            |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Símbolos, rotas, Edge Functions e arquivos ausentes da `main`                | 82 símbolos e 79 arquivos. Rotas e funções sumidas são só as do Bitrix, com substitutos em 2e046a205 |
+| Cerca de 2.000 objetos SQL, contra as migrations da `main` e contra produção | 26 nomes ausentes das migrations: policies de partições antigas de log e duas funções renomeadas     |
+| Nomes de teste das branches contra os 10.249 da `main`                       | 70 ausentes em 22 arquivos: Bitrix retirado, renomeados ou trocados por teste mais completo          |
+| Linhas que um agente pôs na `main` e outro desfez depois                     | 4 regressões reais, abaixo                                                                           |
+
+As 4 regressões já estavam na `main` e não vieram das exclusões:
+
+- A #1492 tirou a conclusão do funil de contas (#1537), devolveu o Expert ao OpenRouter (#1538) e desfez o ajuste de celular da #1386 (#1540).
+- A #1362 tirou o filtro do favorito, feito na #1290 (#1539).
+
+A #1492 também devolveu a tela "API & Webhooks" em Integrações, retirada na #1388. Não foi mexida: depende da decisão D11 do dono (`PLANO_200_ETAPAS.md:198`), e o autor da #1492 reescreveu a tela de propósito.
+
+A `claude/feat-contrato-422-webhooks-261225-2355` editava a cópia do kit, o que a trava do `.promo-tarefas.lock` proíbe. O kit 0.23.0 entregou a mesma resposta 422 com os campos (`validacao.ts:127`, `contrato.endpoints.test.ts`).
+
+Todas as 112 seguem restauráveis. Duas que só existiam na branch ganharam tag: `arquivo/261231/claude_fix-alerta-decisao-atrasada-261229-0850` e `arquivo/261231/copilot_fix-asaas-navigate-30122345`.
 
 ## Mantidas
 
@@ -57,7 +85,7 @@ A função `external-data` ainda não foi publicada: `functions-deploy.yml` exig
 
 <!-- prettier-ignore-end -->
 
-Para liberar: P3 pede uma PR de CI aprovada pelo dono; a do Supply pede decisão sobre a migration; a do minimatch espera a #1527.
+Para liberar: P3 está na #1542 e a do Supply na #1541, as duas à espera do dono. A do minimatch espera a #1527. As branches ficam até as PRs entrarem.
 
 ## Ativas
 
@@ -209,3 +237,6 @@ Commit nas 24 h anteriores ao inventário; não foram tocadas.
 
 - O site em produção não recebe deploy desde 2026-12-27 21:46 UTC (324e11ff3). Os deploys seguintes da `main` estão `BLOCKED` na Vercel; o status do commit 8b1ae12b6 diz `Deployment rate limited — retry in 24 hours`.
 - A busca de clientes no cadastro externo ainda estoura o tempo às vezes: 3 ocorrências em 30/12, já com limite de 50. O custo está em ordenar os 56 mil clientes, não no limite: `EXPLAIN ANALYZE` leu 13,9 mil blocos com 50 e 14,4 mil com 200.
+- Produção não tem gatilho em `auth.users` que crie o perfil de usuário novo: 2 dos 8 usuários estão sem linha em `profiles`. As migrations criam `on_auth_user_created` (`20251214170739`, linha 575).
+- Também faltam em produção os gatilhos `trg_validar_sso_provider` e `on_etapa_cobranca_change`, criados por migrations.
+- `alertas.prioridade` é enum no replay das migrations e `text` em produção; `recusa_avisa_financeiro.test.sql` falha no replay por isso.
