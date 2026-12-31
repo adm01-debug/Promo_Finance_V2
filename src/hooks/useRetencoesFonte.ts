@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { format, endOfMonth } from 'date-fns';
 import { mustSucceed } from '@/lib/supabase-write';
 import { parseDateOnly } from '@/lib/formatters';
+import { fracoesCbsIbs } from '@/lib/reforma-tributaria/cronograma-oficial';
 
 export type TipoRetencao = 'irrf' | 'csrf' | 'pis_cofins_csll' | 'inss' | 'iss' | 'cbs' | 'ibs';
 export type StatusRetencao = 'pendente' | 'recolhido' | 'compensado' | 'cancelado';
@@ -68,16 +69,21 @@ export const CODIGOS_RECEITA: Record<TipoRetencao, { codigo: string; descricao: 
   ibs: { codigo: 'IBS', descricao: 'IBS - Imposto sobre Bens e Serviços' },
 };
 
-// Alíquotas padrão
-export const ALIQUOTAS_RETENCAO: Record<TipoRetencao, number> = {
+// Alíquotas padrão. CBS e IBS não entram aqui: mudam a cada ano.
+const ALIQUOTAS_FIXAS: Record<Exclude<TipoRetencao, 'cbs' | 'ibs'>, number> = {
   irrf: 0.015, // 1.5%
   csrf: 0.0465, // 4.65%
   pis_cofins_csll: 0.0465,
   inss: 0.11, // 11%
   iss: 0.05, // 5% (varia por município)
-  cbs: 0.088, // 8.8% (alíquota padrão)
-  ibs: 0.178, // 17.8% (alíquota padrão)
 };
+
+/** Alíquota (fração) da retenção na data do fato gerador; sem data, a do ano corrente. */
+export function aliquotaRetencao(tipo: TipoRetencao, dataFatoGerador: string): number {
+  if (tipo !== 'cbs' && tipo !== 'ibs') return ALIQUOTAS_FIXAS[tipo];
+  const data = dataFatoGerador ? parseDateOnly(dataFatoGerador) : new Date();
+  return fracoesCbsIbs(data.getFullYear())[tipo];
+}
 
 export function useRetencoesFonte(empresaId?: string, competencia?: string) {
   const queryClient = useQueryClient();
@@ -275,9 +281,10 @@ export function useRetencoesFonte(empresaId?: string, competencia?: string) {
   const calcularRetencao = (
     valorBase: number,
     tipoRetencao: TipoRetencao,
+    dataFatoGerador: string,
     aliquotaCustom?: number
   ) => {
-    const aliquota = aliquotaCustom ?? ALIQUOTAS_RETENCAO[tipoRetencao];
+    const aliquota = aliquotaCustom ?? aliquotaRetencao(tipoRetencao, dataFatoGerador);
     return {
       aliquota,
       valorRetido: valorBase * aliquota,
@@ -324,7 +331,6 @@ export function useRetencoesFonte(empresaId?: string, competencia?: string) {
     pagarDARF,
     calcularRetencao,
     CODIGOS_RECEITA,
-    ALIQUOTAS_RETENCAO,
   };
 }
 

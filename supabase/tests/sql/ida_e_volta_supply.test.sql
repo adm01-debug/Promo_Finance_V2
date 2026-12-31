@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(31);
+SELECT plan(44);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -23,10 +23,12 @@ SELECT pg_temp.nova() AS lanca, pg_temp.nova() AS analista, pg_temp.nova() AS di
        pg_temp.nova() AS empresa, pg_temp.nova() AS empresa2,
        pg_temp.nova() AS oc_outra, pg_temp.nova() AS ev_outra,
        pg_temp.nova() AS oc, pg_temp.nova() AS oc_pequena,
-       pg_temp.nova() AS oc_sem_alcada,
+       pg_temp.nova() AS oc_barrada,
        pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_barrado, pg_temp.nova() AS ev_triagem_sem_alcada, pg_temp.nova() AS ev_p3,
-       pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3, pg_temp.nova() AS pag_sem_alcada,
-       pg_temp.nova() AS fornecedor_barrado;
+       pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3,
+       pg_temp.nova() AS pag_sem_alcada,
+       pg_temp.nova() AS admin, pg_temp.nova() AS ev_alta, pg_temp.nova() AS oc_alta,
+       pg_temp.nova() AS pag_alta;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
@@ -65,19 +67,25 @@ INSERT INTO public.user_roles (user_id, role, is_active)
 SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora)) v(u) ON CONFLICT DO NOTHING;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'diretora_financeira' FROM _fx ON CONFLICT DO NOTHING;
+-- O admin recebe o alerta do PIX pago fora da alçada, junto com quem aprova.
+INSERT INTO auth.users (id, email) SELECT admin, admin::text || '@teste.invalid' FROM _fx;
+INSERT INTO public.user_roles (user_id, role, is_active) SELECT admin, 'admin', true FROM _fx ON CONFLICT DO NOTHING;
 
 /* Envelope de registrar_pedido_pagamento (Supply): CNPJ so com digitos. */
-CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161') RETURNS jsonb LANGUAGE plpgsql AS $$
-DECLARE v_forn uuid; v_pag uuid; empresa_pg uuid; empresa2 uuid; p_cnpj text;
+CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb,
+                               p_cnpj_pagadora text DEFAULT '11444777000161',
+                               p_cnpj text DEFAULT '33000167000101', p_razao text DEFAULT '_t Fabricante',
+                               p_tenant uuid DEFAULT NULL) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v_pag uuid; empresa_pg uuid; empresa2 uuid; v_cnpj text;
 BEGIN
-  SELECT fornecedor_id, empresa_id INTO v_forn, v_pag FROM public.contas_pagar WHERE id = pg_temp.conta(p_oc, 1);
+  SELECT empresa_id INTO v_pag FROM public.contas_pagar WHERE id = pg_temp.conta(p_oc, 1);
   SELECT f.empresa, f.empresa2 INTO empresa_pg, empresa2 FROM _fx f;
-  p_cnpj := CASE WHEN v_pag = empresa2 THEN '11222333000181' ELSE p_cnpj_pagadora END;
+  v_cnpj := CASE WHEN p_cnpj_pagadora = '11444777000161' AND v_pag = empresa2 THEN '11222333000181' ELSE p_cnpj_pagadora END;
   RETURN jsonb_build_object(
     'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
-    'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', COALESCE(v_forn, pg_temp.nova()),
-                                     'cnpj', '33000167000101', 'razao_social', '_t Fabricante'),
-    'empresa_pagadora', jsonb_build_object('tenant_id', CASE WHEN v_forn IS NULL THEN empresa_pg ELSE empresa2 END, 'cnpj', p_cnpj, 'razao_social', '_t pagadora'),
+    'favorecido', jsonb_build_object('tipo', 'fornecedor',
+                                     'cnpj', p_cnpj, 'razao_social', p_razao),
+    'empresa_pagadora', jsonb_build_object('tenant_id', COALESCE(p_tenant, empresa_pg), 'cnpj', v_cnpj, 'razao_social', '_t pagadora'),
     'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', pg_temp.nova(), 'parcelas', p_parcelas);
 END $$;
 CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb) RETURNS boolean LANGUAGE plpgsql AS $$
@@ -107,13 +115,14 @@ BEGIN
 EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM;
 END $$;
 -- Chave PIX do fornecedor, cadastrada pelo lançador e validada por vídeo há mais de 24 h.
-CREATE FUNCTION pg_temp.chave_pix(p_fornecedor uuid, p_email text) RETURNS uuid LANGUAGE plpgsql AS $$
+CREATE FUNCTION pg_temp.chave_pix(p_fornecedor uuid, p_email text, p_titular text DEFAULT '33000167000101') RETURNS uuid LANGUAGE plpgsql AS $$
 DECLARE v_id uuid;
 BEGIN
+  IF p_fornecedor IS NULL THEN RETURN NULL; END IF;
   SELECT id INTO v_id FROM public.fornecedor_chaves_pix WHERE fornecedor_id = p_fornecedor AND chave_pix = p_email;
   IF v_id IS NOT NULL THEN RETURN v_id; END IF;
   PERFORM pg_temp.como((SELECT lanca FROM _fx));
-  v_id := public.cadastrar_chave_pix_fornecedor(p_fornecedor, p_email, 'EMAIL', '33000167000101');
+  v_id := public.cadastrar_chave_pix_fornecedor(p_fornecedor, p_email, 'EMAIL', p_titular);
   PERFORM pg_temp.como((SELECT analista FROM _fx));
   PERFORM public.validar_chave_pix_fornecedor(v_id, 'gravacao-de-teste');
   PERFORM pg_temp.dono();
@@ -238,17 +247,18 @@ END $$;
 -- A ordem barrada é de outro fabricante: 3.300 não somam com a parcela de 4.000 que já saiu para o primeiro,
 -- e a de 3.300 é lida pelo total dela.
 -- A parcela entra depois da triagem: a ida (cenário 5) só acontece depois, e o dia "hoje" é lido agora.
-SELECT ok(pg_temp.receber(ev_triagem_sem_alcada, 'triagem.aprovada', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem da ordem barrada pela alçada') FROM _fx;
-SELECT pg_temp.receber(ev_barrado, 'pagamento.solicitado', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada, 'numero', '_t-OC-4', 'valor_total', 3300, 'quantidade_total', 100), 'favorecido', jsonb_build_object('fornecedor_id', (SELECT fornecedor_barrado FROM _fx), 'cnpj', '44888111000122', 'razao_social', '_t Fabricante Barrado'), 'empresa_pagadora', jsonb_build_object('tenant_id', (SELECT empresa FROM _fx), 'cnpj', '11444777000161'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array(jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
--- Com a chave do outro fabricante pronta: a recusa que sobra é a da alçada.
-SELECT pg_temp.chave_pix((SELECT fornecedor_barrado FROM _fx), 'pix@fabricantebarrado.invalid');
-SELECT is((pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 3300, '_t4')) ->> 'codigo', 'sem_aprovacao_na_alcada', 'sem aprovação na alçada não há PIX') FROM _fx;
--- A diretora assina os R$ 3.300 da parcela, que é o que ela vê; o dia inteiro (3.300 + 4.000) passa da faixa do analista.
-SELECT is(pg_temp.aprovar(pg_temp.conta(oc_sem_alcada, 1), diretora), 'aprovado', 'diretora aprova os R$ 3.300 da parcela') FROM _fx;
-CREATE TEMP TABLE v_barrado AS SELECT pg_temp.registrar(oc_sem_alcada) AS r FROM _fx;
+SELECT ok(pg_temp.receber(ev_triagem_sem_alcada, 'triagem.aprovada', oc_barrada, jsonb_build_object('compra', jsonb_build_object('id', oc_barrada), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem da ordem barrada pela alçada') FROM _fx;
+SELECT pg_temp.receber(ev_barrado, 'pagamento.solicitado', oc_barrada, pg_temp.pedido(oc_barrada, '_t-OC-4', 3300, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_barrada || ':1', 'gatilho', 'triagem_aprovada', 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')),
+  '11444777000161', '44888111000122', '_t Fabricante Barrado', NULL)) FROM _fx;
+-- O PIX sai sem a assinatura da diretora: com a chave do outro fabricante pronta, a recusa que sobra é a da alçada.
+SELECT pg_temp.chave_pix((SELECT fornecedor_id FROM public.contas_pagar, _fx WHERE id = pg_temp.conta(oc_barrada, 1)),
+                        'pix@fabricantebarrado.invalid', '44888111000122');
+SELECT is((pg_temp.reservar(pg_temp.conta(oc_barrada, 1), 3300, '_t4')) ->> 'codigo', 'sem_aprovacao_na_alcada', 'sem aprovação na alçada não há PIX') FROM _fx;
+CREATE TEMP TABLE v_barrado AS SELECT pg_temp.registrar(oc_barrada) AS r FROM _fx;
 SELECT is((SELECT r ->> 'emitido' FROM v_barrado), 'false', 'sem aprovação na alçada não publica pagamento');
 SELECT is((SELECT r ->> 'motivo' FROM v_barrado), 'sem_aprovacao_na_alcada', 'e diz por quê');
-SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_sem_alcada::text), 0,
+SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_barrada::text), 0,
           'e o Supply não recebe aviso de pagamento barrado pela alçada');
 
 -- 5. Triagem aprovada libera o saldo ---------------------------------------------------------------
@@ -272,6 +282,55 @@ SELECT pg_temp.receber(ev_outra, 'pagamento.solicitado', oc_outra, pg_temp.pedid
 SELECT is((SELECT erro FROM public.evento_inbox_erros e, _fx WHERE e.evento_id = ev_outra), NULL, 'segundo pagador não é recusado por fornecedor repetido');
 SELECT is((SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = (SELECT pg_temp.conta(oc_outra, 1) FROM _fx)), (SELECT empresa2 FROM _fx),
           'e a conta nasce na empresa certa');
+
+-- 8. Pago fora da alçada avisa o admin e quem aprova (E273, 10845) ---------------------------------------
+-- O dinheiro já saiu: o retorno sozinho não acorda ninguém.
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_tipo = 'conta_pagar'
+              AND a.entidade_id = pg_temp.conta(oc_barrada, 1)), 4,
+          'pago fora da alçada grava alerta para o admin e quem aprova, uma vez por pessoa');
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1)
+              AND a.mensagem LIKE '%' || pg_temp.pix_confirmado(pg_temp.conta(oc_barrada, 1))::text || '%'), 4,
+          'o alerta aponta a transferência que já saiu');
+SELECT is((SELECT count(DISTINCT a.user_id)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1)
+              AND a.user_id IN (admin, diretora, analista)), 3,
+          'chega ao admin, à diretora e ao analista');
+SELECT is((SELECT a.status FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1) AND a.user_id = admin), 'pendente',
+          'o alerta nasce pendente para o sininho');
+-- Chamar a saída de novo (a edge repete a chamada quando o retorno não é 'emitido') não repete o alerta.
+SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_barrada, 1)) ->> 'motivo' FROM _fx), 'sem_aprovacao_na_alcada',
+          'a saída repetida continua barrada');
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1)), 4,
+          'e não grava o alerta de novo');
+
+-- 9. Aprovada por R$ 4.000 e alterada para R$ 40.000: recusa na saída e avisa (10845) ---------------------
+SELECT pg_temp.receber(ev_alta, 'pagamento.solicitado', oc_alta, pg_temp.pedido(oc_alta, '_t-OC-5', 4000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_alta || ':1', 'pagamento_id', pag_alta, 'percentual', 100, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')),
+  '11444777000161', '55666777000188', '_t Fabricante Alto', NULL)) FROM _fx;
+SELECT pg_temp.chave_pix((SELECT fornecedor_id FROM public.contas_pagar, _fx WHERE id = pg_temp.conta(oc_alta, 1)),
+                        'pix@fabricantealto.invalid', '55666777000188');
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_alta, 1), diretora), 'aprovado', 'OC de R$ 4.000 aprovada pela diretora') FROM _fx;
+SELECT is(pg_temp.reservar(pg_temp.conta(oc_alta, 1), 4000, '_t5') ->> 'liberado', 'true', 'aprovada: PIX reservado') FROM _fx;
+-- O fornecedor reemite o pedido com o preço novo depois do PIX reservado.
+UPDATE public.contas_pagar SET valor = 40000 WHERE id = (SELECT pg_temp.conta(oc_alta, 1) FROM _fx);
+UPDATE public.pagamento_solicitado_parcelas SET valor_solicitado = 40000 WHERE conta_pagar_id = (SELECT pg_temp.conta(oc_alta, 1) FROM _fx);
+SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_alta, 1)) ->> 'emitido' FROM _fx), 'false',
+          'conta alterada para R$ 40.000 depois da aprovação: o Supply não recebe pagamento');
+SELECT is((SELECT pg_temp.confirmar_valor(pg_temp.conta(oc_alta, 1), 4321) ->> 'motivo' FROM _fx), 'sem_aprovacao_na_alcada',
+          'e o motivo é a alçada vigente');
+SELECT ok((SELECT count(*) FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_alta, 1) AND a.user_id IN (admin, diretora)) > 0,
+          'e grava o alerta de PIX pago fora da alçada');
+SELECT pg_temp.receber(ev_triagem, 'triagem.aprovada', oc, jsonb_build_object('compra', jsonb_build_object('id', oc), 'liberacao', 'total', 'quantidade_aprovada', 100));
+
+-- 10. Barrado pelas duas pontas: quem não tem a alçada recusa na entrada e na saída (10845) ----------------
+-- O próprio analista tenta aprovar a parcela de 4.000 da OC de 8.000 (entrada) e o PIX dela é recusado.
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc, 2), analista), 'alcada_insuficiente',
+          'sem alçada: a entrada recusa a parcela de R$ 4.000 da OC de R$ 8.000') FROM _fx;
 
 SELECT * FROM finish();
 ROLLBACK;

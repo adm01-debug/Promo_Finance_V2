@@ -9,6 +9,7 @@ import { Edit, DollarSign } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
 import { supabase } from '@/integrations/supabase/client';
 import { useFunilFormulario } from '@/hooks/useFunilFormulario';
+import { concluirTarefa } from '@/lib/task-funnel';
 import { useAuth } from '@/hooks/useAuth';
 import {
   useClientes,
@@ -102,13 +103,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   // ConflitoVersaoError recarregamos o updated_at para a proxima tentativa.
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
-  // N-157: o hook cuida do ciclo iniciar/concluir/abandonar do funil.
-  const [funilConcluido, setFunilConcluido] = useState(false);
-  useFunilFormulario('conta_receber_nova', {
-    aberto: open,
-    editando: isEditing,
-    concluida: funilConcluido,
-  });
 
   const { data: clientes = [] } = useClientes();
   const { data: centrosCusto = [] } = useCentrosCusto();
@@ -259,7 +253,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
       invalidarContaReceber(queryClient);
       sounds.success();
       confetti.celebrateReceipt();
-      setFunilConcluido(true);
+      concluirTarefa('conta_receber_nova');
       rascunho.limpar();
       form.reset();
       onOpenChange(false);
@@ -373,11 +367,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   });
 
   // N-157: funil de criacao (abriu -> salvou | abandonou).
-  useFunilFormulario('conta_receber_nova', {
-    aberto: open,
-    editando: isEditing,
-    concluida: createMutation.isSuccess,
-  });
+  useFunilFormulario('conta_receber_nova', { aberto: open, editando: isEditing });
 
   const onSubmit = (data: ContaReceberFormData) => {
     if (isEditing) {
