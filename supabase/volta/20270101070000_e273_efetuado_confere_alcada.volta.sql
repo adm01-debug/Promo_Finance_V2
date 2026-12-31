@@ -87,7 +87,7 @@ BEGIN
 
   v_data := COALESCE(p_data_pagamento, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
 
-  v_evento := private.finance_fato_publicar(
+  v_evento := public.eventos_publicar(
     'pagamento.efetuado', 'finance',
     jsonb_strip_nulls(jsonb_build_object(
       'idempotency_key', v_chave,
