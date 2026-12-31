@@ -2,7 +2,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
-import { format } from 'date-fns';
 
 export type StatusSplitPayment = 'pendente' | 'processado' | 'repassado' | 'erro';
 
@@ -153,29 +152,6 @@ export function useSplitPayment(empresaId?: string) {
     },
   });
 
-  // Confirmar processamento
-  const confirmarProcessamento = useMutation({
-    mutationFn: async (transacaoId: string) => {
-      const { data, error } = await supabase
-        .from('split_payment_transacoes')
-        .update({
-          status: 'processado',
-          data_processamento: new Date().toISOString(),
-          protocolo: `SP${format(new Date(), 'yyyyMMddHHmmss')}`,
-        })
-        .eq('id', transacaoId)
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['split-payment'] });
-      toast.success('Processamento confirmado');
-    },
-  });
-
   // Estatísticas
   const estatisticas = {
     totalTransacoes: transacoes.length,
@@ -193,7 +169,6 @@ export function useSplitPayment(empresaId?: string) {
     estatisticas,
     calcularSplit,
     registrarTransacao,
-    confirmarProcessamento,
     ALIQUOTAS_SPLIT,
   };
 }
