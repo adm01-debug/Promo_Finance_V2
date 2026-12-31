@@ -10,7 +10,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { StandardTableCard } from '@/components/shared/StandardTableCard';
 import { ContaPagarForm } from '@/components/contas-pagar/ContaPagarForm';
 import { RegistrarPagamentoDialog } from '@/components/contas-pagar/RegistrarPagamentoDialog';
-import { PagarViaPixDialog } from '@/components/contas-pagar/PagarViaPixDialog';
+import { TransferenciaPixDialog } from '@/components/asaas/TransferenciaPixDialog';
 import { ContasPagarKPIs } from '@/components/contas-pagar/ContasPagarKPIs';
 import { ContasPagarList } from './ContasPagar/components/List';
 import { ContasPagarFilters } from './ContasPagar/components/Filters';
@@ -281,8 +281,17 @@ export default function ContasPagar() {
           empresaId={logic.selectedConta?.empresa_id ?? logic.empresaIdAtual}
         />
 
-        <PagarViaPixDialog
-          conta={logic.selectedConta}
+        {/* Pagar via PIX: um diálogo só (o de Transferência Pix), já com o
+            título escolhido. Antes eram dois, e o outro pedia valor + chave
+            digitada sem dizer qual título estava sendo pago (E266). */}
+        <TransferenciaPixDialog
+          empresaId={logic.selectedConta?.empresa_id ?? logic.empresaIdAtual}
+          contaPagarIdInicial={logic.selectedConta?.id ?? null}
+          valorMaximo={
+            logic.selectedConta
+              ? logic.selectedConta.valor - (logic.selectedConta.valor_pago || 0)
+              : null
+          }
           open={logic.pixDialogOpen}
           onOpenChange={logic.setPixDialogOpen}
         />

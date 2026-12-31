@@ -28,14 +28,6 @@ import { toast } from 'sonner';
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { formatCurrency } from '@/lib/formatters';
 import { Check, ChevronsUpDown } from 'lucide-react';
@@ -92,6 +84,7 @@ export function TransferenciaPixDialog({
   const [isValidKey, setIsValidKey] = useState<boolean | null>(null);
   const [contaPagarId, setContaPagarId] = useState<string>('');
   const [escolhaOpen, setEscolhaOpen] = useState(false);
+  const [buscaTitulo, setBuscaTitulo] = useState('');
   const [recusa, setRecusa] = useState<string | null>(null);
   // Chave de idempotência da INTENÇÃO de transferência: gerada ao confirmar e
   // reusada em toda retentativa, porque o proxy deduplica por
@@ -122,6 +115,13 @@ export function TransferenciaPixDialog({
     () => contas.find((c) => c.id === contaPagarId) ?? null,
     [contas, contaPagarId]
   );
+  const contasFiltradas = useMemo(() => {
+    const termo = buscaTitulo.trim().toLowerCase();
+    if (!termo) return contas;
+    return contas.filter((c) =>
+      `${c.descricao} ${c.fornecedor_nome ?? ''}`.toLowerCase().includes(termo)
+    );
+  }, [contas, buscaTitulo]);
   const saldoDaConta = contaEscolhida
     ? contaEscolhida.valor - (contaEscolhida.valor_pago || 0)
     : null;
@@ -221,12 +221,87 @@ export function TransferenciaPixDialog({
         <DialogContent className="sm:max-w-[440px]">
           <DialogHeader>
             <DialogTitle>Transferência Pix</DialogTitle>
-            <DialogDescription>Envie um Pix diretamente da conta ASAAS</DialogDescription>
+            <DialogDescription>
+              Pix de fornecedor, a partir de um título em Contas a Pagar e da chave PIX cadastrada e
+              validada no sistema.
+            </DialogDescription>
           </DialogHeader>
 
           <EmpresaDaOperacao empresaId={empresaId} />
 
           <div className="space-y-4 mt-2">
+            <div className="space-y-2">
+              <Label>Título (conta a pagar) *</Label>
+              {/* Lista simples e não `Command`/cmdk: o cmdk rola a opção com
+                  scrollIntoView, que o jsdom não tem, e o teste do diálogo
+                  quebrava antes de exercitar o envio. */}
+              <Popover open={escolhaOpen} onOpenChange={setEscolhaOpen}>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    role="combobox"
+                    aria-expanded={escolhaOpen}
+                    aria-label="Título (conta a pagar)"
+                    className="w-full justify-between font-normal"
+                    disabled={!empresaId}
+                  >
+                    <span className="truncate">
+                      {contaEscolhida
+                        ? `${contaEscolhida.descricao} — ${formatCurrency(saldoDaConta ?? 0)}`
+                        : carregandoContas
+                          ? 'Carregando títulos...'
+                          : 'Escolha o título em aberto'}
+                    </span>
+                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-[400px] p-0" align="start">
+                  <Input
+                    aria-label="Buscar título"
+                    placeholder="Buscar por descrição ou fornecedor..."
+                    className="rounded-none border-0 border-b focus-visible:ring-0"
+                    value={buscaTitulo}
+                    onChange={(e) => setBuscaTitulo(e.target.value)}
+                  />
+                  <div className="max-h-64 overflow-auto p-1" role="listbox">
+                    {contasFiltradas.length === 0 ? (
+                      <p className="px-2 py-3 text-sm text-muted-foreground">
+                        Nenhum título em aberto para esta empresa.
+                      </p>
+                    ) : (
+                      contasFiltradas.map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          role="option"
+                          aria-selected={contaPagarId === c.id}
+                          className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm hover:bg-accent"
+                          onClick={() => {
+                            setContaPagarId(c.id);
+                            setEscolhaOpen(false);
+                            setRecusa(null);
+                          }}
+                        >
+                          <Check
+                            className={cn(
+                              'h-4 w-4 shrink-0',
+                              contaPagarId === c.id ? 'opacity-100' : 'opacity-0'
+                            )}
+                          />
+                          <span className="truncate">
+                            {c.descricao}
+                            {c.fornecedor_nome ? ` · ${c.fornecedor_nome}` : ''}
+                          </span>
+                          <span className="ml-auto shrink-0 pl-2 text-xs text-muted-foreground">
+                            {formatCurrency(c.valor - (c.valor_pago || 0))}
+                          </span>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </PopoverContent>
+              </Popover>
+            </div>
             <div className="space-y-2">
               <Label>Valor (R$) *</Label>
               <Input
@@ -234,10 +309,16 @@ export function TransferenciaPixDialog({
                 type="number"
                 step="0.01"
                 min="0.01"
+                max={saldoDaConta ?? valorMaximo ?? undefined}
                 value={valor}
                 onChange={(e) => setValor(e.target.value)}
                 placeholder="100.00"
               />
+              {saldoDaConta !== null && (
+                <p className="text-xs text-muted-foreground">
+                  Saldo do título: {formatCurrency(saldoDaConta)}
+                </p>
+              )}
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-1 space-y-2">
@@ -289,10 +370,19 @@ export function TransferenciaPixDialog({
                 rows={2}
               />
             </div>
+            {recusa && (
+              <p
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{recusa}</span>
+              </p>
+            )}
             <Button
               className="w-full"
               onClick={handleConfirmar}
-              disabled={transferirPix.isPending || !chavePix || !valor}
+              disabled={transferirPix.isPending || !contaPagarId || !chavePix || !valor}
             >
               {transferirPix.isPending ? (
                 <>
@@ -312,7 +402,7 @@ export function TransferenciaPixDialog({
         isOpen={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         title="Confirmar Transferência Pix"
-        message={`Tem certeza que deseja transferir R$ ${parseFloat(valor || '0').toFixed(2)} para a chave ${chavePix}${empresaNome ? `, saindo da conta de ${empresaNome}` : ''}? Esta ação não pode ser desfeita.`}
+        message={`Tem certeza que deseja transferir R$ ${parseFloat(valor || '0').toFixed(2)} para a chave ${chavePix}${contaEscolhida ? `, pagando o título ${contaEscolhida.descricao}` : ''}${empresaNome ? `, saindo da conta de ${empresaNome}` : ''}? Esta ação não pode ser desfeita.`}
         type="danger"
         confirmText="Sim, Transferir"
         onConfirm={handleTransferir}
