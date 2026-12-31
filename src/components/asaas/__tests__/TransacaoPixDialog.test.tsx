@@ -51,7 +51,7 @@ vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
-import { TransferenciaPixDialog } from '../TransferenciaPixDialog';
+import { TransacaoPixDialog } from '../TransacaoPixDialog';
 
 const EMPRESA = '11111111-1111-4111-8111-111111111111';
 const CPF_VALIDO = '52998224725';
@@ -61,7 +61,7 @@ function renderDialogo() {
   const onOpenChange = vi.fn();
   const ui = (props: { open: boolean; onOpenChange: (v: boolean) => void }): ReactNode => (
     <QueryClientProvider client={queryClient}>
-      <TransferenciaPixDialog
+      <TransacaoPixDialog
         open={props.open}
         onOpenChange={props.onOpenChange}
         empresaId={EMPRESA}
@@ -107,7 +107,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-describe('TransferenciaPixDialog — idempotência', () => {
+describe('TransacaoPixDialog — idempotência', () => {
   it('(a) retentativa após falha carrega a mesma idempotency_key', async () => {
     mockMutateAsync.mockRejectedValueOnce(new Error('falha de rede'));
     mockMutateAsync.mockResolvedValueOnce({ id: 'tra_1' });

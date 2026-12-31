@@ -1,6 +1,6 @@
-// DIALOG: Transferência Pix ASAAS
+// DIALOG: Transação Pix ASAAS
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -20,17 +20,17 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
-import { Loader2, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Loader2, Send, AlertCircle, CheckCircle2, Check, ChevronsUpDown } from 'lucide-react';
 import { EmpresaDaOperacao } from '@/components/empresa/EscolhaDaEmpresa';
 import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 import { useAsaas } from '@/hooks/useAsaas';
 import { toast } from 'sonner';
-import { useEffect, useMemo, useState } from 'react';
+
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { formatCurrency } from '@/lib/formatters';
-import { Check, ChevronsUpDown } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+
 import { cn } from '@/lib/utils';
 import { validateCPF, validateCNPJ } from '@/lib/validators'; // Assumed to exist or I will create it
 
@@ -65,7 +65,7 @@ function motivoDaRecusa(err: unknown): string | null {
   return typeof body?.motivo === 'string' && body.motivo ? body.motivo : null;
 }
 
-export function TransferenciaPixDialog({
+export function TransacaoPixDialog({
   open,
   onOpenChange,
   empresaId,
@@ -131,8 +131,7 @@ export function TransferenciaPixDialog({
   useEffect(() => {
     if (!open) return;
     if (contaPagarIdInicial) setContaPagarId(contaPagarIdInicial);
-    setRecusa(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    $
   }, [open, contaPagarIdInicial]);
 
 
@@ -231,7 +230,7 @@ export function TransferenciaPixDialog({
 
           <div className="space-y-4 mt-2">
             <div className="space-y-2">
-              <Label>Título (conta a pagar) *</Label>
+              <Label htmlFor="pix-titulo">Título (conta a pagar) *</Label>
               {/* Lista simples e não `Command`/cmdk: o cmdk rola a opção com
                   scrollIntoView, que o jsdom não tem, e o teste do diálogo
                   quebrava antes de exercitar o envio. */}
@@ -241,7 +240,9 @@ export function TransferenciaPixDialog({
                     variant="outline"
                     role="combobox"
                     aria-expanded={escolhaOpen}
+                    id="pix-titulo"
                     aria-label="Título (conta a pagar)"
+                    aria-controls="pix-titulos-lista"
                     className="w-full justify-between font-normal"
                     disabled={!empresaId}
                   >
@@ -263,7 +264,7 @@ export function TransferenciaPixDialog({
                     value={buscaTitulo}
                     onChange={(e) => setBuscaTitulo(e.target.value)}
                   />
-                  <div className="max-h-64 overflow-auto p-1" role="listbox">
+                  <div id="pix-titulos-lista" className="max-h-64 overflow-auto p-1" role="listbox">
                     {contasFiltradas.length === 0 ? (
                       <p className="px-2 py-3 text-sm text-muted-foreground">
                         Nenhum título em aberto para esta empresa.

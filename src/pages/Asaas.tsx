@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AntecipacaoDialog } from '@/components/asaas/AntecipacaoDialog';
-import { TransferenciaPixHistoryPanel } from '@/components/asaas/TransferenciaPixHistoryPanel';
+import { TransacaoPixHistoryPanel } from '@/components/asaas/TransacaoPixHistoryPanel';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ConfirmationDialog } from '@/components/ui/confirmation-dialog';
@@ -256,7 +256,7 @@ function AsaasDaEmpresa({ empresa }: { empresa: EmpresaEmUso }) {
           </TabsList>
 
           <TabsContent value="transfers">
-            <TransferenciaPixHistoryPanel empresaId={empresaId} />
+            <TransacaoPixHistoryPanel empresaId={empresaId} />
           </TabsContent>
 
           <TabsContent value="fila">
