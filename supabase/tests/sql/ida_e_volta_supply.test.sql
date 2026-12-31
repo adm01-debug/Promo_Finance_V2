@@ -25,13 +25,15 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
 -- superusuário, só para montar e conferir o cenário.
 CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', p::text, true),
+  SELECT set_config('role', 'none', true),
+         set_config('request.jwt.claim.sub', p::text, true),
          set_config('request.jwt.claim.role', 'authenticated', true),
          set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
          set_config('role', 'authenticated', true);
 $$;
 CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('request.jwt.claim.sub', '', true),
+  SELECT set_config('role', 'none', true),
+         set_config('request.jwt.claim.sub', '', true),
          set_config('request.jwt.claim.role', 'service_role', true),
          set_config('request.jwt.claims', '{"role":"service_role"}', true),
          set_config('role', 'service_role', true);
@@ -40,6 +42,7 @@ CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
   SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
          set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
 $$;
+SELECT pg_temp.dono();
 GRANT SELECT ON _fx TO PUBLIC;
 
 INSERT INTO auth.users (id, email)
@@ -68,8 +71,8 @@ CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb
 DECLARE v boolean;
 BEGIN
   PERFORM pg_temp.como_servico();
+  PERFORM set_config('role', 'service_role', true);
   v := public.eventos_receber(p_ev, p_tipo, 'supply', now(), jsonb_build_object('supply_pedido_compra_id', p_oc), p_dados);
-  PERFORM pg_temp.dono();
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.conta(p_oc uuid, p_n int) RETURNS uuid LANGUAGE sql AS $$
@@ -86,7 +89,6 @@ BEGIN
   END IF;
   PERFORM pg_temp.como(p_quem);
   v := public.aprovar_solicitacao_pagamento(v_sol) ->> 'status';
-  PERFORM pg_temp.dono();
   RETURN v;
 EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM;
 END $$;
@@ -363,6 +365,7 @@ CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb
 DECLARE v boolean;
 BEGIN
   PERFORM pg_temp.como_servico();
+  PERFORM set_config('role', 'service_role', true);
   v := public.eventos_receber(p_ev, p_tipo, 'supply', now(), jsonb_build_object('supply_pedido_compra_id', p_oc), p_dados);
   PERFORM pg_temp.dono();
   RETURN v;
