@@ -3,12 +3,12 @@
 --   pagamento.solicitado -> contas a pagar -> aprovação por faixa -> PIX
 --   reservado -> transferência confirmada -> pagamento.efetuado na saída
 -- O PIX aqui é simulado: a linha de asaas_transfers vira DONE por UPDATE.
---   psql "$DATABASE_URL" -f supabase/tests/sql/ida_e_volta_supply.test.sql
+--   psql "$DATABASE_URL" -f supabase/tests/sql/ida_ev_volta_supply.test.sql
 -- Postgres descartável, dentro de BEGIN/ROLLBACK.
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(26);
+SELECT plan(30);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -17,8 +17,9 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
        gen_random_uuid() AS empresa, gen_random_uuid() AS empresa2,
        gen_random_uuid() AS oc_outra, gen_random_uuid() AS ev_outra,
        gen_random_uuid() AS oc, gen_random_uuid() AS oc_pequena,
+       gen_random_uuid() AS oc_sem_alcada,
        gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena,
-       gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3;
+       gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3, gen_random_uuid() AS pag_sem_alcada;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
@@ -97,16 +98,19 @@ BEGIN
   PERFORM pg_temp.dono();
   RETURN v;
 END $$;
-CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
+CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_valor integer) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v_t uuid; v jsonb;
 BEGIN
   PERFORM pg_temp.como_servico();
   UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
-  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
+  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', p_valor, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
   PERFORM pg_temp.dono();
   RETURN v;
 END $$;
+CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE sql AS $$
+  SELECT pg_temp.confirmar_valor(p_conta, 1234)
+$$;
 
 -- 1. Ida: ordem fabricada de R$ 8.000 em duas parcelas ----------------------------------
 SELECT ok(pg_temp.receber(ev, 'pagamento.solicitado', oc, pg_temp.pedido(oc, '_t-OC-1', 8000, jsonb_build_array(
@@ -147,17 +151,27 @@ SELECT is(pg_temp.reservar(pg_temp.conta(oc, 2), 4000, '_t2') ->> 'codigo', 'par
           'saldo do fabricado espera a triagem') FROM _fx;
 
 -- 4. Volta: transferência confirmada publica pagamento.efetuado ---------------------------------
-CREATE TEMP TABLE _volta AS SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) AS r FROM _fx;
-SELECT is((SELECT r ->> 'emitido' FROM _volta), 'true', 'pagamento confirmado publica pagamento.efetuado');
-SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM _volta)),
+CREATE TEMP TABLE v_volta AS SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) AS r FROM _fx;
+SELECT is((SELECT r ->> 'emitido' FROM v_volta), 'true', 'pagamento confirmado publica pagamento.efetuado');
+SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM v_volta)),
           (SELECT oc::text FROM _fx), 'com o mesmo identificador da ordem de compra');
-SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM _volta)),
+SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM v_volta)),
           (SELECT 'pagamento.efetuado:' || oc || ':1' FROM _fx), 'com a chave da parcela que o Supply enviou');
-SELECT is((SELECT dados ->> 'supply_pagamento_id' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM _volta)),
+SELECT is((SELECT dados ->> 'supply_pagamento_id' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM v_volta)),
           (SELECT pag1::text FROM _fx), 'e com o pagamento do Supply');
 SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc::text), 1,
           'um aviso por parcela');
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
+
+-- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
+-- Mesmo fornecedor, mesmo dia: hoje já saíram 4.000, então 2.500 passa da faixa do analista.
+SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 2500, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 2500, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
+CREATE TEMP TABLE v_sem_alcada AS SELECT pg_temp.confirmar_valor(pg_temp.conta(oc_sem_alcada, 1), 2500) AS r FROM _fx;
+SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'sem aprovação na alçada não publica pagamento');
+SELECT is((SELECT r ->> 'motivo' FROM v_sem_alcada), 'sem_aprovacao_na_alcada', 'e diz por quê');
+SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_sem_alcada::text), 0,
+          'e o Supply não recebe aviso de pagamento barrado pela alçada');
 
 -- 5. Triagem aprovada libera o saldo ---------------------------------------------------------------
 SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', oc, jsonb_build_object('compra', jsonb_build_object('id', oc), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem aprovada recebida') FROM _fx;
