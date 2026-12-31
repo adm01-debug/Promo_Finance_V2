@@ -32,6 +32,24 @@
 -- acesso_auditar(p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid, p_antes jsonb, p_depois jsonb, p_origem text, p_tenant_id uuid)
 
 
+-- REVISOES DO KIT 0.23.4 (cada uma apaga o efeito dela; nenhuma apaga dado)
+-- Gatilhos que o kit 0.23.4 criou (as funcoes voltam ao texto do ar acima; os
+-- gatilhos saem para o comportamento ser o de antes do kit). Nenhum dado se perde.
+-- Gatilho antes da funcao: `drop function` recusa quando um gatilho ainda aponta para ela.
+drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
+drop trigger if exists trg_evento_inbox_processar on public.evento_inbox;
+drop trigger if exists acesso_papeis_administrador on public.acesso_papeis;
+drop trigger if exists tarefas_antes_de_gravar on public.tarefas;
+drop trigger if exists tarefas_registrar_evento on public.tarefas;
+drop trigger if exists tarefas_conferir_checklist on public.tarefas;
+drop trigger if exists tarefas_conferir_fechamento on public.tarefas;
+drop trigger if exists tarefas_conferir_coluna on public.tarefas;
+drop trigger if exists tarefas_robo_antes_de_gravar on public.tarefa_robos;
+drop trigger if exists tarefas_robo_guardar_versao on public.tarefa_robos;
+drop trigger if exists tarefas_robos_disparar on public.tarefas;
+drop trigger if exists tarefas_robos_disparar_comentario on public.tarefa_comentarios;
+
+
 -- Funcoes que o kit 0.23.4 acrescentou: nao existiam no ar antes dele, entao a volta as apaga
 -- de verdade (corpo + assinatura). Se so a assinatura antiga fosse apagada, o CREATE OR REPLACE
 -- abaixo criaria de novo uma funcao com a assinatura nova (ex.: eventos_publicar 6 args) e o
@@ -49,6 +67,12 @@ drop function if exists public.acesso_login_pendencias(boolean);
 drop function if exists public.acesso_login_situacao(uuid,text,text);
 drop function if exists public.acesso_login_vale(uuid);
 drop function if exists public.acesso_login_virou_administrador();
+-- Funcao de gatilho nao se executa por fora; o EXECUTE a anon/authenticated que a 0.23.4 deixou fica sem motivo.
+do $x$ begin
+  if to_regprocedure('public.evento_destino_ligou()') is not null then
+    execute 'revoke all on function public.evento_destino_ligou() from public, anon, authenticated';
+  end if;
+end $x$;
 drop function if exists public.evento_destino_ligou();
 drop function if exists public.eventos_contrato_ativar(text,boolean,text);
 drop function if exists public.eventos_destino_aceitar_historico(text,boolean);
@@ -71,21 +95,6 @@ drop function if exists public.tarefas_processar_acesso(uuid,text,text,jsonb,tex
 drop function if exists public.tarefas_reprocessar_erros(integer,timestamp with time zone);
 drop function if exists public.tarefas_sistema_da_casa();
 drop function if exists public.tarefas_tirar_acesso(text,uuid,jsonb);
-
--- Gatilhos que o kit 0.23.4 criou (as funcoes voltam ao texto do ar acima; os
--- gatilhos saem para o comportamento ser o de antes do kit). Nenhum dado se perde.
-drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
-drop trigger if exists trg_evento_inbox_processar on public.evento_inbox;
-drop trigger if exists acesso_papeis_administrador on public.acesso_papeis;
-drop trigger if exists tarefas_antes_de_gravar on public.tarefas;
-drop trigger if exists tarefas_registrar_evento on public.tarefas;
-drop trigger if exists tarefas_conferir_checklist on public.tarefas;
-drop trigger if exists tarefas_conferir_fechamento on public.tarefas;
-drop trigger if exists tarefas_conferir_coluna on public.tarefas;
-drop trigger if exists tarefas_robo_antes_de_gravar on public.tarefa_robos;
-drop trigger if exists tarefas_robo_guardar_versao on public.tarefa_robos;
-drop trigger if exists tarefas_robos_disparar on public.tarefas;
-drop trigger if exists tarefas_robos_disparar_comentario on public.tarefa_comentarios;
 
 CREATE OR REPLACE FUNCTION public.acesso_auditar(p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid DEFAULT NULL::uuid, p_antes jsonb DEFAULT NULL::jsonb, p_depois jsonb DEFAULT NULL::jsonb, p_origem text DEFAULT 'app'::text, p_tenant_id uuid DEFAULT NULL::uuid)
  RETURNS bigint
