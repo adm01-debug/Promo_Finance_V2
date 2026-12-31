@@ -190,6 +190,30 @@ describe('TransacaoPixDialog — idempotência', () => {
     expect(alerta.textContent).toContain('Conta encerrada por fraude');
   });
 
+  it('(E266) funcao de bloqueio ausente na producao recusa o PIX e escreve o aviso', async () => {
+    // Sem a migration 20261231223000, reservar_pix_fornecedor nao responde e o
+    // proxy devolve 500. O PIX nao pode se passar por enviado.
+    mockMutateAsync.mockRejectedValueOnce(
+      new EdgeFunctionError({
+        functionName: 'asaas-proxy',
+        status: 500,
+        code: 'POSTGRES_FUNCTION_NOT_FOUND',
+        message: 'Nao foi possivel registrar a transferencia',
+        body: {
+          code: 'POSTGRES_FUNCTION_NOT_FOUND',
+          message: 'Nao foi possivel registrar a transferencia',
+        } as never,
+      })
+    );
+    renderDialogo();
+
+    await preencherEConfirmar();
+    await waitFor(() => expect(mockMutateAsync).toHaveBeenCalledTimes(1));
+
+    const alerta = await screen.findByRole('alert');
+    expect(alerta.textContent).toContain('Nenhum PIX foi enviado');
+  });
+
   it('com mais de uma empresa, a confirmação diz de qual conta sai', async () => {
     mockEmUso.mockReturnValue({
       empresa: null,

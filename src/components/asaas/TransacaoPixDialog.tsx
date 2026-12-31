@@ -61,9 +61,23 @@ interface ContaPendente {
  * titular diferente do fornecedor, sem aprovação na alçada.
  */
 function motivoDaRecusa(err: unknown): string | null {
-  const body = (err as { body?: { motivo?: string } } | null)?.body;
-  return typeof body?.motivo === 'string' && body.motivo ? body.motivo : null;
+  const body = (err as { body?: { motivo?: string; code?: string } } | null)?.body;
+  if (typeof body?.motivo === 'string' && body.motivo) return body.motivo;
+  // POSTGRES_FUNCTION_NOT_FOUND: o proxy chamou reservar_pix_fornecedor e a
+  // funcao nao respondeu (migration do bloqueio do Singu ainda nao aplicada na
+  // producao). Sem motivo de negocio o erro virava toast e o dialogo se fechava
+  // como se o PIX tivesse saido. Aqui ele para no dialogo, escrito.
+  const code = typeof body?.code === 'string' ? body.code : '';
+  if (code === 'POSTGRES_FUNCTION_NOT_FOUND' || code === 'PGRST202' || code === '42883') {
+    return 'checagem_indisponivel';
+  }
+  return null;
 }
+
+/** Texto da recusa que fica no dialogo quando o servidor nao devolveu motivo. */
+const TEXTO_CHECAGEM_INDISPONIVEL =
+  'A checagem de segurança do PIX (chave validada e bloqueada no Singu) não respondeu agora. ' +
+  'Nenhum PIX foi enviado. Tente de novo em instantes; se continuar, avise o financeiro.';
 
 export function TransacaoPixDialog({
   open,
@@ -209,7 +223,8 @@ export function TransacaoPixDialog({
       // bloqueada no Singu, chave fora do cadastro, titular diferente, alçada).
       // Fica no diálogo, porque só o toast some antes de o usuário ler.
       const motivo = motivoDaRecusa(err);
-      if (motivo) setRecusa((err as Error).message || motivo);
+      if (motivo === 'checagem_indisponivel') setRecusa(TEXTO_CHECAGEM_INDISPONIVEL);
+      else if (motivo) setRecusa((err as Error).message || motivo);
       // handled by hook
     }
   };
