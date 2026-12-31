@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "692076755a4c6c26039617a1cad3f11ce58db8ee",
+  "commit": "83dd3ef1a6abcc0722a6eabf0310fd3e89c2350f",
   "branch": "main",
-  "data_commit": "2026-12-30T22:28:58-03:00",
+  "data_commit": "2026-12-31T05:49:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "83dd3ef",
+    "data": "2026-12-31",
+    "assunto": "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)"
+   },
    {
     "sha": "6920767",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "2e046a2",
     "data": "2026-12-29",
     "assunto": "feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)"
-   },
-   {
-    "sha": "0615a52",
-    "data": "2026-12-29",
-    "assunto": "feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)"
    }
   ],
-  "arquivos_mudados_7d": 1440,
+  "arquivos_mudados_7d": 1438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 18
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 16
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 300
+    "commits": 299
    },
    {
     "autor": "Copilot",
-    "commits": 20
+    "commits": 18
    },
    {
     "autor": "dependabot[bot]",

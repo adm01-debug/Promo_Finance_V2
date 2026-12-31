@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "692076755a4c6c26039617a1cad3f11ce58db8ee",
+  "sha": "83dd3ef1a6abcc0722a6eabf0310fd3e89c2350f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 01:37 UTC",
+  "generated_at": "2026-12-31 08:50 UTC",
   "files_total": 5693,
   "code_files": 5125,
   "code_lines": 746105
@@ -362042,10 +362042,20 @@
   }
  },
  "git": {
-  "sha": "692076755a4c6c26039617a1cad3f11ce58db8ee",
+  "sha": "83dd3ef1a6abcc0722a6eabf0310fd3e89c2350f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "83dd3ef",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "6920767",
     "date": "2026-12-30",
@@ -362521,33 +362531,20 @@
      "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql",
      "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
     ]
-   },
-   {
-    "sha": "35ce96c",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)",
-    "files": [
-     "src/components/aprovacoes/PedidoDeOutraPessoa.tsx",
-     "src/components/aprovacoes/PedidosCancelarTransferencia.tsx",
-     "src/components/aprovacoes/PedidosDesfazerPagamento.tsx",
-     "src/components/tesouraria/FluxoInterEmpresas.tsx",
-     "src/components/tesouraria/PedirCancelamentoTransferencia.tsx",
-     "src/components/tesouraria/__tests__/FluxoInterEmpresas.cancelar.test.tsx",
-     "src/hooks/__tests__/colunasReligadas.test.tsx",
-     "src/hooks/useCancelarTransferencia.ts",
-     "src/hooks/useFinancialOperations.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Aprovacoes.tsx",
-     "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
-     "supabase/tests/sql/cancelar_transferencia.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
-    4
+    3
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
@@ -362615,14 +362612,6 @@
    ],
    [
     "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
     1
    ]
   ]
