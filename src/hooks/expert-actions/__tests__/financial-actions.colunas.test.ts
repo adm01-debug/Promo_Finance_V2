@@ -64,9 +64,9 @@ beforeEach(() => {
 
 describe('criarContaPagar', () => {
   it('grava user_id do autor e data_emissao', async () => {
-    const escritas = montaCliente({ empresas: { data: { id: 'emp-1' }, error: null } });
+    const escritas = montaCliente({});
 
-    await criarContaPagar(ACTION, queryClient);
+    await criarContaPagar(ACTION, queryClient, 'emp-1');
 
     const insert = escritas.find((e) => e.tabela === 'contas_pagar' && e.metodo === 'insert');
     expect(insert?.payload).toMatchObject({
@@ -80,13 +80,28 @@ describe('criarContaPagar', () => {
 
 describe('criarContaReceber', () => {
   it('grava user_id do autor (e não created_by)', async () => {
-    const escritas = montaCliente({ empresas: { data: { id: 'emp-1' }, error: null } });
+    const escritas = montaCliente({});
 
-    await criarContaReceber(ACTION, queryClient);
+    await criarContaReceber(ACTION, queryClient, 'emp-1');
 
     const insert = escritas.find((e) => e.tabela === 'contas_receber' && e.metodo === 'insert');
     expect(insert?.payload).toMatchObject({ empresa_id: 'emp-1', user_id: 'user-1' });
     expect(insert?.payload).not.toHaveProperty('created_by');
+  });
+});
+
+describe('empresa da conta', () => {
+  it.each([
+    ['criarContaPagar', criarContaPagar],
+    ['criarContaReceber', criarContaReceber],
+  ])('%s sem empresa escolhida não grava nem procura uma', async (_nome, criar) => {
+    const escritas = montaCliente({ empresas: { data: { id: 'primeira' }, error: null } });
+
+    const r = await criar(ACTION, queryClient, null);
+
+    expect(r).toEqual({ success: false, message: 'Escolha a empresa da conta.' });
+    expect(escritas).toEqual([]);
+    expect(mockFrom).not.toHaveBeenCalledWith('empresas');
   });
 });
 

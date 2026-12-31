@@ -120,6 +120,10 @@ export interface InputSimples {
   rbt12: number;
   folha12m: number;
   ufSublimite?: number; // default 3_600_000
+  /** Anexo IV: base da CPP recolhida fora do DAS (ausente = folha12m). */
+  folha?: InputFolha;
+  /** Acima do sublimite: ICMS/ISS apurados fora do DAS. */
+  estadualMunicipal?: InputEstadualMunicipal;
   mesReferencia?: number;
   anoReferencia?: number;
 }
@@ -127,6 +131,8 @@ export interface InputSimples {
 export interface InputReforma {
   receitas: InputReceitas;
   anoReferencia: number; // 2026..2033+
+  aliquotaIcms?: number; // decimal, default 0.18 (ICMS residual da transição)
+  aliquotaIss?: number; // decimal, default 0.05 (ISS residual da transição)
   regimeEspecialReducao?: number; // 0..1 (ex 0.6 para 60% redução — saúde/educ)
   aliquotaCbsAlvo?: number; // decimal, default 0.088
   aliquotaIbsAlvo?: number; // decimal, default 0.177

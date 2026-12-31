@@ -6,7 +6,12 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/formatters';
-import type { ResultadoSimulacaoPF, SeveridadeAlertaPF } from '@/lib/tributario/pf-vinculada';
+import {
+  gerarAlertasPF,
+  PF_SALARIO_MINIMO_2026,
+  type ResultadoSimulacaoPF,
+  type SeveridadeAlertaPF,
+} from '@/lib/tributario/pf-vinculada';
 
 export interface ResultadoPfProps {
   data: ResultadoSimulacaoPF;
@@ -64,6 +69,12 @@ function Linha({
 /** Breakdown da carga tributária anual do sócio com alertas acionáveis. */
 export function ResultadoPf({ data, otimizacao, className }: ResultadoPfProps) {
   const { irpfm } = data;
+  // Alerta do próprio módulo para o pró-labore recomendado (não para o atual).
+  const alertaRecomendado = otimizacao
+    ? gerarAlertasPF(otimizacao.melhorProLaboreMensal, 0, data.rendaTotalAnual).find(
+        (a) => a.tipo === 'PRO_LABORE_BAIXO'
+      )
+    : undefined;
 
   return (
     <div className={cn('space-y-4', className)}>
@@ -109,14 +120,19 @@ export function ResultadoPf({ data, otimizacao, className }: ResultadoPfProps) {
               detalhe={`Pró-labore anual: ${formatCurrency(data.proLaboreAnual)}`}
             />
             <Linha
-              rotulo="IRRF 10% sobre dividendos"
+              rotulo="IRRF 10% retido sobre dividendos"
               valor={data.irrfDividendos}
-              detalhe={`Dividendos anuais: ${formatCurrency(data.dividendosAnuais)} · retenção acima de R$ 50.000/mês`}
+              detalhe={`Dividendos anuais: ${formatCurrency(data.dividendosAnuais)} · antecipação retida acima de R$ 50.000/mês`}
             />
             <Linha
               rotulo="Complemento IRPFM na DAA"
               valor={irpfm.complementarDaa}
               detalhe={`Mínimo devido ${formatCurrency(irpfm.impostoMinimo)} − IR já pago ${formatCurrency(irpfm.irJaPago)}`}
+            />
+            <Linha
+              rotulo="IRRF a restituir na DAA"
+              valor={0 - irpfm.restituivel}
+              detalhe="Retido acima do mínimo devido; volta no ajuste anual"
             />
             <Linha
               rotulo="Outras rendas tributadas"
@@ -148,6 +164,18 @@ export function ResultadoPf({ data, otimizacao, className }: ResultadoPfProps) {
               anual para <strong>{formatCurrency(otimizacao.melhorCarga)}</strong> — economia de{' '}
               <strong className="text-success">{formatCurrency(otimizacao.economia)}</strong>.
             </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Piso da recomendação: {formatCurrency(PF_SALARIO_MINIMO_2026)}/mês (salário mínimo de
+              2026).
+            </p>
+            {alertaRecomendado && (
+              <Alert className={cn('mt-3 border', TOM_ALERTA[alertaRecomendado.severidade])}>
+                <ShieldAlert className="h-4 w-4" aria-hidden />
+                <AlertDescription className="text-foreground/90">
+                  {alertaRecomendado.mensagem}
+                </AlertDescription>
+              </Alert>
+            )}
           </CardContent>
         </Card>
       )}
@@ -172,7 +200,8 @@ export function ResultadoPf({ data, otimizacao, className }: ResultadoPfProps) {
         <AlertDescription className="text-xs">
           Simulação conservadora de sócio único, sem considerar holding patrimonial, deduções legais
           (dependentes, saúde, previdência) nem compensações de anos anteriores. O IRPFM é apurado
-          na Declaração de Ajuste Anual, com o IR já retido no ano abatido do mínimo devido.
+          na Declaração de Ajuste Anual, com o IR já retido no ano abatido do mínimo devido; o IRRF
+          sobre dividendos que exceder esse mínimo é restituído no ajuste.
         </AlertDescription>
       </Alert>
     </div>

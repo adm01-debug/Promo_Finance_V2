@@ -8,13 +8,13 @@ import { AprovacaoRapidaMobile } from '@/components/pix-hub/AprovacaoRapidaMobil
 import { PixRecebimento } from '@/components/pix-hub/PixRecebimento';
 import { Button } from '@/components/ui/button';
 import { NovaCobrancaDialog } from '@/components/asaas/NovaCobrancaDialog';
-import { useEmpresas } from '@/hooks/useFinancialData';
+import { EscolhaDaEmpresa } from '@/components/empresa/EscolhaDaEmpresa';
+import { useEmpresaEmUso } from '@/hooks/useEmpresaEmUso';
 
 export default function PixHub() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [receiveDialogOpen, setReceiveDialogOpen] = useState(false);
-  const { data: empresas = [] } = useEmpresas();
-  const firstEmpresaId = empresas?.[0]?.id;
+  const { empresa } = useEmpresaEmUso();
 
   return (
     <div className="space-y-6">
@@ -40,12 +40,15 @@ export default function PixHub() {
           </Button>
           <Button
             onClick={() => setReceiveDialogOpen(true)}
+            disabled={!empresa}
             className="gap-2 bg-gradient-to-r from-primary to-blue-600 shadow-lg shadow-primary/20"
           >
             <Plus className="h-4 w-4" /> Receber via PIX
           </Button>
         </div>
       </div>
+
+      <EscolhaDaEmpresa />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList className="grid grid-cols-4 w-full max-w-xl bg-muted/50 p-1">
@@ -106,9 +109,10 @@ export default function PixHub() {
       </Tabs>
 
       <NovaCobrancaDialog
+        key={empresa?.id}
         open={receiveDialogOpen}
         onOpenChange={setReceiveDialogOpen}
-        empresaId={firstEmpresaId}
+        empresaId={empresa?.id}
       />
     </div>
   );

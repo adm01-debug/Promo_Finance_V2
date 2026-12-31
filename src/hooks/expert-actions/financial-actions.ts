@@ -138,22 +138,18 @@ export async function aprovarPagamento(
   };
 }
 
+/** A conta entra na empresa que a pessoa escolheu; o assistente nunca escolhe por ela. */
+const MSG_FALTA_EMPRESA = 'Escolha a empresa da conta.';
+
 export async function criarContaPagar(
   action: ExpertAction,
-  queryClient: ReturnType<typeof useQueryClient>
+  queryClient: ReturnType<typeof useQueryClient>,
+  empresaId: string | null
 ): Promise<ActionResult> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const { data: empresa, error: erroEmpresa148 } = await supabase
-    .from('empresas')
-    .select('id')
-    .eq('ativo', true)
-    .limit(1)
-    .maybeSingle();
-  if (erroEmpresa148) throw erroEmpresa148;
-
-  if (!empresa) return { success: false, message: 'Nenhuma empresa ativa encontrada.' };
+  if (!empresaId) return { success: false, message: MSG_FALTA_EMPRESA };
 
   const { error } = await supabase.from('contas_pagar').insert({
     fornecedor_nome: action.fornecedor_nome || 'Fornecedor EXPERT',
@@ -163,7 +159,7 @@ export async function criarContaPagar(
     data_emissao: todayISOLocal(),
     tipo_cobranca: (action.tipo_cobranca as TipoCobranca) || 'boleto',
     status: 'pendente',
-    empresa_id: empresa.id,
+    empresa_id: empresaId,
     user_id: user?.id ?? null,
   });
 
@@ -178,20 +174,13 @@ export async function criarContaPagar(
 
 export async function criarContaReceber(
   action: ExpertAction,
-  queryClient: ReturnType<typeof useQueryClient>
+  queryClient: ReturnType<typeof useQueryClient>,
+  empresaId: string | null
 ): Promise<ActionResult> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const { data: empresa, error: erroEmpresa } = await supabase
-    .from('empresas')
-    .select('id')
-    .eq('ativo', true)
-    .limit(1)
-    .maybeSingle();
-  if (erroEmpresa) throw erroEmpresa;
-
-  if (!empresa) return { success: false, message: 'Nenhuma empresa ativa encontrada.' };
+  if (!empresaId) return { success: false, message: MSG_FALTA_EMPRESA };
 
   const { error } = await supabase.from('contas_receber').insert({
     cliente_nome: action.cliente_nome || 'Cliente EXPERT',
@@ -201,7 +190,7 @@ export async function criarContaReceber(
     data_emissao: todayISOLocal(),
     tipo_cobranca: (action.tipo_cobranca as TipoCobranca) || 'boleto',
     status: 'pendente',
-    empresa_id: empresa.id,
+    empresa_id: empresaId,
     user_id: user?.id ?? null,
   });
 

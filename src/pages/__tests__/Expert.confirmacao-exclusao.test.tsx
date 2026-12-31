@@ -27,6 +27,9 @@ const { deleteConversa, estavel } = vi.hoisted(() => ({
   },
 }));
 
+vi.mock('@/hooks/usePerguntarEmpresa', () => ({
+  usePerguntarEmpresa: () => ({ perguntarEmpresa: vi.fn(), empresaDialog: null }),
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
 vi.mock('@/hooks/useExpertContext', () => ({

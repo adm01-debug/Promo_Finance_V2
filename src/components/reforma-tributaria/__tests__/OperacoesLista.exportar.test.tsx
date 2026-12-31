@@ -9,6 +9,9 @@ import userEvent from '@testing-library/user-event';
 
 const mockCSV = vi.hoisted(() => vi.fn());
 
+vi.mock('@/hooks/useEmpresaEmUso', () => ({
+  useEmpresaEmUso: () => ({ empresa: { id: 'emp-1' }, opcoes: [], temEscolha: false }),
+}));
 vi.mock('@/lib/export-utils', () => ({ exportToCSV: mockCSV }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/hooks/useEmpresas', () => ({ useAllEmpresas: () => ({ data: [{ id: 'emp-1' }] }) }));
