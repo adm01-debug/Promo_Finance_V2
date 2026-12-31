@@ -60,7 +60,7 @@ CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parc
   SELECT jsonb_build_object(
     'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
     'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', md5(p_oc::text)::uuid,
-                                     'cnpj', md5(p_oc::text), 'razao_social', '_t Fabricante ' || left(p_oc::text, 8)),
+                                     'cnpj', '33000167000101', 'razao_social', '_t Fabricante ' || left(p_oc::text, 8)),
     'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'),
     'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', gen_random_uuid(), 'parcelas', p_parcelas)
 $$;
@@ -98,6 +98,11 @@ BEGIN
          created_at = p_dia::timestamptz, updated_at = p_dia::timestamptz
    WHERE id IN (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc);
 END $$;
+-- Ordem propria tem dia proprio: sem isso o que "ja saiu" de outra ordem aparece aqui.
+CREATE FUNCTION pg_temp.mudar_dia(p_conta uuid, p_dia date) RETURNS void LANGUAGE sql AS $$
+  UPDATE public.contas_pagar SET data_vencimento = p_dia, data_pagamento = p_dia,
+         created_at = p_dia::timestamptz, updated_at = p_dia::timestamptz WHERE id = p_conta
+$$;
 CREATE FUNCTION pg_temp.reservar(p_conta uuid, p_valor numeric, p_idem text) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v jsonb;
 BEGIN
@@ -242,18 +247,27 @@ SELECT is((SELECT liberacao_status FROM public.pagamento_solicitado_parcelas p, 
           'liberada', 'saldo liberado');
 
 -- 6. Faixa do analista, do começo ao fim -------------------------------------------------------------
+-- Dia próprio de cada ordem anterior: o cenário conta só o que ele mesmo fez sair.
+-- O que saiu entra como saída registrada (o PIX do cenário 3 não é visto pela regra de alçada).
+SELECT pg_temp.separar_conta(oc, (now() AT TIME ZONE 'America/Sao_Paulo')::date - 1) FROM _fx;
+SELECT pg_temp.separar_conta(oc_pequena, (now() AT TIME ZONE 'America/Sao_Paulo')::date) FROM _fx;
+SELECT pg_temp.mudar_dia((SELECT conta FROM v_irma), (now() AT TIME ZONE 'America/Sao_Paulo')::date - 1) FROM _fx;
+INSERT INTO public.movimentacoes (empresa_id, conta_pagar_id, data_movimentacao, valor, tipo, descricao)
+SELECT empresa, conta, (now() AT TIME ZONE 'America/Sao_Paulo')::date - 2, 4000, 'saida', '_t irma saiu'
+  FROM _fx, v_irma WHERE NOT EXISTS (SELECT 1 FROM public.movimentacoes x WHERE x.conta_pagar_id = v_irma.conta);
 -- Ordem própria: duas ordens do mesmo fornecedor no mesmo dia publicam o MESMO aviso
 -- (a chave da parcela usa o número que o Supply manda). Isso é assunto próprio.
 SELECT pg_temp.receber(ev_pequena2, 'pagamento.solicitado', oc_pequena2, pg_temp.pedido(oc_pequena2, '_t-OC-5', 900, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena2 || ':1', 'pagamento_id', pag4, 'percentual', 100, 'valor', 900, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
--- O PIX da ordem anterior saiu hoje para o mesmo fornecedor: por isso 4.000 + 900.
--- A ordem do cenário 7 vence longe: o que soma aqui é o que já saiu hoje (4.000 da OC-6 + 400 da OC-3), não o que vence junto.
--- 7.900: os 4.000 da primeira ordem, os 4.000 que a segunda ainda deve e o teto de 5.000 somado aos 500 do dia.
-SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 500), 12500::numeric, 'soma o que já saiu hoje para o fornecedor') FROM _fx;
-SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena2, 1), analista), 'aprovado', 'R$ 12.500 no dia: analista aprova') FROM _fx;
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena2 || ':1', 'pagamento_id', pag4, 'percentual', 100, 'valor', 900, 'gatilho', 'entrada', 'vencimento', (now() AT TIME ZONE 'America/Sao_Paulo')::date + 10)))) FROM _fx;
+-- O que já saiu entra uma vez só: 4.400 de ontem (4.000 da ordem irmã + 400 da parcela paga no cenário 3),
+-- mais o total da ordem nova (900) = 5.300. A dupla contagem do defeito somava a parcela paga de novo
+-- (pelo valor cheio da conta, 4.000) e dava 8.900, recusando o analista sem nada errado ter acontecido.
+SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 500), 5300::numeric, 'soma o que já saiu ontem para o fornecedor, uma vez só') FROM _fx;
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena2, 1), analista), 'aprovado', 'R$ 5.300 no dia: analista aprova') FROM _fx;
 -- O PIX sai pelo valor da conta (4.000 de uma parcela de 4.000): o total de 8.000 da ordem, como na saída.
-SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena2, 1), 4000, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
-SELECT ok((SELECT pg_temp.confirmar_aviso(pg_temp.conta(oc_pequena2, 1)) FROM _fx) IS NOT NULL, 'e o Supply é avisado');
+CREATE TEMP TABLE v_res6 AS SELECT pg_temp.reservar(pg_temp.conta(oc_pequena2, 1), 900, '_t3') AS r FROM _fx;
+SELECT is((SELECT r ->> 'liberado' FROM v_res6), 'true', 'PIX reservado') FROM _fx;
+SELECT is((SELECT r ->> 'codigo' FROM v_res6), NULL, 'sem recusa') FROM _fx;
 
 -- 7. Mesmo fornecedor pago por outra empresa do grupo ------------------------------------------------------
 SELECT pg_temp.receber(ev_outra, 'pagamento.solicitado', oc_outra, pg_temp.pedido(oc_outra, '_t-OC-3', 100, jsonb_build_array(

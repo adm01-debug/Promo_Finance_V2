@@ -40,16 +40,12 @@ CREATE OR REPLACE FUNCTION private.valor_para_alcada(p_conta_pagar_id uuid, p_va
  SET search_path TO ''
 AS $function$
   SELECT GREATEST(
-    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q
-                         WHERE q.no_dia AND q.conta_pagar_id <> p_conta_pagar_id
-                           AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
-                                            WHERE t.conta_pagar_id = q.conta_pagar_id
-                                              AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))), 0),
-    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q
-                         WHERE q.na_semana AND q.conta_pagar_id <> p_conta_pagar_id
-                           AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
-                                            WHERE t.conta_pagar_id = q.conta_pagar_id
-                                              AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))), 0),
+    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id,
+                           COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date)) q
+                         WHERE q.no_dia AND q.conta_pagar_id <> p_conta_pagar_id), 0),
+    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id,
+                           COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date)) q
+                         WHERE q.na_semana AND q.conta_pagar_id <> p_conta_pagar_id), 0),
     (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p
       WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x
                                           WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1)
