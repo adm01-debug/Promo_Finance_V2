@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2553,
- "arestas": 11001,
+ "nos": 2554,
+ "arestas": 11002,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -230,6 +230,7 @@
   "docs/garimpo/garimpo_confere.py",
   "public/sw-push.js",
   "public/sw.js",
+  "src/components/auth/PermissionGate.hoc.tsx",
   "src/components/compras/ConferenciaRecebimento.tsx",
   "src/components/compras/PedidoCompraForm.tsx",
   "src/components/nfe/SefazStatusPanel.tsx",

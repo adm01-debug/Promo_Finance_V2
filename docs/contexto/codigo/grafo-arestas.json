@@ -1664,6 +1664,9 @@
    "src/lib/ip-mask.ts",
    "src/lib/passkeys/regras.ts"
   ],
+  "src/components/auth/PermissionGate.hoc.tsx": [
+   "src/components/auth/PermissionGate.tsx"
+  ],
   "src/components/auth/PermissionGate.tsx": [
    "src/components/ui/alert.tsx",
    "src/hooks/useAuth.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00907fbdfb49688ffdc402ad918c38ce969fa920` (2026-12-31T00:13:30Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9faf39e03311c3a4370e28d73431062910706ef` (2026-12-31T01:05:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3485), SQL (1484), Markdown (283), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3487), SQL (1484), Markdown (283), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5658 |
-| arquivos_codigo | 3638 |
-| linhas_codigo | 610042 |
+| arquivos_total | 5660 |
+| arquivos_codigo | 3640 |
+| linhas_codigo | 610085 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1324 |
 | cron_jobs | 42 |
-| testes | 1139 |
+| testes | 1140 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 283 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (886), src/pages (225), src/contexts (2)
 - hooks: src/hooks (326), src/components (28), src/pages (6)
 - servicos_logica: src/lib (351), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (752), outro (170), co-localizado (*.test) (125)
+- testes: co-localizado (__tests__) (753), outro (170), co-localizado (*.test) (125)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/aprovacoes | 0 | 0 | 14 | 37 | 0 | 15 |
 | components/asaas | 0 | 0 | 28 | 20 | 3 | 19 |
 | components/audit | 0 | 0 | 10 | 3 | 0 | 3 |
-| components/auth | 0 | 0 | 14 | 17 | 6 | 9 |
+| components/auth | 0 | 0 | 15 | 17 | 6 | 9 |
 | components/bi | 0 | 0 | 6 | 7 | 0 | 5 |
 | components/bling | 0 | 0 | 14 | 45 | 2 | 22 |
 | components/boletos | 0 | 0 | 5 | 8 | 0 | 8 |
@@ -702,6 +702,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `e9faf39` [DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)
+- 2026-12-30 `086bb5f` docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)
 - 2026-12-31 `00907fb` ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)
 - 2026-12-30 `8616d7a` fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)
 - 2026-12-30 `7420aae` fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)
@@ -715,8 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `bf0f629` fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)
 - 2026-12-29 `0b79238` fix: volta da migration da #1486 (registro operacional) (#1507)
 - 2026-12-29 `9dba2f4` chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)
-- 2026-12-29 `ded2d86` fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)
-- 2026-12-29 `7401648` fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

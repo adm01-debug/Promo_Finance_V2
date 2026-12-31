@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "00907fbdfb49688ffdc402ad918c38ce969fa920",
+  "commit": "e9faf39e03311c3a4370e28d73431062910706ef",
   "branch": "main",
-  "data_commit": "2026-12-31T00:13:30Z",
+  "data_commit": "2026-12-31T01:05:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e9faf39",
+    "data": "2026-12-31",
+    "assunto": "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)"
+   },
+   {
+    "sha": "086bb5f",
+    "data": "2026-12-30",
+    "assunto": "docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)"
+   },
    {
     "sha": "00907fb",
     "data": "2026-12-31",
@@ -121,16 +131,6 @@
     "sha": "c1be608",
     "data": "2026-12-29",
     "assunto": "fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)"
-   },
-   {
-    "sha": "745f446",
-    "data": "2026-12-29",
-    "assunto": "feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)"
-   },
-   {
-    "sha": "25d430d",
-    "data": "2026-12-29",
-    "assunto": "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)"
    }
   ],
   "arquivos_mudados_7d": 1438,
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 308
+    "commits": 304
    },
    {
     "autor": "Copilot",
-    "commits": 29
+    "commits": 24
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5658,
-  "arquivos_codigo": 3638,
-  "linhas_codigo": 610042,
+  "arquivos_total": 5660,
+  "arquivos_codigo": 3640,
+  "linhas_codigo": 610085,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 393,
   "migrations": 1324,
   "cron_jobs": 42,
-  "testes": 1139,
+  "testes": 1140,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 283
@@ -723,8 +723,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1314,
-   "linhas": 213038
+   "arquivos": 1316,
+   "linhas": 213081
   },
   "src/config": {
    "arquivos": 3,

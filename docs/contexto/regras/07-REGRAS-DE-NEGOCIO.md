@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `00907fbdfb` · branch `main` · 2026-12-31 00:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e9faf39e03` · branch `main` · 2026-12-31 01:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6377,7 +6377,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8204 testes em 861 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8206 testes em 862 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6681,7 +6681,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +561 linhas — lista completa em `context.json` | | |
+| … +562 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7070,6 +7070,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Valor, Vencimento e Parcelas */} | `src/components/asaas/NovaCobrancaDialogVincularContaReceber.tsx` |
 | reconectar) mantém os dados anteriores e não pode derrubar a página | `src/components/auth/EmpresaGuard.tsx` |
 | E-056: erro de consulta não pode virar "nenhuma sessão ativa". */} | `src/components/auth/MFASettings.tsx` |
+| * HOC de permissão para componentes que só devem montar para quem tem a | `src/components/auth/PermissionGate.hoc.tsx` |
+| permissão. Mantido como API pública: `PermissionGate` cobre o caso inline, | `src/components/auth/PermissionGate.hoc.tsx` |
 | No permission specified, allow access | `src/components/auth/PermissionGate.tsx` |
 | Provedor sem end_session_endpoint — apenas confirmamos sucesso local. | `src/components/auth/SloFailureBanner.tsx` |
 | * A versao anterior fabricava os dois a partir de banco + valor + vencimento + | `src/components/boletos/BoletoBarcode.tsx` |
@@ -7303,6 +7305,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ADCT): 2026 é ano de teste, com destaque apenas informativo. | `src/hooks/useImportacaoXMLNFe.ts` |
 | é apenas informativo (`efeito_tributario=false`). Só a partir de | `src/hooks/useImportacaoXMLNFe.ts` |
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
-| antes pelo mesmo usuário não deve ser recarregada. | `src/hooks/useImportacaoXMLNFe.ts` |
-| "Somente admins leem snapshots de índices". | `src/hooks/useIndexUsage.ts` |
-| … +960 linhas — lista completa em `context.json` | |
+| … +962 linhas — lista completa em `context.json` | |

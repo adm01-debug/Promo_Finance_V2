@@ -1028,9 +1028,9 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 14,
-   "testes": 6,
-   "linhas": 2511,
+   "arquivos": 15,
+   "testes": 7,
+   "linhas": 2531,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

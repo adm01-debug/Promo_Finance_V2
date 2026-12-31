@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "00907fbdfb49688ffdc402ad918c38ce969fa920",
+  "sha": "e9faf39e03311c3a4370e28d73431062910706ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 00:23 UTC",
-  "files_total": 5691,
-  "code_files": 5123,
-  "code_lines": 745837
+  "generated_at": "2026-12-31 01:11 UTC",
+  "files_total": 5693,
+  "code_files": 5125,
+  "code_lines": 745882
  },
  "version": "1.3.2",
- "facts_hash": "8084777ffe754b7c",
+ "facts_hash": "2ebce721c8be928e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,7 +385,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1935,
-   ".tsx": 1549,
+   ".tsx": 1551,
    ".sql": 1484,
    ".mjs": 91,
    ".py": 47,
@@ -96770,7 +96770,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1317,
+  "components_count": 1319,
   "hooks": [
    {
     "name": "useContacts",
@@ -100692,8 +100692,8 @@
   },
   {
    "module": "src/components",
-   "files": 1314,
-   "lines": 214352,
+   "files": 1316,
+   "lines": 214397,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -119221,6 +119221,14 @@
    {
     "file": "src/components/auth/MFASettings.tsx",
     "text": "E-056: erro de consulta não pode virar \"nenhuma sessão ativa\". */}"
+   },
+   {
+    "file": "src/components/auth/PermissionGate.hoc.tsx",
+    "text": "* HOC de permissão para componentes que só devem montar para quem tem a"
+   },
+   {
+    "file": "src/components/auth/PermissionGate.hoc.tsx",
+    "text": "permissão. Mantido como API pública: `PermissionGate` cobre o caso inline,"
    },
    {
     "file": "src/components/auth/PermissionGate.tsx",
@@ -168435,6 +168443,14 @@
    {
     "file": "src/components/auth/__tests__/MfaSessoesPanel.test.tsx",
     "name": "erro de leitura não vira "
+   },
+   {
+    "file": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+    "name": "withPermission"
+   },
+   {
+    "file": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+    "name": "envolve o componente no PermissionGate com a permissao informada"
    },
    {
     "file": "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx",
@@ -271318,6 +271334,17 @@
     ";\nimport { useMfaSessoes } from "
    ]
   },
+  "src/components/auth/PermissionGate.hoc.tsx": {
+   "path": "src/components/auth/PermissionGate.hoc.tsx",
+   "lines": 21,
+   "exports": [
+    "function withPermission"
+   ],
+   "rule_comments": [
+    "* HOC de permissão para componentes que só devem montar para quem tem a",
+    "permissão. Mantido como API pública: `PermissionGate` cobre o caso inline,"
+   ]
+  },
   "src/components/auth/PermissionGate.tsx": {
    "path": "src/components/auth/PermissionGate.tsx",
    "lines": 66,
@@ -271432,6 +271459,15 @@
     "sem registros: explica quando a verificação aparece",
     "mostra sessão ativa com prazo e as expiradas em ",
     "erro de leitura não vira "
+   ]
+  },
+  "src/components/auth/__tests__/PermissionGate.hoc.test.tsx": {
+   "path": "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "withPermission",
+    "envolve o componente no PermissionGate com a permissao informada"
    ]
   },
   "src/components/auth/__tests__/ProtectedRoute.mfa.test.tsx": {
@@ -361988,10 +362024,27 @@
   }
  },
  "git": {
-  "sha": "00907fbdfb49688ffdc402ad918c38ce969fa920",
+  "sha": "e9faf39e03311c3a4370e28d73431062910706ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e9faf39",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)",
+    "files": [
+     "src/components/auth/PermissionGate.hoc.tsx",
+     "src/components/auth/__tests__/PermissionGate.hoc.test.tsx"
+    ]
+   },
+   {
+    "sha": "086bb5f",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)",
+    "files": []
+   },
    {
     "sha": "00907fb",
     "date": "2026-12-30",
@@ -362473,40 +362526,6 @@
      "src/integrations/supabase/types.ts",
      "src/pages/CentroCustosArvore.tsx"
     ]
-   },
-   {
-    "sha": "845342f",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: soma para quem recebe conta pelo registro, no dia e em sete dias [DDL] (#1479)",
-    "files": [
-     "src/components/aprovacoes/QuemAssina.tsx",
-     "src/components/aprovacoes/__tests__/QuemAssina.test.tsx",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
-     "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-     "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.data.test.ts",
-     "src/components/contas-pagar/registrar-pagamento/PagamentoApprovalAlert.tsx",
-     "src/hooks/useSituacaoAprovacaoConta.ts",
-     "src/lib/alcadaPagamento.ts",
-     "src/pages/admin/AlcadaPagamentoAdmin.tsx",
-     "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
-     "supabase/tests/sql/alcada_pela_api.test.sql",
-     "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-     "supabase/tests/sql/soma_por_recebedor.test.sql",
-     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
-    ]
-   },
-   {
-    "sha": "b0d8707",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(sentry): mascara dado pessoal no envio de erro das funcoes (#1478)",
-    "files": [
-     "supabase/functions/_shared/edge-observability.ts",
-     "supabase/functions/_shared/sentry-mascara.ts",
-     "supabase/functions/_shared/sentry-mascara_test.ts",
-     "supabase/functions/_shared/sentry.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -362555,8 +362574,12 @@
     2
    ],
    [
-    "supabase/tests/sql/alcada_pela_api.test.sql",
-    2
+    "src/components/auth/PermissionGate.hoc.tsx",
+    1
+   ],
+   [
+    "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+    1
    ],
    [
     "docs/garimpo/INVENTARIO.md",
@@ -362584,10 +362607,6 @@
    ],
    [
     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
     1
    ]
   ]

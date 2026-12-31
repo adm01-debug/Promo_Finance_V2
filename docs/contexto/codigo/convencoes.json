@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (752)",
+   "co-localizado (__tests__) (753)",
    "outro (170)",
    "co-localizado (*.test) (125)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)",
+   "docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)",
    "ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)",
    "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)",
-   "fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)",
-   "feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)",
-   "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)"
+   "fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
