@@ -39,6 +39,8 @@
 | 18 | `ref_origem` | `text` | sim |  |  |  |
 | 19 | `conta_pagar_desfeita_id` | `uuid` | sim |  |  | Conta que este pagamento quitava antes de ser desfeito. |
 | 20 | `estorno_de` | `uuid` | sim |  |  | Lançamento contrário: aponta o pagamento desfeito. |
+| 21 | `conta_receber_desfeita_id` | `uuid` | sim |  |  | A conta que este recebimento quitava, antes de ser devolvido. |
+| 22 | `transacao_bancaria_id` | `uuid` | sim |  |  | A linha do extrato que mostra este lançamento automático do Asaas. |
 
 
 ## Constraints
@@ -53,10 +55,12 @@
 | movimentacoes_centro_custo_id_fkey | FOREIGN KEY | `FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_conta_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_bancaria_id) REFERENCES contas_bancarias(id)` | NO ACTION | NO ACTION | sim |
 | movimentacoes_conta_pagar_desfeita_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_pagar_desfeita_id) REFERENCES contas_pagar(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
+| movimentacoes_conta_receber_desfeita_id_fkey | FOREIGN KEY | `FOREIGN KEY (conta_receber_desfeita_id) REFERENCES contas_receber(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | movimentacoes_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | movimentacoes_estorno_de_fkey | FOREIGN KEY | `FOREIGN KEY (estorno_de) REFERENCES movimentacoes(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | movimentacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | movimentacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['entrada'::text, 'saida'::text]))` |  |  | sim |
+| movimentacoes_transacao_bancaria_id_fkey | FOREIGN KEY | `FOREIGN KEY (transacao_bancaria_id) REFERENCES transacoes_bancarias(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | movimentacoes_valor_positivo | CHECK | `CHECK (valor > 0::numeric)` |  |  | sim |
 
 
@@ -88,10 +92,13 @@
 | idx_movimentacoes_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_movimentacoes_empresa_id ON public.movimentacoes USING btree (empresa_id)` |
 | idx_movimentacoes_ref_origem | btree | ref_origem | não | sim | `(ref_origem IS NOT NULL)` | `CREATE INDEX idx_movimentacoes_ref_origem ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem IS NOT NULL)` |
 | idx_movimentacoes_transferencia_id_fk | btree | transferencia_id | não | sim |  | `CREATE INDEX idx_movimentacoes_transferencia_id_fk ON public.movimentacoes USING btree (transferencia_id)` |
+| movimentacoes_cobranca_unica | btree | ref_origem | sim | sim | `(ref_origem ~~ 'cobranca%'::text)` | `CREATE UNIQUE INDEX movimentacoes_cobranca_unica ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem ~~ 'cobranca%'::text)` |
 | movimentacoes_conta_desfeita | btree | conta_pagar_desfeita_id | não | sim | `(conta_pagar_desfeita_id IS NOT NULL)` | `CREATE INDEX movimentacoes_conta_desfeita ON public.movimentacoes USING btree (conta_pagar_desfeita_id) WHERE (conta_pagar_desfeita_id IS NOT NULL)` |
+| movimentacoes_do_extrato | btree | transacao_bancaria_id | sim | sim | `(transacao_bancaria_id IS NOT NULL)` | `CREATE UNIQUE INDEX movimentacoes_do_extrato ON public.movimentacoes USING btree (transacao_bancaria_id) WHERE (transacao_bancaria_id IS NOT NULL)` |
 | movimentacoes_estorno_unico | btree | estorno_de | sim | sim | `(estorno_de IS NOT NULL)` | `CREATE UNIQUE INDEX movimentacoes_estorno_unico ON public.movimentacoes USING btree (estorno_de) WHERE (estorno_de IS NOT NULL)` |
 | movimentacoes_pix_unico | btree | ref_origem | sim | sim | `(ref_origem ~~ 'pix:%'::text)` | `CREATE UNIQUE INDEX movimentacoes_pix_unico ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem ~~ 'pix:%'::text)` |
 | movimentacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX movimentacoes_pkey ON public.movimentacoes USING btree (id)` |
+| movimentacoes_receber_desfeita | btree | conta_receber_desfeita_id | não | sim | `(conta_receber_desfeita_id IS NOT NULL)` | `CREATE INDEX movimentacoes_receber_desfeita ON public.movimentacoes USING btree (conta_receber_desfeita_id) WHERE (conta_receber_desfeita_id IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -144,6 +151,7 @@
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_contabilizar_movimentacao | AFTER | INSERT | ROW | enabled | public.contabilizar_movimentacao |
 | trg_lancamento_de_pix_protegido | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.lancamento_de_pix_protegido |
+| trg_lancamento_encontra_extrato | AFTER | INSERT | ROW | enabled | private.extrato_encontra_lancamento |
 | trg_movimentacao_de_pagamento | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_de_pagamento |
 | trg_movimentacao_desfeita_protegida | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.movimentacao_desfeita_protegida |
 | trg_movimentacao_origem_guard | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_movimentacao_origem_guard |

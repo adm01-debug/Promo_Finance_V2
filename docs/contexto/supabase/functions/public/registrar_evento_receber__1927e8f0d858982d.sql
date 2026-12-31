@@ -9,9 +9,6 @@ DECLARE
   v_empresa uuid;
   v_found boolean;
 BEGIN
-  IF v_uid IS NULL THEN
-    RAISE EXCEPTION 'Acesso negado: autenticacao requerida';
-  END IF;
   IF p_conta_id IS NULL THEN
     RAISE EXCEPTION 'Conta nao informada';
   END IF;
@@ -22,7 +19,11 @@ BEGIN
   IF NOT COALESCE(v_found, false) THEN
     RAISE EXCEPTION 'Conta a receber inexistente';
   END IF;
-  IF v_empresa IS NOT NULL AND NOT public.empresa_acessivel(v_empresa) THEN
+
+  -- Guarda so para quem veio como pessoa. Servico (sem auth.uid()) escreve o log.
+  IF v_uid IS NOT NULL
+     AND v_empresa IS NOT NULL
+     AND NOT public.empresa_acessivel(v_empresa) THEN
     RAISE EXCEPTION 'Acesso negado a empresa da conta informada';
   END IF;
 

@@ -101,6 +101,7 @@
 | public.historico_conciliacao_ia | historico_conciliacao_ia_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.logs_baixa_automatica | logs_baixa_automatica_conta_receber_id_fkey | conta_receber_id | SET NULL |
 | public.movimentacoes | fk_movimentacoes_conta_receber | conta_receber_id | SET NULL |
+| public.movimentacoes | movimentacoes_conta_receber_desfeita_id_fkey | conta_receber_desfeita_id | RESTRICT |
 | public.negativacoes | negativacoes_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.protestos | protestos_conta_receber_id_fkey | conta_receber_id | NO ACTION |
 | public.regua_cobranca_status | regua_cobranca_status_conta_receber_id_fkey | conta_receber_id | NO ACTION |
@@ -171,6 +172,7 @@
 | set_updated_at_f4f31d38308fe5dff30a | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_audit_contas_receber | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_cobranca_tenta_de_novo_no_caixa | AFTER | UPDATE | ROW | enabled | private.tenta_de_novo_no_caixa |
 | trg_contas_receber_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_receber_transicao_status |
 
 

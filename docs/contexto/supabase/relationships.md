@@ -203,8 +203,10 @@
 | public.movimentacoes | centro_custo_id | public.centros_custo | id | SET NULL | NO ACTION |
 | public.movimentacoes | conta_bancaria_id | public.contas_bancarias | id | NO ACTION | NO ACTION |
 | public.movimentacoes | conta_pagar_desfeita_id | public.contas_pagar | id | RESTRICT | NO ACTION |
+| public.movimentacoes | conta_receber_desfeita_id | public.contas_receber | id | RESTRICT | NO ACTION |
 | public.movimentacoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.movimentacoes | estorno_de | public.movimentacoes | id | RESTRICT | NO ACTION |
+| public.movimentacoes | transacao_bancaria_id | public.transacoes_bancarias | id | SET NULL | NO ACTION |
 | public.n8n_dispatch_logs | config_id | public.n8n_workflow_configs | id | SET NULL | NO ACTION |
 | public.n8n_workflow_configs | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.negativacoes | cliente_id | public.clientes | id | NO ACTION | NO ACTION |

@@ -16,7 +16,7 @@ BEGIN
   IF m.deleted_at IS NOT NULL OR m.transferencia_id IS NOT NULL
      OR m.origem = 'transferencia' OR m.empresa_id IS NULL
      -- Pagamento desfeito e o seu contrário: um anula o outro, nada a contabilizar.
-     OR m.estorno_de IS NOT NULL OR m.conta_pagar_desfeita_id IS NOT NULL
+     OR m.estorno_de IS NOT NULL OR m.conta_pagar_desfeita_id IS NOT NULL OR m.conta_receber_desfeita_id IS NOT NULL
      OR COALESCE(m.valor, 0) <= 0 THEN
     RETURN 'ignorada';
   END IF;

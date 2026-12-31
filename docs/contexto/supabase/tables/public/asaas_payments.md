@@ -99,6 +99,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_60e90ad3dec9516f2ca9 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_cobranca_entra_no_caixa | AFTER | INSERT OR UPDATE | ROW | enabled | private.cobranca_entra_no_caixa |
 
 
 ## Grants

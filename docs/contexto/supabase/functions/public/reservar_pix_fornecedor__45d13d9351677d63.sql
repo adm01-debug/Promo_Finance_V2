@@ -79,6 +79,17 @@ BEGIN
       'mensagem', 'O fornecedor não tem chave PIX cadastrada.');
   END IF;
 
+
+  -- E266: o bloqueio do Singu vale pela CHAVE, nao pela ligacao do fornecedor com o Singu.
+  DECLARE
+    v_bloqueio text := private.chave_bloqueada_no_singu(v_chave.chave_pix, v_chave.tipo_chave);
+  BEGIN
+    IF v_bloqueio IS NOT NULL THEN
+      RETURN jsonb_build_object('liberado', false, 'codigo', 'chave_bloqueada_no_singu',
+        'mensagem', format('A chave PIX %s está bloqueada no Singu: %s. Nenhum pagamento sai para ela até a chave ser liberada ou trocada.',
+          v_chave.chave_pix, v_bloqueio));
+    END IF;
+  END;
   IF v_chave.status <> 'validada' THEN
     RETURN jsonb_build_object('liberado', false, 'codigo', 'chave_aguardando_validacao',
       'mensagem', 'A chave PIX do fornecedor aguarda a validação por videochamada gravada.');

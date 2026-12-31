@@ -64,6 +64,7 @@
 | public.contas_receber | fk_contas_receber_transacao_conciliada | transacao_conciliada_id | SET NULL |
 | public.divergencias_conciliacao | divergencias_conciliacao_transacao_id_fkey | transacao_id | NO ACTION |
 | public.feedback_conciliacao_ia | feedback_conciliacao_ia_transacao_id_fkey | transacao_id | NO ACTION |
+| public.movimentacoes | movimentacoes_transacao_bancaria_id_fkey | transacao_bancaria_id | SET NULL |
 
 
 ## Índices
@@ -123,6 +124,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_audit_transacoes_bancarias | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_extrato_encontra_lancamento | AFTER | INSERT | ROW | enabled | private.extrato_encontra_lancamento |
 
 
 ## Grants

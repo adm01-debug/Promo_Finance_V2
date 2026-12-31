@@ -22,7 +22,9 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.fornecedor_chaves_pix.fornecedor_chaves_pix_fornecedor_id_fkey | FK sem índice nas colunas ['fornecedor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.fornecedor_creditos.fornecedor_creditos_fornecedor_id_fkey | FK sem índice nas colunas ['fornecedor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.movimentacoes.movimentacoes_conta_pagar_desfeita_id_fkey | FK sem índice nas colunas ['conta_pagar_desfeita_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.movimentacoes.movimentacoes_conta_receber_desfeita_id_fkey | FK sem índice nas colunas ['conta_receber_desfeita_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.movimentacoes.movimentacoes_estorno_de_fkey | FK sem índice nas colunas ['estorno_de']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.movimentacoes.movimentacoes_transacao_bancaria_id_fkey | FK sem índice nas colunas ['transacao_bancaria_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.n8n_workflow_configs.n8n_workflow_configs_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pagamentos_desfeitos.pagamentos_desfeitos_movimentacao_id_fkey | FK sem índice nas colunas ['movimentacao_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pagamentos_nao_realizados.pagamentos_nao_realizados_conta_pagar_id_fkey | FK sem índice nas colunas ['conta_pagar_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

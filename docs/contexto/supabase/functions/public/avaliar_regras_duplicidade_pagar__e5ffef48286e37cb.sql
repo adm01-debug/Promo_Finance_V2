@@ -20,30 +20,37 @@ BEGIN
       FROM public.regras_duplicidade r
       WHERE r.empresa_id = p_novo.empresa_id
         AND COALESCE(r.ativa, true)
-        AND cardinality(r.campos_validacao) > 0
+        AND COALESCE(array_length(r.campos_validacao, 1), 0) > 0
         AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[]
     ), legado AS (
-      -- configuracoes_duplicidade.campos_validacao e jsonb no ambiente real
-      -- (20260518173107); so regras_duplicidade e text[]. Mantem o cast do
-      -- jsonb para o array nativo.
-      SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array'
-                  THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao))
-                  ELSE ARRAY[]::text[] END AS campos,
-             c.tolerancia_dias * 1440 AS tempo,
-             'configuracoes_duplicidade'::text AS origem, c.created_at, c.id
+      -- Sem checar o tipo da coluna (text[] no replay, jsonb em produção): a linha vira
+      -- jsonb e os campos saem de um caminho que serve para os dois formatos.
+      SELECT COALESCE(
+               -- to_jsonb() converte text[] e jsonb para o MESMO array JSON; não há
+               -- adivinhação de tipo nem cast que só valha em um dos ambientes.
+               ARRAY(SELECT e.v FROM jsonb_array_elements_text(
+                       CASE jsonb_typeof(to_jsonb(c0) -> 'campos_validacao')
+                         WHEN 'array' THEN to_jsonb(c0) -> 'campos_validacao'
+                         WHEN 'string' THEN (to_jsonb(c0) ->> 'campos_validacao')::jsonb
+                         ELSE NULL END) e(v)),
+               ARRAY[]::text[]) AS campos,
+             c0.tolerancia_dias * 1440 AS tempo,
+             'configuracoes_duplicidade'::text AS origem, c0.created_at, c0.id
       FROM (
-        SELECT c0.* FROM public.configuracoes_duplicidade c0
-        WHERE c0.empresa_id = p_novo.empresa_id AND c0.ativo
-        ORDER BY c0.versao DESC, c0.created_at DESC
+        SELECT c1.* FROM public.configuracoes_duplicidade c1
+        WHERE c1.empresa_id = p_novo.empresa_id AND c1.ativo
+        ORDER BY c1.versao DESC, c1.created_at DESC
         LIMIT 1
-      ) c
-      WHERE c.tolerancia_dias > 0
+      ) c0
+      CROSS JOIN LATERAL (SELECT c0.tolerancia_dias AS tolerancia_dias,
+                                 c0.created_at AS created_at, c0.id AS id) x
+      WHERE x.tolerancia_dias > 0
         AND NOT EXISTS (SELECT 1 FROM ativas)
     )
     SELECT a.campos, a.tempo, a.origem, a.created_at, a.id FROM ativas a
     UNION ALL
     SELECT l.campos, l.tempo, l.origem, l.created_at, l.id FROM legado l
-    WHERE cardinality(l.campos) > 0
+    WHERE COALESCE(array_length(l.campos, 1), 0) > 0
       AND l.campos <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[]
     ORDER BY created_at, id
   LOOP

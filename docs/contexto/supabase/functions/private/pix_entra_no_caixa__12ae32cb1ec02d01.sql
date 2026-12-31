@@ -8,14 +8,18 @@ DECLARE
   v_conta_bancaria uuid;
   v_descricao text;
   v_cancelada boolean;
+  v_ja_lancado numeric;
   m public.movimentacoes%ROWTYPE;
 BEGIN
   IF NEW.empresa_id IS NULL OR NEW.valor IS NULL THEN
     RETURN NULL;
   END IF;
+  -- Extrato, conciliação e aviso do banco ao mesmo tempo: um de cada vez.
+  PERFORM pg_advisory_xact_lock(hashtextextended('caixa_asaas:' || NEW.empresa_id, 0));
+  PERFORM 1 FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id FOR UPDATE;
   -- O lançamento em vigor deste PIX, se houver.
   SELECT * INTO m FROM public.movimentacoes x
-   WHERE x.ref_origem = 'pix:' || NEW.id AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.estorno_de = x.id) FOR UPDATE;
+   WHERE x.ref_origem = 'pix:' || NEW.id AND NOT EXISTS (SELECT 1 FROM public.movimentacoes e WHERE e.estorno_de = x.id);
   -- O banco voltou atrás depois de confirmar: entra o contrário, e a conta reabre.
   IF NEW.status <> 'DONE' THEN
     IF m.id IS NOT NULL THEN
@@ -33,15 +37,20 @@ BEGIN
     END IF;
     RETURN NULL;
   END IF;
-  IF m.id IS NOT NULL THEN
+  IF m.id IS NOT NULL OR private.extrato_ja_lancou(NEW.conta_pagar_id, NULL, NEW.valor, 'pix:' || NEW.id) THEN
     RETURN NULL;   -- já está no caixa
   END IF;
   -- A conta Asaas da empresa, em Contas Bancárias. Sem ela, a saída entra sem conta e o saldo não se mexe.
-  SELECT b.id INTO v_conta_bancaria FROM public.contas_bancarias b
-   WHERE b.empresa_id = NEW.empresa_id AND COALESCE(b.ativo, true)
-     AND (b.codigo_banco = '461' OR concat_ws(' ', b.banco, b.nome) ILIKE '%asaas%')
-   ORDER BY b.codigo_banco = '461' DESC NULLS LAST, b.created_at LIMIT 1;
+  v_conta_bancaria := private.conta_asaas(NEW.empresa_id);
   SELECT c.descricao, c.status = 'cancelado' INTO v_descricao, v_cancelada FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id;
+  -- Já tem saída lançada e não cabe outra: pode ser esta mesma. Uma pessoa decide.
+  SELECT sum(x.valor) INTO v_ja_lancado FROM public.movimentacoes x WHERE x.conta_pagar_id = NEW.conta_pagar_id AND x.tipo = 'saida' AND x.deleted_at IS NULL;
+  IF v_ja_lancado > 0 AND v_ja_lancado + NEW.valor > (SELECT c.valor FROM public.contas_pagar c WHERE c.id = NEW.conta_pagar_id) + 0.01 THEN
+    PERFORM private.avisa_financeiro(NEW.empresa_id, NEW.conta_pagar_id, 'pix_sem_caixa', 'Pagamento pode estar em dobro',
+      format('O banco confirmou o PIX de R$ %s (%s), e a conta já tem R$ %s pagos. Não lancei de novo. Se o lançamento que está lá for este mesmo PIX, desfaça-o, e este entra sozinho. Se for outro dinheiro, o fornecedor recebeu a mais.',
+             translate(to_char(NEW.valor, 'FM999,999,999,990.00'), ',.', '.,'), COALESCE(v_descricao, 'sem descrição'), translate(to_char(v_ja_lancado, 'FM999,999,999,990.00'), ',.', '.,')), 'conta_pagar');
+    RETURN NULL;
+  END IF;
   BEGIN
     PERFORM set_config('app.pix_confirmado', COALESCE(NEW.conta_pagar_id::text, ''), true);
     INSERT INTO public.movimentacoes (empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, descricao, conta_pagar_id, origem, observacoes, ref_origem, created_by)

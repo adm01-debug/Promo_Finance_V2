@@ -13,8 +13,9 @@ AS $function$
       (3, c.deleted_at IS NOT NULL OR c.status = 'cancelado', 'conta_fora_de_uso', 'A conta está cancelada ou na lixeira.', NULL),
       (4, m.origem = 'conciliacao' OR c.transacao_conciliada_id IS NOT NULL, 'conciliado',
           'O pagamento está conciliado com o extrato. Desfaça primeiro na tela Conciliação.', '/conciliacao'),
-      (5, EXISTS (SELECT 1 FROM public.asaas_transfers t
-                   WHERE t.conta_pagar_id = c.id AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED')), 'pix_enviado',
+      -- O que foi lançado à mão se desfaz mesmo com PIX na conta, desde que ele não esteja a caminho.
+      (5, COALESCE(m.ref_origem, '') LIKE 'pix:%' OR EXISTS (SELECT 1 FROM public.asaas_transfers t
+                   WHERE t.conta_pagar_id = c.id AND COALESCE(t.status, '') NOT IN ('DONE', 'FAILED', 'CANCELLED')), 'pix_enviado',
           'O dinheiro saiu por PIX. Peça a devolução a quem recebeu e registre a entrada quando ela chegar.', NULL),
       (6, EXISTS (SELECT 1 FROM public.fechamentos_tributarios f
                    WHERE f.empresa_id = m.empresa_id AND f.status = 'fechado'

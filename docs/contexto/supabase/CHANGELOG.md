@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 11:15 UTC
+
+- **colunas** adicionado (2): `public.movimentacoes.conta_receber_desfeita_id`, `public.movimentacoes.transacao_bancaria_id`
+- **colunas** alterado (1): `public.asaas_transfers.metadata`
+- **constraints** adicionado (2): `public.movimentacoes.movimentacoes_conta_receber_desfeita_id_fkey`, `public.movimentacoes.movimentacoes_transacao_bancaria_id_fkey`
+- **functions** adicionado (11): `private.chave_bloqueada_no_singu(p_chave text, p_tipo text)`, `private.cobranca_entra_no_caixa()`, `private.conta_asaas(p_empresa uuid)`, `private.e_conta_asaas(p_conta uuid)`, `private.extrato_do_banco_liga(p_trx transacoes_bancarias)`, `private.extrato_encontra_lancamento()`, `private.extrato_ja_lancou(p_conta_pagar uuid, p_conta_receber uuid, p_valor numeric, p_ref text)`, `private.lancado_pelo_asaas(p_ref text, p_estorno_de uuid)`, `private.lancamento_encontra_extrato(p_mov movimentacoes)`, `private.liga_ao_extrato(p_movimentacao uuid, p_transacao uuid)`, `private.tenta_de_novo_no_caixa()`
+- **functions** alterado (15): `private.aplica_chave_pix_singu(p_singu_empresa_id uuid)`, `private.avisa_financeiro(p_empresa uuid, p_id uuid, p_tipo text, p_titulo text, p_mensagem text, p_entidade text)`, `private.chave_pix_comparavel(p_chave text, p_tipo text)`, `private.dia_do_lancamento(p timestamp with time zone)`, `private.impedimento_desfazer(p_movimentacao_id uuid)`, `private.lancamento_de_pix_protegido()`, `private.notas_fiscais_publica_nf_autorizada_do_vinculo(p_nota_fiscal_id uuid, p_champions_pedido_id text)`, `private.pagamento_dentro_do_devido()`, `private.pix_entra_no_caixa()`, `public.avaliar_regras_duplicidade_pagar(p_novo contas_pagar)`, `public.confirmar_conciliacao_manual(p_transacao_id uuid, p_user_id uuid, p_conta_pagar_id uuid, p_conta_receber_id uuid, p_ajuste_centavos numeric)`, `public.contabilizar_movimentacao_registro(m movimentacoes)`, `public.desfazer_conciliacao_manual(p_transacao_id uuid, p_user_id uuid)`, `public.registrar_evento_receber(p_conta_id uuid, p_evento text, p_detalhes jsonb, p_tipo text, p_mensagem text, p_metadata jsonb)`, `public.reservar_pix_fornecedor(p_user_id uuid, p_empresa_id uuid, p_conta_pagar_id uuid, p_valor numeric, p_idempotency_key text, p_chave_informada text, p_descricao text, p_confirmar_duplicado boolean)`
+- **indexes** adicionado (3): `public.movimentacoes_cobranca_unica`, `public.movimentacoes_do_extrato`, `public.movimentacoes_receber_desfeita`
+- **lints** adicionado (2): `fk_without_index:public.movimentacoes.movimentacoes_conta_receber_desfeita_id_fkey`, `fk_without_index:public.movimentacoes.movimentacoes_transacao_bancaria_id_fkey`
+- **migrations** adicionado (11): `20261230120000_nf_autorizada_aviso_nao_derruba_gravacao`, `20261231200000_asaas_entra_uma_vez_no_caixa`, `20261231200100_registrar_evento_receber_servico_sem_jwt`, `20261231200200_asaas_transfers_metadata`, `20261231200300_idempotency_por_empresa_asaas`, `20261231200400_e016_faixas_da_alcada_em_dia`, `20261231200500_updated_at_onde_o_gatilho_depende`, `20261231220000_liga_regra_r13_titulos_a_receber`, `20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna`, `20261231222000_e272_nf_autorizada_chega_ao_kit`, `20261231223000_e266_bloqueio_vale_pela_chave`
+- **triggers** adicionado (5): `public.asaas_payments.trg_cobranca_entra_no_caixa`, `public.contas_pagar.trg_pix_tenta_de_novo_no_caixa`, `public.contas_receber.trg_cobranca_tenta_de_novo_no_caixa`, `public.movimentacoes.trg_lancamento_encontra_extrato`, `public.transacoes_bancarias.trg_extrato_encontra_lancamento`
+- **triggers** alterado (1): `public.movimentacoes.trg_lancamento_de_pix_protegido`
+
 ## 2026-12-30 22:26 UTC
 
 - **functions** alterado (2): `private.aplica_chave_pix_singu(p_singu_empresa_id uuid)`, `private.chave_pix_comparavel(p_chave text, p_tipo text)`

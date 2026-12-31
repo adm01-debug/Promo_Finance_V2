@@ -174,6 +174,7 @@
 | trg_contas_pagar_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_transicao_status |
 | trg_devolucao_acompanha_pagamento | AFTER | UPDATE | ROW | enabled | private.devolucao_acompanha_pagamento |
 | trg_pagamento_desfeito_refaz_encerramento | AFTER | UPDATE | ROW | enabled | private.refaz_encerramento |
+| trg_pix_tenta_de_novo_no_caixa | AFTER | UPDATE | ROW | enabled | private.tenta_de_novo_no_caixa |
 | trg_registra_saida | AFTER | UPDATE | ROW | enabled | private.registra_saida |
 | trg_registrar_bloqueio_duplicidade_pagar | BEFORE | INSERT | ROW | enabled | public.registrar_bloqueio_duplicidade_pagar |
 | trg_validar_duplicidade_pagar | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validar_duplicidade_financeira |

@@ -1317,3 +1317,14 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229230000 | [e266_chave_sem_titular_nao_derruba_sincronizacao](migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql) | 5 |
 | 20261229235000 | [nf_autorizada_publica_e_vinculo_ao_pedido](migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql) | 23 |
 | 20261230030000 | [e266_chave_sem_video_nao_derruba_sincronizacao](migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql) | 5 |
+| 20261230120000 | [nf_autorizada_aviso_nao_derruba_gravacao](migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql) | 1 |
+| 20261231200000 | [asaas_entra_uma_vez_no_caixa](migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql) | 39 |
+| 20261231200100 | [registrar_evento_receber_servico_sem_jwt](migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql) | 3 |
+| 20261231200200 | [asaas_transfers_metadata](migrations/20261231200200_asaas_transfers_metadata.sql) | 2 |
+| 20261231200300 | [idempotency_por_empresa_asaas](migrations/20261231200300_idempotency_por_empresa_asaas.sql) | 2 |
+| 20261231200400 | [e016_faixas_da_alcada_em_dia](migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql) | 3 |
+| 20261231200500 | [updated_at_onde_o_gatilho_depende](migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql) | 7 |
+| 20261231220000 | [liga_regra_r13_titulos_a_receber](migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql) | 1 |
+| 20261231221000 | [duplicidade_nao_estoura_por_tipo_da_coluna](migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql) | 4 |
+| 20261231222000 | [e272_nf_autorizada_chega_ao_kit](migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql) | 1 |
+| 20261231223000 | [e266_bloqueio_vale_pela_chave](migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql) | 6 |

@@ -16,6 +16,8 @@ DECLARE
   v_diferenca numeric;
   v_tipo_mov text;
   c_tolerancia CONSTANT numeric := 0.01;
+  v_automatico uuid;
+  v_conciliada boolean;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501';
@@ -57,6 +59,32 @@ BEGIN
       AND cr.empresa_id = v_empresa
   ) THEN
     RAISE EXCEPTION 'forbidden_conta_receber' USING ERRCODE = '42501';
+  END IF;
+
+  -- Um de cada vez, na mesma linha e na mesma conta: quem chega depois vê o que o outro fez.
+  PERFORM 1 FROM public.contas_pagar cp WHERE cp.id = p_conta_pagar_id FOR UPDATE;
+  PERFORM 1 FROM public.contas_receber cr WHERE cr.id = p_conta_receber_id FOR UPDATE;
+  SELECT tb.status = 'confirmado' INTO v_conciliada FROM public.transacoes_bancarias tb WHERE tb.id = p_transacao_id FOR UPDATE;
+  IF v_conciliada THEN
+    -- Já ligada sozinha ao lançamento desta mesma conta: nada a fazer.
+    IF EXISTS (SELECT 1 FROM public.movimentacoes m WHERE m.transacao_bancaria_id = p_transacao_id AND m.deleted_at IS NULL
+                 AND (m.conta_pagar_id = p_conta_pagar_id OR m.conta_receber_id = p_conta_receber_id)) THEN
+      RETURN;
+    END IF;
+    RAISE EXCEPTION 'Esta linha do extrato já foi conciliada' USING ERRCODE = 'P0001';
+  END IF;
+  -- O Asaas já lançou este pagamento ou recebimento: só liga os dois. Linha de outro banco é outro dinheiro.
+  IF private.e_conta_asaas(v_conta_bancaria) THEN
+    SELECT m.id INTO v_automatico FROM public.movimentacoes m
+     WHERE (m.conta_pagar_id = p_conta_pagar_id OR m.conta_receber_id = p_conta_receber_id)
+       AND m.ref_origem ~ '^(pix|cobranca):' AND m.origem <> 'conciliacao'
+       AND m.transacao_bancaria_id IS NULL AND m.deleted_at IS NULL AND abs(m.valor - v_valor_transacao) <= c_tolerancia
+     ORDER BY m.created_at LIMIT 1;
+    IF FOUND THEN
+      PERFORM private.liga_ao_extrato(v_automatico, p_transacao_id);
+      UPDATE public.transacoes_bancarias SET confirmado_por = v_uid WHERE id = p_transacao_id;
+      RETURN;
+    END IF;
   END IF;
 
   IF p_conta_pagar_id IS NOT NULL THEN

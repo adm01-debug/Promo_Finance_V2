@@ -598,10 +598,13 @@ Uso e tamanho em `stats.md`.
 | public.movimentacoes | idx_movimentacoes_empresa_id | btree | empresa_id | não | sim |  |
 | public.movimentacoes | idx_movimentacoes_ref_origem | btree | ref_origem | não | sim | `(ref_origem IS NOT NULL)` |
 | public.movimentacoes | idx_movimentacoes_transferencia_id_fk | btree | transferencia_id | não | sim |  |
+| public.movimentacoes | movimentacoes_cobranca_unica | btree | ref_origem | sim | sim | `(ref_origem ~~ 'cobranca%'::text)` |
 | public.movimentacoes | movimentacoes_conta_desfeita | btree | conta_pagar_desfeita_id | não | sim | `(conta_pagar_desfeita_id IS NOT NULL)` |
+| public.movimentacoes | movimentacoes_do_extrato | btree | transacao_bancaria_id | sim | sim | `(transacao_bancaria_id IS NOT NULL)` |
 | public.movimentacoes | movimentacoes_estorno_unico | btree | estorno_de | sim | sim | `(estorno_de IS NOT NULL)` |
 | public.movimentacoes | movimentacoes_pix_unico | btree | ref_origem | sim | sim | `(ref_origem ~~ 'pix:%'::text)` |
 | public.movimentacoes | movimentacoes_pkey | btree | id | sim | sim |  |
+| public.movimentacoes | movimentacoes_receber_desfeita | btree | conta_receber_desfeita_id | não | sim | `(conta_receber_desfeita_id IS NOT NULL)` |
 | public.mv_performance_alerts_weekly | idx_mv_performance_alerts_weekly_pkey | btree | week_start, source, severity | sim | sim |  |
 | public.n8n_dispatch_logs | idx_n8n_dispatch_logs_config_id | btree | config_id | não | sim | `(config_id IS NOT NULL)` |
 | public.n8n_dispatch_logs | idx_n8n_dispatch_logs_config_id_fk | btree | config_id | não | sim |  |

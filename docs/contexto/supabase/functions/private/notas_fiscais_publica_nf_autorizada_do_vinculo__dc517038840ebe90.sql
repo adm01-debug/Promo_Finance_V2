@@ -28,7 +28,8 @@ begin
     return null;
   end if;
 
-  v_saiu := public.eventos_publicar(
+  begin
+    v_saiu := public.eventos_publicar(
     'nf.autorizada', 'finance',
     jsonb_strip_nulls(jsonb_build_object(
       'numero',           v_nf.numero,
@@ -70,5 +71,21 @@ begin
    where id = p_nota_fiscal_id;
 
   return v_evento_id;
+  exception
+    when others then
+      -- Aviso NUNCA derruba o fato: registra a falha e devolve null, para a nota gravar.
+      begin
+        insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids)
+        values ('nf.autorizada',
+                'nf.autorizada:' || p_nota_fiscal_id::text || ':' || p_champions_pedido_id,
+                'finance', 'erro_aviso', 1,
+                jsonb_build_object('erro', sqlerrm, 'sqlstate', sqlstate),
+                jsonb_build_object('finance_nf_id', p_nota_fiscal_id::text,
+                                   'champions_pedido_id', p_champions_pedido_id));
+      exception when others then
+        raise warning 'aviso nf.autorizada nao registrado para % / %: %', p_nota_fiscal_id, p_champions_pedido_id, sqlerrm;
+      end;
+      return null;
+  end;
 end;
 $function$

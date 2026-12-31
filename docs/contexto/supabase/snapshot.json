@@ -9865,7 +9865,7 @@
         "type": "text"
       },
       {
-        "comment": "Dicionário estrutural da coluna metadata em public.asaas_transfers. Papel funcional indicado pelo identificador: metadata; o catálogo não especifica significado adicional. Tipo: jsonb. Nulabilidade: NULL permitido. Geração: não declarada como gerada. Default: '{}'::jsonb. Valores de enum: não aplicável. Restrições que envolvem a coluna: nenhuma. Não há domínio enumerado imposto pelo banco quando nenhuma restrição ou enum é listada. JSONB; as chaves e o contrato do documento não são definidos pelo tipo, salvo restrições listadas. Comentário anterior no catálogo: nenhum",
+        "comment": "Marcas da reserva do PIX a fornecedor. Hoje: {\"duplicidade_confirmada\": bool}.",
         "default": "'{}'::jsonb",
         "generated": null,
         "identity": null,
@@ -34755,6 +34755,32 @@
         "name": "estorno_de",
         "nullable": true,
         "position": 20,
+        "schema": "public",
+        "table": "movimentacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": "A conta que este recebimento quitava, antes de ser devolvido.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conta_receber_desfeita_id",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "movimentacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": "A linha do extrato que mostra este lançamento automático do Asaas.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "transacao_bancaria_id",
+        "nullable": true,
+        "position": 22,
         "schema": "public",
         "table": "movimentacoes",
         "type": "uuid"
@@ -75267,6 +75293,25 @@
       },
       {
         "columns": [
+          "conta_receber_desfeita_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (conta_receber_desfeita_id) REFERENCES contas_receber(id) ON DELETE RESTRICT",
+        "name": "movimentacoes_conta_receber_desfeita_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contas_receber",
+        "schema": "public",
+        "table": "movimentacoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "empresa_id"
         ],
         "deferrable": false,
@@ -75335,6 +75380,25 @@
         "schema": "public",
         "table": "movimentacoes",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "transacao_bancaria_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (transacao_bancaria_id) REFERENCES transacoes_bancarias(id) ON DELETE SET NULL",
+        "name": "movimentacoes_transacao_bancaria_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "transacoes_bancarias",
+        "schema": "public",
+        "table": "movimentacoes",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -86276,7 +86340,7 @@
           "search_path=public, private, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "0f3bb75193704a89",
+        "definition_sha": "5efcf1b406430579",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -86715,6 +86779,7 @@
           "cron": [],
           "db": [
             "private.aplica_encerramento",
+            "private.cobranca_entra_no_caixa",
             "private.pix_entra_no_caixa",
             "private.processa_ocorrencia"
           ],
@@ -86936,6 +87001,44 @@
         "volatility": "stable"
       },
       {
+        "args": "p_chave text, p_tipo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.aplica_chave_pix_singu",
+            "public.reservar_pix_fornecedor"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E266: motivo do bloqueio do Singu para esta chave, ou NULL. Vale pela chave, sem olhar a ligacao do fornecedor com o Singu.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a52ad226c6b9266b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "chave_bloqueada_no_singu",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_documento text",
         "callers": {
           "code": [
@@ -87003,7 +87106,8 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "private.aplica_chave_pix_singu"
+            "private.aplica_chave_pix_singu",
+            "private.chave_bloqueada_no_singu"
           ],
           "triggers": [],
           "views": []
@@ -87190,6 +87294,43 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.asaas_payments.trg_cobranca_entra_no_caixa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c94c785de8b63658",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "cobranca_entra_no_caixa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_conta_pagar_id uuid, p_total_da_conta numeric",
         "callers": {
           "code": [
@@ -87233,6 +87374,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.cobranca_entra_no_caixa",
+            "private.pix_entra_no_caixa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "45f543c58d997ce5",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "conta_asaas",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_solicitacao_id uuid, p_dupla boolean",
@@ -87790,8 +87969,11 @@
           "code_total_files": 4,
           "cron": [],
           "db": [
+            "private.cobranca_entra_no_caixa",
             "private.contas_que_somam",
+            "private.extrato_do_banco_liga",
             "private.impedimento_desfazer",
+            "private.lancamento_encontra_extrato",
             "private.pagamento_manual_exige_comprovante",
             "private.pix_entra_no_caixa",
             "public.decidir_desfazer_pagamento"
@@ -87990,6 +88172,45 @@
         "name": "dupla_libera_em",
         "owner": "postgres",
         "returns": "timestamp with time zone",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_conta uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.extrato_do_banco_liga",
+            "private.extrato_ja_lancou",
+            "public.confirmar_conciliacao_manual"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "daf6a62daba53b49",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "e_conta_asaas",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "private",
         "security_definer": true,
         "strict": false,
@@ -88258,6 +88479,119 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_trx transacoes_bancarias",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.extrato_encontra_lancamento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "fd38f8552803bb11",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "extrato_do_banco_liga",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.movimentacoes.trg_lancamento_encontra_extrato",
+            "public.transacoes_bancarias.trg_extrato_encontra_lancamento"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9cb2c562db6bc425",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "extrato_encontra_lancamento",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_conta_pagar uuid, p_conta_receber uuid, p_valor numeric, p_ref text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.cobranca_entra_no_caixa",
+            "private.pix_entra_no_caixa"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6df8aa1aa3e48db8",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "extrato_ja_lancou",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -88625,7 +88959,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "58dabbd31902abcd",
+        "definition_sha": "32de745c6860ed13",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -88703,6 +89037,44 @@
         "volatility": "stable"
       },
       {
+        "args": "p_ref text, p_estorno_de uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.extrato_do_banco_liga",
+            "private.lancamento_encontra_extrato"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "829e735c3548f2f4",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "lancado_pelo_asaas",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -88728,7 +89100,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "d71d163f18b4bd9e",
+        "definition_sha": "c72c1400f27c7ac1",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -88740,6 +89112,43 @@
         "returns": "trigger",
         "schema": "private",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_mov movimentacoes",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.extrato_encontra_lancamento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1a027cb9711a7d92",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lancamento_encontra_extrato",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "private",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -88808,6 +89217,45 @@
         "name": "liberar_parcelas",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_movimentacao uuid, p_transacao uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "private.extrato_do_banco_liga",
+            "private.lancamento_encontra_extrato",
+            "public.confirmar_conciliacao_manual"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8abfeae29825b277",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "liga_ao_extrato",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "private",
         "security_definer": true,
         "strict": false,
@@ -89083,7 +89531,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "ceb6d91b734910e2",
+        "definition_sha": "16293cdc1c4477f5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -89341,7 +89789,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a2f7219269d26431",
+        "definition_sha": "6dd4788fc90e12a0",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -89692,7 +90140,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7bf7d59e6f0328f7",
+        "definition_sha": "404bcf1c4c5c3157",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -90729,6 +91177,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.contas_pagar.trg_pix_tenta_de_novo_no_caixa",
+            "public.contas_receber.trg_cobranca_tenta_de_novo_no_caixa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9a6c89c4cdc63ad5",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tenta_de_novo_no_caixa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "private",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p text",
@@ -92156,12 +92642,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Primeiro lançamento que viola uma regra de duplicidade ativa da empresa. Lê configuracoes_duplicidade.campos_validacao como text[] ou jsonb (o tipo difere entre reprodução e produção), sem testar o tipo.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "4799b531f57a8e7e",
+        "definition_sha": "eb09e61cae4e7136",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -93898,7 +94384,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "546b5b8724fd8936",
+        "definition_sha": "81c87008f1b95dee",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -94138,7 +94624,7 @@
           "search_path=public, extensions, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f6dba773b559492e",
+        "definition_sha": "96bf904e9d0b24aa",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -94564,7 +95050,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "6ff0dc8503c341fb",
+        "definition_sha": "165b043ae749a254",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -103337,7 +103823,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "b886eff90753eaf8",
+        "definition_sha": "e6641bacf3ce4f7c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -103752,7 +104238,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "87c9c995a7856453",
+        "definition_sha": "c2aa8e0ae28fa0f1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -123453,6 +123939,20 @@
       },
       {
         "columns": [
+          "ref_origem"
+        ],
+        "definition": "CREATE UNIQUE INDEX movimentacoes_cobranca_unica ON public.movimentacoes USING btree (ref_origem) WHERE (ref_origem ~~ 'cobranca%'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "movimentacoes_cobranca_unica",
+        "predicate": "(ref_origem ~~ 'cobranca%'::text)",
+        "schema": "public",
+        "table": "movimentacoes"
+      },
+      {
+        "columns": [
           "conta_pagar_desfeita_id"
         ],
         "definition": "CREATE INDEX movimentacoes_conta_desfeita ON public.movimentacoes USING btree (conta_pagar_desfeita_id) WHERE (conta_pagar_desfeita_id IS NOT NULL)",
@@ -123462,6 +123962,20 @@
         "method": "btree",
         "name": "movimentacoes_conta_desfeita",
         "predicate": "(conta_pagar_desfeita_id IS NOT NULL)",
+        "schema": "public",
+        "table": "movimentacoes"
+      },
+      {
+        "columns": [
+          "transacao_bancaria_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX movimentacoes_do_extrato ON public.movimentacoes USING btree (transacao_bancaria_id) WHERE (transacao_bancaria_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "movimentacoes_do_extrato",
+        "predicate": "(transacao_bancaria_id IS NOT NULL)",
         "schema": "public",
         "table": "movimentacoes"
       },
@@ -123504,6 +124018,20 @@
         "method": "btree",
         "name": "movimentacoes_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "movimentacoes"
+      },
+      {
+        "columns": [
+          "conta_receber_desfeita_id"
+        ],
+        "definition": "CREATE INDEX movimentacoes_receber_desfeita ON public.movimentacoes USING btree (conta_receber_desfeita_id) WHERE (conta_receber_desfeita_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "movimentacoes_receber_desfeita",
+        "predicate": "(conta_receber_desfeita_id IS NOT NULL)",
         "schema": "public",
         "table": "movimentacoes"
       },
@@ -130099,8 +130627,20 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['conta_receber_desfeita_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.movimentacoes.movimentacoes_conta_receber_desfeita_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['estorno_de']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.movimentacoes.movimentacoes_estorno_de_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['transacao_bancaria_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.movimentacoes.movimentacoes_transacao_bancaria_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -138488,6 +139028,72 @@
         "statements": 5,
         "statements_sha": "37d0c89c813cee06",
         "version": "20261230030000"
+      },
+      {
+        "name": "nf_autorizada_aviso_nao_derruba_gravacao",
+        "statements": 1,
+        "statements_sha": "bba1e6cd2965200e",
+        "version": "20261230120000"
+      },
+      {
+        "name": "asaas_entra_uma_vez_no_caixa",
+        "statements": 39,
+        "statements_sha": "ad87c602da3359ef",
+        "version": "20261231200000"
+      },
+      {
+        "name": "registrar_evento_receber_servico_sem_jwt",
+        "statements": 3,
+        "statements_sha": "af7b53233c2ad25a",
+        "version": "20261231200100"
+      },
+      {
+        "name": "asaas_transfers_metadata",
+        "statements": 2,
+        "statements_sha": "6217b9f98dea1b22",
+        "version": "20261231200200"
+      },
+      {
+        "name": "idempotency_por_empresa_asaas",
+        "statements": 2,
+        "statements_sha": "49afab1082710572",
+        "version": "20261231200300"
+      },
+      {
+        "name": "e016_faixas_da_alcada_em_dia",
+        "statements": 3,
+        "statements_sha": "b4c0392829504e1e",
+        "version": "20261231200400"
+      },
+      {
+        "name": "updated_at_onde_o_gatilho_depende",
+        "statements": 7,
+        "statements_sha": "00f6d0bab0803259",
+        "version": "20261231200500"
+      },
+      {
+        "name": "liga_regra_r13_titulos_a_receber",
+        "statements": 1,
+        "statements_sha": "4f70238b610868df",
+        "version": "20261231220000"
+      },
+      {
+        "name": "duplicidade_nao_estoura_por_tipo_da_coluna",
+        "statements": 4,
+        "statements_sha": "090bf8cdcc9019dc",
+        "version": "20261231221000"
+      },
+      {
+        "name": "e272_nf_autorizada_chega_ao_kit",
+        "statements": 1,
+        "statements_sha": "61b7fbba2e24348e",
+        "version": "20261231222000"
+      },
+      {
+        "name": "e266_bloqueio_vale_pela_chave",
+        "statements": 6,
+        "statements_sha": "888c9644f0288725",
+        "version": "20261231223000"
       }
     ],
     "policies": [
@@ -155015,6 +155621,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_cobranca_entra_no_caixa AFTER INSERT OR UPDATE OF status ON asaas_payments FOR EACH ROW WHEN (new.status = ANY (ARRAY['RECEIVED'::text, 'REFUNDED'::text, 'CHARGEBACK'::text, 'CANCELLED'::text])) EXECUTE FUNCTION private.cobranca_entra_no_caixa()",
+        "events": "INSERT OR UPDATE",
+        "function": "private.cobranca_entra_no_caixa",
+        "level": "ROW",
+        "name": "trg_cobranca_entra_no_caixa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "asaas_payments",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER set_updated_at_4efff01553ff16302e45 BEFORE UPDATE ON asaas_reconciliation_suggestions FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -155510,6 +156127,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_pix_tenta_de_novo_no_caixa AFTER UPDATE OF valor_pago ON contas_pagar FOR EACH ROW WHEN (COALESCE(new.valor_pago, 0::numeric) < COALESCE(old.valor_pago, 0::numeric)) EXECUTE FUNCTION private.tenta_de_novo_no_caixa()",
+        "events": "UPDATE",
+        "function": "private.tenta_de_novo_no_caixa",
+        "level": "ROW",
+        "name": "trg_pix_tenta_de_novo_no_caixa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_pagar",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_registra_saida AFTER UPDATE OF status, valor_pago ON contas_pagar FOR EACH ROW EXECUTE FUNCTION private.registra_saida()",
         "events": "UPDATE",
         "function": "private.registra_saida",
@@ -155570,6 +156198,17 @@
         "function": "public.audit_trigger_generic",
         "level": "ROW",
         "name": "trg_audit_contas_receber",
+        "schema": "public",
+        "status": "enabled",
+        "table": "contas_receber",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_cobranca_tenta_de_novo_no_caixa AFTER UPDATE OF valor_recebido ON contas_receber FOR EACH ROW WHEN (COALESCE(new.valor_recebido, 0::numeric) < COALESCE(old.valor_recebido, 0::numeric)) EXECUTE FUNCTION private.tenta_de_novo_no_caixa()",
+        "events": "UPDATE",
+        "function": "private.tenta_de_novo_no_caixa",
+        "level": "ROW",
+        "name": "trg_cobranca_tenta_de_novo_no_caixa",
         "schema": "public",
         "status": "enabled",
         "table": "contas_receber",
@@ -156236,7 +156875,7 @@
         "timing": "AFTER"
       },
       {
-        "definition": "CREATE TRIGGER trg_lancamento_de_pix_protegido BEFORE INSERT OR DELETE OR UPDATE OF empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, deleted_at, conta_pagar_id, conta_receber_id, ref_origem, origem ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.lancamento_de_pix_protegido()",
+        "definition": "CREATE TRIGGER trg_lancamento_de_pix_protegido BEFORE INSERT OR DELETE OR UPDATE OF empresa_id, conta_bancaria_id, tipo, valor, data_movimentacao, deleted_at, conta_pagar_id, conta_receber_id, conta_receber_desfeita_id, transacao_bancaria_id, ref_origem, origem ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.lancamento_de_pix_protegido()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "private.lancamento_de_pix_protegido",
         "level": "ROW",
@@ -156245,6 +156884,17 @@
         "status": "enabled",
         "table": "movimentacoes",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_lancamento_encontra_extrato AFTER INSERT ON movimentacoes FOR EACH ROW WHEN (new.conta_bancaria_id IS NOT NULL AND (new.ref_origem IS NOT NULL OR new.estorno_de IS NOT NULL)) EXECUTE FUNCTION private.extrato_encontra_lancamento()",
+        "events": "INSERT",
+        "function": "private.extrato_encontra_lancamento",
+        "level": "ROW",
+        "name": "trg_lancamento_encontra_extrato",
+        "schema": "public",
+        "status": "enabled",
+        "table": "movimentacoes",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_movimentacao_de_pagamento BEFORE INSERT OR DELETE OR UPDATE ON movimentacoes FOR EACH ROW EXECUTE FUNCTION private.movimentacao_de_pagamento()",
@@ -157330,6 +157980,17 @@
         "function": "public.audit_trigger_generic",
         "level": "ROW",
         "name": "trg_audit_transacoes_bancarias",
+        "schema": "public",
+        "status": "enabled",
+        "table": "transacoes_bancarias",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_extrato_encontra_lancamento AFTER INSERT ON transacoes_bancarias FOR EACH ROW WHEN (new.conta_bancaria_id IS NOT NULL) EXECUTE FUNCTION private.extrato_encontra_lancamento()",
+        "events": "INSERT",
+        "function": "private.extrato_encontra_lancamento",
+        "level": "ROW",
+        "name": "trg_extrato_encontra_lancamento",
         "schema": "public",
         "status": "enabled",
         "table": "transacoes_bancarias",

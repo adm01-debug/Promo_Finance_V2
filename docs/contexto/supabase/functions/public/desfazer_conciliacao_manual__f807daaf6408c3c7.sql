@@ -32,6 +32,13 @@ BEGIN
     RAISE EXCEPTION 'forbidden_empresa_access' USING ERRCODE = '42501';
   END IF;
 
+  -- O que o Asaas confirmou fica no caixa: só a ligação com o extrato se desfaz.
+  UPDATE public.movimentacoes SET transacao_bancaria_id = NULL WHERE transacao_bancaria_id = p_transacao_id;
+  UPDATE public.movimentacoes m SET origem = CASE WHEN m.ref_origem LIKE 'pix:%' THEN 'pix' ELSE 'asaas' END
+   WHERE m.deleted_at IS NULL AND m.origem = 'conciliacao' AND (m.ref_origem LIKE 'pix:%' OR m.ref_origem LIKE 'cobranca%')
+     AND (m.conta_pagar_id IN (SELECT cp.id FROM public.contas_pagar cp WHERE cp.transacao_conciliada_id = p_transacao_id)
+          OR m.conta_receber_id IN (SELECT cr.id FROM public.contas_receber cr WHERE cr.transacao_conciliada_id = p_transacao_id));
+
   -- O lancamento que a confirmacao criou sai do caixa antes de reabrir o
   -- titulo, para o trigger de sincronia recalcular com o que restou.
   UPDATE public.movimentacoes
