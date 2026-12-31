@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(31);
+SELECT plan(44);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -26,7 +26,9 @@ SELECT pg_temp.nova() AS lanca, pg_temp.nova() AS analista, pg_temp.nova() AS di
        pg_temp.nova() AS oc_barrada,
        pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_barrado, pg_temp.nova() AS ev_triagem_sem_alcada, pg_temp.nova() AS ev_p3,
        pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3,
-       pg_temp.nova() AS pag_sem_alcada;
+       pg_temp.nova() AS pag_sem_alcada,
+       pg_temp.nova() AS admin, pg_temp.nova() AS ev_alta, pg_temp.nova() AS oc_alta,
+       pg_temp.nova() AS pag_alta;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
@@ -65,6 +67,9 @@ INSERT INTO public.user_roles (user_id, role, is_active)
 SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (lanca), (analista), (diretora)) v(u) ON CONFLICT DO NOTHING;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'diretora_financeira' FROM _fx ON CONFLICT DO NOTHING;
+-- O admin recebe o alerta do PIX pago fora da alçada, junto com quem aprova.
+INSERT INTO auth.users (id, email) SELECT admin, admin::text || '@teste.invalid' FROM _fx;
+INSERT INTO public.user_roles (user_id, role, is_active) SELECT admin, 'admin', true FROM _fx ON CONFLICT DO NOTHING;
 
 /* Envelope de registrar_pedido_pagamento (Supply): CNPJ so com digitos. */
 CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb,
@@ -277,6 +282,55 @@ SELECT pg_temp.receber(ev_outra, 'pagamento.solicitado', oc_outra, pg_temp.pedid
 SELECT is((SELECT erro FROM public.evento_inbox_erros e, _fx WHERE e.evento_id = ev_outra), NULL, 'segundo pagador não é recusado por fornecedor repetido');
 SELECT is((SELECT c.empresa_id FROM public.contas_pagar c WHERE c.id = (SELECT pg_temp.conta(oc_outra, 1) FROM _fx)), (SELECT empresa2 FROM _fx),
           'e a conta nasce na empresa certa');
+
+-- 8. Pago fora da alçada avisa o admin e quem aprova (E273, 10845) ---------------------------------------
+-- O dinheiro já saiu: o retorno sozinho não acorda ninguém.
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_tipo = 'conta_pagar'
+              AND a.entidade_id = pg_temp.conta(oc_barrada, 1)), 4,
+          'pago fora da alçada grava alerta para o admin e quem aprova, uma vez por pessoa');
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1)
+              AND a.mensagem LIKE '%' || pg_temp.pix_confirmado(pg_temp.conta(oc_barrada, 1))::text || '%'), 4,
+          'o alerta aponta a transferência que já saiu');
+SELECT is((SELECT count(DISTINCT a.user_id)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1)
+              AND a.user_id IN (admin, diretora, analista)), 3,
+          'chega ao admin, à diretora e ao analista');
+SELECT is((SELECT a.status FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1) AND a.user_id = admin), 'pendente',
+          'o alerta nasce pendente para o sininho');
+-- Chamar a saída de novo (a edge repete a chamada quando o retorno não é 'emitido') não repete o alerta.
+SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_barrada, 1)) ->> 'motivo' FROM _fx), 'sem_aprovacao_na_alcada',
+          'a saída repetida continua barrada');
+SELECT is((SELECT count(*)::int FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_barrada, 1)), 4,
+          'e não grava o alerta de novo');
+
+-- 9. Aprovada por R$ 4.000 e alterada para R$ 40.000: recusa na saída e avisa (10845) ---------------------
+SELECT pg_temp.receber(ev_alta, 'pagamento.solicitado', oc_alta, pg_temp.pedido(oc_alta, '_t-OC-5', 4000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_alta || ':1', 'pagamento_id', pag_alta, 'percentual', 100, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')),
+  '11444777000161', '55666777000188', '_t Fabricante Alto', NULL)) FROM _fx;
+SELECT pg_temp.chave_pix((SELECT fornecedor_id FROM public.contas_pagar, _fx WHERE id = pg_temp.conta(oc_alta, 1)),
+                        'pix@fabricantealto.invalid', '55666777000188');
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_alta, 1), diretora), 'aprovado', 'OC de R$ 4.000 aprovada pela diretora') FROM _fx;
+SELECT is(pg_temp.reservar(pg_temp.conta(oc_alta, 1), 4000, '_t5') ->> 'liberado', 'true', 'aprovada: PIX reservado') FROM _fx;
+-- O fornecedor reemite o pedido com o preço novo depois do PIX reservado.
+UPDATE public.contas_pagar SET valor = 40000 WHERE id = (SELECT pg_temp.conta(oc_alta, 1) FROM _fx);
+UPDATE public.pagamento_solicitado_parcelas SET valor_solicitado = 40000 WHERE conta_pagar_id = (SELECT pg_temp.conta(oc_alta, 1) FROM _fx);
+SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_alta, 1)) ->> 'emitido' FROM _fx), 'false',
+          'conta alterada para R$ 40.000 depois da aprovação: o Supply não recebe pagamento');
+SELECT is((SELECT pg_temp.confirmar_valor(pg_temp.conta(oc_alta, 1), 4321) ->> 'motivo' FROM _fx), 'sem_aprovacao_na_alcada',
+          'e o motivo é a alçada vigente');
+SELECT ok((SELECT count(*) FROM public.alertas a, _fx
+            WHERE a.tipo = 'alcada' AND a.entidade_id = pg_temp.conta(oc_alta, 1) AND a.user_id IN (admin, diretora)) > 0,
+          'e grava o alerta de PIX pago fora da alçada');
+SELECT pg_temp.receber(ev_triagem, 'triagem.aprovada', oc, jsonb_build_object('compra', jsonb_build_object('id', oc), 'liberacao', 'total', 'quantidade_aprovada', 100));
+
+-- 10. Barrado pelas duas pontas: quem não tem a alçada recusa na entrada e na saída (10845) ----------------
+-- O próprio analista tenta aprovar a parcela de 4.000 da OC de 8.000 (entrada) e o PIX dela é recusado.
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc, 2), analista), 'alcada_insuficiente',
+          'sem alçada: a entrada recusa a parcela de R$ 4.000 da OC de R$ 8.000') FROM _fx;
 
 SELECT * FROM finish();
 ROLLBACK;

@@ -13,46 +13,14 @@
 -- guardado; só o aviso ao Supply não sai (devolve `sem_aprovacao_na_alcada`).
 --
 -- O comprovante é guardado ANTES da conferência, de propósito: o dinheiro já saiu.
--- O que falta é decidir quem aprova (tela de aprovação), não perder a prova.
+-- O que falta é decidir quem aprova (tela de aprovação), não perder a prova. Como o
+-- dinheiro já saiu, o ramo sem aprovação também grava um alerta (`private.avisa_alcada`)
+-- para o admin e para quem aprova esta conta: o retorno sozinho não acorda ninguém.
 --
 -- O resto do corpo é o texto que está no ar (pg_get_functiondef da produção), sem
 -- tirar nem pôr nada: assinatura, autorização por role, validação do comprovante,
 -- trava de duplicidade e idempotência continuam.
 -- Volta em supabase/volta/20270101070000_e273_efetuado_confere_alcada.volta.sql.
-
--- 1b. Alçada não conta duas vezes a mesma ordem de compra.
---
--- Por que: `private.valor_para_alcada` soma, para a conta, (a) o valor pedido, (b) o
--- que já saiu para o mesmo recebedor e (c) o total da OC inteira. O item (b) já
--- contém o PIX que saiu desta mesma OC (é o mesmo dinheiro do item (c)) e as outras
--- parcelas da OC já são o resto do item (c). Numa OC de R$ 8.000 em duas parcelas de
--- R$ 4.000, o primeiro PIX já somava R$ 12.000: acima do teto de R$ 5.000 sem nada
--- errado ter acontecido, e a saída barrava pagamento que a entrada tinha aprovado.
---
--- O que muda: o item (b) só soma o que saiu em OUTRA conta do mesmo recebedor e,
--- no total da OC, só as ordens que ainda não saíram. O restante do cálculo
--- (quem soma, dia e semana, lastro, tolerância) fica como está no ar.
--- Volta em supabase/volta/20270101070000_e273_efetuado_confere_alcada.volta.sql.
-CREATE OR REPLACE FUNCTION private.valor_para_alcada(p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date)
- RETURNS numeric
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO ''
-AS $function$
-  SELECT GREATEST(
-    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id,
-                           COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date)) q
-                         WHERE q.no_dia AND q.conta_pagar_id <> p_conta_pagar_id), 0),
-    p_valor + COALESCE((SELECT sum(q.valor) FROM private.contas_que_somam(p_conta_pagar_id,
-                           COALESCE(p_dia, (now() AT TIME ZONE 'America/Sao_Paulo')::date)) q
-                         WHERE q.na_semana AND q.conta_pagar_id <> p_conta_pagar_id), 0),
-    (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p
-      WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x
-                                          WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1)
-        AND NOT EXISTS (SELECT 1 FROM public.asaas_transfers t
-                         WHERE t.conta_pagar_id = p_conta_pagar_id
-                           AND COALESCE(t.status, '') NOT IN ('FAILED', 'CANCELLED'))))
-$function$;
 
 CREATE OR REPLACE FUNCTION public.registrar_comprovante_pagamento_pix(p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamp with time zone, p_data_pagamento date DEFAULT NULL::date)
  RETURNS jsonb
@@ -125,6 +93,26 @@ BEGIN
   -- A aprovação vale na hora da volta, não a de quando o PIX foi reservado:
   -- conta aumentada depois de aprovada não paga pelo valor novo sem nova alçada.
   IF NOT private.pagamento_na_alcada(v_t.conta_pagar_id, GREATEST(COALESCE(v_t.valor, 0), v_psp.valor_solicitado), v_data_prev) THEN
+    -- O dinheiro já saiu e o Supply não vai saber. O retorno sozinho não acorda ninguém: o aviso vai para
+    -- o admin e para quem aprova nesta conta. Uma vez por transferência (reprocessar não repete o alerta).
+    IF NOT EXISTS (
+         SELECT 1 FROM public.alertas a
+          WHERE a.tipo = 'alcada' AND a.entidade_tipo = 'conta_pagar'
+            AND a.entidade_id = v_t.conta_pagar_id
+            AND a.mensagem LIKE '%' || v_t.id::text || '%'
+       ) THEN
+      PERFORM private.avisa_alcada(
+        ARRAY(SELECT u.id FROM public.user_roles u
+               WHERE u.role = 'admin'
+                 AND COALESCE(u.is_active, true) = true
+                 AND (u.expires_at IS NULL OR u.expires_at > now()))
+        || ARRAY(SELECT q FROM private.quem_aprova(v_t.conta_pagar_id) q)
+        || ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo),
+        'PIX pago fora da alçada',
+        format('Transferência %s de %s foi confirmada pelo banco e o dinheiro já saiu, mas a aprovação vigente não cobre o valor. O Supply não foi avisado. Conta a pagar %s.',
+               v_t.id, to_char(COALESCE(v_t.valor, v_psp.valor_solicitado), 'L9G999G990D00'), v_t.conta_pagar_id),
+        v_t.conta_pagar_id);
+    END IF;
     RETURN jsonb_build_object('emitido', false, 'motivo', 'sem_aprovacao_na_alcada');
   END IF;
 

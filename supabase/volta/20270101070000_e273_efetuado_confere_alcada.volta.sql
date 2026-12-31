@@ -1,8 +1,8 @@
 -- =====================================================================
 -- DESFAZER — devolve o corpo que o banco tem hoje (PG 15: pg_get_functiondef).
 -- O gatilho do kit 0207 faz a função chamar private.finance_fato_publicar, e o
--- contrato v1 (20261216120000) é o que está no banco: a volta devolve tudo isso,
--- mais o cálculo antigo de valor_para_alcada.
+-- contrato v1 (20261216120000) é o que está no banco: a volta devolve tudo isso.
+-- `private.valor_para_alcada` aparece igual ao que está no ar (a troca saiu da migration).
 -- Rode com: psql -v ON_ERROR_STOP=1 -f <este arquivo>   (o arquivo já tem BEGIN/COMMIT)
 -- =====================================================================
 BEGIN;
@@ -130,8 +130,9 @@ END;
 $function$;
 
 -- ---------------------------------------------------------------------
--- Alçada: volta o cálculo que soma a OC inteira e o que saiu (o que contava
--- duas vezes a mesma ordem de compra). Texto do banco antes desta migration.
+-- Alçada: o cálculo de `private.valor_para_alcada` NÃO é tocado por esta
+-- migration (a troca que contava a OC duas vezes saiu do arquivo em 31/12).
+-- Texto do banco antes desta migration, para quem reaplicar a volta.
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION private.valor_para_alcada(p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date)
  RETURNS numeric
