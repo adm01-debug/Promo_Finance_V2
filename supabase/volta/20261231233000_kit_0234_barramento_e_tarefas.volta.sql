@@ -1,4 +1,4 @@
--- Volta de 20261230100000_kit_0234_barramento_e_tarefas.sql (kit promo-tarefas 0.23.4).
+-- Volta de 20261231233000_kit_0234_barramento_e_tarefas.sql (kit promo-tarefas 0.23.4).
 --
 -- NAO e migration: fica em supabase/volta/ e roda so quando alguem decide desfazer.
 --
