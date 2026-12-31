@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 15:53 UTC
+
+- **config: auth_config** alterado (1): `auth_config`
+
 ## 2026-12-31 11:15 UTC
 
 - **colunas** adicionado (2): `public.movimentacoes.conta_receber_desfeita_id`, `public.movimentacoes.transacao_bancaria_id`
