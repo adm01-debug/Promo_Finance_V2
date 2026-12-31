@@ -10956,7 +10956,7 @@
     "SplitPaymentPanel"
    ],
    "export_default": "SplitPaymentPanel",
-   "linhas": 358,
+   "linhas": 346,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bba9330af82a4097668c8dd40d539e4386fb1ea3` (2026-12-31T11:40:34-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d480f3c602614eea36cb17e56134015c8bd7a1a2` (2026-12-31T15:56:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3488), SQL (1484), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3489), SQL (1484), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5662 |
-| arquivos_codigo | 3641 |
-| linhas_codigo | 610687 |
+| arquivos_total | 5663 |
+| arquivos_codigo | 3642 |
+| linhas_codigo | 610725 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1324 |
 | cron_jobs | 42 |
-| testes | 1142 |
+| testes | 1143 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (326), src/components (28), src/pages (6)
 - servicos_logica: src/lib (351), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (754), outro (170), co-localizado (*.test) (126)
+- testes: co-localizado (__tests__) (755), outro (170), co-localizado (*.test) (126)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -703,6 +703,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `d480f3c` fix: split payment deixa de gravar retenção que não aconteceu (#1544)
 - 2026-12-31 `bba9330` infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)
 - 2026-12-31 `e1fba12` chore: registra a auditoria de branches de 2026-12-31 (#1536)
 - 2026-12-31 `43f449d` fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)
@@ -717,7 +718,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `71504fc` fix: card PER/DCOMP abre a tela que ja funciona (#1523)
 - 2026-12-31 `e9faf39` [DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)
 - 2026-12-30 `086bb5f` docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)
-- 2026-12-31 `00907fb` ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

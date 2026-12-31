@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (754)",
+   "co-localizado (__tests__) (755)",
    "outro (170)",
    "co-localizado (*.test) (126)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: split payment deixa de gravar retenção que não aconteceu (#1544)",
    "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)",
    "chore: registra a auditoria de branches de 2026-12-31 (#1536)",
    "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)",
-   "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)",
-   "fix: assistente Expert volta a usar o DeepSeek (#1538)"
+   "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

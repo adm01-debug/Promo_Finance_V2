@@ -8666,7 +8666,7 @@
    "hooks_exportados": [
     "useSplitPayment"
    ],
-   "linhas": 201,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [
     "split_payment_transacoes"
