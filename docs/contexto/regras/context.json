@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a3c8540977f5f0ec7f286f4225a1af0de4a391a1",
+  "sha": "8b1ae12b6355494020913b70bc8cc825c08b1866",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 09:45 UTC",
-  "files_total": 5691,
-  "code_files": 5123,
-  "code_lines": 746211
+  "generated_at": "2026-12-31 13:12 UTC",
+  "files_total": 5692,
+  "code_files": 5124,
+  "code_lines": 746270
  },
  "version": "1.3.2",
- "facts_hash": "d0849e13357a0417",
+ "facts_hash": "5e6cd2f63bdd680b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,7 +384,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1935,
+   ".ts": 1936,
    ".tsx": 1549,
    ".sql": 1484,
    ".mjs": 91,
@@ -101989,8 +101989,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 538,
-   "lines": 88837,
+   "files": 539,
+   "lines": 88896,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -123344,6 +123344,10 @@
    {
     "file": "supabase/functions/external-data/index.ts",
     "text": "Compensating control: user must be an active member of at least one empresa."
+   },
+   {
+    "file": "supabase/functions/external-data/index.ts",
+    "text": "Teto 200 acompanha a UI (`limit: 200` em useClientesFornecedores); cortar em 50"
    },
    {
     "file": "supabase/functions/external-data/validate_contract.ts",
@@ -198244,6 +198248,14 @@
    {
     "file": "supabase/functions/executar-regua-cobranca/segredo-tempo-constante.test.ts",
     "name": "régua: x-cron-secret de comprimento diferente responde 401"
+   },
+   {
+    "file": "supabase/functions/external-data/consulta-externa.test.ts",
+    "name": "external-data: fornecedores não pedem observacoes, que só existe em customers"
+   },
+   {
+    "file": "supabase/functions/external-data/consulta-externa.test.ts",
+    "name": "external-data: limit vai até 200 e valor inválido volta ao padrão"
    },
    {
     "file": "supabase/functions/external-data/index.test.ts",
@@ -346033,6 +346045,18 @@
     "const EFD_CONTRIB_SEM_APURACAO"
    ]
   },
+  "supabase/functions/external-data/consulta-externa.test.ts": {
+   "path": "supabase/functions/external-data/consulta-externa.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "external-data: fornecedores não pedem observacoes, que só existe em customers",
+    "external-data: limit vai até 200 e valor inválido volta ao padrão"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "supabase/functions/external-data/index.test.ts": {
    "path": "supabase/functions/external-data/index.test.ts",
    "lines": 152,
@@ -346054,7 +346078,7 @@
   },
   "supabase/functions/external-data/index.ts": {
    "path": "supabase/functions/external-data/index.ts",
-   "lines": 468,
+   "lines": 474,
    "exports": [
     "interface DepsExternalData",
     "function createHandler",
@@ -346108,7 +346132,8 @@
     }
    ],
    "rule_comments": [
-    "Compensating control: user must be an active member of at least one empresa."
+    "Compensating control: user must be an active member of at least one empresa.",
+    "Teto 200 acompanha a UI (`limit: 200` em useClientesFornecedores); cortar em 50"
    ],
    "uses_service_role": true
   },
@@ -362101,10 +362126,20 @@
   }
  },
  "git": {
-  "sha": "a3c8540977f5f0ec7f286f4225a1af0de4a391a1",
+  "sha": "8b1ae12b6355494020913b70bc8cc825c08b1866",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "8b1ae12",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)",
+    "files": [
+     "supabase/functions/external-data/consulta-externa.test.ts",
+     "supabase/functions/external-data/index.ts"
+    ]
+   },
    {
     "sha": "a3c8540",
     "date": "2026-12-31",
@@ -362581,16 +362616,6 @@
      "supabase/tests/sql/desfazer_pagamento.test.sql",
      "supabase/tests/sql/pix_entra_no_caixa.test.sql"
     ]
-   },
-   {
-    "sha": "c1be608",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)",
-    "files": [
-     "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
-     "supabase/functions/asaas-proxy/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -362659,19 +362684,19 @@
     2
    ],
    [
+    "supabase/functions/external-data/consulta-externa.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-data/index.ts",
+    1
+   ],
+   [
     "src/components/asaas/TransacaoPixDialog.tsx",
     1
    ],
    [
     "src/components/asaas/TransacaoPixHistoryPanel.tsx",
-    1
-   ],
-   [
-    "src/components/asaas/TransferenciaPixDialog.tsx",
-    1
-   ],
-   [
-    "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
     1
    ]
   ]

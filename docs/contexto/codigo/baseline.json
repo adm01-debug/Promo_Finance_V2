@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3c8540977f5f0ec7f286f4225a1af0de4a391a1",
+  "commit": "8b1ae12b6355494020913b70bc8cc825c08b1866",
   "branch": "main",
-  "data_commit": "2026-12-31T06:43:18-03:00",
+  "data_commit": "2026-12-31T09:51:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "8b1ae12",
+    "data": "2026-12-31",
+    "assunto": "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)"
+   },
    {
     "sha": "a3c8540",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "05e136f",
     "data": "2026-12-29",
     "assunto": "fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)"
-   },
-   {
-    "sha": "3095102",
-    "data": "2026-12-29",
-    "assunto": "fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)"
    }
   ],
-  "arquivos_mudados_7d": 1441,
+  "arquivos_mudados_7d": 1439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 506
+    "mudancas": 504
    },
    {
     "pasta": "src/components/ui",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 298
+    "commits": 297
    },
    {
     "autor": "Copilot",
-    "commits": 13
+    "commits": 11
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5658,
-  "arquivos_codigo": 3638,
-  "linhas_codigo": 610403,
+  "arquivos_total": 5659,
+  "arquivos_codigo": 3639,
+  "linhas_codigo": 610461,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -340,7 +340,7 @@
   "tabelas": 393,
   "migrations": 1324,
   "cron_jobs": 42,
-  "testes": 1139,
+  "testes": 1140,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 283
@@ -771,8 +771,8 @@
    "linhas": 1070
   },
   "supabase/functions": {
-   "arquivos": 538,
-   "linhas": 88299
+   "arquivos": 539,
+   "linhas": 88357
   },
   "supabase/provas": {
    "arquivos": 1,

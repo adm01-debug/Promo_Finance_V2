@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3c8540977f5f0ec7f286f4225a1af0de4a391a1` (2026-12-31T06:43:18-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8b1ae12b6355494020913b70bc8cc825c08b1866` (2026-12-31T09:51:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3485), SQL (1484), Markdown (283), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3486), SQL (1484), Markdown (283), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5658 |
-| arquivos_codigo | 3638 |
-| linhas_codigo | 610403 |
+| arquivos_total | 5659 |
+| arquivos_codigo | 3639 |
+| linhas_codigo | 610461 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1324 |
 | cron_jobs | 42 |
-| testes | 1139 |
+| testes | 1140 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 283 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (326), src/components (28), src/pages (6)
 - servicos_logica: src/lib (351), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (752), outro (170), co-localizado (*.test) (125)
+- testes: co-localizado (__tests__) (752), outro (170), co-localizado (*.test) (126)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -481,7 +481,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, DEEPSEEK_API_KEY, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPENROUTER_API_KEY, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, PROMO_TAREFAS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZAPP_MENSAGENS_SECRET, ZENVIA_TOKEN
 
 ## Permissões / papéis
-- papéis no código: admin (55), alert (48), status (28), user (26), financeiro (20), system (19), visualizador (10), list (8), presentation (8), assistant (7), AMBOS (5), ORIGEM (5), progressbar (5), authenticated (4), combobox (4), dialog (4), group (4), img (4), region (4), DESTINO (3), anon (3), button (3), contador_readonly (3), diretora_financeira (3), manager (3), RESPONSAVEL (2), analista_financeiro (2), operacional (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), fornecedor (1), link (1), listbox (1), listitem (1), note (1), option (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), socio (1), sup (1), tool (1), treeitem (1), usuario (1)
+- papéis no código: admin (56), alert (48), status (28), user (26), financeiro (20), system (19), visualizador (10), list (8), presentation (8), assistant (7), AMBOS (5), ORIGEM (5), progressbar (5), authenticated (4), combobox (4), dialog (4), group (4), img (4), region (4), DESTINO (3), anon (3), button (3), contador_readonly (3), diretora_financeira (3), manager (3), RESPONSAVEL (2), analista_financeiro (2), operacional (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), fornecedor (1), link (1), listbox (1), listitem (1), note (1), option (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), socio (1), sup (1), tool (1), treeitem (1), usuario (1)
 - enums de papel: app_role: admin|financeiro|operacional|visualizador|financeiro|operacional|visualizador|financeiro|operacional|visualizador|contador|viewer|manager|operator|viewer; org_papel: RESPONSAVEL|ADMIN|MEMBRO|LEITOR
 - guards: src/components/auth/EmpresaGuard.tsx, src/components/auth/ProtectedRoute.tsx, src/components/navigation/UnsavedGuardProvider.tsx, src/routes/layoutRoutes.tsx · rotas protegidas: 128 · públicas: /__especimes, /*, /auth, /auth/corporate, /contador/:token, /convite/:token, /design-system-debug, /portal/:token, /reset-password, /theme-diagnostics
 - feature flags: ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS, ENABLE_PRODUCTION_SIMULATION_AUDIT, FEATURE_X, nova-tela, novo-inbox
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `8b1ae12` fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)
 - 2026-12-31 `a3c8540` fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)
 - 2026-12-31 `bd09403` fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)
 - 2026-12-31 `83dd3ef` chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `9553377` fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)
 - 2026-12-30 `db8f109` fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)
 - 2026-12-30 `84dd9a5` fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)
-- 2026-12-29 `b587d5e` fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

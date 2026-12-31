@@ -2198,7 +2198,7 @@
    "nome": "external-data",
    "entrada": "supabase/functions/external-data/index.ts",
    "arquivos": 2,
-   "linhas": 534,
+   "linhas": 540,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2234,7 +2234,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "gerar-acoes-recomendadas",

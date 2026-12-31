@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3485)",
+   "TypeScript (3486)",
    "SQL (1484)",
    "Markdown (283)",
    "JSON (118)",
@@ -1927,6 +1927,10 @@
     "arquivos": 2
    },
    {
+    "host": "externo.exemplo",
+    "arquivos": 2
+   },
+   {
     "host": "fake.supabase.co",
     "arquivos": 2
    },
@@ -2140,10 +2144,6 @@
    },
    {
     "host": "existing.png",
-    "arquivos": 1
-   },
-   {
-    "host": "externo.exemplo",
     "arquivos": 1
    },
    {
@@ -2568,7 +2568,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 55
+    "ocorrencias": 56
    },
    {
     "papel": "alert",

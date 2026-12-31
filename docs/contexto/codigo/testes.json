@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1139,
+ "total": 1140,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 998
+  "unit": 999
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 125
+   "arquivos": 126
   },
   {
    "padrao": "e2e/",
@@ -9391,6 +9391,16 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/external-data/consulta-externa.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/external-data/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/external-data/index.test.ts",
    "tipo": "unit",
    "linhas": 151,
@@ -11088,7 +11098,7 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 26,
+  "supabase/functions/_shared/testing/contract-harness.ts": 27,
   "supabase/functions/_shared/testing/contracts.registry.ts": 5,
   "supabase/functions/_shared/testing/payload-valido.ts": 1,
   "supabase/functions/_shared/tributario-logic.ts": 2,
@@ -11134,7 +11144,7 @@
   "supabase/functions/executar-regua-cobranca/domain.ts": 3,
   "supabase/functions/executar-regua-cobranca/index.ts": 3,
   "supabase/functions/exportar-sped-contribuicoes/layout.ts": 2,
-  "supabase/functions/external-data/index.ts": 1,
+  "supabase/functions/external-data/index.ts": 2,
   "supabase/functions/gerar-alertas-dispatcher/index.ts": 1,
   "supabase/functions/gerar-alertas-tributarios/index.ts": 4,
   "supabase/functions/gerar-heatmap-tributario/index.ts": 1,
