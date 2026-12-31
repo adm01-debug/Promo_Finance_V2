@@ -98,6 +98,9 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // não o nome do helper.
   'eventos-inbox':
     /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+  // Assinatura da passkey sobre um desafio de uso único, conferida antes de emitir a sessão.
+  'webauthn-login':
+    /verifyAuthenticationResponse\(\{[\s\S]*!verificacao\.verified[\s\S]*generateLink/,
   // index.ts:46-64 — chave do consumidor em X-Indicadores-Chave; sem ela 401
   // (`credencial_ausente`) e, quando o RPC recusa o hash, 401
   // (`credencial_recusada`). A comparação real é o RPC contra

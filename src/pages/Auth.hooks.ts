@@ -6,10 +6,11 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { z } from 'zod';
 import { useDeviceDetection } from '@/hooks/useDeviceDetection';
-import { useWebAuthn } from '@/hooks/useWebAuthn';
 import { useAuthValidation } from '@/hooks/useAuthValidation';
 import { readSloFailure, type SloFailureSnapshot } from '@/lib/sso-slo-state';
 import { env } from '@/config/env';
+import { biometriaDisponivel, entrarComPasskey } from '@/lib/passkeys/entrar';
+import { mensagemErroPasskey } from '@/lib/passkeys/regras';
 
 // Validation schemas
 const emailSchema = z.string().email('Email inválido');
@@ -51,18 +52,12 @@ export function useAuthPage() {
   const [accountLocked, setAccountLocked] = useState(false);
   const [lockoutMessage, setLockoutMessage] = useState('');
   const [biometricAvailable, setBiometricAvailable] = useState(false);
+  const [webAuthnLoading, setWebAuthnLoading] = useState(false);
   const [sloFailure, setSloFailureState] = useState<SloFailureSnapshot | null>(() =>
     readSloFailure()
   );
 
   const { checkDevice } = useDeviceDetection();
-  const {
-    isSupported: webAuthnSupported,
-    isLoading: webAuthnLoading,
-    isServerVerificationAvailable: webAuthnServerVerificationAvailable,
-    authenticate,
-    isPlatformAuthenticatorAvailable,
-  } = useWebAuthn();
   const {
     geoData,
     ipBlocked,
@@ -166,14 +161,14 @@ export function useAuthPage() {
 
   // Check biometric availability
   useEffect(() => {
-    const checkBiometric = async () => {
-      if (webAuthnSupported && webAuthnServerVerificationAvailable) {
-        const available = await isPlatformAuthenticatorAvailable();
-        setBiometricAvailable(available);
-      }
+    let ativo = true;
+    void biometriaDisponivel().then((disponivel) => {
+      if (ativo) setBiometricAvailable(disponivel);
+    });
+    return () => {
+      ativo = false;
     };
-    checkBiometric();
-  }, [webAuthnSupported, webAuthnServerVerificationAvailable, isPlatformAuthenticatorAvailable]);
+  }, []);
 
   const validateForm = useCallback(() => {
     const newErrors: typeof errors = {};
@@ -288,32 +283,24 @@ export function useAuthPage() {
   };
 
   const handleBiometricLogin = async () => {
-    if (!webAuthnServerVerificationAvailable) {
-      toast.info(
-        'O acesso biométrico será liberado quando a verificação pelo servidor estiver configurada.'
-      );
-      return;
-    }
-
-    if (!email) {
-      toast.error('Digite seu email primeiro');
-      return;
-    }
-
+    setWebAuthnLoading(true);
+    resetBlocks();
     try {
-      emailSchema.parse(email);
-    } catch {
-      toast.error('Email inválido');
-      return;
-    }
+      const origem = await validateIp();
+      if (!origem.allowed || (await checkBlockedIp())) {
+        toast.error(origem.reason ?? 'Este IP está bloqueado. Contate o administrador.');
+        return;
+      }
 
-    const result = await authenticate(email);
-
-    if (result.success && result.userId) {
-      toast.success('Autenticação biométrica bem-sucedida!');
-      await logLoginAttempt(email, true);
-      await checkDevice(result.userId, obterOrigemLogin());
-      toast.info('Para completar o login biométrico, a integração com o backend é necessária.');
+      const user = await entrarComPasskey();
+      if (user.email) await logLoginAttempt(user.email, true);
+      await checkDevice(user.id, obterOrigemLogin());
+      toast.success('Login realizado com sucesso!');
+    } catch (error: unknown) {
+      logger.warn('Login por passkey não concluído:', error);
+      toast.error(mensagemErroPasskey(error));
+    } finally {
+      setWebAuthnLoading(false);
     }
   };
 

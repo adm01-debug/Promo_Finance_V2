@@ -206,7 +206,7 @@ export default function Movimentacoes() {
   // fica truncado em MOVIMENTACOES_SAFETY_CAP, e somar só o que chegou ao
   // cliente fica errado em empresas com mais movimentações que o cap.
   // Cast manual: RPC nova, ainda não presente no types.ts gerado (mesmo
-  // padrão de src/hooks/usePixTemplates.ts e useWebAuthn.ts).
+  // padrão de src/hooks/usePixTemplates.ts).
   const totaisQuery = useQuery({
     queryKey: ['movimentacoes-totais', startDate, endDate, tipoFilter, search],
     queryFn: async () => {

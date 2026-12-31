@@ -50,7 +50,7 @@ export type MotivoChallengeRecusado =
  */
 export function validarChallengeConsumido(
   registro: ChallengeArmazenado | null | undefined,
-  esperado: { tipo: TipoChallenge; userId: string },
+  esperado: { tipo: TipoChallenge; userId: string | null },
   agora: Date
 ): { ok: true } | { ok: false; motivo: MotivoChallengeRecusado } {
   if (!registro) return { ok: false, motivo: 'nao_encontrado' };

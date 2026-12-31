@@ -95,7 +95,8 @@ export const handler = async (req: Request): Promise<Response> => {
         // deno-lint-ignore no-explicit-any
         transports: (p.transports ?? undefined) as any,
       })),
-      authenticatorSelection: { residentKey: 'preferred', userVerification: 'required' },
+      // 'required': o login não pede e-mail, então a passkey precisa ficar no aparelho.
+      authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
     });
 
     const guardado = await guardarChallenge(admin, {

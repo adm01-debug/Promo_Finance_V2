@@ -483,6 +483,10 @@ verify_jwt = true
 [functions.webauthn-autenticacao]
 verify_jwt = true
 
+# verify_jwt=false: login por passkey - o usuario ainda nao tem JWT; a prova e a assinatura da passkey sobre um desafio de uso unico, com origem na allowlist e limite por IP.
+[functions.webauthn-login]
+verify_jwt = false
+
 [functions.mfa-sessoes]
 verify_jwt = true
 

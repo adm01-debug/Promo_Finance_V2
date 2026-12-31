@@ -228,7 +228,7 @@ export const LoginForm = forwardRef<HTMLDivElement, LoginFormProps>(function Log
               variant="outline"
               className="w-full gap-2 rounded-xl h-11 border-border/50 bg-background/50 hover:bg-background transition-all duration-300"
               onClick={onBiometricLogin}
-              disabled={webAuthnLoading || !email}
+              disabled={webAuthnLoading}
             >
               {webAuthnLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

@@ -127,6 +127,7 @@ on:
           - validate-ip-geo
           - verificar-conformidade-fiscal
           - webauthn-autenticacao
+          - webauthn-login
           - webauthn-registro
           - webhook-replay
           - webhook-retry-worker

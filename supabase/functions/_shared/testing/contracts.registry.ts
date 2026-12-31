@@ -178,6 +178,7 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['validate-ip-geo', 'json', 'public', false],
   ['verificar-conformidade-fiscal', 'json', 'jwt', true],
   ['webauthn-autenticacao', 'json', 'jwt', true],
+  ['webauthn-login', 'json', 'public', false],
   ['webauthn-registro', 'json', 'jwt', true],
   ['webhook-replay', 'json', 'jwt', false],
   ['webhook-retry-worker', 'json', 'secret', false],

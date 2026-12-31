@@ -26,7 +26,7 @@ export async function limparChallengesVencidos(admin: SupabaseClient, agora: Dat
 
 export async function guardarChallenge(
   admin: SupabaseClient,
-  params: { userId: string; challenge: string; tipo: TipoChallenge; agora: Date }
+  params: { userId: string | null; challenge: string; tipo: TipoChallenge; agora: Date }
 ): Promise<{ ok: true } | { ok: false; erro: string }> {
   const { error } = await admin.from('webauthn_challenges').insert({
     user_id: params.userId,
@@ -39,15 +39,17 @@ export async function guardarChallenge(
 
 export async function consumirChallenge(
   admin: SupabaseClient,
-  params: { userId: string; challenge: string; tipo: TipoChallenge; agora: Date }
+  params: { userId: string | null; challenge: string; tipo: TipoChallenge; agora: Date }
 ): Promise<{ ok: true } | { ok: false; motivo: MotivoChallengeRecusado | 'erro_banco' }> {
-  const { data, error } = await admin
+  const consulta = admin
     .from('webauthn_challenges')
     .delete()
-    .eq('user_id', params.userId)
     .eq('type', params.tipo)
-    .eq('challenge', params.challenge)
-    .select('user_id, type, challenge, expires_at');
+    .eq('challenge', params.challenge);
+  // Sem usuário = desafio do login, emitido antes de existir sessão.
+  const doDono =
+    params.userId === null ? consulta.is('user_id', null) : consulta.eq('user_id', params.userId);
+  const { data, error } = await doDono.select('user_id, type, challenge, expires_at');
   if (error) {
     console.error('[webauthn] falha ao consumir desafio:', error.message);
     return { ok: false, motivo: 'erro_banco' };
