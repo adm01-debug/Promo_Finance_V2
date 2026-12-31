@@ -36,7 +36,6 @@ vi.mock('@/hooks/useRascunhoFormulario', () => ({
   }),
 }));
 vi.mock('../LeitorCodigoBarras', () => ({ LeitorCodigoBarras: () => null }));
-vi.mock('@/components/custom-fields/CustomFieldsPanel', () => ({ CustomFieldsPanel: () => null }));
 vi.mock('../ContaPagarFormFormulario', () => ({
   ContaPagarFormFormulario: ({
     onSubmit,
