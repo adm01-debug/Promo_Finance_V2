@@ -21,7 +21,11 @@ export interface PapelAlcadaPagamento {
   } | null;
 }
 
-/** Quem aprova pagamento a fornecedor hoje (RB-010 / RB-228 parte 2). */
+/**
+ * Quem aprova pagamento a fornecedor hoje (RB-010 / RB-228 parte 2).
+ * Nomes vêm de pessoas_da_alcada: a RLS de profiles só deixa cada um ler o
+ * próprio perfil, então a lista aparecia com UUID no lugar do nome.
+ */
 export function usePapeisAlcadaPagamento() {
   return useQuery({
     queryKey: ['papeis-alcada-pagamento'],
@@ -35,7 +39,7 @@ export function usePapeisAlcadaPagamento() {
       const userIds = [...new Set((papeis ?? []).map((p) => p.user_id))];
       const { data: profiles, error: profilesError } =
         userIds.length > 0
-          ? await supabase.from('profiles').select('id, email, full_name').in('id', userIds)
+          ? await supabase.rpc('profiles_da_alcada')
           : { data: [], error: null };
       if (profilesError) throw profilesError;
 
@@ -45,8 +49,7 @@ export function usePapeisAlcadaPagamento() {
         ...p,
         papel: p.papel as PapelAlcada,
         profile: profileMap.get(p.user_id) ?? null,
-      })) as PapelAlcadaPagamento[];
-    },
+      })) as PapelAlcadaPagamento[];    },
   });
 }
 
@@ -55,10 +58,7 @@ export function useUsuariosParaAlcada() {
   return useQuery({
     queryKey: ['usuarios-para-alcada'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('id, email, full_name')
-        .order('email', { ascending: true });
+      const { data, error } = await supabase.rpc('profiles_da_alcada');
       if (error) throw error;
       return data ?? [];
     },
