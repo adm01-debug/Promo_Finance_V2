@@ -80,6 +80,12 @@ export const EXCECOES = new Set([
 const AGREGADOS = new Set(['count', 'sum', 'avg', 'min', 'max']);
 
 const RE_FROM = /\.from\(\s*['"]([a-z0-9_]+)['"]/g;
+/**
+ * Qualquer `.from(`, inclusive com variável. Fecha o trecho de um `.from` literal:
+ * `.from('tarefa_motivos_cancelamento')…` seguido de `.from(TABELA).select(…)` não
+ * pode emprestar o select/order do primeiro (falso positivo em supabaseTarefas.ts).
+ */
+const RE_FROM_ABRE = /\.from\(\s*/g;
 const RE_SELECT = /\.select\(\s*(['"`])([\s\S]*?)\1/;
 const RE_SELECT_G = new RegExp(RE_SELECT.source, 'g');
 const RE_ORDER = /\.order\(\s*['"]([a-z0-9_.]+)['"]/g;
@@ -137,7 +143,11 @@ export function paresDoArquivo(src, rel) {
   const froms = [...src.matchAll(RE_FROM)];
   froms.forEach((m, i) => {
     const tabela = m[1];
-    const fim = i + 1 < froms.length ? froms[i + 1].index : src.length;
+    const abre = [...src.slice(m.index + m[0].length).matchAll(RE_FROM_ABRE)];
+    const proxFrom = abre.length
+      ? m.index + m[0].length + abre[0].index
+      : src.length;
+    const fim = Math.min(proxFrom, src.length);
     const trecho = src.slice(m.index + m[0].length, Math.min(fim, m.index + 1600));
     // Todos os .select() do trecho: um mesmo builder pode terminar em um
     // select() por braço de ternário (ex.: src/hooks/useAprovacoes.ts:219-225).

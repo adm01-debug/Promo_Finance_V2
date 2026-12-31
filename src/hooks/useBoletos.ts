@@ -247,12 +247,10 @@ export function useBoletos() {
     mutationFn: async ({
       id,
       status,
-      bitrix_status,
       eventos_pagamento,
     }: {
       id: string;
       status: Boleto['status'];
-      bitrix_status?: string;
       eventos_pagamento?: EventoPagamento[];
     }) => {
       const { data: currentBoleto, error: erroCurrentBoleto } = await supabase
@@ -273,12 +271,11 @@ export function useBoletos() {
         {
           status,
           data: new Date().toISOString(),
-          detalhe: `Status alterado para ${status}${bitrix_status ? ` (Bitrix: ${bitrix_status})` : ''}`,
+          detalhe: `Status alterado para ${status}`,
         },
       ];
 
       const updateData: BoletosUpdate = { status, rastreio_status: newRastreio };
-      if (bitrix_status) updateData.bitrix_status = bitrix_status;
       if (eventos_pagamento)
         updateData.eventos_pagamento = [...currentEventos, ...eventos_pagamento];
 
@@ -292,7 +289,7 @@ export function useBoletos() {
         boleto_id: id,
         tipo_evento: `status_${status}`,
         descricao: `Status do boleto atualizado para ${status}`,
-        metadados: { bitrix_status, progress: newRastreio.length },
+        metadados: { progress: newRastreio.length },
       });
     },
     onSuccess: () => {
@@ -306,7 +303,9 @@ export function useBoletos() {
     },
   });
 
-  // Bitrix24 Integration
+  // Registro Operacional (substitui o aviso ao Bitrix24): grava o fato do boleto
+  // e o Zapp Web V2 entrega o recado ao time. O nome `syncBitrixBoleto` é o
+  // contrato consumido por Boletos.tsx e pelo painel de preview.
   const syncBitrixBoleto = useMutation({
     mutationFn: async (id: string) => {
       const { data: boleto, error: fetchError } = await supabase
@@ -316,23 +315,73 @@ export function useBoletos() {
         .single();
 
       if (fetchError) throw fetchError;
+      if (!boleto?.empresa_id) throw new Error('Boleto sem empresa vinculada');
 
-      // Invoke Bitrix24 sync edge function
+      const statusBoleto = String(boleto.status ?? 'pendente');
+      const statusFato =
+        statusBoleto === 'pago'
+          ? 'concluido'
+          : statusBoleto === 'cancelado'
+            ? 'cancelado'
+            : statusBoleto === 'enviado'
+              ? 'em_andamento'
+              : 'aberto';
+
       const { data: result, error: invokeError } = await supabase.functions.invoke(
-        'bitrix24-sync',
+        'registro-operacional',
         {
-          body: { action: 'sync_boleto', params: { boleto } },
+          body: {
+            tipo: 'boleto.enviado',
+            empresaId: boleto.empresa_id,
+            titulo: `Boleto ${boleto.numero ?? ''} — ${boleto.sacado_nome ?? 'sacado'}`,
+            resumo: `Vencimento: ${boleto.vencimento ?? '—'} · Valor: R$ ${Number(boleto.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+            status: statusFato,
+            origemTabela: 'boletos',
+            origemId: boleto.id,
+            valor: Number(boleto.valor),
+            dados: {
+              boletoId: boleto.id,
+              numero: boleto.numero,
+              vencimento: boleto.vencimento,
+              linha_digitavel: boleto.linha_digitavel,
+              link: boleto.url_pdf ?? null,
+              statusBoleto,
+            },
+          },
         }
       );
 
       if (invokeError) throw invokeError;
-      return result;
+      if (!(result as { success?: boolean } | null)?.success)
+        throw new Error('Falha ao registrar o boleto');
+      return result as {
+        success?: boolean;
+        registroId?: string;
+        recado?: 'enviado' | 'desligado' | 'erro' | null;
+      };
     },
     onSuccess: (data) => {
       invalidarBoletos();
-      notify.ok('Sincronizado com Bitrix24', {
-        description: `Boleto vinculado ao Bitrix24 (ID: ${data.bitrix_id})`,
-      });
+      if (data?.recado === 'enviado') {
+        notify.ok('Boleto registrado e avisado ao time pelo WhatsApp (Zapp Web V2)');
+        return;
+      }
+      if (data?.recado === 'desligado') {
+        notify.ok('Boleto registrado no Registro Operacional', {
+          description: 'Zapp Web V2 sem canal configurado: o time não recebeu o aviso.',
+        });
+        return;
+      }
+      if (data?.recado === 'erro') {
+        notify.ok('Boleto registrado no Registro Operacional', {
+          description: 'Falha ao avisar o time pelo Zapp Web V2.',
+        });
+        return;
+      }
+      notify.ok('Boleto registrado no Registro Operacional');
+    },
+    onError: (error: Error) => {
+      notify.err('Erro ao registrar o boleto', { description: error.message });
     },
   });
 

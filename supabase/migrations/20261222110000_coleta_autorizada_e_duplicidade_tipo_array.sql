@@ -70,12 +70,11 @@ BEGIN
         AND cardinality(r.campos_validacao) > 0
         AND r.campos_validacao <@ ARRAY['fornecedor_id','cnpj_cpf','valor','numero_documento','mes_vencimento','data_vencimento']::text[]
     ), legado AS (
-      -- configuracoes_duplicidade.campos_validacao e jsonb no ambiente real
-      -- (20260518173107); so regras_duplicidade e text[]. Mantem o cast do
-      -- jsonb para o array nativo.
-      SELECT CASE WHEN jsonb_typeof(c.campos_validacao) = 'array'
-                  THEN ARRAY(SELECT jsonb_array_elements_text(c.campos_validacao))
-                  ELSE ARRAY[]::text[] END AS campos,
+      -- configuracoes_duplicidade.campos_validacao e text[] aqui: chamar
+      -- jsonb_typeof(text[]) estoura 'function jsonb_typeof(text[]) does not
+      -- exist' e derrubava TODO insert/update de contas_pagar que chegava no
+      -- motor de duplicidade (provado no replay da #1512).
+      SELECT COALESCE(c.campos_validacao, ARRAY[]::text[]) AS campos,
              c.tolerancia_dias * 1440 AS tempo,
              'configuracoes_duplicidade'::text AS origem, c.created_at, c.id
       FROM (

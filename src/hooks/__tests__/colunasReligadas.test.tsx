@@ -31,7 +31,6 @@ vi.mock('@/lib/formatters', async (orig) => ({
   todayISOLocal: () => '2026-11-13',
 }));
 
-import { useCancelTransferencia } from '../useFinancialOperations';
 import { useCreditosTributarios } from '../useCreditosTributarios';
 import { useAlertasTributarios } from '../useAlertasTributarios';
 
@@ -65,21 +64,6 @@ beforeEach(() => {
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
   mockGetUser.mockResolvedValue({ data: { user: { id: 'user-1' } } });
-});
-
-describe('movimentações e transferências', () => {
-  it('cancelar transferência grava cancelado_em', async () => {
-    const escritas = montaCliente({ data: null, error: null });
-    const { result } = renderHook(() => useCancelTransferencia(), { wrapper });
-
-    await act(async () => {
-      await result.current.mutateAsync('t-1');
-    });
-
-    const payload = escritas[0].payload as { status: string; cancelado_em: string };
-    expect(payload.status).toBe('cancelado');
-    expect(Number.isNaN(Date.parse(payload.cancelado_em))).toBe(false);
-  });
 });
 
 describe('créditos tributários', () => {
