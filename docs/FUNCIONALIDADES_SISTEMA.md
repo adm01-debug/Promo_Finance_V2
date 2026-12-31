@@ -64,7 +64,7 @@
 | -------------------- | ------------------------------------------------------ | --------------------------------------------------------- | ------ |
 | Login / Signup       | Email + senha com validação Zod                        | `pages/Auth.tsx`                                          | ✅     |
 | MFA TOTP             | Autenticação de 2 fatores via app                      | `components/MFASettings.tsx`, `useMFA`                    | ✅     |
-| WebAuthn biométrico  | Login por digital/FaceID                               | `entrarComPasskey`, `usePasskeys`, `webauthn-*` edges     | ✅     |
+| WebAuthn biométrico  | Login por digital/FaceID                               | `usePasskeys`, `webauthn-*` edges                         | ✅     |
 | Recuperação de senha | Fluxo `/reset-password` com força mínima               | `pages/ResetPassword.tsx`                                 | ✅     |
 | HIBP check           | Verificação de senhas vazadas                          | Manual config                                             | ✅     |
 | Account lockout      | Bloqueio exponencial após N tentativas                 | `account_lockouts` table                                  | ✅     |
