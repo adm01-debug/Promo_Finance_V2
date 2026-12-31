@@ -27,6 +27,7 @@ import {
   statusAceitaCancelamento,
 } from './useContasReceberLogic.calculos';
 import { useUrlPage } from '@/hooks/useUrlPage';
+import { saldoEmAberto } from '@/lib/financeiro/saldo-em-aberto';
 
 export function useContasReceberLogic() {
   const { currentEmpresaId } = useGlobalFinancialFilter();
@@ -358,12 +359,13 @@ export function useContasReceberLogic() {
     void bulkActionsHook.executeBulkAction(
       async (id) => {
         const conta = sortedContas.find((c) => c.id === id);
-        // Mesmo caminho de escrita da baixa individual (etapa 121): o valor
-        // nominal entra como recebimento no caixa e o banco deriva valor e
-        // status. Gravar valor_recebido à mão seria apagado pelo gatilho.
+        // Mesmo caminho de escrita da baixa individual (etapa 121): o saldo em
+        // aberto entra como recebimento no caixa e o banco deriva valor e
+        // status. Gravar valor_recebido à mão seria apagado pelo gatilho. O
+        // valor cheio lançaria de novo o que um título parcial já recebeu.
         const { error } = await supabaseDyn.rpc('registrar_recebimento_titulo', {
           p_conta_receber_id: id,
-          p_valor: conta?.valor || 0,
+          p_valor: saldoEmAberto(conta?.valor, conta?.valor_recebido),
           p_data: todayISOLocal(),
           p_observacoes: 'Baixa em massa',
           // Mesmo lock otimista da baixa em massa de pagar: a versao vista na
