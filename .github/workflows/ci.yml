@@ -259,6 +259,25 @@ jobs:
         # própria, fora deste diff. Entrada é HTML controlado (fixtures de
         # teste); prod é build estático na Vercel, sem jsdom.
         # Revisitar no bump do jsdom para a linha >=28.
+        # --- 30/12/2026: 5 advisories novas, todas em devDependency ---
+        # glob (3): GHSA-c2rc-mfgr-7g6v (ignore absoluto burlado quando o
+        #   `root` tem barra invertida em POSIX), GHSA-hp5p-9wvv-f553 (fix
+        #   incompleto do CVE-2026-144291 com chaves + windowsPathsNoEscape) e
+        #   GHSA-ph72-6qx5-m2gq (includeChildMatches:false vaza filhos).
+        #   Entram por @sentry/vite-plugin > @sentry/bundler-plugins > glob@14.0.6.
+        #   @sentry/vite-plugin é devDependency, roda só no build; os padrões
+        #   glob são do próprio projeto. Revisitar quando @sentry/bundler-plugins
+        #   puxar glob >=14.0.9 (ou >=15.0.5 para o segundo).
+        # GHSA-rx28-c24h-x234 e GHSA-w7p6-25gg-jppr (ws >=8.0.0 <8.23.2, DoS):
+        #   entra por jsdom, @supabase/realtime-js e happy-dom. `ws` não está em
+        #   `dependencies`; em produção o realtime do Supabase usa o WebSocket
+        #   nativo do browser, não o pacote `ws`. No serverless da Vercel não há
+        #   processo Node com `ws` exposto. Revisitar quando essas árvores
+        #   subirem para ws >=8.23.2.
+        # GHSA-2xrw-5p2q-h55j (js-yaml >=4.0.0 <4.3.3, consumo de recurso):
+        #   entra por eslint > @eslint/eslintrc, devDependency executada só no
+        #   CI sobre o próprio `.eslintrc`. Nenhum YAML de terceiro é parseado em
+        #   runtime. Revisitar quando eslint puxar js-yaml >=4.3.3.
         run: >
           bun audit
           --ignore=GHSA-vfj7-8cjw-p6xm
@@ -276,6 +295,12 @@ jobs:
           --ignore=GHSA-g3hv-75wg-m249
           --ignore=GHSA-c859-jr93-m5j4
           --ignore=GHSA-wp8c-jm64-5g84
+          --ignore=GHSA-c2rc-mfgr-7g6v
+          --ignore=GHSA-hp5p-9wvv-f553
+          --ignore=GHSA-ph72-6qx5-m2gq
+          --ignore=GHSA-rx28-c24h-x234
+          --ignore=GHSA-w7p6-25gg-jppr
+          --ignore=GHSA-2xrw-5p2q-h55j
 
       - name: External secret isolation guard
         # Impede que EXTERNAL_SUPABASE_SERVICE_ROLE_KEY seja lido fora da
