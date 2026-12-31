@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(30);
+SELECT plan(31);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -25,7 +25,8 @@ SELECT pg_temp.nova() AS lanca, pg_temp.nova() AS analista, pg_temp.nova() AS di
        pg_temp.nova() AS oc, pg_temp.nova() AS oc_pequena,
        pg_temp.nova() AS oc_sem_alcada,
        pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_barrado, pg_temp.nova() AS ev_triagem_sem_alcada, pg_temp.nova() AS ev_p3,
-       pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3, pg_temp.nova() AS pag_sem_alcada;
+       pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3, pg_temp.nova() AS pag_sem_alcada,
+       pg_temp.nova() AS fornecedor_barrado;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
@@ -105,6 +106,20 @@ BEGIN
   RETURN v;
 EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM;
 END $$;
+-- Chave PIX do fornecedor, cadastrada pelo lançador e validada por vídeo há mais de 24 h.
+CREATE FUNCTION pg_temp.chave_pix(p_fornecedor uuid, p_email text) RETURNS uuid LANGUAGE plpgsql AS $$
+DECLARE v_id uuid;
+BEGIN
+  SELECT id INTO v_id FROM public.fornecedor_chaves_pix WHERE fornecedor_id = p_fornecedor AND chave_pix = p_email;
+  IF v_id IS NOT NULL THEN RETURN v_id; END IF;
+  PERFORM pg_temp.como((SELECT lanca FROM _fx));
+  v_id := public.cadastrar_chave_pix_fornecedor(p_fornecedor, p_email, 'EMAIL', '33000167000101');
+  PERFORM pg_temp.como((SELECT analista FROM _fx));
+  PERFORM public.validar_chave_pix_fornecedor(v_id, 'gravacao-de-teste');
+  PERFORM pg_temp.dono();
+  UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = v_id;
+  RETURN v_id;
+END $$;
 CREATE FUNCTION pg_temp.reservar(p_conta uuid, p_valor numeric, p_idem text) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v jsonb;
 BEGIN
@@ -113,11 +128,30 @@ BEGIN
   PERFORM pg_temp.dono();
   RETURN v;
 END $$;
+CREATE FUNCTION pg_temp.pix_confirmado(p_conta uuid) RETURNS uuid LANGUAGE plpgsql AS $$
+DECLARE v_t uuid;
+BEGIN
+  -- A PSP confirma o PIX; a linha nasce DONE como o webhook do banco a deixaria.
+  SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta AND status = 'DONE';
+  IF v_t IS NULL THEN
+    UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta
+     WHERE id = (SELECT id FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at DESC LIMIT 1)
+    RETURNING id INTO v_t;
+  END IF;
+  IF v_t IS NULL THEN
+    INSERT INTO public.asaas_transfers (empresa_id, conta_pagar_id, fornecedor_id, valor, status, asaas_id, idempotency_key)
+    SELECT c.empresa_id, c.id, c.fornecedor_id, c.valor, 'DONE', '_t_' || c.id, '_t_pix_' || c.id
+      FROM public.contas_pagar c WHERE c.id = p_conta
+    RETURNING id INTO v_t;
+  END IF;
+  RETURN v_t;
+END $$;
 CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_tamanho integer) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v_t uuid; v jsonb;
 BEGIN
+  PERFORM pg_temp.dono();
+  v_t := pg_temp.pix_confirmado(p_conta);
   PERFORM pg_temp.como_servico();
-  UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
   v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', p_tamanho, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10');
   PERFORM pg_temp.dono();
@@ -186,6 +220,12 @@ BEGIN
   -- O Supply só registra comprovante de PIX que a PSP confirmou: sem transferência DONE, não há o que registrar.
   -- A consulta é como dono: em service_role a RLS esconde a reserva, e o dono não é quem assina o comprovante.
   SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = c AND status = 'DONE';
+  IF v_t IS NULL THEN
+    -- Barrado na alçada não tem reserva, mas o PIX saiu: a PSP confirmou. A linha só existe para provar
+    -- que o motivo da recusa é a alçada, não a falta do comprovante.
+    PERFORM pg_temp.dono();
+    v_t := pg_temp.pix_confirmado(c);
+  END IF;
   PERFORM pg_temp.como_servico();
   IF v_t IS NOT NULL THEN
     v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
@@ -195,10 +235,13 @@ BEGIN
   RETURN COALESCE(v, jsonb_build_object('emitido', false, 'motivo', 'sem_comprovante'));
 END $$;
 -- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
--- Mesmo fornecedor, mesmo dia: até R$ 5.000 é do analista, e 3.300 + o que já saiu passa da faixa dele.
+-- A ordem barrada é de outro fabricante: 3.300 não somam com a parcela de 4.000 que já saiu para o primeiro,
+-- e a de 3.300 é lida pelo total dela.
 -- A parcela entra depois da triagem: a ida (cenário 5) só acontece depois, e o dia "hoje" é lido agora.
 SELECT ok(pg_temp.receber(ev_triagem_sem_alcada, 'triagem.aprovada', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem da ordem barrada pela alçada') FROM _fx;
-SELECT pg_temp.receber(ev_barrado, 'pagamento.solicitado', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada, 'numero', '_t-OC-4', 'valor_total', 3300, 'quantidade_total', 100), 'favorecido', jsonb_build_object('fornecedor_id', (SELECT fornecedor_id FROM public.contas_pagar WHERE id = pg_temp.conta(oc,1)), 'cnpj', '33000167000101', 'razao_social', '_t Fabricante'), 'empresa_pagadora', jsonb_build_object('tenant_id', (SELECT empresa FROM _fx), 'cnpj', '11444777000161'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array(jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
+SELECT pg_temp.receber(ev_barrado, 'pagamento.solicitado', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada, 'numero', '_t-OC-4', 'valor_total', 3300, 'quantidade_total', 100), 'favorecido', jsonb_build_object('fornecedor_id', (SELECT fornecedor_barrado FROM _fx), 'cnpj', '44888111000122', 'razao_social', '_t Fabricante Barrado'), 'empresa_pagadora', jsonb_build_object('tenant_id', (SELECT empresa FROM _fx), 'cnpj', '11444777000161'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array(jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
+-- Com a chave do outro fabricante pronta: a recusa que sobra é a da alçada.
+SELECT pg_temp.chave_pix((SELECT fornecedor_barrado FROM _fx), 'pix@fabricantebarrado.invalid');
 SELECT is((pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 3300, '_t4')) ->> 'codigo', 'sem_aprovacao_na_alcada', 'sem aprovação na alçada não há PIX') FROM _fx;
 -- A diretora assina os R$ 3.300 da parcela, que é o que ela vê; o dia inteiro (3.300 + 4.000) passa da faixa do analista.
 SELECT is(pg_temp.aprovar(pg_temp.conta(oc_sem_alcada, 1), diretora), 'aprovado', 'diretora aprova os R$ 3.300 da parcela') FROM _fx;
