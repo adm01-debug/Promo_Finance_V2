@@ -2112,7 +2112,7 @@
    "nome": "expert-agent",
    "entrada": "supabase/functions/expert-agent/index.ts",
    "arquivos": 2,
-   "linhas": 250,
+   "linhas": 251,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2120,21 +2120,20 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "openrouter.ai"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
     "erros.ts",
     "http-errors.ts",
+    "ia.ts",
     "observability.ts",
     "rate-limit.ts",
     "resilience.ts",

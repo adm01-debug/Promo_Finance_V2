@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (752)",
+   "co-localizado (__tests__) (754)",
    "outro (170)",
    "co-localizado (*.test) (126)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)",
-   "fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)",
-   "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)",
-   "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)",
-   "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)"
+   "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)",
+   "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)",
+   "fix: assistente Expert volta a usar o DeepSeek (#1538)",
+   "fix: conta salva volta a contar como concluída no funil de tarefas (#1537)",
+   "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

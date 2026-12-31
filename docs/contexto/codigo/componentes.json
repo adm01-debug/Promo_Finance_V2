@@ -6414,7 +6414,7 @@
     "ContaPagarForm"
    ],
    "export_default": null,
-   "linhas": 418,
+   "linhas": 412,
    "dominio": "components/contas-pagar",
    "hooks_locais": [
     "useCategorias",
@@ -6791,7 +6791,7 @@
     "ContaReceberForm"
    ],
    "export_default": null,
-   "linhas": 484,
+   "linhas": 474,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useAuth",
@@ -16304,7 +16304,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 329,
+   "linhas": 332,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b1ae12b63` · branch `main` · 2026-12-31 13:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43f449dc37` · branch `main` · 2026-12-31 14:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6378,7 +6378,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8210 testes em 862 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8217 testes em 864 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6483,6 +6483,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/db-gates.test.ts` | 18 | classificarSeveridade · vazamento entre empresas em RPC/view é crítico · policy (gate 25): escrita é crítica, leitura é alta · search_path e PII são altos; índice de empresa e retenção são médios … |
 | `src/lib/__tests__/passkeys-regras.test.ts` | 18 | nome da passkey · recusa vazio e acima do limite; aceita nome normal · normaliza espaços e rotula passkey sem nome · rotula o tipo conforme o autenticador … |
 | `src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx` | 17 | NovaNFeForm ao trocar de SKU · troca o NCM herdado do SKU anterior pelo NCM do SKU novo · limpa o NCM herdado quando o SKU novo nao tem padrao · marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo … |
+| `src/components/providers/__tests__/NavigationTracker.test.tsx` | 17 | NavigationTracker — restauração de scroll (N-019) · Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload) · NavigationTracker — recente guarda o filtro da tela (N-197) · entrega a query ao abrir a tela e quando o filtro muda … |
 | `src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx` | 17 | NavigationTributaria · Renderização de grupos · renderiza grupos na versão mobile · Badge de alertas dinâmico … |
 | `src/hooks/__tests__/savedFiltersValidation.test.ts` | 17 | savedFiltersValidation > isAppRole · aceita os 4 papéis canônicos · rejeita valor inválido %p · savedFiltersValidation > normalizeRoles … |
 | `src/hooks/__tests__/useConciliacaoPage.importacao.test.tsx` | 17 | useConciliacaoPage — carregamento inicial · sem conta selecionada não consulta transações e mantém a lista vazia · normaliza receita e despesa ao carregar transações bancárias · notifica erro de consulta e não mantém dados parciais … |
@@ -6510,7 +6511,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `scripts/security/test-index-drift.test.mjs` | 15 | produção medida em 2026-12-05 passa em todos os apelidos · apelido reprova quando o índice real muda de coluna · apelido reprova quando o índice real some · a lista de ausências só tem as FKs das migrations ainda não aplicadas … |
 | `src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx` | 15 | AplicarDescontoDialog · Gap #12 - Aplicar desconto · renderiza dialog quando open=true · não renderiza quando conta é null … |
 | `src/components/navigation/__tests__/BackButton.test.tsx` | 15 | BackButton · renders on non-home pages · does NOT render on home page · does NOT render on /dashboard … |
-| `src/components/providers/__tests__/NavigationTracker.test.tsx` | 15 | NavigationTracker — restauração de scroll (N-019) · Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload) · NavigationTracker — clique em notificação via service worker (N-186) · navega in-app para a URL da notificação, sem recarregar o documento … |
 | `src/components/ui/__tests__/button.test.tsx` | 15 | Button · renders with text · renders default variant with bg-acc-strong (Vela, E-101) · renders destructive variant … |
 | `src/components/ui/__tests__/input.test.tsx` | 15 | Input · renders with placeholder · renders default variant with border · renders filled variant … |
 | `src/hooks/__tests__/savedFilterDedup.test.ts` | 15 | savedFilterDedup > checkShouldDispatch · aceita evento novo nunca visto · rejeita duplicata in-session via Set · rejeita evento mais antigo ou igual ao last_seen_at (cross-refresh) … |
@@ -6682,7 +6682,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +562 linhas — lista completa em `context.json` | | |
+| … +564 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

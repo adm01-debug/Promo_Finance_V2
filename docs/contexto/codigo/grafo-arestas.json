@@ -3926,6 +3926,7 @@
    "src/lib/formatters.ts",
    "src/lib/optimistic-lock.ts",
    "src/lib/sound-feedback.ts",
+   "src/lib/task-funnel.ts",
    "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
@@ -4197,6 +4198,7 @@
    "src/lib/logger.ts",
    "src/lib/optimistic-lock.ts",
    "src/lib/sound-feedback.ts",
+   "src/lib/task-funnel.ts",
    "src/lib/unsaved-guard.ts",
    "src/lib/utils.ts"
   ],
@@ -14182,6 +14184,7 @@
    "supabase/functions/_shared/edge-observability.ts",
    "supabase/functions/_shared/erros.ts",
    "supabase/functions/_shared/http-errors.ts",
+   "supabase/functions/_shared/ia.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",

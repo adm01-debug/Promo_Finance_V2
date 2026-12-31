@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8b1ae12b6355494020913b70bc8cc825c08b1866",
+  "sha": "43f449dc37d7f986a34dbdd17d9ed405e20c8217",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 13:12 UTC",
-  "files_total": 5692,
-  "code_files": 5124,
-  "code_lines": 746270
+  "generated_at": "2026-12-31 14:51 UTC",
+  "files_total": 5694,
+  "code_files": 5126,
+  "code_lines": 746498
  },
  "version": "1.3.2",
- "facts_hash": "5e6cd2f63bdd680b",
+ "facts_hash": "5cfe2b00456f7abf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,7 +385,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1936,
-   ".tsx": 1549,
+   ".tsx": 1551,
    ".sql": 1484,
    ".mjs": 91,
    ".py": 47,
@@ -92677,13 +92677,11 @@
      "user_roles"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -96771,7 +96769,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1317,
+  "components_count": 1319,
   "hooks": [
    {
     "name": "useContacts",
@@ -100693,8 +100691,8 @@
   },
   {
    "module": "src/components",
-   "files": 1314,
-   "lines": 214493,
+   "files": 1316,
+   "lines": 214709,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -101390,7 +101388,7 @@
   {
    "module": "src/lib",
    "files": 638,
-   "lines": 88322,
+   "lines": 88330,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -101603,7 +101601,7 @@
   {
    "module": "src/pages",
    "files": 335,
-   "lines": 55701,
+   "lines": 55704,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -101990,7 +101988,7 @@
   {
    "module": "supabase/functions",
    "files": 539,
-   "lines": 88896,
+   "lines": 88897,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -107383,6 +107381,7 @@
     "supabase/functions/copilot-tributario/index.ts",
     "supabase/functions/decidir-regime/index.ts",
     "supabase/functions/executar-analise-preditiva/index.ts",
+    "supabase/functions/expert-agent/index.ts",
     "supabase/functions/gerar-acoes-recomendadas/index.ts",
     "supabase/functions/gerar-resumo-executivo-semanal/index.ts",
     "supabase/functions/insights-relatorio/index.ts",
@@ -107456,9 +107455,6 @@
    ],
    "NODE_ENV": [
     "src/components/error/ErrorBoundary.tsx"
-   ],
-   "OPENROUTER_API_KEY": [
-    "supabase/functions/expert-agent/index.ts"
    ],
    "OPEN_FINANCE_CLIENT_ID": [
     "supabase/functions/open-finance/index.ts"
@@ -108612,9 +108608,6 @@
    ],
    "https://ipwho.is": [
     "supabase/functions/validate-ip-geo/index.ts"
-   ],
-   "https://openrouter.ai": [
-    "supabase/functions/expert-agent/index.ts"
    ],
    "https://www1.nfe.fazenda.gov.br": [
     "supabase/functions/_shared/sefaz/__mocks__/soap-mock_test.ts"
@@ -169918,6 +169911,14 @@
     "name": "abre preenchido e grava só os dados cadastrais, nunca saldo ou empresa"
    },
    {
+    "file": "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
+    "name": "ContaPagarForm: funil de tarefas (N-157)"
+   },
+   {
+    "file": "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
+    "name": "conta salva é conclusão, sempre; fechar sem salvar é abandono"
+   },
+   {
     "file": "src/components/contas-pagar/__tests__/EscolherFornecedorDialog.test.tsx",
     "name": "EscolherFornecedorDialog"
    },
@@ -170128,6 +170129,14 @@
    {
     "file": "src/components/contas-receber/__tests__/AplicarDescontoDialog.test.tsx",
     "name": "fecha ao clicar cancelar"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx",
+    "name": "ContaReceberForm: funil de tarefas (N-157)"
+   },
+   {
+    "file": "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx",
+    "name": "conta salva conta como concluída, na primeira e na segunda vez"
    },
    {
     "file": "src/components/contas-receber/__tests__/ContaReceberForm.parcelas.test.tsx",
@@ -172268,6 +172277,14 @@
    {
     "file": "src/components/providers/__tests__/NavigationTracker.test.tsx",
     "name": "Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload)"
+   },
+   {
+    "file": "src/components/providers/__tests__/NavigationTracker.test.tsx",
+    "name": "NavigationTracker — recente guarda o filtro da tela (N-197)"
+   },
+   {
+    "file": "src/components/providers/__tests__/NavigationTracker.test.tsx",
+    "name": "entrega a query ao abrir a tela e quando o filtro muda"
    },
    {
     "file": "src/components/providers/__tests__/NavigationTracker.test.tsx",
@@ -183756,6 +183773,10 @@
    {
     "file": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
     "name": "detecta as edges de IA (proteção contra regex silenciosamente quebrada)"
+   },
+   {
+    "file": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    "name": "nenhuma edge volta para um provedor de IA abandonado"
    },
    {
     "file": "src/lib/__tests__/reforma-tributaria-calculator.test.ts",
@@ -278076,7 +278097,7 @@
   },
   "src/components/contas-pagar/ContaPagarForm.tsx": {
    "path": "src/components/contas-pagar/ContaPagarForm.tsx",
-   "lines": 419,
+   "lines": 413,
    "exports": [
     "function ContaPagarForm"
    ],
@@ -278455,6 +278476,15 @@
    "lines": 127,
    "exports": [
     "function SolicitarAprovacaoDialog"
+   ]
+  },
+  "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx": {
+   "path": "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "ContaPagarForm: funil de tarefas (N-157)",
+    "conta salva é conclusão, sempre; fechar sem salvar é abandono"
    ]
   },
   "src/components/contas-pagar/__tests__/EscolherFornecedorDialog.test.tsx": {
@@ -278985,7 +279015,7 @@
   },
   "src/components/contas-receber/ContaReceberForm.tsx": {
    "path": "src/components/contas-receber/ContaReceberForm.tsx",
-   "lines": 485,
+   "lines": 475,
    "exports": [
     "function ContaReceberForm"
    ],
@@ -279596,6 +279626,18 @@
     "botão Aplicar desabilitado quando desconto > valor",
     "grava valor_final = valor − desconto, igual ao exibido",
     "fecha ao clicar cancelar"
+   ]
+  },
+  "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx": {
+   "path": "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx",
+   "lines": 108,
+   "is_test": true,
+   "errors": [
+    "formulário não renderizou"
+   ],
+   "tests": [
+    "ContaReceberForm: funil de tarefas (N-157)",
+    "conta salva conta como concluída, na primeira e na segunda vez"
    ]
   },
   "src/components/contas-receber/__tests__/ContaReceberForm.parcelas.test.tsx": {
@@ -285132,7 +285174,7 @@
   },
   "src/components/providers/NavigationTracker.tsx": {
    "path": "src/components/providers/NavigationTracker.tsx",
-   "lines": 193,
+   "lines": 195,
    "exports": [
     "function NavigationTracker"
    ],
@@ -285142,11 +285184,13 @@
   },
   "src/components/providers/__tests__/NavigationTracker.test.tsx": {
    "path": "src/components/providers/__tests__/NavigationTracker.test.tsx",
-   "lines": 238,
+   "lines": 257,
    "is_test": true,
    "tests": [
     "NavigationTracker — restauração de scroll (N-019)",
     "Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload)",
+    "NavigationTracker — recente guarda o filtro da tela (N-197)",
+    "entrega a query ao abrir a tela e quando o filtro muda",
     "NavigationTracker — clique em notificação via service worker (N-186)",
     "navega in-app para a URL da notificação, sem recarregar o documento",
     "com formulário sujo, passa pela guarda de não salvos",
@@ -315059,7 +315103,7 @@
   },
   "src/lib/__tests__/rate-limit-ia.contract.test.ts": {
    "path": "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-   "lines": 72,
+   "lines": 80,
    "is_test": true,
    "rule_comments": [
     "* Contrato do rate limit nas edges que chamam IA externa.",
@@ -315068,7 +315112,8 @@
    ],
    "tests": [
     "rate limit nas edges que chamam IA",
-    "detecta as edges de IA (proteção contra regex silenciosamente quebrada)"
+    "detecta as edges de IA (proteção contra regex silenciosamente quebrada)",
+    "nenhuma edge volta para um provedor de IA abandonado"
    ]
   },
   "src/lib/__tests__/reforma-tributaria-calculator.test.ts": {
@@ -329657,7 +329702,7 @@
   },
   "src/pages/Integracoes.tsx": {
    "path": "src/pages/Integracoes.tsx",
-   "lines": 330,
+   "lines": 333,
    "exports": [
     "function Integracoes"
    ],
@@ -345876,15 +345921,12 @@
   },
   "supabase/functions/expert-agent/index.ts": {
    "path": "supabase/functions/expert-agent/index.ts",
-   "lines": 249,
+   "lines": 250,
    "exports": [
     "const handler"
    ],
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -362126,10 +362168,53 @@
   }
  },
  "git": {
-  "sha": "8b1ae12b6355494020913b70bc8cc825c08b1866",
+  "sha": "43f449dc37d7f986a34dbdd17d9ed405e20c8217",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "43f449d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)",
+    "files": [
+     "src/pages/Integracoes.tsx",
+     "src/pages/tributario/OportunidadesElisao.tsx"
+    ]
+   },
+   {
+    "sha": "5ec6a0c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)",
+    "files": [
+     "src/components/providers/NavigationTracker.tsx",
+     "src/components/providers/__tests__/NavigationTracker.test.tsx"
+    ]
+   },
+   {
+    "sha": "6bebc44",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: assistente Expert volta a usar o DeepSeek (#1538)",
+    "files": [
+     "env.manifest.json",
+     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+     "supabase/functions/expert-agent/index.ts"
+    ]
+   },
+   {
+    "sha": "aa4be55",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: conta salva volta a contar como concluída no funil de tarefas (#1537)",
+    "files": [
+     "src/components/contas-pagar/ContaPagarForm.tsx",
+     "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
+     "src/components/contas-receber/ContaReceberForm.tsx",
+     "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx"
+    ]
+   },
    {
     "sha": "8b1ae12",
     "date": "2026-12-31",
@@ -362423,206 +362508,9 @@
     "files": [
      "src/components/offline/OfflineBanner.tsx"
     ]
-   },
-   {
-    "sha": "1861ff9",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)",
-    "files": [
-     "ENSAIO-E266.md",
-     "supabase/migrations/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.sql",
-     "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql"
-    ]
-   },
-   {
-    "sha": "2e046a2",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)",
-    "files": [
-     ".env.example",
-     ".github/workflows/functions-deploy.yml",
-     "deno.lock",
-     "docs/ARCHITECTURE.md",
-     "docs/FUNCIONALIDADES_SEM_UI.md",
-     "docs/N8N_WORKFLOWS.md",
-     "docs/api/ERROS.md",
-     "docs/auditoria/BALANCO_AGENTES_2026-12-17.md",
-     "docs/contract-conformance-summary.md",
-     "docs/contract-conformance.json",
-     "docs/contratos/indicadores-360/finance.md",
-     "docs/migracao/BITRIX24-MAPA-DEPENDENCIAS.md",
-     "docs/migracao/BITRIX24-SUBSTITUICAO.md",
-     "docs/migracao/BITRIX24-VOLTA.md",
-     "docs/migracao/ESTADO-CUTOVER.md",
-     "docs/tributario/DADOS_FALTANTES_RECOMENDACAO_EMPRESA.md",
-     "env.manifest.json",
-     "scripts/security/test-anon-surface.ts",
-     "src/components/admin/AnomaliaHistoricoSection.tsx",
-     "src/components/admin/AnomaliasList.tsx",
-     "src/components/admin/telemetry/regras-alerta/RegraAlertaFormDialog.tsx",
-     "src/components/admin/telemetry/regras-alerta/RegrasAlertaLista.tsx",
-     "src/components/admin/telemetry/regras-alerta/regraAlertaModel.ts",
-     "src/components/api/DocumentacaoAPI.tsx",
-     "src/components/asaas/tabs/ConfigTab.tsx",
-     "src/components/bitrix/BitrixClientsTab.tsx",
-     "src/components/bitrix/BitrixConfigTab.tsx",
-     "src/components/bitrix/BitrixDealsTab.tsx",
-     "src/components/bitrix/BitrixKpis.tsx",
-     "src/components/bitrix/BitrixMappingTab.tsx",
-     "src/components/bitrix/BitrixSyncLogsTab.tsx",
-     "src/components/boletos/BoletoPreviewPanel.tsx",
-     "src/components/boletos/NovoBoletoForm.tsx",
-     "src/components/configuracoes/SistemaTab.tsx",
-     "src/components/contas-pagar/ContaPagarForm.tsx",
-     "src/components/contas-pagar/ContaPagarFormFields.tsx",
-     "src/components/contas-receber/ContaReceberForm.tsx",
-     "src/components/contas-receber/ContaReceberFormFields.tsx",
-     "src/components/insights-ia/anomalia/AnomaliaHeader.tsx",
-     "src/components/insights-ia/anomalia/EntidadeRelacionadaCard.tsx",
-     "src/components/insights-ia/anomalia/ExportarEvidenciasButton.tsx",
-     "src/components/integracoes/BitrixConexaoStatus.tsx",
-     "src/components/integracoes/BitrixEstagiosPanel.tsx",
-     "src/components/integracoes/BitrixWebhookPanel.tsx",
-     "src/components/integracoes/__tests__/BitrixConexaoStatus.test.tsx",
-     "src/components/integracoes/__tests__/BitrixEstagiosPanel.test.tsx",
-     "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-     "src/components/offline/OfflineBanner.tsx",
-     "src/hooks/financial/useMargemPorEmpresa.ts",
-     "src/hooks/financial/useRbt12PorEmpresa.ts",
-     "src/hooks/useAnomaliasDetectadas.ts",
-     "src/hooks/useAsaas.ts",
-     "src/hooks/useBitrix24.ts",
-     "src/hooks/useBitrixConexao.ts",
-     "src/hooks/useBoletos.ts",
-     "src/hooks/useBoletos.types.ts",
-     "src/hooks/useOportunidadesElisao.ts",
-     "src/hooks/usePdfTributario.ts",
-     "src/hooks/useSincronizarAnomaliaBitrix.ts",
-     "src/hooks/useSituacaoCadastral.ts",
-     "src/hooks/useSpedContabil.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/edge-functions.security.test.ts",
-     "src/lib/__tests__/rate-limit-ia.contract.test.ts",
-     "src/lib/audit-priority.ts",
-     "src/lib/bitrix/__tests__/bitrix-estagios-edge.test.ts",
-     "src/lib/bitrix/__tests__/conexao.test.ts",
-     "src/lib/bitrix/__tests__/estagios.test.ts",
-     "src/lib/bitrix/conexao.ts",
-     "src/lib/bitrix/estagios.ts",
-     "src/lib/navigation.ts",
-     "src/lib/query-keys.ts",
-     "src/lib/tributario/__tests__/margem-por-empresa.test.ts",
-     "src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts",
-     "src/lib/tributario/empresa-candidata.ts",
-     "src/lib/tributario/margem-por-empresa.ts",
-     "src/lib/tributario/rbt12-por-empresa.ts",
-     "src/pages/Bitrix24.tsx",
-     "src/pages/Boletos.tsx",
-     "src/pages/BoletosHeader.tsx",
-     "src/pages/Integracoes.tsx",
-     "src/pages/MeuPerfil.tsx",
-     "src/pages/RegistroOperacional.tsx",
-     "src/pages/__tests__/Integracoes.cards-link.test.tsx",
-     "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
-     "src/pages/__tests__/Integracoes.tab-bitrix.test.tsx",
-     "src/pages/__tests__/MeuPerfil.telefone-sincronizar.test.tsx",
-     "src/pages/tributario/OportunidadesElisao.tsx",
-     "src/pages/tributario/RecomendacaoExecutiva.tsx",
-     "src/pages/tributario/oportunidades-elisao/AcoesTab.tsx",
-     "src/routes/analisePages.ts",
-     "src/routes/analiseRoutes.tsx",
-     "src/routes/financeiroPages.ts",
-     "src/routes/financeiroRoutes.tsx",
-     "src/types/financial.ts",
-     "src/vite-env.d.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
-     "supabase/functions/_shared/alertas-integracao.ts",
-     "supabase/functions/_shared/asaas-config.ts",
-     "supabase/functions/_shared/bitrix-estagios.ts",
-     "supabase/functions/_shared/contract-coverage_test.ts",
-     "supabase/functions/_shared/create-handler-gate_test.ts",
-     "supabase/functions/_shared/schema-por-funcao_test.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/functions/bitrix24-sync/index.test.ts",
-     "supabase/functions/bitrix24-sync/index.ts",
-     "supabase/functions/bitrix24-sync/schema.ts",
-     "supabase/functions/bitrix24-webhook/compat_test.ts",
-     "supabase/functions/bitrix24-webhook/index.test.ts",
-     "supabase/functions/bitrix24-webhook/index.ts",
-     "supabase/functions/enviar-bitrix24-tributario/index.ts",
-     "supabase/functions/enviar-bitrix24-tributario/schema.ts",
-     "supabase/functions/expert-agent/index.ts",
-     "supabase/functions/indicadores-360/index.test.ts",
-     "supabase/functions/indicadores-360/index.ts",
-     "supabase/functions/log-sped-bitrix24/index.ts",
-     "supabase/functions/log-sped-bitrix24/schema.ts",
-     "supabase/functions/n8n-callback/create-task.ts",
-     "supabase/functions/n8n-callback/create-task_test.ts",
-     "supabase/functions/n8n-callback/index.test.ts",
-     "supabase/functions/n8n-callback/index.ts",
-     "supabase/functions/n8n-callback/schema.ts",
-     "supabase/functions/perfil-sincronizar/index.test.ts",
-     "supabase/functions/perfil-sincronizar/index.ts",
-     "supabase/functions/perfil-sincronizar/schema.ts",
-     "supabase/functions/registro-operacional/index.test.ts",
-     "supabase/functions/registro-operacional/index.ts",
-     "supabase/functions/registro-operacional/schema.ts",
-     "supabase/functions/sincronizar-anomalia-bitrix24/index.ts",
-     "supabase/functions/sincronizar-elisao-tarefa/__contracts__/valid/tarefa.json",
-     "supabase/functions/sincronizar-elisao-tarefa/index.ts",
-     "supabase/functions/sincronizar-elisao-tarefa/schema.ts",
-     "supabase/functions/sync-profile-to-bitrix/index.ts",
-     "supabase/functions/webhook-retry-worker/index.test.ts",
-     "supabase/functions/webhook-retry-worker/index.ts",
-     "supabase/functions/webhook-simulator/index.ts",
-     "supabase/migrations/20261229203000_bitrix24_substituicao_nativa.sql",
-     "supabase/migrations/20261229203100_rb024_vinculo_tarefa_id.sql",
-     "supabase/migrations/20261229203200_gate35_retencao_tarefa_eventos.sql",
-     "supabase/migrations/20261229203300_promo_tarefas_indices_fk.sql",
-     "supabase/migrations/20261229203500_g35_isencao_acesso_auditoria.sql",
-     "supabase/migrations/20261229203600_vw_navegacao_7d.sql",
-     "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql",
-     "supabase/tests/sql/registro_operacional.test.sql",
-     "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql"
-    ]
-   },
-   {
-    "sha": "0615a52",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: alertas de compra no Financeiro: decisão atrasada fecha e recusa avisa [DDL] (#1491)",
-    "files": [
-     "supabase/migrations/20261229190410_alerta_de_decisao_atrasada_fecha.sql",
-     "supabase/migrations/20261229190420_recusa_de_aviso_de_compra_avisa_o_financeiro.sql",
-     "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
-     "supabase/tests/sql/baixa_confere_papel.test.sql",
-     "supabase/tests/sql/recusa_avisa_financeiro.test.sql"
-    ]
-   },
-   {
-    "sha": "5f40715",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)",
-    "files": [
-     "supabase/migrations/20261229190400_pix_confirmado_entra_no_caixa.sql",
-     "supabase/tests/sql/alcada_pela_api.test.sql",
-     "supabase/tests/sql/desfazer_pagamento.test.sql",
-     "supabase/tests/sql/pix_entra_no_caixa.test.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
-    2
-   ],
    [
     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
     2
@@ -362660,43 +362548,47 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "supabase/functions/asaas-webhook/index.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/asaas-webhook/index.ts",
-    2
-   ],
-   [
-    "supabase/tests/sql/baixa_confere_papel.test.sql",
-    2
-   ],
-   [
     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     2
    ],
    [
-    "src/components/offline/OfflineBanner.tsx",
-    2
-   ],
-   [
-    "supabase/functions/external-data/consulta-externa.test.ts",
+    "src/pages/Integracoes.tsx",
     1
    ],
    [
-    "supabase/functions/external-data/index.ts",
+    "src/pages/tributario/OportunidadesElisao.tsx",
     1
    ],
    [
-    "src/components/asaas/TransacaoPixDialog.tsx",
+    "src/components/providers/NavigationTracker.tsx",
     1
    ],
    [
-    "src/components/asaas/TransacaoPixHistoryPanel.tsx",
+    "src/components/providers/__tests__/NavigationTracker.test.tsx",
+    1
+   ],
+   [
+    "env.manifest.json",
+    1
+   ],
+   [
+    "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/expert-agent/index.ts",
+    1
+   ],
+   [
+    "src/components/contas-pagar/ContaPagarForm.tsx",
+    1
+   ],
+   [
+    "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
+    1
+   ],
+   [
+    "src/components/contas-receber/ContaReceberForm.tsx",
     1
    ]
   ]

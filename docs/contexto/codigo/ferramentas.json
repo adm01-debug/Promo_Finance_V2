@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3486)",
+   "TypeScript (3488)",
    "SQL (1484)",
    "Markdown (283)",
    "JSON (118)",
@@ -1643,7 +1643,6 @@
    "N8N_DISPATCH_SECRET",
    "NFE_CERT_MASTER_KEY",
    "NFE_CERT_MASTER_KEY_PREV",
-   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "OPEN_FINANCE_REDIRECT_URI",
    "PROMO_EVENTOS_ASSINATURA",
@@ -2255,10 +2254,6 @@
     "arquivos": 1
    },
    {
-    "host": "openrouter.ai",
-    "arquivos": 1
-   },
-   {
     "host": "origem-fora-da-allowlist.test",
     "arquivos": 1
    },
@@ -2448,7 +2443,6 @@
    "EDGE_SENTRY_DSN",
    "MAPBOX_ACCESS_TOKEN",
    "N8N_DISPATCH_SECRET",
-   "OPENROUTER_API_KEY",
    "OPEN_FINANCE_CLIENT_ID",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
