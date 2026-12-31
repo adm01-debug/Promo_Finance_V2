@@ -262,7 +262,8 @@ SELECT pg_temp.receber(ev_pequena2, 'pagamento.solicitado', oc_pequena2, pg_temp
 -- O que já saiu entra uma vez só: 4.400 de ontem (4.000 da ordem irmã + 400 da parcela paga no cenário 3),
 -- mais o total da ordem nova (900) = 5.300. A dupla contagem do defeito somava a parcela paga de novo
 -- (pelo valor cheio da conta, 4.000) e dava 8.900, recusando o analista sem nada errado ter acontecido.
-SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 500), 5300::numeric, 'soma o que já saiu ontem para o fornecedor, uma vez só') FROM _fx;
+CREATE TEMP TABLE v_alcada6 AS SELECT private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 500) AS v FROM _fx;
+SELECT is((SELECT v FROM v_alcada6), 5300::numeric, 'soma o que já saiu ontem para o fornecedor, uma vez só');
 SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena2, 1), analista), 'aprovado', 'R$ 5.300 no dia: analista aprova') FROM _fx;
 -- O PIX sai pelo valor da conta (4.000 de uma parcela de 4.000): o total de 8.000 da ordem, como na saída.
 CREATE TEMP TABLE v_res6 AS SELECT pg_temp.reservar(pg_temp.conta(oc_pequena2, 1), 900, '_t3') AS r FROM _fx;
