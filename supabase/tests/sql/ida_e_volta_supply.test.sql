@@ -24,7 +24,7 @@ SELECT pg_temp.nova() AS lanca, pg_temp.nova() AS analista, pg_temp.nova() AS di
        pg_temp.nova() AS oc_outra, pg_temp.nova() AS ev_outra,
        pg_temp.nova() AS oc, pg_temp.nova() AS oc_pequena,
        pg_temp.nova() AS oc_sem_alcada,
-       pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_sem_alcada, pg_temp.nova() AS ev_p3,
+       pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_sem_alcada, pg_temp.nova() AS ev_triagem_sem_alcada, pg_temp.nova() AS ev_p3,
        pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3, pg_temp.nova() AS pag_sem_alcada;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
@@ -65,15 +65,20 @@ SELECT u, 'financeiro', true FROM _fx, LATERAL (VALUES (lanca), (analista), (dir
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel)
 SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'diretora_financeira' FROM _fx ON CONFLICT DO NOTHING;
 
--- Envelope de registrar_pedido_pagamento (Supply): CNPJ só com dígitos.
-CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161') RETURNS jsonb LANGUAGE sql AS $$
-  SELECT jsonb_build_object(
+/* Envelope de registrar_pedido_pagamento (Supply): CNPJ so com digitos. */
+CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161') RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v_forn uuid; v_pag uuid; empresa_pg uuid; empresa2 uuid; p_cnpj text;
+BEGIN
+  SELECT fornecedor_id, empresa_id INTO v_forn, v_pag FROM public.contas_pagar WHERE id = pg_temp.conta(p_oc, 1);
+  SELECT f.empresa, f.empresa2 INTO empresa_pg, empresa2 FROM _fx f;
+  p_cnpj := CASE WHEN v_pag = empresa2 THEN '11222333000181' ELSE p_cnpj_pagadora END;
+  RETURN jsonb_build_object(
     'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
-    'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', pg_temp.nova(),
+    'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', COALESCE(v_forn, pg_temp.nova()),
                                      'cnpj', '33000167000101', 'razao_social', '_t Fabricante'),
-    'empresa_pagadora', jsonb_build_object('tenant_id', pg_temp.nova(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'),
-    'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', pg_temp.nova(), 'parcelas', p_parcelas)
-$$;
+    'empresa_pagadora', jsonb_build_object('tenant_id', CASE WHEN v_forn IS NULL THEN empresa_pg ELSE empresa2 END, 'cnpj', p_cnpj, 'razao_social', '_t pagadora'),
+    'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', pg_temp.nova(), 'parcelas', p_parcelas);
+END $$;
 CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb) RETURNS boolean LANGUAGE plpgsql AS $$
 DECLARE v boolean;
 BEGIN
@@ -108,13 +113,13 @@ BEGIN
   PERFORM pg_temp.dono();
   RETURN v;
 END $$;
-CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_valor integer) RETURNS jsonb LANGUAGE plpgsql AS $$
+CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_tamanho integer) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v_t uuid; v jsonb;
 BEGIN
   PERFORM pg_temp.como_servico();
   UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
-  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', p_valor, repeat('a', 64),
-    'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
+  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', p_tamanho, repeat('a', 64),
+    'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10');
   PERFORM pg_temp.dono();
   RETURN v;
 END $$;
@@ -175,8 +180,12 @@ SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx)
 
 -- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
 -- Mesmo fornecedor, mesmo dia: hoje já saíram 4.000, então 2.500 passa da faixa do analista.
+-- A parcela entra pela triagem: a ida (cenário 5) só acontece depois, e o dia "hoje" é lido agora.
+SELECT ok(pg_temp.receber(ev_triagem_sem_alcada, 'triagem.aprovada', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem da ordem barrada pela alçada') FROM _fx;
 SELECT pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 2500, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 2500, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 2500, 'vencimento', DATE '2031-03-10')))) FROM _fx;
+-- O PIX da ordem anterior ainda não foi anunciado: por isso o total da OC (R$ 8.000) entra na alçada.
+SELECT is((pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 2500, '_t4')) ->> 'codigo', 'sem_aprovacao_na_alcada', 'sem aprovação na alçada não há PIX') FROM _fx;
 CREATE TEMP TABLE v_sem_alcada AS SELECT pg_temp.confirmar_valor(pg_temp.conta(oc_sem_alcada, 1), 2500) AS r FROM _fx;
 SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'sem aprovação na alçada não publica pagamento');
 SELECT is((SELECT r ->> 'motivo' FROM v_sem_alcada), 'sem_aprovacao_na_alcada', 'e diz por quê');
