@@ -214,12 +214,21 @@ export function useSaveSSORoleMappings() {
       providerId: string;
       mappings: Array<{ idp_group: string; app_role: AppRole }>;
     }) => {
-      // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
-      await supabaseDyn.from('sso_role_mappings').delete().eq('provider_id', providerId);
+      const { error: erroLimpeza } = await supabaseDyn
+        .from('sso_role_mappings')
+        .delete()
+        .eq('provider_id', providerId);
+      if (erroLimpeza) throw erroLimpeza;
       if (mappings.length) {
-        const { error } = await supabaseDyn
-          .from('sso_role_mappings')
-          .insert(mappings.map((m, i) => ({ ...m, provider_id: providerId, ordem: i })));
+        const { error } = await supabaseDyn.from('sso_role_mappings').insert(
+          mappings.map((m, i) => ({
+            ...m,
+            provider_id: providerId,
+            // Obrigatória no banco: é o nome do grupo como o provedor manda.
+            provider_role: m.idp_group,
+            ordem: i,
+          }))
+        );
         if (error) throw error;
       }
     },
