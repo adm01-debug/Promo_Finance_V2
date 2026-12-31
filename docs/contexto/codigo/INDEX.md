@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8616d7aa9c29e94129a7157058dbd9a23071d605` (2026-12-30T19:10:26-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00907fbdfb49688ffdc402ad918c38ce969fa920` (2026-12-31T00:13:30Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3485), SQL (1484), Markdown (282), JSON (118), JavaScript (109), Python (46), YAML (32), Shell (30)
+- linguagens: TypeScript (3485), SQL (1484), Markdown (283), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5656 |
-| arquivos_codigo | 3637 |
-| linhas_codigo | 609910 |
+| arquivos_total | 5658 |
+| arquivos_codigo | 3638 |
+| linhas_codigo | 610042 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1139 |
 | workflows | 25 |
 | scripts | 140 |
-| docs_md | 282 |
+| docs_md | 283 |
 
 ## Onde ficam as coisas
 - telas: src/pages (135)
@@ -512,7 +512,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (18)
 - scripts/integrity/baseline/schema-counts.json (17)
 - bun.lock (16)
-- .github/workflows/ci.yml (14)
+- .github/workflows/ci.yml (15)
 - .env.example (12)
 - docs/ci/README.md (12)
 - scripts/integrity/baseline/expected-policies.json (12)
@@ -698,10 +698,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (136 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
-- subpastas de docs/: docs/auditoria (17), docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/contratos (6), docs/migracao (6), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria-design (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/plano-execucao-2026-12-25 (2), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
+- subpastas de docs/: docs/auditoria (17), docs/archive (16), docs/agentes (13), docs/receitafederal (11), docs/guides (9), docs/qa (8), docs/contratos (6), docs/migracao (6), docs/execucao-cline (5), docs/runbooks (5), docs/auditoria-design (4), docs/adr (3), docs/auditoria-financeira-20260910 (2), docs/ci (2), docs/contexto (2), docs/plano-execucao-2026-12-25 (2), docs/api (1), docs/auditoria-20260912 (1), docs/evidencias (1), docs/garimpo (1), docs/ops (1), docs/resgate-bd-docker (1), docs/tributario (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `00907fb` ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)
 - 2026-12-30 `8616d7a` fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)
 - 2026-12-30 `7420aae` fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)
 - 2026-12-30 `b9da47c` feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `9dba2f4` chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)
 - 2026-12-29 `ded2d86` fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)
 - 2026-12-29 `7401648` fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)
-- 2026-12-29 `b9692f0` fix(nf): arquivo de desfazer da E272 (#1494) com guarda de dado (#1500)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

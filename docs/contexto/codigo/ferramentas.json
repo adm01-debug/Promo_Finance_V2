@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (3485)",
    "SQL (1484)",
-   "Markdown (282)",
+   "Markdown (283)",
    "JSON (118)",
    "JavaScript (109)",
-   "Python (46)",
+   "Python (47)",
    "YAML (32)",
    "Shell (30)"
   ],
@@ -1532,6 +1532,10 @@
    "arquivos_md": 1
   },
   {
+   "pasta": "docs/garimpo",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/ops",
    "arquivos_md": 1
   },
@@ -1695,6 +1699,7 @@
    "ANTHROPIC_API_KEY",
    "CODE_SCAN_DIRS",
    "DELETE_TEST_USERS",
+   "GARIMPO_RAMO",
    "GEN_TYPES",
    "HOME",
    "INVENTARIO_PG_PORTA",

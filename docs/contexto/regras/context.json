@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8616d7aa9c29e94129a7157058dbd9a23071d605",
+  "sha": "00907fbdfb49688ffdc402ad918c38ce969fa920",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-30 22:15 UTC",
-  "files_total": 5689,
-  "code_files": 5122,
-  "code_lines": 745704
+  "generated_at": "2026-12-31 00:23 UTC",
+  "files_total": 5691,
+  "code_files": 5123,
+  "code_lines": 745837
  },
  "version": "1.3.2",
- "facts_hash": "dd79771ecd628e0c",
+ "facts_hash": "8084777ffe754b7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -388,7 +388,7 @@
    ".tsx": 1549,
    ".sql": 1484,
    ".mjs": 91,
-   ".py": 46,
+   ".py": 47,
    ".js": 16,
    ".cjs": 2
   },
@@ -100207,12 +100207,15 @@
   },
   {
    "module": "docs",
-   "files": 40,
-   "lines": 1083,
+   "files": 41,
+   "lines": 1216,
    "tables": [],
-   "exports": [],
+   "exports": [
+    "garimpo_confere.py: git, texto, main"
+   ],
    "docs": [
-    "reproduzir-lacunas.cjs: Reprodução diagnóstica offline: detectar estes comportamentos NÃO aprova produção. Executa o código-fonte com dependências estritamente simuladas e sem rede/banco."
+    "reproduzir-lacunas.cjs: Reprodução diagnóstica offline: detectar estes comportamentos NÃO aprova produção. Executa o código-fonte com dependências estritamente simuladas e sem rede/banco.",
+    "garimpo_confere.py: !/usr/bin/env python3"
    ],
    "deps": [
     "fs",
@@ -100261,6 +100264,7 @@
     "docs/archive/sql/scripts/views_corrigidas.sql",
     "docs/auditoria/orfaos-e-pendencias-2026-12-14/metodo/allunused.cjs",
     "docs/auditoria-20260912/reproduzir-lacunas.cjs",
+    "docs/garimpo/garimpo_confere.py",
     "docs/resgate-bd-docker/3932d39e9101.sql",
     "docs/resgate-bd-docker/570434b55ba0.sql",
     "docs/resgate-bd-docker/616441fa905d.sql",
@@ -260795,6 +260799,19 @@
     "}, { filename: arquivo, timeout: 3000 });"
    ]
   },
+  "docs/garimpo/garimpo_confere.py": {
+   "path": "docs/garimpo/garimpo_confere.py",
+   "lines": 133,
+   "exports": [
+    "def git",
+    "def texto",
+    "def main"
+   ],
+   "env": [
+    "GARIMPO_RAMO"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
   "docs/resgate-bd-docker/3932d39e9101.sql": {
    "path": "docs/resgate-bd-docker/3932d39e9101.sql",
    "lines": 31
@@ -361971,10 +361988,21 @@
   }
  },
  "git": {
-  "sha": "8616d7aa9c29e94129a7157058dbd9a23071d605",
+  "sha": "00907fbdfb49688ffdc402ad918c38ce969fa920",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "00907fb",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/garimpo/INVENTARIO.md",
+     "docs/garimpo/garimpo_confere.py"
+    ]
+   },
    {
     "sha": "8616d7a",
     "date": "2026-12-30",
@@ -362479,21 +362507,16 @@
      "supabase/functions/_shared/sentry-mascara_test.ts",
      "supabase/functions/_shared/sentry.ts"
     ]
-   },
-   {
-    "sha": "adc9197",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#1432)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
     5
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "scripts/db/replay-bootstrap.sql",
@@ -362536,6 +362559,14 @@
     2
    ],
    [
+    "docs/garimpo/INVENTARIO.md",
+    1
+   ],
+   [
+    "docs/garimpo/garimpo_confere.py",
+    1
+   ],
+   [
     "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
     1
    ],
@@ -362557,18 +362588,6 @@
    ],
    [
     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
     1
    ]
   ]

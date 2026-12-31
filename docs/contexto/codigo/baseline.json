@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8616d7aa9c29e94129a7157058dbd9a23071d605",
+  "commit": "00907fbdfb49688ffdc402ad918c38ce969fa920",
   "branch": "main",
-  "data_commit": "2026-12-30T19:10:26-03:00",
+  "data_commit": "2026-12-31T00:13:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "00907fb",
+    "data": "2026-12-31",
+    "assunto": "ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)"
+   },
    {
     "sha": "8616d7a",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "25d430d",
     "data": "2026-12-29",
     "assunto": "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)"
-   },
-   {
-    "sha": "35ce96c",
-    "data": "2026-12-29",
-    "assunto": "feat: cancelar transferência pede duas pessoas e não apaga lançamento [DDL] (#1480)"
    }
   ],
-  "arquivos_mudados_7d": 1442,
+  "arquivos_mudados_7d": 1438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 831
+    "mudancas": 828
    },
    {
     "pasta": "src/components/admin",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".env.example",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 310
+    "commits": 308
    },
    {
     "autor": "Copilot",
-    "commits": 31
+    "commits": 29
    },
    {
     "autor": "dependabot[bot]",
@@ -326,9 +326,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5656,
-  "arquivos_codigo": 3637,
-  "linhas_codigo": 609910,
+  "arquivos_total": 5658,
+  "arquivos_codigo": 3638,
+  "linhas_codigo": 610042,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -343,7 +343,7 @@
   "testes": 1139,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 282
+  "docs_md": 283
  },
  "por_pasta": {
   "docs/auditoria": {
@@ -353,6 +353,10 @@
   "docs/auditoria-20260912": {
    "arquivos": 1,
    "linhas": 91
+  },
+  "docs/garimpo": {
+   "arquivos": 1,
+   "linhas": 132
   },
   "e2e/alertas-preditivos.e2e.ts": {
    "arquivos": 1,
