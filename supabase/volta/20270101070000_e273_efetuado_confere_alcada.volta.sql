@@ -1,7 +1,9 @@
 -- =====================================================================
--- DESFAZER — uma recusa para de verdade, não só o bloco.
--- Rode com: psql -v ON_ERROR_STOP=1 --single-transaction -f <este arquivo>
--- Qualquer erro aborta a transação e a etapa seguinte NÃO roda.
+-- DESFAZER — devolve o corpo que o banco tem hoje (PG 15: pg_get_functiondef).
+-- O gatilho do kit 0207 faz a função chamar private.finance_fato_publicar, e o
+-- contrato v1 (20261216120000) é o que está no banco: a volta devolve tudo isso,
+-- mais o cálculo antigo de valor_para_alcada.
+-- Rode com: psql -v ON_ERROR_STOP=1 -f <este arquivo>   (o arquivo já tem BEGIN/COMMIT)
 -- =====================================================================
 BEGIN;
 
@@ -19,13 +21,6 @@ DECLARE
   v_existente uuid;
   v_data     date;
 BEGIN
-
-  -- Um desfazer que não casa com o banco tem de parar aqui, não deixar
-  -- metade aplicada (o BEGIN/COMMIT do arquivo é a trava; isto é o aviso claro).
-  IF to_regclass('public.pagamento_solicitado_parcelas') IS NULL THEN
-    RAISE EXCEPTION 'desfazer recusado: a estrutura que este desfazer reescreve não existe mais'
-      USING ERRCODE = 'P0001';
-  END IF;
   -- Autorização: só o servidor (edge com service_role). EXECUTE já é revogado de
   -- anon/authenticated abaixo; esta checagem cobre uma concessão futura por engano.
   IF COALESCE(auth.role(), 'service_role') <> 'service_role' THEN
@@ -87,20 +82,18 @@ BEGIN
 
   v_data := COALESCE(p_data_pagamento, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
 
-  v_evento := public.eventos_publicar(
+  v_evento := private.finance_fato_publicar(
     'pagamento.efetuado', 'finance',
     jsonb_strip_nulls(jsonb_build_object(
-      'idempotency_key', v_chave,
-      'compra_numero', v_psp.compra_numero,
-      'parcela', v_psp.parcela,
-      'total_parcelas', v_psp.total_parcelas,
-      'valor', v_t.valor,
-      'valor_solicitado', v_psp.valor_solicitado,
-      'moeda', 'BRL',
-      'data_pagamento', v_data,
-      'meio', 'pix',
-      'asaas_transfer_id', v_t.asaas_id,
-      'comprovante', jsonb_build_object(
+      -- Exigidos pelo contrato v1.
+      'parcela_numero', v_psp.parcela,
+      'pagamento_id', v_t.id::text,
+      -- valor_solicitado é NOT NULL: `valor` nunca sai do payload por ser nulo.
+      'valor', COALESCE(v_t.valor, v_psp.valor_solicitado),
+      'comprovante', p_url_assinada,
+      'pago_em', (v_data::timestamp AT TIME ZONE 'America/Sao_Paulo'),
+      -- O arquivo inteiro: o link assinado expira, isto não.
+      'comprovante_arquivo', jsonb_build_object(
         'bucket', 'comprovantes-financeiro',
         'caminho', v_t.comprovante_storage_path,
         'mime_type', v_t.comprovante_mime,
@@ -108,14 +101,25 @@ BEGIN
         'sha256', v_t.comprovante_sha256,
         'url_assinada', p_url_assinada,
         'url_expira_em', p_url_expira_em
-      )
-    )),
-    jsonb_strip_nulls(jsonb_build_object(
-      'supply_pedido_compra_id', v_psp.supply_pedido_compra_id,
+      ),
+      -- Ids sem campo no contrato: viajam em dados, não em ids.
       'supply_pagamento_id', v_psp.supply_pagamento_id,
-      'finance_conta_pagar_id', v_psp.conta_pagar_id,
-      'finance_transferencia_id', v_t.id
+      'finance_transferencia_id', v_t.id,
+      -- O que já ia antes, mantido.
+      'idempotency_key', v_chave,
+      'compra_numero', v_psp.compra_numero,
+      'parcela', v_psp.parcela,
+      'total_parcelas', v_psp.total_parcelas,
+      'valor_solicitado', v_psp.valor_solicitado,
+      'moeda', 'BRL',
+      'data_pagamento', v_data,
+      'meio', 'pix',
+      'asaas_transfer_id', v_t.asaas_id
     )),
+    jsonb_build_object(
+      'supply_pedido_compra_id', v_psp.supply_pedido_compra_id,
+      'finance_titulo_id', v_psp.conta_pagar_id
+    ),
     v_chave
   );
 
