@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, RefreshCw, Download, Send } from 'lucide-react';
 import { useAsaas } from '@/hooks/useAsaas';
-import { TransferenciaPixDialog } from './TransferenciaPixDialog';
+import { TransacaoPixDialog } from './TransacaoPixDialog';
 import { formatCurrency } from '@/lib/currency';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -29,7 +29,7 @@ interface Props {
   empresaId?: string;
 }
 
-interface TransferenciaPixItem {
+interface TransacaoPixItem {
   id: string;
   created_at: string;
   chave_pix?: string | null;
@@ -40,7 +40,7 @@ interface TransferenciaPixItem {
   transaction_receipt_url?: string | null;
 }
 
-export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
+export function TransacaoPixHistoryPanel({ empresaId }: Props) {
   const [transferirOpen, setTransferirOpen] = useState(false);
   const { transfers, loadingTransfers, sincronizarTransferencia } = useAsaas(empresaId);
   const [searchTerm, setSearchTerm] = useState('');
@@ -158,7 +158,7 @@ export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
                   </TableCell>
                 </TableRow>
               ) : (
-                (filteredTransfers as unknown as TransferenciaPixItem[]).map((item) => (
+                (filteredTransfers as unknown as TransacaoPixItem[]).map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="text-xs">
                       {format(parseISO(item.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}
@@ -204,7 +204,7 @@ export function TransferenciaPixHistoryPanel({ empresaId }: Props) {
           </Table>
         </CardContent>
       </Card>
-      <TransferenciaPixDialog
+      <TransacaoPixDialog
         open={transferirOpen}
         onOpenChange={setTransferirOpen}
         empresaId={empresaId}
