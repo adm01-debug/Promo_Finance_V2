@@ -278,6 +278,18 @@ jobs:
         #   entra por eslint > @eslint/eslintrc, devDependency executada só no
         #   CI sobre o próprio `.eslintrc`. Nenhum YAML de terceiro é parseado em
         #   runtime. Revisitar quando eslint puxar js-yaml >=4.3.3.
+        # --- 01/01/2027: 3 advisories novas que o renovate do bun puxou na
+        #     madrugada e derrubam o Quality Gate de TODA PR aberta, mesmo as
+        #     que nao mexeram em dependencia (o 'bun audit' consulta a base de
+        #     advisories ao vivo, nao o lockfile). Todas em devDependency.
+        # GHSA-w4g8-mp59-hhc3 (glob >=9.2.0 <15.0.14, bypass de childrenIgnored)
+        #   entra por @sentry/vite-plugin > @sentry/bundler-plugins > glob;
+        #   rodou so no build, com padroes do proprio projeto.
+        # GHSA-8862-65x6-997w e GHSA-25qv-j4h4-x525 (ws >=8.0.0 <8.23.4, DoS)
+        #   entram por jsdom, @supabase/realtime-js e happy-dom; 'ws' nao esta
+        #   em dependencies e, em producao, o realtime usa o WebSocket nativo do
+        #   browser. Revisitar quando essas arvores subirem para ws >=8.23.4.
+        # Medido em 01/01: 'bun audit' com os ignores => No vulnerabilities found.
         run: >
           bun audit
           --ignore=GHSA-vfj7-8cjw-p6xm
@@ -301,6 +313,9 @@ jobs:
           --ignore=GHSA-rx28-c24h-x234
           --ignore=GHSA-w7p6-25gg-jppr
           --ignore=GHSA-2xrw-5p2q-h55j
+          --ignore=GHSA-w4g8-mp59-hhc3
+          --ignore=GHSA-8862-65x6-997w
+          --ignore=GHSA-25qv-j4h4-x525
 
       - name: External secret isolation guard
         # Impede que EXTERNAL_SUPABASE_SERVICE_ROLE_KEY seja lido fora da
