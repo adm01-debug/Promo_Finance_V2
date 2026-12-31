@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
+import { fracoesCbsIbs } from '@/lib/reforma-tributaria/cronograma-oficial';
 
 export type StatusSplitPayment = 'pendente' | 'processado' | 'repassado' | 'erro';
 
@@ -28,17 +29,6 @@ export interface SplitPaymentTransacao {
   erro_mensagem?: string;
   created_at: string;
 }
-
-// Alíquotas para cálculo do split (2026 em diante)
-const ALIQUOTAS_SPLIT = {
-  2026: { cbs: 0.009, ibs: 0.001 },
-  2027: { cbs: 0.009, ibs: 0.001 },
-  2029: { cbs: 0.0352, ibs: 0.0712 },
-  2030: { cbs: 0.044, ibs: 0.089 },
-  2031: { cbs: 0.0528, ibs: 0.1068 },
-  2032: { cbs: 0.0616, ibs: 0.1246 },
-  2033: { cbs: 0.088, ibs: 0.178 },
-};
 
 export function useSplitPayment(empresaId?: string) {
   const queryClient = useQueryClient();
@@ -68,8 +58,7 @@ export function useSplitPayment(empresaId?: string) {
     temIS: boolean = false,
     aliquotaIS: number = 0
   ) => {
-    const ano = Math.min(Math.max(anoReferencia, 2026), 2033) as keyof typeof ALIQUOTAS_SPLIT;
-    const aliquotas = ALIQUOTAS_SPLIT[ano] || ALIQUOTAS_SPLIT[2033];
+    const aliquotas = fracoesCbsIbs(anoReferencia);
 
     const cbsRetido = valorTotal * aliquotas.cbs;
     const ibsRetido = valorTotal * aliquotas.ibs;
@@ -169,7 +158,6 @@ export function useSplitPayment(empresaId?: string) {
     estatisticas,
     calcularSplit,
     registrarTransacao,
-    ALIQUOTAS_SPLIT,
   };
 }
 
