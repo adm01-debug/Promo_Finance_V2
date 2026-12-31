@@ -43,7 +43,9 @@ VALUES ('Triagem risco alto', 'driver_approval', 'https://n8n.exemplo/webhook/xy
 
 ### 3. Disparo condicional (risco alto ≥ 70)
 
-`Webhook` → `IF risk_score >= 70` → paralelo: Slack urgente + Bitrix24 task + callback `create_alert`.
+`Webhook` → `IF risk_score >= 70` → paralelo: Slack urgente + task própria (ação `create_task`, grava em `public.tarefas`) + callback `create_alert`.
+
+> **Sem Bitrix24.** O Bitrix24 foi substituído pelo módulo próprio de tarefas (`public.tarefas`) e pelo Registro Operacional. As ações `create_task` e `create_alert` do `n8n-callback` já operam de forma nativa — o nome das ações foi mantido para não exigir mudança nos workflows. **Nenhum workflow novo deve abrir tarefa, alerta ou sincronização no Bitrix24.**
 
 ## Chamada a partir do código
 
