@@ -1,3 +1,4 @@
+import { registrarAlertaPorEmail } from '../_shared/alerta-sistema.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { validateContract } from '../_shared/contract-validator.ts';
 import { getAppBaseUrl } from '../_shared/app-url.ts';
@@ -280,13 +281,14 @@ export function createHandler(deps: DepsRelatorio = depsPadrao()) {
         }
 
         // Persiste alerta para histórico/auditoria
-        await supabase.from('alertas').insert({
+        const erroAlerta = await registrarAlertaPorEmail(supabase, destinatarios, {
           tipo: 'relatorio_diario_anomalias',
           titulo: subject,
           mensagem: `Detectadas=${totalDetectadas} Crit=${totalCriticas} Altas=${totalAltas} TaxaFP=${fmt(taxaFPGeral)}% (status=${envioStatus})`,
           prioridade: totalCriticas > 0 ? 'alta' : 'media',
           acao_url: `${appUrl}/admin/insights-ia`,
         });
+        if (erroAlerta) log.error('alerta não registrado', { error_message: erroAlerta });
 
         return new Response(
           JSON.stringify({
