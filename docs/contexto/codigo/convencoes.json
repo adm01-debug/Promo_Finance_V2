@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)",
    "fix: card PER/DCOMP abre a tela que ja funciona (#1523)",
    "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)",
    "docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)",
-   "ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)",
-   "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)"
+   "ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71504fc6a7972c6bb82b960ac4378cdee6b3ff56",
+  "sha": "692076755a4c6c26039617a1cad3f11ce58db8ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 01:20 UTC",
+  "generated_at": "2026-12-31 01:37 UTC",
   "files_total": 5693,
   "code_files": 5125,
-  "code_lines": 745905
+  "code_lines": 746105
  },
  "version": "1.3.2",
- "facts_hash": "e50b9ff8601e9dfe",
+ "facts_hash": "8bab5fece59ca256",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -100693,7 +100693,7 @@
   {
    "module": "src/components",
    "files": 1316,
-   "lines": 214420,
+   "lines": 214411,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -101389,7 +101389,7 @@
   {
    "module": "src/lib",
    "files": 638,
-   "lines": 88111,
+   "lines": 88320,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -115272,10 +115272,6 @@
    },
    {
     "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-    "msg": "EFD-Contribuições sem lançamentos"
-   },
-   {
-    "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     "msg": "Empresa selecionada não possui CNPJ cadastrado"
    },
    {
@@ -121189,10 +121185,6 @@
    {
     "file": "src/lib/seguranca/tokens-conta.ts",
     "text": "* Intervalo mínimo entre dois reenvios de verificação de e-mail. */"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "text": "EFD-Contribuições válida e não deve ser transmitido ao Fisco — a UI de"
    },
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
@@ -154563,25 +154555,25 @@
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
     "field": "tipo",
-    "value": "0990",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
-    "value": "A001",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
-    "value": "A990",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
     "value": "C001",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "C100",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "C170",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "C190",
     "kind": "escreve"
    },
    {
@@ -154593,31 +154585,19 @@
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
     "field": "tipo",
-    "value": "D001",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
-    "value": "D990",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
-    "value": "F001",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
-    "value": "F990",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
-    "field": "tipo",
     "value": "M001",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "M200",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "M210",
     "kind": "escreve"
    },
    {
@@ -154635,6 +154615,18 @@
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
     "field": "tipo",
+    "value": "9001",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "9900",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
     "value": "9900",
     "kind": "escreve"
    },
@@ -154643,6 +154635,18 @@
     "field": "tipo",
     "value": "9999",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "9900",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/sped-generator/efd-contribuicoes.ts",
+    "field": "tipo",
+    "value": "9999",
+    "kind": "compara"
    },
    {
     "file": "src/lib/sso/sandbox-bulk-aggregator.ts",
@@ -162215,7 +162219,7 @@
    {
     "file": "src/lib/sped-generator/efd-contribuicoes.ts",
     "name": "gerarEFD_Contribuicoes",
-    "params": "empresa: DadosEmpresa, competencia: string, _operacoes: OperacaoTributavel[], _creditos: CreditoTributario[]",
+    "params": "empresa: DadosEmpresa, competencia: string, operacoes: OperacaoTributavel[], _creditos: CreditoTributario[]",
     "body": "const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a // UI bloqueia a geraçã …"
    },
    {
@@ -184511,6 +184515,14 @@
    {
     "file": "src/lib/__tests__/sped-generator.test.ts",
     "name": "gera arquivo válido"
+   },
+   {
+    "file": "src/lib/__tests__/sped-generator.test.ts",
+    "name": "escreve C170 e M200 com as operações da competência"
+   },
+   {
+    "file": "src/lib/__tests__/sped-generator.test.ts",
+    "name": "arquivo sem operação usa C001/M001 como bloco sem dados"
    },
    {
     "file": "src/lib/__tests__/sped-generator.test.ts",
@@ -231235,34 +231247,28 @@
      "0001": [
       "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
      ],
-     "0990": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
-     "A001": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
-     "A990": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
      "C001": [
+      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
+     ],
+     "C100": [
+      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
+     ],
+     "C170": [
+      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
+     ],
+     "C190": [
       "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
      ],
      "C990": [
       "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
      ],
-     "D001": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
-     "D990": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
-     "F001": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
-     "F990": [
-      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
-     ],
      "M001": [
+      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
+     ],
+     "M200": [
+      "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
+     ],
+     "M210": [
       "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
      ],
      "M990": [
@@ -231272,12 +231278,14 @@
       "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
      ],
      "9900": [
+      "compara:src/lib/sped-generator/efd-contribuicoes.ts",
       "compara:supabase/functions/exportar-sped-contribuicoes/layout_test.ts",
       "compara:supabase/functions/gerar-sped-ecd/layout_test.ts",
       "compara:supabase/functions/gerar-sped-ecf/layout_test.ts",
       "escreve:src/lib/sped-generator/efd-contribuicoes.ts"
      ],
      "9999": [
+      "compara:src/lib/sped-generator/efd-contribuicoes.ts",
       "compara:supabase/functions/exportar-sped-contribuicoes/layout_test.ts",
       "compara:supabase/functions/gerar-sped-ecd/layout_test.ts",
       "compara:supabase/functions/gerar-sped-ecf/layout_test.ts",
@@ -285527,14 +285535,13 @@
   },
   "src/components/reforma-tributaria/ExportacaoSPED.tsx": {
    "path": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-   "lines": 368,
+   "lines": 359,
    "exports": [
     "function ExportacaoSPED"
    ],
    "errors": [
     ";\nimport { Progress } from ",
     "Arquivo gerado com avisos",
-    "EFD-Contribuições sem lançamentos",
     "Empresa selecionada não possui CNPJ cadastrado",
     "Empresa selecionada não possui UF cadastrada",
     "Erro ao gerar arquivo",
@@ -315374,12 +315381,14 @@
   },
   "src/lib/__tests__/sped-generator.test.ts": {
    "path": "src/lib/__tests__/sped-generator.test.ts",
-   "lines": 100,
+   "lines": 118,
    "is_test": true,
    "tests": [
     "SPED Generator",
     "gerarEFD_Contribuicoes",
     "gera arquivo válido",
+    "escreve C170 e M200 com as operações da competência",
+    "arquivo sem operação usa C001/M001 como bloco sem dados",
     "não inventa UF quando a empresa não tem estado (FIS-19)",
     "validarArquivoSPED",
     "arquivo válido retorna sucesso",
@@ -319845,7 +319854,7 @@
   },
   "src/lib/sped-generator/efd-contribuicoes.ts": {
    "path": "src/lib/sped-generator/efd-contribuicoes.ts",
-   "lines": 75,
+   "lines": 266,
    "exports": [
     "function gerarEFD_Contribuicoes"
    ],
@@ -319862,22 +319871,22 @@
     },
     {
      "field": "tipo",
-     "value": "0990",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "A001",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "A990",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
      "value": "C001",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "C100",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "C170",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "C190",
      "kind": "escreve"
     },
     {
@@ -319887,27 +319896,17 @@
     },
     {
      "field": "tipo",
-     "value": "D001",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "D990",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "F001",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "F990",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
      "value": "M001",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "M200",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "M210",
      "kind": "escreve"
     },
     {
@@ -319922,6 +319921,16 @@
     },
     {
      "field": "tipo",
+     "value": "9001",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "9900",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
      "value": "9900",
      "kind": "escreve"
     },
@@ -319929,16 +319938,25 @@
      "field": "tipo",
      "value": "9999",
      "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "9900",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "9999",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
-    "EFD-Contribuições válida e não deve ser transmitido ao Fisco — a UI de",
     "FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a"
    ],
    "calc_fns": [
     {
      "name": "gerarEFD_Contribuicoes",
-     "params": "empresa: DadosEmpresa, competencia: string, _operacoes: OperacaoTributavel[], _creditos: CreditoTributario[]",
+     "params": "empresa: DadosEmpresa, competencia: string, operacoes: OperacaoTributavel[], _creditos: CreditoTributario[]",
      "body": "const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a // UI bloqueia a geraçã …"
     }
    ]
@@ -362024,10 +362042,21 @@
   }
  },
  "git": {
-  "sha": "71504fc6a7972c6bb82b960ac4378cdee6b3ff56",
+  "sha": "692076755a4c6c26039617a1cad3f11ce58db8ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6920767",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)",
+    "files": [
+     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+     "src/lib/__tests__/sped-generator.test.ts",
+     "src/lib/sped-generator/efd-contribuicoes.ts"
+    ]
+   },
    {
     "sha": "71504fc",
     "date": "2026-12-30",
@@ -362513,22 +362542,16 @@
      "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
      "supabase/tests/sql/cancelar_transferencia.test.sql"
     ]
-   },
-   {
-    "sha": "d45d31a",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(bitrix24-webhook): kill-switch corta o POST de entrada do Bitrix24 (#1485)",
-    "files": [
-     "supabase/functions/bitrix24-webhook/index.test.ts",
-     "supabase/functions/bitrix24-webhook/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
     4
+   ],
+   [
+    "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -362563,15 +362586,11 @@
     2
    ],
    [
-    "supabase/functions/bitrix24-webhook/index.test.ts",
-    2
+    "src/lib/__tests__/sped-generator.test.ts",
+    1
    ],
    [
-    "supabase/functions/bitrix24-webhook/index.ts",
-    2
-   ],
-   [
-    "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+    "src/lib/sped-generator/efd-contribuicoes.ts",
     1
    ],
    [

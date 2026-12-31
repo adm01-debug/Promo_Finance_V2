@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71504fc6a7` · branch `main` · 2026-12-31 01:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `692076755a` · branch `main` · 2026-12-31 01:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1675,7 +1675,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
 | `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| … +334 linhas — lista completa em `context.json` | | | |
+| … +332 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4134,7 +4134,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   return `|${registro.tipo}|${registro.campos.join('|')}|`;
   ```
-- **gerarEFD_Contribuicoes(empresa: DadosEmpresa, competencia: string, _operacoes: OperacaoTributavel[], _creditos: CreditoTributario[])** — `src/lib/sped-generator/efd-contribuicoes.ts`
+- **gerarEFD_Contribuicoes(empresa: DadosEmpresa, competencia: string, operacoes: OperacaoTributavel[], _creditos: CreditoTributario[])** — `src/lib/sped-generator/efd-contribuicoes.ts`
   ```
   const linhas: string[] = []; const [ano, mes] = competencia.split('-'); const dataInicio = `01${mes}${ano}`; const dataFim = format(new Date(Number(ano), Number(mes), 0), 'ddMMyyyy'); linhas.push( gerarLinhaSPED({ tipo: '0000', campos: [ '006', '0', dataInicio, dataFim, empresa.razaoSocial.substring(0, 100), formatarCNPJ(empresa.cnpj), // FIS-19: UF vazia não pode virar 'SP' — o arquivo mentiria sobre a // origem e a entrega seria rejeitada. Sem UF, o campo fica vazio e a // UI bloqueia a geraçã …
   ```
@@ -6289,7 +6289,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
 | Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| … +1043 linhas — lista completa em `context.json` | |
+| … +1042 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6377,7 +6377,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8206 testes em 862 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8208 testes em 862 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6609,6 +6609,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/hooks/financial/__tests__/useRiskRules.test.tsx` | 11 | useRiskRules · lê risk_rules filtrando pela empresa · não consulta sem empresa ativa · propaga o erro do banco em vez de devolver lista vazia … |
 | `src/lib/__tests__/correlation-id.test.ts` | 11 | correlation-id · CORRELATION_HEADER usa o nome padrão x-request-id · newCorrelationId aplica prefixo quando fornecido · newCorrelationId sem prefixo não contém dois-pontos como separador … |
 | `src/lib/__tests__/metas-realizado.test.ts` | 11 | resumirRealizadoPorPeriodo · soma apenas o período e normaliza entrada/receita e saida/despesa · período sem movimento devolve zeros (estado vazio explícito) · ignora valores não numéricos sem quebrar a soma … |
+| `src/lib/__tests__/sped-generator.test.ts` | 11 | SPED Generator · gerarEFD_Contribuicoes · gera arquivo válido · escreve C170 e M200 com as operações da competência … |
 | `src/lib/arquitetura/__tests__/drift-imports.test.ts` | 11 | analisador de imports — primitivas · extrai imports estáticos, re-exports e imports dinâmicos · marca corretamente imports somente de tipo · resolve alias @/ e caminhos relativos, ignorando pacotes externos … |
 | `src/lib/tributario/__tests__/catalogos-painel.test.ts` | 11 | painel de catálogos fiscais · reconhece o cenário 100% coerente · aplica a regra constitucional de 7% e 12% · detecta alíquota interestadual adulterada … |
 | `src/lib/tributario/__tests__/decidir-regime.test.ts` | 11 | decidirRegime · retorna 3 cenários (Simples, Presumido, Real) · recomenda o cenário de menor carga entre os elegíveis · faturamento > R$ 4,8 mi torna Simples inelegível … |
@@ -6674,7 +6675,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/regua-cobranca-mensagem.test.ts` | 9 | executar-regua-cobranca — texto da cobrança · substitui as variáveis do catálogo no corpo e no assunto · mantém o texto quando o assunto não tem variável · normaliza os dias de gatilho (inteiros, faixa, sem repetição, ordenado) … |
 | `src/lib/__tests__/sefaz-contingency-state.test.ts` | 9 | sefaz-contingency :: state · activateContingency salva modo, motivo e activatedAt · deactivateContingency reseta modo e contadores · registerCommunicationFailure ativa offline após 3 falhas … |
 | `src/lib/__tests__/sharedFiltersExport.test.ts` | 9 | sharedFiltersExport > buildBundle · constrói bundle limpo, ignorando papéis inválidos · sharedFiltersExport > parseBundle · aceita bundle válido e higieniza papéis … |
-| `src/lib/__tests__/sped-generator.test.ts` | 9 | SPED Generator · gerarEFD_Contribuicoes · gera arquivo válido · não inventa UF quando a empresa não tem estado (FIS-19) … |
 | `src/lib/__tests__/storage-path.test.ts` | 9 | caminhoNoStorage · extrai o caminho de uma URL pública · extrai o caminho de uma URL assinada, descartando o token · decodifica nomes com espaço e acento … |
 | `src/lib/__tests__/transaction-matcher-multi.test.ts` | 9 | encontrarTodosMatches - alocação gulosa · não reutiliza lançamento já matcheado com score alto · ordena transações por valor absoluto decrescente · mantém sugestão sem consumir lançamento quando score < 80 … |
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
@@ -7305,4 +7305,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | ADCT): 2026 é ano de teste, com destaque apenas informativo. | `src/hooks/useImportacaoXMLNFe.ts` |
 | é apenas informativo (`efeito_tributario=false`). Só a partir de | `src/hooks/useImportacaoXMLNFe.ts` |
 | A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
-| … +962 linhas — lista completa em `context.json` | |
+| … +961 linhas — lista completa em `context.json` | |

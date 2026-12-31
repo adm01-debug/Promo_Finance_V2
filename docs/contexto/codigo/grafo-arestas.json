@@ -9953,6 +9953,7 @@
    "src/lib/sped-generator/index.ts"
   ],
   "src/lib/sped-generator/efd-contribuicoes.ts": [
+   "src/lib/formatters.ts",
    "src/lib/sped-generator/core.ts"
   ],
   "src/lib/sped-generator/index.ts": [

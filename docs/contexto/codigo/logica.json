@@ -3498,7 +3498,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 427,
+   "usado_por": 428,
    "usado_por_modulos": [
     "components/admin",
     "components/analytics",
@@ -3554,6 +3554,7 @@
     "lib/export-contabil",
     "lib/offline",
     "lib/pdf-generator",
+    "lib/sped-generator",
     "lib/transaction-matcher",
     "lib/tributario",
     "pages",
@@ -6359,7 +6360,7 @@
     "gerarEFD_Contribuicoes"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 265,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

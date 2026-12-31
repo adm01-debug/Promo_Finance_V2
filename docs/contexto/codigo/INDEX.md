@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `71504fc6a7972c6bb82b960ac4378cdee6b3ff56` (2026-12-30T22:14:40-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `692076755a4c6c26039617a1cad3f11ce58db8ee` (2026-12-30T22:28:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5660 |
 | arquivos_codigo | 3640 |
-| linhas_codigo | 610108 |
+| linhas_codigo | 610308 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -507,21 +507,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (23)
-- env.manifest.json (21)
-- package.json (18)
-- scripts/integrity/baseline/schema-counts.json (17)
-- bun.lock (16)
-- .github/workflows/ci.yml (15)
-- .env.example (12)
-- docs/ci/README.md (12)
-- scripts/integrity/baseline/expected-policies.json (12)
-- src/pages/Relatorios.tsx (12)
-- supabase/functions/_shared/create-handler-gate_test.ts (12)
-- supabase/functions/_shared/testing/contracts.registry.ts (12)
-- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (11)
-- supabase/functions/asaas-webhook/index.test.ts (11)
-- supabase/functions/asaas-webhook/index.ts (11)
+- src/integrations/supabase/types.ts (22)
+- env.manifest.json (20)
+- package.json (17)
+- scripts/integrity/baseline/schema-counts.json (16)
+- bun.lock (15)
+- .github/workflows/ci.yml (13)
+- .env.example (11)
+- docs/ci/README.md (11)
+- scripts/integrity/baseline/expected-policies.json (11)
+- src/pages/Relatorios.tsx (11)
+- supabase/functions/_shared/create-handler-gate_test.ts (11)
+- supabase/functions/_shared/testing/contracts.registry.ts (11)
+- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (10)
+- supabase/functions/asaas-webhook/index.test.ts (10)
+- supabase/functions/asaas-webhook/index.ts (10)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `6920767` feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)
 - 2026-12-30 `71504fc` fix: card PER/DCOMP abre a tela que ja funciona (#1523)
 - 2026-12-31 `e9faf39` [DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)
 - 2026-12-30 `086bb5f` docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `3b6736c` fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)
 - 2026-12-29 `5b06b62` fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)
 - 2026-12-29 `bf0f629` fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)
-- 2026-12-29 `0b79238` fix: volta da migration da #1486 (registro operacional) (#1507)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

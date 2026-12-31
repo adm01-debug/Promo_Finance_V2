@@ -5819,11 +5819,11 @@
   {
    "arquivo": "src/lib/__tests__/sped-generator.test.ts",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 117,
    "testa": [
     "src/lib/sped-generator.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/lib/__tests__/sso-error-messages.test.ts",
