@@ -61,11 +61,7 @@ function renderDialogo() {
   const onOpenChange = vi.fn();
   const ui = (props: { open: boolean; onOpenChange: (v: boolean) => void }): ReactNode => (
     <QueryClientProvider client={queryClient}>
-      <TransacaoPixDialog
-        open={props.open}
-        onOpenChange={props.onOpenChange}
-        empresaId={EMPRESA}
-      />
+      <TransacaoPixDialog open={props.open} onOpenChange={props.onOpenChange} empresaId={EMPRESA} />
     </QueryClientProvider>
   );
   const view = render(ui({ open: true, onOpenChange }));

@@ -148,7 +148,6 @@ export function TransacaoPixDialog({
     setRecusa(null);
   }, [open, contaPagarIdInicial]);
 
-
   useEffect(() => {
     if (!chavePix) {
       setIsValidKey(null);
