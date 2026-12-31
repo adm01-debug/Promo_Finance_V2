@@ -9,6 +9,15 @@ export interface ItemNFe {
   quantidade: number;
   valorUnitario: number;
   valorTotal: number;
+  /** Valores do item que entram ou saem da base do IBS/CBS. Vazio = não informado. */
+  vFrete?: number;
+  vSeg?: number;
+  vOutro?: number;
+  vDesc?: number;
+  vICMS?: number;
+  vFCP?: number;
+  vPIS?: number;
+  vCOFINS?: number;
   /** Grupo IBS/CBS/IS do item (NT 2025.002). Percentuais em %, não fração. */
   cstIbsCbs?: string;
   cClassTrib?: string;
