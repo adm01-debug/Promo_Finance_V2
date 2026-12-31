@@ -992,6 +992,11 @@ drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
 create trigger trg_evento_destino_ligou before insert or update of ativo, tipos on public.evento_destinos
   for each row execute function public.evento_destino_ligou();
 
+-- 0.23.4.1: funcao de gatilho nao se executa por fora. No banco novo o EXECUTE vem de default privileges
+-- (grant a public/anon); aqui o EXECUTE sai de public, anon e authenticated logo apos a criacao.
+revoke all on function public.evento_destino_ligou() from public, anon, authenticated;
+grant execute on function public.evento_destino_ligou() to service_role;
+
 -- -----------------------------------------------------------------------------
 -- 2. Outbox: o evento nasce na MESMA transação do fato (um INSERT, barato).
 -- -----------------------------------------------------------------------------
