@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(34);
+SELECT plan(39);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -114,7 +114,6 @@ BEGIN
   UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
   PERFORM pg_temp.como_servico();
   -- O 4o parametro e o tamanho do arquivo (bytes), nao o valor pago: comprovante de teste tem 2.500 bytes.
-  RAISE NOTICE 'DIAG conta=% v_t=%', p_conta, v_t;
   v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 2500, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
   PERFORM pg_temp.dono();
@@ -198,13 +197,22 @@ SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx)
 -- Dia próprio: o teste roda em Postgres descartável e não depende de quanto "saiu" em outro teste hoje.
 SELECT pg_temp.separar_conta(oc_sem_alcada, DATE '2031-03-10') FROM _fx;
 SELECT pg_temp.separar_conta(oc_pequena, DATE '2031-03-12') FROM _fx;
-SELECT pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 4000, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')),
-  (SELECT regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '[^0-9]', '', 'g') FROM public.fornecedores f WHERE f.id = (SELECT fornecedor_id FROM public.contas_pagar WHERE id = (SELECT pg_temp.conta(oc, 1) FROM _fx))))) FROM _fx;
+SELECT ok(pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 8000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 50, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10'),
+  jsonb_build_object('parcela', 2, 'idempotency_key', oc_sem_alcada || ':2', 'percentual', 50, 'valor', 4000, 'gatilho', 'triagem_aprovada', 'vencimento', DATE '2031-05-10')))), 'ordem de 8.000 com uma parcela de 4.000 para o fornecedor') FROM _fx;
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_sem_alcada, 1), (SELECT diretora FROM _fx)), 'aprovado', 'diretora aprova a parcela do dia') FROM _fx;
+-- Um valor diferente do que já saiu hoje: o que se mede aqui é a alçada, não o aviso de possível duplicidade.
+SELECT is(pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 3800, '_t5') ->> 'liberado', 'true', 'e o PIX é reservado') FROM _fx;
 SELECT is(pg_temp.confirmar(pg_temp.conta(oc_sem_alcada, 1)) ->> 'emitido', 'true', 'primeira do dia, dentro do teto: aviso sai') FROM _fx;
-SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_temp.pedido(oc_pequena, '_t-OC-6', 4000, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena || ':1', 'percentual', 100, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-12')),
-  (SELECT regexp_replace(COALESCE(f.cnpj, f.cnpj_cpf, ''), '[^0-9]', '', 'g') FROM public.fornecedores f WHERE f.id = (SELECT fornecedor_id FROM public.contas_pagar WHERE id = (SELECT pg_temp.conta(oc, 1) FROM _fx))))) FROM _fx;
+SELECT ok(pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_temp.pedido(oc_pequena, '_t-OC-6', 8000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena || ':1', 'percentual', 50, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-12'),
+  jsonb_build_object('parcela', 2, 'idempotency_key', oc_pequena || ':2', 'percentual', 50, 'valor', 4000, 'gatilho', 'triagem_aprovada', 'vencimento', DATE '2031-06-10')))), 'a mesma coisa para a segunda ordem') FROM _fx;
+SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc_pequena), 2, 'segunda ordem de 8.000 em duas parcelas: duas contas') FROM _fx;
+-- O PIX da 2ª parcela é reservado em separado, como faria a tela: só o que já saiu conta para a alçada.
+SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena, 1), 4000, '_t6') ->> 'liberado', 'true', 'segunda ordem: PIX da parcela é reservado') FROM _fx;
+SELECT pg_temp.como(lanca) FROM _fx;
+UPDATE public.asaas_transfers SET created_at = DATE '2031-03-12', updated_at = DATE '2031-03-12' WHERE conta_pagar_id = (SELECT pg_temp.conta(oc_pequena, 1) FROM _fx);
+SELECT pg_temp.dono();
 CREATE TEMP TABLE v_sem_alcada AS
 SELECT pg_temp.confirmar(pg_temp.conta(oc_pequena, 1)) AS r FROM _fx;
 SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'somado o que já saiu, passa do teto: não publica pagamento');
