@@ -23557,6 +23557,14 @@ export type Database = {
           user_id: string
         }[]
       }
+      profiles_da_alcada: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          full_name: string
+          id: string
+        }[]
+      }
       pode_ver_dado_sensivel: {
         Args: Record<PropertyKey, never>
         Returns: boolean
