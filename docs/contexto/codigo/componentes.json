@@ -10407,7 +10407,7 @@
     "ExportacaoSPED"
    ],
    "export_default": "ExportacaoSPED",
-   "linhas": 344,
+   "linhas": 367,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",

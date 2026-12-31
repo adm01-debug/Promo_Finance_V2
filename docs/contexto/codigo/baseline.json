@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9faf39e03311c3a4370e28d73431062910706ef",
+  "commit": "71504fc6a7972c6bb82b960ac4378cdee6b3ff56",
   "branch": "main",
-  "data_commit": "2026-12-31T01:05:46Z",
+  "data_commit": "2026-12-30T22:14:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "71504fc",
+    "data": "2026-12-30",
+    "assunto": "fix: card PER/DCOMP abre a tela que ja funciona (#1523)"
+   },
    {
     "sha": "e9faf39",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "5f40715",
     "data": "2026-12-29",
     "assunto": "feat: PIX confirmado pelo banco entra sozinho no caixa [DDL] (#1482)"
-   },
-   {
-    "sha": "c1be608",
-    "data": "2026-12-29",
-    "assunto": "fix(asaas): cliente cadastrado não recebe aviso automático do Asaas (#1489)"
    }
   ],
   "arquivos_mudados_7d": 1438,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 474
+    "mudancas": 475
    },
    {
     "pasta": "src/components/contas-receber",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/conciliacao",
-    "mudancas": 203
+    "mudancas": 200
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 304
+    "commits": 301
    },
    {
     "autor": "Copilot",
-    "commits": 24
+    "commits": 23
    },
    {
     "autor": "dependabot[bot]",
@@ -328,7 +328,7 @@
  "contagens": {
   "arquivos_total": 5660,
   "arquivos_codigo": 3640,
-  "linhas_codigo": 610085,
+  "linhas_codigo": 610108,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -724,7 +724,7 @@
   },
   "src/components": {
    "arquivos": 1316,
-   "linhas": 213081
+   "linhas": 213104
   },
   "src/config": {
    "arquivos": 3,

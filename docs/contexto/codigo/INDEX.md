@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e9faf39e03311c3a4370e28d73431062910706ef` (2026-12-31T01:05:46Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `71504fc6a7972c6bb82b960ac4378cdee6b3ff56` (2026-12-30T22:14:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5660 |
 | arquivos_codigo | 3640 |
-| linhas_codigo | 610085 |
+| linhas_codigo | 610108 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `71504fc` fix: card PER/DCOMP abre a tela que ja funciona (#1523)
 - 2026-12-31 `e9faf39` [DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)
 - 2026-12-30 `086bb5f` docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)
 - 2026-12-31 `00907fb` ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `5b06b62` fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)
 - 2026-12-29 `bf0f629` fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)
 - 2026-12-29 `0b79238` fix: volta da migration da #1486 (registro operacional) (#1507)
-- 2026-12-29 `9dba2f4` chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
