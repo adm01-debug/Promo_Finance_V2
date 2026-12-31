@@ -46,6 +46,12 @@ function tipoAsaas(billingType?: string): string | null {
   return billingType ? (TIPO_ASAAS[billingType] ?? null) : null;
 }
 
+/** Dia em que o dinheiro caiu na conta. `creditDate` não está no contrato comum: vem do corpo do aviso. */
+function diaDoCredito(corpo: unknown, pagoEm?: string): string | undefined {
+  const credito = (corpo as { payment?: { creditDate?: unknown } } | null)?.payment?.creditDate;
+  return typeof credito === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(credito) ? credito : pagoEm;
+}
+
 function dataDeHoje(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -178,7 +184,17 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
             if (newStatus !== localPayment.status) {
               const { error: updErr } = await supabase
                 .from('asaas_payments')
-                .update({ status: newStatus, updated_at: new Date().toISOString() })
+                .update({
+                  status: newStatus,
+                  updated_at: new Date().toISOString(),
+                  // Com o crédito vêm a tarifa e o dia: o banco lança os dois no caixa.
+                  ...(newStatus === 'RECEIVED' && {
+                    ...(payment.netValue != null && { valor_liquido: payment.netValue }),
+                    ...(diaDoCredito(body, payment.paymentDate) && {
+                      data_pagamento: diaDoCredito(body, payment.paymentDate),
+                    }),
+                  }),
+                })
                 .eq('id', localPayment.id);
               if (updErr) throw new RetryableError(`update asaas_payments: ${updErr.message}`);
 
@@ -247,6 +263,8 @@ async function processar(req: Request, deps: DepsServico): Promise<Response> {
                 status: statusOrfao,
                 link_fatura: payment.invoiceUrl ?? null,
                 link_boleto: payment.bankSlipUrl ?? null,
+                // O número do título vai para a coluna que a tela lê (`nosso_numero`).
+                nosso_numero: payment.invoiceNumber ?? null,
                 metadata: {
                   origem: 'webhook_sem_titulo',
                   evento: event,

@@ -89,13 +89,21 @@ Deno.test(
       body: {
         id: 'evt_1',
         event: 'PAYMENT_RECEIVED',
-        payment: { id: 'pay_123', status: 'RECEIVED' },
+        payment: {
+          id: 'pay_123',
+          status: 'RECEIVED',
+          netValue: 98.01,
+          paymentDate: '2026-12-09',
+          creditDate: '2026-12-10',
+        },
       },
       headers: headersAsaas(),
     });
     assertEquals(r.status, 200);
     assertEquals(r.corpo, { success: true });
     assertEquals(banco.tabelas.asaas_payments[0].status, 'RECEIVED');
+    assertEquals(banco.tabelas.asaas_payments[0].valor_liquido, 98.01);
+    assertEquals(banco.tabelas.asaas_payments[0].data_pagamento, '2026-12-10');
     assertEquals(banco.tabelas.contas_receber[0].status, 'pago');
     assertEquals(banco.de('asaas_audit_trail', 'insert').length, 1);
   }
@@ -264,6 +272,7 @@ Deno.test(
           dueDate: '2026-12-10',
           paymentDate: '2026-12-09',
           externalReference: 'pedido-9981',
+          invoiceNumber: 'inv_123',
         },
       },
       headers: headersAsaas(),
@@ -277,6 +286,9 @@ Deno.test(
     assertEquals(orfao?.tipo, 'pix');
     assertEquals(orfao?.valor, 320.5);
     assertEquals(orfao?.data_pagamento, '2026-12-09');
+
+    // O número do título vai para a coluna que a tela lê (`nosso_numero`).
+    assertEquals((orfao as Record<string, unknown> | undefined)?.nosso_numero, 'inv_123');
     // Empresa é obrigatória no banco e o cliente é o id local, não o `cus_…`.
     assertEquals(orfao?.empresa_id, 'emp-2');
     assertEquals(orfao?.asaas_customer_id, 'cli-9');

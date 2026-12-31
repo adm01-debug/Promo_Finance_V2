@@ -458,7 +458,6 @@ export type Database = {
       alert_configurations: {
         Row: {
           alert_type: Database["public"]["Enums"]["alert_type"]
-          bitrix24_user_ids: number[] | null
           channel: string
           conditions: Json | null
           config: Json | null
@@ -472,7 +471,6 @@ export type Database = {
           min_interval_seconds: number | null
           n8n_webhook_url: string | null
           name: string | null
-          notify_bitrix24_task: boolean | null
           notify_email: boolean | null
           notify_n8n_webhook: boolean | null
           notify_slack: boolean | null
@@ -487,7 +485,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           alert_type: Database["public"]["Enums"]["alert_type"]
-          bitrix24_user_ids?: number[] | null
           channel: string
           conditions?: Json | null
           config?: Json | null
@@ -501,7 +498,6 @@ export type Database = {
           min_interval_seconds?: number | null
           n8n_webhook_url?: string | null
           name?: string | null
-          notify_bitrix24_task?: boolean | null
           notify_email?: boolean | null
           notify_n8n_webhook?: boolean | null
           notify_slack?: boolean | null
@@ -515,7 +511,6 @@ export type Database = {
         }
         Update: {
           alert_type?: Database["public"]["Enums"]["alert_type"]
-          bitrix24_user_ids?: number[] | null
           channel?: string
           conditions?: Json | null
           config?: Json | null
@@ -529,7 +524,6 @@ export type Database = {
           min_interval_seconds?: number | null
           n8n_webhook_url?: string | null
           name?: string | null
-          notify_bitrix24_task?: boolean | null
           notify_email?: boolean | null
           notify_n8n_webhook?: boolean | null
           notify_slack?: boolean | null
@@ -1495,7 +1489,6 @@ export type Database = {
       }
       anomalias_detectadas: {
         Row: {
-          bitrix_task_id: string | null
           centro_custo_id: string | null
           centro_custo_nome: string | null
           created_at: string | null
@@ -1526,7 +1519,6 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          bitrix_task_id?: string | null
           centro_custo_id?: string | null
           centro_custo_nome?: string | null
           created_at?: string | null
@@ -1556,7 +1548,6 @@ export type Database = {
           valor_envolvido?: number | null
         }
         Update: {
-          bitrix_task_id?: string | null
           centro_custo_id?: string | null
           centro_custo_nome?: string | null
           created_at?: string | null
@@ -3079,267 +3070,6 @@ export type Database = {
         }
         Relationships: []
       }
-      bitrix_field_mappings: {
-        Row: {
-          ativo: boolean | null
-          bitrix_field_name: string
-          campo_bitrix: string | null
-          campo_sistema: string | null
-          created_at: string | null
-          empresa_id: string | null
-          entidade: string | null
-          entity_type: string
-          id: string
-          internal_field_name: string
-          obrigatorio: boolean | null
-          transformacao: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          ativo?: boolean | null
-          bitrix_field_name: string
-          campo_bitrix?: string | null
-          campo_sistema?: string | null
-          created_at?: string | null
-          empresa_id?: string | null
-          entidade?: string | null
-          entity_type: string
-          id?: string
-          internal_field_name: string
-          obrigatorio?: boolean | null
-          transformacao?: string | null
-        }
-        Update: {
-          ativo?: boolean | null
-          bitrix_field_name?: string
-          campo_bitrix?: string | null
-          campo_sistema?: string | null
-          created_at?: string | null
-          empresa_id?: string | null
-          entidade?: string | null
-          entity_type?: string
-          id?: string
-          internal_field_name?: string
-          obrigatorio?: boolean | null
-          transformacao?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "bitrix_field_mappings_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "empresas"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "bitrix_field_mappings_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bitrix_field_mappings_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_saldos_contas"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bitrix_field_mappings_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_tributario_dashboard"
-            referencedColumns: ["empresa_id"]
-          },
-        ]
-      }
-      bitrix_oauth_tokens: {
-        Row: {
-          access_token: string | null
-          created_at: string
-          domain: string | null
-          empresa_id: string | null
-          expires_at: string | null
-          id: string
-          invalidado_em: string | null
-          invalidado_motivo: string | null
-          refresh_token: string | null
-          scope: string | null
-          updated_at: string
-          user_id: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          access_token?: string | null
-          created_at?: string
-          domain?: string | null
-          empresa_id?: string | null
-          expires_at?: string | null
-          id?: string
-          invalidado_em?: string | null
-          invalidado_motivo?: string | null
-          refresh_token?: string | null
-          scope?: string | null
-          updated_at?: string
-          user_id?: string | null
-        }
-        Update: {
-          access_token?: string | null
-          created_at?: string
-          domain?: string | null
-          empresa_id?: string | null
-          expires_at?: string | null
-          id?: string
-          invalidado_em?: string | null
-          invalidado_motivo?: string | null
-          refresh_token?: string | null
-          scope?: string | null
-          updated_at?: string
-          user_id?: string | null
-        }
-        Relationships: []
-      }
-      bitrix_sync_logs: {
-        Row: {
-          created_at: string | null
-          detalhes: Json | null
-          empresa_id: string | null
-          entidade: string | null
-          entidade_id: string | null
-          entidade_tipo: string | null
-          finalizado_em: string | null
-          id: string
-          iniciado_em: string | null
-          mensagem_erro: string | null
-          registros_com_erro: number | null
-          registros_processados: number | null
-          status: string | null
-          tipo: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string | null
-          detalhes?: Json | null
-          empresa_id?: string | null
-          entidade?: string | null
-          entidade_id?: string | null
-          entidade_tipo?: string | null
-          finalizado_em?: string | null
-          id?: string
-          iniciado_em?: string | null
-          mensagem_erro?: string | null
-          registros_com_erro?: number | null
-          registros_processados?: number | null
-          status?: string | null
-          tipo?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          detalhes?: Json | null
-          empresa_id?: string | null
-          entidade?: string | null
-          entidade_id?: string | null
-          entidade_tipo?: string | null
-          finalizado_em?: string | null
-          id?: string
-          iniciado_em?: string | null
-          mensagem_erro?: string | null
-          registros_com_erro?: number | null
-          registros_processados?: number | null
-          status?: string | null
-          tipo?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "bitrix_sync_logs_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "empresas"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "bitrix_sync_logs_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_fluxo_caixa"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bitrix_sync_logs_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_saldos_contas"
-            referencedColumns: ["empresa_id"]
-          },
-          {
-            foreignKeyName: "bitrix_sync_logs_empresa_id_fkey"
-            columns: ["empresa_id"]
-            isOneToOne: false
-            referencedRelation: "vw_tributario_dashboard"
-            referencedColumns: ["empresa_id"]
-          },
-        ]
-      }
-      bitrix_webhook_events: {
-        Row: {
-          created_at: string | null
-          event_type: string
-          id: string
-          payload: Json | null
-          processed: boolean | null
-          received_at: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string | null
-          event_type: string
-          id?: string
-          payload?: Json | null
-          processed?: boolean | null
-          received_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          event_type?: string
-          id?: string
-          payload?: Json | null
-          processed?: boolean | null
-          received_at?: string | null
-        }
-        Relationships: []
-      }
-      bitrix24_activities: {
-        Row: {
-          activity_id: number
-          activity_type: string
-          created_at: string
-          deal_id: number
-          id: string
-          order_id: string | null
-          subject: string
-        }
-        ComputedFields: never
-        Insert: {
-          activity_id: number
-          activity_type: string
-          created_at?: string
-          deal_id: number
-          id?: string
-          order_id?: string | null
-          subject: string
-        }
-        Update: {
-          activity_id?: number
-          activity_type?: string
-          created_at?: string
-          deal_id?: number
-          id?: string
-          order_id?: string | null
-          subject?: string
-        }
-        Relationships: []
-      }
       bitrix24_stage_mappings: {
         Row: {
           bitrix_stage_id: string
@@ -3365,37 +3095,6 @@ export type Database = {
           id?: string
           lalamove_status?: string
           status_interno?: string | null
-        }
-        Relationships: []
-      }
-      bitrix24_tokens: {
-        Row: {
-          access_token: string
-          created_at: string
-          domain: string
-          expires_at: string
-          id: string
-          refresh_token: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          access_token: string
-          created_at?: string
-          domain: string
-          expires_at: string
-          id?: string
-          refresh_token: string
-          updated_at?: string
-        }
-        Update: {
-          access_token?: string
-          created_at?: string
-          domain?: string
-          expires_at?: string
-          id?: string
-          refresh_token?: string
-          updated_at?: string
         }
         Relationships: []
       }
@@ -3781,8 +3480,6 @@ export type Database = {
           asaas_id: string | null
           banco: string | null
           banco_nome: string | null
-          bitrix_id: string | null
-          bitrix_status: string | null
           cedente_cnpj: string | null
           cedente_nome: string | null
           codigo_barras: string | null
@@ -3823,8 +3520,6 @@ export type Database = {
           asaas_id?: string | null
           banco?: string | null
           banco_nome?: string | null
-          bitrix_id?: string | null
-          bitrix_status?: string | null
           cedente_cnpj?: string | null
           cedente_nome?: string | null
           codigo_barras?: string | null
@@ -3864,8 +3559,6 @@ export type Database = {
           asaas_id?: string | null
           banco?: string | null
           banco_nome?: string | null
-          bitrix_id?: string | null
-          bitrix_status?: string | null
           cedente_cnpj?: string | null
           cedente_nome?: string | null
           codigo_barras?: string | null
@@ -4519,8 +4212,6 @@ export type Database = {
       clientes: {
         Row: {
           ativo: boolean | null
-          bitrix_company_id: string | null
-          bitrix_contact_id: string | null
           cidade: string | null
           cnpj_cpf: string | null
           contato: string | null
@@ -4547,8 +4238,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           ativo?: boolean | null
-          bitrix_company_id?: string | null
-          bitrix_contact_id?: string | null
           cidade?: string | null
           cnpj_cpf?: string | null
           contato?: string | null
@@ -4574,8 +4263,6 @@ export type Database = {
         }
         Update: {
           ativo?: boolean | null
-          bitrix_company_id?: string | null
-          bitrix_contact_id?: string | null
           cidade?: string | null
           cnpj_cpf?: string | null
           contato?: string | null
@@ -5516,8 +5203,6 @@ export type Database = {
       contas_receber: {
         Row: {
           anexo_url: string | null
-          bitrix_deal_id: string | null
-          bitrix_exportado_em: string | null
           categoria_id: string | null
           categoria_nome: string | null
           centro_custo_id: string | null
@@ -5568,8 +5253,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           anexo_url?: string | null
-          bitrix_deal_id?: string | null
-          bitrix_exportado_em?: string | null
           categoria_id?: string | null
           categoria_nome?: string | null
           centro_custo_id?: string | null
@@ -5619,8 +5302,6 @@ export type Database = {
         }
         Update: {
           anexo_url?: string | null
-          bitrix_deal_id?: string | null
-          bitrix_exportado_em?: string | null
           categoria_id?: string | null
           categoria_nome?: string | null
           centro_custo_id?: string | null
@@ -7124,9 +6805,6 @@ export type Database = {
       }
       elisao_tarefas_acionaveis: {
         Row: {
-          bitrix_sync_erro: string | null
-          bitrix_sync_status: string | null
-          bitrix_task_id: string | null
           checklist: NonNullable<Json>
           created_at: string
           data_vencimento: string | null
@@ -7146,9 +6824,6 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          bitrix_sync_erro?: string | null
-          bitrix_sync_status?: string | null
-          bitrix_task_id?: string | null
           checklist?: NonNullable<Json>
           created_at?: string
           data_vencimento?: string | null
@@ -7167,9 +6842,6 @@ export type Database = {
           valor_envolvido?: number | null
         }
         Update: {
-          bitrix_sync_erro?: string | null
-          bitrix_sync_status?: string | null
-          bitrix_task_id?: string | null
           checklist?: NonNullable<Json>
           created_at?: string
           data_vencimento?: string | null
@@ -11727,6 +11399,7 @@ export type Database = {
           conta_bancaria_id: string | null
           conta_pagar_desfeita_id: string | null
           conta_pagar_id: string | null
+          conta_receber_desfeita_id: string | null
           conta_receber_id: string | null
           created_at: string | null
           created_by: string | null
@@ -11740,6 +11413,7 @@ export type Database = {
           origem: string | null
           ref_origem: string | null
           tipo: string
+          transacao_bancaria_id: string | null
           transferencia_id: string | null
           valor: number
           contabilizar_movimentacao_registro: string | null
@@ -11751,6 +11425,7 @@ export type Database = {
           conta_bancaria_id?: string | null
           conta_pagar_desfeita_id?: string | null
           conta_pagar_id?: string | null
+          conta_receber_desfeita_id?: string | null
           conta_receber_id?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -11764,6 +11439,7 @@ export type Database = {
           origem?: string | null
           ref_origem?: string | null
           tipo: string
+          transacao_bancaria_id?: string | null
           transferencia_id?: string | null
           valor?: number
         }
@@ -11773,6 +11449,7 @@ export type Database = {
           conta_bancaria_id?: string | null
           conta_pagar_desfeita_id?: string | null
           conta_pagar_id?: string | null
+          conta_receber_desfeita_id?: string | null
           conta_receber_id?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -11786,6 +11463,7 @@ export type Database = {
           origem?: string | null
           ref_origem?: string | null
           tipo?: string
+          transacao_bancaria_id?: string | null
           transferencia_id?: string | null
           valor?: number
         }
@@ -15943,6 +15621,114 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "vw_tributario_dashboard"
             referencedColumns: ["empresa_id"]
+          },
+        ]
+      }
+      registro_operacional: {
+        Row: {
+          atualizado_em: string
+          chave_unica: string | null
+          concluido_em: string | null
+          criado_em: string
+          criado_por: string | null
+          dados: Json
+          empresa_id: string
+          id: string
+          origem_id: string | null
+          origem_tabela: string | null
+          prioridade: string
+          responsavel_id: string | null
+          resumo: string | null
+          status: string
+          tipo: string
+          titulo: string
+          valor: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          chave_unica?: string | null
+          concluido_em?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          dados?: Json
+          empresa_id: string
+          id?: string
+          origem_id?: string | null
+          origem_tabela?: string | null
+          prioridade?: string
+          responsavel_id?: string | null
+          resumo?: string | null
+          status?: string
+          tipo: string
+          titulo: string
+          valor?: number | null
+        }
+        Update: {
+          atualizado_em?: string
+          chave_unica?: string | null
+          concluido_em?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          dados?: Json
+          empresa_id?: string
+          id?: string
+          origem_id?: string | null
+          origem_tabela?: string | null
+          prioridade?: string
+          responsavel_id?: string | null
+          resumo?: string | null
+          status?: string
+          tipo?: string
+          titulo?: string
+          valor?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registro_operacional_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      registro_operacional_eventos: {
+        Row: {
+          autor_id: string | null
+          criado_em: string
+          dados: Json
+          id: number
+          mensagem: string | null
+          registro_id: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: Json
+          id?: number
+          mensagem?: string | null
+          registro_id: string
+          tipo: string
+        }
+        Update: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: Json
+          id?: number
+          mensagem?: string | null
+          registro_id?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registro_operacional_eventos_registro_id_fkey"
+            columns: ["registro_id"]
+            isOneToOne: false
+            referencedRelation: "registro_operacional"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -24030,6 +23816,20 @@ export type Database = {
           p_valor: number
         }
         Returns: boolean
+      }
+      registro_operacional_publicar: {
+        Args: {
+          p_chave_unica: string
+          p_dados: Json
+          p_ids: Json
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: string
+      }
+      registro_operacional_touch: {
+        Args: Record<PropertyKey, never>
+        Returns: unknown
       }
       reprocess_dlq: {
         Args: { p_dlq_id: string; p_notes?: string }
