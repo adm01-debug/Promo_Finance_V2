@@ -5,6 +5,7 @@ import { getRequestId } from '../_shared/correlation.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { parseJsonBody } from '../_shared/validation.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { aliquotasDoAno } from '../_shared/cronograma-ibs-cbs.ts';
 import { RequestSchema } from './schema.ts';
 
 // --- Tipos e Cronograma (Sincronizado com lib/tributario/projecao-reforma.ts) ---
@@ -21,8 +22,7 @@ interface AliquotaTransicao {
 const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   {
     ano: 2026,
-    cbs: 0.9,
-    ibs: 0.1,
+    ...aliquotasDoAno(2026),
     pisCofinsResidual: 100,
     icmsResidual: 100,
     issResidual: 100,
@@ -30,8 +30,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2027,
-    cbs: 8.8,
-    ibs: 0.1,
+    ...aliquotasDoAno(2027),
     pisCofinsResidual: 0,
     icmsResidual: 100,
     issResidual: 100,
@@ -39,8 +38,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2028,
-    cbs: 8.8,
-    ibs: 0.1,
+    ...aliquotasDoAno(2028),
     pisCofinsResidual: 0,
     icmsResidual: 100,
     issResidual: 100,
@@ -48,8 +46,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2029,
-    cbs: 8.8,
-    ibs: 1.77,
+    ...aliquotasDoAno(2029),
     pisCofinsResidual: 0,
     icmsResidual: 90,
     issResidual: 90,
@@ -57,8 +54,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2030,
-    cbs: 8.8,
-    ibs: 3.54,
+    ...aliquotasDoAno(2030),
     pisCofinsResidual: 0,
     icmsResidual: 80,
     issResidual: 80,
@@ -66,8 +62,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2031,
-    cbs: 8.8,
-    ibs: 5.31,
+    ...aliquotasDoAno(2031),
     pisCofinsResidual: 0,
     icmsResidual: 70,
     issResidual: 70,
@@ -75,8 +70,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2032,
-    cbs: 8.8,
-    ibs: 7.08,
+    ...aliquotasDoAno(2032),
     pisCofinsResidual: 0,
     icmsResidual: 60,
     issResidual: 60,
@@ -84,8 +78,7 @@ const CRONOGRAMA_REFORMA: AliquotaTransicao[] = [
   },
   {
     ano: 2033,
-    cbs: 8.8,
-    ibs: 17.7,
+    ...aliquotasDoAno(2033),
     pisCofinsResidual: 0,
     icmsResidual: 0,
     issResidual: 0,
