@@ -96,8 +96,13 @@ const PROVAS_ESPECIFICAS: Record<string, RegExp> = {
   // (v1, lista por vírgula), `lerChaves`+`todasAsChaves` (v1 + chaves com nome,
   // envelope v2). O que o gate cobra é o handler nascer das chaves conferidas,
   // não o nome do helper.
+  // PR #1522: o handler passou a nascer de `criarRecebedorComChaveDoChampions`
+  // (chaveDoChampions.ts), que por dentro chama `criarHandlerRecebedor` duas
+  // vezes — uma com a lista comum, outra só com a chave do Champions — e as
+  // duas vêm de `todasAsChaves(lerChaves(...))`. A prova de origem continua a
+  // mesma; muda só o nome da função que monta o handler.
   'eventos-inbox':
-    /criarHandlerRecebedor\s*\(\s*\{[\s\S]{0,300}(?:lerSegredos|lerChaves|todasAsChaves)\s*\(/,
+    /(?:lerSegredos|lerChaves|todasAsChaves)\s*\([\s\S]{0,400}?criar(?:HandlerRecebedor|RecebedorComChaveDoChampions)\s*\(/,
   // index.ts:46-64 — chave do consumidor em X-Indicadores-Chave; sem ela 401
   // (`credencial_ausente`) e, quando o RPC recusa o hash, 401
   // (`credencial_recusada`). A comparação real é o RPC contra
