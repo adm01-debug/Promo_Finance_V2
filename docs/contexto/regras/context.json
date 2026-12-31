@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bd0940344f882126b58cd40255fd5cd5f1b720ee",
+  "sha": "a3c8540977f5f0ec7f286f4225a1af0de4a391a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 09:22 UTC",
+  "generated_at": "2026-12-31 09:45 UTC",
   "files_total": 5691,
   "code_files": 5123,
-  "code_lines": 746198
+  "code_lines": 746211
  },
  "version": "1.3.2",
- "facts_hash": "bddfa35e3c8263d1",
+ "facts_hash": "d0849e13357a0417",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -102510,7 +102510,7 @@
   {
    "module": "supabase/volta",
    "files": 22,
-   "lines": 1570,
+   "lines": 1583,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -362024,7 +362024,7 @@
   },
   "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql": {
    "path": "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
-   "lines": 70
+   "lines": 74
   },
   "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql": {
    "path": "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
@@ -362040,7 +362040,7 @@
   },
   "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql": {
    "path": "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
-   "lines": 48
+   "lines": 53
   },
   "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql": {
    "path": "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql",
@@ -362060,7 +362060,7 @@
   },
   "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql": {
    "path": "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
-   "lines": 15,
+   "lines": 19,
    "side_effects": [
     "asaas"
    ]
@@ -362101,10 +362101,21 @@
   }
  },
  "git": {
-  "sha": "bd0940344f882126b58cd40255fd5cd5f1b720ee",
+  "sha": "a3c8540977f5f0ec7f286f4225a1af0de4a391a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a3c8540",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)",
+    "files": [
+     "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
+     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql"
+    ]
+   },
    {
     "sha": "bd09403",
     "date": "2026-12-31",
@@ -362580,29 +362591,20 @@
      "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
      "supabase/functions/asaas-proxy/index.ts"
     ]
-   },
-   {
-    "sha": "745f446",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: ocorrência da compra segura o saldo até ser resolvida [DDL] (#1481)",
-    "files": [
-     "docs/contratos/saldo-da-compra.md",
-     "src/components/aprovacoes/ComprasEncerradasCard.tsx",
-     "src/components/aprovacoes/__tests__/ComprasEncerradasCard.test.tsx",
-     "src/hooks/useParcelaEmEspera.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
-     "supabase/tests/sql/ocorrencia_em_qualquer_ordem.test.sql",
-     "supabase/tests/sql/ocorrencia_segura_saldo.test.sql",
-     "supabase/tests/sql/saldo_so_com_compra_completa.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
+    2
+   ],
+   [
+    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+    2
+   ],
+   [
+    "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
+    2
    ],
    [
     "src/pages/Asaas.tsx",
@@ -362630,6 +362632,10 @@
    ],
    [
     "supabase/provas/e270-2/prova_r13_rota.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -362666,18 +362672,6 @@
    ],
    [
     "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/contas-pagar/PagarViaPixDialog.tsx",
-    1
-   ],
-   [
-    "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
-    1
-   ],
-   [
-    "src/lib/edge-function-error.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd0940344f882126b58cd40255fd5cd5f1b720ee",
+  "commit": "a3c8540977f5f0ec7f286f4225a1af0de4a391a1",
   "branch": "main",
-  "data_commit": "2026-12-31T06:20:05-03:00",
+  "data_commit": "2026-12-31T06:43:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a3c8540",
+    "data": "2026-12-31",
+    "assunto": "fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)"
+   },
    {
     "sha": "bd09403",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "3095102",
     "data": "2026-12-29",
     "assunto": "fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)"
-   },
-   {
-    "sha": "1861ff9",
-    "data": "2026-12-29",
-    "assunto": "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)"
    }
   ],
-  "arquivos_mudados_7d": 1442,
+  "arquivos_mudados_7d": 1441,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 519
+    "mudancas": 518
    },
    {
     "pasta": "src/pages/tributario",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 21
+    "arquivo": "env.manifest.json",
+    "mudancas": 20
    },
    {
-    "arquivo": "env.manifest.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 20
    },
    {
@@ -246,10 +246,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 9
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "mudancas": 9
    },
    {
@@ -305,7 +305,7 @@
    },
    {
     "autor": "Copilot",
-    "commits": 16
+    "commits": 13
    },
    {
     "autor": "dependabot[bot]",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd0940344f882126b58cd40255fd5cd5f1b720ee` (2026-12-31T06:20:05-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3c8540977f5f0ec7f286f4225a1af0de4a391a1` (2026-12-31T06:43:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -507,8 +507,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/integrations/supabase/types.ts (21)
 - env.manifest.json (20)
+- src/integrations/supabase/types.ts (20)
 - package.json (18)
 - bun.lock (16)
 - scripts/integrity/baseline/schema-counts.json (16)
@@ -519,9 +519,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Relatorios.tsx (11)
 - supabase/functions/_shared/create-handler-gate_test.ts (11)
 - supabase/functions/_shared/testing/contracts.registry.ts (11)
-- src/components/contas-pagar/RegistrarPagamentoDialog.tsx (10)
 - docs/FUNCIONALIDADES_SEM_UI.md (9)
 - docs/RUNBOOK.md (9)
+- scripts/automation.config.json (9)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `a3c8540` fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)
 - 2026-12-31 `bd09403` fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)
 - 2026-12-31 `83dd3ef` chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)
 - 2026-12-30 `6920767` feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `db8f109` fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)
 - 2026-12-30 `84dd9a5` fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)
 - 2026-12-29 `b587d5e` fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)
-- 2026-12-29 `3b6736c` fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

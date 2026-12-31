@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)",
    "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)",
    "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)",
    "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)",
-   "fix: card PER/DCOMP abre a tela que ja funciona (#1523)",
-   "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)"
+   "fix: card PER/DCOMP abre a tela que ja funciona (#1523)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
