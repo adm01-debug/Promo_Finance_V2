@@ -1,0 +1,22 @@
+-- Volta de 20261230100000_kit_0234_barramento_e_tarefas.sql (kit promo-tarefas 0.23.4).
+--
+-- NAO e migration: fica em supabase/volta/ e roda so quando alguem decide desfazer.
+--
+-- O que a migration fez: trocou, por copia literal do kit 0.23.4, os quatro
+-- modelos de SQL (acessos, eventos, tarefas, regras semente) e os arquivos
+-- vendorizados das edges. Tudo reaplicavel; a tabela `regras_tarefa` preserva
+-- as linhas e nenhuma tabela ou coluna e removida.
+--
+-- NAO HA VOLTA AUTOMATICA, de proposito:
+--   1. os modelos sao copia literal do kit (.promo-tarefas.lock). Restaurar a
+--      versao 0.23.0 daqui recriaria funcoes mais velhas por cima de mais novas,
+--      que e exatamente o que o recado 8817 proibe (a #1472 tentou isso);
+--   2. voltar as edges exige republicar eventos-inbox, tarefas-inbox,
+--      tarefas-api e eventos-despachante na versao antiga;
+--   3. as mudancas de comportamento (aviso de acesso vale o mais novo, prazo conta
+--      so expediente, remetente por PROMO_EVENTOS_DE_<SISTEMA>) sao de negocio,
+--      nao de schema -- desfaze-las e decisao do dono, uma a uma.
+--
+-- Caminho correto para recuar: publicar um kit novo (versao maior) em
+-- adm01-debug/promo-tarefas e traze-lo por `vendor-sync`. Nunca copiar o arquivo
+-- velho por cima do atual.
