@@ -2,6 +2,7 @@
 // Geração de arquivos oficiais
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,16 @@ import { clickable } from '@/lib/clickable';
 
 type TipoArquivo = 'efd-ibs-cbs' | 'efd-contribuicoes' | 'dctf' | 'per-dcomp';
 
-const TIPOS_ARQUIVO = [
+interface TipoArquivoOpcao {
+  id: TipoArquivo;
+  nome: string;
+  descricao: string;
+  disponivel: boolean;
+  /** Tela que já resolve o assunto quando não há arquivo a gerar. */
+  caminho?: string;
+}
+
+const TIPOS_ARQUIVO: TipoArquivoOpcao[] = [
   {
     id: 'efd-ibs-cbs' as TipoArquivo,
     nome: 'EFD-IBS/CBS',
@@ -58,6 +68,10 @@ const TIPOS_ARQUIVO = [
     nome: 'PER/DCOMP',
     descricao: 'Pedido de Restituição/Compensação',
     disponivel: false,
+    // O pedido em si já é cadastrado, transmitido e cancelado em Reforma
+    // Tributária › PER/DCOMP. O que não existe é o arquivo para importar no
+    // PER/DCOMP da RFB — por isso o card leva à tela em vez de ficar "Em breve".
+    caminho: '/tributario/per-dcomp',
   },
 ];
 
@@ -67,6 +81,7 @@ interface Props {
 
 export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
   const [empresaId, setEmpresaId] = useState<string>(initialEmpresaId || '');
+  const navigate = useNavigate();
   const [competencia, setCompetencia] = useState(format(new Date(), 'yyyy-MM'));
   const [tipoArquivo, setTipoArquivo] = useState<TipoArquivo>('efd-contribuicoes');
   const [gerando, setGerando] = useState(false);
@@ -287,8 +302,14 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             key={tipo.id}
             className={`cursor-pointer transition-all ${
               tipoArquivo === tipo.id ? 'ring-2 ring-primary' : ''
-            } ${!tipo.disponivel ? 'opacity-50' : ''}`}
-            {...clickable(tipo.disponivel ? () => setTipoArquivo(tipo.id) : undefined)}
+            } ${!tipo.disponivel && !tipo.caminho ? 'opacity-50' : ''}`}
+            {...clickable(
+              tipo.disponivel
+                ? () => setTipoArquivo(tipo.id)
+                : tipo.caminho
+                  ? () => navigate(tipo.caminho!)
+                  : undefined
+            )}
           >
             <CardContent className="pt-6">
               <div className="flex items-start justify-between">
@@ -298,6 +319,8 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
                 </div>
                 {tipo.disponivel ? (
                   <CheckCircle2 className="h-5 w-5 text-success" />
+                ) : tipo.caminho ? (
+                  <Badge variant="outline">Abrir tela</Badge>
                 ) : (
                   <Badge variant="secondary">Em breve</Badge>
                 )}
