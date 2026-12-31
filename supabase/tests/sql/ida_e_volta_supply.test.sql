@@ -24,7 +24,7 @@ SELECT pg_temp.nova() AS lanca, pg_temp.nova() AS analista, pg_temp.nova() AS di
        pg_temp.nova() AS oc_outra, pg_temp.nova() AS ev_outra,
        pg_temp.nova() AS oc, pg_temp.nova() AS oc_pequena,
        pg_temp.nova() AS oc_sem_alcada,
-       pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_sem_alcada, pg_temp.nova() AS ev_triagem_sem_alcada, pg_temp.nova() AS ev_p3,
+       pg_temp.nova() AS ev, pg_temp.nova() AS ev_rep, pg_temp.nova() AS ev_triagem, pg_temp.nova() AS ev_pequena, pg_temp.nova() AS ev_barrado, pg_temp.nova() AS ev_triagem_sem_alcada, pg_temp.nova() AS ev_p3,
        pg_temp.nova() AS pag1, pg_temp.nova() AS pag2, pg_temp.nova() AS pag3, pg_temp.nova() AS pag_sem_alcada;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
@@ -179,12 +179,14 @@ SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagame
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
 
 -- Pelo caminho normal (comprovante e transferência), para provar que o bloqueio é da alçada e não da validação.
-CREATE FUNCTION pg_temp.registrar(p_conta uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
-DECLARE v_t uuid; v jsonb;
+CREATE FUNCTION pg_temp.registrar(p_oc uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
+DECLARE v_t uuid; v jsonb; c uuid;
 BEGIN
+  SELECT conta_pagar_id INTO c FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc AND parcela = 1;
+  -- O Supply só registra comprovante de PIX que a PSP confirmou: sem transferência DONE, não há o que registrar.
+  -- A consulta é como dono: em service_role a RLS esconde a reserva, e o dono não é quem assina o comprovante.
+  SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = c AND status = 'DONE';
   PERFORM pg_temp.como_servico();
-  -- Sem PIX reservado não há transferência confirmada para registrar: o comprovante não existe.
-  UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
   IF v_t IS NOT NULL THEN
     v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
       'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10');
@@ -196,13 +198,13 @@ END $$;
 -- Mesmo fornecedor, mesmo dia: até R$ 5.000 é do analista, e 3.300 + o que já saiu passa da faixa dele.
 -- A parcela entra depois da triagem: a ida (cenário 5) só acontece depois, e o dia "hoje" é lido agora.
 SELECT ok(pg_temp.receber(ev_triagem_sem_alcada, 'triagem.aprovada', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem da ordem barrada pela alçada') FROM _fx;
-SELECT pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada, 'numero', '_t-OC-4', 'valor_total', 3300, 'quantidade_total', 100), 'favorecido', jsonb_build_object('fornecedor_id', (SELECT fornecedor_id FROM public.contas_pagar WHERE id = pg_temp.conta(oc,1)), 'cnpj', '33000167000101', 'razao_social', '_t Fabricante'), 'empresa_pagadora', jsonb_build_object('tenant_id', (SELECT empresa FROM _fx), 'cnpj', '11444777000161'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array(jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
+SELECT pg_temp.receber(ev_barrado, 'pagamento.solicitado', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada, 'numero', '_t-OC-4', 'valor_total', 3300, 'quantidade_total', 100), 'favorecido', jsonb_build_object('fornecedor_id', (SELECT fornecedor_id FROM public.contas_pagar WHERE id = pg_temp.conta(oc,1)), 'cnpj', '33000167000101', 'razao_social', '_t Fabricante'), 'empresa_pagadora', jsonb_build_object('tenant_id', (SELECT empresa FROM _fx), 'cnpj', '11444777000161'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array(jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
 SELECT is((pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 3300, '_t4')) ->> 'codigo', 'sem_aprovacao_na_alcada', 'sem aprovação na alçada não há PIX') FROM _fx;
 -- A diretora assina os R$ 3.300 da parcela, que é o que ela vê; o dia inteiro (3.300 + 4.000) passa da faixa do analista.
 SELECT is(pg_temp.aprovar(pg_temp.conta(oc_sem_alcada, 1), diretora), 'aprovado', 'diretora aprova os R$ 3.300 da parcela') FROM _fx;
-CREATE TEMP TABLE v_sem_alcada AS SELECT pg_temp.registrar(pg_temp.conta(oc_sem_alcada, 1)) AS r FROM _fx;
-SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'sem aprovação na alçada não publica pagamento');
-SELECT is((SELECT r ->> 'motivo' FROM v_sem_alcada), 'sem_aprovacao_na_alcada', 'e diz por quê');
+CREATE TEMP TABLE v_barrado AS SELECT pg_temp.registrar(oc_sem_alcada) AS r FROM _fx;
+SELECT is((SELECT r ->> 'emitido' FROM v_barrado), 'false', 'sem aprovação na alçada não publica pagamento');
+SELECT is((SELECT r ->> 'motivo' FROM v_barrado), 'sem_aprovacao_na_alcada', 'e diz por quê');
 SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_sem_alcada::text), 0,
           'e o Supply não recebe aviso de pagamento barrado pela alçada');
 
