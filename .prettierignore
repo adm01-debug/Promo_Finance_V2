@@ -31,3 +31,6 @@ supabase/functions/eventos-despachante/
 supabase/functions/tarefas-inbox/
 supabase/functions/tarefas-api/
 supabase/promo-tarefas/
+
+# cópia literal do kit promo-tarefas: conferida por hash (.promo-tarefas.lock), não se reformata
+src/vendor/

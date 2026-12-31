@@ -66,15 +66,17 @@ export default function CatalogosFiscais() {
           subtitle="Coerência entre a base versionada e as tabelas do motor tributário"
           icon={Database}
           actions={
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void refetch()}
-              disabled={isFetching}
-            >
-              <RefreshCw className={`h-4 w-4 mr-2 ${isFetching ? 'animate-spin' : ''}`} />
-              Revalidar
-            </Button>
+            aba === 'coerencia' && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void refetch()}
+                disabled={isFetching}
+              >
+                <RefreshCw className={`h-4 w-4 mr-2 ${isFetching ? 'animate-spin' : ''}`} />
+                Revalidar
+              </Button>
+            )
           }
         />
 

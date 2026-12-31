@@ -24,6 +24,9 @@ const MENSAGENS: Record<string, string> = {
   motivo_recusa_obrigatorio: 'Escolha o motivo da recusa.',
   parecer_obrigatorio: 'Explique a recusa: o texto vai para o vendedor.',
   modo_fiscal_sem_mudanca: 'O pedido já está com esse modo fiscal.',
+  vendedor_nao_decide: 'Você vendeu este pedido: outra pessoa do Financeiro precisa decidir.',
+  vendedor_nao_identificado:
+    'O pedido chegou sem o vendedor. Confirme que não foi você que vendeu antes de decidir.',
   analise_nao_aprovada: 'O modo fiscal só muda depois de o pedido estar aprovado.',
 };
 
@@ -154,12 +157,16 @@ export interface DecisaoCreditoInput {
   modoFiscal?: ModoFiscal | null;
   modoFiscalAlinhado?: boolean;
   motivoRecusa?: MotivoRecusa | null;
+  /** Pedido sem vendedor informado: a pessoa declara que não vendeu. */
+  declaroNaoSerVendedor?: boolean;
 }
 
 export interface AlterarModoFiscalInput {
   analiseId: string;
   modoFiscal: ModoFiscal;
   motivo: string;
+  /** Pedido sem vendedor informado: a pessoa declara que não vendeu. */
+  declaroNaoSerVendedor?: boolean;
 }
 
 /** Campo `undefined` = não tocado (omitido da requisição); `null` = apagado de propósito. */
@@ -213,6 +220,7 @@ export function useAnalisesCredito(filtro: FiltroAnaliseCredito = 'pendente') {
               modo_fiscal_alinhado: input.modoFiscalAlinhado === true,
             }
           : { motivo_recusa: input.motivoRecusa ?? null }),
+        ...(input.declaroNaoSerVendedor ? { declaro_nao_ser_vendedor: true } : {}),
       }),
     onSuccess: (resposta, input) => {
       invalidar();
@@ -262,6 +270,7 @@ export function useAnalisesCredito(filtro: FiltroAnaliseCredito = 'pendente') {
         analise_id: input.analiseId,
         modo_fiscal: input.modoFiscal,
         motivo: input.motivo,
+        ...(input.declaroNaoSerVendedor ? { declaro_nao_ser_vendedor: true } : {}),
       }),
     onSuccess: (resposta) => {
       invalidar();

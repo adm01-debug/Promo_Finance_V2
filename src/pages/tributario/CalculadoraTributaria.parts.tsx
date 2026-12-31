@@ -98,12 +98,14 @@ export function ParametrosCard({
                 />
                 <NumberField
                   label="Alíq. ICMS"
+                  hint="0,18 = 18%"
                   value={form.aliquotaIcms}
                   onChange={(v) => update('aliquotaIcms', v)}
                   step={0.01}
                 />
                 <NumberField
                   label="Alíq. ISS"
+                  hint="0,05 = 5%"
                   value={form.aliquotaIss}
                   onChange={(v) => update('aliquotaIss', v)}
                   step={0.001}

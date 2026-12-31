@@ -37,7 +37,7 @@ export function ExigenciaFornecedorCard() {
         <CardDescription>
           Conta sem fornecedor cadastrado gera aviso no pagamento. Quem recebe tributo, salário ou
           tarifa já é conhecido: essas categorias ficam fora do aviso, mas seguem na soma do dia e
-          na aprovação.
+          na aprovação. Só a tarifa bancária, até R$ 5.000, é paga sem aprovação.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -57,6 +57,12 @@ export function ExigenciaFornecedorCard() {
                 ? 'Nenhum pagamento sem cadastro nos últimos 30 dias.'
                 : `Últimos 30 dias: ${data.avisos.quantidade} pagamento(s) sem cadastro, ${formatCurrency(data.avisos.valor)}.`}
             </p>
+            {data.tarifas.quantidade > 0 && (
+              <p className="text-sm">
+                Tarifas bancárias pagas sem aprovação: {data.tarifas.quantidade},{' '}
+                {formatCurrency(data.tarifas.valor)}.
+              </p>
+            )}
 
             <div className="flex items-center justify-between gap-4 rounded-lg border p-4">
               <div>

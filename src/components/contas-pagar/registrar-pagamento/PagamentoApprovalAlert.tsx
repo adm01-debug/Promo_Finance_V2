@@ -87,12 +87,10 @@ export function PagamentoApprovalAlert({
   let motivo = `Pagamentos acima de ${formatCurrency(valorMinimoAprovacao || 0)} requerem aprovação prévia.`;
   if (passouNaSoma) {
     motivo = `Com as outras contas do dia para quem recebe, são ${formatCurrency(somaDoDia)}: acima de ${formatCurrency(limiteAnalista)} aprova a Diretora Financeira.`;
-  } else if (aFornecedor || cadastro === 'avisar' || cadastro === 'bloquear') {
-    motivo =
-      'Pagamento a fornecedor sempre passa pela alçada: até R$ 5.000 aprova o analista financeiro; acima, a Diretora Financeira.';
-  } else if (cadastro === 'isento') {
-    // Categoria dispensada só chega aqui, abaixo do limite, quando foi trocada depois.
-    motivo = 'A categoria desta conta mudou depois do lançamento: o pagamento pede aprovação.';
+  } else if (aFornecedor || cadastro) {
+    // Sem fornecedor cadastrado: `ok` é devolução ao cliente e `isento`, tributo, salário ou tarifa.
+    const quem = aFornecedor || (cadastro !== 'ok' && cadastro !== 'isento') ? ' a fornecedor' : '';
+    motivo = `Pagamento${quem} sempre passa pela alçada: até R$ 5.000 aprova o analista financeiro; acima, a Diretora Financeira.`;
   }
 
   return (

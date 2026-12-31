@@ -10,6 +10,13 @@ const { mockUseApuracoes, mockExportCSV, mockEmpresas } = vi.hoisted(() => ({
   mockEmpresas: { data: [{ id: 'emp-1', nome: 'Empresa' }] },
 }));
 
+vi.mock('@/hooks/useEmpresaEmUso', () => ({
+  useEmpresaEmUso: () => ({
+    empresa: mockEmpresas.data[0] ?? null,
+    opcoes: [],
+    temEscolha: false,
+  }),
+}));
 vi.mock('@/hooks/useApuracoesTributarias', () => ({
   useApuracoesTributarias: mockUseApuracoes,
 }));

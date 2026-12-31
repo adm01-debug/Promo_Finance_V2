@@ -92,8 +92,11 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
     valor: das,
   });
 
-  // Sublimite estadual — acima disso, ICMS/ISS saem do DAS
+  // Sublimite estadual — acima disso, ICMS/ISS saem do DAS (LC 123/2006, arts. 19 e 20).
   const sublimite = input.ufSublimite ?? SUBLIMITE_PADRAO;
+  // Só na 6ª faixa: abaixo dela a tabela do DAS ainda contém ICMS/ISS e somar duplicaria.
+  // A repartição da 6ª faixa não tem ICMS/ISS em nenhum anexo: o DAS não é reduzido.
+  const foraDoDas = input.rbt12 > sublimite && faixa.faixa === 6;
   if (input.rbt12 > sublimite) {
     alertas.push(
       `RBT12 (R$ ${input.rbt12.toLocaleString('pt-BR')}) > sublimite (R$ ${sublimite.toLocaleString('pt-BR')}): ICMS/ISS fora do DAS — recolher em separado.`
@@ -112,6 +115,54 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
       formula: `Anexo ${anexoEfetivo} — [(RBT12 × alíq nominal − PD) / RBT12] × receita`,
     },
   ];
+  const somar = (grupo: string, tributo: TributoDetalhe) => {
+    if (tributo.valor <= 0) return;
+    tributos.push(tributo);
+    push(memoria, {
+      grupo,
+      descricao: `${tributo.nome} fora do DAS: ${tributo.formula}`,
+      base: tributo.base,
+      aliquota: tributo.aliquotaEfetiva,
+      valor: tributo.valor,
+    });
+  };
+
+  // CPP patronal do Anexo IV: fora do DAS (LC 123/2006, art. 18 §5º-C) — 20% + RAT.
+  if (anexoEfetivo === 'IV') {
+    const folha = Math.max(0, input.folha?.folhaAnual ?? input.folha12m);
+    const rat = Math.min(0.06, Math.max(0, input.folha?.aliquotaRat ?? 0.02));
+    somar('CPP', {
+      nome: 'CPP',
+      valor: folha * (0.2 + rat),
+      base: folha,
+      aliquotaEfetiva: 0.2 + rat,
+      formula: `20% + RAT ${(rat * 100).toFixed(2)}% sobre a folha`,
+    });
+  }
+
+  if (foraDoDas) {
+    const em = input.estadualMunicipal ?? {};
+    const percServ = input.receitas.percentualServicos / 100;
+    const mercadorias = receitaBruta * (1 - percServ);
+    const servicos = receitaBruta * percServ;
+    const icmsAliq = em.aliquotaIcms ?? 0.18;
+    const issAliq = em.aliquotaIss ?? 0.05;
+    somar('ICMS', {
+      nome: 'ICMS',
+      valor: Math.max(0, mercadorias * icmsAliq - (em.creditoIcmsCompras ?? 0)),
+      base: mercadorias,
+      aliquotaEfetiva: icmsAliq,
+      formula: `${(icmsAliq * 100).toFixed(2)}% mercadorias − créditos`,
+    });
+    somar('ISS', {
+      nome: 'ISS',
+      valor: servicos * issAliq,
+      base: servicos,
+      aliquotaEfetiva: issAliq,
+      formula: `${(issAliq * 100).toFixed(2)}% serviços`,
+    });
+  }
+  const total = tributos.reduce((s, t) => s + t.valor, 0);
 
   return {
     regime: 'simples_nacional',
@@ -119,10 +170,10 @@ export function calcularSimplesNacional(input: InputSimples): ResultadoRegime {
     elegivel: true,
     tributos,
     retencoesCompensadas: 0,
-    totalTributos: das,
-    totalAPagar: das,
+    totalTributos: total,
+    totalAPagar: total,
     receitaBase: receitaBruta,
-    cargaEfetiva: receitaBruta > 0 ? (das / receitaBruta) * 100 : 0,
+    cargaEfetiva: receitaBruta > 0 ? (total / receitaBruta) * 100 : 0,
     memoria,
     alertas,
   };
