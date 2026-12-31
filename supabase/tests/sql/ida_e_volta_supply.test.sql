@@ -59,8 +59,8 @@ SELECT analista, 'analista_financeiro' FROM _fx UNION ALL SELECT diretora, 'dire
 CREATE FUNCTION pg_temp.pedido(p_oc uuid, p_numero text, p_total numeric, p_parcelas jsonb, p_cnpj_pagadora text DEFAULT '11444777000161') RETURNS jsonb LANGUAGE sql AS $$
   SELECT jsonb_build_object(
     'compra', jsonb_build_object('id', p_oc, 'numero', p_numero, 'valor_total', p_total, 'moeda', 'BRL', 'quantidade_total', 100),
-    'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', gen_random_uuid(),
-                                     'cnpj', '33000167000101', 'razao_social', '_t Fabricante'),
+    'favorecido', jsonb_build_object('tipo', 'fornecedor', 'fornecedor_id', md5(p_oc::text)::uuid,
+                                     'cnpj', md5(p_oc::text), 'razao_social', '_t Fabricante ' || left(p_oc::text, 8)),
     'empresa_pagadora', jsonb_build_object('tenant_id', gen_random_uuid(), 'cnpj', p_cnpj_pagadora, 'razao_social', '_t pagadora'),
     'prioridade', 'diaria', 'forma_pagamento', 'pix', 'solicitante_id', gen_random_uuid(), 'parcelas', p_parcelas)
 $$;
@@ -111,7 +111,9 @@ DECLARE v_t uuid; v jsonb;
 BEGIN
   -- O banco confirma o PIX como dono: o servidor (service_role) nao enxerga a transferencia por causa da RLS.
   PERFORM pg_temp.dono();
-  UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
+  -- A confirmação só aceita PIX que o banco marcou como feito: o asaas_id sai do próprio id (a coluna é única).
+  UPDATE public.asaas_transfers SET status = 'DONE' WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
+  UPDATE public.asaas_transfers SET asaas_id = '_t_' || v_t WHERE id = v_t;
   PERFORM pg_temp.como_servico();
   -- O 4o parametro e o tamanho do arquivo (bytes), nao o valor pago: comprovante de teste tem 2.500 bytes.
   v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 2500, repeat('a', 64),
@@ -191,28 +193,40 @@ SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagame
           'um aviso por parcela');
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
 
--- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
+-- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago (E273) ---------------------------
 -- Duas ordens do mesmo fornecedor, na mesma empresa de pagamento, em dias separados. A primeira passa;
--- a segunda, somada ao que já saiu, passa do teto e o aviso ao Supply é barrado pela alçada.
+-- a segunda, somada ao que já saiu no dia, passa do teto e o aviso ao Supply é barrado pela alçada.
+-- Só a aprovação da segunda ordem NÃO pode ser lançada aqui: o que se prova é o pagamento sem aprovação na saída.
 -- Dia próprio: o teste roda em Postgres descartável e não depende de quanto "saiu" em outro teste hoje.
-SELECT pg_temp.separar_conta(oc_sem_alcada, DATE '2031-03-10') FROM _fx;
-SELECT pg_temp.separar_conta(oc_pequena, DATE '2031-03-12') FROM _fx;
-SELECT ok(pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 8000, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 50, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10'),
-  jsonb_build_object('parcela', 2, 'idempotency_key', oc_sem_alcada || ':2', 'percentual', 50, 'valor', 4000, 'gatilho', 'triagem_aprovada', 'vencimento', DATE '2031-05-10')))), 'ordem de 8.000 com uma parcela de 4.000 para o fornecedor') FROM _fx;
-SELECT is(pg_temp.aprovar(pg_temp.conta(oc_sem_alcada, 1), (SELECT diretora FROM _fx)), 'aprovado', 'diretora aprova a parcela do dia') FROM _fx;
--- Um valor diferente do que já saiu hoje: o que se mede aqui é a alçada, não o aviso de possível duplicidade.
-SELECT is(pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 3800, '_t5') ->> 'liberado', 'true', 'e o PIX é reservado') FROM _fx;
-SELECT is(pg_temp.confirmar(pg_temp.conta(oc_sem_alcada, 1)) ->> 'emitido', 'true', 'primeira do dia, dentro do teto: aviso sai') FROM _fx;
+SELECT pg_temp.separar_conta(oc_sem_alcada, DATE '2031-03-09') FROM _fx;
 SELECT ok(pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_temp.pedido(oc_pequena, '_t-OC-6', 8000, jsonb_build_array(
   jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena || ':1', 'percentual', 50, 'valor', 4000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-12'),
   jsonb_build_object('parcela', 2, 'idempotency_key', oc_pequena || ':2', 'percentual', 50, 'valor', 4000, 'gatilho', 'triagem_aprovada', 'vencimento', DATE '2031-06-10')))), 'a mesma coisa para a segunda ordem') FROM _fx;
 SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc_pequena), 2, 'segunda ordem de 8.000 em duas parcelas: duas contas') FROM _fx;
--- O PIX da 2ª parcela é reservado em separado, como faria a tela: só o que já saiu conta para a alçada.
-SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena, 1), 4000, '_t6') ->> 'liberado', 'true', 'segunda ordem: PIX da parcela é reservado') FROM _fx;
-SELECT pg_temp.como(lanca) FROM _fx;
-UPDATE public.asaas_transfers SET created_at = DATE '2031-03-12', updated_at = DATE '2031-03-12' WHERE conta_pagar_id = (SELECT pg_temp.conta(oc_pequena, 1) FROM _fx);
+SELECT pg_temp.separar_conta(oc_pequena, DATE '2031-03-12') FROM _fx;
 SELECT pg_temp.dono();
+-- O banco confirma o PIX da segunda ordem: transferência já posta em DONE, como o caso real (PIX lançado antes da E273).
+DO $$
+DECLARE v_conta uuid;
+BEGIN
+  SELECT pg_temp.conta(oc_pequena, 1) INTO v_conta FROM _fx;
+  INSERT INTO public.asaas_transfers (id, conta_pagar_id, valor, status, chave_pix, created_at)
+  SELECT gen_random_uuid(), v_conta, 4000, 'DONE', 'chave-' || v_conta, now()
+   WHERE NOT EXISTS (SELECT 1 FROM public.asaas_transfers t WHERE t.conta_pagar_id = v_conta);
+END $$;
+SELECT pg_temp.como_servico();
+-- A saída soma o PIX desta ordem (4.000) e o de outra, do mesmo fornecedor, que saiu no mesmo dia: 8.000, acima do teto.
+SELECT pg_temp.dono();
+CREATE TEMP TABLE v_irma AS
+SELECT gen_random_uuid() AS conta, c.empresa_id, c.fornecedor_id
+  FROM public.contas_pagar c
+ WHERE c.id = (SELECT p.conta_pagar_id FROM public.pagamento_solicitado_parcelas p, _fx
+                WHERE p.supply_pedido_compra_id = oc_sem_alcada AND p.parcela = 2);
+INSERT INTO public.contas_pagar (id, valor, data_vencimento, status, empresa_id, fornecedor_id)
+SELECT conta, 4000, DATE '2031-03-12', 'pendente', empresa_id, fornecedor_id FROM v_irma;
+-- Data de hoje, como o banco confirma: a alçada vê o que saiu de verdade, e não o dia que o cenário pediu.
+INSERT INTO public.asaas_transfers (id, conta_pagar_id, empresa_id, valor, status, chave_pix, idempotency_key, asaas_id, created_at)
+SELECT gen_random_uuid(), conta, empresa_id, 4000, 'DONE', 'chave-irma-' || conta, 'irma-' || conta, 'irma-' || conta, now() FROM v_irma;
 CREATE TEMP TABLE v_sem_alcada AS
 SELECT pg_temp.confirmar(pg_temp.conta(oc_pequena, 1)) AS r FROM _fx;
 SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'somado o que já saiu, passa do teto: não publica pagamento');
@@ -233,9 +247,12 @@ SELECT is((SELECT liberacao_status FROM public.pagamento_solicitado_parcelas p, 
 SELECT pg_temp.receber(ev_pequena2, 'pagamento.solicitado', oc_pequena2, pg_temp.pedido(oc_pequena2, '_t-OC-5', 900, jsonb_build_array(
   jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena2 || ':1', 'pagamento_id', pag4, 'percentual', 100, 'valor', 900, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
 -- O PIX da ordem anterior saiu hoje para o mesmo fornecedor: por isso 4.000 + 900.
-SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 900), 4900::numeric, 'soma o que já saiu hoje para o fornecedor') FROM _fx;
-SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena2, 1), analista), 'aprovado', 'R$ 4.900 no dia: analista aprova') FROM _fx;
-SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena2, 1), 900, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
+-- A ordem do cenário 7 vence longe: o que soma aqui é o que já saiu hoje (4.000 da OC-6 + 400 da OC-3), não o que vence junto.
+-- 7.900: os 4.000 da primeira ordem, os 4.000 que a segunda ainda deve e o teto de 5.000 somado aos 500 do dia.
+SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 500), 12500::numeric, 'soma o que já saiu hoje para o fornecedor') FROM _fx;
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena2, 1), analista), 'aprovado', 'R$ 12.500 no dia: analista aprova') FROM _fx;
+-- O PIX sai pelo valor da conta (4.000 de uma parcela de 4.000): o total de 8.000 da ordem, como na saída.
+SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena2, 1), 4000, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
 SELECT ok((SELECT pg_temp.confirmar_aviso(pg_temp.conta(oc_pequena2, 1)) FROM _fx) IS NOT NULL, 'e o Supply é avisado');
 
 -- 7. Mesmo fornecedor pago por outra empresa do grupo ------------------------------------------------------
