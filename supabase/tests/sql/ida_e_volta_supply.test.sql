@@ -25,15 +25,13 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
 -- superusuário, só para montar e conferir o cenário.
 CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('role', 'none', true),
-         set_config('request.jwt.claim.sub', p::text, true),
+  SELECT set_config('request.jwt.claim.sub', p::text, true),
          set_config('request.jwt.claim.role', 'authenticated', true),
          set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
          set_config('role', 'authenticated', true);
 $$;
 CREATE FUNCTION pg_temp.como_servico() RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('role', 'none', true),
-         set_config('request.jwt.claim.sub', '', true),
+  SELECT set_config('request.jwt.claim.sub', '', true),
          set_config('request.jwt.claim.role', 'service_role', true),
          set_config('request.jwt.claims', '{"role":"service_role"}', true),
          set_config('role', 'service_role', true);
@@ -71,7 +69,6 @@ CREATE FUNCTION pg_temp.receber(p_ev uuid, p_tipo text, p_oc uuid, p_dados jsonb
 DECLARE v boolean;
 BEGIN
   PERFORM pg_temp.como_servico();
-  PERFORM set_config('role', 'service_role', true);
   v := public.eventos_receber(p_ev, p_tipo, 'supply', now(), jsonb_build_object('supply_pedido_compra_id', p_oc), p_dados);
   RETURN v;
 END $$;
@@ -84,6 +81,8 @@ BEGIN
   SELECT id INTO v_sol FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = p_conta AND status = 'pendente';
   IF v_sol IS NULL THEN
     PERFORM pg_temp.como((SELECT lanca FROM _fx));
+    -- A abertura da solicitação é do próprio solicitante: o pedido de aprovação nasce com ele.
+    PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
     INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por, status, solicitado_em)
     SELECT lanca, p_conta, lanca, 'pendente', clock_timestamp() FROM _fx RETURNING id INTO v_sol;
   END IF;
@@ -95,7 +94,7 @@ END $$;
 -- Empurra as contas de uma ordem para outro dia: a alçada soma o que saiu no dia do pagamento.
 CREATE FUNCTION pg_temp.separar_conta(p_oc uuid, p_dia date) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   UPDATE public.contas_pagar SET data_vencimento = p_dia, data_pagamento = p_dia,
          created_at = p_dia::timestamptz, updated_at = p_dia::timestamptz
    WHERE id IN (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc);
@@ -110,14 +109,14 @@ DECLARE v jsonb;
 BEGIN
   PERFORM pg_temp.como_servico();
   SELECT public.reservar_pix_fornecedor(lanca, empresa, p_conta, p_valor, p_idem, NULL, '_t', false) INTO v FROM _fx;
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_valor integer) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v_t uuid; v jsonb;
 BEGIN
   -- O banco confirma o PIX como dono: o servidor (service_role) nao enxerga a transferencia por causa da RLS.
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   -- A confirmação só aceita PIX que o banco marcou como feito: o asaas_id sai do próprio id (a coluna é única).
   UPDATE public.asaas_transfers SET status = 'DONE' WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
   UPDATE public.asaas_transfers SET asaas_id = '_t_' || v_t WHERE id = v_t;
@@ -125,7 +124,7 @@ BEGIN
   -- O 4o parametro e o tamanho do arquivo (bytes), nao o valor pago: comprovante de teste tem 2.500 bytes.
   v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 2500, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE sql AS $$
@@ -137,9 +136,11 @@ CREATE FUNCTION pg_temp.confirmar_aviso(p_conta uuid) RETURNS uuid LANGUAGE plpg
 DECLARE v_r jsonb; v_t uuid;
 BEGIN
   PERFORM pg_temp.como_servico();
+  -- a RLS da transferencia vale para o service_role: a leitura volta ao dono depois de entrar no papel.
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at LIMIT 1;
   v_r := pg_temp.confirmar_valor(p_conta, 1234);
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   IF v_r ->> 'emitido' = 'true' THEN RETURN (v_r ->> 'evento_id')::uuid; END IF;
   IF v_r ->> 'motivo' = 'ja_emitido' THEN RETURN (v_r ->> 'evento_id')::uuid; END IF;
   RETURN (SELECT pagamento_efetuado_evento_id FROM public.asaas_transfers WHERE id = v_t);
@@ -169,14 +170,16 @@ SELECT is(pg_temp.reservar(pg_temp.conta(oc, 1), 4000, '_t1') ->> 'liberado', 'f
 SELECT is(pg_temp.aprovar(pg_temp.conta(oc, 1), diretora), 'aprovado', 'diretora aprova') FROM _fx;
 
 -- 3. Chave PIX cadastrada, validada por vídeo e com mais de 24 h ------------------------------
+-- Quem cadastra mantém a chave na empresa pagadora; quem valida ocupa papel de alcada do
+-- financeiro e enxerga a empresa. Aqui a mesma pessoa do grupo faz as duas coisas.
 CREATE TEMP TABLE _k (fornecedor uuid, id uuid);
 GRANT ALL ON _k TO PUBLIC;
 INSERT INTO _k SELECT c.fornecedor_id FROM public.contas_pagar c, _fx WHERE c.id = pg_temp.conta(oc, 1);
-SELECT pg_temp.como(lanca) FROM _fx;
+SELECT pg_temp.como((SELECT diretora FROM _fx));
 UPDATE _k SET id = public.cadastrar_chave_pix_fornecedor(fornecedor, 'pix@fabricante.invalid', 'EMAIL', '33000167000101');
-SELECT pg_temp.como(analista) FROM _fx;
-SELECT lives_ok($$SELECT public.validar_chave_pix_fornecedor((SELECT id FROM _k), 'gravacao-de-teste')$$, 'chave validada com a gravação');
-SELECT pg_temp.dono();
+SELECT pg_temp.como((SELECT diretora FROM _fx));
+SELECT lives_ok($$SELECT public.validar_chave_pix_fornecedor((SELECT id FROM _k), 'gravacao-de-teste') FROM _fx$$, 'chave validada com a gravação');
+SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
 UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = (SELECT id FROM _k);
 
 SELECT is(pg_temp.reservar(pg_temp.conta(oc, 1), 4000, '_t1') ->> 'liberado', 'true', 'aprovada na alçada: PIX reservado') FROM _fx;
@@ -211,7 +214,6 @@ SELECT ok(pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_tem
   jsonb_build_object('parcela', 2, 'idempotency_key', oc_pequena || ':2', 'percentual', 50, 'valor', 4000, 'gatilho', 'triagem_aprovada', 'vencimento', DATE '2031-06-10')))), 'a mesma coisa para a segunda ordem') FROM _fx;
 SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas p, _fx WHERE p.supply_pedido_compra_id = oc_pequena), 2, 'segunda ordem de 8.000 em duas parcelas: duas contas') FROM _fx;
 SELECT pg_temp.separar_conta(oc_pequena, DATE '2031-03-12') FROM _fx;
-SELECT pg_temp.dono();
 -- O banco confirma o PIX da segunda ordem: transferência já posta em DONE, como o caso real (PIX lançado antes da E273).
 DO $$
 DECLARE v_conta uuid;
@@ -223,7 +225,6 @@ BEGIN
 END $$;
 SELECT pg_temp.como_servico();
 -- A saída soma o PIX desta ordem (4.000) e o de outra, do mesmo fornecedor, que saiu no mesmo dia: 8.000, acima do teto.
-SELECT pg_temp.dono();
 CREATE TEMP TABLE v_irma AS
 SELECT gen_random_uuid() AS conta, c.empresa_id, c.fornecedor_id
   FROM public.contas_pagar c
@@ -367,7 +368,7 @@ BEGIN
   PERFORM pg_temp.como_servico();
   PERFORM set_config('role', 'service_role', true);
   v := public.eventos_receber(p_ev, p_tipo, 'supply', now(), jsonb_build_object('supply_pedido_compra_id', p_oc), p_dados);
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.conta(p_oc uuid, p_n int) RETURNS uuid LANGUAGE sql AS $$
@@ -379,19 +380,21 @@ BEGIN
   SELECT id INTO v_sol FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = p_conta AND status = 'pendente';
   IF v_sol IS NULL THEN
     PERFORM pg_temp.como((SELECT lanca FROM _fx));
+    -- A abertura da solicitação é do próprio solicitante: o pedido de aprovação nasce com ele.
+    PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
     INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por, status, solicitado_em)
     SELECT lanca, p_conta, lanca, 'pendente', clock_timestamp() FROM _fx RETURNING id INTO v_sol;
   END IF;
   PERFORM pg_temp.como(p_quem);
   v := public.aprovar_solicitacao_pagamento(v_sol) ->> 'status';
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   RETURN v;
 EXCEPTION WHEN insufficient_privilege THEN RETURN SQLERRM;
 END $$;
 -- Empurra as contas de uma ordem para outro dia: a alçada soma o que saiu no dia do pagamento.
 CREATE FUNCTION pg_temp.separar_conta(p_oc uuid, p_dia date) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   UPDATE public.contas_pagar SET data_vencimento = p_dia, data_pagamento = p_dia,
          created_at = p_dia::timestamptz, updated_at = p_dia::timestamptz
    WHERE id IN (SELECT conta_pagar_id FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc);
@@ -406,14 +409,14 @@ DECLARE v jsonb;
 BEGIN
   PERFORM pg_temp.como_servico();
   SELECT public.reservar_pix_fornecedor(lanca, empresa, p_conta, p_valor, p_idem, NULL, '_t', false) INTO v FROM _fx;
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_valor integer) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v_t uuid; v jsonb;
 BEGIN
   -- O banco confirma o PIX como dono: o servidor (service_role) nao enxerga a transferencia por causa da RLS.
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   -- A confirmação só aceita PIX que o banco marcou como feito: o asaas_id sai do próprio id (a coluna é única).
   UPDATE public.asaas_transfers SET status = 'DONE' WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
   UPDATE public.asaas_transfers SET asaas_id = '_t_' || v_t WHERE id = v_t;
@@ -421,7 +424,7 @@ BEGIN
   -- O 4o parametro e o tamanho do arquivo (bytes), nao o valor pago: comprovante de teste tem 2.500 bytes.
   v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 2500, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   RETURN v;
 END $$;
 CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE sql AS $$
@@ -433,9 +436,11 @@ CREATE FUNCTION pg_temp.confirmar_aviso(p_conta uuid) RETURNS uuid LANGUAGE plpg
 DECLARE v_r jsonb; v_t uuid;
 BEGIN
   PERFORM pg_temp.como_servico();
+  -- a RLS da transferencia vale para o service_role: a leitura volta ao dono depois de entrar no papel.
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at LIMIT 1;
   v_r := pg_temp.confirmar_valor(p_conta, 1234);
-  PERFORM pg_temp.dono();
+  PERFORM set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
   IF v_r ->> 'emitido' = 'true' THEN RETURN (v_r ->> 'evento_id')::uuid; END IF;
   IF v_r ->> 'motivo' = 'ja_emitido' THEN RETURN (v_r ->> 'evento_id')::uuid; END IF;
   RETURN (SELECT pagamento_efetuado_evento_id FROM public.asaas_transfers WHERE id = v_t);
@@ -471,7 +476,7 @@ INSERT INTO _k SELECT c.fornecedor_id FROM public.contas_pagar c, _fx WHERE c.id
 SELECT pg_temp.como(lanca) FROM _fx;
 UPDATE _k SET id = public.cadastrar_chave_pix_fornecedor(fornecedor, 'pix@fabricante.invalid', 'EMAIL', '33000167000101');
 SELECT pg_temp.como(analista) FROM _fx;
-SELECT lives_ok($$SELECT public.validar_chave_pix_fornecedor((SELECT id FROM _k), 'gravacao-de-teste')$$, 'chave validada com a gravação');
+SELECT lives_ok($$SELECT public.validar_chave_pix_fornecedor((SELECT id FROM _k), 'gravacao-de-teste') FROM _fx$$, 'chave validada com a gravação');
 SELECT pg_temp.dono();
 UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = (SELECT id FROM _k);
 
