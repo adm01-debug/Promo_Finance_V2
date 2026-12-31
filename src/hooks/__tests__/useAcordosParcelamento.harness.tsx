@@ -12,7 +12,17 @@ export type Escrita = { tabela: string; metodo: string; payload: unknown };
 
 export function criarChain(resultado: Resultado, registro: Escrita[], tabela: string) {
   const chain: Record<string, unknown> = {};
-  for (const metodo of ['select', 'insert', 'update', 'delete', 'eq', 'in', 'order', 'single']) {
+  for (const metodo of [
+    'select',
+    'insert',
+    'update',
+    'delete',
+    'eq',
+    'in',
+    'is',
+    'order',
+    'single',
+  ]) {
     chain[metodo] = vi.fn((...args: unknown[]) => {
       if (['insert', 'update', 'delete'].includes(metodo)) {
         registro.push({ tabela, metodo, payload: args[0] });
@@ -53,7 +63,11 @@ export function criarWrapper(getClient: () => QueryClient) {
 
 export const PAGAMENTO = { parcelaId: 'p-1', dataPagamento: '2026-04-10', valorPago: 500 };
 
-/** Filas para `parcelas_acordo`: 1ª = update da parcela, 2ª = select do saldo. */
+/** Filas para `parcelas_acordo`: 1ª = leitura da parcela, 2ª = baixa, 3ª = select do saldo. */
 export function filaParcelas(statusRestantes: Resultado) {
-  return [{ data: { acordo_id: 'ac-1' }, error: null }, statusRestantes];
+  return [
+    { data: { acordo_id: 'ac-1', numero_parcela: 1 }, error: null },
+    { data: [{ id: 'p-1' }], error: null },
+    statusRestantes,
+  ];
 }
