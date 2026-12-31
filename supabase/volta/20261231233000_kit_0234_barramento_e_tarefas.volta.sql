@@ -96,6 +96,45 @@ drop function if exists public.tarefas_reprocessar_erros(integer,timestamp with 
 drop function if exists public.tarefas_sistema_da_casa();
 drop function if exists public.tarefas_tirar_acesso(text,uuid,jsonb);
 
+-- Antes do drop: tira o EXECUTE de visitante e de pessoa logada. Sem isto, o desfazer deixa a
+-- funcao apagada com grant para anon/authenticated e, ao recriar outra assinatura (ex.:
+-- eventos_publicar com 6 argumentos), o grant antigo continua valendo para quem nao deve
+-- (conferencia da #1528: "o desfazer abre acesso a visitante sem login"). A guarda deixa a
+-- volta reaplicavel: na 2a vez a funcao ja nao existe e o bloco nao faz nada.
+do $x$ begin if to_regprocedure('public.acesso_ligar_login(uuid)') is not null then execute 'revoke all on function public.acesso_ligar_login(uuid) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_ligar_logins(integer)') is not null then execute 'revoke all on function public.acesso_ligar_logins(integer) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_configurar(boolean,text[],text,text)') is not null then execute 'revoke all on function public.acesso_login_configurar(boolean,text[],text,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_desligar(uuid,text)') is not null then execute 'revoke all on function public.acesso_login_desligar(uuid,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_exigir_admin()') is not null then execute 'revoke all on function public.acesso_login_exigir_admin() from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_gravar(uuid,uuid,text,text,text)') is not null then execute 'revoke all on function public.acesso_login_gravar(uuid,uuid,text,text,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_ligar(uuid,uuid,text,text)') is not null then execute 'revoke all on function public.acesso_login_ligar(uuid,uuid,text,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_pedir(text)') is not null then execute 'revoke all on function public.acesso_login_pedir(text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_pendencias(boolean)') is not null then execute 'revoke all on function public.acesso_login_pendencias(boolean) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_situacao(uuid,text,text)') is not null then execute 'revoke all on function public.acesso_login_situacao(uuid,text,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_vale(uuid)') is not null then execute 'revoke all on function public.acesso_login_vale(uuid) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.acesso_login_virou_administrador()') is not null then execute 'revoke all on function public.acesso_login_virou_administrador() from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.evento_destino_ligou()') is not null then execute 'revoke all on function public.evento_destino_ligou() from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_contrato_ativar(text,boolean,text)') is not null then execute 'revoke all on function public.eventos_contrato_ativar(text,boolean,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_destino_aceitar_historico(text,boolean)') is not null then execute 'revoke all on function public.eventos_destino_aceitar_historico(text,boolean) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is not null then execute 'revoke all on function public.eventos_publicar(text,text,jsonb,jsonb,text,integer) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_publicar_em(text,text,jsonb,jsonb,text,integer,timestamp with time zone,boolean)') is not null then execute 'revoke all on function public.eventos_publicar_em(text,text,jsonb,jsonb,text,integer,timestamp with time zone,boolean) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_receber_historico(text,uuid,text,text,timestamp with time zone,jsonb,jsonb)') is not null then execute 'revoke all on function public.eventos_receber_historico(text,uuid,text,text,timestamp with time zone,jsonb,jsonb) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_receber_identificado(text,uuid,text,text,timestamp with time zone,jsonb,jsonb)') is not null then execute 'revoke all on function public.eventos_receber_identificado(text,uuid,text,text,timestamp with time zone,jsonb,jsonb) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_reprocessar_erros(integer)') is not null then execute 'revoke all on function public.eventos_reprocessar_erros(integer) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_republicar(text,integer,boolean)') is not null then execute 'revoke all on function public.eventos_republicar(text,integer,boolean) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.eventos_republicar_como_atual(text,integer)') is not null then execute 'revoke all on function public.eventos_republicar_como_atual(text,integer) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_avisar_acesso(uuid,uuid,text,text)') is not null then execute 'revoke all on function public.tarefas_avisar_acesso(uuid,uuid,text,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_avisar_parados(integer)') is not null then execute 'revoke all on function public.tarefas_avisar_parados(integer) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_dia_sem_hora(timestamp with time zone)') is not null then execute 'revoke all on function public.tarefas_dia_sem_hora(timestamp with time zone) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_efeito_falhou(uuid,text,text)') is not null then execute 'revoke all on function public.tarefas_efeito_falhou(uuid,text,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_ficha_sem_hora(text,jsonb)') is not null then execute 'revoke all on function public.tarefas_ficha_sem_hora(text,jsonb) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_hora_da_retirada(timestamp with time zone)') is not null then execute 'revoke all on function public.tarefas_hora_da_retirada(timestamp with time zone) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_hora_do_fato(jsonb)') is not null then execute 'revoke all on function public.tarefas_hora_do_fato(jsonb) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_marcar_papel_tirado(uuid,text,text,uuid,timestamp with time zone)') is not null then execute 'revoke all on function public.tarefas_marcar_papel_tirado(uuid,text,text,uuid,timestamp with time zone) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_processar_acesso(uuid,text,text,jsonb,text)') is not null then execute 'revoke all on function public.tarefas_processar_acesso(uuid,text,text,jsonb,text) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_reprocessar_erros(integer,timestamp with time zone)') is not null then execute 'revoke all on function public.tarefas_reprocessar_erros(integer,timestamp with time zone) from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_sistema_da_casa()') is not null then execute 'revoke all on function public.tarefas_sistema_da_casa() from public, anon, authenticated'; end if; end $x$;
+do $x$ begin if to_regprocedure('public.tarefas_tirar_acesso(text,uuid,jsonb)') is not null then execute 'revoke all on function public.tarefas_tirar_acesso(text,uuid,jsonb) from public, anon, authenticated'; end if; end $x$;
 CREATE OR REPLACE FUNCTION public.acesso_auditar(p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid DEFAULT NULL::uuid, p_antes jsonb DEFAULT NULL::jsonb, p_depois jsonb DEFAULT NULL::jsonb, p_origem text DEFAULT 'app'::text, p_tenant_id uuid DEFAULT NULL::uuid)
  RETURNS bigint
  LANGUAGE plpgsql
@@ -392,6 +431,7 @@ CREATE OR REPLACE FUNCTION public.eventos_publicar(p_tipo text, p_origem text, p
 AS $function$
 declare
   v_id text;
+
   v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), '');
 begin
   -- Sem chave de negócio não há idempotência: publicar assim é o caminho do
@@ -438,6 +478,11 @@ begin
 end;
 $function$
 ;
+-- No ar, eventos_publicar(text,text,jsonb,jsonb,text,integer) e executavel por service_role. A funcao acima e recriada
+-- com o EXECUTE padrao do banco: devolve o grant do ar (sem ele, o servico que publica evento perde a permissao).
+revoke all on function public.eventos_publicar(text, text, jsonb, jsonb, text, integer) from public, anon, authenticated;
+grant execute on function public.eventos_publicar(text, text, jsonb, jsonb, text, integer) to service_role;
+
 
 -- eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb, p_processar text DEFAULT NULL::text)
 
