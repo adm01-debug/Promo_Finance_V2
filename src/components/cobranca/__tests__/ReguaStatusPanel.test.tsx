@@ -2,10 +2,11 @@
  * Painel de status da régua: título por etapa, contas vencidas e o que o
  * executor realmente disparou. As três consultas existiam sem consumidor.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { auth, dados } = vi.hoisted(() => ({
+const { auth, dados, mudarEtapa } = vi.hoisted(() => ({
+  mudarEtapa: vi.fn(),
   auth: { currentEmpresaId: 'empresa-1' },
   dados: {
     status: { data: [] as unknown[], isLoading: false, isError: false },
@@ -16,6 +17,8 @@ const { auth, dados } = vi.hoisted(() => ({
 
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => auth }));
 vi.mock('@/hooks/useCobrancas', () => ({
+  ETAPAS_COBRANCA: ['preventiva', 'lembrete', 'cobranca', 'negociacao', 'juridico'],
+  useUpdateEtapaCobranca: () => ({ mutate: mudarEtapa, isPending: false }),
   useReguaCobrancaStatus: () => dados.status,
   useContasVencidas: () => dados.vencidas,
 }));
@@ -89,6 +92,24 @@ describe('ReguaStatusPanel', () => {
     expect(screen.getByText(/1\.250,00/)).toBeInTheDocument();
     expect(screen.getByText(/12 dia\(s\) de atraso/)).toBeInTheDocument();
     expect(screen.getByText(/2 título\(s\)/)).toBeInTheDocument();
+  });
+
+  it('muda a etapa de cobrança da conta vencida', () => {
+    dados.vencidas = {
+      data: [
+        { id: 'r1', cliente_nome: 'Cliente A', valor: 100, dias_atraso: 5, etapa_cobranca: null },
+      ],
+      isLoading: false,
+      isError: false,
+    };
+    render(<ReguaStatusPanel />);
+
+    const seletor = screen.getByRole('combobox', { name: 'Etapa de cobrança de Cliente A' });
+    expect(seletor).toHaveTextContent('Preventiva');
+    fireEvent.keyDown(seletor, { key: 'ArrowDown' });
+    fireEvent.click(screen.getByRole('option', { name: 'Jurídico' }));
+
+    expect(mudarEtapa).toHaveBeenCalledWith({ id: 'r1', etapa: 'juridico' });
   });
 
   it('lista os disparos com cliente, canal e a mensagem de erro real', () => {
