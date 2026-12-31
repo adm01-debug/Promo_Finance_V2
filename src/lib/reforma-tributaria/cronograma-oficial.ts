@@ -211,3 +211,9 @@ export function obterLinhaCronograma(ano: number): LinhaCronograma {
   }
   return linha;
 }
+
+/** CBS e IBS (estadual + municipal) do ano como fração: 0.112 = 11,2%. */
+export function fracoesCbsIbs(ano: number): { cbs: number; ibs: number } {
+  const linha = obterLinhaCronograma(ano);
+  return { cbs: linha.cbs / 100, ibs: (linha.ibsUf + linha.ibsMun) / 100 };
+}
