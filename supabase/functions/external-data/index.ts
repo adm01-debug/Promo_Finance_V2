@@ -234,7 +234,12 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
         .trim()
         .slice(0, 100);
       const page = parseInt(url.searchParams.get('page') || '1');
-      const limit = Math.min(parseInt(url.searchParams.get('limit') || '50'), 50);
+      // Teto 200 acompanha a UI (`limit: 200` em useClientesFornecedores); cortar em 50
+      // truncava a lista de clientes/fornecedores sem avisar.
+      const limit = Math.min(
+        Math.max(parseInt(url.searchParams.get('limit') || '50', 10) || 50, 1),
+        200
+      );
       const offset = (page - 1) * limit;
 
       if (!tabela || !['clientes', 'fornecedores'].includes(tabela)) {
@@ -299,7 +304,8 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
 
       // FIN-01: `*` trazia a linha inteira da empresa externa (e-mails, telefones,
       // campos internos). Só vai para o navegador a lista mínima usada pela UI.
-      const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade,observacoes${isCliente ? ',vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
+      // `observacoes` só existe em `customers`: pedi-la em `suppliers` derruba a listagem.
+      const selectFields = `id,razao_social,nome_fantasia,cnpj,nome_crm,status,ramo_atividade,website,logo_url,grupo_economico,inscricao_estadual,is_customer,is_supplier,created_at,updated_at,${joinTable}(ramo_atividade${isCliente ? ',observacoes,vendedor_nome,cliente_ativado,ja_comprou,total_pedidos,valor_total_compras,ticket_medio,grupo_clientes' : ',categoria,tipo_fornecedor,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento'}),contacts(full_name)`;
 
       // Measure external query time
       const queryStart = performance.now();
@@ -381,7 +387,7 @@ async function processar(req: Request, deps: DepsExternalData): Promise<Response
           contato: null,
           ativo: company.status === 'ativo',
           ramo_atividade: company.ramo_atividade || (subData ? subData.ramo_atividade : null),
-          observacoes: subData ? subData.observacoes : null,
+          observacoes: subData?.observacoes ?? null,
           created_at: company.created_at,
           updated_at: company.updated_at,
           website: company.website,
