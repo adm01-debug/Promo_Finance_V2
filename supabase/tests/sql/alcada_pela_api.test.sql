@@ -10,6 +10,8 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 SELECT plan(83);
+-- Soma só do próprio dia; a janela de sete dias tem teste próprio (soma_por_recebedor).
+INSERT INTO public.parametros_pagamento (chave, valor, motivo) VALUES ('soma_dias', 1, '_t');
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -97,7 +99,7 @@ BEGIN
   INSERT INTO storage.objects (bucket_id, name) VALUES ('financeiro', v);
   INSERT INTO public.anexos_financeiros (entidade_tipo, entidade_id, empresa_id, user_id, storage_path, finalidade, nome_arquivo, url, created_at)
   SELECT 'contas_pagar', pg_temp.id(p_nome), empresa, lanca, v, 'comprovante_pagamento', 't.pdf', v, clock_timestamp() FROM _fx;
-  RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L)', pg_temp.id(p_nome), p_valor, p_dia));
+  RETURN pg_temp.api('lanca', format('SELECT public.registrar_pagamento_titulo(%L, %s, %L, NULL, ''saiu no banco ontem'')', pg_temp.id(p_nome), p_valor, p_dia));
 END $$;
 INSERT INTO storage.buckets (id, name) VALUES ('financeiro', 'financeiro') ON CONFLICT DO NOTHING;
 CREATE FUNCTION pg_temp.status(p_nome text) RETURNS text LANGUAGE sql AS $$ SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome) $$;
@@ -140,7 +142,7 @@ SELECT pg_temp.aprovada('x1', 3000, 'F', '2031-02-03');
 SELECT pg_temp.aprovada('x2', 3000, 'F', '2031-02-04');
 INSERT INTO public.asaas_transfers (empresa_id, valor, chave_pix, tipo_chave, status, conta_pagar_id, fornecedor_id, idempotency_key, user_id)
 SELECT empresa, 3000, 'pix@teste.invalid', 'EMAIL', 'DONE', pg_temp.id('x1'), pg_temp.forn('F'), '_t x1', lanca FROM _fx;
-SELECT is(pg_temp.muda('lanca', 'x1', 'status = ''cancelado'''), 'ok 1', 'conta com PIX enviado é cancelada');
+SELECT matches(pg_temp.muda('lanca', 'x1', 'status = ''cancelado'''), 'pago -> cancelado', 'o PIX confirmado paga a conta, que não se cancela mais');
 SELECT is(pg_temp.paga('x2'), :recusa, 'o PIX enviado no dia continua somando');
 
 SELECT pg_temp.aprovada('o1', 3000, 'G', '2031-02-05');
@@ -148,7 +150,7 @@ SELECT pg_temp.aprovada('o2', 3000, 'G', '2031-02-06');
 SELECT pg_temp.aprovada('o3', 3000, 'G', '2031-02-07');
 SELECT is(pg_temp.paga_no_caixa('o1', 3000, (SELECT hoje - 1 FROM _fx)), 'ok 1', 'pagamento de ontem registrado hoje');
 SELECT is(pg_temp.paga_no_caixa('o2', 3000, (SELECT hoje - 1 FROM _fx)), :recusa, 'segundo de ontem soma com o primeiro, no dia do pagamento');
-SELECT is(pg_temp.paga_no_caixa('o3', 3000, (SELECT hoje FROM _fx)), 'ok 1', 'o de hoje não soma com os de ontem');
+SELECT is(pg_temp.paga_no_caixa('o3', 3000, (SELECT hoje FROM _fx)), :recusa, 'o de hoje soma com o que foi registrado hoje, mesmo com data de ontem');
 
 SELECT pg_temp.aprovada('l1', 3000, 'H', '2031-02-08');
 SELECT pg_temp.aprovada('l2', 3000, 'H', '2031-02-09');

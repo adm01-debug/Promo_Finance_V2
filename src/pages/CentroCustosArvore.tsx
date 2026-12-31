@@ -30,22 +30,7 @@ import type { Dispatch, SetStateAction } from 'react';
 interface CentroCustosArvoreProps {
   viewMode: 'cards' | 'tree';
   setViewMode: import('react').Dispatch<import('react').SetStateAction<'cards' | 'tree'>>;
-  centros: {
-    ativo: boolean | null;
-    codigo: string | null;
-    created_at: string | null;
-    descricao: string | null;
-    empresa_id: string | null;
-    id: string;
-    nome: string;
-    orcamento_previsto: number | null;
-    orcamento_realizado: number | null;
-    parent_id: string | null;
-    responsavel: string | null;
-    tipo: string | null;
-    updated_at: string | null;
-    user_id: string | null;
-  }[];
+  centros: CentroCusto[];
   setShowInactive: import('react').Dispatch<import('react').SetStateAction<boolean>>;
   showInactive: boolean;
   handleOpenCreate: (parentId?: string) => void;
@@ -73,43 +58,15 @@ interface CentroCustosArvoreProps {
   }[];
   barData: { nome: string; Orçado: number; Realizado: number }[];
   distribuicao: { nome: string; valor: number; percentual: number }[];
-  filteredCentros: {
+  filteredCentros: (CentroCusto & {
     codigo: string;
     orcamento_previsto: number;
     orcamento_realizado: number;
-    ativo: boolean | null;
-    created_at: string | null;
-    descricao: string | null;
-    empresa_id: string | null;
-    id: string;
-    nome: string;
-    parent_id: string | null;
-    responsavel: string | null;
-    tipo: string | null;
-    updated_at: string | null;
-    user_id: string | null;
-  }[];
+  })[];
   handleOpenEdit: (centro: CentroCusto) => void;
   handleDelete: (centro: CentroCusto) => Promise<void>;
   handleReactivate: (centro: CentroCusto) => Promise<void>;
-  setHistoryCentro: Dispatch<
-    SetStateAction<{
-      ativo: boolean | null;
-      codigo: string | null;
-      created_at: string | null;
-      descricao: string | null;
-      empresa_id: string | null;
-      id: string;
-      nome: string;
-      orcamento_previsto: number | null;
-      orcamento_realizado: number | null;
-      parent_id: string | null;
-      responsavel: string | null;
-      tipo: string | null;
-      updated_at: string | null;
-      user_id: string | null;
-    } | null>
-  >;
+  setHistoryCentro: Dispatch<SetStateAction<CentroCusto | null>>;
 }
 
 export function CentroCustosArvore({

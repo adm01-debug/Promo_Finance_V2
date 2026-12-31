@@ -8,7 +8,7 @@ import { ReabrirAnomaliaDialog } from '@/components/insights-ia/anomalia/Reabrir
 import { dispatchOpenAnomaliaDrawer } from '@/lib/anomalia-routes';
 import { formatProfileLabel, type ProfileMini } from '@/hooks/useProfilesByIds';
 import type { Anomalia } from '@/hooks/useAnomaliasDetectadas';
-import type { EventoBitrix } from '@/hooks/useSincronizarAnomaliaBitrix';
+import type { EventoAnomalia } from '@/hooks/useSincronizarAnomaliaBitrix';
 import { severidadeBadge, TIPO_LABEL } from './AnomaliasDetectadasPanel.helpers';
 
 interface AtualizarStatusMutation {
@@ -20,7 +20,7 @@ interface AtualizarStatusMutation {
 }
 
 interface SincronizarMutation {
-  mutate: (input: { anomaliaId: string; evento: EventoBitrix }) => void;
+  mutate: (input: { anomaliaId: string; evento: EventoAnomalia }) => void;
 }
 
 export interface AnomaliasListProps {

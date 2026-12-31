@@ -168,7 +168,7 @@ UPDATE public.movimentacoes SET data_movimentacao = '2026-12-01 00:00+00' WHERE 
 SELECT is(pg_temp.impede('b'), NULL, 'o do dia 1º, não');
 UPDATE public.movimentacoes SET data_movimentacao = now() WHERE id = pg_temp.mov('b');
 UPDATE public.fechamentos_tributarios SET status = 'aberto' WHERE empresa_id = (SELECT empresa FROM _fx);
-INSERT INTO public.asaas_transfers (empresa_id, valor, chave_pix, tipo_chave, status, conta_pagar_id, idempotency_key, user_id) SELECT empresa, 1, 'x@y.z', 'EMAIL', 'DONE', pg_temp.id('b'), '_t b', lanca FROM _fx;
+INSERT INTO public.asaas_transfers (empresa_id, valor, chave_pix, tipo_chave, status, conta_pagar_id, idempotency_key, user_id) SELECT empresa, 1, 'x@y.z', 'EMAIL', 'PENDING', pg_temp.id('b'), '_t b', lanca FROM _fx;
 SELECT is(pg_temp.impede('b'), 'pix_enviado', 'PIX enviado');
 UPDATE public.asaas_transfers SET status = 'FAILED' WHERE idempotency_key = '_t b';
 SELECT is(pg_temp.impede('b'), NULL, 'PIX que falhou não impede');
