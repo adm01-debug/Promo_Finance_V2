@@ -33,6 +33,8 @@ export interface EdgeErrorBody {
   details?: unknown;
   fields?: EdgeFieldError[];
   request_id?: string;
+  /** Motivo da recusa de negócio (ex.: `chave_bloqueada_no_singu`). */
+  motivo?: string;
 }
 
 export class EdgeFunctionError extends Error {
