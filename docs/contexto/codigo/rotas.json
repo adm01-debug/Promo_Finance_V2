@@ -4192,6 +4192,7 @@
     "frontend_performance_logs",
     "historico_cobranca",
     "historico_cobranca_whatsapp",
+    "movimentacoes",
     "negativacoes",
     "parcelas_acordo",
     "protestos",
@@ -4219,7 +4220,8 @@
     "criar_acordo_parcelamento",
     "processar_regua_cobranca",
     "registrar_auditoria_config",
-    "registrar_evento_cobranca"
+    "registrar_evento_cobranca",
+    "registrar_recebimento_titulo"
    ],
    "edges": [
     "expert-agent",
@@ -4237,7 +4239,7 @@
     "system",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -6018,6 +6020,7 @@
     "frontend_error_logs",
     "frontend_performance_logs",
     "logs_baixa_automatica",
+    "movimentacoes",
     "parcelas_acordo",
     "regimes_simulados",
     "regras_roteamento_financeiro",
@@ -6057,7 +6060,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 223
+   "arquivos_puxados": 224
   },
   {
    "protegida": true,

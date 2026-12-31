@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2555,
- "arestas": 11011,
+ "nos": 2556,
+ "arestas": 11016,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 400
+   "importado_por": 401
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "src/lib/supabase-dynamic.ts",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "src/components/ui/separator.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 366,
+ "total": 367,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -1384,6 +1384,27 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useAcordosParcelamento.caixa.ts",
+   "hooks_exportados": [],
+   "linhas": 93,
+   "dominio": "hooks",
+   "tabelas": [
+    "contas_receber",
+    "movimentacoes"
+   ],
+   "rpcs": [
+    "registrar_recebimento_titulo"
+   ],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/useAcordosParcelamento.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAcordosParcelamento.helpers.ts",
    "hooks_exportados": [],
    "linhas": 44,
@@ -1405,7 +1426,7 @@
    "hooks_exportados": [
     "useAcordosParcelamento"
    ],
-   "linhas": 468,
+   "linhas": 322,
    "dominio": "hooks",
    "tabelas": [
     "acordos_parcelamento",

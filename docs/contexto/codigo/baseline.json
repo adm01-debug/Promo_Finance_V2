@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed56c8adc1bfd69fbd88aa191f408a259284a0ee",
+  "commit": "ac39ef775dcbfbe8332550ef275c3377cf5c2053",
   "branch": "main",
-  "data_commit": "2026-12-31T17:14:44Z",
+  "data_commit": "2026-12-31T17:40:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac39ef7",
+    "data": "2026-12-31",
+    "assunto": "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)"
+   },
+   {
+    "sha": "05cfe99",
+    "data": "2026-12-31",
+    "assunto": "fix: parcela de acordo paga entra no caixa (#1549)"
+   },
    {
     "sha": "ed56c8a",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "b9da47c",
     "data": "2026-12-30",
     "assunto": "feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)"
-   },
-   {
-    "sha": "9553377",
-    "data": "2026-12-30",
-    "assunto": "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)"
-   },
-   {
-    "sha": "db8f109",
-    "data": "2026-12-30",
-    "assunto": "fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)"
    }
   ],
-  "arquivos_mudados_7d": 1450,
+  "arquivos_mudados_7d": 1455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 157
+    "mudancas": 160
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -310,16 +310,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5670,
-  "arquivos_codigo": 3649,
-  "linhas_codigo": 611011,
+  "arquivos_total": 5671,
+  "arquivos_codigo": 3650,
+  "linhas_codigo": 610875,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
   "componentes": 1117,
-  "hooks": 366,
+  "hooks": 367,
   "edge_functions": 126,
   "tabelas": 393,
   "migrations": 1324,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1318,
-   "linhas": 213484
+   "linhas": 213602
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 513,
-   "linhas": 72146
+   "arquivos": 514,
+   "linhas": 71892
   },
   "src/i18n.ts": {
    "arquivos": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed56c8adc1bfd69fbd88aa191f408a259284a0ee",
+  "sha": "ac39ef775dcbfbe8332550ef275c3377cf5c2053",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 19:35 UTC",
-  "files_total": 5703,
-  "code_files": 5134,
-  "code_lines": 746830
+  "generated_at": "2026-12-31 20:37 UTC",
+  "files_total": 5704,
+  "code_files": 5135,
+  "code_lines": 746695
  },
  "version": "1.3.2",
- "facts_hash": "bdd60212ce2ede45",
+ "facts_hash": "22f6f3bfdee49cce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,7 +384,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1941,
+   ".ts": 1942,
    ".tsx": 1554,
    ".sql": 1484,
    ".mjs": 91,
@@ -90274,6 +90274,7 @@
      "frontend_performance_logs",
      "historico_cobranca",
      "historico_cobranca_whatsapp",
+     "movimentacoes",
      "negativacoes",
      "parcelas_acordo",
      "protestos",
@@ -90301,9 +90302,10 @@
      "confirmar_envio_cobranca",
      "processar_regua_cobranca",
      "registrar_auditoria_config",
-     "registrar_evento_cobranca"
+     "registrar_evento_cobranca",
+     "registrar_recebimento_titulo"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "/compras",
@@ -100692,7 +100694,7 @@
   {
    "module": "src/components",
    "files": 1318,
-   "lines": 214802,
+   "lines": 214920,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -100990,8 +100992,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 513,
-   "lines": 72659,
+   "files": 514,
+   "lines": 72406,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -101209,6 +101211,7 @@
     "savedFiltersValidation.ts: AppRole, ALL_APP_ROLES, SharingValidationInput, NormalizedSharing, SavedFilterSharingError, isAppRole",
     "use-mobile.tsx: useIsMobile",
     "useAcoesRecomendadas.ts: AcaoRecomendada, useAcoesRecomendadas",
+    "useAcordosParcelamento.caixa.ts: ratearPeloSaldo, lancarParcelaNoCaixa",
     "useAcordosParcelamento.helpers.ts: simularParcelamento, mensagemDeFalha",
     "useAcordosParcelamento.ts: useAcordosParcelamento",
     "useAcordosParcelamento.types.ts: AcordoParcelamento, ParcelaAcordo, CreateAcordoData",
@@ -101239,8 +101242,7 @@
     "useAuditLog.ts: useLogAudit",
     "useAuditoriaCFC.ts: PrefixoIncorreto, AuditoriaCFCResult, useAuditoriaCFC",
     "useAuditoriaCompliance.ts: AchamentoAuditoria, ResumoAuditoria, useAuditoriaCompliance",
-    "useAuditoriaIA.ts: AuditoriaIARow, useAuditoriaIA",
-    "useAuditoriaLancamentos.ts: AuditoriaLancamentoRow, UseAuditoriaLancamentosParams, useAuditoriaLancamentos"
+    "useAuditoriaIA.ts: AuditoriaIARow, useAuditoriaIA"
    ],
    "docs": [
     "anomaliaPreferencesValidation.ts: Validações puras para preferências de alerta de anomalias. Espelha as restrições do trigger Postgres `validate_user_anomalia_preferences` e adiciona regras de UX que evitam \"configurações zumbi\" (ex.: ativar toasts sem nenhuma severidade ou sem nenhuma ação clicável). Mantido sem dependência de Reac …",
@@ -101288,6 +101290,7 @@
     "src/hooks/use-mobile.tsx",
     "src/hooks/use-toast.ts",
     "src/hooks/useAcoesRecomendadas.ts",
+    "src/hooks/useAcordosParcelamento.caixa.ts",
     "src/hooks/useAcordosParcelamento.helpers.ts",
     "src/hooks/useAcordosParcelamento.ts",
     "src/hooks/useAcordosParcelamento.types.ts",
@@ -101356,8 +101359,7 @@
     "src/hooks/useCertificadosDigitais.ts",
     "src/hooks/useChavesPixFornecedor.ts",
     "src/hooks/useCnaes.ts",
-    "src/hooks/useCnpjaLookup.ts",
-    "src/hooks/useCobrancas.ts"
+    "src/hooks/useCnpjaLookup.ts"
    ]
   },
   {
@@ -103354,6 +103356,7 @@
      "src/hooks/expert-actions/report-actions.ts",
      "src/hooks/financial/useContasReceber.ts",
      "src/hooks/financial/useRbt12PorEmpresa.ts",
+     "src/hooks/useAcordosParcelamento.caixa.ts",
      "src/hooks/useAcordosParcelamento.ts",
      "src/hooks/useAlertas.ts",
      "src/hooks/useCalculadoraDadosReais.ts",
@@ -103398,7 +103401,6 @@
      "supabase/functions/receber-venda-aprovada/index.ts"
     ],
     "ref": [
-     "src/hooks/useAcordosParcelamento.ts",
      "supabase/functions/executar-relatorios/index.ts"
     ]
    },
@@ -104142,6 +104144,7 @@
    },
    "movimentacoes": {
     "select": [
+     "src/hooks/useAcordosParcelamento.caixa.ts",
      "src/hooks/useAnomaliaDetalhe.ts",
      "src/hooks/useFinancialOperations.ts",
      "supabase/functions/detectar-anomalias-financeiras/index.ts",
@@ -104375,9 +104378,6 @@
    },
    "parcelas_acordo": {
     "select": [
-     "src/hooks/useAcordosParcelamento.ts"
-    ],
-    "ref": [
      "src/hooks/useAcordosParcelamento.ts"
     ],
     "update": [
@@ -105654,7 +105654,7 @@
    "acordos_parcelamento": [
     "contas_receber_ids",
     "id",
-    "valor_total_acordo"
+    "numero_acordo"
    ],
    "alert_configurations": [
     "empresa_id",
@@ -106554,11 +106554,13 @@
    ],
    "movimentacoes": [
     "centro_custo_id",
+    "conta_receber_id",
     "data_movimentacao",
     "deleted_at",
     "descricao",
     "empresa_id",
     "id",
+    "ref_origem",
     "valor"
    ],
    "n8n_dispatch_logs": [
@@ -106734,6 +106736,8 @@
    ],
    "parcelas_acordo": [
     "acordo_id",
+    "id",
+    "numero_parcela",
     "status"
    ],
    "partidas_contabeis": [
@@ -108203,6 +108207,7 @@
    "registrar_recebimento_titulo": [
     "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
     "src/components/contas-receber/RegistrarRecebimentoDialog.tsx",
+    "src/hooks/useAcordosParcelamento.caixa.ts",
     "src/hooks/useContasReceberLogic.ts"
    ],
    "registro_operacional_publicar": [
@@ -115617,6 +115622,14 @@
     "msg": "Erro: ${e.message}"
    },
    {
+    "file": "src/hooks/useAcordosParcelamento.caixa.ts",
+    "msg": "Nenhuma conta do acordo pode receber o valor desta parcela."
+   },
+   {
+    "file": "src/hooks/useAcordosParcelamento.caixa.ts",
+    "msg": "Uma ou mais contas vinculadas ao acordo não foram encontradas."
+   },
+   {
     "file": "src/hooks/useAcordosParcelamento.ts",
     "msg": "Acordo não retornado pelo banco."
    },
@@ -115631,14 +115644,6 @@
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
     "msg": "Parcela sem acordo vinculado"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "msg": "Sem conta elegível para registrar o excedente da quitação do acordo"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "msg": "Uma ou mais contas vinculadas ao acordo não foram encontradas; quitação abortada para não redistribuir cotas"
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
@@ -119570,6 +119575,10 @@
    },
    {
     "file": "src/components/nfe/NovaNFeForm.tsx",
+    "text": "outras despesas, menos desconto, ICMS, FCP e (em 2026) PIS/COFINS."
+   },
+   {
+    "file": "src/components/nfe/NovaNFeForm.tsx",
     "text": "* O par CST + cClassTrib e uma decisao fiscal (padrao do produto, regra por NCM"
    },
    {
@@ -119730,19 +119739,7 @@
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
-    "text": "já líquido de desconto e com juros). Conta que já recebeu cota"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "text": "sobrar ALÉM de toda capacidade (acordo com juros acima do"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "text": "maior que valor é receita real (juros) e a convenção"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "text": "Excedente sem capacidade (juros acima do principal) vai para"
+    "text": "desconto ele fica menor que o título, e é isso mesmo que entrou."
    },
    {
     "file": "src/hooks/useAlertas.ts",
@@ -150795,6 +150792,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useAcordosParcelamento.caixa.ts",
+    "field": "status",
+    "value": "em_acordo",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useAcordosParcelamento.ts",
     "field": "status",
     "value": "pendente",
@@ -150845,30 +150848,6 @@
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
     "field": "status",
-    "value": "em_acordo",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "field": "status",
-    "value": "em_acordo",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "field": "status",
-    "value": "em_acordo",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "field": "status",
-    "value": "em_acordo",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "field": "status",
     "value": "ativo",
     "kind": "compara"
    },
@@ -150889,12 +150868,6 @@
     "field": "status",
     "value": "ativo",
     "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "field": "status",
-    "value": "em_acordo",
-    "kind": "filtra"
    },
    {
     "file": "src/hooks/useAcordosParcelamento.ts",
@@ -161042,7 +161015,13 @@
     "file": "src/components/nfe/NovaNFeForm.tsx",
     "name": "calcularBaseItem",
     "params": "item: ItemNFe",
-    "body": ""
+    "body": "const { baseRG, avisos } = calcularBaseCalculo( { ...item, vProd: item.valorTotal }, ANO_REFERENCIA ); return { baseRG, avisos: item.valorTotal > 0 && item.vICMS === undefined ? [...avisos, 'ICMS não informado: a base do IBS/CBS pode estar acima do correto.'] : avisos, };"
+   },
+   {
+    "file": "src/components/nfe/NovaNFeForm.tsx",
+    "name": "updateValorBase",
+    "params": "index: number, campo: CampoBase, texto: string",
+    "body": "const valor = Number.parseFloat(texto); setItens( itens.map((item, i) => i === index ? comGrupo( { ...item, [campo]: Number.isNaN(valor) ? undefined : valor }, enquadramentoDoItem(item) ) : item ) );"
    },
    {
     "file": "src/components/reforma-tributaria/CalculadoraTributos.tsx",
@@ -161213,6 +161192,12 @@
     "body": "// Caso 1: usuário desligou o compartilhamento — sempre válido, // forçamos a limpeza dos campos derivados. if (!input.isShared) { return { isShared: false, sharedWithRoles: [], empresaId: null, }; } if (!input.empresaId) { throw new SavedFilterSharingError( 'Selecione uma empresa atual para compartilhar o filtro.', 'EMPRESA_REQUIRED' ); } const requested = normalizeRoles(input.sharedWithRoles); // Lista vazia = \"todos do tenant\"; é permitido por design, // mas se o tenant não tem nenhum papel a …"
    },
    {
+    "file": "src/hooks/useAcordosParcelamento.caixa.ts",
+    "name": "lancarParcelaNoCaixa",
+    "params": "params: { parcelaId: string; contasIds: string[]; valorPago: number; data: string; observacoes: string; }",
+    "body": "const refOrigem = `acordo:parcela:${params.parcelaId}`; const lancadas = await mustSucceed( supabase .from('movimentacoes') .select('conta_receber_id, valor') .eq('ref_origem', refOrigem) .is('deleted_at', null), 'conferir o que já foi lançado desta parcela' ); const restanteCents = valueToCents(params.valorPago) - lancadas.reduce((s, m) => s + valueToCents(m.valor), 0); if (restanteCents === 0 && lancadas.length > 0) return; const contas = await mustSucceed( supabase .from('contas_receber') .se …"
+   },
+   {
     "file": "src/hooks/useAcordosParcelamento.helpers.ts",
     "name": "simularParcelamento",
     "params": "params: { valorOriginal: number; descontoPercentual?: number; jurosPercentual?: number; numeroParcelas: number; }",
@@ -161229,12 +161214,6 @@
     "name": "parcela",
     "params": "s",
     "body": "numero_parcela: number; valor: number; data_vencimento: string; status: string;"
-   },
-   {
-    "file": "src/hooks/useAcordosParcelamento.ts",
-    "name": "elegivel",
-    "params": "i: number",
-    "body": "marcadores[i] === null && lista[i].status === 'em_acordo';"
    },
    {
     "file": "src/hooks/useAlertas.ts",
@@ -172132,6 +172111,18 @@
    },
    {
     "file": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    "name": "NovaNFeForm: base do IBS/CBS"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    "name": "soma frete, seguro e despesas e tira desconto, ICMS e FCP"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    "name": "avisa enquanto o ICMS nao foi informado e aceita zero como resposta"
+   },
+   {
+    "file": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
     "name": "NovaNFeForm dentro do dialog (E-131)"
    },
    {
@@ -175564,39 +175555,39 @@
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "registrarPagamento — rateio em contas_receber"
+    "name": "registrarPagamento — a parcela entra no caixa"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "rateia pelo saldo devedor quando há pagamento parcial anterior"
+    "name": "lança a parcela na hora, mesmo com outras pendentes, pela rotina de recebimento"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "soma valor_recebido em centavos, sem resíduo de ponto flutuante (E-018)"
+    "name": "rateia pelo saldo devedor de cada conta"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "aborta a quitação quando uma conta contratada não volta do select"
+    "name": "conta que saiu do acordo não recebe; o valor todo vai para as que ficaram"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "propaga falha de escrita em contas_receber sem quitar o acordo"
+    "name": "repetir depois de falha no meio lança só o que faltou"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "retry após falha parcial rateia só o restante — não recalcula o total"
+    "name": "repetir com tudo já lançado só dá baixa na parcela"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "rateio em centavos nunca excede o total pago pelo acordo"
+    "name": "caixa recusado: a parcela continua pendente e o motivo aparece"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "juros do acordo acima do principal são registrados, não descartados"
+    "name": "aborta quando uma conta contratada não volta do select"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-    "name": "excedente de juros vai para conta elegível quando a última saiu do acordo"
+    "name": "ratearPeloSaldo"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
@@ -175612,7 +175603,7 @@
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
-    "name": "quita o acordo e reverte contas_receber vinculadas para "
+    "name": "quitar encerra as contas do acordo sem gravar valor recebido à mão"
    },
    {
     "file": "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
@@ -230327,7 +230318,7 @@
       "compara:src/pages/configuracoes/filtros-salvos/Badges.tsx"
      ],
      "em_acordo": [
-      "compara:src/hooks/useAcordosParcelamento.ts",
+      "compara:src/hooks/useAcordosParcelamento.caixa.ts",
       "filtra:src/hooks/useAcordosParcelamento.ts"
      ],
      "queued": [
@@ -284366,7 +284357,7 @@
   },
   "src/components/nfe/NovaNFeForm.tsx": {
    "path": "src/components/nfe/NovaNFeForm.tsx",
-   "lines": 577,
+   "lines": 649,
    "exports": [
     "function NovaNFeForm"
    ],
@@ -284374,6 +284365,7 @@
     "Emissão indisponível: a integração SEFAZ ainda precisa ser homologada e confirmar protocolo real."
    ],
    "rule_comments": [
+    "outras despesas, menos desconto, ICMS, FCP e (em 2026) PIS/COFINS.",
     "* O par CST + cClassTrib e uma decisao fiscal (padrao do produto, regra por NCM",
     "So o padrao herdado do SKU anterior sai de cena, e a regra por NCM",
     "* Achados da pré-validação IBS/CBS do contexto atual (etapa 54 do plano RT/RFB). */"
@@ -284382,7 +284374,12 @@
     {
      "name": "calcularBaseItem",
      "params": "item: ItemNFe",
-     "body": ""
+     "body": "const { baseRG, avisos } = calcularBaseCalculo( { ...item, vProd: item.valorTotal }, ANO_REFERENCIA ); return { baseRG, avisos: item.valorTotal > 0 && item.vICMS === undefined ? [...avisos, 'ICMS não informado: a base do IBS/CBS pode estar acima do correto.'] : avisos, };"
+    },
+    {
+     "name": "updateValorBase",
+     "params": "index: number, campo: CampoBase, texto: string",
+     "body": "const valor = Number.parseFloat(texto); setItens( itens.map((item, i) => i === index ? comGrupo( { ...item, [campo]: Number.isNaN(valor) ? undefined : valor }, enquadramentoDoItem(item) ) : item ) );"
     }
    ]
   },
@@ -284516,7 +284513,7 @@
   },
   "src/components/nfe/nfe-types.ts": {
    "path": "src/components/nfe/nfe-types.ts",
-   "lines": 87,
+   "lines": 96,
    "exports": [
     "interface ItemNFe",
     "interface NotaFiscal",
@@ -284561,7 +284558,7 @@
   },
   "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx": {
    "path": "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-   "lines": 274,
+   "lines": 311,
    "is_test": true,
    "rule_comments": [
     "Mesma regra do hook real: `codigos` e derivado das `opcoes`, nunca um set a",
@@ -284585,6 +284582,9 @@
     "mapeia Lucro Arbitrado para CRT 3",
     "nao acusa total ausente nem divergencia 1091 com dois itens enquadrados e valorizados",
     "mostra o split IBS UF/Municipio e o CBS do total da nota",
+    "NovaNFeForm: base do IBS/CBS",
+    "soma frete, seguro e despesas e tira desconto, ICMS e FCP",
+    "avisa enquanto o ICMS nao foi informado e aceita zero como resposta",
     "NovaNFeForm dentro do dialog (E-131)",
     "só o DialogContent rola e título/ações ficam sticky"
    ]
@@ -291740,6 +291740,59 @@
     "5"
    ]
   },
+  "src/hooks/useAcordosParcelamento.caixa.ts": {
+   "path": "src/hooks/useAcordosParcelamento.caixa.ts",
+   "lines": 94,
+   "exports": [
+    "function ratearPeloSaldo",
+    "function lancarParcelaNoCaixa"
+   ],
+   "tables": [
+    {
+     "table": "movimentacoes",
+     "op": "select"
+    },
+    {
+     "table": "contas_receber",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "movimentacoes": [
+     "conta_receber_id",
+     "deleted_at",
+     "ref_origem",
+     "valor"
+    ],
+    "contas_receber": [
+     "id",
+     "status",
+     "valor",
+     "valor_recebido"
+    ]
+   },
+   "rpc": [
+    "registrar_recebimento_titulo"
+   ],
+   "errors": [
+    "Nenhuma conta do acordo pode receber o valor desta parcela.",
+    "Uma ou mais contas vinculadas ao acordo não foram encontradas."
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "em_acordo",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "lancarParcelaNoCaixa",
+     "params": "params: { parcelaId: string; contasIds: string[]; valorPago: number; data: string; observacoes: string; }",
+     "body": "const refOrigem = `acordo:parcela:${params.parcelaId}`; const lancadas = await mustSucceed( supabase .from('movimentacoes') .select('conta_receber_id, valor') .eq('ref_origem', refOrigem) .is('deleted_at', null), 'conferir o que já foi lançado desta parcela' ); const restanteCents = valueToCents(params.valorPago) - lancadas.reduce((s, m) => s + valueToCents(m.valor), 0); if (restanteCents === 0 && lancadas.length > 0) return; const contas = await mustSucceed( supabase .from('contas_receber') .se …"
+    }
+   ]
+  },
   "src/hooks/useAcordosParcelamento.helpers.ts": {
    "path": "src/hooks/useAcordosParcelamento.helpers.ts",
    "lines": 45,
@@ -291761,7 +291814,7 @@
   },
   "src/hooks/useAcordosParcelamento.ts": {
    "path": "src/hooks/useAcordosParcelamento.ts",
-   "lines": 469,
+   "lines": 323,
    "exports": [
     "function useAcordosParcelamento"
    ],
@@ -291776,10 +291829,6 @@
     },
     {
      "table": "parcelas_acordo",
-     "op": "ref"
-    },
-    {
-     "table": "parcelas_acordo",
      "op": "select"
     },
     {
@@ -291787,12 +291836,16 @@
      "op": "select"
     },
     {
-     "table": "contas_receber",
+     "table": "parcelas_acordo",
+     "op": "select,update"
+    },
+    {
+     "table": "parcelas_acordo",
      "op": "select"
     },
     {
      "table": "contas_receber",
-     "op": "ref"
+     "op": "select,update"
     },
     {
      "table": "acordos_parcelamento",
@@ -291814,19 +291867,18 @@
    "table_cols": {
     "parcelas_acordo": [
      "acordo_id",
+     "id",
+     "numero_parcela",
      "status"
     ],
     "acordos_parcelamento": [
      "contas_receber_ids",
      "id",
-     "valor_total_acordo"
+     "numero_acordo"
     ],
     "contas_receber": [
      "id",
-     "metadata",
-     "status",
-     "valor",
-     "valor_recebido"
+     "status"
     ]
    },
    "errors": [
@@ -291834,8 +291886,6 @@
     "Erro ao cancelar acordo",
     "Erro ao registrar pagamento",
     "Parcela sem acordo vinculado",
-    "Sem conta elegível para registrar o excedente da quitação do acordo",
-    "Uma ou mais contas vinculadas ao acordo não foram encontradas; quitação abortada para não redistribuir cotas",
     "Usuário não autenticado"
    ],
    "status_values": [
@@ -291881,26 +291931,6 @@
     },
     {
      "field": "status",
-     "value": "em_acordo",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "em_acordo",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "em_acordo",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "em_acordo",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
      "value": "ativo",
      "kind": "compara"
     },
@@ -291926,11 +291956,6 @@
     },
     {
      "field": "status",
-     "value": "em_acordo",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
      "value": "pendente",
      "kind": "filtra"
     },
@@ -291943,10 +291968,7 @@
    "rule_comments": [
     "o vencimento e todas as parcelas saíam um dia antes.",
     "era apenas logado, de modo que a régua seguia cobrando o cliente.",
-    "já líquido de desconto e com juros). Conta que já recebeu cota",
-    "sobrar ALÉM de toda capacidade (acordo com juros acima do",
-    "maior que valor é receita real (juros) e a convenção",
-    "Excedente sem capacidade (juros acima do principal) vai para"
+    "desconto ele fica menor que o título, e é isso mesmo que entrou."
    ],
    "hooks": [
     "useAcordosParcelamento"
@@ -291961,11 +291983,6 @@
      "name": "parcela",
      "params": "s",
      "body": "numero_parcela: number; valor: number; data_vencimento: string; status: string;"
-    },
-    {
-     "name": "elegivel",
-     "params": "i: number",
-     "body": "marcadores[i] === null && lista[i].status === 'em_acordo';"
     }
    ]
   },
@@ -306828,7 +306845,7 @@
   },
   "src/hooks/__tests__/useAcordosParcelamento.harness.tsx": {
    "path": "src/hooks/__tests__/useAcordosParcelamento.harness.tsx",
-   "lines": 60,
+   "lines": 74,
    "is_test": true,
    "exports": [
     "type Resultado",
@@ -306845,49 +306862,44 @@
     {
      "name": "filaParcelas",
      "params": "statusRestantes: Resultado",
-     "body": "return [{ data: { acordo_id: 'ac-1' }, error: null }, statusRestantes];"
+     "body": "return [ { data: { acordo_id: 'ac-1', numero_parcela: 1 }, error: null }, { data: [{ id: 'p-1' }], error: null }, statusRestantes, ];"
     }
    ]
   },
   "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx": {
    "path": "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-   "lines": 404,
+   "lines": 199,
    "is_test": true,
-   "rule_comments": [
-    "acordo segue 'ativo' — nenhum update de quitação deve sair.",
-    "ratear apenas o restante: 640 − 400 = 240 para cr-2.",
-    "Regressão (Devin Review): 2 contas de 100 em acordo de 220 (juros",
-    "de 20). Teto por saldo sozinho alocava só 200 e os 20 de juros",
-    "juros sumiriam. Agora o excedente vai para a última elegível: c1",
-    "registra 120 (100 principal + 20 juros); c2 fica intacta."
+   "doc": "Testes — pagamento de parcela de acordo entra no caixa (E128 / CP-03). O valor recebido de um título vem só do que entrou no caixa: cada parcela paga gera movimentação pela RPC registrar_recebimento_titulo, rateada entre as contas.",
+   "calc_fns": [
+    {
+     "name": "pagarParcela",
+     "params": "{ contas, contratadas, valorPago, jaLancadas, restantes }: Cenario",
+     "body": "const respostas: Record<string, Resultado[]> = { acordos_parcelamento: [ { data: [], error: null }, { data: [ { id: 'ac-1', numero_acordo: 'A-7', contas_receber_ids: contratadas ?? contas.map((c) => c.id), }, ], error: null, }, ], parcelas_acordo: filaParcelas({ data: (restantes ?? ['pago', 'pendente']).map((status) => ({ status })), error: null, }), movimentacoes: [{ data: jaLancadas ?? [], error: null }], contas_receber: [ { data: contas.map((c) => ({ valor_recebido: 0, status: 'em_acordo', .. …"
+    }
    ],
-   "doc": "Testes — useAcordosParcelamento (Etapa 20) Dois defeitos, ambos com toast de sucesso por cima: - `registrarPagamento` decidia a quitação com `parcelas?.every((p) => p.status === 'pago')`. Errava nos dois sentidos: select falhando ⇒ `undefined` ⇒ acordo nunca quitado; select devolvendo `[]` (o que a …",
    "tests": [
-    "registrarPagamento — rateio em contas_receber",
-    "rateia pelo saldo devedor quando há pagamento parcial anterior",
-    "soma valor_recebido em centavos, sem resíduo de ponto flutuante (E-018)",
-    "aborta a quitação quando uma conta contratada não volta do select",
-    "propaga falha de escrita em contas_receber sem quitar o acordo",
-    "retry após falha parcial rateia só o restante — não recalcula o total",
-    "rateio em centavos nunca excede o total pago pelo acordo",
-    "juros do acordo acima do principal são registrados, não descartados",
-    "excedente de juros vai para conta elegível quando a última saiu do acordo"
+    "registrarPagamento — a parcela entra no caixa",
+    "lança a parcela na hora, mesmo com outras pendentes, pela rotina de recebimento",
+    "rateia pelo saldo devedor de cada conta",
+    "conta que saiu do acordo não recebe; o valor todo vai para as que ficaram",
+    "repetir depois de falha no meio lança só o que faltou",
+    "repetir com tudo já lançado só dá baixa na parcela",
+    "caixa recusado: a parcela continua pendente e o motivo aparece",
+    "aborta quando uma conta contratada não volta do select",
+    "ratearPeloSaldo"
    ]
   },
   "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx": {
    "path": "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
-   "lines": 339,
+   "lines": 329,
    "is_test": true,
-   "rule_comments": [
-    "Acordo com desconto: total pago (640) < nominal das contas (800).",
-    "pago de fato: 640 × 500/800 = 400) — nunca o nominal, senão o desconto"
-   ],
    "doc": "Testes — useAcordosParcelamento (Etapa 20) Dois defeitos, ambos com toast de sucesso por cima: - `registrarPagamento` decidia a quitação com `parcelas?.every((p) => p.status === 'pago')`. Errava nos dois sentidos: select falhando ⇒ `undefined` ⇒ acordo nunca quitado; select devolvendo `[]` (o que a …",
    "tests": [
     "registrarPagamento",
     "grava data_pagamento e valor_pago na parcela",
     "quita o acordo quando todas as parcelas estão pagas",
-    "quita o acordo e reverte contas_receber vinculadas para ",
+    "quitar encerra as contas do acordo sem gravar valor recebido à mão",
     "quita o acordo sem quebrar quando contas_receber_ids vem vazio/nulo",
     "não quita quando ainda há parcela pendente",
     "não quita acordo cujas parcelas voltaram vazias — [].every() é true",
@@ -362342,10 +362354,34 @@
   }
  },
  "git": {
-  "sha": "ed56c8adc1bfd69fbd88aa191f408a259284a0ee",
+  "sha": "ac39ef775dcbfbe8332550ef275c3377cf5c2053",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ac39ef7",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)",
+    "files": [
+     "src/components/nfe/NovaNFeForm.tsx",
+     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+     "src/components/nfe/nfe-types.ts"
+    ]
+   },
+   {
+    "sha": "05cfe99",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: parcela de acordo paga entra no caixa (#1549)",
+    "files": [
+     "src/hooks/__tests__/useAcordosParcelamento.harness.tsx",
+     "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
+     "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
+     "src/hooks/useAcordosParcelamento.caixa.ts",
+     "src/hooks/useAcordosParcelamento.ts"
+    ]
+   },
    {
     "sha": "ed56c8a",
     "date": "2026-12-31",
@@ -362687,22 +362723,6 @@
     "files": [
      "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
     ]
-   },
-   {
-    "sha": "5b06b62",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)",
-    "files": []
-   },
-   {
-    "sha": "bf0f629",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)",
-    "files": [
-     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -362743,6 +362763,38 @@
     2
    ],
    [
+    "src/components/nfe/NovaNFeForm.tsx",
+    1
+   ],
+   [
+    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    1
+   ],
+   [
+    "src/components/nfe/nfe-types.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useAcordosParcelamento.harness.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAcordosParcelamento.caixa.ts",
+    1
+   ],
+   [
+    "src/hooks/useAcordosParcelamento.ts",
+    1
+   ],
+   [
     "src/components/reforma-tributaria/RetencoesFonte.tsx",
     1
    ],
@@ -362752,38 +362804,6 @@
    ],
    [
     "src/hooks/useCreditosTributarios.ts",
-    1
-   ],
-   [
-    "src/hooks/useRetencoesFonte.ts",
-    1
-   ],
-   [
-    "docs/receitafederal/FONTES_NORMATIVAS.md",
-    1
-   ],
-   [
-    "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/GlossarioTooltip.tsx",
-    1
-   ],
-   [
-    "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx",
-    1
-   ],
-   [
-    "src/config/reforma-tributaria.ts",
-    1
-   ],
-   [
-    "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
-    1
-   ],
-   [
-    "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
     1
    ]
   ]

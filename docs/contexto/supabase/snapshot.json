@@ -103967,6 +103967,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useAcordosParcelamento.caixa.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useContasReceberLogic.ts",
               "hits": 1
             },
@@ -103975,7 +103979,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],

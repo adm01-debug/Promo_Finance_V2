@@ -8189,7 +8189,14 @@
    "src/integrations/supabase/client.ts",
    "src/lib/escopoEmpresa.ts"
   ],
+  "src/hooks/useAcordosParcelamento.caixa.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/currency.ts",
+   "src/lib/supabase-dynamic.ts",
+   "src/lib/supabase-write.ts"
+  ],
   "src/hooks/useAcordosParcelamento.ts": [
+   "src/hooks/useAcordosParcelamento.caixa.ts",
    "src/hooks/useAcordosParcelamento.helpers.ts",
    "src/hooks/useAcordosParcelamento.types.ts",
    "src/hooks/useAuth.tsx",

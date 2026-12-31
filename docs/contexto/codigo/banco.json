@@ -19841,7 +19841,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 33,
+   "usada_no_front": 34,
    "usada_em_edges": [
     "analise-preditiva",
     "asaas-proxy",
@@ -34637,7 +34637,7 @@
      "contabilizar_movimentacao_registro"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "detectar-anomalias-financeiras",
     "gerar-alertas-tributarios"
@@ -61087,7 +61087,7 @@
   {
    "nome": "registrar_recebimento_titulo",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "registro_operacional_publicar",

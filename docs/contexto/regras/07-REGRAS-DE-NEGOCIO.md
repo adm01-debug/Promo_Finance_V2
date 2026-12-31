@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed56c8adc1` · branch `main` · 2026-12-31 19:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac39ef775d` · branch `main` · 2026-12-31 20:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1588,7 +1588,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `done` | compara | `src/components/contabilidade/elisao/ElisaoFiscalTab.tsx` |
 | `status` | `duplicado` | escreve | `supabase/functions/contabilizar-evento/index.ts` |
 | `status` | `duplicate_ignored` | escreve | `supabase/functions/credito-solicitacao/index.ts` |
-| `status` | `em_acordo` | compara, filtra | `src/hooks/useAcordosParcelamento.ts` |
+| `status` | `em_acordo` | compara, filtra | `src/hooks/useAcordosParcelamento.caixa.ts`<br>`src/hooks/useAcordosParcelamento.ts` |
 | `status` | `em_analise` | compara, escreve | `src/hooks/usePerDcomp.ts`<br>`src/pages/CentroPrivacidadeLGPD.tsx`<br>`supabase/functions/credito-analise/index.ts` |
 | `status` | `em_andamento` | compara | `src/components/reforma-tributaria/CronogramaTransicao.tsx` |
 | `status` | `em_revisao` | escreve | `src/hooks/useFechamentoTributario.ts`<br>`supabase/functions/executar-fechamento-tributario/index.ts` |
@@ -3332,7 +3332,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **calcularBaseItem(item: ItemNFe)** — `src/components/nfe/NovaNFeForm.tsx`
   ```
-  
+  const { baseRG, avisos } = calcularBaseCalculo( { ...item, vProd: item.valorTotal }, ANO_REFERENCIA ); return { baseRG, avisos: item.valorTotal > 0 && item.vICMS === undefined ? [...avisos, 'ICMS não informado: a base do IBS/CBS pode estar acima do correto.'] : avisos, };
+  ```
+- **updateValorBase(index: number, campo: CampoBase, texto: string)** — `src/components/nfe/NovaNFeForm.tsx`
+  ```
+  const valor = Number.parseFloat(texto); setItens( itens.map((item, i) => i === index ? comGrupo( { ...item, [campo]: Number.isNaN(valor) ? undefined : valor }, enquadramentoDoItem(item) ) : item ) );
   ```
 - **CalculadoraTributos()** — `src/components/reforma-tributaria/CalculadoraTributos.tsx`
   ```
@@ -3446,6 +3450,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   // Caso 1: usuário desligou o compartilhamento — sempre válido, // forçamos a limpeza dos campos derivados. if (!input.isShared) { return { isShared: false, sharedWithRoles: [], empresaId: null, }; } if (!input.empresaId) { throw new SavedFilterSharingError( 'Selecione uma empresa atual para compartilhar o filtro.', 'EMPRESA_REQUIRED' ); } const requested = normalizeRoles(input.sharedWithRoles); // Lista vazia = "todos do tenant"; é permitido por design, // mas se o tenant não tem nenhum papel a …
   ```
+- **lancarParcelaNoCaixa(params: { parcelaId: string; contasIds: string[]; valorPago: number; data: string; observacoes: string; })** — `src/hooks/useAcordosParcelamento.caixa.ts`
+  ```
+  const refOrigem = `acordo:parcela:${params.parcelaId}`; const lancadas = await mustSucceed( supabase .from('movimentacoes') .select('conta_receber_id, valor') .eq('ref_origem', refOrigem) .is('deleted_at', null), 'conferir o que já foi lançado desta parcela' ); const restanteCents = valueToCents(params.valorPago) - lancadas.reduce((s, m) => s + valueToCents(m.valor), 0); if (restanteCents === 0 && lancadas.length > 0) return; const contas = await mustSucceed( supabase .from('contas_receber') .se …
+  ```
 - **simularParcelamento(params: { valorOriginal: number; descontoPercentual?: number; jurosPercentual?: number; numeroParcelas: number; })** — `src/hooks/useAcordosParcelamento.helpers.ts`
   ```
   const desconto = params.valorOriginal * ((params.descontoPercentual || 0) / 100); const valorComDesconto = params.valorOriginal - desconto; const juros = valorComDesconto * ((params.jurosPercentual || 0) / 100); const valorTotal = valorComDesconto + juros; const valorParcela = Math.ceil((valorTotal / params.numeroParcelas) * 100) / 100; return { valorOriginal: params.valorOriginal, desconto, juros, valorTotal, valorParcela, numeroParcelas: params.numeroParcelas, };
@@ -3457,10 +3465,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **parcela(s)** — `src/hooks/useAcordosParcelamento.ts`
   ```
   numero_parcela: number; valor: number; data_vencimento: string; status: string;
-  ```
-- **elegivel(i: number)** — `src/hooks/useAcordosParcelamento.ts`
-  ```
-  marcadores[i] === null && lista[i].status === 'em_acordo';
   ```
 - **gerarAlertasAutomaticos()** — `src/hooks/useAlertas.ts`
   ```
@@ -6382,7 +6386,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8238 testes em 870 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8241 testes em 870 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6474,6 +6478,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/sentryPrivacidade.test.ts` | 21 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/lib/tributario/elisao/__tests__/detectar-jcp.test.ts` | 21 | detectarJCP · deve identificar oportunidade aplicável para empresa Lucro Real com PL e lucro positivos · deve limitar JCP a 50% do lucro se o limite do PL for superior · não deve ser aplicável para empresas fora do Lucro Real … |
 | `src/components/admin/telemetry/__tests__/RegrasAlertaPanel.test.tsx` | 20 | RegrasAlertaPanel · lista as regras da empresa ativa filtrando por empresa_id · mostra estado vazio · mostra erro de carga com botão de nova tentativa … |
+| `src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx` | 20 | NovaNFeForm ao trocar de SKU · troca o NCM herdado do SKU anterior pelo NCM do SKU novo · limpa o NCM herdado quando o SKU novo nao tem padrao · marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo … |
 | `src/hooks/__tests__/useChavesPixFornecedor.test.tsx` | 20 | somenteDigitos · tira pontuação do CNPJ — é o formato que o banco compara · chaveVigente · ignora as revogadas e devolve a que vale … |
 | `src/lib/seguranca/__tests__/tokens-conta.test.ts` | 20 | avaliarToken · ativo antes da expiração · expirado na expiração exata e depois · uso único: usado vence a expiração … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
@@ -6486,7 +6491,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/currency.test.ts` | 18 | Currency Utilities - Robustness & Regression · Floating Point Precision · deve somar valores decimais corretamente evitando erros de precisão IEEE 754 · deve lidar com somas complexas com muitos decimais … |
 | `src/lib/__tests__/db-gates.test.ts` | 18 | classificarSeveridade · vazamento entre empresas em RPC/view é crítico · policy (gate 25): escrita é crítica, leitura é alta · search_path e PII são altos; índice de empresa e retenção são médios … |
 | `src/lib/__tests__/passkeys-regras.test.ts` | 18 | nome da passkey · recusa vazio e acima do limite; aceita nome normal · normaliza espaços e rotula passkey sem nome · rotula o tipo conforme o autenticador … |
-| `src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx` | 17 | NovaNFeForm ao trocar de SKU · troca o NCM herdado do SKU anterior pelo NCM do SKU novo · limpa o NCM herdado quando o SKU novo nao tem padrao · marca o total de IBS/CBS como parcial quando o padrao do SKU nao esta no catalogo … |
 | `src/components/providers/__tests__/NavigationTracker.test.tsx` | 17 | NavigationTracker — restauração de scroll (N-019) · Voltar restaura a posição salva mesmo depois de a memória do módulo zerar (reload) · NavigationTracker — recente guarda o filtro da tela (N-197) · entrega a query ao abrir a tela e quando o filtro muda … |
 | `src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx` | 17 | NavigationTributaria · Renderização de grupos · renderiza grupos na versão mobile · Badge de alertas dinâmico … |
 | `src/hooks/__tests__/savedFiltersValidation.test.ts` | 17 | savedFiltersValidation > isAppRole · aceita os 4 papéis canônicos · rejeita valor inválido %p · savedFiltersValidation > normalizeRoles … |
@@ -6518,7 +6522,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/components/ui/__tests__/button.test.tsx` | 15 | Button · renders with text · renders default variant with bg-acc-strong (Vela, E-101) · renders destructive variant … |
 | `src/components/ui/__tests__/input.test.tsx` | 15 | Input · renders with placeholder · renders default variant with border · renders filled variant … |
 | `src/hooks/__tests__/savedFilterDedup.test.ts` | 15 | savedFilterDedup > checkShouldDispatch · aceita evento novo nunca visto · rejeita duplicata in-session via Set · rejeita evento mais antigo ou igual ao last_seen_at (cross-refresh) … |
-| `src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx` | 15 | registrarPagamento · grava data_pagamento e valor_pago na parcela · quita o acordo quando todas as parcelas estão pagas · quita o acordo e reverte contas_receber vinculadas para  … |
+| `src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx` | 15 | registrarPagamento · grava data_pagamento e valor_pago na parcela · quita o acordo quando todas as parcelas estão pagas · quitar encerra as contas do acordo sem gravar valor recebido à mão … |
 | `src/hooks/expert-actions/__tests__/query-actions.fluxo.test.ts` | 15 | analisarFluxo · projeta saldo e distribui receitas e despesas por semana · usa 30 dias quando o período não é número · alerta quando o saldo projetado fica negativo e marca a semana no vermelho … |
 | `src/hooks/expert-actions/__tests__/query-actions.test.ts` | 15 | consultarSaldos · soma os saldos e detalha conta por conta · só considera conta ativa, ordenada por saldo · avisa quando não há conta cadastrada … |
 | `src/lib/__tests__/lancamentos-csv-importer.template.test.ts` | 15 | parseLancamentosCsv — plano de contas · recusa conta inexistente, conta sintética e código vazio; avisa sobre conta inativa · ignora conta do plano sem código e casa o código com espaços em volta · parseLancamentosCsv — agrupamento e balanceamento … |
@@ -6666,7 +6670,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/contexts/__tests__/EmpresaScopeContext.guardaTroca.test.tsx` | 9 | EmpresaScopeContext + guarda de não salvos (N-123) · sidebar: trocar empresa com formulário sujo pede confirmação; cancelar mantém · sidebar: confirmar troca a empresa · sidebar: sem alterações pendentes troca direto … |
 | `src/hooks/__tests__/supabaseErroPropagado.test.tsx` | 9 | E-055 — falha do Supabase vira erro, não zero · useDashboardKPIs (count em variável) · useComplianceKpis (Promise.all) · useInsightsIAKpis (Promise.all) … |
 | `src/hooks/__tests__/use-toast.test.ts` | 9 | use-toast (adapter sonner) · variant default delega para sonner com title e description · variant destructive delega para sonner.error · propaga duration … |
-| `src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx` | 9 | registrarPagamento — rateio em contas_receber · rateia pelo saldo devedor quando há pagamento parcial anterior · soma valor_recebido em centavos, sem resíduo de ponto flutuante (E-018) · aborta a quitação quando uma conta contratada não volta do select … |
+| `src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx` | 9 | registrarPagamento — a parcela entra no caixa · lança a parcela na hora, mesmo com outras pendentes, pela rotina de recebimento · rateia pelo saldo devedor de cada conta · conta que saiu do acordo não recebe; o valor todo vai para as que ficaram … |
 | `src/hooks/__tests__/useAsaasFilaAuditoria.test.tsx` | 9 | useAsaasFila · consulta a fila pela empresa do pagamento e deriva as estatísticas · não consulta a fila para quem não é admin (RLS só libera admin) · reprocessar chama sincronizar_pagamento com payment_id e motivo … |
 | `src/hooks/__tests__/useCashbackSimulador.test.ts` | 9 | useCashbackSimulador · estado inicial: elegível, cesta padrão e alíquotas de 2026 · calcula cashback por categoria conforme LC 214/2025 · inelegível quando renda acima do limite (3 salários mínimos) … |
 | `src/hooks/__tests__/useConsultaTributaria.test.tsx` | 9 | consultarTributos · propaga erro de transporte da edge function · propaga erro lógico devolvido no corpo (status 200 com { error }) · encaminha os parâmetros no body da invocação … |
@@ -7163,6 +7167,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | dele não pode ser reinterpretado como nova tentativa de sair. | `src/components/navigation/UnsavedGuardProvider.tsx` |
 | saída não pode mais ser confundido com nova tentativa de sair. | `src/components/navigation/UnsavedGuardProvider.tsx` |
 | (mínimo 15 caracteres)</Label> | `src/components/nfe/InutilizacaoNFe.tsx` |
+| outras despesas, menos desconto, ICMS, FCP e (em 2026) PIS/COFINS. | `src/components/nfe/NovaNFeForm.tsx` |
 | * O par CST + cClassTrib e uma decisao fiscal (padrao do produto, regra por NCM | `src/components/nfe/NovaNFeForm.tsx` |
 | So o padrao herdado do SKU anterior sai de cena, e a regra por NCM | `src/components/nfe/NovaNFeForm.tsx` |
 | * Achados da pré-validação IBS/CBS do contexto atual (etapa 54 do plano RT/RFB). */ | `src/components/nfe/NovaNFeForm.tsx` |
@@ -7203,10 +7208,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | tinha como saber se o problema era permissão, dado faltando ou concorrência. | `src/hooks/useAcordosParcelamento.helpers.ts` |
 | o vencimento e todas as parcelas saíam um dia antes. | `src/hooks/useAcordosParcelamento.ts` |
 | era apenas logado, de modo que a régua seguia cobrando o cliente. | `src/hooks/useAcordosParcelamento.ts` |
-| já líquido de desconto e com juros). Conta que já recebeu cota | `src/hooks/useAcordosParcelamento.ts` |
-| sobrar ALÉM de toda capacidade (acordo com juros acima do | `src/hooks/useAcordosParcelamento.ts` |
-| maior que valor é receita real (juros) e a convenção | `src/hooks/useAcordosParcelamento.ts` |
-| Excedente sem capacidade (juros acima do principal) vai para | `src/hooks/useAcordosParcelamento.ts` |
+| desconto ele fica menor que o título, e é isso mesmo que entrou. | `src/hooks/useAcordosParcelamento.ts` |
 | Função utilitária para gerar alertas automáticos baseados em regras de negócio | `src/hooks/useAlertas.ts` |
 | Buscar contas a pagar próximas do vencimento | `src/hooks/useAlertas.ts` |
 | dias sem conciliar. A regra vive em `gerar_alertas_pendencias_conciliacao` | `src/hooks/useAlertasPendenciaConciliacao.ts` |
@@ -7310,4 +7312,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | por 10 minutos, então o snapshot não deve prometer mais que isso. | `src/hooks/useGerarEvidenciasStream.ts` |
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
-| … +967 linhas — lista completa em `context.json` | |
+| Compensação de prejuízos (máximo 30%) | `src/hooks/useIRPJCSLL.ts` |
+| ADCT): 2026 é ano de teste, com destaque apenas informativo. | `src/hooks/useImportacaoXMLNFe.ts` |
+| … +965 linhas — lista completa em `context.json` | |

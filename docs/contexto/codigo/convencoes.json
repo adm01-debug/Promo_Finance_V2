@@ -11,7 +11,7 @@
    "src/contexts (2)"
   ],
   "hooks": [
-   "src/hooks (326)",
+   "src/hooks (327)",
    "src/components (28)",
    "src/pages (6)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)",
+   "fix: parcela de acordo paga entra no caixa (#1549)",
    "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)",
    "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)",
-   "fix: baixa em massa lança só o que falta do título (#1546)",
-   "fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)",
-   "fix: split payment deixa de gravar retenção que não aconteceu (#1544)"
+   "fix: baixa em massa lança só o que falta do título (#1546)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
