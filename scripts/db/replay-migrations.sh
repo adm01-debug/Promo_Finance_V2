@@ -20,8 +20,8 @@
 set -uo pipefail
 
 PGBIN=${PGBIN:-/usr/lib/postgresql/16/bin}
-DATA=${DATA:-/var/tmp/replaydb}
-SOCK=${SOCK:-/var/tmp/pgs}   # curto de propósito: socket unix tem limite de 107 bytes
+DATA=${DATA:-/var/tmp/mdb}
+SOCK=${SOCK:-/var/tmp/mpgs}   # curto de propósito: socket unix tem limite de 107 bytes
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MIGR="$REPO/supabase/migrations"
 BOOT="$REPO/scripts/db/replay-bootstrap.sql"
