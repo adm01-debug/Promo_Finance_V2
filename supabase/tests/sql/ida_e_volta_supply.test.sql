@@ -183,10 +183,12 @@ CREATE FUNCTION pg_temp.registrar(p_conta uuid) RETURNS jsonb LANGUAGE plpgsql A
 DECLARE v_t uuid; v jsonb;
 BEGIN
   PERFORM pg_temp.como_servico();
-  UPDATE public.asaas_transfers SET status = 'DONE' WHERE conta_pagar_id = p_conta;
-  SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at DESC LIMIT 1;
-  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
-    'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10');
+  -- Sem PIX reservado não há transferência confirmada para registrar: o comprovante não existe.
+  UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
+  IF v_t IS NOT NULL THEN
+    v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
+      'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10');
+  END IF;
   PERFORM pg_temp.dono();
   RETURN COALESCE(v, jsonb_build_object('emitido', false, 'motivo', 'sem_comprovante'));
 END $$;
@@ -194,9 +196,10 @@ END $$;
 -- Mesmo fornecedor, mesmo dia: até R$ 5.000 é do analista, e 3.300 + o que já saiu passa da faixa dele.
 -- A parcela entra depois da triagem: a ida (cenário 5) só acontece depois, e o dia "hoje" é lido agora.
 SELECT ok(pg_temp.receber(ev_triagem_sem_alcada, 'triagem.aprovada', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem da ordem barrada pela alçada') FROM _fx;
-SELECT pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 3300, jsonb_build_array( jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
 SELECT pg_temp.receber(ev_sem_alcada, 'pagamento.solicitado', oc_sem_alcada, jsonb_build_object('compra', jsonb_build_object('id', oc_sem_alcada, 'numero', '_t-OC-4', 'valor_total', 3300, 'quantidade_total', 100), 'favorecido', jsonb_build_object('fornecedor_id', (SELECT fornecedor_id FROM public.contas_pagar WHERE id = pg_temp.conta(oc,1)), 'cnpj', '33000167000101', 'razao_social', '_t Fabricante'), 'empresa_pagadora', jsonb_build_object('tenant_id', (SELECT empresa FROM _fx), 'cnpj', '11444777000161'), 'prioridade', 'diaria', 'forma_pagamento', 'pix', 'parcelas', jsonb_build_array(jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'gatilho', 'triagem_aprovada', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 3300, 'vencimento', DATE '2031-03-10')))) FROM _fx;
 SELECT is((pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 3300, '_t4')) ->> 'codigo', 'sem_aprovacao_na_alcada', 'sem aprovação na alçada não há PIX') FROM _fx;
+-- A diretora assina os R$ 3.300 da parcela, que é o que ela vê; o dia inteiro (3.300 + 4.000) passa da faixa do analista.
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_sem_alcada, 1), diretora), 'aprovado', 'diretora aprova os R$ 3.300 da parcela') FROM _fx;
 CREATE TEMP TABLE v_sem_alcada AS SELECT pg_temp.registrar(pg_temp.conta(oc_sem_alcada, 1)) AS r FROM _fx;
 SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'sem aprovação na alçada não publica pagamento');
 SELECT is((SELECT r ->> 'motivo' FROM v_sem_alcada), 'sem_aprovacao_na_alcada', 'e diz por quê');
