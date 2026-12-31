@@ -44,7 +44,32 @@ CREATE TABLE IF NOT EXISTS auth.identities (
   user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,
   provider text, identity_data jsonb, created_at timestamptz DEFAULT now()
 );
-CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $f$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $f$;
+-- No Supabase, auth.uid() le request.jwt.claims (o JWT inteiro) com fallback para
+-- request.jwt.claim.sub. O stub daqui lia so o fallback, entao teste que autentica
+-- do jeito do PostgREST (set_config('request.jwt.claims', '{"sub":...}')) via auth.uid()
+-- nulo e batia no trigger "Acesso negado: autenticacao requerida".
+-- VOLATILE, nao STABLE: numa funcao SQL STABLE o corrente_setting() da clausula
+-- entra no plano cacheado e a leitura fica presa ao valor de quando a funcao foi
+-- planejada. Teste que faz set_config(...), SET LOCAL ROLE e RESET ROLE dentro da
+-- mesma transacao lia o claim ja limpo e auth.uid() voltava nulo. No Supabase real
+-- a funcao e stable mas nao ha plano reaproveitado entre os requests do PostgREST.
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql VOLATILE AS $f$
+  SELECT COALESCE(
+    NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub',
+    NULLIF(current_setting('request.jwt.claim.sub', true), '')
+  )::uuid
+$f$;
+-- Sem isto, qualquer SELECT ... auth.uid() rodando como authenticated/service_role
+-- morre antes da funcao: a extensao auth nasce sem GRANT nesse bootstrap.
+GRANT USAGE ON SCHEMA auth TO authenticated, anon, service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA auth TO authenticated, anon, service_role;
+-- A plataforma ja da ao service_role tudo em public e no default privileges o
+-- "arwd" do authenticated; aqui nenhum dos dois vem de fabrica, e sem isso todo
+-- teste que chama funcao pela API (SET LOCAL ROLE) morre em "permission denied for table".
+GRANT USAGE ON SCHEMA public TO authenticated, anon, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated, service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated, service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated, service_role;
 CREATE OR REPLACE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $f$ SELECT COALESCE(NULLIF(current_setting('request.jwt.claim.role', true), ''), 'authenticated') $f$;
 CREATE OR REPLACE FUNCTION auth.email() RETURNS text LANGUAGE sql STABLE AS $f$ SELECT NULLIF(current_setting('request.jwt.claim.email', true), '') $f$;
 CREATE OR REPLACE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $f$ SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb) $f$;
@@ -62,8 +87,17 @@ CREATE TABLE IF NOT EXISTS storage.objects (
 CREATE OR REPLACE FUNCTION storage.foldername(name text) RETURNS text[] LANGUAGE sql IMMUTABLE AS $f$ SELECT string_to_array(name, '/') $f$;
 -- vault (secrets)
 CREATE TABLE IF NOT EXISTS vault.secrets (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text UNIQUE, secret text, created_at timestamptz DEFAULT now()
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text UNIQUE, secret text, description text, created_at timestamptz DEFAULT now()
 );
+-- A plataforma Supabase entrega vault.create_secret; sem ela a migration e as
+-- provas que gravam segredo de destino abortam no replay.
+CREATE OR REPLACE FUNCTION vault.create_secret(new_secret text, new_name text, new_description text DEFAULT NULL)
+RETURNS uuid LANGUAGE sql AS $f$
+  INSERT INTO vault.secrets (name, secret, description)
+  VALUES (new_name, new_secret, new_description)
+  ON CONFLICT (name) DO UPDATE SET secret = EXCLUDED.secret
+  RETURNING id
+$f$;
 -- controle de migrations: criado pelo CLI do Supabase, não por migration
 CREATE SCHEMA IF NOT EXISTS supabase_migrations;
 CREATE TABLE IF NOT EXISTS supabase_migrations.schema_migrations (

@@ -209,7 +209,7 @@ SELECT is(pg_temp.valor('N'), '0.00 cancelado', '30 peças valem menos que a ent
 SELECT is(pg_temp.conta_da_compra('N'), '700.00 300.00 200.00', 'e aparecem R$ 200 a recuperar do fornecedor');
 
 SELECT is((SELECT string_agg(a.titulo || ': ' || a.mensagem, ' | ') FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'),
-          'Valor a recuperar do fornecedor: A compra N foi encerrada com menos peças, e o que já saiu, contando PIX a caminho, passa do devido em R$ 200,00.', 'e o Financeiro é avisado');
+          'Valor a recuperar do fornecedor: Na compra N, o que já saiu, contando PIX a caminho, passa do devido em R$ 200,00.', 'e o Financeiro é avisado');
 SELECT pg_temp.pedido('N2', 100), pg_temp.triagem('N2', 'n2', 30, 'parcial'), pg_temp.encerra('N2', 100, 30);
 SELECT is(pg_temp.conta_da_compra('N2') || ' ' || pg_temp.valor('N2') || ' ' || pg_temp.valor('N2', 1), '700.00 300.00 0.00 0.00 cancelado 300.00 pendente', 'entrada ainda não paga: baixa para o devido, e não há o que recuperar');
 SELECT is((SELECT count(*)::int FROM public.alertas a, _fx WHERE a.user_id = dono AND a.tipo = 'compra_encerrada'), 1, 'e ninguém é avisado à toa');
@@ -224,7 +224,7 @@ CREATE FUNCTION pg_temp.grava(p_sql text, OUT r text) LANGUAGE plpgsql AS $$ BEG
 CREATE FUNCTION pg_temp.sai(p text, p_total numeric) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.grava(format('UPDATE public.contas_pagar SET valor_pago = %s, status = CASE WHEN %s >= valor THEN ''pago'' ELSE ''parcial'' END WHERE id = %L', p_total, p_total, pg_temp.conta(p))) $$;
 CREATE FUNCTION pg_temp.pix(p text, p_valor numeric) RETURNS text LANGUAGE sql AS $$
-  SELECT pg_temp.grava(format('INSERT INTO public.asaas_transfers (asaas_id, idempotency_key, conta_pagar_id, empresa_id, valor, status, user_id) SELECT %1$L, %1$L, id, empresa_id, %2$s, ''PENDING'', %3$L FROM public.contas_pagar WHERE id = %4$L',
+  SELECT pg_temp.grava(format('INSERT INTO public.asaas_transfers (asaas_id, idempotency_key, conta_pagar_id, empresa_id, valor, status, user_id, chave_pix, tipo_chave) SELECT %1$L, %1$L, id, empresa_id, %2$s, ''PENDING'', %3$L, ''x'', ''EVP'' FROM public.contas_pagar WHERE id = %4$L',
     'tr_' || gen_random_uuid(), p_valor, (SELECT dono FROM _fx), pg_temp.conta(p))) $$;
 CREATE FUNCTION pg_temp.banco(p text, p_status text) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.grava(format('UPDATE public.asaas_transfers SET status = %L WHERE conta_pagar_id = %L', p_status, pg_temp.conta(p))) $$;
@@ -232,7 +232,7 @@ CREATE FUNCTION pg_temp.avisos() RETURNS int LANGUAGE sql AS $$ SELECT count(*):
 SELECT pg_temp.pedido('G1', 100), pg_temp.sai('G1', 200), pg_temp.triagem('G1', 'g1', 30, 'parcial'), pg_temp.encerra('G1', 100, 30);
 SELECT is(pg_temp.conta_da_compra('G1') || ' ' || pg_temp.valor('G1', 1), '700.00 300.00 0.00 300.00 parcial', 'entrada paga em parte: baixa para os R$ 300 devidos');
 SELECT is(pg_temp.avisos(), 1, 'e não se fala em valor a recuperar');
-SELECT is(pg_temp.sai('G1', 500), 'Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ 300,00', 'pagar R$ 500 é recusado, com o que ainda cabe');
+SELECT is(pg_temp.sai('G1', 500), 'Este pagamento passa do devido: a compra fechou com menos peças ou com desconto. Nesta conta ainda cabem R$ 300,00', 'pagar R$ 500 é recusado, com o que ainda cabe');
 SELECT is(pg_temp.sai('G1', 300), 'ok', 'os R$ 300 devidos entram');
 SELECT pg_temp.pedido('G2', 100), pg_temp.sai('G2', 400), pg_temp.triagem('G2', 'g2', 30, 'parcial');
 SELECT is(pg_temp.encerra('G2', 100, 30) || ' ' || pg_temp.conta_da_compra('G2') || ' ' || pg_temp.valor('G2', 1), 'ok 700.00 300.00 100.00 400.00 parcial', 'já saíram R$ 400: nada mais a pagar nela, com R$ 100 a recuperar');
@@ -245,16 +245,16 @@ SELECT is(pg_temp.conta_da_compra('G6') || ' ' || pg_temp.valor('G6', 1), '700.0
 SELECT is(pg_temp.avisos(), 3, 'e o Financeiro é avisado');
 SELECT pg_temp.pedido('G3', 100), pg_temp.pix('G3', 500), pg_temp.triagem('G3', 'g3', 30, 'parcial'), pg_temp.encerra('G3', 100, 30);
 SELECT is(pg_temp.conta_da_compra('G3') || ' ' || pg_temp.valor('G3', 1), '700.00 300.00 200.00 500.00 pendente', 'PIX a caminho no encerramento conta como dinheiro que saiu');
-SELECT is(pg_temp.sai('G3', 300), 'Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ 300,00', 'pagar à mão com o PIX a caminho é recusado');
+SELECT is(pg_temp.sai('G3', 300), 'Este pagamento passa do devido: a compra fechou com menos peças ou com desconto. Nesta conta ainda cabem R$ 300,00', 'pagar à mão com o PIX a caminho é recusado');
 SELECT is(pg_temp.banco('G3', 'FAILED') || ' ' || pg_temp.conta_da_compra('G3') || ' ' || pg_temp.valor('G3', 1), 'ok 700.00 300.00 0.00 300.00 pendente', 'o PIX falhou: a conta baixa para o devido');
-SELECT is(pg_temp.pix('G3', 500), 'Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ 300,00', 'novo PIX de R$ 500 é recusado');
+SELECT is(pg_temp.pix('G3', 500), 'Este pagamento passa do devido: a compra fechou com menos peças ou com desconto. Nesta conta ainda cabem R$ 300,00', 'novo PIX de R$ 500 é recusado');
 SELECT is(pg_temp.pix('G3', 300) || ' ' || pg_temp.banco('G3', 'DONE'), 'ok ok', 'o de R$ 300 sai');
 SELECT pg_temp.pedido('G4', 100), pg_temp.pix('G4', 500), pg_temp.encerra('G4', 100, 30), pg_temp.banco('G4', 'DONE');
 SELECT is(pg_temp.sai('G4', 500) || ' ' || pg_temp.conta_da_compra('G4'), 'ok 700.00 300.00 200.00', 'PIX que o banco confirmou é lançado no caixa, mesmo acima do devido');
 SELECT pg_temp.pedido('G5', 100), pg_temp.sai('G5', 500), pg_temp.encerra('G5', 100, 30);
 SELECT is(pg_temp.grava(format('UPDATE public.contas_pagar SET valor_pago = 0, status = ''pendente'' WHERE id = %L', pg_temp.conta('G5'))), 'ok', 'pagamento desfeito');
 SELECT is(pg_temp.conta_da_compra('G5') || ' ' || pg_temp.valor('G5', 1), '700.00 300.00 0.00 300.00 pendente', 'a conta desfeita volta pelo devido');
-SELECT is(pg_temp.grava(format('UPDATE public.contas_pagar SET valor = 500 WHERE id = %L', pg_temp.conta('G5'))) || ' ' || pg_temp.sai('G5', 500), 'ok Este pagamento passa do devido: a compra foi encerrada com menos peças. Nesta conta ainda cabem R$ 300,00', 'aumentar o valor da conta não abre a porta');
+SELECT is(pg_temp.grava(format('UPDATE public.contas_pagar SET valor = 500 WHERE id = %L', pg_temp.conta('G5'))) || ' ' || pg_temp.sai('G5', 500), 'ok Este pagamento passa do devido: a compra fechou com menos peças ou com desconto. Nesta conta ainda cabem R$ 300,00', 'aumentar o valor da conta não abre a porta');
 SELECT is((SELECT count(*)::int FROM (SELECT pg_temp.encerra('G5', 100, 30), pg_temp.encerra('G5', 100, 30)) x), 1, 'encerramento repetido');
 SELECT is(pg_temp.avisos(), 6, 'um aviso por valor a recuperar, sem repetir');
 SELECT pg_temp.pedido('P', 100);
@@ -291,7 +291,7 @@ SELECT pg_temp.pedido('R1', 100), pg_temp.triagem('R1', 'r1', 60, 'total');
 SELECT pg_temp.pedido('R1', 60), pg_temp.triagem('R1', 'r1', 60, 'total', 2);
 SELECT is(pg_temp.saldo('R1'), 'aguardando_gatilho compra_incompleta', 'reenviado dizendo 60: vale a quantidade do pedido que criou as parcelas');
 SELECT matches(pg_temp.paga('R1'), 'aguardando o gatilho', 'e o saldo não é pago');
-SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('R1') AND 'quantidade_mudou_no_supply' = ANY (pendencias)), 2, 'as parcelas avisam que a quantidade mudou no Supply');
+SELECT matches((SELECT e.erro FROM public.evento_inbox_erros e JOIN public.evento_inbox i USING (evento_id) WHERE i.ids ->> 'supply_pedido_compra_id' = pg_temp.oc('R1')::text AND e.resolvido_em IS NULL), 'já está registrado com 100 peças, e chegou outro com 60', 'o reenvio com outra quantidade é recusado, com o motivo');
 SELECT pg_temp.pedido('R2', NULL), pg_temp.receber('pagamento.solicitado', o, jsonb_build_object('compra', jsonb_build_object('id', o, 'quantidade_total', 60), 'parcelas', '[]'::jsonb), now() + interval '1 min') FROM pg_temp.oc('R2') o;
 SELECT pg_temp.triagem('R2', 'r2', 60, 'total', 2);
 SELECT is(pg_temp.saldo('R2'), 'aguardando_gatilho quantidade_da_compra_nao_informada', 'pedido recusado com erro não informa quantidade');
@@ -330,8 +330,8 @@ SELECT matches(pg_temp.reenvia('S1', 1000, '{500,500}', 100, 1), 'já existe ped
 SELECT is(pg_temp.contas('S1'), '1 conta(s) de 1000.00', 'e a compra continua com uma conta de R$ 1.000');
 SELECT is(pg_temp.reenvia('S1', 1000, '{1000}', 60, 2), 'ok', 'reenvio idêntico continua aceito');
 SELECT is((SELECT count(*)::int FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('S1') AND pendencias && '{valor_mudou_no_supply,quantidade_mudou_no_supply}'), 0, 'sem aviso, porque nada mudou');
-SELECT is(pg_temp.reenvia('S1', 800, '{800}', 60, 3), 'ok', 'volta com valor menor');
-SELECT is(pg_temp.contas('S1') || (SELECT ' ' || ('valor_mudou_no_supply' = ANY (pendencias)) FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = pg_temp.oc('S1')), '1 conta(s) de 1000.00 true', 'vale o valor do primeiro, com aviso');
+SELECT matches(pg_temp.reenvia('S1', 800, '{800}', 60, 3), 'já está registrada com outro valor', 'volta com valor menor: recusado, com o motivo');
+SELECT is(pg_temp.contas('S1'), '1 conta(s) de 1000.00', 'vale o valor do primeiro');
 
 SET LOCAL ROLE authenticated;
 SELECT throws_ok($$ UPDATE public.compras_encerradas SET valor_a_recuperar = 0 $$, '42501', NULL, 'ninguém altera o encerramento pela API');
