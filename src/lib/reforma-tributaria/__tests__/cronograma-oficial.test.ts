@@ -68,13 +68,19 @@ describe('cronograma-oficial', () => {
     }
   });
 
-  it('2027/2028: IBS é "lei" (art. 344) mesmo com CBS "simulado" (art. 347) — origens divergem', () => {
-    for (const ano of [2027, 2028]) {
-      const linha = obterLinhaCronograma(ano);
-      expect(linha.origem).toBe('simulado');
-      expect(linha.origemIbs).toBe('lei');
-      expect(linha.fundamentoIbs).not.toBe(linha.fundamento);
-    }
+  it('2027: CBS de 10,4% é "lei" (Resolução do Senado 61/2026 menos 0,1 ponto do art. 347)', () => {
+    const linha = obterLinhaCronograma(2027);
+    expect(linha.cbs).toBeCloseTo(10.4, 10);
+    expect(linha.origem).toBe('lei');
+    expect(linha.fundamento).toContain('61/2026');
+    expect(linha.origemIbs).toBe('lei');
+  });
+
+  it('2028: IBS é "lei" (art. 344) e a CBS segue "simulado" até nova resolução', () => {
+    const linha = obterLinhaCronograma(2028);
+    expect(linha.origem).toBe('simulado');
+    expect(linha.origemIbs).toBe('lei');
+    expect(linha.fundamentoIbs).not.toBe(linha.fundamento);
   });
 
   it('2026 e 2029+: origem e origemIbs coincidem (ambos lei em 2026, ambos simulado de 2029+)', () => {

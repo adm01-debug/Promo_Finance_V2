@@ -36,13 +36,13 @@ export function simularComparativo(
   let aliquotaCBS = aliquotas.cbs;
   let aliquotaIBS = aliquotas.ibs;
 
-  // Cenário de alíquota CBS: referência TCU (`REF_CBS_2027`, fonte única em
+  // Cenário de alíquota CBS: referência do Senado para 2027 (`REF_CBS_2027`, fonte única em
   // src/config/reforma-tributaria.ts) ou valor livre informado pelo usuário.
   // Não declarar tabela própria aqui — o valor de referência muda por env sem redeploy.
   if (dados.cenarioCBS === 'tcu') {
     aliquotaCBS = REF_CBS_2027;
     observacoes.push(
-      `⚠️ Simulado — alíquota CBS ${REF_CBS_2027.toFixed(1).replace('.', ',')}% (referência TCU; sujeita a resolução do Senado)`
+      `⚠️ Simulado — alíquota CBS ${REF_CBS_2027.toFixed(1).replace('.', ',')}% (referência de 2027 fixada pelo Senado; os demais anos ainda dependem de resolução)`
     );
   } else if (
     dados.cenarioCBS === 'livre' &&
@@ -50,9 +50,7 @@ export function simularComparativo(
     dados.aliquotaCBSOverride > 0
   ) {
     aliquotaCBS = dados.aliquotaCBSOverride;
-    observacoes.push(
-      `⚠️ Simulado — alíquota CBS ${dados.aliquotaCBSOverride}% (valor livre; sujeita a resolução do Senado)`
-    );
+    observacoes.push(`⚠️ Simulado — alíquota CBS ${dados.aliquotaCBSOverride}% (valor livre)`);
   }
 
   if (dados.regimeEspecial && dados.regimeEspecial !== 'nenhum') {

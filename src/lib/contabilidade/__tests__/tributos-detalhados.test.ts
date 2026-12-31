@@ -160,7 +160,7 @@ describe('montarLinhasTributos', () => {
     }
   });
 
-  it('deriva a aliquota implicita de CBS/IBS do motor (cenario TCU = REF_CBS_2027)', () => {
+  it('deriva a aliquota implicita de CBS/IBS do motor (cenario de referencia = REF_CBS_2027)', () => {
     const { linhas } = linhasDe(fontes(1_000_000, 200_000), {
       anoReferencia: 2033,
       regimeAtual: 'Lucro Presumido',
