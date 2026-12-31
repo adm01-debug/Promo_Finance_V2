@@ -33,7 +33,7 @@
    "scripts/security (21)"
   ],
   "docs": [
-   "docs (64)",
+   "docs (65)",
    "(raiz) (22)",
    ".github (2)"
   ]
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)",
+   "chore: registra a auditoria de branches de 2026-12-31 (#1536)",
    "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)",
    "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)",
-   "fix: assistente Expert volta a usar o DeepSeek (#1538)",
-   "fix: conta salva volta a contar como concluída no funil de tarefas (#1537)",
-   "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)"
+   "fix: assistente Expert volta a usar o DeepSeek (#1538)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

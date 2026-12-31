@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43f449dc37d7f986a34dbdd17d9ed405e20c8217",
+  "commit": "bba9330af82a4097668c8dd40d539e4386fb1ea3",
   "branch": "main",
-  "data_commit": "2026-12-31T11:27:23-03:00",
+  "data_commit": "2026-12-31T11:40:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "bba9330",
+    "data": "2026-12-31",
+    "assunto": "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)"
+   },
+   {
+    "sha": "e1fba12",
+    "data": "2026-12-31",
+    "assunto": "chore: registra a auditoria de branches de 2026-12-31 (#1536)"
+   },
    {
     "sha": "43f449d",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "bf0f629",
     "data": "2026-12-29",
     "assunto": "fix: volta da #1495 recusa apagar nota ligada a pedido (#1508)"
-   },
-   {
-    "sha": "0b79238",
-    "data": "2026-12-29",
-    "assunto": "fix: volta da migration da #1486 (registro operacional) (#1507)"
-   },
-   {
-    "sha": "9dba2f4",
-    "data": "2026-12-29",
-    "assunto": "chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)"
    }
   ],
-  "arquivos_mudados_7d": 1438,
+  "arquivos_mudados_7d": 1439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 346
+    "mudancas": 345
    },
    {
     "pasta": "src/components/tributario",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 186
+    "mudancas": 184
    },
    {
     "pasta": "src/components/layout",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".env.example",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
@@ -317,16 +317,12 @@
    },
    {
     "autor": "validacao",
-    "commits": 2
-   },
-   {
-    "autor": "Copilot",
     "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5661,
+  "arquivos_total": 5662,
   "arquivos_codigo": 3641,
   "linhas_codigo": 610687,
   "rotas": 138,
@@ -343,7 +339,7 @@
   "testes": 1142,
   "workflows": 25,
   "scripts": 140,
-  "docs_md": 283
+  "docs_md": 284
  },
  "por_pasta": {
   "docs/auditoria": {

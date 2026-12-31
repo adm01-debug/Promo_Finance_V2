@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43f449dc37d7f986a34dbdd17d9ed405e20c8217` (2026-12-31T11:27:23-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bba9330af82a4097668c8dd40d539e4386fb1ea3` (2026-12-31T11:40:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3488), SQL (1484), Markdown (283), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3488), SQL (1484), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5661 |
+| arquivos_total | 5662 |
 | arquivos_codigo | 3641 |
 | linhas_codigo | 610687 |
 | rotas | 138 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1142 |
 | workflows | 25 |
 | scripts | 140 |
-| docs_md | 283 |
+| docs_md | 284 |
 
 ## Onde ficam as coisas
 - telas: src/pages (135)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
-- docs: docs (64), (raiz) (22), .github (2)
+- docs: docs (65), (raiz) (22), .github (2)
 - nomenclatura: {"componentes":"PascalCase (92%)","hooks":"use + PascalCase","servicos":"kebab-case (52%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (81%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md
 
@@ -512,7 +512,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (17)
 - bun.lock (15)
 - scripts/integrity/baseline/schema-counts.json (14)
-- .github/workflows/ci.yml (12)
+- .github/workflows/ci.yml (13)
 - .env.example (10)
 - docs/ci/README.md (10)
 - src/pages/Relatorios.tsx (10)
@@ -695,6 +695,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/TESTING.md` — Guia de Testes (67 linhas)
 - `docs/VALIDACAO_EXAUSTIVA_R2_2026-09-03.md` — Validação Exaustiva R2 — 2026-09-03 (209 linhas)
 - `docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md` — Validação de segurança dos gateways — 2026-08-27 (49 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches — 2026-12-31 (242 linhas)
 - `docs/contract-conformance-summary.md` — Conformidade de Contratos — Edge Functions (136 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo_Finance_V2 (941 linhas)
 - `docs/testing-architecture.md` — Freight Quest Testing Architecture (38 linhas)
@@ -702,6 +703,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `bba9330` infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)
+- 2026-12-31 `e1fba12` chore: registra a auditoria de branches de 2026-12-31 (#1536)
 - 2026-12-31 `43f449d` fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)
 - 2026-12-31 `5ec6a0c` fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)
 - 2026-12-31 `6bebc44` fix: assistente Expert volta a usar o DeepSeek (#1538)
@@ -715,8 +718,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `e9faf39` [DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)
 - 2026-12-30 `086bb5f` docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)
 - 2026-12-31 `00907fb` ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)
-- 2026-12-30 `8616d7a` fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)
-- 2026-12-30 `7420aae` fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

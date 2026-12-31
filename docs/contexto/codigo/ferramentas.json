@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (3488)",
    "SQL (1484)",
-   "Markdown (283)",
+   "Markdown (284)",
    "JSON (118)",
    "JavaScript (109)",
    "Python (47)",
@@ -1437,6 +1437,11 @@
    "arquivo": "docs/VALIDACAO_SEGURANCA_GATEWAY_2026-08-27.md",
    "titulo": "Validação de segurança dos gateways — 2026-08-27",
    "linhas": 49
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches — 2026-12-31",
+   "linhas": 242
   },
   {
    "arquivo": "docs/contract-conformance-summary.md",

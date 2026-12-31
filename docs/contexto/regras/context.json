@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "43f449dc37d7f986a34dbdd17d9ed405e20c8217",
+  "sha": "bba9330af82a4097668c8dd40d539e4386fb1ea3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 14:51 UTC",
-  "files_total": 5694,
+  "generated_at": "2026-12-31 15:08 UTC",
+  "files_total": 5695,
   "code_files": 5126,
   "code_lines": 746498
  },
@@ -362168,10 +362168,28 @@
   }
  },
  "git": {
-  "sha": "43f449dc37d7f986a34dbdd17d9ed405e20c8217",
+  "sha": "bba9330af82a4097668c8dd40d539e4386fb1ea3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "bba9330",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "e1fba12",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore: registra a auditoria de branches de 2026-12-31 (#1536)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "43f449d",
     "date": "2026-12-31",
@@ -362488,39 +362506,19 @@
     "files": [
      "supabase/volta/20261229204500_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql"
     ]
-   },
-   {
-    "sha": "05e136f",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(pix): atalho Pix da tela Asaas leva a Contas a Pagar em vez de pagar direto [E266] (#1493)",
-    "files": [
-     "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
-     "src/pages/Asaas.parts.tsx",
-     "src/pages/Asaas.tsx"
-    ]
-   },
-   {
-    "sha": "3095102",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(offline): banner usa condicao nomeada que o CodeQL entende (#1498)",
-    "files": [
-     "src/components/offline/OfflineBanner.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    ".github/workflows/ci.yml",
+    3
+   ],
    [
     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
     2
    ],
    [
     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
-    2
-   ],
-   [
-    "src/pages/Asaas.tsx",
     2
    ],
    [
@@ -362536,10 +362534,6 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "scripts/db/replay-bootstrap.sql",
     2
    ],
@@ -362550,6 +362544,10 @@
    [
     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
     2
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    1
    ],
    [
     "src/pages/Integracoes.tsx",
