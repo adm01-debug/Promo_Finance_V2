@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(37);
+SELECT plan(41);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS financeiro, gen_random_uuid() AS operacional, gen_random_uuid() AS visualizador, gen_random_uuid() AS sem_papel,
@@ -76,12 +76,12 @@ SELECT is(pg_temp.api('admin_outra', c), '42501', 'administrador não grava: ' |
        $q$UPDATE public.indicadores_chaves_leitura SET ativo = true$q$, $q$DELETE FROM public.indicadores_chaves_leitura$q$,
        $q$UPDATE public.indicadores_fonte_config SET data_de_estreia = '2020-01-01'$q$]) c;
 
--- A conta, com a competência em texto, como está em produção.
-ALTER TABLE public.apuracoes_tributarias ALTER COLUMN competencia TYPE text USING left(competencia::text, 7);
+-- A conta. `competencia` é texto AAAA-MM em produção e data em banco montado pelas migrations: o teste grava no tipo que achar.
 INSERT INTO public.indicadores_chaves_leitura (consumidor, chave_hash, chave_prefixo) VALUES ('_t', '_t hash', '_t');
 UPDATE public.indicadores_fonte_config SET data_de_estreia = '2026-01-01' WHERE fonte = 'finance';
-INSERT INTO public.apuracoes_tributarias (empresa_id, competencia, cbs_debitos, cbs_creditos)
-SELECT empresa, to_char(hoje + m * interval '1 month', 'YYYY-MM'), 100 + m, 40 FROM _fx, unnest(ARRAY[-1, 0, 1]) m;
+SELECT lives_ok(format('INSERT INTO public.apuracoes_tributarias (empresa_id, competencia, cbs_debitos, cbs_creditos) VALUES (%L, %L, %s, 40)', empresa,
+         to_char(hoje + m * interval '1 month', 'YYYY-MM') || CASE WHEN (SELECT atttypid = 'date'::regtype FROM pg_attribute WHERE attrelid = 'public.apuracoes_tributarias'::regclass AND attname = 'competencia') THEN '-01' ELSE '' END,
+         100 + m), 'apuração do mês ' || m) FROM _fx, unnest(ARRAY[-1, 0, 1]) m;
 SELECT is((SELECT i ->> 'valor' FROM _fx, jsonb_array_elements(public.indicadores_360_finance('_t hash') -> 'itens') i WHERE i ->> 'codigo' = 'P04.F6.I01' AND i #>> '{recorte,empresa}' = empresa::text),
           '60.00', 'CBS do mês soma só a competência corrente');
 SELECT throws_ok($q$SELECT public.indicadores_360_finance('_t errada')$q$, 'P0001', 'chave_invalida', 'chave errada é recusada');
