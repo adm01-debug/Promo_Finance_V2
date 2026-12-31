@@ -37,6 +37,13 @@
 -- gatilhos saem para o comportamento ser o de antes do kit). Nenhum dado se perde.
 -- Gatilho antes da funcao: `drop function` recusa quando um gatilho ainda aponta para ela.
 drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
+-- A funcao de gatilho nao se executa por fora. O EXECUTE a visitante/sem-login que a 0.23.4 (ou o banco)
+-- deixou fica sem motivo: revoke all de public, anon e authenticated ANTES de qualquer drop.
+do $x$ begin
+  if to_regprocedure('public.evento_destino_ligou()') is not null then
+    execute 'revoke all on function public.evento_destino_ligou() from public, anon, authenticated';
+  end if;
+end $x$;
 drop trigger if exists trg_evento_inbox_processar on public.evento_inbox;
 drop trigger if exists acesso_papeis_administrador on public.acesso_papeis;
 drop trigger if exists tarefas_antes_de_gravar on public.tarefas;
@@ -67,12 +74,6 @@ drop function if exists public.acesso_login_pendencias(boolean);
 drop function if exists public.acesso_login_situacao(uuid,text,text);
 drop function if exists public.acesso_login_vale(uuid);
 drop function if exists public.acesso_login_virou_administrador();
--- Funcao de gatilho nao se executa por fora; o EXECUTE a anon/authenticated que a 0.23.4 deixou fica sem motivo.
-do $x$ begin
-  if to_regprocedure('public.evento_destino_ligou()') is not null then
-    execute 'revoke all on function public.evento_destino_ligou() from public, anon, authenticated';
-  end if;
-end $x$;
 drop function if exists public.evento_destino_ligou();
 drop function if exists public.eventos_contrato_ativar(text,boolean,text);
 drop function if exists public.eventos_destino_aceitar_historico(text,boolean);
@@ -113,7 +114,6 @@ do $x$ begin if to_regprocedure('public.acesso_login_pendencias(boolean)') is no
 do $x$ begin if to_regprocedure('public.acesso_login_situacao(uuid,text,text)') is not null then execute 'revoke all on function public.acesso_login_situacao(uuid,text,text) from public, anon, authenticated'; end if; end $x$;
 do $x$ begin if to_regprocedure('public.acesso_login_vale(uuid)') is not null then execute 'revoke all on function public.acesso_login_vale(uuid) from public, anon, authenticated'; end if; end $x$;
 do $x$ begin if to_regprocedure('public.acesso_login_virou_administrador()') is not null then execute 'revoke all on function public.acesso_login_virou_administrador() from public, anon, authenticated'; end if; end $x$;
-do $x$ begin if to_regprocedure('public.evento_destino_ligou()') is not null then execute 'revoke all on function public.evento_destino_ligou() from public, anon, authenticated'; end if; end $x$;
 do $x$ begin if to_regprocedure('public.eventos_contrato_ativar(text,boolean,text)') is not null then execute 'revoke all on function public.eventos_contrato_ativar(text,boolean,text) from public, anon, authenticated'; end if; end $x$;
 do $x$ begin if to_regprocedure('public.eventos_destino_aceitar_historico(text,boolean)') is not null then execute 'revoke all on function public.eventos_destino_aceitar_historico(text,boolean) from public, anon, authenticated'; end if; end $x$;
 do $x$ begin if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is not null then execute 'revoke all on function public.eventos_publicar(text,text,jsonb,jsonb,text,integer) from public, anon, authenticated'; end if; end $x$;
