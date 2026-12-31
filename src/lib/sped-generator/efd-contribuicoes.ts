@@ -12,8 +12,10 @@ import {
 /** CST de PIS/COFINS conforme a operação. Devolve [cst, codigoConta]. */
 function cstDaOperacao(tipoOperacao: string): { cst: string; conta: string } {
   const t = (tipoOperacao || '').toLowerCase();
-  if (t.includes('credito') || t.includes('crédito')) return { cst: '50', conta: 'PIS/COFINS - credito' };
-  if (t.includes('isent') || t.includes('imune')) return { cst: '49', conta: 'PIS/COFINS - isento' };
+  if (t.includes('credito') || t.includes('crédito'))
+    return { cst: '50', conta: 'PIS/COFINS - credito' };
+  if (t.includes('isent') || t.includes('imune'))
+    return { cst: '49', conta: 'PIS/COFINS - isento' };
   if (t.includes('monofas')) return { cst: '04', conta: 'PIS/COFINS - monofasico' };
   if (t.includes('aliquota_zero') || t.includes('alíquota_zero')) {
     return { cst: '06', conta: 'PIS/COFINS - aliquota zero' };
@@ -170,12 +172,25 @@ export function gerarEFD_Contribuicoes(
     linhas.push(
       gerarLinhaSPED({
         tipo: 'C190',
-        campos: [cst, '0,00', formatarValor(base), cst, formatarValor(Number(bruto.pis_aliquota ?? 0) || 0), '0,00', '0,00'],
+        campos: [
+          cst,
+          '0,00',
+          formatarValor(base),
+          cst,
+          formatarValor(Number(bruto.pis_aliquota ?? 0) || 0),
+          '0,00',
+          '0,00',
+        ],
       })
     );
   }
 
-  linhas.push(gerarLinhaSPED({ tipo: 'C990', campos: [String(linhas.filter((l) => l.startsWith('|C')).length + 1)] }));
+  linhas.push(
+    gerarLinhaSPED({
+      tipo: 'C990',
+      campos: [String(linhas.filter((l) => l.startsWith('|C')).length + 1)],
+    })
+  );
 
   // ---- Bloco M: consolidação do PIS/COFINS --------------------------------
   linhas.push(gerarLinhaSPED({ tipo: 'M001', campos: ['1'] }));
@@ -216,7 +231,12 @@ export function gerarEFD_Contribuicoes(
       ],
     })
   );
-  linhas.push(gerarLinhaSPED({ tipo: 'M990', campos: [String(linhas.filter((l) => l.startsWith('|M')).length + 1)] }));
+  linhas.push(
+    gerarLinhaSPED({
+      tipo: 'M990',
+      campos: [String(linhas.filter((l) => l.startsWith('|M')).length + 1)],
+    })
+  );
 
   // ---- Blocos vazios que continuam obrigatórios ---------------------------
   for (const bloco of ['A', 'D', 'F']) {
