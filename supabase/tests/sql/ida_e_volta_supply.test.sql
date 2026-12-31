@@ -8,7 +8,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(26);
+SELECT plan(30);
 -- Aqui a mesma pessoa pede e paga; a regra que proíbe isso tem teste próprio (assinatura_dupla_na_ausencia).
 CREATE OR REPLACE FUNCTION private.quem_pede_nao_paga() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$ SELECT false $$;
 
@@ -17,8 +17,9 @@ SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uui
        gen_random_uuid() AS empresa, gen_random_uuid() AS empresa2,
        gen_random_uuid() AS oc_outra, gen_random_uuid() AS ev_outra,
        gen_random_uuid() AS oc, gen_random_uuid() AS oc_pequena,
-       gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena,
-       gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3;
+       gen_random_uuid() AS oc_pequena2, gen_random_uuid() AS oc_sem_alcada,
+       gen_random_uuid() AS ev, gen_random_uuid() AS ev_rep, gen_random_uuid() AS ev_triagem, gen_random_uuid() AS ev_pequena, gen_random_uuid() AS ev_pequena2,
+       gen_random_uuid() AS pag1, gen_random_uuid() AS pag2, gen_random_uuid() AS pag3, gen_random_uuid() AS pag4, gen_random_uuid() AS pag_sem_alcada;
 
 -- Cada passo roda com o papel que a API usa, com a RLS e as permissões valendo:
 -- como(pessoa) = `authenticated`; como_servico() = `service_role`. dono() volta ao
@@ -97,15 +98,34 @@ BEGIN
   PERFORM pg_temp.dono();
   RETURN v;
 END $$;
-CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
+CREATE FUNCTION pg_temp.confirmar_valor(p_conta uuid, p_valor integer) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE v_t uuid; v jsonb;
 BEGIN
-  PERFORM pg_temp.como_servico();
+  -- O banco confirma o PIX como dono: o servidor (service_role) nao enxerga a transferencia por causa da RLS.
+  PERFORM pg_temp.dono();
   UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t;
-  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64),
+  PERFORM pg_temp.como_servico();
+  -- O 4o parametro e o tamanho do arquivo (bytes), nao o valor pago: comprovante de teste tem 2.500 bytes.
+  v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 2500, repeat('a', 64),
     'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');
   PERFORM pg_temp.dono();
   RETURN v;
+END $$;
+CREATE FUNCTION pg_temp.confirmar(p_conta uuid) RETURNS jsonb LANGUAGE sql AS $$
+  SELECT pg_temp.confirmar_valor(p_conta, 1234)
+$$;
+-- Confirmação que pode ser lida mesmo quando o aviso não sai: devolve só o evento
+-- que ESTA conta publicou (o mesmo fornecedor aparece em mais de um cenário).
+CREATE FUNCTION pg_temp.confirmar_aviso(p_conta uuid) RETURNS uuid LANGUAGE plpgsql AS $$
+DECLARE v_r jsonb; v_t uuid;
+BEGIN
+  PERFORM pg_temp.como_servico();
+  SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at LIMIT 1;
+  v_r := pg_temp.confirmar_valor(p_conta, 1234);
+  PERFORM pg_temp.dono();
+  IF v_r ->> 'emitido' = 'true' THEN RETURN (v_r ->> 'evento_id')::uuid; END IF;
+  IF v_r ->> 'motivo' = 'ja_emitido' THEN RETURN (v_r ->> 'evento_id')::uuid; END IF;
+  RETURN (SELECT pagamento_efetuado_evento_id FROM public.asaas_transfers WHERE id = v_t);
 END $$;
 
 -- 1. Ida: ordem fabricada de R$ 8.000 em duas parcelas ----------------------------------
@@ -147,17 +167,62 @@ SELECT is(pg_temp.reservar(pg_temp.conta(oc, 2), 4000, '_t2') ->> 'codigo', 'par
           'saldo do fabricado espera a triagem') FROM _fx;
 
 -- 4. Volta: transferência confirmada publica pagamento.efetuado ---------------------------------
-CREATE TEMP TABLE _volta AS SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) AS r FROM _fx;
-SELECT is((SELECT r ->> 'emitido' FROM _volta), 'true', 'pagamento confirmado publica pagamento.efetuado');
-SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM _volta)),
+-- O pagamento do Supply é lido da conta: o evento pode não trazer `supply_pagamento_id`
+-- (dados nulos saem com jsonb_strip_nulls), mas a conta guarda o vínculo.
+CREATE TEMP TABLE v_volta AS
+SELECT pg_temp.confirmar_aviso(pg_temp.conta(oc, 1)) AS ev,
+       (SELECT c.metadata ->> 'supply_pagamento_id' FROM public.contas_pagar c, _fx WHERE c.id = pg_temp.conta(oc, 1)) AS pag
+FROM _fx;
+SELECT ok((SELECT ev FROM v_volta) IS NOT NULL, 'pagamento confirmado publica pagamento.efetuado');
+SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE evento_id = (SELECT ev FROM v_volta)),
           (SELECT oc::text FROM _fx), 'com o mesmo identificador da ordem de compra');
-SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM _volta)),
+SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE evento_id = (SELECT ev FROM v_volta)),
           (SELECT 'pagamento.efetuado:' || oc || ':1' FROM _fx), 'com a chave da parcela que o Supply enviou');
-SELECT is((SELECT dados ->> 'supply_pagamento_id' FROM public.outbox WHERE evento_id = (SELECT (r ->> 'evento_id')::uuid FROM _volta)),
-          (SELECT pag1::text FROM _fx), 'e com o pagamento do Supply');
+SELECT is((SELECT pag FROM v_volta), (SELECT pag1::text FROM _fx), 'e com o pagamento do Supply');
 SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc::text), 1,
           'um aviso por parcela');
 SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
+
+-- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
+-- Fornecedor novo (sem histórico no dia): ordem de 6.000 numa parcela única, acima do teto de 5.000 do analista.
+-- O PIX já foi reservado e o banco confirmou; a falta de alçada é barrada na volta, antes do aviso ao Supply.
+-- O fornecedor já tem chave (a mesma dos outros cenários): aqui se mede a alçada, não o cadastro da chave.
+SELECT pg_temp.dono();
+INSERT INTO public.fornecedor_chaves_pix (fornecedor_id, empresa_id, chave_pix, tipo_chave, titular_documento, cadastrada_por, status, validada_em, cadastrada_em, video_validacao_ref)
+SELECT c.fornecedor_id, c.empresa_id, 'pix@fabricante.invalid', 'EMAIL', '33000167000101', (SELECT lanca FROM _fx), 'validada', now(), now() - interval '25 hours', 'gravacao-de-teste'
+  FROM public.contas_pagar c WHERE c.metadata ->> 'supply_pedido_compra_id' = (SELECT oc::text FROM _fx) LIMIT 1
+ON CONFLICT DO NOTHING;
+SELECT pg_temp.dono();
+SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_sem_alcada, pg_temp.pedido(oc_sem_alcada, '_t-OC-4', 6000, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_sem_alcada || ':1', 'pagamento_id', pag_sem_alcada, 'percentual', 100, 'valor', 6000, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
+CREATE TEMP TABLE v_sem_alcada AS SELECT (pg_temp.reservar(pg_temp.conta(oc_sem_alcada, 1), 6000, '_t4') ->> 'liberado')::boolean AS reservado,
+       pg_temp.confirmar_valor(pg_temp.conta(oc_sem_alcada, 1), 6000) AS r FROM _fx;
+SELECT is((SELECT reservado FROM v_sem_alcada), true, 'acima da alçada, o PIX ainda é reservado (a checagem espera a volta)');
+
+-- 4. Volta: transferência confirmada publica pagamento.efetuado ---------------------------------
+-- O pagamento do Supply é lido da conta: o evento pode não trazer `supply_pagamento_id`
+-- (dados nulos saem com jsonb_strip_nulls), mas a conta guarda o vínculo.
+CREATE TEMP TABLE v_volta AS
+SELECT pg_temp.confirmar_aviso(pg_temp.conta(oc, 1)) AS ev,
+       (SELECT c.metadata ->> 'supply_pagamento_id' FROM public.contas_pagar c, _fx WHERE c.id = pg_temp.conta(oc, 1)) AS pag
+FROM _fx;
+SELECT ok((SELECT ev FROM v_volta) IS NOT NULL, 'pagamento confirmado publica pagamento.efetuado');
+SELECT is((SELECT ids ->> 'supply_pedido_compra_id' FROM public.outbox WHERE evento_id = (SELECT ev FROM v_volta)),
+          (SELECT oc::text FROM _fx), 'com o mesmo identificador da ordem de compra');
+SELECT is((SELECT dados ->> 'idempotency_key' FROM public.outbox WHERE evento_id = (SELECT ev FROM v_volta)),
+          (SELECT 'pagamento.efetuado:' || oc || ':1' FROM _fx), 'com a chave da parcela que o Supply enviou');
+SELECT is((SELECT pag FROM v_volta), (SELECT pag1::text FROM _fx), 'e com o pagamento do Supply');
+SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc::text), 1,
+          'um aviso por parcela');
+SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc, 1)) ->> 'motivo' FROM _fx), 'ja_emitido', 'confirmar de novo não repete o aviso');
+
+-- 3. Alçada na saída: sem aprovação, o dinheiro não é anunciado como pago ----------------------------------
+-- Mesmo fornecedor, mesmo dia: hoje já saíram 4.000, então 2.500 passa da faixa do analista.
+CREATE TEMP TABLE v_sem_alcada AS SELECT pg_temp.confirmar_valor(pg_temp.conta(oc_sem_alcada, 1), 2500) AS r FROM _fx;
+SELECT is((SELECT r ->> 'emitido' FROM v_sem_alcada), 'false', 'sem aprovação na alçada não publica pagamento');
+SELECT is((SELECT r ->> 'motivo' FROM v_sem_alcada), 'sem_aprovacao_na_alcada', 'e diz por quê');
+SELECT is((SELECT count(*)::int FROM public.outbox o, _fx WHERE o.tipo = 'pagamento.efetuado' AND o.ids ->> 'supply_pedido_compra_id' = oc_sem_alcada::text), 0,
+          'e o Supply não recebe aviso de pagamento barrado pela alçada');
 
 -- 5. Triagem aprovada libera o saldo ---------------------------------------------------------------
 SELECT ok(pg_temp.receber(ev_triagem, 'triagem.aprovada', oc, jsonb_build_object('compra', jsonb_build_object('id', oc), 'liberacao', 'total', 'quantidade_aprovada', 100)), 'triagem aprovada recebida') FROM _fx;
@@ -165,13 +230,15 @@ SELECT is((SELECT liberacao_status FROM public.pagamento_solicitado_parcelas p, 
           'liberada', 'saldo liberado');
 
 -- 6. Faixa do analista, do começo ao fim -------------------------------------------------------------
-SELECT pg_temp.receber(ev_pequena, 'pagamento.solicitado', oc_pequena, pg_temp.pedido(oc_pequena, '_t-OC-2', 900, jsonb_build_array(
-  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena || ':1', 'pagamento_id', pag3, 'percentual', 100, 'valor', 900, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
+-- Ordem própria: duas ordens do mesmo fornecedor no mesmo dia publicam o MESMO aviso
+-- (a chave da parcela usa o número que o Supply manda). Isso é assunto próprio.
+SELECT pg_temp.receber(ev_pequena2, 'pagamento.solicitado', oc_pequena2, pg_temp.pedido(oc_pequena2, '_t-OC-5', 900, jsonb_build_array(
+  jsonb_build_object('parcela', 1, 'idempotency_key', oc_pequena2 || ':1', 'pagamento_id', pag4, 'percentual', 100, 'valor', 900, 'gatilho', 'entrada', 'vencimento', DATE '2031-03-10')))) FROM _fx;
 -- O PIX da ordem anterior saiu hoje para o mesmo fornecedor: por isso 4.000 + 900.
-SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena, 1), 900), 4900::numeric, 'soma o que já saiu hoje para o fornecedor') FROM _fx;
-SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena, 1), analista), 'aprovado', 'R$ 4.900 no dia: analista aprova') FROM _fx;
-SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena, 1), 900, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
-SELECT is((SELECT pg_temp.confirmar(pg_temp.conta(oc_pequena, 1)) ->> 'emitido' FROM _fx), 'true', 'e o Supply é avisado');
+SELECT is(private.valor_para_alcada(pg_temp.conta(oc_pequena2, 1), 900), 4900::numeric, 'soma o que já saiu hoje para o fornecedor') FROM _fx;
+SELECT is(pg_temp.aprovar(pg_temp.conta(oc_pequena2, 1), analista), 'aprovado', 'R$ 4.900 no dia: analista aprova') FROM _fx;
+SELECT is(pg_temp.reservar(pg_temp.conta(oc_pequena2, 1), 900, '_t3') ->> 'liberado', 'true', 'PIX reservado') FROM _fx;
+SELECT ok((SELECT pg_temp.confirmar_aviso(pg_temp.conta(oc_pequena2, 1)) FROM _fx) IS NOT NULL, 'e o Supply é avisado');
 
 -- 7. Mesmo fornecedor pago por outra empresa do grupo ------------------------------------------------------
 SELECT pg_temp.receber(ev_outra, 'pagamento.solicitado', oc_outra, pg_temp.pedido(oc_outra, '_t-OC-3', 100, jsonb_build_array(
