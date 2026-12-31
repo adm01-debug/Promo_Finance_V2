@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1118,
+ "total": 1117,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -2596,26 +2596,28 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/asaas/TransferenciaPixDialog.tsx",
+   "arquivo": "src/components/asaas/TransacaoPixDialog.tsx",
    "exports": [
-    "TransferenciaPixDialog"
+    "TransacaoPixDialog"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 428,
    "dominio": "components/asaas",
    "hooks_locais": [
     "useAsaas",
     "useEmpresaEmUso"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "contas_pagar"
+   ],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
-   "arquivo": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+   "arquivo": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
    "exports": [
-    "TransferenciaPixHistoryPanel"
+    "TransacaoPixHistoryPanel"
    ],
    "export_default": null,
    "linhas": 214,
@@ -6566,22 +6568,6 @@
    "hooks_locais": [
     "usePagamentosDaConta",
     "usePedirDesfazer"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-   "exports": [
-    "PagarViaPixDialog"
-   ],
-   "export_default": null,
-   "linhas": 169,
-   "dominio": "components/contas-pagar",
-   "hooks_locais": [
-    "useAsaas"
    ],
    "tabelas": [],
    "edges": [],
@@ -13119,7 +13105,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 625,
+   "usado_por": 624,
    "orfao": false
   },
   {
@@ -13275,7 +13261,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -13360,7 +13346,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -13559,7 +13545,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 268,
+   "usado_por": 267,
    "orfao": false
   },
   {
@@ -13573,7 +13559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 205,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -13717,7 +13703,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -14132,7 +14118,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -15904,7 +15890,7 @@
     "ContasPagar"
    ],
    "export_default": "ContasPagar",
-   "linhas": 326,
+   "linhas": 335,
    "dominio": "pages",
    "hooks_locais": [
     "useContasPagarLogic",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83dd3ef1a6` · branch `main` · 2026-12-31 08:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd0940344f` · branch `main` · 2026-12-31 09:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -334,8 +334,8 @@
 | status | valor `pior` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/analytics/BenchmarkingSetorial.tsx` |
 | status | valor `completo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/aprovacoes/WorkflowVisualizer.tsx`<br>`escreve:src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`escreve:src/components/aprovacoes/WorkflowVisualizer.tsx` |
 | status | valor `ACTIVE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/AssinaturasListPanel.tsx` |
-| status | valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`compara:supabase/functions/_shared/comprovante-transferencia.ts`<br>`compara:supabase/functions/asaas-proxy/index.ts`<br>`escreve:supabase/functions/_shared/comprovante-transferencia_test.ts` |
-| status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
+| status | valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransacaoPixHistoryPanel.tsx`<br>`compara:supabase/functions/_shared/comprovante-transferencia.ts`<br>`compara:supabase/functions/asaas-proxy/index.ts`<br>`escreve:supabase/functions/_shared/comprovante-transferencia_test.ts` |
+| status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/asaas/TransacaoPixHistoryPanel.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFASettings.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:supabase/functions/mfa-sessoes/index.ts`<br>`escreve:src/hooks/useMFA.ts` |
 | status | valor `incluido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/cobranca/NegativacoesProtestosPanel.tsx`<br>`escreve:src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | status | valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/cobranca/NegativacoesProtestosPanel.tsx` |

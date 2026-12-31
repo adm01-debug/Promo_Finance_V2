@@ -2609,6 +2609,7 @@
     "useHistoricoAnalisesPreditivas",
     "useJobs",
     "useJobsOptional",
+    "useMemo",
     "useMotionValue",
     "useMutation",
     "useNavigate",
@@ -2661,6 +2662,7 @@
     "asaas_transfers",
     "boletos",
     "conciliacoes",
+    "contas_pagar",
     "contas_receber",
     "empresas",
     "extrato_bancario",
@@ -2690,6 +2692,9 @@
     "admin",
     "alert",
     "button",
+    "combobox",
+    "listbox",
+    "option",
     "presentation",
     "progressbar"
    ],
@@ -5504,6 +5509,7 @@
     "useDeleteCustomFieldDefinition",
     "useDevolveFoco",
     "useEffect",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEmpresas",
     "useFormContext",
@@ -5612,6 +5618,7 @@
     "useDeleteContaPagar",
     "useDeleteCustomFieldDefinition",
     "useDevolveFoco",
+    "useEmpresaEmUso",
     "useEmpresaScope",
     "useEmpresas",
     "useFornecedores",
@@ -5725,10 +5732,12 @@
     "combobox",
     "dialog",
     "fornecedor",
+    "listbox",
+    "option",
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 208
+   "arquivos_puxados": 211
   },
   {
    "protegida": true,

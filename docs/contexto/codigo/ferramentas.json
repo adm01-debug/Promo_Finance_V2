@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3487)",
+   "TypeScript (3485)",
    "SQL (1484)",
    "Markdown (283)",
    "JSON (118)",
@@ -2572,7 +2572,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 47
+    "ocorrencias": 48
    },
    {
     "papel": "status",
@@ -2623,6 +2623,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "combobox",
+    "ocorrencias": 4
+   },
+   {
     "papel": "dialog",
     "ocorrencias": 4
    },
@@ -2648,10 +2652,6 @@
    },
    {
     "papel": "button",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "combobox",
     "ocorrencias": 3
    },
    {
@@ -2715,11 +2715,19 @@
     "ocorrencias": 1
    },
    {
+    "papel": "listbox",
+    "ocorrencias": 1
+   },
+   {
     "papel": "listitem",
     "ocorrencias": 1
    },
    {
     "papel": "note",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "option",
     "ocorrencias": 1
    },
    {

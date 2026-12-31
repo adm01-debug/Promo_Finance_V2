@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2554,
- "arestas": 11003,
+ "nos": 2553,
+ "arestas": 10997,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 627
+   "importado_por": 626
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -22,15 +22,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 399
+   "importado_por": 400
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 305
+   "importado_por": 306
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 272
+   "importado_por": 271
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 206
+   "importado_por": 205
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 179
+   "importado_por": 178
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -113,12 +113,12 @@
    "importado_por": 72
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
+   "arquivo": "supabase/functions/_shared/erros.ts",
    "importado_por": 61
   },
   {
-   "arquivo": "supabase/functions/_shared/erros.ts",
-   "importado_por": 61
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 60
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",

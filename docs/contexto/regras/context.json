@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "83dd3ef1a6abcc0722a6eabf0310fd3e89c2350f",
+  "sha": "bd0940344f882126b58cd40255fd5cd5f1b720ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 08:50 UTC",
-  "files_total": 5693,
-  "code_files": 5125,
-  "code_lines": 746105
+  "generated_at": "2026-12-31 09:22 UTC",
+  "files_total": 5691,
+  "code_files": 5123,
+  "code_lines": 746198
  },
  "version": "1.3.2",
- "facts_hash": "8bab5fece59ca256",
+ "facts_hash": "bddfa35e3c8263d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,7 +385,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1935,
-   ".tsx": 1551,
+   ".tsx": 1549,
    ".sql": 1484,
    ".mjs": 91,
    ".py": 47,
@@ -90035,6 +90035,7 @@
      "asaas_transfers",
      "boletos",
      "conciliacoes",
+     "contas_pagar",
      "contas_receber",
      "empresas",
      "extrato_bancario",
@@ -90587,7 +90588,7 @@
      "situacao_aprovacao_conta",
      "usar_fornecedor_do_singu"
     ],
-    "deps_count": 192
+    "deps_count": 194
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -96770,7 +96771,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1319,
+  "components_count": 1317,
   "hooks": [
    {
     "name": "useContacts",
@@ -100692,8 +100693,8 @@
   },
   {
    "module": "src/components",
-   "files": 1316,
-   "lines": 214411,
+   "files": 1314,
+   "lines": 214493,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -101389,7 +101390,7 @@
   {
    "module": "src/lib",
    "files": 638,
-   "lines": 88320,
+   "lines": 88322,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -101602,7 +101603,7 @@
   {
    "module": "src/pages",
    "files": 335,
-   "lines": 55692,
+   "lines": 55701,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -103295,6 +103296,7 @@
    "contas_pagar": {
     "select": [
      "src/components/analytics/BenchmarkingSetorial.tsx",
+     "src/components/asaas/TransacaoPixDialog.tsx",
      "src/components/boletos/NovoBoletoForm.tsx",
      "src/components/contas-pagar/ContaPagarForm.tsx",
      "src/components/expert/ProactiveSuggestions.tsx",
@@ -106143,6 +106145,7 @@
     "fornecedor_nome",
     "id",
     "status",
+    "user_id",
     "valor",
     "valor_pago"
    ],
@@ -114215,15 +114218,27 @@
     "msg": "Informe a nova data de vencimento"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixDialog.tsx",
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "msg": "\n                className="
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
     "msg": "A chave Pix informada não é um ${tipoChave} válido"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixDialog.tsx",
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
     "msg": "Empresa não identificada"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixDialog.tsx",
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "msg": "Escolha o título (conta a pagar) que este PIX está pagando"
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "msg": "O valor não pode ser maior que o saldo do título (${formatCurrency(teto)})"
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
     "msg": "Preencha valor e chave Pix corretamente"
    },
    {
@@ -114777,18 +114792,6 @@
    {
     "file": "src/components/contas-pagar/LeitorCodigoBarras.tsx",
     "msg": "Não foi possível processar o código de barras"
-   },
-   {
-    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-    "msg": "Empresa não identificada"
-   },
-   {
-    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-    "msg": "Informe um valor válido"
-   },
-   {
-    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-    "msg": "O valor não pode ser maior que o saldo restante (${formatCurrency(saldoRestante)})"
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -119211,6 +119214,22 @@
     "text": "Valor, Vencimento e Parcelas */}"
    },
    {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "text": "* Busca a recusa de negócio que o asaas-proxy devolve em `motivo`. A mensagem"
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "text": "producao). Sem motivo de negocio o erro virava toast e o dialogo se fechava"
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "text": "Abrir pelo título já escolhido (linha da lista) não pode zerar o que o"
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "text": "Recusa de negócio: a mensagem do servidor já diz o motivo (chave"
+   },
+   {
     "file": "src/components/auth/EmpresaGuard.tsx",
     "text": "reconectar) mantém os dados anteriores e não pode derrubar a página"
    },
@@ -120561,6 +120580,10 @@
    {
     "file": "src/lib/db-gates.ts",
     "text": "Histórico é conveniência do cliente: cota cheia/storage bloqueado não pode quebrar o painel."
+   },
+   {
+    "file": "src/lib/edge-function-error.ts",
+    "text": "* Motivo da recusa de negócio (ex.: `chave_bloqueada_no_singu`). */"
    },
    {
     "file": "src/lib/error-tracking.ts",
@@ -144803,31 +144826,37 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     "field": "status",
     "value": "DONE",
     "kind": "compara"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    "file": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     "field": "status",
     "value": "CONFIRMED",
     "kind": "compara"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    "file": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     "field": "status",
     "value": "FAILED",
     "kind": "compara"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    "file": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     "field": "status",
     "value": "PENDING",
     "kind": "compara"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    "file": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     "field": "status",
     "value": "PROCESSING",
     "kind": "compara"
@@ -168401,23 +168430,35 @@
     "name": "com uma só, emite direto como antes"
    },
    {
-    "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
-    "name": "TransferenciaPixDialog — idempotência"
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
+    "name": "TransacaoPixDialog — idempotência"
    },
    {
-    "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
     "name": "(a) retentativa após falha carrega a mesma idempotency_key"
    },
    {
-    "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
     "name": "(b) nova intenção depois de um sucesso usa idempotency_key diferente"
    },
    {
-    "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
     "name": "(c) o payload enviado leva valor numérico, chave_pix, tipo_chave e empresa_id"
    },
    {
-    "file": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
+    "name": "(E266) sem título escolhido não envia e avisa que o título é obrigatório"
+   },
+   {
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
+    "name": "(E266) recusa de negócio fica escrita no diálogo, com o motivo do servidor"
+   },
+   {
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
+    "name": "(E266) funcao de bloqueio ausente na producao recusa o PIX e escreve o aviso"
+   },
+   {
+    "file": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
     "name": "com mais de uma empresa, a confirmação diz de qual conta sai"
    },
    {
@@ -169911,18 +169952,6 @@
    {
     "file": "src/components/contas-pagar/__tests__/PagamentosDaContaDialog.test.tsx",
     "name": "com pedido em aberto, não pede de novo"
-   },
-   {
-    "file": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
-    "name": "PagarViaPixDialog — recusa do servidor"
-   },
-   {
-    "file": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
-    "name": "duplicidade no dia pede confirmação"
-   },
-   {
-    "file": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
-    "name": "empresa sem conta Asaas não vira aviso de duplicidade"
    },
    {
     "file": "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx",
@@ -199885,11 +199914,11 @@
     "call": "asaas"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixDialog.tsx",
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
     "call": "asaas"
    },
    {
-    "file": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+    "file": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     "call": "asaas"
    },
    {
@@ -199951,10 +199980,6 @@
    {
     "file": "src/components/contabilidade/sped-ecf-wizard/crosscheck.ts",
     "call": ".add('row-highlight-flash'"
-   },
-   {
-    "file": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-    "call": "asaas"
    },
    {
     "file": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
@@ -200419,6 +200444,10 @@
    {
     "file": "src/pages/ContadorReadonly.tsx",
     "call": "invoke("
+   },
+   {
+    "file": "src/pages/ContasPagar.tsx",
+    "call": "asaas"
    },
    {
     "file": "src/pages/Integracoes.tsx",
@@ -226729,6 +226758,10 @@
     "limit": "120"
    },
    {
+    "file": "src/components/asaas/TransacaoPixDialog.tsx",
+    "limit": "200"
+   },
+   {
     "file": "src/components/centros-custo/CentroCustoHistorico.tsx",
     "limit": "50"
    },
@@ -229562,6 +229595,7 @@
       "escreve:supabase/functions/receber-venda-aprovada/index.ts",
       "filtra:src/components/aprovacoes/PasswordResetApprovals.tsx",
       "filtra:src/components/asaas/NovaCobrancaDialog.tsx",
+      "filtra:src/components/asaas/TransacaoPixDialog.tsx",
       "filtra:src/components/cobranca/PrevisaoInadimplencia.tsx",
       "filtra:src/components/expert/ProactiveSuggestions.tsx",
       "filtra:src/components/simuladores/SimuladorAntecipacao.tsx",
@@ -229629,19 +229663,19 @@
       "compara:src/components/asaas/AssinaturasListPanel.tsx"
      ],
      "DONE": [
-      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+      "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx",
       "compara:supabase/functions/_shared/comprovante-transferencia.ts",
       "compara:supabase/functions/asaas-proxy/index.ts",
       "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts"
      ],
      "CONFIRMED": [
-      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+      "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx",
       "compara:src/components/asaas/tabs/CobrancasTabConteudo.tsx",
       "compara:src/components/pix-hub/PixRecebimento.tsx",
       "compara:src/pages/Asaas.parts.tsx"
      ],
      "FAILED": [
-      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+      "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx",
       "compara:src/components/asaas/tabs/FilaTab.tsx",
       "compara:src/hooks/useAsaasFilaAuditoria.ts",
       "escreve:supabase/functions/asaas-proxy/index.ts",
@@ -229649,7 +229683,7 @@
       "filtra:supabase/functions/gerar-resumo-financeiro-diario/index.ts"
      ],
      "PENDING": [
-      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+      "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx",
       "compara:src/components/asaas/tabs/CobrancasTabConteudo.tsx",
       "compara:src/hooks/useAsaas.ts",
       "compara:src/hooks/useAsaasFilaAuditoria.ts",
@@ -229662,7 +229696,7 @@
       "filtra:supabase/functions/asaas-proxy/index.ts"
      ],
      "PROCESSING": [
-      "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx"
+      "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx"
      ],
      "dead": [
       "compara:src/components/asaas/WebhooksLogPanel.tsx",
@@ -259464,7 +259498,7 @@
     "kind": "status",
     "msg": "valor `DONE` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+     "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx",
      "compara:supabase/functions/_shared/comprovante-transferencia.ts",
      "compara:supabase/functions/asaas-proxy/index.ts",
      "escreve:supabase/functions/_shared/comprovante-transferencia_test.ts"
@@ -259474,7 +259508,7 @@
     "kind": "status",
     "msg": "valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/components/asaas/TransferenciaPixHistoryPanel.tsx"
+     "compara:src/components/asaas/TransacaoPixHistoryPanel.tsx"
     ]
    },
    {
@@ -270816,27 +270850,65 @@
     "asaas"
    ]
   },
-  "src/components/asaas/TransferenciaPixDialog.tsx": {
-   "path": "src/components/asaas/TransferenciaPixDialog.tsx",
-   "lines": 217,
+  "src/components/asaas/TransacaoPixDialog.tsx": {
+   "path": "src/components/asaas/TransacaoPixDialog.tsx",
+   "lines": 429,
    "exports": [
-    "function TransferenciaPixDialog"
+    "function TransacaoPixDialog"
    ],
+   "tables": [
+    {
+     "table": "contas_pagar",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contas_pagar": [
+     "descricao",
+     "empresa_id",
+     "fornecedor_id",
+     "fornecedor_nome",
+     "id",
+     "status",
+     "user_id",
+     "valor",
+     "valor_pago"
+    ]
+   },
    "errors": [
+    "\n                className=",
     "A chave Pix informada não é um ${tipoChave} válido",
     "Empresa não identificada",
+    "Escolha o título (conta a pagar) que este PIX está pagando",
+    "O valor não pode ser maior que o saldo do título (${formatCurrency(teto)})",
     "Preencha valor e chave Pix corretamente"
    ],
-   "doc": "DIALOG: Transferência Pix ASAAS",
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Busca a recusa de negócio que o asaas-proxy devolve em `motivo`. A mensagem",
+    "producao). Sem motivo de negocio o erro virava toast e o dialogo se fechava",
+    "Abrir pelo título já escolhido (linha da lista) não pode zerar o que o",
+    "Recusa de negócio: a mensagem do servidor já diz o motivo (chave"
+   ],
+   "doc": "DIALOG: Transação Pix ASAAS",
    "side_effects": [
     "asaas"
+   ],
+   "pagination": [
+    "200"
    ]
   },
-  "src/components/asaas/TransferenciaPixHistoryPanel.tsx": {
-   "path": "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+  "src/components/asaas/TransacaoPixHistoryPanel.tsx": {
+   "path": "src/components/asaas/TransacaoPixHistoryPanel.tsx",
    "lines": 215,
    "exports": [
-    "function TransferenciaPixHistoryPanel"
+    "function TransacaoPixHistoryPanel"
    ],
    "status_values": [
     {
@@ -270921,11 +270993,12 @@
     "com uma só, emite direto como antes"
    ]
   },
-  "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx": {
-   "path": "src/components/asaas/__tests__/TransferenciaPixDialog.test.tsx",
-   "lines": 141,
+  "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx": {
+   "path": "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
+   "lines": 230,
    "is_test": true,
    "errors": [
+    ");\n    expect(alerta.textContent).toContain(",
     "botão de confirmação ainda não montado"
    ],
    "params": [
@@ -270938,13 +271011,22 @@
      "value": "'52998224725'"
     }
    ],
+   "rule_comments": [
+    "proxy devolve 500. O PIX nao pode se passar por enviado."
+   ],
    "doc": "Etapa 092 — trava a idempotência do Pix no diálogo. (a) retentativa após falha reusa a MESMA idempotency_key; (b) nova intenção depois de um sucesso usa chave DIFERENTE; (c) o payload leva valor numérico, chave_pix, tipo_chave e empresa_id.",
    "tests": [
-    "TransferenciaPixDialog — idempotência",
+    "TransacaoPixDialog — idempotência",
     "(a) retentativa após falha carrega a mesma idempotency_key",
     "(b) nova intenção depois de um sucesso usa idempotency_key diferente",
     "(c) o payload enviado leva valor numérico, chave_pix, tipo_chave e empresa_id",
+    "(E266) sem título escolhido não envia e avisa que o título é obrigatório",
+    "(E266) recusa de negócio fica escrita no diálogo, com o motivo do servidor",
+    "(E266) funcao de bloqueio ausente na producao recusa o PIX e escreve o aviso",
     "com mais de uma empresa, a confirmação diz de qual conta sai"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/components/asaas/tabs/CobrancasTab.helpers.ts": {
@@ -278251,22 +278333,6 @@
     }
    ]
   },
-  "src/components/contas-pagar/PagarViaPixDialog.tsx": {
-   "path": "src/components/contas-pagar/PagarViaPixDialog.tsx",
-   "lines": 170,
-   "exports": [
-    "function PagarViaPixDialog"
-   ],
-   "errors": [
-    "Empresa não identificada",
-    "Informe um valor válido",
-    "O valor não pode ser maior que o saldo restante (${formatCurrency(saldoRestante)})"
-   ],
-   "doc": "DIALOG: Pagar via PIX (RB-228) — transfere para a chave PIX ja cadastrada e validada do fornecedor, via reservar_pix_fornecedor (trava/alcada) + asaas-proxy (acao transferir_pix).",
-   "side_effects": [
-    "asaas"
-   ]
-  },
   "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": {
    "path": "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts",
    "lines": 36,
@@ -278401,19 +278467,6 @@
     "desfeito: mostra os dois lançamentos e nenhum botão",
     "o que fica de fora mostra o caminho certo",
     "com pedido em aberto, não pede de novo"
-   ]
-  },
-  "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx": {
-   "path": "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
-   "lines": 49,
-   "is_test": true,
-   "tests": [
-    "PagarViaPixDialog — recusa do servidor",
-    "duplicidade no dia pede confirmação",
-    "empresa sem conta Asaas não vira aviso de duplicidade"
-   ],
-   "side_effects": [
-    "asaas"
    ]
   },
   "src/components/contas-pagar/__tests__/RegistrarPagamentoDialog.alcada.test.tsx": {
@@ -310989,7 +311042,7 @@
   },
   "src/lib/edge-function-error.ts": {
    "path": "src/lib/edge-function-error.ts",
-   "lines": 326,
+   "lines": 328,
    "exports": [
     "interface EdgeFieldError",
     "interface EdgeErrorBody",
@@ -311019,6 +311072,9 @@
      "value": "server",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "* Motivo da recusa de negócio (ex.: `chave_bloqueada_no_singu`). */"
    ],
    "doc": "Tratamento centralizado de erros para chamadas às Edge Functions (proxies). Normaliza falhas de rede, autenticação (401/403) e respostas 4xx/5xx do Supabase Functions em uma única classe `EdgeFunctionError` com status, code e mensagem legível em PT-BR. Também expõe helpers para invocação segura (`in …",
    "temporal": [
@@ -329117,7 +329173,7 @@
   },
   "src/pages/ContasPagar.tsx": {
    "path": "src/pages/ContasPagar.tsx",
-   "lines": 327,
+   "lines": 336,
    "exports": [
     "function ContasPagar"
    ],
@@ -329130,6 +329186,9 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/pages/ContasReceber.helpers.ts": {
@@ -362042,10 +362101,27 @@
   }
  },
  "git": {
-  "sha": "83dd3ef1a6abcc0722a6eabf0310fd3e89c2350f",
+  "sha": "bd0940344f882126b58cd40255fd5cd5f1b720ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "bd09403",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)",
+    "files": [
+     "src/components/asaas/TransacaoPixDialog.tsx",
+     "src/components/asaas/TransacaoPixHistoryPanel.tsx",
+     "src/components/asaas/TransferenciaPixDialog.tsx",
+     "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
+     "src/components/contas-pagar/PagarViaPixDialog.tsx",
+     "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
+     "src/lib/edge-function-error.ts",
+     "src/pages/Asaas.tsx",
+     "src/pages/ContasPagar.tsx"
+    ]
+   },
    {
     "sha": "83dd3ef",
     "date": "2026-12-31",
@@ -362521,22 +362597,16 @@
      "supabase/tests/sql/ocorrencia_segura_saldo.test.sql",
      "supabase/tests/sql/saldo_so_com_compra_completa.test.sql"
     ]
-   },
-   {
-    "sha": "25d430d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(financeiro): regras de papel nas rotinas de baixa e acordo [DDL] (#1487)",
-    "files": [
-     "supabase/migrations/20261229190210_baixa_e_acordo_conferem_papel.sql",
-     "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "src/pages/Asaas.tsx",
+    2
    ],
    [
     "bun.lock",
@@ -362583,35 +362653,31 @@
     2
    ],
    [
-    "src/lib/__tests__/sped-generator.test.ts",
+    "src/components/asaas/TransacaoPixDialog.tsx",
     1
    ],
    [
-    "src/lib/sped-generator/efd-contribuicoes.ts",
+    "src/components/asaas/TransacaoPixHistoryPanel.tsx",
     1
    ],
    [
-    "src/components/auth/PermissionGate.hoc.tsx",
+    "src/components/asaas/TransferenciaPixDialog.tsx",
     1
    ],
    [
-    "src/components/auth/__tests__/PermissionGate.hoc.test.tsx",
+    "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
     1
    ],
    [
-    "docs/garimpo/INVENTARIO.md",
+    "src/components/contas-pagar/PagarViaPixDialog.tsx",
     1
    ],
    [
-    "docs/garimpo/garimpo_confere.py",
+    "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+    "src/lib/edge-function-error.ts",
     1
    ]
   ]

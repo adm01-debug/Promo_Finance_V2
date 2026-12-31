@@ -6,7 +6,7 @@
    "src/pages (135)"
   ],
   "componentes": [
-   "src/components (886)",
+   "src/components (885)",
    "src/pages (225)",
    "src/contexts (2)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (753)",
+   "co-localizado (__tests__) (752)",
    "outro (170)",
    "co-localizado (*.test) (125)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 48,
  "extensao_componentes": [
-  ".tsx (1118)"
+  ".tsx (1117)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)",
    "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)",
    "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)",
    "fix: card PER/DCOMP abre a tela que ja funciona (#1523)",
-   "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)",
-   "docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)"
+   "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

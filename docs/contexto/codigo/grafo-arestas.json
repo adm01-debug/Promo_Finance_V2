@@ -1444,21 +1444,25 @@
    "src/hooks/useAsaas.ts",
    "src/lib/formatters.ts"
   ],
-  "src/components/asaas/TransferenciaPixDialog.tsx": [
+  "src/components/asaas/TransacaoPixDialog.tsx": [
    "src/components/empresa/EscolhaDaEmpresa.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/confirmation-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAsaas.ts",
    "src/hooks/useEmpresaEmUso.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/formatters.ts",
+   "src/lib/utils.ts",
    "src/lib/validators.ts"
   ],
-  "src/components/asaas/TransferenciaPixHistoryPanel.tsx": [
-   "src/components/asaas/TransferenciaPixDialog.tsx",
+  "src/components/asaas/TransacaoPixHistoryPanel.tsx": [
+   "src/components/asaas/TransacaoPixDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4021,18 +4025,6 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useDesfazerPagamento.ts",
-   "src/lib/formatters.ts"
-  ],
-  "src/components/contas-pagar/PagarViaPixDialog.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/confirmation-dialog.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/hooks/useAsaas.ts",
-   "src/hooks/useContasPagarLogic.types.ts",
-   "src/lib/edge-function-error.ts",
    "src/lib/formatters.ts"
   ],
   "src/components/contas-pagar/RegistrarPagamentoDialog.helpers.ts": [
@@ -10693,7 +10685,7 @@
    "src/components/asaas/NovaCobrancaDialog.tsx",
    "src/components/asaas/PixQrCodeDialog.tsx",
    "src/components/asaas/SegundaViaDialog.tsx",
-   "src/components/asaas/TransferenciaPixHistoryPanel.tsx",
+   "src/components/asaas/TransacaoPixHistoryPanel.tsx",
    "src/components/asaas/WebhooksLogPanel.tsx",
    "src/components/asaas/tabs/CobrancasTab.tsx",
    "src/components/asaas/tabs/ConfigTab.tsx",
@@ -11187,10 +11179,10 @@
    "src/lib/toast-with-undo.tsx"
   ],
   "src/pages/ContasPagar.tsx": [
+   "src/components/asaas/TransacaoPixDialog.tsx",
    "src/components/contas-pagar/CategorizacaoIABadge.tsx",
    "src/components/contas-pagar/ContaPagarForm.tsx",
    "src/components/contas-pagar/ContasPagarKPIs.tsx",
-   "src/components/contas-pagar/PagarViaPixDialog.tsx",
    "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
    "src/components/contas-pagar/SolicitarAprovacaoDialog.tsx",
    "src/components/financeiro/BankAccountSwitcher.tsx",

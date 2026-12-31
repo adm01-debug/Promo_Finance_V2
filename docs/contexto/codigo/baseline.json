@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83dd3ef1a6abcc0722a6eabf0310fd3e89c2350f",
+  "commit": "bd0940344f882126b58cd40255fd5cd5f1b720ee",
   "branch": "main",
-  "data_commit": "2026-12-31T05:49:37-03:00",
+  "data_commit": "2026-12-31T06:20:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd09403",
+    "data": "2026-12-31",
+    "assunto": "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)"
+   },
    {
     "sha": "83dd3ef",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "1861ff9",
     "data": "2026-12-29",
     "assunto": "fix(e266): chave do Singu sem titular nao derruba mais a sincronizacao (#1497)"
-   },
-   {
-    "sha": "2e046a2",
-    "data": "2026-12-29",
-    "assunto": "feat(bitrix24): substituto nativo do Bitrix, sem remover nenhuma tabela ou coluna (#1492)"
    }
   ],
-  "arquivos_mudados_7d": 1438,
+  "arquivos_mudados_7d": 1442,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/lib/tributario",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 690
+    "mudancas": 689
    },
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "env.manifest.json",
@@ -250,14 +250,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
     "mudancas": 9
    },
@@ -296,16 +288,24 @@
    {
     "arquivo": "src/lib/navigation.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 298
    },
    {
     "autor": "Copilot",
-    "commits": 18
+    "commits": 16
    },
    {
     "autor": "dependabot[bot]",
@@ -326,21 +326,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5660,
-  "arquivos_codigo": 3640,
-  "linhas_codigo": 610308,
+  "arquivos_total": 5658,
+  "arquivos_codigo": 3638,
+  "linhas_codigo": 610403,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
-  "componentes": 1118,
+  "componentes": 1117,
   "hooks": 366,
   "edge_functions": 126,
   "tabelas": 393,
   "migrations": 1324,
   "cron_jobs": 42,
-  "testes": 1140,
+  "testes": 1139,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 283
@@ -723,8 +723,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1316,
-   "linhas": 213095
+   "arquivos": 1314,
+   "linhas": 213179
   },
   "src/config": {
    "arquivos": 3,
@@ -748,7 +748,7 @@
   },
   "src/lib": {
    "arquivos": 638,
-   "linhas": 87682
+   "linhas": 87684
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -756,7 +756,7 @@
   },
   "src/pages": {
    "arquivos": 335,
-   "linhas": 55357
+   "linhas": 55366
   },
   "src/routes": {
    "arquivos": 20,

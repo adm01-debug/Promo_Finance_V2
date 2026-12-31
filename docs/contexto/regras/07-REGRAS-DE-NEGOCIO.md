@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83dd3ef1a6` · branch `main` · 2026-12-31 08:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd0940344f` · branch `main` · 2026-12-31 09:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1528,16 +1528,16 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `CHANNEL_ERROR` | compara | `src/hooks/useAprovacoesPendentesCount.ts` |
 | `status` | `CLOSED` | compara, escreve | `src/hooks/useAprovacoesPendentesCount.ts`<br>`supabase/functions/_shared/resilience.ts` |
 | `status` | `COMPLETED` | compara, escreve | `src/hooks/useAsaasFilaAuditoria.ts`<br>`supabase/functions/asaas-proxy/index.ts` |
-| `status` | `CONFIRMED` | compara | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx` |
+| `status` | `CONFIRMED` | compara | `src/components/asaas/TransacaoPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx` |
 | `status` | `Conciliado` | compara | `src/components/relatorios/RelatoriosDetalhado.tsx` |
-| `status` | `DONE` | compara, escreve | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`supabase/functions/_shared/comprovante-transferencia.ts`<br>`supabase/functions/_shared/comprovante-transferencia_test.ts`<br>`supabase/functions/asaas-proxy/index.ts` |
+| `status` | `DONE` | compara, escreve | `src/components/asaas/TransacaoPixHistoryPanel.tsx`<br>`supabase/functions/_shared/comprovante-transferencia.ts`<br>`supabase/functions/_shared/comprovante-transferencia_test.ts`<br>`supabase/functions/asaas-proxy/index.ts` |
 | `status` | `EXPIRADO` | compara | `src/lib/organizacoes/convites.ts` |
-| `status` | `FAILED` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/FilaTab.tsx`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>`supabase/functions/asaas-proxy/index.ts`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts` |
+| `status` | `FAILED` | compara, escreve, filtra | `src/components/asaas/TransacaoPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/FilaTab.tsx`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>`supabase/functions/asaas-proxy/index.ts`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts` |
 | `status` | `OPEN` | compara | `supabase/functions/_shared/resilience.ts` |
 | `status` | `OVERDUE` | compara | `src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/useAsaas.ts`<br>`src/pages/Asaas.parts.tsx` |
 | `status` | `PENDENTE` | compara | `src/pages/organizacoes/Organizacoes.parts.tsx` |
-| `status` | `PENDING` | compara, escreve, filtra | `src/components/asaas/TransferenciaPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/financial/useDashboardKPIs.ts`<br>`src/hooks/useAsaas.ts`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>… +5 |
-| `status` | `PROCESSING` | compara | `src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
+| `status` | `PENDING` | compara, escreve, filtra | `src/components/asaas/TransacaoPixHistoryPanel.tsx`<br>`src/components/asaas/tabs/CobrancasTabConteudo.tsx`<br>`src/hooks/financial/useDashboardKPIs.ts`<br>`src/hooks/useAsaas.ts`<br>`src/hooks/useAsaasFilaAuditoria.ts`<br>… +5 |
+| `status` | `PROCESSING` | compara | `src/components/asaas/TransacaoPixHistoryPanel.tsx` |
 | `status` | `RECEIVED` | compara, escreve, filtra | `src/components/pix-hub/PixRecebimento.tsx`<br>`src/pages/Asaas.parts.tsx`<br>`supabase/functions/_shared/validation_test.ts`<br>`supabase/functions/gerar-resumo-financeiro-diario/index.ts`<br>`supabase/functions/webhook-simulator/contract_test.ts`<br>… +1 |
 | `status` | `REFUNDED` | escreve | `supabase/functions/asaas-proxy/index.ts` |
 | `status` | `SUBSCRIBED` | compara | `src/components/admin/telemetry/PerformanceAlertsPanel.tsx`<br>`src/hooks/useAprovacoesPendentesCount.ts` |
@@ -1639,7 +1639,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `pago` | compara, escreve, filtra | `src/components/analytics/BenchmarkingSetorial.tsx`<br>`src/components/bi/BIDrillDown.tsx`<br>`src/components/boletos/BoletoPreviewPanel.tsx`<br>`src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>… +45 |
 | `status` | `parcial` | compara | `src/components/clientes/ClienteDetailDialog.tsx`<br>`src/components/cobranca/previsao/risco.ts`<br>`src/components/contas-pagar/ContasPagarTableRow.tsx`<br>`src/components/devolucoes/DevolucoesSinalPanel.tsx`<br>`src/components/fornecedores/FornecedorDetailDialog.tsx`<br>… +1 |
 | `status` | `partial` | compara, escreve | `src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
-| `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentes.tsx`<br>`src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>… +68 |
+| `status` | `pendente` | compara, escreve, filtra | `src/components/aprovacoes/AprovacoesPendentes.tsx`<br>`src/components/aprovacoes/AprovacoesPendentesConteudo.tsx`<br>`src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/asaas/NovaCobrancaDialog.tsx`<br>… +69 |
 | `status` | `pendente_aprovacao` | compara, escreve | `src/components/compras/PedidoCompraForm.tsx`<br>`src/lib/compras/pedidos.ts` |
 | `status` | `pending` | compara, escreve | `src/components/admin/WebhookSimulator.tsx`<br>`src/components/ui/file-upload.tsx`<br>`src/components/ui/ux-validator.tsx`<br>`src/components/ui/ux-validator/ReportModal.tsx`<br>`src/components/ui/ux-validator/helpers.tsx`<br>… +2 |
 | `status` | `pior` | compara | `src/components/analytics/BenchmarkingSetorial.tsx` |
@@ -5835,6 +5835,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 1 | `src/components/admin/FiscalHealthBadge.tsx` |
 | 1 | `src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx` |
 | 120 | `src/components/admin/telemetry/CatalogosTributariosHealthPanel.tsx` |
+| 200 | `src/components/asaas/TransacaoPixDialog.tsx` |
 | 50 | `src/components/centros-custo/CentroCustoHistorico.tsx` |
 | 1000 | `src/components/conciliacao/ConciliacaoExport.tsx` |
 | 50 | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
@@ -6227,9 +6228,12 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Valor deve ser maior que zero | `src/components/asaas/NovaCobrancaDialog.tsx` |
 | Erro ao buscar QR Code | `src/components/asaas/PixQrCodeDialog.tsx` |
 | Informe a nova data de vencimento | `src/components/asaas/SegundaViaDialog.tsx` |
-| A chave Pix informada não é um ${tipoChave} válido | `src/components/asaas/TransferenciaPixDialog.tsx` |
-| Empresa não identificada | `src/components/asaas/TransferenciaPixDialog.tsx` |
-| Preencha valor e chave Pix corretamente | `src/components/asaas/TransferenciaPixDialog.tsx` |
+|                  className= | `src/components/asaas/TransacaoPixDialog.tsx` |
+| A chave Pix informada não é um ${tipoChave} válido | `src/components/asaas/TransacaoPixDialog.tsx` |
+| Empresa não identificada | `src/components/asaas/TransacaoPixDialog.tsx` |
+| Escolha o título (conta a pagar) que este PIX está pagando | `src/components/asaas/TransacaoPixDialog.tsx` |
+| O valor não pode ser maior que o saldo do título (${formatCurrency(teto)}) | `src/components/asaas/TransacaoPixDialog.tsx` |
+| Preencha valor e chave Pix corretamente | `src/components/asaas/TransacaoPixDialog.tsx` |
 | Erro ao gerar relatório:  | `src/components/asaas/tabs/ConfigTab.tsx` |
 | Falha ao copiar resumo | `src/components/audit/AuditDiffView.tsx` |
 | ; import { Button } from  | `src/components/audit/AuditSecurityAlerts.tsx` |
@@ -6286,9 +6290,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao atualizar a transação e ao reverter os vínculos parciais | `src/components/conciliacao/ConciliacaoSplitDialog.tsx` |
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Não foi possível salvar o layout | `src/components/conciliacao/ExtratoLayoutCsvEditor.tsx` |
-| Open Finance não homologado | `src/components/conciliacao/ImportarExtratoDialog.tsx` |
-| Erro ao criar regra | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
-| Não foi possível carregar o extrato real para o preview. | `src/components/conciliacao/RegrasConciliacaoPanel.tsx` |
 | … +1042 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -6377,7 +6378,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8208 testes em 862 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8208 testes em 861 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6681,7 +6682,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +562 linhas — lista completa em `context.json` | | |
+| … +561 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6732,8 +6733,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `src/components/asaas/NovaCobrancaDialogVincularContaReceber.tsx` |
 | `asaas` | `src/components/asaas/PixQrCodeDialog.tsx` |
 | `asaas` | `src/components/asaas/SegundaViaDialog.tsx` |
-| `asaas` | `src/components/asaas/TransferenciaPixDialog.tsx` |
-| `asaas` | `src/components/asaas/TransferenciaPixHistoryPanel.tsx` |
+| `asaas` | `src/components/asaas/TransacaoPixDialog.tsx` |
+| `asaas` | `src/components/asaas/TransacaoPixHistoryPanel.tsx` |
 | `asaas` | `src/components/asaas/WebhooksLogPanel.tsx` |
 | `asaas` | `src/components/asaas/tabs/CobrancasTab.tsx` |
 | `asaas` | `src/components/asaas/tabs/CobrancasTab.types.ts` |
@@ -6749,7 +6750,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `invoke(` | `src/components/cobranca/WhatsAppProativoPanel.tsx` |
 | `invoke(` | `src/components/comprovantes/ComprovanteOCR.tsx` |
 | `.add('row-highlight-flash'` | `src/components/contabilidade/sped-ecf-wizard/crosscheck.ts` |
-| `asaas` | `src/components/contas-pagar/PagarViaPixDialog.tsx` |
 | `invoke(` | `src/components/contas-pagar/RegistrarPagamentoDialog.tsx` |
 | `invoke(` | `src/components/contas-receber/EnviarCobrancaDialog.tsx` |
 | `invoke(` | `src/components/dashboard/PrevisaoIA.tsx` |
@@ -6866,6 +6866,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `asaas` | `src/pages/BoletosHeader.tsx` |
 | `asaas` | `src/pages/Configuracoes.tsx` |
 | `invoke(` | `src/pages/ContadorReadonly.tsx` |
+| `asaas` | `src/pages/ContasPagar.tsx` |
 | `asaas` | `src/pages/Integracoes.tsx` |
 | `asaas` | `src/pages/PixHub.tsx` |
 | `invoke(` | `src/pages/PortalClientePublico.tsx` |
@@ -7068,6 +7069,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | DIALOG: Estorno de Cobrança ASAAS | `src/components/asaas/EstornoDialog.tsx` |
 | Juros, Multa, Desconto | `src/components/asaas/NovaCobrancaDialog.tsx` |
 | Valor, Vencimento e Parcelas */} | `src/components/asaas/NovaCobrancaDialogVincularContaReceber.tsx` |
+| * Busca a recusa de negócio que o asaas-proxy devolve em `motivo`. A mensagem | `src/components/asaas/TransacaoPixDialog.tsx` |
+| producao). Sem motivo de negocio o erro virava toast e o dialogo se fechava | `src/components/asaas/TransacaoPixDialog.tsx` |
+| Abrir pelo título já escolhido (linha da lista) não pode zerar o que o | `src/components/asaas/TransacaoPixDialog.tsx` |
+| Recusa de negócio: a mensagem do servidor já diz o motivo (chave | `src/components/asaas/TransacaoPixDialog.tsx` |
 | reconectar) mantém os dados anteriores e não pode derrubar a página | `src/components/auth/EmpresaGuard.tsx` |
 | E-056: erro de consulta não pode virar "nenhuma sessão ativa". */} | `src/components/auth/MFASettings.tsx` |
 | * HOC de permissão para componentes que só devem montar para quem tem a | `src/components/auth/PermissionGate.hoc.tsx` |
@@ -7301,8 +7306,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | por 10 minutos, então o snapshot não deve prometer mais que isso. | `src/hooks/useGerarEvidenciasStream.ts` |
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
-| Compensação de prejuízos (máximo 30%) | `src/hooks/useIRPJCSLL.ts` |
-| ADCT): 2026 é ano de teste, com destaque apenas informativo. | `src/hooks/useImportacaoXMLNFe.ts` |
-| é apenas informativo (`efeito_tributario=false`). Só a partir de | `src/hooks/useImportacaoXMLNFe.ts` |
-| A lista consultada pela tela é `[...CHAVE_QUERY_NOTAS, empresaId, limite]` | `src/hooks/useImportacaoXMLNFe.ts` |
-| … +961 linhas — lista completa em `context.json` | |
+| … +966 linhas — lista completa em `context.json` | |

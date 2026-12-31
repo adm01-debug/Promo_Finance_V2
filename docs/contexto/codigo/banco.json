@@ -19021,7 +19021,7 @@
      "avaliar_regras_duplicidade_pagar"
     ]
    },
-   "usada_no_front": 22,
+   "usada_no_front": 23,
    "usada_em_edges": [
     "analise-preditiva",
     "copilot-global",
