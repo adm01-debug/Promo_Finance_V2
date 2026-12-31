@@ -12,12 +12,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Plus, Scale } from 'lucide-react';
+import { Download, Plus, Scale } from 'lucide-react';
 import { format } from 'date-fns';
 import { formatCurrency } from '@/lib/formatters';
 import usePerDcomp, { TRANSMISSAO_PER_DCOMP_INDISPONIVEL } from '@/hooks/usePerDcomp';
 import { useCreditosTributarios } from '@/hooks/useCreditosTributarios';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
+import { toast } from 'sonner';
+import {
+  gerarArquivoPerDcomp,
+  nomeArquivoPerDcomp,
+} from '@/lib/tributario/perdcomp/exportacao';
 import { PerDcompStats } from './per-dcomp/PerDcompStats';
 import { PerDcompTable } from './per-dcomp/PerDcompTable';
 import { PerDcompFormDialog, type PerDcompFormData } from './per-dcomp/PerDcompFormDialog';
@@ -55,6 +60,40 @@ export function PerDcompPanel({ empresaId: initialEmpresaId }: Props) {
 
   const { creditos = [] } = useCreditosTributarios(empresaId || undefined);
   const creditosDisponiveis = creditos.filter((c) => c.status === 'disponivel');
+
+  const empresaAtual = empresas.find((e) => e.id === empresaId);
+
+  // So os rascunhos entram: transmissao e cancelamento nao vao para o arquivo.
+  const rascunhos = pedidos.filter((p) => p.status === 'rascunho');
+
+  const handleExportar = () => {
+    if (!empresaAtual?.cnpj) {
+      toast.error('Empresa sem CNPJ cadastrado: o PERDCOMP precisa do CNPJ do declarante.');
+      return;
+    }
+    if (rascunhos.length === 0) {
+      toast.info('Nenhum pedido em rascunho para exportar.');
+      return;
+    }
+    try {
+      const texto = gerarArquivoPerDcomp(
+        { cnpj: empresaAtual.cnpj, razao_social: empresaAtual.razao_social },
+        rascunhos,
+      );
+      const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nomeArquivoPerDcomp({ cnpj: empresaAtual.cnpj });
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(
+        `Arquivo gerado com ${rascunhos.length} pedido(s). Importe no programa PERDCOMP da Receita Federal.`,
+      );
+    } catch (erro) {
+      toast.error(erro instanceof Error ? erro.message : 'Nao foi possivel gerar o arquivo.');
+    }
+  };
 
   const handleCriarPedido = () => {
     if (!empresaId) return;
@@ -106,6 +145,11 @@ export function PerDcompPanel({ empresaId: initialEmpresaId }: Props) {
                 </SelectContent>
               </Select>
             </div>
+
+            <Button variant="outline" disabled={!empresaId || rascunhos.length === 0} onClick={handleExportar}>
+              <Download className="h-4 w-4 mr-2" />
+              Exportar rascunhos
+            </Button>
 
             <Button disabled={!empresaId} onClick={() => setDialogOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
