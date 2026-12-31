@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2553,
- "arestas": 11000,
+ "nos": 2555,
+ "arestas": 11011,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -337,6 +337,11 @@
    "importado_por": 15
   },
   {
+   "modulo": "components/contabilidade",
+   "depende_de": 17,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/contas-pagar",
    "depende_de": 16,
    "importado_por": 2
@@ -345,11 +350,6 @@
    "modulo": "components/contas-receber",
    "depende_de": 15,
    "importado_por": 3
-  },
-  {
-   "modulo": "components/contabilidade",
-   "depende_de": 16,
-   "importado_por": 1
   },
   {
    "modulo": "contexts",

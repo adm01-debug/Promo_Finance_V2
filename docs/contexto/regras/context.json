@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d480f3c602614eea36cb17e56134015c8bd7a1a2",
+  "sha": "ed56c8adc1bfd69fbd88aa191f408a259284a0ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 16:44 UTC",
-  "files_total": 5696,
-  "code_files": 5127,
-  "code_lines": 746537
+  "generated_at": "2026-12-31 19:35 UTC",
+  "files_total": 5703,
+  "code_files": 5134,
+  "code_lines": 746830
  },
  "version": "1.3.2",
- "facts_hash": "1853da4fdeea12b2",
+ "facts_hash": "bdd60212ce2ede45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,8 +384,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1936,
-   ".tsx": 1552,
+   ".ts": 1941,
+   ".tsx": 1554,
    ".sql": 1484,
    ".mjs": 91,
    ".py": 47,
@@ -90588,7 +90588,7 @@
      "situacao_aprovacao_conta",
      "usar_fornecedor_do_singu"
     ],
-    "deps_count": 194
+    "deps_count": 196
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -90654,7 +90654,7 @@
      "registrar_auditoria_config",
      "registrar_recebimento_titulo"
     ],
-    "deps_count": 196
+    "deps_count": 198
    },
    {
     "path": "/contratos",
@@ -96769,7 +96769,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1320,
+  "components_count": 1321,
   "hooks": [
    {
     "name": "useContacts",
@@ -100691,8 +100691,8 @@
   },
   {
    "module": "src/components",
-   "files": 1317,
-   "lines": 214773,
+   "files": 1318,
+   "lines": 214802,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -100928,7 +100928,7 @@
   {
    "module": "src/config",
    "files": 3,
-   "lines": 191,
+   "lines": 190,
    "tables": [],
    "exports": [
     "env.ts: Env, env, edgeFunctionUrl",
@@ -100990,8 +100990,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 511,
-   "lines": 72463,
+   "files": 513,
+   "lines": 72659,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -101387,8 +101387,8 @@
   },
   {
    "module": "src/lib",
-   "files": 638,
-   "lines": 88330,
+   "files": 640,
+   "lines": 88369,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -101987,8 +101987,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 539,
-   "lines": 88897,
+   "files": 541,
+   "lines": 88927,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -102147,6 +102147,7 @@
     "contract-validator.ts: CommonSchemas, validateContract, contractSuccess",
     "correlation.ts: CORRELATION_HEADER, getRequestId, correlationResponseHeaders, correlationHeaders",
     "cors.ts: ambienteLocal, resolverOrigens, origensPermitidas, origemCorsPermitida, origemCors, corsHeadersPara",
+    "cronograma-ibs-cbs.ts: CRONOGRAMA_IBS_CBS, aliquotasDoAno, textoAliquotas",
     "destinatarios-internos.ts: FiltroDestinatarios, filtrarDestinatariosInternos",
     "dre-tributaria.ts: DecomposicaoTributos, EsferaDreMensal, DeducoesDre, DRETributariaCalculada, EntradaDreTributaria, esferaConfiavel",
     "edge-observability.ts: ObservabilityContext, framesDo, capturarExcecaoSentry, segundoPlano, withEdgeObservability",
@@ -102169,8 +102170,7 @@
     "sentry-mascara.ts: mascararTexto, mascararValor, limparEvento",
     "sentry.ts: captureException",
     "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada",
-    "string-utils.ts: timingSafeEqual",
-    "tributario-logic.ts: RegimeTributario, AnexoSimples, PeriodicidadeApuracao, FaturamentoMes, FolhaMes, ParametrosSimulacao"
+    "string-utils.ts: timingSafeEqual"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook e bling-proxy (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid() = NULL e viol …",
@@ -102228,6 +102228,8 @@
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/create-handler-gate_test.ts",
+    "supabase/functions/_shared/cronograma-ibs-cbs.test.ts",
+    "supabase/functions/_shared/cronograma-ibs-cbs.ts",
     "supabase/functions/_shared/destinatarios-internos.ts",
     "supabase/functions/_shared/destinatarios-internos_test.ts",
     "supabase/functions/_shared/dre-tributaria.ts",
@@ -102271,9 +102273,7 @@
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/validation_test.ts",
     "supabase/functions/_shared/versioned-contract.ts",
-    "supabase/functions/_shared/versioned-contract_test.ts",
-    "supabase/functions/_shared/webauthn-challenges.ts",
-    "supabase/functions/_shared/webauthn-regras.ts"
+    "supabase/functions/_shared/versioned-contract_test.ts"
    ]
   },
   {
@@ -109116,8 +109116,9 @@
     "file": "src/components/empresas/empresa-form-model.ts",
     "name": "empresaSchema",
     "kind": "object",
-    "body": "{ cnpj: z.string().min(14, 'CNPJ é obrigatório').max(18, 'CNPJ inválido'), razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'), nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(), sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(), inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), email: z .string() .email('Email inválido') .max(255, 'Máximo 255 caracteres') .optional() .nullable() .or(z.literal('')), endereco: z.string().max(500, 'Máximo 500 caracteres').optional().nullable(), cidade: z.string().max(100, 'Máximo 100 caracteres').optional().nullable(), estado: z.string().max(2, 'Seleci …",
+    "body": "{ cnpj: z .string() .min(14, 'CNPJ é obrigatório') .max(18, 'CNPJ inválido') .refine(validateCNPJ, 'CNPJ inválido'), razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'), nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(), sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(), inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), email: z .string() .email('Email inválido') .max(255, 'Máximo 255 caracteres') .optional() .nullable() .or(z.literal('')), endereco: z.string().max(500, 'Máximo 500 caracteres').optional().nullable(), cidade: z.string().max(100, 'Máximo 100 caracteres').optional().nul …",
     "refines": [
+     "CNPJ inválido",
      "CNAE deve ter entre 2 e 7 dígitos"
     ],
     "chain": []
@@ -117858,6 +117859,10 @@
    {
     "file": "supabase/functions/_shared/cors.ts",
     "msg": "ALLOWED_ORIGINS="
+   },
+   {
+    "file": "supabase/functions/_shared/cronograma-ibs-cbs.ts",
+    "msg": "Sem alíquota de IBS/CBS para o ano ${ano}"
    },
    {
     "file": "supabase/functions/_shared/destinatarios-internos.ts",
@@ -153113,6 +153118,18 @@
    },
    {
     "file": "src/hooks/useRetencoesFonte.ts",
+    "field": "tipo",
+    "value": "cbs",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useRetencoesFonte.ts",
+    "field": "tipo",
+    "value": "ibs",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useRetencoesFonte.ts",
     "field": "status",
     "value": "pendente",
     "kind": "compara"
@@ -161384,8 +161401,8 @@
    {
     "file": "src/hooks/useRetencoesFonte.ts",
     "name": "calcularRetencao",
-    "params": "valorBase: number, tipoRetencao: TipoRetencao, aliquotaCustom?: number",
-    "body": "const aliquota = aliquotaCustom ?? ALIQUOTAS_RETENCAO[tipoRetencao]; return { aliquota, valorRetido: valorBase * aliquota, };"
+    "params": "valorBase: number, tipoRetencao: TipoRetencao, dataFatoGerador: string, aliquotaCustom?: number",
+    "body": "const aliquota = aliquotaCustom ?? aliquotaRetencao(tipoRetencao, dataFatoGerador); return { aliquota, valorRetido: valorBase * aliquota, };"
    },
    {
     "file": "src/hooks/useScimTokens.ts",
@@ -161998,6 +162015,12 @@
     "name": "scorePagador",
     "params": "credito: CreditoExtrato, titulo: TituloCandidato",
     "body": "const cliente = (titulo.cliente_nome ?? '').trim(); if (!cliente) return 0; return calcularSimilaridadeTexto(textoDoCredito(credito), cliente).score;"
+   },
+   {
+    "file": "src/lib/financeiro/saldo-em-aberto.ts",
+    "name": "saldoEmAberto",
+    "params": "valor: number | null | undefined, jaQuitado: number | null | undefined",
+    "body": "return centsToValue(Math.max(0, valueToCents(valor ?? 0) - valueToCents(jaQuitado ?? 0)));"
    },
    {
     "file": "src/lib/financeiro/valor-recebido-efetivo.ts",
@@ -165435,11 +165458,7 @@
    },
    {
     "file": "src/config/reforma-tributaria.ts",
-    "line": "* 11,3%\")."
-   },
-   {
-    "file": "src/config/reforma-tributaria.ts",
-    "line": "* 15/12/2026 (ADCT, EC 132/2023). O TCU calculou e publicou 11,3% como"
+    "line": "* `REF_CBS_2027`: 10,5%, fixada para 2027 pela Resolução do Senado nº 61/2026"
    },
    {
     "file": "src/hooks/useAlertasPreditivos.ts",
@@ -165583,15 +165602,7 @@
    },
    {
     "file": "src/hooks/useRetencoesFonte.ts",
-    "line": "cbs: 0.088, // 8.8% (alíquota padrão)"
-   },
-   {
-    "file": "src/hooks/useRetencoesFonte.ts",
     "line": "csrf: 0.0465, // 4.65%"
-   },
-   {
-    "file": "src/hooks/useRetencoesFonte.ts",
-    "line": "ibs: 0.178, // 17.8% (alíquota padrão)"
    },
    {
     "file": "src/hooks/useRetencoesFonte.ts",
@@ -165772,6 +165783,10 @@
    {
     "file": "src/lib/reforma-tributaria/calcular-tributos.ts",
     "line": "// antigo continua 100% cobrado e a carga cresce; tratar como base zerava"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
+    "line": "/** CBS e IBS (estadual + municipal) do ano como fração: 0.112 = 11,2%. */"
    },
    {
     "file": "src/lib/reforma-tributaria/cronograma-oficial.ts",
@@ -171232,6 +171247,22 @@
     "name": "cancela chamando onCancel"
    },
    {
+    "file": "src/components/empresas/__tests__/empresa-form-model.test.ts",
+    "name": "CNPJ no cadastro de empresa (E029)"
+   },
+   {
+    "file": "src/components/empresas/__tests__/empresa-form-model.test.ts",
+    "name": "aceita CNPJ válido, com ou sem máscara, e o alfanumérico"
+   },
+   {
+    "file": "src/components/empresas/__tests__/empresa-form-model.test.ts",
+    "name": "recusa dígito verificador errado"
+   },
+   {
+    "file": "src/components/empresas/__tests__/empresa-form-model.test.ts",
+    "name": "recusa CPF, que com máscara também tem 14 caracteres"
+   },
+   {
     "file": "src/components/financeiro/__tests__/AnexoList.storage.test.tsx",
     "name": "AnexoList — remoção"
    },
@@ -174876,6 +174907,26 @@
     "name": "sem empresa selecionada vale o papel global de user_roles"
    },
    {
+    "file": "src/hooks/__tests__/aliquotaUnica.test.tsx",
+    "name": "alíquota de CBS/IBS vem de uma fonte só"
+   },
+   {
+    "file": "src/hooks/__tests__/aliquotaUnica.test.tsx",
+    "name": "retenção de %i"
+   },
+   {
+    "file": "src/hooks/__tests__/aliquotaUnica.test.tsx",
+    "name": "retenção: tributos antigos não mudam, e data vazia usa o ano corrente"
+   },
+   {
+    "file": "src/hooks/__tests__/aliquotaUnica.test.tsx",
+    "name": "split de %i"
+   },
+   {
+    "file": "src/hooks/__tests__/aliquotaUnica.test.tsx",
+    "name": "crédito gerado da nota de 2027"
+   },
+   {
     "file": "src/hooks/__tests__/anomaliaPreferencesValidation.test.ts",
     "name": "validateAnomaliaPreferencesPatch — duração"
    },
@@ -174978,6 +175029,22 @@
    {
     "file": "src/hooks/__tests__/anomaliaPreferencesValidation.test.ts",
     "name": "trata severidade ausente como "
+   },
+   {
+    "file": "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
+    "name": "baixa em massa pelo saldo em aberto"
+   },
+   {
+    "file": "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
+    "name": "contas a receber"
+   },
+   {
+    "file": "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
+    "name": "contas a pagar"
+   },
+   {
+    "file": "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
+    "name": "o saldo sai em centavos exatos e nunca fica negativo"
    },
    {
     "file": "src/hooks/__tests__/colunasReligadas.test.tsx",
@@ -186785,7 +186852,7 @@
    },
    {
     "file": "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
-    "name": "propaga a observacao do cenario CBS do TCU"
+    "name": "propaga a observacao do cenario CBS de referencia"
    },
    {
     "file": "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
@@ -186909,7 +186976,7 @@
    },
    {
     "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
-    "name": "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU = REF_CBS_2027)"
+    "name": "deriva a aliquota implicita de CBS/IBS do motor (cenario de referencia = REF_CBS_2027)"
    },
    {
     "file": "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
@@ -187788,6 +187855,18 @@
     "name": "tolerancia de R$ 1 absorve arredondamento e nao esconde R$ 1,01"
    },
    {
+    "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.espelho-edge.test.ts",
+    "name": "alíquotas de IBS/CBS: a tela e o servidor usam o mesmo número"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.espelho-edge.test.ts",
+    "name": "cobrem os mesmos anos"
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.espelho-edge.test.ts",
+    "name": "$ano"
+   },
+   {
     "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
     "name": "cronograma-oficial"
    },
@@ -187829,7 +187908,11 @@
    },
    {
     "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
-    "name": "2027/2028: IBS é "
+    "name": "2027: CBS de 10,4% é "
+   },
+   {
+    "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
+    "name": "2028: IBS é "
    },
    {
     "file": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
@@ -196822,6 +196905,14 @@
    {
     "file": "supabase/functions/_shared/carga-tributaria.test.ts",
     "name": "competencia: ano ou mes ausente ou invalido devolve false"
+   },
+   {
+    "file": "supabase/functions/_shared/cronograma-ibs-cbs.test.ts",
+    "name": "2027 usa a CBS fixada pelo Senado, já com o desconto de 0,1 ponto"
+   },
+   {
+    "file": "supabase/functions/_shared/cronograma-ibs-cbs.test.ts",
+    "name": "o PDF mostra "
    },
    {
     "file": "supabase/functions/_shared/nfe/__tests__/ibscbs_test.ts",
@@ -231200,6 +231291,12 @@
      ],
      "Despesa": [
       "escreve:src/hooks/useRelatoriosData.ts"
+     ],
+     "cbs": [
+      "compara:src/hooks/useRetencoesFonte.ts"
+     ],
+     "ibs": [
+      "compara:src/hooks/useRetencoesFonte.ts"
      ],
      "financeira": [
       "compara:src/hooks/useTrilhaAuditoria.ts"
@@ -276971,7 +277068,7 @@
   },
   "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx": {
    "path": "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
-   "lines": 511,
+   "lines": 514,
    "exports": [
     "function NovaSimulacaoElisaoDialog"
    ],
@@ -281501,7 +281598,7 @@
   },
   "src/components/empresas/empresa-form-model.ts": {
    "path": "src/components/empresas/empresa-form-model.ts",
-   "lines": 103,
+   "lines": 108,
    "exports": [
     "function paraPercentual",
     "function paraFracao",
@@ -281515,8 +281612,9 @@
     {
      "name": "empresaSchema",
      "kind": "object",
-     "body": "{ cnpj: z.string().min(14, 'CNPJ é obrigatório').max(18, 'CNPJ inválido'), razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'), nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(), sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(), inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), email: z .string() .email('Email inválido') .max(255, 'Máximo 255 caracteres') .optional() .nullable() .or(z.literal('')), endereco: z.string().max(500, 'Máximo 500 caracteres').optional().nullable(), cidade: z.string().max(100, 'Máximo 100 caracteres').optional().nullable(), estado: z.string().max(2, 'Seleci …",
+     "body": "{ cnpj: z .string() .min(14, 'CNPJ é obrigatório') .max(18, 'CNPJ inválido') .refine(validateCNPJ, 'CNPJ inválido'), razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'), nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(), sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(), inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), email: z .string() .email('Email inválido') .max(255, 'Máximo 255 caracteres') .optional() .nullable() .or(z.literal('')), endereco: z.string().max(500, 'Máximo 500 caracteres').optional().nullable(), cidade: z.string().max(100, 'Máximo 100 caracteres').optional().nul …",
      "refines": [
+      "CNPJ inválido",
       "CNAE deve ter entre 2 e 7 dígitos"
      ],
      "chain": []
@@ -281561,6 +281659,17 @@
     "aplica RAT do catálogo fiscal quando o CNAE é editado",
     "preserva o RAT persistido ao abrir empresa em edição sem trocar o CNAE",
     "cancela chamando onCancel"
+   ]
+  },
+  "src/components/empresas/__tests__/empresa-form-model.test.ts": {
+   "path": "src/components/empresas/__tests__/empresa-form-model.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "CNPJ no cadastro de empresa (E029)",
+    "aceita CNPJ válido, com ou sem máscara, e o alfanumérico",
+    "recusa dígito verificador errado",
+    "recusa CPF, que com máscara também tem 14 caracteres"
    ]
   },
   "src/components/error/ErrorBoundary.tsx": {
@@ -286091,7 +286200,7 @@
   },
   "src/components/reforma-tributaria/RetencoesFonte.tsx": {
    "path": "src/components/reforma-tributaria/RetencoesFonte.tsx",
-   "lines": 408,
+   "lines": 404,
    "exports": [
     "function RetencoesFonte"
    ],
@@ -291089,14 +291198,13 @@
   },
   "src/config/reforma-tributaria.ts": {
    "path": "src/config/reforma-tributaria.ts",
-   "lines": 33,
+   "lines": 32,
    "exports": [
     "const REF_CBS_2027",
     "const REF_IBS"
    ],
    "percents": [
-    "* 11,3%\").",
-    "* 15/12/2026 (ADCT, EC 132/2023). O TCU calculou e publicou 11,3% como"
+    "* `REF_CBS_2027`: 10,5%, fixada para 2027 pela Resolução do Senado nº 61/2026"
    ]
   },
   "src/config/__tests__/env-lint.test.ts": {
@@ -296142,7 +296250,7 @@
   },
   "src/hooks/useContasPagarLogic.ts": {
    "path": "src/hooks/useContasPagarLogic.ts",
-   "lines": 558,
+   "lines": 563,
    "exports": [
     "function useContasPagarLogic"
    ],
@@ -296315,7 +296423,7 @@
   },
   "src/hooks/useContasReceberLogic.ts": {
    "path": "src/hooks/useContasReceberLogic.ts",
-   "lines": 493,
+   "lines": 495,
    "exports": [
     "function useContasReceberLogic"
    ],
@@ -296501,7 +296609,7 @@
   },
   "src/hooks/useCreditosTributarios.ts": {
    "path": "src/hooks/useCreditosTributarios.ts",
-   "lines": 447,
+   "lines": 442,
    "exports": [
     "interface CreditoTributario",
     "interface CreateCreditoInput",
@@ -303708,14 +303816,14 @@
   },
   "src/hooks/useRetencoesFonte.ts": {
    "path": "src/hooks/useRetencoesFonte.ts",
-   "lines": 332,
+   "lines": 338,
    "exports": [
     "type TipoRetencao",
     "type StatusRetencao",
     "interface RetencaoFonte",
     "interface DARF",
     "const CODIGOS_RECEITA",
-    "const ALIQUOTAS_RETENCAO",
+    "function aliquotaRetencao",
     "function useRetencoesFonte"
    ],
    "tables": [
@@ -303769,6 +303877,16 @@
      "kind": "escreve"
     },
     {
+     "field": "tipo",
+     "value": "cbs",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ibs",
+     "kind": "compara"
+    },
+    {
      "field": "status",
      "value": "pendente",
      "kind": "compara"
@@ -303795,17 +303913,15 @@
    "calc_fns": [
     {
      "name": "calcularRetencao",
-     "params": "valorBase: number, tipoRetencao: TipoRetencao, aliquotaCustom?: number",
-     "body": "const aliquota = aliquotaCustom ?? ALIQUOTAS_RETENCAO[tipoRetencao]; return { aliquota, valorRetido: valorBase * aliquota, };"
+     "params": "valorBase: number, tipoRetencao: TipoRetencao, dataFatoGerador: string, aliquotaCustom?: number",
+     "body": "const aliquota = aliquotaCustom ?? aliquotaRetencao(tipoRetencao, dataFatoGerador); return { aliquota, valorRetido: valorBase * aliquota, };"
     }
    ],
    "temporal": [
     "(parseDateOnly(r.data_vencimento).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)"
    ],
    "percents": [
-    "cbs: 0.088, // 8.8% (alíquota padrão)",
     "csrf: 0.0465, // 4.65%",
-    "ibs: 0.178, // 17.8% (alíquota padrão)",
     "inss: 0.11, // 11%",
     "irrf: 0.015, // 1.5%",
     "iss: 0.05, // 5% (varia por município)"
@@ -305219,7 +305335,7 @@
   },
   "src/hooks/useSplitPayment.ts": {
    "path": "src/hooks/useSplitPayment.ts",
-   "lines": 177,
+   "lines": 165,
    "exports": [
     "type StatusSplitPayment",
     "interface SplitPaymentTransacao",
@@ -306356,6 +306472,19 @@
     "sem empresa selecionada vale o papel global de user_roles"
    ]
   },
+  "src/hooks/__tests__/aliquotaUnica.test.tsx": {
+   "path": "src/hooks/__tests__/aliquotaUnica.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "doc": "Split, retenção e crédito leem a alíquota do cronograma oficial (E023). Antes cada um tinha a sua: a retenção aplicava 8,8% e 17,8% em qualquer ano, e o split de 2028 caía na alíquota de 2033.",
+   "tests": [
+    "alíquota de CBS/IBS vem de uma fonte só",
+    "retenção de %i",
+    "retenção: tributos antigos não mudam, e data vazia usa o ano corrente",
+    "split de %i",
+    "crédito gerado da nota de 2027"
+   ]
+  },
   "src/hooks/__tests__/anomaliaPreferencesValidation.test.ts": {
    "path": "src/hooks/__tests__/anomaliaPreferencesValidation.test.ts",
    "lines": 224,
@@ -306387,6 +306516,18 @@
     "respeita centros de custo silenciados",
     "respeita tipos silenciados",
     "trata severidade ausente como "
+   ]
+  },
+  "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx": {
+   "path": "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "doc": "Baixa em massa lança só o saldo em aberto. Com o valor cheio, um título de 1.000 que já tinha 400 no caixa terminava com 1.400.",
+   "tests": [
+    "baixa em massa pelo saldo em aberto",
+    "contas a receber",
+    "contas a pagar",
+    "o saldo sai em centavos exatos e nunca fica negativo"
    ]
   },
   "src/hooks/__tests__/colunasReligadas.test.tsx": {
@@ -317689,7 +317830,7 @@
     "mantem o aviso do ano-teste ressalvado so quando o regime reduz CBS/IBS",
     "cai no modelo nao-cumulativo quando a receita passa do limite do Simples",
     "soma ICMS/ISS/PIS/COFINS residuais nos anos de transicao",
-    "propaga a observacao do cenario CBS do TCU",
+    "propaga a observacao do cenario CBS de referencia",
     "nao soma a CBS/IBS experimental na carga de 2026 (ano-teste)",
     "avisa que Presumido e Real compartilham o modelo nao-cumulativo",
     "nao afirma que IRPJ/CSLL entram na carga atual de Presumido/Real",
@@ -317727,7 +317868,7 @@
     "ano-teste: CBS/IBS ficam como referencia e nao somam na carga simulada",
     "Simples acima do sublimite: ICMS/ISS fora do DAS e total fecham com a carga atual",
     "respeita o CHECK do banco: aliquota entre 0 e 1 e numericos finitos",
-    "deriva a aliquota implicita de CBS/IBS do motor (cenario TCU = REF_CBS_2027)",
+    "deriva a aliquota implicita de CBS/IBS do motor (cenario de referencia = REF_CBS_2027)",
     "agruparTributos",
     "separa por lado, ordena pela ordem gravada e ignora referencia no total",
     "linhas sem memoria de calculo caem em ",
@@ -318084,6 +318225,20 @@
    ],
    "rule_comments": [
     "fatal (abortar a mutação) ou apenas degradação (avisar via toast)."
+   ]
+  },
+  "src/lib/financeiro/saldo-em-aberto.ts": {
+   "path": "src/lib/financeiro/saldo-em-aberto.ts",
+   "lines": 10,
+   "exports": [
+    "function saldoEmAberto"
+   ],
+   "calc_fns": [
+    {
+     "name": "saldoEmAberto",
+     "params": "valor: number | null | undefined, jaQuitado: number | null | undefined",
+     "body": "return centsToValue(Math.max(0, valueToCents(valor ?? 0) - valueToCents(jaQuitado ?? 0)));"
+    }
    ]
   },
   "src/lib/financeiro/status-titulo.ts": {
@@ -319075,12 +319230,13 @@
   },
   "src/lib/reforma-tributaria/cronograma-oficial.ts": {
    "path": "src/lib/reforma-tributaria/cronograma-oficial.ts",
-   "lines": 211,
+   "lines": 220,
    "exports": [
     "type OrigemValor",
     "interface LinhaCronograma",
     "const CRONOGRAMA_OFICIAL",
-    "function obterLinhaCronograma"
+    "function obterLinhaCronograma",
+    "function fracoesCbsIbs"
    ],
    "errors": [
     "[reforma-tributaria] Sem linha de cronograma para o ano ${ano}"
@@ -319102,6 +319258,7 @@
     "conformidade RT). Nenhum outro arquivo deve declarar sua própria tabela —"
    ],
    "percents": [
+    "/** CBS e IBS (estadual + municipal) do ano como fração: 0.112 = 11,2%. */",
     "ibsMun: (REF_IBS * 0.1) / 2,",
     "ibsMun: (REF_IBS * 0.2) / 2,",
     "ibsMun: (REF_IBS * 0.3) / 2,",
@@ -319138,7 +319295,7 @@
   },
   "src/lib/reforma-tributaria/simulador.ts": {
    "path": "src/lib/reforma-tributaria/simulador.ts",
-   "lines": 139,
+   "lines": 137,
    "exports": [
     "function simularComparativo"
    ],
@@ -319245,9 +319402,19 @@
     "tolerancia de R$ 1 absorve arredondamento e nao esconde R$ 1,01"
    ]
   },
+  "src/lib/reforma-tributaria/__tests__/cronograma-oficial.espelho-edge.test.ts": {
+   "path": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.espelho-edge.test.ts",
+   "lines": 16,
+   "is_test": true,
+   "tests": [
+    "alíquotas de IBS/CBS: a tela e o servidor usam o mesmo número",
+    "cobrem os mesmos anos",
+    "$ano"
+   ]
+  },
   "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts": {
    "path": "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
-   "lines": 91,
+   "lines": 97,
    "is_test": true,
    "tests": [
     "cronograma-oficial",
@@ -319260,7 +319427,8 @@
     "antes de 2026: nenhum tributo novo, residuais 100%",
     "após 2033: mantém o regime pleno (sem extrapolar residual negativo)",
     "todas as linhas declaram origem e fundamento (CBS e IBS)",
-    "2027/2028: IBS é ",
+    "2027: CBS de 10,4% é ",
+    "2028: IBS é ",
     "2026 e 2029+: origem e origemIbs coincidem (ambos lei em 2026, ambos simulado de 2029+)"
    ]
   },
@@ -336707,6 +336875,28 @@
     "notify"
    ]
   },
+  "supabase/functions/_shared/cronograma-ibs-cbs.test.ts": {
+   "path": "supabase/functions/_shared/cronograma-ibs-cbs.test.ts",
+   "lines": 14,
+   "is_test": true,
+   "tests": [
+    "2027 usa a CBS fixada pelo Senado, já com o desconto de 0,1 ponto",
+    "o PDF mostra "
+   ]
+  },
+  "supabase/functions/_shared/cronograma-ibs-cbs.ts": {
+   "path": "supabase/functions/_shared/cronograma-ibs-cbs.ts",
+   "lines": 32,
+   "exports": [
+    "const CRONOGRAMA_IBS_CBS",
+    "function aliquotasDoAno",
+    "function textoAliquotas"
+   ],
+   "errors": [
+    "Sem alíquota de IBS/CBS para o ano ${ano}"
+   ],
+   "doc": "CBS e IBS (estadual + municipal) de cada ano da transição, em %. Espelho de `src/lib/reforma-tributaria/cronograma-oficial.ts`; o teste `cronograma-oficial.espelho-edge.test.ts` reprova se os dois divergirem. 2027: Resolução do Senado nº 61/2026 (10,5%) menos 0,1 ponto do art. 347 da LC 214/2025. De …"
+  },
   "supabase/functions/_shared/destinatarios-internos.ts": {
    "path": "supabase/functions/_shared/destinatarios-internos.ts",
    "lines": 60,
@@ -342577,7 +342767,7 @@
   },
   "supabase/functions/calculo-iva/index.ts": {
    "path": "supabase/functions/calculo-iva/index.ts",
-   "lines": 71
+   "lines": 61
   },
   "supabase/functions/calculo-iva/schema.ts": {
    "path": "supabase/functions/calculo-iva/schema.ts",
@@ -347045,7 +347235,7 @@
   },
   "supabase/functions/gerar-pdf-tributario/index.ts": {
    "path": "supabase/functions/gerar-pdf-tributario/index.ts",
-   "lines": 449,
+   "lines": 450,
    "tables": [
     {
      "table": "user_empresas",
@@ -350418,7 +350608,7 @@
   },
   "supabase/functions/projecao-reforma/index.ts": {
    "path": "supabase/functions/projecao-reforma/index.ts",
-   "lines": 219,
+   "lines": 212,
    "errors": [
     "Unauthorized"
    ]
@@ -362152,10 +362342,71 @@
   }
  },
  "git": {
-  "sha": "d480f3c602614eea36cb17e56134015c8bd7a1a2",
+  "sha": "ed56c8adc1bfd69fbd88aa191f408a259284a0ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "ed56c8a",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)",
+    "files": [
+     "src/components/reforma-tributaria/RetencoesFonte.tsx",
+     "src/hooks/__tests__/aliquotaUnica.test.tsx",
+     "src/hooks/useCreditosTributarios.ts",
+     "src/hooks/useRetencoesFonte.ts",
+     "src/hooks/useSplitPayment.ts",
+     "src/lib/reforma-tributaria/cronograma-oficial.ts"
+    ]
+   },
+   {
+    "sha": "6c63bf3",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)",
+    "files": [
+     "docs/receitafederal/FONTES_NORMATIVAS.md",
+     "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
+     "src/components/reforma-tributaria/GlossarioTooltip.tsx",
+     "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx",
+     "src/config/reforma-tributaria.ts",
+     "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
+     "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
+     "src/lib/reforma-tributaria/__tests__/cronograma-oficial.espelho-edge.test.ts",
+     "src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts",
+     "src/lib/reforma-tributaria/cronograma-oficial.ts",
+     "src/lib/reforma-tributaria/simulador.ts",
+     "src/lib/reforma-tributaria/types.ts",
+     "supabase/functions/_shared/cronograma-ibs-cbs.test.ts",
+     "supabase/functions/_shared/cronograma-ibs-cbs.ts",
+     "supabase/functions/calculo-iva/index.ts",
+     "supabase/functions/gerar-pdf-tributario/index.ts",
+     "supabase/functions/projecao-reforma/index.ts"
+    ]
+   },
+   {
+    "sha": "91ca70d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: baixa em massa lança só o que falta do título (#1546)",
+    "files": [
+     "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
+     "src/hooks/useContasPagarLogic.ts",
+     "src/hooks/useContasReceberLogic.ts",
+     "src/lib/financeiro/saldo-em-aberto.ts"
+    ]
+   },
+   {
+    "sha": "ff65f26",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)",
+    "files": [
+     "src/components/empresas/__tests__/empresa-form-model.test.ts",
+     "src/components/empresas/empresa-form-model.ts"
+    ]
+   },
    {
     "sha": "d480f3c",
     "date": "2026-12-31",
@@ -362452,46 +362703,6 @@
     "files": [
      "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql"
     ]
-   },
-   {
-    "sha": "0b79238",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: volta da migration da #1486 (registro operacional) (#1507)",
-    "files": [
-     "supabase/volta/20261229194000_bitrix24_substituicao_nativa.volta.sql"
-    ]
-   },
-   {
-    "sha": "9dba2f4",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore: volta da pilha desfazer pagamento e cadastro do Singu (main) (#1506)",
-    "files": [
-     "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql"
-    ]
-   },
-   {
-    "sha": "ded2d86",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(nf): NF autorizada grava mesmo sem destino ativo e chave de repetição por pedido [DDL] (#1495)",
-    "files": [
-     "ENSAIO-1494.md",
-     "supabase/migrations/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.sql",
-     "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql"
-    ]
-   },
-   {
-    "sha": "7401648",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(e266): chave do Singu sem video nao derruba mais o lote [DDL] (#1499)",
-    "files": [
-     "ENSAIO-E266-VIDEO.md",
-     "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
-     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -362500,7 +362711,11 @@
     3
    ],
    [
-    "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
+    "src/hooks/useSplitPayment.ts",
+    2
+   ],
+   [
+    "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
    ],
    [
@@ -362528,51 +362743,47 @@
     2
    ],
    [
-    "supabase/volta/20261229235000_nf_autorizada_publica_e_vinculo_ao_pedido.volta.sql",
-    2
-   ],
-   [
-    "src/components/reforma-tributaria/SplitPaymentPanel.tsx",
+    "src/components/reforma-tributaria/RetencoesFonte.tsx",
     1
    ],
    [
-    "src/components/reforma-tributaria/__tests__/SplitPaymentPanel.sem-processado.test.tsx",
+    "src/hooks/__tests__/aliquotaUnica.test.tsx",
     1
    ],
    [
-    "src/hooks/useSplitPayment.ts",
+    "src/hooks/useCreditosTributarios.ts",
     1
    ],
    [
-    "docs/auditoria-branches-261231.md",
+    "src/hooks/useRetencoesFonte.ts",
     1
    ],
    [
-    "src/pages/Integracoes.tsx",
+    "docs/receitafederal/FONTES_NORMATIVAS.md",
     1
    ],
    [
-    "src/pages/tributario/OportunidadesElisao.tsx",
+    "src/components/contabilidade/elisao/NovaSimulacaoElisaoDialog.tsx",
     1
    ],
    [
-    "src/components/providers/NavigationTracker.tsx",
+    "src/components/reforma-tributaria/GlossarioTooltip.tsx",
     1
    ],
    [
-    "src/components/providers/__tests__/NavigationTracker.test.tsx",
+    "src/components/reforma-tributaria/SimuladorCenariosTributarios.tsx",
     1
    ],
    [
-    "env.manifest.json",
+    "src/config/reforma-tributaria.ts",
     1
    ],
    [
-    "src/lib/__tests__/rate-limit-ia.contract.test.ts",
+    "src/lib/contabilidade/__tests__/simulacao-regimes.test.ts",
     1
    ],
    [
-    "supabase/functions/expert-agent/index.ts",
+    "src/lib/contabilidade/__tests__/tributos-detalhados.test.ts",
     1
    ]
   ]

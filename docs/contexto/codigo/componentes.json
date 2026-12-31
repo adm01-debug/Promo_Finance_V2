@@ -5390,7 +5390,7 @@
     "NovaSimulacaoElisaoDialog"
    ],
    "export_default": null,
-   "linhas": 510,
+   "linhas": 513,
    "dominio": "components/contabilidade",
    "hooks_locais": [
     "useAuth"
@@ -10881,7 +10881,7 @@
     "RetencoesFonte"
    ],
    "export_default": "RetencoesFonte",
-   "linhas": 407,
+   "linhas": 403,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",

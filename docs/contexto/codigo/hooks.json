@@ -3730,7 +3730,7 @@
    "hooks_exportados": [
     "useContasPagarLogic"
    ],
-   "linhas": 557,
+   "linhas": 562,
    "dominio": "hooks",
    "tabelas": [
     "contas_pagar",
@@ -3771,7 +3771,7 @@
    "usado_por_arquivos": [
     "src/pages/ContasPagar.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useContasPagarLogic.types.ts",
@@ -3811,7 +3811,7 @@
    "hooks_exportados": [
     "useContasReceberLogic"
    ],
-   "linhas": 492,
+   "linhas": 494,
    "dominio": "hooks",
    "tabelas": [
     "contas_receber"
@@ -3847,7 +3847,7 @@
     "src/pages/ContasReceberConteudo.types.ts",
     "src/pages/ContasReceberConteudoConteudo.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useContratos.ts",
@@ -3932,7 +3932,7 @@
     "useCreditosPorChaves",
     "useCreditosTributarios"
    ],
-   "linhas": 446,
+   "linhas": 441,
    "dominio": "hooks",
    "tabelas": [
     "creditos_tributarios",
@@ -3959,7 +3959,7 @@
     "src/components/reforma-tributaria/RelatoriosContabeisTributarios.tsx",
     "src/components/reforma-tributaria/RelatoriosContabeisTributariosTabs.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useCronJobLogs.ts",
@@ -7950,7 +7950,7 @@
    "hooks_exportados": [
     "useRetencoesFonte"
    ],
-   "linhas": 331,
+   "linhas": 337,
    "dominio": "hooks",
    "tabelas": [
     "darfs",
@@ -7975,7 +7975,7 @@
     "src/components/reforma-tributaria/retencoes/ResumoPorTipoGrid.tsx",
     "src/components/reforma-tributaria/retencoes/RetencoesTable.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useRiscoCreditoCliente.ts",
@@ -8666,7 +8666,7 @@
    "hooks_exportados": [
     "useSplitPayment"
    ],
-   "linhas": 176,
+   "linhas": 164,
    "dominio": "hooks",
    "tabelas": [
     "split_payment_transacoes"
@@ -8683,7 +8683,7 @@
    "usado_por_arquivos": [
     "src/components/reforma-tributaria/SplitPaymentPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSSO.ts",

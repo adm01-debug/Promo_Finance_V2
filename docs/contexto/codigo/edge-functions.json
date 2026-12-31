@@ -131,6 +131,8 @@
   "supabase/functions/_shared/credito/regras.ts",
   "supabase/functions/_shared/credito/regras_test.ts",
   "supabase/functions/_shared/credito/schemas.ts",
+  "supabase/functions/_shared/cronograma-ibs-cbs.test.ts",
+  "supabase/functions/_shared/cronograma-ibs-cbs.ts",
   "supabase/functions/_shared/destinatarios-internos.ts",
   "supabase/functions/_shared/destinatarios-internos_test.ts",
   "supabase/functions/_shared/dre-tributaria.ts",
@@ -830,7 +832,7 @@
    "nome": "calculo-iva",
    "entrada": "supabase/functions/calculo-iva/index.ts",
    "arquivos": 2,
-   "linhas": 72,
+   "linhas": 62,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -844,6 +846,7 @@
    "usa_shared": [
     "auth-guard.ts",
     "cors.ts",
+    "cronograma-ibs-cbs.ts",
     "edge-observability.ts",
     "http-errors.ts",
     "validation.ts"
@@ -2534,7 +2537,7 @@
    "nome": "gerar-pdf-tributario",
    "entrada": "supabase/functions/gerar-pdf-tributario/index.ts",
    "arquivos": 3,
-   "linhas": 532,
+   "linhas": 533,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2563,6 +2566,7 @@
     "contract-validator.ts",
     "correlation.ts",
     "cors.ts",
+    "cronograma-ibs-cbs.ts",
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",
@@ -3864,7 +3868,7 @@
    "nome": "projecao-reforma",
    "entrada": "supabase/functions/projecao-reforma/index.ts",
    "arquivos": 2,
-   "linhas": 231,
+   "linhas": 224,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3878,6 +3882,7 @@
    "usa_shared": [
     "correlation.ts",
     "cors.ts",
+    "cronograma-ibs-cbs.ts",
     "edge-observability.ts",
     "http-errors.ts",
     "observability.ts",

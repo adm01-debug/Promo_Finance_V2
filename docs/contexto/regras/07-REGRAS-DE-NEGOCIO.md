@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d480f3c602` · branch `main` · 2026-12-31 16:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed56c8adc1` · branch `main` · 2026-12-31 19:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1675,7 +1675,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
 | `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| … +332 linhas — lista completa em `context.json` | | | |
+| … +334 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2049,9 +2049,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
 - **empresaSchema** (`src/components/empresas/empresa-form-model.ts`, z.object):
   ```ts
-  { cnpj: z.string().min(14, 'CNPJ é obrigatório').max(18, 'CNPJ inválido'), razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'), nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(), sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(), inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), email: z .string() .email('Email inválido') .max(255, 'Máximo 255 caracteres') .optional() .nullable() .or(z.literal('')), endereco: z.string().max(500, 'Máximo 500 caracteres').optional().nullable(), cidade: z.string().max(100, 'Máximo 100 caracteres').optional().nullable(), estado: z.string().max(2, 'Seleci …
+  { cnpj: z .string() .min(14, 'CNPJ é obrigatório') .max(18, 'CNPJ inválido') .refine(validateCNPJ, 'CNPJ inválido'), razao_social: z.string().min(3, 'Razão Social é obrigatória').max(255, 'Máximo 255 caracteres'), nome_fantasia: z.string().max(255, 'Máximo 255 caracteres').optional().nullable(), sigla: z.string().max(10, 'Máximo 10 caracteres').optional().nullable(), inscricao_estadual: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), telefone: z.string().max(20, 'Máximo 20 caracteres').optional().nullable(), email: z .string() .email('Email inválido') .max(255, 'Máximo 255 caracteres') .optional() .nullable() .or(z.literal('')), endereco: z.string().max(500, 'Máximo 500 caracteres').optional().nullable(), cidade: z.string().max(100, 'Máximo 100 caracteres').optional().nul …
   ```
-  - Regras cruzadas (refine): “CNAE deve ter entre 2 e 7 dígitos”
+  - Regras cruzadas (refine): “CNPJ inválido” · “CNAE deve ter entre 2 e 7 dígitos”
 - **transferenciaSchema** (`src/components/financeiro/TransferenciaDialog.tsx`, z.object, encadeia refine):
   ```ts
   { empresa_id: z.string().min(1, 'Selecione a empresa'), conta_origem_id: z.string().min(1, 'Selecione a conta de origem'), conta_destino_id: z.string().min(1, 'Selecione a conta de destino'), valor: z.number().positive('Valor deve ser maior que zero'), data_transferencia: z.string().min(1, 'Data é obrigatória'), descricao: z.string().optional(), }
@@ -3570,9 +3570,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const agora = new Date(); const [horas, minutos] = hora.split(':').map(Number); const proximo = new Date(agora); proximo.setHours(horas, minutos, 0, 0); if (proximo <= agora) { switch (frequencia) { case 'diario': proximo.setDate(proximo.getDate() + 1); break; case 'semanal': proximo.setDate(proximo.getDate() + 7); break; case 'mensal': proximo.setMonth(proximo.getMonth() + 1); break; } } if (frequencia === 'semanal' && diaSemana !== null && diaSemana !== undefined) { const diaAtual = proximo.ge …
   ```
-- **calcularRetencao(valorBase: number, tipoRetencao: TipoRetencao, aliquotaCustom?: number)** — `src/hooks/useRetencoesFonte.ts`
+- **calcularRetencao(valorBase: number, tipoRetencao: TipoRetencao, dataFatoGerador: string, aliquotaCustom?: number)** — `src/hooks/useRetencoesFonte.ts`
   ```
-  const aliquota = aliquotaCustom ?? ALIQUOTAS_RETENCAO[tipoRetencao]; return { aliquota, valorRetido: valorBase * aliquota, };
+  const aliquota = aliquotaCustom ?? aliquotaRetencao(tipoRetencao, dataFatoGerador); return { aliquota, valorRetido: valorBase * aliquota, };
   ```
 - **generateToken()** — `src/hooks/useScimTokens.ts`
   ```
@@ -3981,6 +3981,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **scorePagador(credito: CreditoExtrato, titulo: TituloCandidato)** — `src/lib/financeiro/conciliacao-extrato.ts`
   ```
   const cliente = (titulo.cliente_nome ?? '').trim(); if (!cliente) return 0; return calcularSimilaridadeTexto(textoDoCredito(credito), cliente).score;
+  ```
+- **saldoEmAberto(valor: number | null | undefined, jaQuitado: number | null | undefined)** — `src/lib/financeiro/saldo-em-aberto.ts`
+  ```
+  return centsToValue(Math.max(0, valueToCents(valor ?? 0) - valueToCents(jaQuitado ?? 0)));
   ```
 - **valorRecebidoEfetivo(c: { valor_recebido?: number | null; valor?: number | null; metadata?: unknown; })** — `src/lib/financeiro/valor-recebido-efetivo.ts`
   ```
@@ -5050,8 +5054,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `transition={{ delay: i * 0.1 }}` | `src/components/ui/skeleton.tsx` |
 | `transition={{ delay: rowIndex * 0.05 }}` | `src/components/ui/skeleton.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/vendedores/VendedorDashboard.tsx` |
-| `* 11,3%").` | `src/config/reforma-tributaria.ts` |
-| `* 15/12/2026 (ADCT, EC 132/2023). O TCU calculou e publicou 11,3% como` | `src/config/reforma-tributaria.ts` |
+| `* `REF_CBS_2027`: 10,5%, fixada para 2027 pela Resolução do Senado nº 61/2026` | `src/config/reforma-tributaria.ts` |
 | `.reduce((acc, d) => acc + d.valor * 0.02, 0); // 2% de desconto estimado` | `src/hooks/useAlertasPreditivos.ts` |
 | `dados.saldoAtual > dados.despesasPrevistas.reduce((acc, d) => acc + d.valor, 0) * 0.5` | `src/hooks/useAlertasPreditivos.ts` |
 | `impactoFinanceiro: (ap.total_geral \|\| 0) * 0.2,` | `src/hooks/useAuditoriaCompliance.ts` |
@@ -5087,9 +5090,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `// Aproximação da SELIC mensal (0.9% ao mês)` | `src/hooks/usePerDcomp.ts` |
 | `const tolPct = receitaDre * 0.01; // 1% de tolerância para arredondamento e classificação` | `src/hooks/usePreValidacaoSped.ts` |
 | `// Dados 100% reais (operacoes_tributaveis + apuracoes_tributarias)` | `src/hooks/useReformaTributaria.ts` |
-| `cbs: 0.088, // 8.8% (alíquota padrão)` | `src/hooks/useRetencoesFonte.ts` |
 | `csrf: 0.0465, // 4.65%` | `src/hooks/useRetencoesFonte.ts` |
-| `ibs: 0.178, // 17.8% (alíquota padrão)` | `src/hooks/useRetencoesFonte.ts` |
 | `inss: 0.11, // 11%` | `src/hooks/useRetencoesFonte.ts` |
 | `irrf: 0.015, // 1.5%` | `src/hooks/useRetencoesFonte.ts` |
 | `iss: 0.05, // 5% (varia por município)` | `src/hooks/useRetencoesFonte.ts` |
@@ -5135,6 +5136,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `* Reducao do catalogo nunca extrapola 0-100%: valor ausente ou corrompido vira` | `src/lib/nfe/grupo-ibscbs-item.ts` |
 | `// (ver cronograma-oficial.ts). Antes de 2029 valem 100%, ou seja, o tributo` | `src/lib/reforma-tributaria/calcular-tributos.ts` |
 | `// antigo continua 100% cobrado e a carga cresce; tratar como base zerava` | `src/lib/reforma-tributaria/calcular-tributos.ts` |
+| `/** CBS e IBS (estadual + municipal) do ano como fração: 0.112 = 11,2%. */` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
 | `ibsMun: (REF_IBS * 0.1) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
 | `ibsMun: (REF_IBS * 0.2) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
 | `ibsMun: (REF_IBS * 0.3) / 2,` | `src/lib/reforma-tributaria/cronograma-oficial.ts` |
@@ -5211,7 +5213,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `const irpjBase = lucroReal * 0.15;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisCredito = baseCreditos * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
 | `const pisDebito = baseNormalPisCofins * 0.0165;` | `src/lib/tributario/calculadora/lucro-real.ts` |
-| … +205 linhas — lista completa em `context.json` | |
+| `if (baseCreditos < receitaLiquida * 0.3)` | `src/lib/tributario/calculadora/lucro-real.ts` |
+| `const cofinsAntigo = receita * 0.076 * fase.cofinsResidual;` | `src/lib/tributario/calculadora/reforma-tributaria.ts` |
+| … +203 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -6290,7 +6294,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao atualizar a transação e ao reverter os vínculos parciais | `src/components/conciliacao/ConciliacaoSplitDialog.tsx` |
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Não foi possível salvar o layout | `src/components/conciliacao/ExtratoLayoutCsvEditor.tsx` |
-| … +1042 linhas — lista completa em `context.json` | |
+| … +1043 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6378,7 +6382,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8219 testes em 865 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8238 testes em 870 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6556,6 +6560,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/audit-diff.test.ts` | 13 | audit-diff · computeDiff · objetos vazios ou nulos → diff vazio · classifica added/removed/changed/unchanged … |
 | `src/lib/__tests__/magic-bytes.test.ts` | 13 | detectarTipo · identifica PDF, PNG e ZIP/XLSX pelas assinaturas · identifica executáveis: PE, ELF e shebang · identifica texto UTF-8 e XML … |
 | `src/lib/arquitetura/__tests__/conformidade-arquitetura.test.ts` | 13 | manifesto de arquitetura · declara exatamente 12 módulos e 4 camadas · não possui ids duplicados · distribui os módulos entre todas as camadas … |
+| `src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts` | 13 | cronograma-oficial · 2029-2032: residual de ICMS/ISS + fração de IBS (sobre REF_IBS) fecham em 100% · 2029-2032: CBS sem o desconto de transição (REF_CBS_2027 pleno, art. 347 só vale 2027/2028) · 2026 e 2027-2028: IBS total (UF+Mun) é 0,1% … |
 | `src/lib/reforma-tributaria/__tests__/regimes-ordem-beneficios.test.ts` | 13 | aplicarOrdemBeneficios (art. 7o-A da LC 214/2025) · compõe reduções em cascata em vez de somar percentuais · devolve a redução isolada quando há um único benefício · não reduz nada sem benefício e satura em 100% … |
 | `src/lib/tributario/__tests__/catalogos-coerencia-mva.test.ts` | 13 | coerência do catálogo de MVA/ST · não acusa divergência quando o catálogo está íntegro · acusa NCM sujeito à ST sem protocolo vigente · acusa MVA fora dos limites defensivos … |
 | `src/lib/tributario/__tests__/conciliacao-extrato.test.ts` | 13 | conciliacao-extrato (etapa 89) · parseCsv · parseia CSV com virgula · parseia CSV com ponto-e-virgula … |
@@ -6582,7 +6587,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/filterHydrationTelemetry.test.ts` | 12 | filterHydrationTelemetry · registra evento com timestamp ISO · filtra falhas via getHydrationFailures · mantém buffer FIFO limitado a 100 eventos … |
 | `src/lib/__tests__/sefaz-rejection-monitor.test.ts` | 12 | sefaz-rejection-monitor · retorna null quando não há rejeições suficientes · gera alerta tipo aviso ao atingir limite mínimo · gera alerta crítico ao atingir limite superior … |
 | `src/lib/__tests__/sefaz-sem-status-fabricado.test.ts` | 12 | SEFAZ não fabrica status (F11) · sem nada gravado, o status é desconhecido — não  · status gravado sem lastCheck não vira 01/01/1970 · registro gravado pela versão que sorteava status é descartado na leitura … |
-| `src/lib/reforma-tributaria/__tests__/cronograma-oficial.test.ts` | 12 | cronograma-oficial · 2029-2032: residual de ICMS/ISS + fração de IBS (sobre REF_IBS) fecham em 100% · 2029-2032: CBS sem o desconto de transição (REF_CBS_2027 pleno, art. 347 só vale 2027/2028) · 2026 e 2027-2028: IBS total (UF+Mun) é 0,1% … |
 | `src/lib/sso/__tests__/sandbox-csv.test.ts` | 12 | parseBulkCsv · parse cabeçalho + groups com pipe · detecta delimitador ; · reporta erro quando faltam colunas … |
 | `src/lib/tributario/__tests__/alertas-fiscais-pdf.test.ts` | 12 | linhasAlertas · gera uma linha por alerta com nota, regra e fundamento · distingue dois itens da mesma nota com o mesmo cClassTrib · sem alerta nao gera linha … |
 | `src/lib/tributario/__tests__/catalogos-coerencia-ncm.test.ts` | 12 | coerência NCM — catálogo espelho · não acusa divergência quando o banco espelha a TIPI · catálogo vazio acusa todos os NCMs da TIPI como ausentes · coerência NCM — detecção de drift … |
@@ -6682,7 +6686,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +565 linhas — lista completa em `context.json` | | |
+| … +570 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

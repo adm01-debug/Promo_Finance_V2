@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d480f3c602614eea36cb17e56134015c8bd7a1a2` (2026-12-31T15:56:03Z).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed56c8adc1bfd69fbd88aa191f408a259284a0ee` (2026-12-31T17:14:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3489), SQL (1484), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3496), SQL (1484), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5663 |
-| arquivos_codigo | 3642 |
-| linhas_codigo | 610725 |
+| arquivos_total | 5670 |
+| arquivos_codigo | 3649 |
+| linhas_codigo | 611011 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1324 |
 | cron_jobs | 42 |
-| testes | 1143 |
+| testes | 1148 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (135)
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (326), src/components (28), src/pages (6)
-- servicos_logica: src/lib (351), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (755), outro (170), co-localizado (*.test) (126)
+- servicos_logica: src/lib (352), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (759), outro (170), co-localizado (*.test) (127)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -112,7 +112,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/brazilian-validators | 0 | 0 | 9 | 0 | 0 | 0 |
 | lib/contabil | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/export-contabil | 0 | 0 | 8 | 0 | 0 | 0 |
-| lib/financeiro | 0 | 0 | 5 | 0 | 0 | 2 |
+| lib/financeiro | 0 | 0 | 6 | 0 | 0 | 2 |
 | lib/ofx-parser | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/pdf-generator | 0 | 0 | 5 | 0 | 0 | 0 |
 | lib/reforma-tributaria | 0 | 0 | 10 | 0 | 0 | 0 |
@@ -507,21 +507,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (20)
-- src/integrations/supabase/types.ts (18)
-- package.json (17)
-- bun.lock (15)
-- scripts/integrity/baseline/schema-counts.json (14)
-- .github/workflows/ci.yml (13)
-- .env.example (10)
-- docs/ci/README.md (10)
-- src/pages/Relatorios.tsx (10)
-- supabase/functions/_shared/create-handler-gate_test.ts (10)
-- supabase/functions/_shared/testing/contracts.registry.ts (10)
-- scripts/integrity/baseline/expected-policies.json (9)
-- docs/FUNCIONALIDADES_SEM_UI.md (8)
-- docs/RUNBOOK.md (8)
-- scripts/automation.config.json (8)
+- env.manifest.json (17)
+- src/integrations/supabase/types.ts (16)
+- package.json (15)
+- bun.lock (13)
+- scripts/integrity/baseline/schema-counts.json (12)
+- .github/workflows/ci.yml (11)
+- .env.example (8)
+- docs/ci/README.md (8)
+- src/pages/Relatorios.tsx (8)
+- supabase/functions/_shared/create-handler-gate_test.ts (8)
+- supabase/functions/_shared/testing/contracts.registry.ts (8)
+- scripts/integrity/baseline/expected-policies.json (7)
+- src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
+- docs/FUNCIONALIDADES_SEM_UI.md (6)
+- docs/RUNBOOK.md (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -703,6 +703,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `ed56c8a` fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)
+- 2026-12-31 `6c63bf3` fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)
+- 2026-12-31 `91ca70d` fix: baixa em massa lança só o que falta do título (#1546)
+- 2026-12-31 `ff65f26` fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)
 - 2026-12-31 `d480f3c` fix: split payment deixa de gravar retenção que não aconteceu (#1544)
 - 2026-12-31 `bba9330` infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)
 - 2026-12-31 `e1fba12` chore: registra a auditoria de branches de 2026-12-31 (#1536)
@@ -714,10 +718,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `a3c8540` fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)
 - 2026-12-31 `bd09403` fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)
 - 2026-12-31 `83dd3ef` chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)
-- 2026-12-30 `6920767` feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)
-- 2026-12-30 `71504fc` fix: card PER/DCOMP abre a tela que ja funciona (#1523)
-- 2026-12-31 `e9faf39` [DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)
-- 2026-12-30 `086bb5f` docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

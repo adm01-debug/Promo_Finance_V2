@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d480f3c602614eea36cb17e56134015c8bd7a1a2",
+  "commit": "ed56c8adc1bfd69fbd88aa191f408a259284a0ee",
   "branch": "main",
-  "data_commit": "2026-12-31T15:56:03Z",
+  "data_commit": "2026-12-31T17:14:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed56c8a",
+    "data": "2026-12-31",
+    "assunto": "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)"
+   },
+   {
+    "sha": "6c63bf3",
+    "data": "2026-12-31",
+    "assunto": "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)"
+   },
+   {
+    "sha": "91ca70d",
+    "data": "2026-12-31",
+    "assunto": "fix: baixa em massa lança só o que falta do título (#1546)"
+   },
+   {
+    "sha": "ff65f26",
+    "data": "2026-12-31",
+    "assunto": "fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)"
+   },
    {
     "sha": "d480f3c",
     "data": "2026-12-31",
@@ -111,216 +131,188 @@
     "sha": "db8f109",
     "data": "2026-12-30",
     "assunto": "fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)"
-   },
-   {
-    "sha": "84dd9a5",
-    "data": "2026-12-30",
-    "assunto": "fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)"
-   },
-   {
-    "sha": "b587d5e",
-    "data": "2026-12-29",
-    "assunto": "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)"
-   },
-   {
-    "sha": "3b6736c",
-    "data": "2026-12-29",
-    "assunto": "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)"
-   },
-   {
-    "sha": "5b06b62",
-    "data": "2026-12-29",
-    "assunto": "fix(registro): recupera a migration 194000 perdida na #1490 (esta em producao, nao esta na main) (#1510)"
    }
   ],
-  "arquivos_mudados_7d": 1434,
+  "arquivos_mudados_7d": 1450,
   "pastas_mais_mudadas_30d": [
    {
-    "pasta": "src/lib/tributario",
-    "mudancas": 735
-   },
-   {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 549
+    "mudancas": 275
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 493
-   },
-   {
-    "pasta": "src/components/contabilidade",
-    "mudancas": 407
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 397
-   },
-   {
-    "pasta": "src/pages/tributario",
-    "mudancas": 394
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 349
-   },
-   {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 345
-   },
-   {
-    "pasta": "src/components/tributario",
-    "mudancas": 321
-   },
-   {
-    "pasta": "src/components/reforma-tributaria",
-    "mudancas": 313
+    "pasta": "src/lib/tributario",
+    "mudancas": 263
    },
    {
     "pasta": "src/vendor/promo-tarefas",
     "mudancas": 200
    },
    {
+    "pasta": "src/components/admin",
+    "mudancas": 189
+   },
+   {
+    "pasta": "src/pages/tributario",
+    "mudancas": 172
+   },
+   {
+    "pasta": "src/components/contabilidade",
+    "mudancas": 170
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 157
+   },
+   {
+    "pasta": "src/components/reforma-tributaria",
+    "mudancas": 152
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 137
+   },
+   {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 137
+   },
+   {
+    "pasta": "src/components/tributario",
+    "mudancas": 129
+   },
+   {
+    "pasta": "supabase/tests/sql",
+    "mudancas": 86
+   },
+   {
     "pasta": "src/components/contas-receber",
-    "mudancas": 184
+    "mudancas": 83
+   },
+   {
+    "pasta": "src/components/contas-pagar",
+    "mudancas": 72
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 143
-   },
-   {
-    "pasta": "src/components/nfe",
-    "mudancas": 132
-   },
-   {
-    "pasta": "src/components/conciliacao",
-    "mudancas": 122
+    "mudancas": 63
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 17
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 15
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".env.example",
-    "mudancas": 10
+    "mudancas": 8
    },
    {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 10
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/Relatorios.tsx",
-    "mudancas": 10
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
-    "mudancas": 10
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 10
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
-    "mudancas": 9
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/admin/AlcadaPagamentoAdmin.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/FUNCIONALIDADES_SEM_UI.md",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "docs/RUNBOOK.md",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/layout/sidebar/sidebarNavGroupsData.ts",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/reforma-tributaria/ApuracaoMensal.tsx",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useConciliacaoTributaria.ts",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "src/lib/navigation.ts",
-    "mudancas": 8
+    "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
-    "mudancas": 8
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
     "commits": 9
-   },
-   {
-    "autor": "Copilot App",
-    "commits": 3
-   },
-   {
-    "autor": "Claude",
-    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5663,
-  "arquivos_codigo": 3642,
-  "linhas_codigo": 610725,
+  "arquivos_total": 5670,
+  "arquivos_codigo": 3649,
+  "linhas_codigo": 611011,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -332,7 +324,7 @@
   "tabelas": 393,
   "migrations": 1324,
   "cron_jobs": 42,
-  "testes": 1143,
+  "testes": 1148,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -715,20 +707,20 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1317,
-   "linhas": 213456
+   "arquivos": 1318,
+   "linhas": 213484
   },
   "src/config": {
    "arquivos": 3,
-   "linhas": 188
+   "linhas": 187
   },
   "src/contexts": {
    "arquivos": 8,
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 511,
-   "linhas": 71952
+   "arquivos": 513,
+   "linhas": 72146
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -739,8 +731,8 @@
    "linhas": 25041
   },
   "src/lib": {
-   "arquivos": 638,
-   "linhas": 87692
+   "arquivos": 640,
+   "linhas": 87729
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -763,8 +755,8 @@
    "linhas": 1070
   },
   "supabase/functions": {
-   "arquivos": 539,
-   "linhas": 88358
+   "arquivos": 541,
+   "linhas": 88386
   },
   "supabase/provas": {
    "arquivos": 1,
