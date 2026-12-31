@@ -1,20 +1,19 @@
 /**
  * src/config/reforma-tributaria.ts — parâmetros de referência da Reforma
- * Tributária que a lei ainda não fixou em valor definitivo.
+ * Tributária.
  *
- * `REF_CBS_2027`: o Senado define a alíquota de referência da CBS até
- * 15/12/2026 (ADCT, EC 132/2023). O TCU calculou e publicou 11,3% como
- * metodologia de referência (processo TC 006.529/2026-7) — não é a alíquota
- * legal final. Ver docs/receitafederal/FONTES_NORMATIVAS.md.
+ * `REF_CBS_2027`: 10,5%, fixada para 2027 pela Resolução do Senado nº 61/2026
+ * (art. 1º) e confirmada pelo Ato Conjunto RFB/CGIBS nº 29/2026 (art. 2º). De
+ * 2028 em diante o valor ainda será fixado ano a ano; até lá, repete o de 2027
+ * como estimativa. Ver docs/receitafederal/FONTES_NORMATIVAS.md.
  *
  * `REF_IBS`: não há fonte oficial única confirmada nesta sessão (ver
  * discrepância registrada em docs/receitafederal/FONTES_NORMATIVAS.md).
  * Mantido como estimativa herdada até a Resolução do Senado publicar o
  * valor.
  *
- * Ambos são sobrescrevíveis por env para re-simular sem redeploy de código
- * quando o valor legal for publicado (ADR-003, risco "Senado fixa CBS ≠
- * 11,3%").
+ * Ambos são sobrescrevíveis por env para re-simular sem mudar o código
+ * (ADR-003).
  */
 
 import { env } from '@/config/env';
@@ -25,8 +24,8 @@ function overrideNumerico(valor: string | undefined, padrao: number): number {
   return Number.isFinite(parsed) ? parsed : padrao;
 }
 
-/** % CBS plena a partir de 2027 — origem: simulado (TCU, pendente do Senado). */
-export const REF_CBS_2027 = overrideNumerico(env.RT_REF_CBS, 11.3);
+/** % CBS de referência — origem: lei em 2027; estimativa de 2028 em diante. */
+export const REF_CBS_2027 = overrideNumerico(env.RT_REF_CBS, 10.5);
 
 /** % IBS plena em 2033 (soma UF+Mun) — origem: simulado, sem fonte confirmada. */
 export const REF_IBS = overrideNumerico(env.RT_REF_IBS, 17.7);

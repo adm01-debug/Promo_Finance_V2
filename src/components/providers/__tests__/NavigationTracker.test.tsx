@@ -5,9 +5,8 @@ import type { NavigateFunction } from 'react-router-dom';
 import { __resetScrollMemoryForTests } from '@/lib/scrollMemory';
 import { registerUnsavedGuard } from '@/lib/unsaved-guard';
 
-vi.mock('@/hooks/useRecentItems', () => ({
-  useRecentItems: () => ({ addRecentItem: vi.fn() }),
-}));
+const { addRecentItem } = vi.hoisted(() => ({ addRecentItem: vi.fn() }));
+vi.mock('@/hooks/useRecentItems', () => ({ useRecentItems: () => ({ addRecentItem }) }));
 const authState = vi.hoisted(() => ({ currentEmpresaId: null as string | null }));
 vi.mock('@/hooks/useAuth', () => ({
   useAuth: () => ({ hasRole: () => true, currentEmpresaId: authState.currentEmpresaId }),
@@ -69,6 +68,26 @@ describe('NavigationTracker — restauração de scroll (N-019)', () => {
 
     expect(scrollTo).toHaveBeenCalledWith(0, 1234);
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+  });
+});
+
+describe('NavigationTracker — recente guarda o filtro da tela (N-197)', () => {
+  it('entrega a query ao abrir a tela e quando o filtro muda', () => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    addRecentItem.mockClear();
+    renderTracker('/contas-pagar?status=vencido');
+    expect(addRecentItem).toHaveBeenLastCalledWith(
+      '/contas-pagar',
+      expect.any(String),
+      '?status=vencido'
+    );
+
+    act(() => nav('/contas-pagar?status=pago'));
+    expect(addRecentItem).toHaveBeenLastCalledWith(
+      '/contas-pagar',
+      expect.any(String),
+      '?status=pago'
+    );
   });
 });
 

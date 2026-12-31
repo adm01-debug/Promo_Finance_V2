@@ -4,18 +4,7 @@ import { exigirUsuario } from '../_shared/auth-guard.ts';
 import { corsHeadersPara } from '../_shared/cors.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
-
-// Alíquotas de transição da Reforma Tributária (P7)
-const CRONOGRAMA = [
-  { ano: 2026, cbs: 0.9, ibs: 0.1, residual: 100 },
-  { ano: 2027, cbs: 8.8, ibs: 0.1, residual: 100 },
-  { ano: 2028, cbs: 8.8, ibs: 0.1, residual: 100 },
-  { ano: 2029, cbs: 8.8, ibs: 1.77, residual: 90 },
-  { ano: 2030, cbs: 8.8, ibs: 3.54, residual: 80 },
-  { ano: 2031, cbs: 8.8, ibs: 5.31, residual: 70 },
-  { ano: 2032, cbs: 8.8, ibs: 7.08, residual: 60 },
-  { ano: 2033, cbs: 8.8, ibs: 17.7, residual: 0 },
-];
+import { CRONOGRAMA_IBS_CBS } from '../_shared/cronograma-ibs-cbs.ts';
 
 serve(
   withEdgeObservability('calculo-iva', async (req) => {
@@ -35,7 +24,8 @@ serve(
       }
       const { faturamentoAnual, ano, setor = 'geral' } = validation.data;
 
-      const config = CRONOGRAMA.find((c) => c.ano === (ano || 2026)) || CRONOGRAMA[0];
+      const config =
+        CRONOGRAMA_IBS_CBS.find((c) => c.ano === (ano || 2026)) || CRONOGRAMA_IBS_CBS[0];
 
       // Redutores setoriais (exemplo simplificado)
       let redutor = 1.0;

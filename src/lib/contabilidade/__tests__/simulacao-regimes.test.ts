@@ -212,9 +212,9 @@ describe('calcularCenario', () => {
     expect(c2033.cargaSimulada).toBeCloseTo(c2033.cargaSimuladaBase, 2);
   });
 
-  it('propaga a observacao do cenario CBS do TCU', () => {
+  it('propaga a observacao do cenario CBS de referencia', () => {
     const cenario = calcularCenario(fontes, premissas({ cenarioCbs: 'tcu' }));
-    expect(cenario.resultado.observacoes.join(' ')).toContain('TCU');
+    expect(cenario.resultado.observacoes.join(' ')).toContain('fixada pelo Senado');
   });
 
   it('nao soma a CBS/IBS experimental na carga de 2026 (ano-teste)', () => {

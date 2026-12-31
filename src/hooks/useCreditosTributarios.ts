@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa, idsDoEscopo } from '@/lib/escopoEmpresa';
 import { toast } from 'sonner';
 import { todayISOLocal, parseDateOnly } from '@/lib/formatters';
+import { fracoesCbsIbs } from '@/lib/reforma-tributaria/cronograma-oficial';
 
 export interface CreditoTributario {
   id: string;
@@ -309,13 +310,7 @@ export function useCreditosTributarios(empresaIdParam?: string) {
 
       // Determinar alíquotas baseado no ano
       const ano = parseDateOnly(dataEmissao).getFullYear();
-      let aliquotaCBS = 0,
-        aliquotaIBS = 0;
-
-      if (ano >= 2026) {
-        aliquotaCBS = ano === 2026 ? 0.009 : ano === 2027 ? 0.009 : 0.088;
-        aliquotaIBS = ano === 2026 ? 0.001 : ano === 2027 ? 0.001 : 0.172;
-      }
+      const { cbs: aliquotaCBS, ibs: aliquotaIBS } = fracoesCbsIbs(ano);
 
       const valorBase = Number(nf.valor_produtos);
       const creditoCBS = valorBase * aliquotaCBS;

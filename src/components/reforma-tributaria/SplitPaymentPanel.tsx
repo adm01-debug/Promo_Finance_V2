@@ -32,7 +32,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
-import { CreditCard, Split, CheckCircle2, Clock, DollarSign, Calculator, Plus } from 'lucide-react';
+import { CreditCard, Split, Clock, DollarSign, Calculator, Plus } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { formatCurrency } from '@/lib/formatters';
 import useSplitPayment from '@/hooks/useSplitPayment';
@@ -51,8 +51,9 @@ export function SplitPaymentPanel() {
   const [valorSimulacao, setValorSimulacao] = useState(10000);
 
   const { data: empresas = [] } = useAllEmpresas();
-  const { transacoes, estatisticas, calcularSplit, registrarTransacao, confirmarProcessamento } =
-    useSplitPayment(empresaId || undefined);
+  const { transacoes, estatisticas, calcularSplit, registrarTransacao } = useSplitPayment(
+    empresaId || undefined
+  );
 
   const simulacao = calcularSplit(valorSimulacao);
 
@@ -297,7 +298,6 @@ export function SplitPaymentPanel() {
                       <TableHead className="text-right">Líquido</TableHead>
                       <TableHead>Data</TableHead>
                       <TableHead>Status</TableHead>
-                      <TableHead className="text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -329,18 +329,6 @@ export function SplitPaymentPanel() {
                           >
                             {transacao.status}
                           </Badge>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          {transacao.status === 'pendente' && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => confirmarProcessamento.mutate(transacao.id)}
-                            >
-                              <CheckCircle2 className="h-4 w-4 mr-1" />
-                              Processar
-                            </Button>
-                          )}
                         </TableCell>
                       </TableRow>
                     ))}
