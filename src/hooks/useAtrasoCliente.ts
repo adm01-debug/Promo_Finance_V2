@@ -82,7 +82,7 @@ export function useLiberarExcecao() {
           ? 'Assinatura do dono registrada: o pedido esta liberado.'
           : data?.precisa_do_dono
             ? 'Liberacao registrada. Falta a assinatura do dono (45 dias ou mais).'
-            : 'Pedido liberado.',
+            : 'Pedido liberado.'
       );
     },
     onError: (e: Error) => toast.error(mensagemDoErroDaExcecao(e.message)),
@@ -118,12 +118,16 @@ export function useRecalcularAtraso() {
         p_empresa_id: empresaId ?? null,
       });
       if (error) throw error;
-      return data as unknown as { chaves?: number; mudou?: number; por_faixa?: Record<string, number> };
+      return data as unknown as {
+        chaves?: number;
+        mudou?: number;
+        por_faixa?: Record<string, number>;
+      };
     },
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: ['cliente_situacao_credito'] });
       toast.success(
-        `Atraso recalculado: ${data?.chaves ?? 0} pedido(s) conferido(s), ${data?.mudou ?? 0} mudaram.`,
+        `Atraso recalculado: ${data?.chaves ?? 0} pedido(s) conferido(s), ${data?.mudou ?? 0} mudaram.`
       );
     },
     onError: (e: Error) => toast.error(mensagemDoErroDaExcecao(e.message)),
