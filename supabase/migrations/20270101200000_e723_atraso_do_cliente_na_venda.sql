@@ -121,7 +121,7 @@ CREATE INDEX IF NOT EXISTS idx_venda_excecoes_pedido ON public.venda_excecoes (p
 
 COMMENT ON TABLE public.venda_excecoes IS
   'E723: pedido liberado apesar do atraso do cliente. Uma validade por pedido; com 45 dias exige a Danila E o dono (decisao 4).';
-COMMENT ON COLUMN public.venda_excecoes.preciso_de_dono IS
+COMMENT ON COLUMN public.venda_excecoes.precisa_de_dono IS
   'false ate 44 dias (so a Danila); true a partir de 45 dias (Danila E o dono).';
 
 -- 3. Permissoes -------------------------------------------------------------
@@ -463,7 +463,7 @@ AS $fn$
        AND btrim(COALESCE(p_pedido_numero, '')) <> ''
        AND e.revogado_em IS NULL
        AND e.validade_ate > now()
-       AND (NOT e.preciso_de_dono OR e.dono_liberou IS NOT NULL)
+       AND (NOT e.precisa_de_dono OR e.dono_liberou IS NOT NULL)
   );
 $fn$;
 REVOKE ALL ON FUNCTION public.venda_excecao_valida(uuid, text) FROM PUBLIC, anon;
@@ -484,7 +484,7 @@ SECURITY DEFINER
 SET search_path = ''
 AS $fn$
 DECLARE
-  v_uid uuid := auth.uid();
+  v_uid uuid;
   v_faixa integer;
   v_atraso integer;
   v_empresa uuid;
@@ -492,6 +492,7 @@ DECLARE
   v_existente public.venda_excecoes%ROWTYPE;
   v_nova public.venda_excecoes%ROWTYPE;
 BEGIN
+  v_uid := auth.uid();
   IF btrim(COALESCE(p_pedido_numero, '')) = '' THEN
     RAISE EXCEPTION 'pedido_obrigatorio' USING ERRCODE = '23514',
       DETAIL = 'A excecao vale para um pedido por vez.';
@@ -547,7 +548,7 @@ BEGIN
       RAISE EXCEPTION 'ja_liberou' USING ERRCODE = '23505',
         DETAIL = 'Voce ja liberou este pedido: a mesma pessoa nao assina duas vezes.';
     END IF;
-    IF v_existente.preciso_de_dono AND v_existente.dono_liberou IS NULL
+    IF v_existente.precisa_de_dono AND v_existente.dono_liberou IS NULL
        AND private.e_dono_do_financeiro(v_uid) THEN
       UPDATE public.venda_excecoes
          SET dono_liberou = v_uid
@@ -579,13 +580,13 @@ BEGIN
        AND revogado_em IS NULL;
     RETURN jsonb_build_object('excecao_id', v_nova.id, 'repetido', true,
                               'ja_liberada_por', v_nova.liberado_por,
-                              'precisa_do_dono', v_nova.preciso_de_dono,
+                              'precisa_do_dono', v_nova.precisa_de_dono,
                               'faixa', v_nova.faixa, 'dias_atraso', v_atraso,
                               'validade_ate', v_nova.validade_ate);
   END IF;
 
   RETURN jsonb_build_object('excecao_id', v_nova.id, 'repetido', false,
-                            'precisa_do_dono', v_nova.preciso_de_dono,
+                            'precisa_do_dono', v_nova.precisa_de_dono,
                             'faixa', v_nova.faixa, 'dias_atraso', v_atraso,
                             'validade_ate', v_nova.validade_ate);
 END
@@ -601,9 +602,10 @@ SECURITY DEFINER
 SET search_path = ''
 AS $fn$
 DECLARE
-  v_uid uuid := auth.uid();
+  v_uid uuid;
   v_row public.venda_excecoes%ROWTYPE;
 BEGIN
+  v_uid := auth.uid();
   IF btrim(COALESCE(p_motivo, '')) = '' THEN
     RAISE EXCEPTION 'motivo_obrigatorio' USING ERRCODE = '23514';
   END IF;
