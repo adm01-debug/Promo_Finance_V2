@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(96);
+SELECT plan(114);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -116,6 +116,11 @@ INSERT INTO _ids SELECT 'cliente_f1', id FROM public.clientes WHERE nome = 'Clie
 INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa_b, 'Cliente E723 B', 'Cliente E723 B', '66.666.666/0001-66' FROM _fx;
 INSERT INTO _ids SELECT 'cliente_b', id FROM public.clientes WHERE nome = 'Cliente E723 B';
+-- Pedido 'A-100' tambem existe para outro cliente da mesma empresa (o numero se
+-- repete): com 40 dias, a excecao assinada para o cliente A nao pode liberar este.
+INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
+SELECT gen_random_uuid(), empresa, 'Cliente outro', 'Cliente outro', '77.777.777/0001-77' FROM _fx;
+INSERT INTO _ids SELECT 'cliente_outro', id FROM public.clientes WHERE nome = 'Cliente outro';
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
 SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_f1'), 'Cliente faixa 1', 'Sinal pedido E',
@@ -130,6 +135,7 @@ SELECT gen_random_uuid(), empresa, pg_temp.id('cliente'), 'Cliente E723', 'Sinal
 INSERT INTO _ids
 SELECT 'titulo_a', id FROM public.contas_receber
  WHERE pedido_numero = 'A-100' AND descricao = 'Sinal pedido A';
+
 
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
@@ -193,6 +199,12 @@ UPDATE public.contas_receber SET status = 'vencido', data_vencimento = current_d
 SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
             WHERE pedido_numero = 'A-100' AND cliente_id <> pg_temp.id('cliente')),
           0::bigint, 'E723: a conta e por cliente e pedido (pedido de outro cliente nao entra)');
+-- Pedido 'A-100' tambem existe para outro cliente da mesma empresa (o numero se
+-- repete): com 40 dias, a excecao assinada para o cliente A nao pode liberar este.
+INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
+  data_vencimento, status, pedido_numero)
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_outro'), 'Cliente outro', 'Sinal pedido A outro',
+       400, current_date - 40, 'vencido', 'A-100' FROM _fx;
 
 -- ------------------------------------------ 4. pode vender / trava de verdade
 -- Quem ve a trava e o financeiro (admin ou financeiro da empresa); o vendedor nao
@@ -266,6 +278,60 @@ SELECT is((SELECT dono_liberou FROM public.venda_excecoes WHERE pedido_numero = 
           pg_temp.dono_id(), 'E723: a trilha guarda o dono que assinou');
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, true,
           'E723: com a excecao, aquele pedido passa');
+-- Conserto 5: a excecao e do cliente que a assinou, nao so do numero do pedido.
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((public.pode_vender_para(pg_temp.id('cliente_outro'), 'A-100')->>'liberado')::boolean, false,
+          'E723: a excecao do pedido A-100 de um cliente nao libera outro cliente com o mesmo numero de pedido');
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'outro cliente, mesmo pedido', 1) $$, pg_temp.id('cliente_outro')),
+  '23514', 'pedido_de_outro_cliente',
+  'E723: a diretora nao assina a excecao do pedido A-100 em nome de outro cliente');
+SELECT pg_temp.dono();
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'dono tentou por outro cliente', 1) $$, pg_temp.id('cliente_outro')),
+  '23514', 'pedido_de_outro_cliente',
+  'E723: o dono nao completa a excecao do pedido A-100 informando outro cliente');
+SELECT pg_temp.sem_claims();
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'A-100' AND revogado_em IS NULL),
+          1::bigint, 'E723: tentativa por outro cliente com o mesmo pedido nao cria excecao nova');
+SELECT is((SELECT cliente_id FROM public.venda_excecoes WHERE pedido_numero = 'A-100' AND revogado_em IS NULL),
+          pg_temp.id('cliente'), 'E723: a excecao do A-100 continua sendo do cliente que a assinou');
+
+-- Conserto 2: logado sem papel recebe sempre sem_permissao, sem descobrir nada
+-- do cliente (em dia, em atraso ou inexistente).
+SELECT pg_temp.como((SELECT pg_temp.vendedor()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'vendedor tentou', 1) $$, pg_temp.id('cliente')),
+  '42501', 'sem_permissao',
+  'E723: logado sem papel recebe sem_permissao para cliente de 45 dias');
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'C-300', 'vendedor tentou', 1) $$, pg_temp.id('cliente_em_dia')),
+  '42501', 'sem_permissao',
+  'E723: logado sem papel recebe sem_permissao para cliente em dia (nao cliente_em_dia)');
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'E-500', 'vendedor tentou', 1) $$, pg_temp.id('cliente_f1')),
+  '42501', 'sem_permissao',
+  'E723: logado sem papel recebe sem_permissao para cliente com 1 a 14 dias de atraso');
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'X-900', 'vendedor tentou', 1) $$, gen_random_uuid()),
+  '42501', 'sem_permissao',
+  'E723: logado sem papel recebe sem_permissao tambem para cliente inexistente');
+-- e o mesmo vale para pedido vazio ou justificativa vazia: a resposta nao muda
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, '', 'vendedor tentou', 1) $$, pg_temp.id('cliente')),
+  '42501', 'sem_permissao',
+  'E723: logado sem papel nao distingue nem pedido vazio');
+SELECT pg_temp.como((SELECT pg_temp.financeiro()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'financeiro tentou', 1) $$, pg_temp.id('cliente')),
+  '42501', 'sem_permissao',
+  'E723: financeiro sem o papel de diretora recebe sem_permissao');
+SELECT pg_temp.como((SELECT pg_temp.chefe()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'B-900', 'admin tentou', 1) $$, pg_temp.id('cliente_b')),
+  '42501', 'sem_permissao',
+  'E723: admin sem o papel de diretora recebe sem_permissao, sem descobrir o cliente');
+SELECT pg_temp.sem_claims();
 -- Cliente abaixo de 45: a Danila assina sozinha e ja vale.
 SELECT pg_temp.dono();
 UPDATE public.contas_receber SET data_vencimento = current_date - 10
