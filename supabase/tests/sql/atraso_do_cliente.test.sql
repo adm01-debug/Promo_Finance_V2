@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(56);
+SELECT plan(70);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -42,13 +42,6 @@ CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
          set_config('request.jwt.claim.sub', (SELECT dono::text FROM _fx), false),
          set_config('request.jwt.claim.role', 'authenticated', false),
          set_config('request.jwt.claims', json_build_object('sub', (SELECT dono::text FROM _fx), 'role', 'authenticated')::text, false);
-$$;
--- Admin (dono do financeiro) agindo como logado, sem precisar da fixture do dono.
-CREATE FUNCTION pg_temp.acima(p uuid) RETURNS void LANGUAGE sql AS $$
-  SELECT set_config('role', 'authenticated', false),
-         set_config('request.jwt.claim.sub', p::text, false),
-         set_config('request.jwt.claim.role', 'authenticated', false),
-         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, false);
 $$;
 CREATE FUNCTION pg_temp.danila() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT danila FROM _fx $$;
 CREATE FUNCTION pg_temp.dono_id() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT dono FROM _fx $$;
@@ -112,7 +105,7 @@ SELECT 'titulo_a', id FROM public.contas_receber
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
 SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_em_dia'), 'Cliente em dia', 'Sinal pedido C',
-       500, current_date - 10, 'vencido', 'C-300' FROM _fx;
+       500, current_date + 10, 'vencido', 'C-300' FROM _fx;
 -- ------------------------------------------------- 1. calculo pelo gatilho
 SELECT is((SELECT faixa FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'A-100'),
@@ -175,7 +168,14 @@ SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'pode_vender
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, false,
           'E723: sem excecao, o pedido nao esta liberado');
 SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'condicao',
-          'paga_antes_de_entregar', 'E723: ate 44 dias a condicao e pagar antes de entregar');
+          'sem_pedido_novo_sem_acordo', 'E723: 45 dias ou mais trava todo pedido novo; a excecao e sempre do pedido');
+-- 5. A trava vale para qualquer pedido: pedido novo (sem linha propria) do cliente em atraso.
+SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'NOVO-1')->>'pode_vender', 'false',
+          'E723: pedido novo de cliente com 45 dias no pedido A nao abre sozinho');
+SELECT pg_temp.dono();
+SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
+            WHERE cliente_id = pg_temp.id('cliente_em_dia') AND pedido_numero = 'C-300'),
+          0, 'E723: titulo a vencer no futuro nao grava dias negativos');
 
 -- Os uuids das fixtures que vao como argumento literal das chamadas (a funcao roda como
 -- `authenticated` e nao enxerga pg_temp.id por dentro das expressoes).
@@ -209,6 +209,11 @@ SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-999')->>'excecao_id
           'E723: excecao do pedido A nao abre o pedido B');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-100'))::boolean, true,
           'E723: venda_excecao_valida responde sim para o pedido liberado');
+-- 3. Com 45 dias ou mais so a diretora abre: o dono sozinho e recusado.
+SELECT pg_temp.dono();
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'C-900', 'dono tentou abrir', 1) $$, (SELECT cliente FROM public._u)),
+  '42501', NULL, 'E723: com 45 dias o dono sozinho nao abre a excecao');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-999'))::boolean, false,
           'E723: venda_excecao_valida responde nao para outro pedido');
 
@@ -369,6 +374,32 @@ SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'D-400', '   ', 1) $$, (SELECT cliente FROM public._u)),
   '23514', 'justificativa_obrigatoria',
   'E723: sem justificativa a liberacao e recusada');
+
+-- ------------------- 14. A trava e a excecao so aparecem para a empresa do usuario
+SELECT pg_temp.como((SELECT pg_temp.vendedor()));
+SELECT throws_ok(
+  format($$ SELECT public.pode_vender_para(%L, 'A-100') $$, (SELECT cliente FROM public._u)),
+  '42501', NULL, 'E723: usuario de papel fora do financeiro nao le a trava do cliente');
+SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-100'))::boolean, false,
+          'E723: sem papel na empresa, venda_excecao_valida responde nao');
+SELECT pg_temp.como((SELECT pg_temp.dono()));
+SELECT throws_ok(
+  format($$ SELECT public.pode_vender_para(%L, 'A-100') $$, (SELECT cliente_id FROM public.clientes WHERE empresa_id = (SELECT empresa_b FROM _fx) AND nome = 'Cliente E723')),
+  '42501', NULL, 'E723: empresa que o usuario nao acessa nao expoe o atraso');
+
+-- ---------------------- 15. A rotina limpa a linha orfa quando nao ha titulo aberto
+SELECT pg_temp.sem_claims();
+INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
+  data_vencimento, status, pedido_numero)
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_em_dia'), 'Cliente em dia', 'Titulo D-400',
+       200, current_date - 20, 'vencido', 'D-400' FROM _fx;
+SELECT is((SELECT count(*) FROM public.cliente_situacao_credito WHERE pedido_numero = 'D-400'),
+          1::bigint, 'E723: titulo vencido cria a linha do pedido');
+DELETE FROM public.contas_receber WHERE pedido_numero = 'D-400';
+SELECT is((SELECT count(*) FROM public.cliente_situacao_credito WHERE pedido_numero = 'D-400'),
+          0::bigint, 'E723: apagar o titulo tira a linha na hora (gatilho tambem no DELETE)');
+SELECT is(public.recalcular_atraso_dos_clientes((SELECT empresa FROM _fx)) IS NOT NULL, true,
+          'E723: a rotina passa pelas linhas gravadas sem abortar');
 
 SELECT * FROM finish();
 ROLLBACK;
