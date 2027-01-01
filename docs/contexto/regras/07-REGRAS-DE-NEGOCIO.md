@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4daf19fa86` · branch `main` · 2027-01-01 03:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `edf1a4a41f` · branch `main` · 2027-01-01 03:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6302,7 +6302,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao atualizar a transação e ao reverter os vínculos parciais | `src/components/conciliacao/ConciliacaoSplitDialog.tsx` |
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Não foi possível salvar o layout | `src/components/conciliacao/ExtratoLayoutCsvEditor.tsx` |
-| … +1044 linhas — lista completa em `context.json` | |
+| … +1045 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6390,7 +6390,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8270 testes em 877 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8275 testes em 878 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6694,7 +6694,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +577 linhas — lista completa em `context.json` | | |
+| … +578 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7213,6 +7213,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | o vencimento e todas as parcelas saíam um dia antes. | `src/hooks/useAcordosParcelamento.ts` |
 | era apenas logado, de modo que a régua seguia cobrando o cliente. | `src/hooks/useAcordosParcelamento.ts` |
 | desconto ele fica menor que o título, e é isso mesmo que entrou. | `src/hooks/useAcordosParcelamento.ts` |
+| Zero linhas acima pode ser o certo (conta já paga). O que não pode é sobrar | `src/hooks/useAcordosParcelamento.ts` |
 | Função utilitária para gerar alertas automáticos baseados em regras de negócio | `src/hooks/useAlertas.ts` |
 | Buscar contas a pagar próximas do vencimento | `src/hooks/useAlertas.ts` |
 | dias sem conciliar. A regra vive em `gerar_alertas_pendencias_conciliacao` | `src/hooks/useAlertasPendenciaConciliacao.ts` |
@@ -7317,5 +7318,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | por 10 minutos, então o snapshot não deve prometer mais que isso. | `src/hooks/useGerarEvidenciasStream.ts` |
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
-| Compensação de prejuízos (máximo 30%) | `src/hooks/useIRPJCSLL.ts` |
-| … +968 linhas — lista completa em `context.json` | |
+| … +969 linhas — lista completa em `context.json` | |

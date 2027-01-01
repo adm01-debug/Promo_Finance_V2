@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (765)",
+   "co-localizado (__tests__) (766)",
    "outro (170)",
    "co-localizado (*.test) (128)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: registro da importação da baixa automática deixa de dar erro (#1568)",
+   "fix: cancelar acordo avisa quando o título não volta para a cobrança (#1561)",
    "fix: telas de auditoria financeira param de pedir dado que não existe (#1560)",
    "feat: histórico financeiro volta a ser gravado (#1559)",
-   "fix: chave PIX validada de novo no Singu volta a valer (#1558)",
-   "fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)",
-   "feat: boleto novo guarda rascunho até a emissão dar certo (#1555)"
+   "fix: chave PIX validada de novo no Singu volta a valer (#1558)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

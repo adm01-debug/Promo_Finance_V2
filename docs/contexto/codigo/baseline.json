@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4daf19fa864c685e836443c4e0b05ef9ea36c796",
+  "commit": "edf1a4a41ff2c361bbea4d782d605216f67a3564",
   "branch": "main",
-  "data_commit": "2027-01-01T00:39:22-03:00",
+  "data_commit": "2027-01-01T00:41:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "edf1a4a",
+    "data": "2027-01-01",
+    "assunto": "fix: registro da importação da baixa automática deixa de dar erro (#1568)"
+   },
+   {
+    "sha": "d6b1d73",
+    "data": "2027-01-01",
+    "assunto": "fix: cancelar acordo avisa quando o título não volta para a cobrança (#1561)"
+   },
    {
     "sha": "4daf19f",
     "data": "2027-01-01",
@@ -121,19 +131,9 @@
     "sha": "8b1ae12",
     "data": "2026-12-31",
     "assunto": "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)"
-   },
-   {
-    "sha": "a3c8540",
-    "data": "2026-12-31",
-    "assunto": "fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)"
-   },
-   {
-    "sha": "bd09403",
-    "data": "2026-12-31",
-    "assunto": "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)"
    }
   ],
-  "arquivos_mudados_7d": 1469,
+  "arquivos_mudados_7d": 1471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 83
+    "mudancas": 85
    },
    {
     "pasta": "src/components/contas-pagar",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5691,
-  "arquivos_codigo": 3663,
-  "linhas_codigo": 611808,
+  "arquivos_total": 5692,
+  "arquivos_codigo": 3664,
+  "linhas_codigo": 611911,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 393,
   "migrations": 1327,
   "cron_jobs": 42,
-  "testes": 1157,
+  "testes": 1158,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1320,
-   "linhas": 213890
+   "linhas": 213893
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 518,
-   "linhas": 72188
+   "arquivos": 519,
+   "linhas": 72288
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -850,7 +850,7 @@
   },
   {
    "arquivo": "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-   "linhas": 846
+   "linhas": 847
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

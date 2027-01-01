@@ -1426,7 +1426,7 @@
    "hooks_exportados": [
     "useAcordosParcelamento"
    ],
-   "linhas": 322,
+   "linhas": 341,
    "dominio": "hooks",
    "tabelas": [
     "acordos_parcelamento",
@@ -1450,7 +1450,7 @@
     "src/components/cobranca/AcordosAtivosPanel.tsx",
     "src/components/cobranca/ParcelasAcordoDialog.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useAcordosParcelamento.types.ts",

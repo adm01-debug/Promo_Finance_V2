@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4daf19fa864c685e836443c4e0b05ef9ea36c796` (2027-01-01T00:39:22-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `edf1a4a41ff2c361bbea4d782d605216f67a3564` (2027-01-01T00:41:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3510), SQL (1491), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3511), SQL (1491), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5691 |
-| arquivos_codigo | 3663 |
-| linhas_codigo | 611808 |
+| arquivos_total | 5692 |
+| arquivos_codigo | 3664 |
+| linhas_codigo | 611911 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1327 |
 | cron_jobs | 42 |
-| testes | 1157 |
+| testes | 1158 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (328), src/components (28), src/pages (6)
 - servicos_logica: src/lib (354), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (765), outro (170), co-localizado (*.test) (128)
+- testes: co-localizado (__tests__) (766), outro (170), co-localizado (*.test) (128)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -704,6 +704,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `edf1a4a` fix: registro da importação da baixa automática deixa de dar erro (#1568)
+- 2027-01-01 `d6b1d73` fix: cancelar acordo avisa quando o título não volta para a cobrança (#1561)
 - 2027-01-01 `4daf19f` fix: telas de auditoria financeira param de pedir dado que não existe (#1560)
 - 2027-01-01 `e798c54` feat: histórico financeiro volta a ser gravado (#1559)
 - 2027-01-01 `52d3dbf` fix: chave PIX validada de novo no Singu volta a valer (#1558)
@@ -717,8 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `05cfe99` fix: parcela de acordo paga entra no caixa (#1549)
 - 2026-12-31 `ed56c8a` fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)
 - 2026-12-31 `6c63bf3` fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)
-- 2026-12-31 `91ca70d` fix: baixa em massa lança só o que falta do título (#1546)
-- 2026-12-31 `ff65f26` fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

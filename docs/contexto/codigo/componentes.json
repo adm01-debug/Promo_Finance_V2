@@ -6693,7 +6693,7 @@
     "BaixaAutomaticaDialog"
    ],
    "export_default": null,
-   "linhas": 846,
+   "linhas": 847,
    "dominio": "components/contas-receber",
    "hooks_locais": [
     "useContasBancarias",
