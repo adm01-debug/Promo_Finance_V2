@@ -187,7 +187,9 @@ SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')
           'E723: com a excecao, aquele pedido passa');
 
 -- A excecao vale para UM pedido so (decisao 4).
-SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-999')->>'liberado')::boolean, false,
+-- A-999 nao tem atraso: "liberado" so responde false quando existe atraso barrado;
+-- o que a decisao 4 garante e que o pedido B nao herda a excecao do pedido A.
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-999')->>'excecao_id')::text, NULL::text,
           'E723: excecao do pedido A nao abre o pedido B');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-100'))::boolean, true,
           'E723: venda_excecao_valida responde sim para o pedido liberado');
