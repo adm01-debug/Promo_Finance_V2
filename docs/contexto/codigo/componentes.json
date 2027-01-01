@@ -3363,10 +3363,11 @@
     "NovoBoletoForm"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 292,
    "dominio": "components/boletos",
    "hooks_locais": [
     "useMargemPorEmpresa",
+    "useRascunhoEstado",
     "useRbt12PorEmpresa"
    ],
    "tabelas": [
@@ -11536,7 +11537,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {

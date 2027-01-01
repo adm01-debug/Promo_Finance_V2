@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 367,
+ "total": 368,
  "hooks": [
   {
    "arquivo": "src/components/admin/anomalia-preferences/useSaveAnomaliaPreferences.ts",
@@ -2381,7 +2381,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 179,
+   "usado_por": 180,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/AvisoAlertasSemSair.tsx",
@@ -7371,6 +7371,28 @@
     "src/pages/Expert.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRascunhoEstado.ts",
+   "hooks_exportados": [
+    "useRascunhoEstado"
+   ],
+   "linhas": 79,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/boletos/NovoBoletoForm.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useRascunhoFormulario.ts",

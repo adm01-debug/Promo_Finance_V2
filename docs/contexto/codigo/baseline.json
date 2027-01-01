@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6c22b4c7ba45ce150025f136fe7c72befa542d89",
+  "commit": "2402fbabe507f8dcfb6cde2d065191644766e9df",
   "branch": "main",
-  "data_commit": "2026-12-31T23:36:01-03:00",
+  "data_commit": "2026-12-31T23:52:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2402fba",
+    "data": "2026-12-31",
+    "assunto": "feat: boleto novo guarda rascunho até a emissão dar certo (#1555)"
+   },
    {
     "sha": "6c22b4c",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "e9faf39",
     "data": "2026-12-31",
     "assunto": "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)"
-   },
-   {
-    "sha": "086bb5f",
-    "data": "2026-12-30",
-    "assunto": "docs(garimpo): inventario da onda 1 (F1 entregas + achados nos ramos) (#1521)"
    }
   ],
-  "arquivos_mudados_7d": 1454,
+  "arquivos_mudados_7d": 1456,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5681,
-  "arquivos_codigo": 3658,
-  "linhas_codigo": 611381,
+  "arquivos_total": 5683,
+  "arquivos_codigo": 3660,
+  "linhas_codigo": 611586,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
   "componentes": 1117,
-  "hooks": 367,
+  "hooks": 368,
   "edge_functions": 127,
   "tabelas": 393,
   "migrations": 1325,
   "cron_jobs": 42,
-  "testes": 1153,
+  "testes": 1154,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -707,8 +707,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1319,
-   "linhas": 213766
+   "arquivos": 1320,
+   "linhas": 213892
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 515,
-   "linhas": 71910
+   "arquivos": 516,
+   "linhas": 71989
   },
   "src/i18n.ts": {
    "arquivos": 1,

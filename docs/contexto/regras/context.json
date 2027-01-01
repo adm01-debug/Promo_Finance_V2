@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6c22b4c7ba45ce150025f136fe7c72befa542d89",
+  "sha": "2402fbabe507f8dcfb6cde2d065191644766e9df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 02:38 UTC",
-  "files_total": 5714,
-  "code_files": 5145,
-  "code_lines": 747355
+  "generated_at": "2027-01-01 02:55 UTC",
+  "files_total": 5716,
+  "code_files": 5147,
+  "code_lines": 747562
  },
  "version": "1.3.2",
- "facts_hash": "05374f4e5785d402",
+ "facts_hash": "f8f8014d35fef96b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,8 +384,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1948,
-   ".tsx": 1556,
+   ".ts": 1949,
+   ".tsx": 1557,
    ".sql": 1486,
    ".mjs": 91,
    ".py": 47,
@@ -89394,7 +89394,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 34
+    "deps_count": 37
    },
    {
     "path": "",
@@ -90247,7 +90247,7 @@
     "rpc_transitive": [
      "log_audit"
     ],
-    "deps_count": 62
+    "deps_count": 65
    },
    {
     "path": "/categorias",
@@ -96847,7 +96847,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1322,
+  "components_count": 1323,
   "hooks": [
    {
     "name": "useContacts",
@@ -98954,6 +98954,10 @@
     "file": "src/hooks/useQueuedMessage.ts"
    },
    {
+    "name": "useRascunhoEstado",
+    "file": "src/hooks/useRascunhoEstado.ts"
+   },
+   {
     "name": "useRascunhoFormulario",
     "file": "src/hooks/useRascunhoFormulario.ts"
    },
@@ -100769,8 +100773,8 @@
   },
   {
    "module": "src/components",
-   "files": 1319,
-   "lines": 215085,
+   "files": 1320,
+   "lines": 215212,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -101068,8 +101072,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 515,
-   "lines": 72425,
+   "files": 516,
+   "lines": 72505,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -120370,6 +120374,10 @@
    {
     "file": "src/hooks/usePushNotifications.ts",
     "text": "Request permission first"
+   },
+   {
+    "file": "src/hooks/useRascunhoEstado.ts",
+    "text": "Mesma regra de `useRascunhoFormulario`. Grava direto no navegador porque o"
    },
    {
     "file": "src/hooks/useRateLimitLogs.ts",
@@ -141124,6 +141132,11 @@
     "value": "'projecoes-reforma'"
    },
    {
+    "file": "src/hooks/useRascunhoEstado.ts",
+    "name": "DEBOUNCE_MS",
+    "value": "800"
+   },
+   {
     "file": "src/hooks/useRascunhoFormulario.ts",
     "name": "DEBOUNCE_MS",
     "value": "800"
@@ -145266,6 +145279,12 @@
     "field": "status",
     "value": "cancelado",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/boletos/NovoBoletoForm.tsx",
+    "field": "tipo",
+    "value": "boleto",
+    "kind": "escreve"
    },
    {
     "file": "src/components/boletos/NovoBoletoForm.tsx",
@@ -168746,6 +168765,22 @@
    {
     "file": "src/components/boletos/__tests__/BoletoBarcode.test.tsx",
     "name": "copia so digitos da linha digitavel formatada"
+   },
+   {
+    "file": "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+    "name": "rascunho do boleto"
+   },
+   {
+    "file": "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+    "name": "oferece de volta o que foi digitado antes de a tela cair"
+   },
+   {
+    "file": "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+    "name": "mantém o rascunho no envio e só apaga quando a emissão dá certo"
+   },
+   {
+    "file": "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+    "name": "não usa rascunho no boleto aberto a partir de uma conta"
    },
    {
     "file": "src/components/categorias/__tests__/categoria-icones.test.ts",
@@ -230951,6 +230986,7 @@
      "boleto": [
       "compara:src/components/asaas/tabs/CobrancasTabConteudo.tsx",
       "compara:supabase/functions/asaas-proxy/index.ts",
+      "escreve:src/components/boletos/NovoBoletoForm.tsx",
       "escreve:src/hooks/useBoletos.ts"
      ],
      "pix": [
@@ -272431,7 +272467,7 @@
   },
   "src/components/boletos/NovoBoletoForm.tsx": {
    "path": "src/components/boletos/NovoBoletoForm.tsx",
-   "lines": 272,
+   "lines": 293,
    "exports": [
     "function NovoBoletoForm"
    ],
@@ -272468,6 +272504,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "tipo",
+     "value": "boleto",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "receber",
@@ -272539,6 +272580,27 @@
     "o tamanho exibido e o do codigo recebido, nao um rotulo fixo de 44",
     "sem codigo do provedor, diz que nao tem -- e nao oferece copia",
     "copia so digitos da linha digitavel formatada"
+   ]
+  },
+  "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx": {
+   "path": "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'rascunho:boleto:e1:u1'"
+    }
+   ],
+   "doc": "Boleto novo guarda rascunho e só o apaga quando o provedor confirma a emissão.",
+   "tests": [
+    "rascunho do boleto",
+    "oferece de volta o que foi digitado antes de a tela cair",
+    "mantém o rascunho no envio e só apaga quando a emissão dá certo",
+    "não usa rascunho no boleto aberto a partir de uma conta"
+   ],
+   "side_effects": [
+    "asaas"
    ]
   },
   "src/components/categorias/CategoriaForm.tsx": {
@@ -303026,6 +303088,25 @@
    ],
    "hooks": [
     "useQueuedMessage"
+   ]
+  },
+  "src/hooks/useRascunhoEstado.ts": {
+   "path": "src/hooks/useRascunhoEstado.ts",
+   "lines": 80,
+   "exports": [
+    "function useRascunhoEstado"
+   ],
+   "params": [
+    {
+     "name": "DEBOUNCE_MS",
+     "value": "800"
+    }
+   ],
+   "rule_comments": [
+    "Mesma regra de `useRascunhoFormulario`. Grava direto no navegador porque o"
+   ],
+   "hooks": [
+    "useRascunhoEstado"
    ]
   },
   "src/hooks/useRascunhoFormulario.ts": {
@@ -362758,10 +362839,21 @@
   }
  },
  "git": {
-  "sha": "6c22b4c7ba45ce150025f136fe7c72befa542d89",
+  "sha": "2402fbabe507f8dcfb6cde2d065191644766e9df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2402fba",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat: boleto novo guarda rascunho até a emissão dar certo (#1555)",
+    "files": [
+     "src/components/boletos/NovoBoletoForm.tsx",
+     "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+     "src/hooks/useRascunhoEstado.ts"
+    ]
+   },
    {
     "sha": "6c22b4c",
     "date": "2026-12-31",
@@ -363111,39 +363203,6 @@
      "supabase/provas/e270-2/prova_r13_rota.ts",
      "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql"
     ]
-   },
-   {
-    "sha": "9553377",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix: caixa do Asaas lanca uma vez so e nao engole falha de dinheiro (#1516)",
-    "files": [
-     "scripts/db/replay-bootstrap.sql",
-     "scripts/db/replay-migrations.sh",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/asaas-webhook/index.test.ts",
-     "supabase/functions/asaas-webhook/index.ts",
-     "supabase/migrations/20261222110000_coleta_autorizada_e_duplicidade_tipo_array.sql",
-     "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
-     "supabase/migrations/20261231200100_registrar_evento_receber_servico_sem_jwt.sql",
-     "supabase/migrations/20261231200200_asaas_transfers_metadata.sql",
-     "supabase/migrations/20261231200300_idempotency_por_empresa_asaas.sql",
-     "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
-     "supabase/migrations/20261231200500_updated_at_onde_o_gatilho_depende.sql",
-     "supabase/tests/sql/asaas_servico_entra_no_caixa.test.sql",
-     "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
-     "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
-     "supabase/tests/sql/baixa_confere_papel.test.sql",
-     "supabase/tests/sql/extrato_e_lancamento_se_encontram.test.sql",
-     "supabase/tests/sql/pagamento_efetuado_evento.test.sql",
-     "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
-     "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
-     "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql",
-     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
-     "supabase/volta/20261231200300_idempotency_por_empresa_asaas.volta.sql",
-     "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
-     "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -363168,16 +363227,20 @@
     2
    ],
    [
-    "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
-    2
-   ],
-   [
     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     2
    ],
    [
-    "scripts/db/replay-bootstrap.sql",
-    2
+    "src/components/boletos/NovoBoletoForm.tsx",
+    1
+   ],
+   [
+    "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useRascunhoEstado.ts",
+    1
    ],
    [
     "src/components/clientes/ClienteForm.tsx",
@@ -363221,10 +363284,6 @@
    ],
    [
     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
     1
    ]
   ]

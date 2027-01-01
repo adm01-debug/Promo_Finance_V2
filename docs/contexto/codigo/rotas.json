@@ -3400,6 +3400,7 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
+    "useRascunhoEstado",
     "useRbt12PorEmpresa",
     "useRef",
     "useSoundFeedback",
@@ -3416,6 +3417,7 @@
     "useEmpresaScope",
     "useHistoricoBoletos",
     "useMargemPorEmpresa",
+    "useRascunhoEstado",
     "useRbt12PorEmpresa",
     "useSoundFeedback",
     "useTemVinculoAtivo",
@@ -3449,7 +3451,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 75
+   "arquivos_puxados": 77
   },
   {
    "protegida": true,
