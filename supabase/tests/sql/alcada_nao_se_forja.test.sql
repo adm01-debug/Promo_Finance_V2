@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(16);
+SELECT plan(27);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -82,18 +82,19 @@ CREATE FUNCTION pg_temp.assinaturas(p_nome text) RETURNS text LANGUAGE sql AS $$
 INSERT INTO public.profiles (id, user_id, email, full_name)
 SELECT u, u, u::text || '@teste.invalid', nome FROM _fx, LATERAL (VALUES (lanca, 'lanca'), (analista, 'analista'), (diretora, 'diretora')) v(u, nome) ON CONFLICT (id) DO NOTHING;
 
--- 1. Legítimo: quem lançou pede, o analista aprova, outra pessoa paga -------------------------
+-- 1. Legítimo: quem lançou pede, a Diretora aprova, outra pessoa paga -------------------------
 SELECT is(pg_temp.conta('leg', 9000), 'ok 1', 'conta de R$ 9.000 com pedido de aprovação');
 SELECT is(pg_temp.aprova('analista', 'leg'), 'alcada_insuficiente', 'acima de R$ 5.000 o analista não aprova');
 SELECT is(pg_temp.aprova('diretora', 'leg'), 'ok 1', 'a Diretora aprova');
-SELECT is((SELECT private.pediu_e_quer_pagar(pg_temp.id('leg'), (SELECT diretora FROM _fx))::text), 'true', 'quem pediu não paga');
 SELECT is(pg_temp.paga('leg', 'analista'), 'ok 1', 'outra pessoa do Financeiro paga');
-SELECT is(pg_temp.api('diretora', format('UPDATE public.solicitacoes_aprovacao SET status = ''rejeitado'', motivo_rejeicao = ''confira'' WHERE id = %L', pg_temp.sol('leg'))), 'ok 1', 'a Diretora rejeita o pedido já aprovado (reabre a alçada)');
-SELECT is(pg_temp.api('analista', format('UPDATE public.solicitacoes_aprovacao SET status = ''pendente'' WHERE id = %L', pg_temp.sol('leg'))), 'ok 0', 'pedido rejeitado não volta a ficar em aberto à mão');
-SELECT is(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET aprovado_por = %L WHERE id = %L', (SELECT analista FROM _fx), pg_temp.sol('leg'))), 'O pagamento é aprovado pela tela de aprovações', 'ninguém põe o próprio nome como aprovador fora da tela');
+-- Quem pediu não registra a saída: a conta está aprovada, então a recusa que sobra é a do pedido.
+SELECT is(pg_temp.conta('prop', 9000), 'ok 1', 'conta de R$ 9.000 pedida por quem lançou');
+SELECT is(pg_temp.aprova('diretora', 'prop'), 'ok 1', 'a Diretora aprova a segunda');
+SELECT is(pg_temp.paga('prop', 'lanca'), 'Quem pediu o pagamento não pode pagar', 'quem pediu não paga');
+SELECT is((SELECT status FROM public.contas_pagar WHERE id = pg_temp.id('prop')), 'pendente', 'e a conta continua em aberto');
 
 -- 2. Assinatura forjada -----------------------------------------------------------------------
-SELECT pg_temp.conta('forj', 9000);
+SELECT is(pg_temp.conta('forj', 9000), 'ok 1', 'conta de R$ 9.000 com pedido de aprovação');
 SELECT is(pg_temp.api('lanca', format('INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id) VALUES (%L, %L)', pg_temp.sol('forj'), (SELECT diretora FROM _fx))),
   'A assinatura sai da tela de aprovações', 'colocar a assinatura da Diretora direto na tabela é recusado');
 SELECT is(pg_temp.api('lanca', format('UPDATE public.aprovacao_assinaturas SET user_id = %L WHERE solicitacao_id = %L', (SELECT diretora FROM _fx), pg_temp.sol('forj'))),
@@ -108,14 +109,28 @@ SELECT is(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET 
 SELECT is((SELECT solicitado_por FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('forj')), (SELECT lanca FROM _fx), 'o pedido continua em nome de quem pediu');
 
 -- 4. A assinatura registrada não muda depois ---------------------------------------------------
-SELECT pg_temp.aprova('diretora', 'forj');
+SELECT is(pg_temp.aprova('diretora', 'forj'), 'ok 1', 'a Diretora aprova o pedido da assinatura forjada');
 SELECT is(pg_temp.api('lanca', format('UPDATE public.aprovacao_assinaturas SET valor_assinado = 1 WHERE solicitacao_id = %L', pg_temp.sol('forj'))),
   'permission denied for table aprovacao_assinaturas', 'nem o valor visto se reescreve');
 SELECT is(pg_temp.api('lanca', format('DELETE FROM public.aprovacao_assinaturas WHERE solicitacao_id = %L', pg_temp.sol('forj'))),
   'permission denied for table aprovacao_assinaturas', 'nem a assinatura da Diretora se apaga');
 SELECT is(pg_temp.assinaturas('forj'), 'diretora', 'a assinatura da Diretora continua valendo');
 
--- 5. A trilha é só do banco ---------------------------------------------------------------------
+-- 5. Decidir é pela tela: recusa e reabertura não voltam por UPDATE direto ----------------------
+SELECT is(pg_temp.api('diretora', format('UPDATE public.solicitacoes_aprovacao SET status = ''rejeitado'', motivo_rejeicao = ''confira'' WHERE id = %L', pg_temp.sol('leg'))),
+  'ok 1', 'a Diretora rejeita o pedido pela tela');
+SELECT is(pg_temp.assinaturas('leg'), 'diretora', 'recusar apaga a assinatura de quem pediu de novo');
+SELECT is(pg_temp.api('analista', format('UPDATE public.solicitacoes_aprovacao SET status = ''pendente'' WHERE id = %L', pg_temp.sol('leg'))),
+  'O pagamento é aprovado pela tela de aprovações', 'pedido encerrado não volta a ficar em aberto à mão');
+SELECT is(pg_temp.api('analista', format('UPDATE public.solicitacoes_aprovacao SET status = ''aprovado'' WHERE id = %L', pg_temp.sol('leg'))),
+  'O pagamento é aprovado pela tela de aprovações', 'nem volta a "aprovado" à mão');
+SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('leg')), 'rejeitado', 'o pedido continua recusado');
+
+-- 6. Ninguém põe o próprio nome como aprovador fora da tela ------------------------------------
+SELECT is(pg_temp.api('analista', format('UPDATE public.solicitacoes_aprovacao SET aprovado_por = %L WHERE id = %L', (SELECT analista FROM _fx), pg_temp.sol('forj'))),
+  'O pagamento é aprovado pela tela de aprovações', 'ninguém põe o próprio nome como aprovador fora da tela');
+
+-- 7. A trilha é só do banco ---------------------------------------------------------------------
 SELECT is(pg_temp.api('analista', 'UPDATE public.auditoria_financeira SET dados_novos = ''{}''::jsonb'), 'permission denied for table auditoria_financeira',
   'a trilha financeira não é reescrita pelo cliente logado');
 SELECT is(pg_temp.api('servico', 'INSERT INTO public.auditoria_financeira (tabela, operacao) VALUES (''t'', ''INSERT'')'), 'ok 1',
