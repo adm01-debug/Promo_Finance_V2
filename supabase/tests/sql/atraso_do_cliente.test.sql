@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(57);
+SELECT plan(61);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -92,6 +92,14 @@ INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa, 'Cliente em dia', 'Cliente em dia', '44.444.444/0001-44' FROM _fx;
 INSERT INTO _ids SELECT 'cliente_em_dia', id FROM public.clientes WHERE nome = 'Cliente em dia';
 
+INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
+SELECT gen_random_uuid(), empresa, 'Cliente faixa 1', 'Cliente faixa 1', '55.555.555/0001-55' FROM _fx;
+INSERT INTO _ids SELECT 'cliente_f1', id FROM public.clientes WHERE nome = 'Cliente faixa 1';
+INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
+  data_vencimento, status, pedido_numero)
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_f1'), 'Cliente faixa 1', 'Sinal pedido E',
+       150, current_date - 10, 'vencido', 'E-500' FROM _fx;
+
 -- Titulos: o atraso de hoje vem do vencimento (dias corridos).
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
@@ -118,10 +126,10 @@ SELECT is((SELECT vendedor_avisar FROM public.cliente_situacao_credito
           false, 'E723: 45 dias nao avisa so o vendedor');
 SELECT is((SELECT faixa FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente_em_dia') AND pedido_numero = 'C-300'),
-          1, 'E723: 10 dias de atraso cai na faixa 1 (aviso)');
+          0, 'E723: titulo a vencer (fora do prazo) nao cai em faixa de atraso');
 SELECT is((SELECT vendedor_avisar FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente_em_dia') AND pedido_numero = 'C-300'),
-          true, 'E723: faixa 1 avisa o vendedor');
+          false, 'E723: titulo a vencer nao avisa o vendedor');
 
 -- As bordas da tabela: 14, 29 e 44 dias.
 SELECT is(private.faixa_do_atraso(0), 0, 'E723: em dia = faixa 0');
@@ -163,19 +171,22 @@ SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
 
 -- ------------------------------------------ 4. pode vender / trava de verdade
 SELECT pg_temp.como((SELECT pg_temp.vendedor()));
-SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'pode_vender', 'true',
+SELECT is(public.pode_vender_para(pg_temp.id('cliente_f1'), 'E-500')->>'pode_vender', 'true',
           'E723: faixa 1 (ate 14 dias) nao trava: so avisa o vendedor');
-SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, true,
+SELECT is((public.pode_vender_para(pg_temp.id('cliente_f1'), 'E-500')->>'liberado')::boolean, true,
           'E723: faixa 1 sai liberada sem excecao');
-SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'condicao',
+SELECT is(public.pode_vender_para(pg_temp.id('cliente_f1'), 'E-500')->>'condicao',
           'normal', 'E723: faixa 1 mantem a condicao normal');
-SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'aviso_vendedor',
+SELECT is(public.pode_vender_para(pg_temp.id('cliente_f1'), 'E-500')->>'aviso_vendedor',
           'true', 'E723: faixa 1 marca o aviso ao vendedor');
 SELECT pg_temp.dono();
+SELECT is((SELECT vendedor_avisar FROM public.cliente_situacao_credito
+            WHERE cliente_id = pg_temp.id('cliente_f1') AND pedido_numero = 'E-500'),
+          true, 'E723: faixa 1 avisa o vendedor na tabela');
 -- A faixa 1 nao tem o que liberar (o CHECK nao aceita condicao diferente de normal).
 SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT throws_ok(
-  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'nao ha trava', 1) $$, (SELECT cliente FROM public._u)),
+  format($$ SELECT public.liberar_excecao_venda(%L, 'E-500', 'nao ha trava', 1) $$, (SELECT cliente FROM public._u)),
   '23514', NULL, 'E723: faixa 1 nao cria excecao (nao ha trava a liberar)');
 SELECT pg_temp.dono();
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
