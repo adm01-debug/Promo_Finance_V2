@@ -208,6 +208,7 @@ export function handler(req: Request): Promise<Response> {
     const { error: partErr } = await admin.from('partidas_contabeis').insert([
       {
         lancamento_id: lanc.id,
+        empresa_id: body.empresa_id,
         conta_contabil_id: regra.conta_debito_id,
         tipo: 'debito',
         valor: body.valor,
@@ -215,6 +216,7 @@ export function handler(req: Request): Promise<Response> {
       },
       {
         lancamento_id: lanc.id,
+        empresa_id: body.empresa_id,
         conta_contabil_id: regra.conta_credito_id,
         tipo: 'credito',
         valor: body.valor,
