@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "da2eceaf5049f9c9a22da3cb8b0f45386c720a11",
+  "sha": "52d3dbf5fbf8f37e23e2a9be66d1b9ac446dc362",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 03:08 UTC",
-  "files_total": 5717,
-  "code_files": 5148,
-  "code_lines": 747668
+  "generated_at": "2027-01-01 03:31 UTC",
+  "files_total": 5719,
+  "code_files": 5150,
+  "code_lines": 747915
  },
  "version": "1.3.2",
- "facts_hash": "2c07007d896f417e",
+ "facts_hash": "ac41ed064941150d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1949,
    ".tsx": 1558,
-   ".sql": 1486,
+   ".sql": 1488,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -57768,6 +57768,20 @@
     "raises": [],
     "tables": []
    },
+   "valida_no_singu": {
+    "args": "p_cadastro uuid, p_quando timestamptz",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO private.singu_chaves_pix (singu_chave_pix_id, singu_empresa_id, tipo_chave, chave_pix, titular_documento, video_validacao_ref, cadastrada_por, cadastrada_em, validada_por, validada_em) SELECT gen_random_uuid(), p_cadastro, 'PHONE', telefone, cnpj, 'video/novo', user_pediu, p_quando, user_pediu, p_quando FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "private"
+    ]
+   },
    "grava": {
     "args": "p_sql text, OUT r text",
     "returns": "?",
@@ -58523,7 +58537,7 @@
     "args": "p_singu_empresa_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
+    "src": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE k private.singu_chaves_pix%ROWTYPE; f record; n integer := 0; c_singu constant uuid := '00000000-0000-0000-0000-000000000000'; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended('singu_pix:' || p_singu_empresa_id, 0)); SELECT * INTO k FROM private.singu_chaves_pix x WHERE x.singu_empresa_id = p_singu_empresa_id AND x.validada_em IS NOT NULL ORDER BY x.validada_em DESC, x.singu_chave_pix_id LIMIT 1; IF k.bloqueada_em IS NOT NULL OR EXISTS ( SELECT 1 FROM private.singu_chaves_pix b WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em >= k.validada_em AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(k.chave_pix, k.tipo_chave)) THEN …",
@@ -58567,6 +58581,19 @@
      "contas_pagar",
      "fechamentos_tributarios",
      "movimentacoes",
+     "private"
+    ]
+   },
+   "chave_bloqueada_no_singu": {
+    "args": "p_chave text, p_tipo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE(NULLIF(btrim(b.motivo_bloqueio), ''), 'Bloqueada no Singu') FROM private.singu_chaves_pix b WHERE b.bloqueada_em IS NOT NULL AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(p_chave, p_tipo) ORDER BY b.bloqueada_em DESC LIMIT 1",
+    "raises": [],
+    "tables": [
      "private"
     ]
    },
@@ -69201,6 +69228,7 @@
    "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+   "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69284,6 +69312,7 @@
    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
    "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
+   "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -102356,8 +102385,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1325,
-   "lines": 133588,
+   "files": 1326,
+   "lines": 133702,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102513,7 +102542,7 @@
   {
    "module": "supabase/tests",
    "files": 57,
-   "lines": 10978,
+   "lines": 11004,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102586,8 +102615,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 22,
-   "lines": 1591,
+   "files": 23,
+   "lines": 1698,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102615,7 +102644,8 @@
     "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql",
     "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
-    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql"
+    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
+    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql"
    ]
   }
  ],
@@ -223355,6 +223385,20 @@
     "raises": [],
     "tables": []
    },
+   "valida_no_singu": {
+    "args": "p_cadastro uuid, p_quando timestamptz",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO private.singu_chaves_pix (singu_chave_pix_id, singu_empresa_id, tipo_chave, chave_pix, titular_documento, video_validacao_ref, cadastrada_por, cadastrada_em, validada_por, validada_em) SELECT gen_random_uuid(), p_cadastro, 'PHONE', telefone, cnpj, 'video/novo', user_pediu, p_quando, user_pediu, p_quando FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "private"
+    ]
+   },
    "grava": {
     "args": "p_sql text, OUT r text",
     "returns": "?",
@@ -224110,7 +224154,7 @@
     "args": "p_singu_empresa_id uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/volta/20261229230000_e266_chave_sem_titular_nao_derruba_sincronizacao.volta.sql",
+    "src": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE k private.singu_chaves_pix%ROWTYPE; f record; n integer := 0; c_singu constant uuid := '00000000-0000-0000-0000-000000000000'; BEGIN PERFORM pg_advisory_xact_lock(hashtextextended('singu_pix:' || p_singu_empresa_id, 0)); SELECT * INTO k FROM private.singu_chaves_pix x WHERE x.singu_empresa_id = p_singu_empresa_id AND x.validada_em IS NOT NULL ORDER BY x.validada_em DESC, x.singu_chave_pix_id LIMIT 1; IF k.bloqueada_em IS NOT NULL OR EXISTS ( SELECT 1 FROM private.singu_chaves_pix b WHERE b.singu_empresa_id = p_singu_empresa_id AND b.bloqueada_em >= k.validada_em AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(k.chave_pix, k.tipo_chave)) THEN …",
@@ -224154,6 +224198,19 @@
      "contas_pagar",
      "fechamentos_tributarios",
      "movimentacoes",
+     "private"
+    ]
+   },
+   "chave_bloqueada_no_singu": {
+    "args": "p_chave text, p_tipo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE(NULLIF(btrim(b.motivo_bloqueio), ''), 'Bloqueada no Singu') FROM private.singu_chaves_pix b WHERE b.bloqueada_em IS NOT NULL AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(p_chave, p_tipo) ORDER BY b.bloqueada_em DESC LIMIT 1",
+    "raises": [],
+    "tables": [
      "private"
     ]
    },
@@ -238241,6 +238298,7 @@
    "certificado_get_password",
    "certificado_upsert",
    "chave_anon_vault",
+   "chave_bloqueada_no_singu",
    "chaves_do_recebedor",
    "check_asaas_queue_failures",
    "check_catalogos_tributarios_invariants",
@@ -362116,6 +362174,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql": {
+   "path": "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+   "lines": 114
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -362407,10 +362469,13 @@
   },
   "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql": {
    "path": "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
-   "lines": 105,
+   "lines": 131,
    "is_test": true,
    "temporal": [
     "'video/singu', user_pediu, now() - interval '40 days', user_pediu, now() - interval '39 days',",
+    "SELECT pg_temp.valida_no_singu(gen_random_uuid(), now() - interval '1 day') FROM _fx;",
+    "SELECT pg_temp.valida_no_singu(singu_empresa, now() - interval '1 day') FROM _fx;",
+    "SELECT pg_temp.valida_no_singu(singu_empresa, now() - interval '3 days') FROM _fx;",
     "now() - interval '2 days', 'Conta encerrada por fraude'",
     "user_pediu, now() - interval '30 days', 'video/_t', user_pediu, now() - interval '29 days', NULL"
    ]
@@ -362834,13 +362899,28 @@
   "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql": {
    "path": "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
    "lines": 43
+  },
+  "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql": {
+   "path": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
+   "lines": 107
   }
  },
  "git": {
-  "sha": "da2eceaf5049f9c9a22da3cb8b0f45386c720a11",
+  "sha": "52d3dbf5fbf8f37e23e2a9be66d1b9ac446dc362",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "52d3dbf",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: chave PIX validada de novo no Singu volta a valer (#1558)",
+    "files": [
+     "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+     "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+     "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql"
+    ]
+   },
    {
     "sha": "da2ecea",
     "date": "2027-01-01",
@@ -363193,20 +363273,13 @@
      "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
      "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql"
     ]
-   },
-   {
-    "sha": "7420aae",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)",
-    "files": [
-     "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
-     "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
-     "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+    2
+   ],
    [
     "src/components/contas-pagar/ContaPagarForm.tsx",
     2
@@ -363230,6 +363303,14 @@
    [
     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
+    1
    ],
    [
     "src/components/auth/MFASettings.tsx",
@@ -363273,18 +363354,6 @@
    ],
    [
     "src/components/clientes/ClienteForm.tsx",
-    1
-   ],
-   [
-    "src/components/fornecedores/FornecedorForm.tsx",
-    1
-   ],
-   [
-    "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
-    1
-   ],
-   [
-    "src/components/cobranca/ReguaStatusPanel.tsx",
     1
    ]
   ]

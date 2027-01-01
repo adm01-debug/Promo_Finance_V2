@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "da2eceaf5049f9c9a22da3cb8b0f45386c720a11",
+  "commit": "52d3dbf5fbf8f37e23e2a9be66d1b9ac446dc362",
   "branch": "main",
-  "data_commit": "2027-01-01T00:06:17-03:00",
+  "data_commit": "2027-01-01T00:22:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "52d3dbf",
+    "data": "2027-01-01",
+    "assunto": "fix: chave PIX validada de novo no Singu volta a valer (#1558)"
+   },
    {
     "sha": "da2ecea",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "6920767",
     "data": "2026-12-30",
     "assunto": "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)"
-   },
-   {
-    "sha": "71504fc",
-    "data": "2026-12-30",
-    "assunto": "fix: card PER/DCOMP abre a tela que ja funciona (#1523)"
    }
   ],
-  "arquivos_mudados_7d": 1459,
+  "arquivos_mudados_7d": 1461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5684,
+  "arquivos_total": 5686,
   "arquivos_codigo": 3661,
   "linhas_codigo": 611691,
   "rotas": 138,
@@ -322,7 +322,7 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 393,
-  "migrations": 1325,
+  "migrations": 1326,
   "cron_jobs": 42,
   "testes": 1155,
   "workflows": 25,
