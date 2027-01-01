@@ -5331,9 +5331,10 @@
    "hooks_exportados": [
     "useHistoricoBoletos"
    ],
-   "linhas": 46,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [
+    "boletos",
     "historico_cobrancas_boletos"
    ],
    "rpcs": [],
@@ -5346,7 +5347,7 @@
    "usado_por_arquivos": [
     "src/components/boletos/BoletoGlobalHistory.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useHistoricoConciliacaoIA.ts",

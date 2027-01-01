@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "edf1a4a41ff2c361bbea4d782d605216f67a3564",
+  "commit": "384865a9d3b21049dc2a09c420020c0a64b0b686",
   "branch": "main",
-  "data_commit": "2027-01-01T00:41:47-03:00",
+  "data_commit": "2027-01-01T00:45:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "384865a",
+    "data": "2027-01-01",
+    "assunto": "fix: histórico geral de boletos volta a abrir (#1569)"
+   },
    {
     "sha": "edf1a4a",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "aa4be55",
     "data": "2026-12-31",
     "assunto": "fix: conta salva volta a contar como concluída no funil de tarefas (#1537)"
-   },
-   {
-    "sha": "8b1ae12",
-    "data": "2026-12-31",
-    "assunto": "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)"
    }
   ],
-  "arquivos_mudados_7d": 1471,
+  "arquivos_mudados_7d": 1473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 168
+    "mudancas": 169
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5692,
-  "arquivos_codigo": 3664,
-  "linhas_codigo": 611911,
+  "arquivos_total": 5693,
+  "arquivos_codigo": 3665,
+  "linhas_codigo": 611956,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 393,
   "migrations": 1327,
   "cron_jobs": 42,
-  "testes": 1158,
+  "testes": 1159,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 519,
-   "linhas": 72288
+   "arquivos": 520,
+   "linhas": 72333
   },
   "src/i18n.ts": {
    "arquivos": 1,
