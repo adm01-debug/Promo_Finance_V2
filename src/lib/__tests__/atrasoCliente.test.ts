@@ -34,7 +34,14 @@ describe('faixaDoAtraso', () => {
 
   it('faixa 1 nao trava a venda: so avisa', () => {
     expect(
-      textoDaTrava({ liberado: true, faixa: 1, dias_atraso: 3, condicao: 'normal', pode_vender: true, aviso_vendedor: true }),
+      textoDaTrava({
+        liberado: true,
+        faixa: 1,
+        dias_atraso: 3,
+        condicao: 'normal',
+        pode_vender: true,
+        aviso_vendedor: true,
+      })
     ).toContain('avise o vendedor');
   });
 
@@ -75,16 +82,32 @@ describe('excecao', () => {
     expect(precisaSegundaAssinatura(45, true)).toBe(false);
     expect(precisaSegundaAssinatura(30, false)).toBe(false);
     expect(excecaoValeAgora({ ...base, faixa: 45 }, agora)).toBe(false);
-    expect(excecaoValeAgora({ ...base, faixa: 45, precisa_de_dono: true, dono_liberou: 'o' }, agora)).toBe(true);
+    expect(
+      excecaoValeAgora({ ...base, faixa: 45, precisa_de_dono: true, dono_liberou: 'o' }, agora)
+    ).toBe(true);
   });
 });
 
 describe('textoDaTrava', () => {
   it('explica o que falta sem depender de codigo do banco', () => {
     expect(textoDaTrava(null)).toBe('');
-    expect(textoDaTrava({ liberado: true, faixa: 0, dias_atraso: 0, condicao: 'normal', pode_vender: true })).toContain('em dia');
     expect(
-      textoDaTrava({ liberado: false, faixa: 15, dias_atraso: 20, condicao: 'paga_antes_de_entregar', pode_vender: false }),
+      textoDaTrava({
+        liberado: true,
+        faixa: 0,
+        dias_atraso: 0,
+        condicao: 'normal',
+        pode_vender: true,
+      })
+    ).toContain('em dia');
+    expect(
+      textoDaTrava({
+        liberado: false,
+        faixa: 15,
+        dias_atraso: 20,
+        condicao: 'paga_antes_de_entregar',
+        pode_vender: false,
+      })
     ).toContain('Diretoria Financeira');
     expect(
       textoDaTrava({
@@ -94,12 +117,14 @@ describe('textoDaTrava', () => {
         condicao: 'sem_pedido_novo_sem_acordo',
         pode_vender: false,
         precisa_do_dono: true,
-      }),
+      })
     ).toContain('assinatura do dono');
   });
 
   it('traduz o erro da RPC para quem nao e dev', () => {
-    expect(mensagemDoErroDaExcecao('P0002: excecao_nao_encontrada_ou_ja_revogada')).toContain('Nao foi possivel');
+    expect(mensagemDoErroDaExcecao('P0002: excecao_nao_encontrada_ou_ja_revogada')).toContain(
+      'Nao foi possivel'
+    );
     expect(mensagemDoErroDaExcecao('excecao_ja_liberada')).toContain('outra pessoa');
     expect(mensagemDoErroDaExcecao('sem_permissao')).toContain('Diretoria Financeira');
   });
