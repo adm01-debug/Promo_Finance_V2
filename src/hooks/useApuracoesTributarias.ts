@@ -42,6 +42,7 @@ async function buscarTodasNotasDoMes(
       .gte('data_emissao', inicioMes)
       .lte('data_emissao', fimMes)
       .neq('status', 'cancelada')
+      .is('deleted_at', null)
       .order('id', { ascending: true })
       .range(offset, offset + PAGINA - 1);
 
