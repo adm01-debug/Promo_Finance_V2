@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const updateSpy = vi.fn();
-const insertSpy = vi.fn();
+const rpcSpy = vi.fn();
 const eqSpy = vi.fn();
 let falharUpdate = false;
 
@@ -43,10 +43,6 @@ vi.mock('@/integrations/supabase/client', () => {
       };
     }
     return {
-      insert: (valores: unknown) => {
-        insertSpy(tabela, valores);
-        return Promise.resolve({ error: null });
-      },
       select: () => ({
         eq: () => ({ maybeSingle: () => Promise.resolve({ data: { empresa_id: 'emp-1' } }) }),
         order: () => ({
@@ -58,6 +54,10 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from,
+      rpc: (nome: string, args: unknown) => {
+        rpcSpy(nome, args);
+        return Promise.resolve({ error: null });
+      },
       auth: {
         getUser: () => Promise.resolve({ data: { user: { id: 'user-9', email: 'a@b.com' } } }),
       },
@@ -77,7 +77,7 @@ function wrapper({ children }: { children: ReactNode }) {
 describe('useDivergenciasConciliacao grava a decisao', () => {
   beforeEach(() => {
     updateSpy.mockClear();
-    insertSpy.mockClear();
+    rpcSpy.mockClear();
     eqSpy.mockClear();
   });
 
@@ -101,7 +101,7 @@ describe('useDivergenciasConciliacao grava a decisao', () => {
     expect(eqSpy).toHaveBeenCalledWith('id', 'div-1');
   });
 
-  it('grava decisao e justificativa em auditoria_tributaria', async () => {
+  it('grava decisao e justificativa na trilha, pela funcao que o banco aceita', async () => {
     const { result } = renderHook(() => useDivergenciasConciliacao(), { wrapper });
     await waitFor(() => expect(result.current.divergencias.length).toBe(1));
 
@@ -113,19 +113,19 @@ describe('useDivergenciasConciliacao grava a decisao', () => {
       });
     });
 
-    const [tabela, payload] = insertSpy.mock.calls[0] as [string, Record<string, unknown>];
-    expect(tabela).toBe('auditoria_tributaria');
-    expect(payload.entidade_tipo).toBe('divergencias_conciliacao');
-    expect(payload.entidade_id).toBe('div-1');
-    expect(payload.empresa_id).toBe('emp-1');
-    expect(payload.user_id).toBe('user-9');
-    expect(payload.user_email).toBe('a@b.com');
-    expect(payload.payload_novo).toMatchObject({
+    const [nome, args] = rpcSpy.mock.calls[0] as [string, Record<string, unknown>];
+    expect(nome).toBe('registrar_auditoria_config');
+    expect(args._empresa_id).toBe('emp-1');
+    const detalhes = args._detalhes as Record<string, unknown>;
+    expect(detalhes.entidade_tipo).toBe('divergencias_conciliacao');
+    expect(detalhes.entidade_id).toBe('div-1');
+    expect(detalhes.user_email).toBe('a@b.com');
+    expect(detalhes.novo).toMatchObject({
       resolvida: true,
       decisao: 'corrigido',
       justificativa: 'diferenca de tarifa',
     });
-    expect(payload.payload_anterior).toEqual({ resolvida: false });
+    expect(detalhes.anterior).toEqual({ resolvida: false });
   });
 
   it('nao grava auditoria quando a atualizacao da divergencia falha', async () => {
@@ -140,7 +140,7 @@ describe('useDivergenciasConciliacao grava a decisao', () => {
         ).rejects.toBeTruthy();
       });
 
-      expect(insertSpy).not.toHaveBeenCalled();
+      expect(rpcSpy).not.toHaveBeenCalled();
     } finally {
       falharUpdate = false;
     }

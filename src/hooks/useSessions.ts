@@ -148,15 +148,22 @@ export function useSessions() {
 
   const revokeSession = async (sessionId: string) => {
     try {
-      const { error } = await supabase
+      // `select` porque o banco pode não alterar nada sem devolver erro: sem
+      // conferir a linha, a tela dizia "encerrada" com a sessão ainda aberta.
+      const { data: encerradas, error } = await supabase
         .from('user_sessions')
         .update({
           revoked: true,
           revoked_at: new Date().toISOString(),
         })
-        .eq('id', sessionId);
+        .eq('id', sessionId)
+        .select('id');
 
       if (error) throw error;
+      if (!encerradas?.length) {
+        toast.error('Esta sessão não pôde ser encerrada sozinha. Use "Encerrar Outras".');
+        return;
+      }
 
       setSessions((prev) => prev.filter((s) => s.id !== sessionId));
       toast.success('Sessão encerrada');
@@ -170,14 +177,9 @@ export function useSessions() {
     if (!user) return;
 
     try {
-      const { error } = await supabase
-        .from('user_sessions')
-        .update({
-          revoked: true,
-          revoked_at: new Date().toISOString(),
-        })
-        .eq('user_id', user.id)
-        .eq('is_current', false);
+      // Encerra de verdade os logins abertos nos outros aparelhos; marcar a
+      // linha em `user_sessions` não derruba ninguém.
+      const { error } = await supabase.auth.signOut({ scope: 'others' });
 
       if (error) throw error;
 
