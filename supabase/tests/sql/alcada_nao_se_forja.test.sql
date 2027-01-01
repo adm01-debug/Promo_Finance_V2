@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(14);
+SELECT plan(16);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -68,6 +68,12 @@ CREATE FUNCTION pg_temp.aprova(p_quem text, p_nome text) RETURNS text LANGUAGE s
   SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome))) $$;
 CREATE FUNCTION pg_temp.paga(p_nome text, p_quem text) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.api(p_quem, format('UPDATE public.contas_pagar SET status = ''pago'', valor_pago = valor WHERE id = %L', pg_temp.id(p_nome))) $$;
+-- Marca o pedido como rejeitado como a API faz (UPDATE da própria solicitação como quem tem o papel de Financeiro).
+CREATE FUNCTION pg_temp.solta(p_nome text, p_quem text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api(p_quem, format('UPDATE public.solicitacoes_aprovacao SET status = ''rejeitado'', motivo_rejeicao = ''revisar'' WHERE id = %L', pg_temp.sol(p_nome))) $$;
+CREATE FUNCTION pg_temp.pede(p_quem text, p_nome text) RETURNS text LANGUAGE sql AS $$
+  SELECT pg_temp.api(p_quem, format('INSERT INTO public.solicitacoes_aprovacao (user_id, conta_pagar_id, solicitado_por) VALUES (%L, %L, %L)',
+    (SELECT lanca FROM _fx), pg_temp.id(p_nome), (SELECT lanca FROM _fx))) $$;
 CREATE FUNCTION pg_temp.assinaturas(p_nome text) RETURNS text LANGUAGE sql AS $$
   SELECT COALESCE(string_agg(CASE a.user_id WHEN f.analista THEN 'analista' WHEN f.diretora THEN 'diretora' ELSE 'lanca' END, ', ' ORDER BY 1), 'ninguém')
     FROM public.aprovacao_assinaturas a
@@ -82,6 +88,9 @@ SELECT is(pg_temp.aprova('analista', 'leg'), 'alcada_insuficiente', 'acima de R$
 SELECT is(pg_temp.aprova('diretora', 'leg'), 'ok 1', 'a Diretora aprova');
 SELECT is(pg_temp.paga('leg', 'diretora'), 'Quem pediu o pagamento não pode pagar', 'quem pediu não paga');
 SELECT is(pg_temp.paga('leg', 'analista'), 'ok 1', 'outra pessoa do Financeiro paga');
+SELECT is(pg_temp.api('diretora', format('UPDATE public.solicitacoes_aprovacao SET status = ''rejeitado'', motivo_rejeicao = ''confira'' WHERE id = %L', pg_temp.sol('leg'))), 'ok 1', 'a Diretora rejeita o pedido já aprovado (reabre a alçada)');
+SELECT is(pg_temp.api('analista', format('UPDATE public.solicitacoes_aprovacao SET status = ''pendente'' WHERE id = %L', pg_temp.sol('leg'))), 'O pagamento é aprovado pela tela de aprovações', 'pedido rejeitado não volta a ficar em aberto à mão');
+SELECT is(pg_temp.api('lanca', format('UPDATE public.solicitacoes_aprovacao SET aprovado_por = %L WHERE id = %L', (SELECT diretora FROM _fx), pg_temp.sol('forj'))), 'O pagamento é aprovado pela tela de aprovações', 'ninguém põe o próprio nome como aprovador fora da tela');
 
 -- 2. Assinatura forjada -----------------------------------------------------------------------
 SELECT pg_temp.conta('forj', 9000);
