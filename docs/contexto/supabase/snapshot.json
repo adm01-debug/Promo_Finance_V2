@@ -91727,8 +91727,13 @@
       {
         "args": "p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid, p_antes jsonb, p_depois jsonb, p_origem text, p_tenant_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -91795,9 +91800,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.acesso_auditar",
@@ -91835,9 +91844,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -91874,9 +91887,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.acesso_tem_papel"
@@ -91949,9 +91966,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -91988,9 +92009,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.acesso_pode"
@@ -95983,9 +96008,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -96024,9 +96053,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "private.processar_evento_recebido",
@@ -96561,9 +96594,13 @@
             {
               "file": "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 10
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "private.finance_fato_publicar",
@@ -96602,15 +96639,15 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261226240000_kit_0207_adocao_barramento_e_tarefas.sql",
               "hits": 2
             },
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
               "hits": 2
             }
           ],
@@ -96798,9 +96835,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -96872,9 +96913,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -96946,9 +96991,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.evento_inbox_processar"
@@ -102779,9 +102828,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -105737,9 +105790,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -105813,9 +105870,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_somar_dias_uteis",
@@ -105859,9 +105920,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -105974,9 +106039,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -106019,9 +106088,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -106064,9 +106137,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -106101,9 +106178,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -106146,9 +106227,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -106192,9 +106277,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_condicao"
@@ -106237,9 +106326,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha"
@@ -106282,9 +106375,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_regra_salvar",
@@ -106328,9 +106425,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -106373,9 +106474,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_antes_de_gravar"
@@ -106420,9 +106525,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -106465,9 +106574,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 13
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -106541,9 +106654,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -106586,9 +106703,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_ajustar_para_janela",
@@ -106636,9 +106757,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106679,9 +106804,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_ocupantes",
@@ -106725,9 +106854,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_horas_uteis_entre",
@@ -106772,9 +106905,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -106817,9 +106954,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_prazo_da_regra"
@@ -106862,9 +107003,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_publicar_ponte",
@@ -106908,9 +107053,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 19
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 19
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -107051,9 +107200,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_fechar_papeis_preenchidos",
@@ -107097,9 +107250,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_publicar_ponte",
@@ -107143,9 +107300,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_pode_na_tarefa"
@@ -107188,9 +107349,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_modelo_aviso_aprovar"
@@ -107233,9 +107398,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_regra_remover",
@@ -107281,9 +107450,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_modelo_aviso_ligar",
@@ -107327,9 +107500,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_antes_de_gravar"
@@ -107372,9 +107549,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -107418,9 +107599,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107461,9 +107646,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107496,9 +107685,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -107541,9 +107734,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -107591,9 +107788,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -107627,10 +107828,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
               "hits": 1
             },
@@ -107649,6 +107846,10 @@
             {
               "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 3
             }
           ],
           "code_total_files": 6,
@@ -107696,9 +107897,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_ajustar_para_janela",
@@ -107742,9 +107947,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_registrar_evento"
@@ -107787,9 +107996,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -107884,9 +108097,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107919,9 +108136,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107954,9 +108175,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_regras_semear"
@@ -107999,9 +108224,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -108047,9 +108276,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -108094,9 +108327,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_robo_executar"
@@ -108139,9 +108376,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_robo_salvar"
@@ -108184,9 +108425,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -108229,9 +108474,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -108276,9 +108525,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -108322,9 +108575,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -108427,9 +108684,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -108472,9 +108733,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -108547,9 +108812,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "75:promo-tarefas-robos"
           ],
@@ -108592,9 +108861,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_resolver_responsavel"
@@ -108637,9 +108910,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_prazo_da_regra"
@@ -108708,9 +108985,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_robo_acao"
@@ -108775,9 +109056,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -108850,9 +109135,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha",
@@ -108904,9 +109193,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "74:promo-tarefas-varrer-atrasos"
           ],
