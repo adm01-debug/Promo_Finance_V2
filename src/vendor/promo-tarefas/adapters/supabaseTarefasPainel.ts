@@ -10,6 +10,8 @@ import { MAX_ANEXO_BYTES, validarAnexo } from '../hooks/tasks/colaboracao';
 
 export const BUCKET_ANEXOS = 'tarefas-anexos';
 const LIMITE_HISTORICO = 200;
+/** O PostgREST corta em 1000 sem avisar: a lista pede o teto e, passando dele, fica o mais recente. */
+const LIMITE_LISTA = 500;
 
 /** SHA-256 em hex do conteúdo do arquivo (o banco confere o formato). */
 export async function sha256Hex(dados: ArrayBuffer): Promise<string> {
@@ -27,6 +29,18 @@ function falhou(error: unknown): never {
   throw error instanceof Error ? error : Object.assign(new Error((error as { message?: string })?.message ?? 'erro'), error as object);
 }
 
+/**
+ * Colegas do time, com o nome que o DP mandou (0.23.2). Quem ainda não tem nome fica fora da
+ * lista e aparece como "Colega". Banco sem a função: lista vazia, como antes.
+ */
+export async function colegasDoTime(supabase: ClienteSupabase): Promise<Array<{ id: string; nome: string }>> {
+  if (!supabase.rpc) return [];
+  const { data, error } = await supabase.rpc('acesso_colegas_do_time');
+  if (error) return [];
+  return ((data ?? []) as Array<{ colaborador_id: string; nome: string | null }>)
+    .flatMap((c) => (c.nome ? [{ id: c.colaborador_id, nome: c.nome }] : []));
+}
+
 export function criarPainelTarefas(
   supabase: ClienteSupabase,
   colegas?: () => Promise<Array<{ id: string; nome: string }>>,
@@ -37,11 +51,11 @@ export function criarPainelTarefas(
         supabase.from('tarefas').select('resultado,estimativa_minutos,tempo_gasto_minutos,cronometro_iniciado_em')
           .eq('id', tarefaId).single(),
         supabase.from('tarefa_checklist').select('id,item,obrigatorio,feito,posicao')
-          .eq('tarefa_id', tarefaId).order('posicao', { ascending: true }).order('id', { ascending: true }),
+          .eq('tarefa_id', tarefaId).order('posicao', { ascending: true }).order('id', { ascending: true }).limit(LIMITE_LISTA),
         supabase.from('tarefa_comentarios').select('id,autor_id,texto,mencoes,criado_em')
-          .eq('tarefa_id', tarefaId).order('criado_em', { ascending: true }),
+          .eq('tarefa_id', tarefaId).order('criado_em', { ascending: false }).limit(LIMITE_LISTA),
         supabase.from('tarefa_anexos').select('id,nome,tipo,tamanho_bytes,hash_sha256,enviado_por_id,criado_em')
-          .eq('tarefa_id', tarefaId).order('criado_em', { ascending: true }),
+          .eq('tarefa_id', tarefaId).order('criado_em', { ascending: false }).limit(LIMITE_LISTA),
         supabase.from('tarefa_eventos').select('seq,tipo,autor_id,dados,criado_em')
           .eq('tarefa_id', tarefaId).order('seq', { ascending: false }).limit(LIMITE_HISTORICO),
       ]);
@@ -49,8 +63,8 @@ export function criarPainelTarefas(
       const t = (tarefa.data ?? {}) as Partial<DadosDoPainel>;
       return {
         checklist: (checklist.data ?? []) as ItemChecklistPainel[],
-        comentarios: ((comentarios.data ?? []) as ComentarioPainel[]).map((c) => ({ ...c, mencoes: c.mencoes ?? [] })),
-        anexos: (anexos.data ?? []) as AnexoPainel[],
+        comentarios: ((comentarios.data ?? []) as ComentarioPainel[]).map((c) => ({ ...c, mencoes: c.mencoes ?? [] })).reverse(),
+        anexos: [...((anexos.data ?? []) as AnexoPainel[])].reverse(),
         historico: (historico.data ?? []) as EventoPainel[],
         resultado: t.resultado ?? null,
         estimativa_minutos: t.estimativa_minutos ?? null,
