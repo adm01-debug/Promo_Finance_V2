@@ -87007,9 +87007,13 @@
             {
               "file": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.aplica_chave_pix_singu",
@@ -87101,9 +87105,13 @@
             {
               "file": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+              "hits": 10
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.aplica_chave_pix_singu",
@@ -87176,9 +87184,13 @@
             {
               "file": "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.aplica_chave_pix_singu"

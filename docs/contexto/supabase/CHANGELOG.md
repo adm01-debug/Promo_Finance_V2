@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 04:18 UTC
+
+- **functions** alterado (3): `private.chave_bloqueada_no_singu(p_chave text, p_tipo text)`, `private.chave_pix_comparavel(p_chave text, p_tipo text)`, `private.chave_pix_singu_vinculavel(p_titular_documento text, p_video_validacao_ref text, p_validada_por uuid, p_validada_em timestamp with time zone)`
+
 ## 2027-01-01 03:19 UTC
 
 - **functions** alterado (1): `public.registrar_auditoria_config(_tipo_acao text, _empresa_id uuid, _detalhes jsonb)`
