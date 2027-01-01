@@ -95,7 +95,6 @@ const FUNCOES: ReadonlyArray<readonly [string, Kind, Auth, boolean]> = [
   ['enviar-alerta-email', 'json', 'secret', false],
   ['enviar-sms-cobranca', 'json', 'jwt', false],
   ['enviar-convite-organizacao', 'json', 'jwt', true],
-  ['entrar', 'json', 'public', false],
   ['enviar-digest-conformidade', 'json', 'jwt', true],
   ['enviar-relatorios-tributarios-agendados', 'none', 'secret', false],
   ['eventos-despachante', 'json', 'secret', false], // cron autentica por x-cron-secret e verify_jwt = false

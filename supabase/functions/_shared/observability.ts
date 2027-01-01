@@ -2,7 +2,20 @@
 // Faz buffer em memória e flush async para tabela edge_function_logs
 
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
-import { mascararTextoLivro } from './sentry-mascara.ts';
+
+// Redação de credenciais: valores de env que pareçam segredo são mascarados no
+// insert — um handler que logue um token por descuido não o espalha na tabela.
+// Recomputado a cada chamada: um segredo criado depois do boot (Deno.env.set)
+// também precisa ser mascarado nos registros seguintes.
+function segredos(): string[] {
+  try {
+    return Object.entries(Deno.env.toObject())
+      .filter(([k, v]) => /(KEY|SECRET|TOKEN|PASSWORD)/.test(k) && v.length >= 8)
+      .map(([, v]) => v);
+  } catch {
+    return [];
+  }
+}
 
 // Chaves cujo valor nunca vai para edge_function_logs: identificadores
 // pessoais e credenciais embutidos em context/metadata — mesma regra do
@@ -11,11 +24,22 @@ import { mascararTextoLivro } from './sentry-mascara.ts';
 const CHAVE_SENSIVEL =
   /(cpf|cnpj|senha|password|token|secret|segredo|chave|cart[aã]o|cvv|iban|ag[eê]ncia|conta_banc[aá]ria|api_?key|certificate|certificado|private|email|authorization|bearer|jwt|session)/i;
 
-// PII e segredos de texto livre saem pelo mesmo mascarador do Sentry
-// (`mascararTextoLivro`): uma definição só para Sentry, logger e stdout.
+// PII em texto livre — mesmas regras do console-persist: e-mail/CPF/CNPJ
+// interpolados em mensagens (Sentry e edge_function_logs são legíveis por
+// admin) saem mascarados. Só formatos com separadores para não comer ids.
+const PII_TEXTO: Array<[RegExp, string]> = [
+  [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[EMAIL]'],
+  [/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, '[CPF]'],
+  [/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g, '[CNPJ]'],
+];
 
 export function redigir(x: unknown): unknown {
-  if (typeof x === 'string') return mascararTextoLivro(x);
+  if (typeof x === 'string') {
+    let out = x;
+    for (const segredo of segredos()) out = out.split(segredo).join('[REDACTED]');
+    for (const [re, rotulo] of PII_TEXTO) out = out.replace(re, rotulo);
+    return out;
+  }
   if (Array.isArray(x)) return x.map(redigir);
   if (x !== null && typeof x === 'object') {
     const out: Record<string, unknown> = {};
@@ -31,7 +55,10 @@ export function redigir(x: unknown): unknown {
 // mesma substituição de valores de segredo e de PII, mas sem a regra de
 // chave sensível — strings completas, não objetos.
 export function redigirTexto(texto: string): string {
-  return mascararTextoLivro(texto);
+  let out = texto;
+  for (const segredo of segredos()) out = out.split(segredo).join('[REDACTED]');
+  for (const [re, rotulo] of PII_TEXTO) out = out.replace(re, rotulo);
+  return out;
 }
 
 interface LogEntry {

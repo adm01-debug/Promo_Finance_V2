@@ -13,7 +13,6 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
 import { IA_CHAT_URL, IA_PADRAO } from '../_shared/ia.ts';
-import { gravarNotaDoDia, notaDaSemanaAnterior } from './snapshot.ts';
 const log = createLogger('calcular-health-score-operacional');
 
 const PESOS = {
@@ -279,17 +278,37 @@ serve(
           const scores = await calcularEmpresa(client, emp.id);
 
           // Tendência vs 7 dias atrás
-          const anterior = await notaDaSemanaAnterior(client, emp.id);
-          const tendencia = anterior ? ((scores.score_total - anterior) / anterior) * 100 : null;
+          const { data: anterior } = await client
+            .from('health_scores_operacionais')
+            .select('score_total')
+            .eq('empresa_id', emp.id)
+            .lte(
+              'snapshot_data',
+              new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString().slice(0, 10)
+            )
+            .order('snapshot_data', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+          const tendencia = anterior?.score_total
+            ? ((scores.score_total - Number(anterior.score_total)) / Number(anterior.score_total)) *
+              100
+            : null;
 
           const insights = await gerarInsightsIA({ ...scores, empresa: emp.razao_social });
 
-          await gravarNotaDoDia(client, emp.id, {
-            ...scores,
-            tendencia_pct: tendencia ? Number(tendencia.toFixed(2)) : null,
-            insights_md: insights,
-            detalhes: { pesos: PESOS },
-          });
+          const { error } = await client.from('health_scores_operacionais').upsert(
+            {
+              empresa_id: emp.id,
+              snapshot_data: new Date().toISOString().slice(0, 10),
+              ...scores,
+              tendencia_pct: tendencia ? Number(tendencia.toFixed(2)) : null,
+              insights_md: insights,
+              detalhes: { pesos: PESOS },
+            },
+            { onConflict: 'empresa_id,snapshot_data' }
+          );
+          if (error) log.error('upsert error:', { error_message: mensagemErro(error.message) });
 
           resultados.push({ empresa_id: emp.id, ...scores, tendencia_pct: tendencia });
         }
