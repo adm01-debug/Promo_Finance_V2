@@ -16,14 +16,14 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (352)",
+   "src/lib (353)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (759)",
+   "co-localizado (__tests__) (760)",
    "outro (170)",
-   "co-localizado (*.test) (127)"
+   "co-localizado (*.test) (128)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -42,7 +42,7 @@
   "componentes": "PascalCase (92%)",
   "hooks": "use + PascalCase",
   "servicos": "kebab-case (52%)",
-  "edge_functions": "kebab-case (99%)",
+  "edge_functions": "kebab-case (98%)",
   "tabelas": "snake_case (81%)"
  },
  "barrels_index": 48,
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)",
    "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)",
    "fix: parcela de acordo paga entra no caixa (#1549)",
    "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)",
-   "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)",
-   "fix: baixa em massa lança só o que falta do título (#1546)"
+   "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

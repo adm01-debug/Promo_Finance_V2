@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1148,
+ "total": 1151,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1007
+  "unit": 1009
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 759
+   "arquivos": 760
   },
   {
    "padrao": "outro",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 127
+   "arquivos": 128
   },
   {
    "padrao": "e2e/",
@@ -62,7 +62,7 @@
   {
    "arquivo": "e2e/auth/auth.setup.ts",
    "tipo": "e2e",
-   "linhas": 52,
+   "linhas": 56,
    "testa": [],
    "casos": 0
   },
@@ -3757,11 +3757,11 @@
   {
    "arquivo": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 58,
    "testa": [
     "src/hooks/useAuthValidation.ts"
    ],
-   "casos": 4
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
@@ -5234,6 +5234,15 @@
    "linhas": 12,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "src/lib/__tests__/entrar.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/lib/entrar.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/error-tracking.test.ts",
@@ -9371,6 +9380,16 @@
    "casos": 0
   },
   {
+   "arquivo": "supabase/functions/entrar/index.test.ts",
+   "tipo": "unit",
+   "linhas": 111,
+   "testa": [
+    "supabase/functions/_shared/testing/contract-harness.ts",
+    "supabase/functions/entrar/index.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/enviar-alerta-email/html.test.ts",
    "tipo": "unit",
    "linhas": 22,
@@ -10297,6 +10316,7 @@
   "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
   "supabase/tests/sql/soma_por_recebedor.test.sql",
   "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+  "supabase/tests/sql/tentativa_de_entrada.test.sql",
   "supabase/tests/sql/trava_pix_fornecedor.test.sql"
  ],
  "cobertura_por_arquivo": {
@@ -10873,6 +10893,7 @@
   "src/lib/duplicidade/bloqueios.ts": 1,
   "src/lib/duplicidade/regras.ts": 1,
   "src/lib/edge-function-error.ts": 5,
+  "src/lib/entrar.ts": 1,
   "src/lib/error-tracking.ts": 3,
   "src/lib/export-utils.ts": 2,
   "src/lib/filterHydrationTelemetry.ts": 1,
@@ -11183,7 +11204,7 @@
   "supabase/functions/_shared/sped/bloco9.ts": 1,
   "supabase/functions/_shared/sped/push-helper.ts": 1,
   "supabase/functions/_shared/sql-write-guard.ts": 1,
-  "supabase/functions/_shared/testing/contract-harness.ts": 27,
+  "supabase/functions/_shared/testing/contract-harness.ts": 28,
   "supabase/functions/_shared/testing/contracts.registry.ts": 5,
   "supabase/functions/_shared/testing/payload-valido.ts": 1,
   "supabase/functions/_shared/tributario-logic.ts": 2,
@@ -11221,6 +11242,7 @@
   "supabase/functions/convidar-usuario/index.ts": 1,
   "supabase/functions/credito-solicitacao/index.ts": 1,
   "supabase/functions/decidir-regime/anual.ts": 1,
+  "supabase/functions/entrar/index.ts": 1,
   "supabase/functions/enviar-alerta-email/html.ts": 2,
   "supabase/functions/enviar-alerta-email/index.ts": 1,
   "supabase/functions/enviar-sms-cobranca/mensagem.ts": 1,

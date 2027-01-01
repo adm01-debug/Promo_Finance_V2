@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac39ef775d` · branch `main` · 2026-12-31 20:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `982a71a102` · branch `main` · 2027-01-01 01:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -426,6 +426,7 @@
 | dinheiro | `pg_stat_statements_baseline.total_exec_time` guarda dinheiro em `DOUBLE PRECISION` (ponto flutuante) — arredondamento imprevisível; padrão é numeric |  |
 | rpc | RPC `indicadores_360_finance` chamada mas não definida nas migrations/types | `supabase/functions/indicadores-360/index.ts` |
 | rpc | RPC `pg_try_advisory_lock` chamada mas não definida nas migrations/types | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
+| rpc | RPC `tentativa_de_entrada` chamada mas não definida nas migrations/types | `supabase/functions/entrar/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint.config.js` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint-rules/no-floating-supabase-write.js` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint-rules/no-unchecked-supabase-result.js` |

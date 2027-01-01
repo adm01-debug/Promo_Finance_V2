@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 126,
+ "total": 127,
  "verify_jwt_false": [
   "analise-fluxo-ia",
   "analyze-document",
@@ -23,6 +23,7 @@
   "credito-solicitacao",
   "decidir-regime",
   "digest-silenciamentos-erro",
+  "entrar",
   "enviar-alerta-email",
   "enviar-relatorios-tributarios-agendados",
   "enviar-sms-cobranca",
@@ -149,6 +150,7 @@
   "supabase/functions/_shared/http-errors_test.ts",
   "supabase/functions/_shared/ia.ts",
   "supabase/functions/_shared/ia_test.ts",
+  "supabase/functions/_shared/ip-cliente.ts",
   "supabase/functions/_shared/load-tester.ts",
   "supabase/functions/_shared/logger.ts",
   "supabase/functions/_shared/magic-bytes.ts",
@@ -1619,6 +1621,42 @@
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "entrar",
+   "entrada": "supabase/functions/entrar/index.ts",
+   "arquivos": 2,
+   "linhas": 119,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "tentativa_de_entrada"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract-validator.ts",
+    "cors.ts",
+    "edge-observability.ts",
+    "handler-deps.ts",
+    "http-errors.ts",
+    "ip-cliente.ts",
+    "rate-limit.ts",
+    "zod.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/lib/entrar.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
   },
   {
    "nome": "enviar-alerta-email",
@@ -5044,7 +5082,7 @@
    "nome": "validate-ip-geo",
    "entrada": "supabase/functions/validate-ip-geo/index.ts",
    "arquivos": 2,
-   "linhas": 267,
+   "linhas": 257,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -5075,6 +5113,7 @@
     "cors.ts",
     "edge-observability.ts",
     "http-errors.ts",
+    "ip-cliente.ts",
     "rate-limit.ts",
     "zod.ts"
    ],

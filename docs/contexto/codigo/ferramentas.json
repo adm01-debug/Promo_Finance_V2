@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3497)",
-   "SQL (1484)",
+   "TypeScript (3503)",
+   "SQL (1486)",
    "Markdown (284)",
    "JSON (118)",
    "JavaScript (109)",
@@ -1831,6 +1831,10 @@
     "arquivos": 9
    },
    {
+    "host": "x.supabase.co",
+    "arquivos": 8
+   },
+   {
     "host": "api.asaas.com",
     "arquivos": 7
    },
@@ -1840,10 +1844,6 @@
    },
    {
     "host": "bwwbeyolnnzppeuhgkcd.supabase.co",
-    "arquivos": 7
-   },
-   {
-    "host": "x.supabase.co",
     "arquivos": 7
    },
    {
@@ -2489,6 +2489,7 @@
    "credito-solicitacao",
    "decidir-regime",
    "digest-silenciamentos-erro",
+   "entrar",
    "enviar-alerta-email",
    "enviar-relatorios-tributarios-agendados",
    "enviar-sms-cobranca",
@@ -2808,7 +2809,6 @@
    "is_country_blocked",
    "is_ip_allowed_for_login",
    "is_ip_blocked",
-   "is_user_locked",
    "totais_contas_pagar",
    "totais_contas_receber"
   ],

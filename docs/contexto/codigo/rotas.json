@@ -2886,14 +2886,12 @@
     "webauthn_credentials"
    ],
    "rpcs": [
-    "is_user_locked",
     "log_sso_onboarding_event",
     "r2top5_limpa_tentativas",
-    "r2top5_registra_tentativa_falha",
-    "reset_failed_attempts",
     "resolve_sso_providers_for_domain"
    ],
    "edges": [
+    "entrar",
     "send-device-alert",
     "sso-callback",
     "sso-initiate",
@@ -2907,7 +2905,7 @@
     "button",
     "progressbar"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,

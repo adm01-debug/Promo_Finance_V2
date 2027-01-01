@@ -8148,7 +8148,7 @@
    "modulo": "hooks",
    "arquivos": 311,
    "testes": 12,
-   "linhas": 46107,
+   "linhas": 46071,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9728,7 +9728,6 @@
     "processar_regua_cobranca",
     "quem_pediu_aprovacao",
     "r2top5_limpa_tentativas",
-    "r2top5_registra_tentativa_falha",
     "registrar_auditoria_config",
     "registrar_devolucao_sinal",
     "registrar_evento_cobranca",
@@ -10119,7 +10118,6 @@
      "processar_regua_cobranca",
      "quem_pediu_aprovacao",
      "r2top5_limpa_tentativas",
-     "r2top5_registra_tentativa_falha",
      "registrar_auditoria_config",
      "registrar_devolucao_sinal",
      "registrar_evento_cobranca",
@@ -10999,9 +10997,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 101,
+   "arquivos": 102,
    "testes": 2,
-   "linhas": 12773,
+   "linhas": 12824,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11031,6 +11029,7 @@
     "useSoundFeedback"
    ],
    "edges": [
+    "entrar",
     "gerar-sped-ecd",
     "gerar-sped-ecf",
     "mfa-sessoes",
@@ -11079,6 +11078,7 @@
    ],
    "diretos": {
     "edges": [
+     "entrar",
      "mfa-sessoes"
     ],
     "tabelas": [
@@ -11229,7 +11229,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 119,
+   "testes": 120,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12527,7 +12527,7 @@
    "modulo": "pages",
    "arquivos": 113,
    "testes": 1,
-   "linhas": 21815,
+   "linhas": 21784,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -13126,6 +13126,7 @@
     "contabilizar-evento",
     "convidar-usuario",
     "detectar-anomalias-financeiras",
+    "entrar",
     "enviar-sms-cobranca",
     "executar-fechamento-tributario",
     "executar-relatorios",
@@ -13425,7 +13426,6 @@
     "get_retention_history",
     "get_ultima_carga_fiscal",
     "has_role",
-    "is_user_locked",
     "liberados_pela_dupla",
     "log_audit",
     "log_sso_onboarding_event",
@@ -13438,7 +13438,6 @@
     "processar_regua_cobranca",
     "quem_pediu_aprovacao",
     "r2top5_limpa_tentativas",
-    "r2top5_registra_tentativa_falha",
     "registrar_auditoria_config",
     "registrar_devolucao_sinal",
     "registrar_evento_cobranca",
@@ -13446,7 +13445,6 @@
     "registrar_pagamento_titulo",
     "registrar_recebimento_titulo",
     "reprocess_dlq",
-    "reset_failed_attempts",
     "resolve_integrity_alert",
     "resolve_sso_providers_for_domain",
     "resolver_bloqueio_duplicidade",
@@ -13548,9 +13546,7 @@
     ],
     "rpcs": [
      "has_role",
-     "is_user_locked",
-     "log_audit",
-     "reset_failed_attempts"
+     "log_audit"
     ]
    },
    "importado_por_outros_modulos": [

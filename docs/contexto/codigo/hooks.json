@@ -2421,14 +2421,13 @@
    "hooks_exportados": [
     "useAuthValidation"
    ],
-   "linhas": 174,
+   "linhas": 138,
    "dominio": "hooks",
    "tabelas": [
     "blocked_ips"
    ],
    "rpcs": [
-    "r2top5_limpa_tentativas",
-    "r2top5_registra_tentativa_falha"
+    "r2top5_limpa_tentativas"
    ],
    "edges": [
     "validate-ip-geo"
@@ -9703,15 +9702,12 @@
    "hooks_exportados": [
     "useAuthPage"
    ],
-   "linhas": 376,
+   "linhas": 345,
    "dominio": "pages",
    "tabelas": [
     "password_reset_requests"
    ],
-   "rpcs": [
-    "is_user_locked",
-    "reset_failed_attempts"
-   ],
+   "rpcs": [],
    "edges": [
     "sso-callback"
    ],

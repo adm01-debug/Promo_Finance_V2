@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac39ef775d` · branch `main` · 2026-12-31 20:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `982a71a102` · branch `main` · 2027-01-01 01:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1229,7 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `decidir_desfazer_pagamento` | % | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `pagamentos_da_conta` | Conta não encontrada | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `singu_empresa` | % sem singu_empresa_id ou versao_registro | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
-| … +192 linhas — lista completa em `context.json` | | |
+| … +193 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2510,6 +2510,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **RequestSchema** (`supabase/functions/digest-silenciamentos-erro/schema.ts`, z.object):
   ```ts
   { janelaHoras: z.union([z.number(), z.string().trim().min(1)]).optional(), minIntervaloHoras: z.union([z.number(), z.string().trim().min(1)]).optional(), }
+  ```
+- **RequestSchema** (`supabase/functions/entrar/schema.ts`, z.object):
+  ```ts
+  { email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(1).max(200), }
   ```
 - **RequestSchema** (`supabase/functions/enviar-convite-organizacao/schema.ts`, z.object):
   ```ts
@@ -5833,7 +5837,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `IF v_chave.cadastrada_em > now() - interval '24 hours' THEN` | `supabase/migrations/20261214180100_reservar_pix_checa_parcela_liberada.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
 | `c_abre constant interval := interval '8 hours'; -- 08:00` | `supabase/migrations/20261221115000_promo_tarefas_modelo.sql` |
-| … +72 linhas — lista completa em `context.json` | |
+| … +79 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6298,7 +6302,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao atualizar a transação e ao reverter os vínculos parciais | `src/components/conciliacao/ConciliacaoSplitDialog.tsx` |
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Não foi possível salvar o layout | `src/components/conciliacao/ExtratoLayoutCsvEditor.tsx` |
-| … +1043 linhas — lista completa em `context.json` | |
+| … +1041 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6386,7 +6390,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8241 testes em 870 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8248 testes em 872 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6690,7 +6694,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +570 linhas — lista completa em `context.json` | | |
+| … +572 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7228,7 +7232,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 2026: resultado é apenas informativo (art. 348 LC 214/2025 dispensa recolhimento) | `src/hooks/useApuracoesTributarias.ts` |
 | Validação IP/Geo agora é feita 100% no servidor pela edge function | `src/hooks/useAuthValidation.ts` |
 | recusado por RLS antes do login (`permission denied`): as policies só | `src/hooks/useAuthValidation.ts` |
-| a migration), o login não pode falhar por causa disso. | `src/hooks/useAuthValidation.ts` |
+| Só `authenticated` executa a limpeza; se o RPC faltar, o login não pode falhar por isso. | `src/hooks/useAuthValidation.ts` |
 | * IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */ | `src/hooks/useAuthValidation.ts` |
 | Channel name must be unique per (mount, accountId) so we don't | `src/hooks/useBankAccounts.ts` |
 | * Traduz violações de constraint do Postgres em mensagem de negócio. */ | `src/hooks/useBenchmarksSetoriais.ts` |

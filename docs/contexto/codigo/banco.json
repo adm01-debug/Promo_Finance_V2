@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1324,
+ "migrations": 1325,
  "seeds": [],
  "avisos": [
   "248 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -717,6 +717,7 @@
   "tarefas_ultimo_dia_util_ate",
   "tarefas_valor",
   "tarefas_varrer_atrasos",
+  "tentativa_de_entrada",
   "testar_aviso_externo",
   "tg_analises_credito_updated_at",
   "tg_touch_updated_at",
@@ -60965,11 +60966,6 @@
    "usada_em": 1
   },
   {
-   "nome": "is_user_locked",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "liberados_pela_dupla",
    "definida": true,
    "usada_em": 1
@@ -61045,11 +61041,6 @@
    "usada_em": 1
   },
   {
-   "nome": "r2top5_registra_tentativa_falha",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "rate_limit_check",
    "definida": true,
    "usada_em": 1
@@ -61110,11 +61101,6 @@
    "usada_em": 1
   },
   {
-   "nome": "reset_failed_attempts",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "resolve_integrity_alert",
    "definida": true,
    "usada_em": 2
@@ -61171,6 +61157,11 @@
   },
   {
    "nome": "tarefas_processar_evento",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tentativa_de_entrada",
    "definida": true,
    "usada_em": 1
   },

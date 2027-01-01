@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac39ef775dcbfbe8332550ef275c3377cf5c2053",
+  "sha": "982a71a1020196e17405c897ca509bc539c17b89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2026-12-31 20:37 UTC",
-  "files_total": 5704,
-  "code_files": 5135,
-  "code_lines": 746695
+  "generated_at": "2027-01-01 01:45 UTC",
+  "files_total": 5712,
+  "code_files": 5143,
+  "code_lines": 747099
  },
  "version": "1.3.2",
- "facts_hash": "22f6f3bfdee49cce",
+ "facts_hash": "4c1833e096eb45f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1942,
+   ".ts": 1948,
    ".tsx": 1554,
-   ".sql": 1484,
+   ".sql": 1486,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -401,6 +401,7 @@
     "bitrix24-webhook",
     "gerar-alertas",
     "expert-agent",
+    "entrar",
     "conciliacao-ia",
     "send-push-notification",
     "executar-analise-preditiva",
@@ -58483,6 +58484,41 @@
      "tarefa_colunas"
     ]
    },
+   "etapa": {
+    "args": "p_ip text, p_etapa text, p_email text DEFAULT 'Pessoa@Teste.invalid'",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v int; BEGIN SET LOCAL ROLE service_role; v := public.tentativa_de_entrada(p_email, p_ip::inet, p_etapa); RESET ROLE; RETURN v; END",
+    "raises": [],
+    "tables": []
+   },
+   "erra": {
+    "args": "p_ip text, p_email text DEFAULT 'pessoa@teste.invalid'",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v int := pg_temp.etapa(p_ip, 'inicio', p_email); BEGIN RETURN CASE WHEN v > 0 THEN v ELSE pg_temp.etapa(p_ip, 'errada', p_email) END; END",
+    "raises": [],
+    "tables": []
+   },
+   "passa": {
+    "args": "p interval",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "UPDATE public.login_attempts SET locked_until = locked_until - p, last_attempt_at = last_attempt_at - p",
+    "raises": [],
+    "tables": [
+     "login_attempts"
+    ]
+   },
    "aplica_chave_pix_singu": {
     "args": "p_singu_empresa_id uuid",
     "returns": "integer",
@@ -69164,6 +69200,7 @@
    "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
    "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+   "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69223,6 +69260,7 @@
    "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
    "supabase/tests/sql/soma_por_recebedor.test.sql",
    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+   "supabase/tests/sql/tentativa_de_entrada.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/volta/20261229191300_desfazer_pagamento_e_cadastro_do_singu.volta.sql",
    "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql",
@@ -84611,6 +84649,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tentativa_de_entrada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tentativa_de_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "r2top5_registra_tentativa_falha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_user_locked",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -86271,22 +86341,6 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "is_user_locked",
-    "objkind": "function",
-    "roles": "anon, authenticated",
-    "src": "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "r2top5_registra_tentativa_falha",
-    "objkind": "function",
-    "roles": "anon, authenticated",
-    "src": "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
    }
   ],
   "raises": [
@@ -88261,6 +88315,11 @@
     "src": "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql"
    },
    {
+    "function": "tentativa_de_entrada",
+    "msg": "tentativa_de_entrada: parâmetros inválidos",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -90099,13 +90158,11 @@
      "validate-ip-geo"
     ],
     "rpc_transitive": [
-     "is_user_locked",
      "log_sso_onboarding_event",
      "r2top5_limpa_tentativas",
-     "reset_failed_attempts",
      "resolve_sso_providers_for_domain"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "/benchmarking",
@@ -92308,6 +92365,25 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": true
+   },
+   {
+    "name": "entrar",
+    "file": "supabase/functions/entrar/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "edge_function_logs"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "============================================ Edge Function: entrar Login por e-mail e senha com a espera após erro contada no servidor. PÚBLICA — é chamada antes do login. A tentativa é contada antes de conferir a senha e desfeita se o serviço de login não responder. A contagem é por conta e endereç …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
    },
    {
     "name": "enviar-alerta-email",
@@ -100275,7 +100351,7 @@
   {
    "module": "e2e",
    "files": 38,
-   "lines": 4151,
+   "lines": 4155,
    "tables": [],
    "exports": [
     "fixtures.ts: test, DashboardPage, ContasPagarPage, ClientesPage, FornecedoresPage, ConciliacaoPage",
@@ -100993,7 +101069,7 @@
   {
    "module": "src/hooks",
    "files": 514,
-   "lines": 72406,
+   "lines": 72334,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -101389,8 +101465,8 @@
   },
   {
    "module": "src/lib",
-   "files": 640,
-   "lines": 88369,
+   "files": 642,
+   "lines": 88488,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -101452,6 +101528,7 @@
     "custom-field-values.ts: CUSTOM_FIELD_TEXT_MAX, CustomFieldResult, opcoesDoCampo, validarValorCampo, validarValoresCampos",
     "db-gates.ts: GateId, Severidade, AchadoGate, GateMeta, GATES, GATE_IDS",
     "edge-function-error.ts: EdgeFieldError, EdgeErrorBody, EdgeFunctionError, normalizeEdgeError, CONTRACT_VERSION_HEADER, invokeEdge",
+    "entrar.ts: RecusaDeEntrada, entrar",
     "error-tracking.ts: errorTracker, withErrorTracking, reportErrorToTracker, redactPath, initSentry",
     "escopoEmpresa.ts: exigirEmpresa, EscopoEmpresas, idsDoEscopo",
     "export-utils.ts: ExportColumn, escapeHtml, exportToCSV, exportToJSON, exportToPDF, contasPagarColumns",
@@ -101466,8 +101543,7 @@
     "ip-whitelist-schema.ts: ipWhitelistFormSchema, IpWhitelistFormInput, IpWhitelistFormData",
     "jspdf-lazy.ts: carregarJsPDF",
     "lancamentos-csv-importer.ts: ParsedPartida, ParsedLancamento, CsvLancParseResult, parseLancamentosCsv, downloadLancamentosCsvTemplate",
-    "logger.ts: logger",
-    "magic-bytes.ts: TipoDetectado, detectarTipo, validarMagicBytes"
+    "logger.ts: logger"
    ],
    "docs": [
     "alcadaPagamento.ts: Quando um pagamento precisa de aprovação. O banco decide de verdade (`private.contas_pagar_alcada_aprovacao`); aqui a tela só oferece o caminho certo.",
@@ -101544,6 +101620,7 @@
     "src/lib/custom-field-values.ts",
     "src/lib/db-gates.ts",
     "src/lib/edge-function-error.ts",
+    "src/lib/entrar.ts",
     "src/lib/error-tracking.ts",
     "src/lib/escopoEmpresa.ts",
     "src/lib/export-contabil.ts",
@@ -101596,14 +101673,13 @@
     "src/lib/senha-regras.ts",
     "src/lib/sentryPrivacidade.ts",
     "src/lib/sharedFiltersExport.ts",
-    "src/lib/singuWeb.ts",
-    "src/lib/sound-feedback.ts"
+    "src/lib/singuWeb.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 335,
-   "lines": 55704,
+   "lines": 55673,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -101989,8 +102065,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 541,
-   "lines": 88927,
+   "files": 545,
+   "lines": 89165,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -102159,6 +102235,7 @@
     "handler-deps.ts: DepsServico, depsServicoPadrao",
     "http-errors.ts: CODIGOS_ERRO, CodigoErro, CorpoErro, problem, erros",
     "ia.ts: IA_CHAT_URL, IA_OCR_URL, IA_PADRAO, lerTextoDoPdf",
+    "ip-cliente.ts: ipDoCliente",
     "load-tester.ts: runLoadTest",
     "logger.ts: LogLevel, Logger, createLogger",
     "magic-bytes.ts: TipoDetectado, diretorioCentralZip, diretorioCentralZipRemoto, entradasDiretorioCentral, validarZipDiretorioCompleto, detectarTipo",
@@ -102171,8 +102248,7 @@
     "rfb-dados-abertos.ts: BASE_DADOS_ABERTOS, VIGENCIA_BASE_CATALOGO, VersaoApi, hojeBrasilia, normalizarData, compararVersao",
     "sentry-mascara.ts: mascararTexto, mascararValor, limparEvento",
     "sentry.ts: captureException",
-    "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada",
-    "string-utils.ts: timingSafeEqual"
+    "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook e bling-proxy (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid() = NULL e viol …",
@@ -102248,6 +102324,7 @@
     "supabase/functions/_shared/http-errors_test.ts",
     "supabase/functions/_shared/ia.ts",
     "supabase/functions/_shared/ia_test.ts",
+    "supabase/functions/_shared/ip-cliente.ts",
     "supabase/functions/_shared/load-tester.ts",
     "supabase/functions/_shared/logger.ts",
     "supabase/functions/_shared/magic-bytes.ts",
@@ -102274,14 +102351,13 @@
     "supabase/functions/_shared/tributario-logic_test.ts",
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/validation_test.ts",
-    "supabase/functions/_shared/versioned-contract.ts",
-    "supabase/functions/_shared/versioned-contract_test.ts"
+    "supabase/functions/_shared/versioned-contract.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1324,
-   "lines": 133506,
+   "files": 1325,
+   "lines": 133588,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102436,8 +102512,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 56,
-   "lines": 10922,
+   "files": 57,
+   "lines": 10978,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102504,13 +102580,14 @@
     "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
     "supabase/tests/sql/soma_por_recebedor.test.sql",
     "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    "supabase/tests/sql/tentativa_de_entrada.test.sql",
     "supabase/tests/sql/trava_pix_fornecedor.test.sql"
    ]
   },
   {
    "module": "supabase/volta",
    "files": 22,
-   "lines": 1583,
+   "lines": 1591,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -108123,9 +108200,6 @@
    "is_ip_blocked": [
     "supabase/functions/validate-ip-geo/index.ts"
    ],
-   "is_user_locked": [
-    "src/pages/Auth.hooks.ts"
-   ],
    "liberados_pela_dupla": [
     "src/hooks/useAusenciaAlcada.ts"
    ],
@@ -108219,9 +108293,6 @@
    "reservar_pix_fornecedor": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
-   "reset_failed_attempts": [
-    "src/pages/Auth.hooks.ts"
-   ],
    "resolve_integrity_alert": [
     "src/components/admin/telemetry/IntegrityAlertsPanel.tsx",
     "src/hooks/useSefazObservability.ts"
@@ -108259,6 +108330,9 @@
    ],
    "tarefas_processar_evento": [
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+   ],
+   "tentativa_de_entrada": [
+    "supabase/functions/entrar/index.ts"
    ],
    "testar_aviso_externo": [
     "src/hooks/useAvisosExternos.ts"
@@ -110083,6 +110157,14 @@
     "name": "RequestSchema",
     "kind": "object",
     "body": "{ janelaHoras: z.union([z.number(), z.string().trim().min(1)]).optional(), minIntervaloHoras: z.union([z.number(), z.string().trim().min(1)]).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/entrar/schema.ts",
+    "name": "RequestSchema",
+    "kind": "object",
+    "body": "{ email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(1).max(200), }",
     "refines": [],
     "chain": []
    },
@@ -117455,14 +117537,6 @@
    },
    {
     "file": "src/pages/Auth.hooks.ts",
-    "msg": "Email não confirmado. Verifique sua caixa de entrada."
-   },
-   {
-    "file": "src/pages/Auth.hooks.ts",
-    "msg": "Email ou senha incorretos"
-   },
-   {
-    "file": "src/pages/Auth.hooks.ts",
     "msg": "Erro ao realizar login"
    },
    {
@@ -119819,7 +119893,7 @@
    },
    {
     "file": "src/hooks/useAuthValidation.ts",
-    "text": "a migration), o login não pode falhar por causa disso."
+    "text": "Só `authenticated` executa a limpeza; se o RPC faltar, o login não pode falhar por isso."
    },
    {
     "file": "src/hooks/useAuthValidation.ts",
@@ -164826,6 +164900,34 @@
     "line": "AND created_at >= now() - interval '7 days'"
    },
    {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "ELSE now() + interval '2 hours' END"
+   },
+   {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "WHEN v_conta = 3 THEN now() + interval '1 minute'"
+   },
+   {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "WHEN v_conta = 4 THEN now() + interval '5 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "WHEN v_conta = 5 THEN now() + interval '15 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "WHEN v_conta = 6 THEN now() + interval '30 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "WHEN v_conta = 7 THEN now() + interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+    "line": "v_conta := CASE WHEN v.last_attempt_at > now() - interval '24 hours' THEN v.attempt_count + 1 ELSE 1 END;"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -176023,23 +176125,15 @@
    },
    {
     "file": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-    "name": "logLoginAttempt (R2-TOP5)"
+    "name": "limparTentativas"
    },
    {
     "file": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-    "name": "não escreve em login_attempts: antes do login o RLS recusaria o insert"
+    "name": "zera as tentativas da própria conta e o navegador não registra nada"
    },
    {
     "file": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-    "name": "avisa o usuário quando o banco informa bloqueio"
-   },
-   {
-    "file": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-    "name": "login bem-sucedido zera o contador em vez de gravar sucesso"
-   },
-   {
-    "file": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-    "name": "não avisa bloqueio quando o registro falha (falha aberta)"
+    "name": "falha na limpeza não interrompe o login"
    },
    {
     "file": "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx",
@@ -181464,6 +181558,18 @@
    {
     "file": "src/lib/__tests__/emitTelemetry.test.ts",
     "name": "VERY_SLOW > SLOW"
+   },
+   {
+    "file": "src/lib/__tests__/entrar.test.ts",
+    "name": "entrar"
+   },
+   {
+    "file": "src/lib/__tests__/entrar.test.ts",
+    "name": "senha certa: abre a sessão que o servidor devolveu"
+   },
+   {
+    "file": "src/lib/__tests__/entrar.test.ts",
+    "name": "senha errada e espera: mostra a recusa e não tenta por fora"
    },
    {
     "file": "src/lib/__tests__/error-tracking.test.ts",
@@ -198216,6 +198322,30 @@
    {
     "file": "supabase/functions/convidar-usuario/index.test.ts",
     "name": "convite de usuário: falha ao remover papel padrão também compensa a conta"
+   },
+   {
+    "file": "supabase/functions/entrar/index.test.ts",
+    "name": "entrar: senha certa devolve só a sessão e zera a contagem"
+   },
+   {
+    "file": "supabase/functions/entrar/index.test.ts",
+    "name": "entrar: senha errada é contada e, na terceira, informa a espera"
+   },
+   {
+    "file": "supabase/functions/entrar/index.test.ts",
+    "name": "entrar: em espera, nem confere a senha"
+   },
+   {
+    "file": "supabase/functions/entrar/index.test.ts",
+    "name": "entrar: serviço de login fora ou outra recusa não contam como senha errada"
+   },
+   {
+    "file": "supabase/functions/entrar/index.test.ts",
+    "name": "entrar: usa o endereço da plataforma, e sem nenhum ninguém espera"
+   },
+   {
+    "file": "supabase/functions/entrar/index.test.ts",
+    "name": "entrar: contagem fora do ar não impede o login"
    },
    {
     "file": "supabase/functions/enviar-alerta-email/html.test.ts",
@@ -223822,6 +223952,41 @@
      "tarefa_colunas"
     ]
    },
+   "etapa": {
+    "args": "p_ip text, p_etapa text, p_email text DEFAULT 'Pessoa@Teste.invalid'",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v int; BEGIN SET LOCAL ROLE service_role; v := public.tentativa_de_entrada(p_email, p_ip::inet, p_etapa); RESET ROLE; RETURN v; END",
+    "raises": [],
+    "tables": []
+   },
+   "erra": {
+    "args": "p_ip text, p_email text DEFAULT 'pessoa@teste.invalid'",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v int := pg_temp.etapa(p_ip, 'inicio', p_email); BEGIN RETURN CASE WHEN v > 0 THEN v ELSE pg_temp.etapa(p_ip, 'errada', p_email) END; END",
+    "raises": [],
+    "tables": []
+   },
+   "passa": {
+    "args": "p interval",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "UPDATE public.login_attempts SET locked_until = locked_until - p, last_attempt_at = last_attempt_at - p",
+    "raises": [],
+    "tables": [
+     "login_attempts"
+    ]
+   },
    "aplica_chave_pix_singu": {
     "args": "p_singu_empresa_id uuid",
     "returns": "integer",
@@ -226219,6 +226384,11 @@
     "function": "indicadores_360_finance",
     "msg": "chave_invalida",
     "src": "supabase/migrations/20261229203900_porta_indicadores_360_finance.sql"
+   },
+   {
+    "function": "tentativa_de_entrada",
+    "msg": "tentativa_de_entrada: parâmetros inválidos",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
    },
    {
     "function": "acesso_pode",
@@ -237859,6 +238029,7 @@
    "supabase/migrations/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.sql",
    "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+   "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -237894,6 +238065,7 @@
    "supabase/tests/sql/rls_multi_empresa.sql",
    "supabase/tests/sql/saldo_so_com_compra_completa.test.sql",
    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+   "supabase/tests/sql/tentativa_de_entrada.test.sql",
    "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "supabase/tests/test_harness.js",
    "supabase/tests/test_harness_v2.js",
@@ -238330,6 +238502,7 @@
    "bitrix24-webhook",
    "gerar-alertas",
    "expert-agent",
+   "entrar",
    "conciliacao-ia",
    "send-push-notification",
    "executar-analise-preditiva",
@@ -253450,6 +253623,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "tentativa_de_entrada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tentativa_de_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "r2top5_registra_tentativa_falha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_user_locked",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -255110,22 +255315,6 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "is_user_locked",
-    "objkind": "function",
-    "roles": "anon, authenticated",
-    "src": "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "r2top5_registra_tentativa_falha",
-    "objkind": "function",
-    "roles": "anon, authenticated",
-    "src": "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
    }
   ],
   "guards": [
@@ -260289,6 +260478,13 @@
     ]
    },
    {
+    "kind": "rpc",
+    "msg": "RPC `tentativa_de_entrada` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/entrar/index.ts"
+    ]
+   },
+   {
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
@@ -261328,7 +261524,7 @@
   },
   "e2e/auth/auth.setup.ts": {
    "path": "e2e/auth/auth.setup.ts",
-   "lines": 53,
+   "lines": 57,
    "env": [
     "E2E_USER_EMAIL",
     "E2E_USER_PASSWORD"
@@ -293904,7 +294100,7 @@
   },
   "src/hooks/useAuthValidation.ts": {
    "path": "src/hooks/useAuthValidation.ts",
-   "lines": 175,
+   "lines": 139,
    "exports": [
     "function useAuthValidation"
    ],
@@ -293930,7 +294126,7 @@
    "rule_comments": [
     "Validação IP/Geo agora é feita 100% no servidor pela edge function",
     "recusado por RLS antes do login (`permission denied`): as policies só",
-    "a migration), o login não pode falhar por causa disso.",
+    "Só `authenticated` executa a limpeza; se o RPC faltar, o login não pode falhar por isso.",
     "* IP/país da última validação no servidor (para registrar o dispositivo logo após o login). */"
    ],
    "hooks": [
@@ -307149,18 +307345,16 @@
   },
   "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx": {
    "path": "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-   "lines": 95,
+   "lines": 59,
    "is_test": true,
    "rule_comments": [
     "(\"permission denied for table login_attempts\"), então nem o histórico nem o"
    ],
    "doc": "R2-TOP5 — o registro de tentativa de login precisa passar pelo banco. O insert direto em `login_attempts` era recusado por RLS antes do login (\"permission denied for table login_attempts\"), então nem o histórico nem o bloqueio por tentativas existiam.",
    "tests": [
-    "logLoginAttempt (R2-TOP5)",
-    "não escreve em login_attempts: antes do login o RLS recusaria o insert",
-    "avisa o usuário quando o banco informa bloqueio",
-    "login bem-sucedido zera o contador em vez de gravar sucesso",
-    "não avisa bloqueio quando o registro falha (falha aberta)"
+    "limparTentativas",
+    "zera as tentativas da própria conta e o navegador não registra nada",
+    "falha na limpeza não interrompe o login"
    ]
   },
   "src/hooks/__tests__/useBenchmarksSetoriais.test.tsx": {
@@ -311274,6 +311468,14 @@
     "setTimeout(() => { signOutInFlight = false; }, 5000);"
    ]
   },
+  "src/lib/entrar.ts": {
+   "path": "src/lib/entrar.ts",
+   "lines": 52,
+   "exports": [
+    "interface RecusaDeEntrada",
+    "function entrar"
+   ]
+  },
   "src/lib/error-tracking.ts": {
    "path": "src/lib/error-tracking.ts",
    "lines": 358,
@@ -313962,6 +314164,16 @@
    "is_test": true,
    "exports": [
     "interface TelemetryOpts"
+   ]
+  },
+  "src/lib/__tests__/entrar.test.ts": {
+   "path": "src/lib/__tests__/entrar.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "entrar",
+    "senha certa: abre a sessão que o servidor devolveu",
+    "senha errada e espera: mostra a recusa e não tenta por fora"
    ]
   },
   "src/lib/__tests__/error-tracking.test.ts": {
@@ -328652,7 +328864,7 @@
   },
   "src/pages/Auth.hooks.ts": {
    "path": "src/pages/Auth.hooks.ts",
-   "lines": 377,
+   "lines": 346,
    "exports": [
     "function useAuthPage"
    ],
@@ -328662,17 +328874,11 @@
      "op": "insert"
     }
    ],
-   "rpc": [
-    "is_user_locked",
-    "reset_failed_attempts"
-   ],
    "errors": [
     "Acesso bloqueado: IP não autorizado",
     "Acesso bloqueado: País não autorizado",
     "Digite seu email primeiro",
     "Email inválido",
-    "Email não confirmado. Verifique sua caixa de entrada.",
-    "Email ou senha incorretos",
     "Erro ao realizar login",
     "Erro ao solicitar reset de senha",
     "Este IP está bloqueado. Contate o administrador.",
@@ -337190,6 +337396,14 @@
     }
    ]
   },
+  "supabase/functions/_shared/ip-cliente.ts": {
+   "path": "supabase/functions/_shared/ip-cliente.ts",
+   "lines": 14,
+   "exports": [
+    "function ipDoCliente"
+   ],
+   "doc": "Endereço de quem chamou, como a plataforma informa. Conferido em produção em 27/12/2026 pela `validate-ip-geo`: valores enviados pelo próprio chamador nestes três cabeçalhos não chegam à função (são sobrescritos ou a chamada é recusada antes)."
+  },
   "supabase/functions/_shared/load-tester.ts": {
    "path": "supabase/functions/_shared/load-tester.ts",
    "lines": 79,
@@ -340891,7 +341105,7 @@
   },
   "supabase/functions/_shared/testing/contracts.registry.ts": {
    "path": "supabase/functions/_shared/testing/contracts.registry.ts",
-   "lines": 541,
+   "lines": 542,
    "exports": [
     "type Kind",
     "type Auth",
@@ -344710,6 +344924,47 @@
      "name": "RequestSchema",
      "kind": "object",
      "body": "{ janelaHoras: z.union([z.number(), z.string().trim().min(1)]).optional(), minIntervaloHoras: z.union([z.number(), z.string().trim().min(1)]).optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ]
+  },
+  "supabase/functions/entrar/index.test.ts": {
+   "path": "supabase/functions/entrar/index.test.ts",
+   "lines": 112,
+   "is_test": true,
+   "tests": [
+    "entrar: senha certa devolve só a sessão e zera a contagem",
+    "entrar: senha errada é contada e, na terceira, informa a espera",
+    "entrar: em espera, nem confere a senha",
+    "entrar: serviço de login fora ou outra recusa não contam como senha errada",
+    "entrar: usa o endereço da plataforma, e sem nenhum ninguém espera",
+    "entrar: contagem fora do ar não impede o login"
+   ]
+  },
+  "supabase/functions/entrar/index.ts": {
+   "path": "supabase/functions/entrar/index.ts",
+   "lines": 113,
+   "exports": [
+    "function createHandler",
+    "const handler"
+   ],
+   "rpc": [
+    "tentativa_de_entrada"
+   ],
+   "doc": "============================================ Edge Function: entrar Login por e-mail e senha com a espera após erro contada no servidor. PÚBLICA — é chamada antes do login. A tentativa é contada antes de conferir a senha e desfeita se o serviço de login não responder. A contagem é por conta e endereç …"
+  },
+  "supabase/functions/entrar/schema.ts": {
+   "path": "supabase/functions/entrar/schema.ts",
+   "lines": 8,
+   "exports": [
+    "const RequestSchema"
+   ],
+   "zod": [
+    {
+     "name": "RequestSchema",
+     "kind": "object",
+     "body": "{ email: z.string().trim().toLowerCase().email().max(254), password: z.string().min(1).max(200), }",
      "refines": [],
      "chain": []
     }
@@ -354046,7 +354301,7 @@
   },
   "supabase/functions/validate-ip-geo/index.ts": {
    "path": "supabase/functions/validate-ip-geo/index.ts",
-   "lines": 258,
+   "lines": 248,
    "tables": [
     {
      "table": "user_sessions",
@@ -361642,6 +361897,20 @@
    "lines": 132,
    "uses_service_role": true
   },
+  "supabase/migrations/20270101080000_espera_apos_senha_errada.sql": {
+   "path": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+   "lines": 82,
+   "temporal": [
+    "ELSE now() + interval '2 hours' END",
+    "WHEN v_conta = 3 THEN now() + interval '1 minute'",
+    "WHEN v_conta = 4 THEN now() + interval '5 minutes'",
+    "WHEN v_conta = 5 THEN now() + interval '15 minutes'",
+    "WHEN v_conta = 6 THEN now() + interval '30 minutes'",
+    "WHEN v_conta = 7 THEN now() + interval '1 hour'",
+    "v_conta := CASE WHEN v.last_attempt_at > now() - interval '24 hours' THEN v.attempt_count + 1 ELSE 1 END;"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -362232,6 +362501,15 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/sql/tentativa_de_entrada.test.sql": {
+   "path": "supabase/tests/sql/tentativa_de_entrada.test.sql",
+   "lines": 56,
+   "is_test": true,
+   "temporal": [
+    "UPDATE public.login_attempts SET attempt_count = 9, last_attempt_at = now() - interval '25 hours' WHERE ip_address = '200.4.4.4';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/sql/trava_pix_fornecedor.test.sql": {
    "path": "supabase/tests/sql/trava_pix_fornecedor.test.sql",
    "lines": 287,
@@ -362250,7 +362528,7 @@
   },
   "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql": {
    "path": "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql",
-   "lines": 40
+   "lines": 48
   },
   "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql": {
    "path": "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql",
@@ -362354,10 +362632,37 @@
   }
  },
  "git": {
-  "sha": "ac39ef775dcbfbe8332550ef275c3377cf5c2053",
+  "sha": "982a71a1020196e17405c897ca509bc539c17b89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "982a71a",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)",
+    "files": [
+     ".github/workflows/functions-deploy.yml",
+     "e2e/auth/auth.setup.ts",
+     "e2e/auth/login.e2e.ts",
+     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
+     "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
+     "src/hooks/useAuthValidation.ts",
+     "src/lib/__tests__/entrar.test.ts",
+     "src/lib/entrar.ts",
+     "src/pages/Auth.hooks.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/ip-cliente.ts",
+     "supabase/functions/_shared/testing/contracts.registry.ts",
+     "supabase/functions/entrar/index.test.ts",
+     "supabase/functions/entrar/index.ts",
+     "supabase/functions/entrar/schema.ts",
+     "supabase/functions/validate-ip-geo/index.ts",
+     "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+     "supabase/tests/sql/tentativa_de_entrada.test.sql",
+     "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
+    ]
+   },
    {
     "sha": "ac39ef7",
     "date": "2026-12-31",
@@ -362714,15 +363019,6 @@
      "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
      "supabase/volta/20261229193200_gate35_isencao_audit_logs_arquivo.volta.sql"
     ]
-   },
-   {
-    "sha": "3b6736c",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: volta da 20261229192000 (espera apos senha errada, PR #1438) (#1501)",
-    "files": [
-     "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -362763,47 +363059,47 @@
     2
    ],
    [
-    "src/components/nfe/NovaNFeForm.tsx",
+    ".github/workflows/functions-deploy.yml",
     1
    ],
    [
-    "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
+    "e2e/auth/auth.setup.ts",
     1
    ],
    [
-    "src/components/nfe/nfe-types.ts",
+    "e2e/auth/login.e2e.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useAcordosParcelamento.harness.tsx",
+    "src/hooks/__tests__/ip-geo-servidor.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
+    "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
+    "src/hooks/useAuthValidation.ts",
     1
    ],
    [
-    "src/hooks/useAcordosParcelamento.caixa.ts",
+    "src/lib/__tests__/entrar.test.ts",
     1
    ],
    [
-    "src/hooks/useAcordosParcelamento.ts",
+    "src/lib/entrar.ts",
     1
    ],
    [
-    "src/components/reforma-tributaria/RetencoesFonte.tsx",
+    "src/pages/Auth.hooks.ts",
     1
    ],
    [
-    "src/hooks/__tests__/aliquotaUnica.test.tsx",
+    "supabase/config.toml",
     1
    ],
    [
-    "src/hooks/useCreditosTributarios.ts",
+    "supabase/functions/_shared/ip-cliente.ts",
     1
    ]
   ]

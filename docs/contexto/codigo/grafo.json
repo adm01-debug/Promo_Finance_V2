@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2556,
- "arestas": 11016,
+ "nos": 2560,
+ "arestas": 11028,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 401
+   "importado_por": 402
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -58,11 +58,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/edge-observability.ts",
-   "importado_por": 122
+   "importado_por": 123
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/zod.ts",
-   "importado_por": 115
+   "importado_por": 116
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/http-errors.ts",
-   "importado_por": 94
+   "importado_por": 95
   },
   {
    "arquivo": "supabase/functions/_shared/validation.ts",
