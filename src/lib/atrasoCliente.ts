@@ -85,14 +85,20 @@ export function precisaSegundaAssinatura(faixa: FaixaAtraso, donoLibero: boolean
   return faixa === 45 && !donoLibero;
 }
 
-export function excecaoVencida(validadeAte: string | null | undefined, agora: Date = new Date()): boolean {
+export function excecaoVencida(
+  validadeAte: string | null | undefined,
+  agora: Date = new Date()
+): boolean {
   if (!validadeAte) return false;
   const fim = new Date(validadeAte).getTime();
   if (Number.isNaN(fim)) return false;
   return fim <= agora.getTime();
 }
 
-export function excecaoValeAgora(excecao: VendaExcecao | null | undefined, agora: Date = new Date()): boolean {
+export function excecaoValeAgora(
+  excecao: VendaExcecao | null | undefined,
+  agora: Date = new Date()
+): boolean {
   if (!excecao) return false;
   if (excecao.revogado_em) return false;
   if (excecaoVencida(excecao.validade_ate, agora)) return false;
@@ -105,18 +111,23 @@ export function excecaoValeAgora(excecao: VendaExcecao | null | undefined, agora
 export function textoDaTrava(resultado: ResultadoPodeVender | null | undefined): string {
   if (!resultado) return '';
   if (resultado.faixa === 0) return 'Cliente em dia: venda liberada.';
-  if (resultado.faixa === 1) return 'Cliente com atraso de ate 14 dias: venda liberada, avise o vendedor.';
+  if (resultado.faixa === 1)
+    return 'Cliente com atraso de ate 14 dias: venda liberada, avise o vendedor.';
   const base = CONDICAO_LEGIVEL[resultado.condicao] ?? resultado.condicao;
-  if (resultado.liberado) return `${base} - excecao valida ate ${resultado.excecao_validade ?? '-'}.`;
+  if (resultado.liberado)
+    return `${base} - excecao valida ate ${resultado.excecao_validade ?? '-'}.`;
   if (resultado.precisa_do_dono) return `${base} - falta a assinatura do dono.`;
   return `${base} - falta a liberacao da Diretoria Financeira.`;
 }
 
 export function mensagemDoErroDaExcecao(mensagem: string | null | undefined): string {
   const m = (mensagem ?? '').toLowerCase();
-  if (m.includes('excecao_ja_liberada')) return 'Este pedido ja esta liberado: outra pessoa precisa assinar.';
-  if (m.includes('ja_liberou')) return 'Voce ja liberou este pedido: a mesma pessoa nao assina duas vezes.';
-  if (m.includes('excecao_vencida')) return 'A liberacao deste pedido venceu: revogue e libere de novo.';
+  if (m.includes('excecao_ja_liberada'))
+    return 'Este pedido ja esta liberado: outra pessoa precisa assinar.';
+  if (m.includes('ja_liberou'))
+    return 'Voce ja liberou este pedido: a mesma pessoa nao assina duas vezes.';
+  if (m.includes('excecao_vencida'))
+    return 'A liberacao deste pedido venceu: revogue e libere de novo.';
   if (m.includes('justificativa_obrigatoria')) return 'Escreva a justificativa da liberacao.';
   if (m.includes('cliente_em_dia')) return 'O cliente nao esta em atraso neste pedido.';
   if (m.includes('sem_permissao')) return 'Quem libera e a Diretoria Financeira (ou o dono).';
