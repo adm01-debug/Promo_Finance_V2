@@ -167,6 +167,10 @@ SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
 SELECT is((SELECT faixa FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'A-100'),
           1, 'E723: com 3 dias que sobraram, a faixa passa a 1');
+-- Desfaz o pagamento para o resto da cena exercitar a trava sobre os 45 dias.
+SELECT pg_temp.sem_claims();
+UPDATE public.contas_receber SET status = 'vencido', data_vencimento = current_date - 50
+ WHERE id = pg_temp.id('titulo_a');
 
 -- ------------------------------------------------ 3. pedido de outro cliente
 SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
@@ -207,6 +211,7 @@ SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
 -- `authenticated` e nao enxerga pg_temp.id por dentro das expressoes).
 GRANT SELECT ON public._u TO authenticated;
 -- -------------------------------------------- 5. sem permissao = recusa
+SELECT pg_temp.como((SELECT pg_temp.vendedor()));
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'vendedor tentou', 1) $$, (SELECT cliente FROM public._u)),
   '42501', NULL,
@@ -220,7 +225,7 @@ SELECT throws_ok(
 -- o vencimento original (A-100 e B-200 com atraso) para exercitar a trava de 44/45.
 UPDATE public.contas_receber SET status = 'vencido', data_vencimento = current_date - 50
  WHERE id = pg_temp.id('titulo_a');
-SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
+SELECT is((SELECT max(dias_atraso) FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'A-100'),
           50, 'E723: titulo vencido de volta leva o cliente a faixa 45');
 SELECT pg_temp.como((SELECT pg_temp.danila()));
