@@ -94,6 +94,8 @@
   "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v1.json",
   "supabase/functions/_shared/__contracts__/json-schema/whatsapp-webhook.v2.json",
   "supabase/functions/_shared/__snapshots__/contract_matrix_test.ts.snap",
+  "supabase/functions/_shared/alerta-sistema.test.ts",
+  "supabase/functions/_shared/alerta-sistema.ts",
   "supabase/functions/_shared/alertas-integracao.ts",
   "supabase/functions/_shared/app-url.ts",
   "supabase/functions/_shared/asaas-config.ts",
@@ -1185,7 +1187,7 @@
    "nome": "contabilizar-evento",
    "entrada": "supabase/functions/contabilizar-evento/index.ts",
    "arquivos": 2,
-   "linhas": 279,
+   "linhas": 281,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1665,14 +1667,12 @@
    "nome": "enviar-alerta-email",
    "entrada": "supabase/functions/enviar-alerta-email/index.ts",
    "arquivos": 3,
-   "linhas": 344,
+   "linhas": 347,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "alertas"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "env": [
     "RESEND_API_KEY",
@@ -1686,6 +1686,7 @@
     "api.resend.com"
    ],
    "usa_shared": [
+    "alerta-sistema.ts",
     "auth-guard.ts",
     "cors.ts",
     "edge-observability.ts",
@@ -1850,7 +1851,7 @@
    "nome": "enviar-sms-cobranca",
    "entrada": "supabase/functions/enviar-sms-cobranca/index.ts",
    "arquivos": 3,
-   "linhas": 346,
+   "linhas": 352,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1967,7 +1968,7 @@
    "nome": "executar-analise-preditiva",
    "entrada": "supabase/functions/executar-analise-preditiva/index.ts",
    "arquivos": 2,
-   "linhas": 509,
+   "linhas": 531,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2285,7 +2286,7 @@
    "nome": "gerar-acoes-recomendadas",
    "entrada": "supabase/functions/gerar-acoes-recomendadas/index.ts",
    "arquivos": 2,
-   "linhas": 252,
+   "linhas": 251,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2535,7 +2536,7 @@
    "nome": "gerar-pacote-evidencias",
    "entrada": "supabase/functions/gerar-pacote-evidencias/index.ts",
    "arquivos": 2,
-   "linhas": 400,
+   "linhas": 399,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2812,7 +2813,7 @@
    "nome": "gerar-sped-ecd",
    "entrada": "supabase/functions/gerar-sped-ecd/index.ts",
    "arquivos": 3,
-   "linhas": 610,
+   "linhas": 614,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2856,7 +2857,7 @@
    "nome": "gerar-sped-ecf",
    "entrada": "supabase/functions/gerar-sped-ecf/index.ts",
    "arquivos": 3,
-   "linhas": 603,
+   "linhas": 606,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3780,7 +3781,7 @@
    "nome": "processar-fila-cobrancas",
    "entrada": "supabase/functions/processar-fila-cobrancas/index.ts",
    "arquivos": 1,
-   "linhas": 209,
+   "linhas": 217,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3864,7 +3865,7 @@
    "nome": "processar-solicitacao-lgpd",
    "entrada": "supabase/functions/processar-solicitacao-lgpd/index.ts",
    "arquivos": 3,
-   "linhas": 300,
+   "linhas": 306,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -4030,13 +4031,12 @@
    "nome": "relatorio-diario-anomalias",
    "entrada": "supabase/functions/relatorio-diario-anomalias/index.ts",
    "arquivos": 2,
-   "linhas": 345,
+   "linhas": 347,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "alertas",
     "anomalias_detectadas",
     "profiles",
     "user_roles"
@@ -4054,6 +4054,7 @@
     "project-promofinance-harmony.lovable.app"
    ],
    "usa_shared": [
+    "alerta-sistema.ts",
     "app-url.ts",
     "auth-guard.ts",
     "contract-validator.ts",
@@ -4114,7 +4115,7 @@
    "nome": "scim-server",
    "entrada": "supabase/functions/scim-server/index.ts",
    "arquivos": 2,
-   "linhas": 1291,
+   "linhas": 1335,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -4557,7 +4558,7 @@
    "nome": "sso-callback",
    "entrada": "supabase/functions/sso-callback/index.ts",
    "arquivos": 4,
-   "linhas": 1440,
+   "linhas": 1439,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -4637,7 +4638,7 @@
    "nome": "sso-initiate",
    "entrada": "supabase/functions/sso-initiate/index.ts",
    "arquivos": 2,
-   "linhas": 185,
+   "linhas": 198,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -4678,7 +4679,7 @@
    "nome": "sso-logout",
    "entrada": "supabase/functions/sso-logout/index.ts",
    "arquivos": 2,
-   "linhas": 187,
+   "linhas": 188,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -5137,7 +5138,7 @@
    "nome": "verificar-conformidade-fiscal",
    "entrada": "supabase/functions/verificar-conformidade-fiscal/index.ts",
    "arquivos": 2,
-   "linhas": 351,
+   "linhas": 352,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "355b4c9bac05d469241f5f8133fb256627667b82",
+  "sha": "2e1e5a4f944c5e7210c6efbe51167d01bf335427",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 19:40 UTC",
-  "files_total": 5750,
-  "code_files": 5181,
-  "code_lines": 765041
+  "generated_at": "2027-01-01 19:41 UTC",
+  "files_total": 5753,
+  "code_files": 5184,
+  "code_lines": 765416
  },
  "version": "1.3.2",
- "facts_hash": "387cb7db6259e7e0",
+ "facts_hash": "d870e3be45dbae0d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,8 +384,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1956,
-   ".tsx": 1561,
+   ".ts": 1958,
+   ".tsx": 1562,
    ".sql": 1509,
    ".mjs": 91,
    ".py": 47,
@@ -96257,6 +96257,7 @@
      "alertas",
      "edge_function_logs",
      "integration_secrets",
+     "profiles",
      "user_empresas",
      "user_roles"
     ],
@@ -104935,8 +104936,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 520,
-   "lines": 72856,
+   "files": 521,
+   "lines": 72921,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -105932,8 +105933,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 551,
-   "lines": 90320,
+   "files": 553,
+   "lines": 90630,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -106076,6 +106077,7 @@
     "webhooks_log"
    ],
    "exports": [
+    "alerta-sistema.ts: registrarAlertaPorEmail",
     "alertas-integracao.ts: FonteConexao, DestinoAlerta, DadosAlerta, resolverDestinoAlerta, resolverDestinoAlertaBling, criarAlerta",
     "app-url.ts: getAppBaseUrl",
     "asaas-config.ts: ConfiguracoesAsaas, lerConfigAsaas, resolverEncargo, pareceIdClienteAsaas, achatarInstrumentosBoleto",
@@ -106114,8 +106116,7 @@
     "resilience.ts: RetryOptions, withRetry, createCircuitBreaker, integracaoDesativada, respostaIntegracaoDesativada, withTimeout",
     "rfb-dados-abertos.ts: BASE_DADOS_ABERTOS, VIGENCIA_BASE_CATALOGO, VersaoApi, hojeBrasilia, normalizarData, compararVersao",
     "sentry-mascara.ts: mascararTextoLivro, mascararTexto, mascararValor, limparEvento",
-    "sentry.ts: captureException",
-    "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada"
+    "sentry.ts: captureException"
    ],
    "docs": [
     "alertas-integracao.ts: Destino (empresa, dono) dos alertas de integracao, compartilhado entre bling-webhook e bling-proxy (etapa 067, movido ao _shared na 077). As Edge Functions rodam com service_role, que ignora RLS na escrita. `alertas.user_id` e NOT NULL DEFAULT uid(); insert com service_role manda uid() = NULL e viol …",
@@ -106141,6 +106142,8 @@
    "file_list": [
     "supabase/functions/fuzz_test.ts",
     "supabase/functions/stress_test.ts",
+    "supabase/functions/_shared/alerta-sistema.test.ts",
+    "supabase/functions/_shared/alerta-sistema.ts",
     "supabase/functions/_shared/alertas-integracao.ts",
     "supabase/functions/_shared/app-url.ts",
     "supabase/functions/_shared/asaas-config.ts",
@@ -106216,9 +106219,7 @@
     "supabase/functions/_shared/string-utils.ts",
     "supabase/functions/_shared/tributario-logic.ts",
     "supabase/functions/_shared/tributario-logic_test.ts",
-    "supabase/functions/_shared/validation.ts",
-    "supabase/functions/_shared/validation_test.ts",
-    "supabase/functions/_shared/versioned-contract.ts"
+    "supabase/functions/_shared/validation.ts"
    ]
   },
   {
@@ -106551,10 +106552,8 @@
      "src/hooks/useAlertas.ts",
      "src/hooks/useConciliacaoAudit.ts",
      "supabase/functions/_shared/alertas-integracao.ts",
-     "supabase/functions/enviar-alerta-email/index.ts",
      "supabase/functions/gerar-alertas/index.ts",
      "supabase/functions/monitor-health/index.ts",
-     "supabase/functions/relatorio-diario-anomalias/index.ts",
      "supabase/functions/send-push-notification/index.ts"
     ],
     "select": [
@@ -106572,7 +106571,8 @@
      "src/hooks/useAlertas.ts"
     ],
     "ref": [
-     "src/hooks/useConciliacaoPage.ts"
+     "src/hooks/useConciliacaoPage.ts",
+     "supabase/functions/_shared/alerta-sistema.ts"
     ]
    },
    "alertas_preditivos": {
@@ -108500,6 +108500,7 @@
      "src/pages/MeuPerfil.tsx",
      "src/pages/Usuarios.tsx",
      "src/pages/admin/shared-filters-admin/useSharedFiltersAdmin.ts",
+     "supabase/functions/_shared/alerta-sistema.ts",
      "supabase/functions/_shared/alertas-integracao.ts",
      "supabase/functions/_shared/destinatarios-internos.ts",
      "supabase/functions/convidar-usuario/index.ts",
@@ -109092,10 +109093,10 @@
     "ref": [
      "src/hooks/useSSO.ts"
     ],
-    "upsert": [
+    "update": [
      "supabase/functions/scim-server/index.ts"
     ],
-    "update": [
+    "insert": [
      "supabase/functions/scim-server/index.ts"
     ]
    },
@@ -163160,6 +163161,24 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/executar-analise-preditiva/payload.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/executar-analise-preditiva/payload.ts",
+    "field": "tipo",
+    "value": "inadimplencia_provavel",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/executar-analise-preditiva/payload_test.ts",
+    "field": "tipo",
+    "value": "inadimplencia_provavel",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/executar-fechamento-tributario/index.ts",
     "field": "status",
     "value": "em_revisao",
@@ -168542,14 +168561,6 @@
    {
     "file": "supabase/functions/enviar-relatorios-tributarios-agendados/index.ts",
     "line": "return new Date(Date.now() + 30 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "supabase/functions/executar-analise-preditiva/index.ts",
-    "line": "new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],"
-   },
-   {
-    "file": "supabase/functions/executar-analise-preditiva/index.ts",
-    "line": "periodo_referencia_fim: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)"
    },
    {
     "file": "supabase/functions/gerar-alertas/index.ts",
@@ -183378,6 +183389,18 @@
    {
     "file": "src/hooks/__tests__/useRetencoesFonte.darf.test.tsx",
     "name": "avisa o usuário quando a função recusa o pagamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useSSO.mapeamentos.test.tsx",
+    "name": "salvar mapeamentos do SSO"
+   },
+   {
+    "file": "src/hooks/__tests__/useSSO.mapeamentos.test.tsx",
+    "name": "envia o nome do grupo na coluna obrigatória"
+   },
+   {
+    "file": "src/hooks/__tests__/useSSO.mapeamentos.test.tsx",
+    "name": "se não deu para limpar os antigos, não insere por cima"
    },
    {
     "file": "src/hooks/__tests__/useScoringClientes.historico.test.ts",
@@ -201516,6 +201539,14 @@
     "name": "a tela não mostra o valor cru do banco"
    },
    {
+    "file": "supabase/functions/_shared/alerta-sistema.test.ts",
+    "name": "alerta do sistema: um por destinatário com conta, sempre com dono"
+   },
+   {
+    "file": "supabase/functions/_shared/alerta-sistema.test.ts",
+    "name": "alerta do sistema: destinatário sem conta não gera linha órfã"
+   },
+   {
     "file": "supabase/functions/_shared/carga-tributaria.test.ts",
     "name": "carga: soma receita e tributo e devolve o percentual com uma decimal"
    },
@@ -203716,6 +203747,22 @@
     "name": "scim-server: método sem rota no recurso é 405 (E-166)"
    },
    {
+    "file": "supabase/functions/scim-server/index.test.ts",
+    "name": "scim-server: criar grupo preenche a coluna obrigatória e não usa upsert"
+   },
+   {
+    "file": "supabase/functions/scim-server/index.test.ts",
+    "name": "scim-server: criar grupo que já existe não duplica"
+   },
+   {
+    "file": "supabase/functions/scim-server/index.test.ts",
+    "name": "scim-server: lista usuários da empresa sem pedir vínculo que o banco não tem"
+   },
+   {
+    "file": "supabase/functions/scim-server/index.test.ts",
+    "name": "scim-server: filtro por e-mail e busca por id trazem só quem é da empresa"
+   },
+   {
     "file": "supabase/functions/sefaz-dfe-puxar/__tests__/integration_test.ts",
     "name": "runPuxador processa NFe + evento e avança cursor"
    },
@@ -204070,6 +204117,10 @@
    {
     "file": "supabase/functions/sso-logout/index.test.ts",
     "name": "sso-logout: monta a URL de SLO e audita"
+   },
+   {
+    "file": "supabase/functions/sso-logout/index.test.ts",
+    "name": "sso-logout: registra a saída com o tipo de evento, obrigatório no banco"
    },
    {
     "file": "supabase/functions/sso-test-login/index.test.ts",
@@ -234883,6 +234934,7 @@
       "escreve:src/pages/Auth.hooks.ts",
       "escreve:src/types/financial.ts",
       "escreve:supabase/functions/credito-analise/vendedor_test.ts",
+      "escreve:supabase/functions/executar-analise-preditiva/payload.ts",
       "escreve:supabase/functions/gerar-snapshots-conformidade/index.ts",
       "escreve:supabase/functions/receber-venda-aprovada/index.ts",
       "filtra:src/components/aprovacoes/PasswordResetApprovals.tsx",
@@ -236386,7 +236438,9 @@
       "escreve:src/hooks/useAlertasPreditivos.ts"
      ],
      "inadimplencia_provavel": [
-      "escreve:src/hooks/useAlertasPreditivos.ts"
+      "compara:supabase/functions/executar-analise-preditiva/payload.ts",
+      "escreve:src/hooks/useAlertasPreditivos.ts",
+      "escreve:supabase/functions/executar-analise-preditiva/payload_test.ts"
      ],
      "oportunidade_antecipacao": [
       "escreve:src/hooks/useAlertasPreditivos.ts"
@@ -242633,6 +242687,7 @@
    "src/hooks/useSessions.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/__tests__/edge-functions.security.test.ts",
+   "supabase/functions/_shared/alerta-sistema.ts",
    "supabase/functions/_shared/alertas-integracao.ts",
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/auth-guard_test.ts",
@@ -311921,7 +311976,7 @@
   },
   "src/hooks/useSSO.ts": {
    "path": "src/hooks/useSSO.ts",
-   "lines": 232,
+   "lines": 241,
    "exports": [
     "type SSOTipo",
     "type AppRole",
@@ -316572,6 +316627,17 @@
     "pagarDARF",
     "paga a guia e recolhe as retenções numa única transação",
     "avisa o usuário quando a função recusa o pagamento"
+   ]
+  },
+  "src/hooks/__tests__/useSSO.mapeamentos.test.tsx": {
+   "path": "src/hooks/__tests__/useSSO.mapeamentos.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "doc": "Mapear grupo do SSO a papel: `provider_role` é obrigatória no banco e não ia no envio.",
+   "tests": [
+    "salvar mapeamentos do SSO",
+    "envia o nome do grupo na coluna obrigatória",
+    "se não deu para limpar os antigos, não insere por cima"
    ]
   },
   "src/hooks/__tests__/useScoringClientes.historico.test.ts": {
@@ -344144,6 +344210,39 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/alerta-sistema.test.ts": {
+   "path": "supabase/functions/_shared/alerta-sistema.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "alerta do sistema: um por destinatário com conta, sempre com dono",
+    "alerta do sistema: destinatário sem conta não gera linha órfã"
+   ]
+  },
+  "supabase/functions/_shared/alerta-sistema.ts": {
+   "path": "supabase/functions/_shared/alerta-sistema.ts",
+   "lines": 26,
+   "exports": [
+    "function registrarAlertaPorEmail"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "alertas",
+     "op": "ref"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "email",
+     "id"
+    ]
+   },
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/alertas-integracao.ts": {
    "path": "supabase/functions/_shared/alertas-integracao.ts",
    "lines": 116,
@@ -345391,7 +345490,7 @@
   },
   "supabase/functions/_shared/proxy-audit.ts": {
    "path": "supabase/functions/_shared/proxy-audit.ts",
-   "lines": 123,
+   "lines": 124,
    "exports": [
     "interface AuditContext",
     "function beginAudit",
@@ -351452,7 +351551,7 @@
   },
   "supabase/functions/contabilizar-evento/index.ts": {
    "path": "supabase/functions/contabilizar-evento/index.ts",
-   "lines": 278,
+   "lines": 280,
    "exports": [
     "function handler"
    ],
@@ -352906,19 +353005,9 @@
   },
   "supabase/functions/enviar-alerta-email/index.ts": {
    "path": "supabase/functions/enviar-alerta-email/index.ts",
-   "lines": 306,
+   "lines": 309,
    "exports": [
     "const handler"
-   ],
-   "tables": [
-    {
-     "table": "alertas",
-     "op": "insert"
-    },
-    {
-     "table": "alertas",
-     "op": "insert"
-    }
    ],
    "env": [
     "RESEND_API_KEY",
@@ -353307,7 +353396,7 @@
   },
   "supabase/functions/enviar-sms-cobranca/index.ts": {
    "path": "supabase/functions/enviar-sms-cobranca/index.ts",
-   "lines": 252,
+   "lines": 258,
    "exports": [
     "const handler"
    ],
@@ -353528,7 +353617,7 @@
   },
   "supabase/functions/executar-analise-preditiva/index.ts": {
    "path": "supabase/functions/executar-analise-preditiva/index.ts",
-   "lines": 480,
+   "lines": 460,
    "exports": [
     "const handler"
    ],
@@ -353649,10 +353738,6 @@
     "Uma empresa que falhe não pode derrubar as demais: o job é agendado e",
     "precisa entregar o máximo possível por execução."
    ],
-   "temporal": [
-    "new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],",
-    "periodo_referencia_fim: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)"
-   ],
    "side_effects": [
     "invoke("
    ],
@@ -353660,10 +353745,24 @@
   },
   "supabase/functions/executar-analise-preditiva/payload.ts": {
    "path": "supabase/functions/executar-analise-preditiva/payload.ts",
-   "lines": 31,
+   "lines": 73,
    "exports": [
     "interface ScoreHistoricoEntrada",
-    "function montarScoreHistorico"
+    "function montarScoreHistorico",
+    "function montarAlertaPreditivo",
+    "function montarRecomendacaoMeta"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "inadimplencia_provavel",
+     "kind": "compara"
+    }
    ],
    "doc": "Payload gravado em `public.historico_score_saude` pela função `executar-analise-preditiva`. A tabela só tem `empresa_id`, `score`, `data_calculo`, `detalhes` e `created_at`. O insert antigo mandava `indicadores` e `observacoes`, colunas que não existem: o PostgREST respondia 400 (PGRST204) e o score …",
    "calc_fns": [
@@ -353676,7 +353775,14 @@
   },
   "supabase/functions/executar-analise-preditiva/payload_test.ts": {
    "path": "supabase/functions/executar-analise-preditiva/payload_test.ts",
-   "lines": 27
+   "lines": 58,
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "inadimplencia_provavel",
+     "kind": "escreve"
+    }
+   ]
   },
   "supabase/functions/executar-fechamento-tributario/index.ts": {
    "path": "supabase/functions/executar-fechamento-tributario/index.ts",
@@ -354545,7 +354651,7 @@
   },
   "supabase/functions/gerar-acoes-recomendadas/index.ts": {
    "path": "supabase/functions/gerar-acoes-recomendadas/index.ts",
-   "lines": 247,
+   "lines": 246,
    "tables": [
     {
      "table": "empresas",
@@ -355313,7 +355419,7 @@
   },
   "supabase/functions/gerar-pacote-evidencias/index.ts": {
    "path": "supabase/functions/gerar-pacote-evidencias/index.ts",
-   "lines": 385,
+   "lines": 384,
    "tables": [
     {
      "table": "evidencias_pacotes",
@@ -355899,7 +356005,7 @@
   },
   "supabase/functions/gerar-sped-ecd/index.ts": {
    "path": "supabase/functions/gerar-sped-ecd/index.ts",
-   "lines": 330,
+   "lines": 334,
    "tables": [
     {
      "table": "user_roles",
@@ -356148,7 +356254,7 @@
   },
   "supabase/functions/gerar-sped-ecf/index.ts": {
    "path": "supabase/functions/gerar-sped-ecf/index.ts",
-   "lines": 368,
+   "lines": 371,
    "tables": [
     {
      "table": "user_roles",
@@ -358316,7 +358422,7 @@
   },
   "supabase/functions/processar-fila-cobrancas/index.ts": {
    "path": "supabase/functions/processar-fila-cobrancas/index.ts",
-   "lines": 210,
+   "lines": 218,
    "exports": [
     "const handler"
    ],
@@ -358659,7 +358765,7 @@
   },
   "supabase/functions/processar-solicitacao-lgpd/index.ts": {
    "path": "supabase/functions/processar-solicitacao-lgpd/index.ts",
-   "lines": 218,
+   "lines": 224,
    "tables": [
     {
      "table": "solicitacoes_lgpd",
@@ -359145,7 +359251,7 @@
   },
   "supabase/functions/relatorio-diario-anomalias/index.ts": {
    "path": "supabase/functions/relatorio-diario-anomalias/index.ts",
-   "lines": 335,
+   "lines": 337,
    "exports": [
     "interface DepsRelatorio",
     "function createHandler",
@@ -359167,10 +359273,6 @@
     {
      "table": "profiles",
      "op": "select"
-    },
-    {
-     "table": "alertas",
-     "op": "insert"
     }
    ],
    "table_cols": {
@@ -359421,12 +359523,16 @@
   },
   "supabase/functions/scim-server/index.test.ts": {
    "path": "supabase/functions/scim-server/index.test.ts",
-   "lines": 208,
+   "lines": 310,
    "is_test": true,
    "params": [
     {
      "name": "BASE",
      "value": "'/functions/v1/scim-server/scim/v2'"
+    },
+    {
+     "name": "PROVEDOR",
+     "value": "'11111111-1111-4111-8111-111111111111'"
     }
    ],
    "rule_comments": [
@@ -359441,7 +359547,11 @@
     "scim-server: DELETE derruba o papel quando não sobrou vínculo ativo",
     "scim-server: DELETE mantém o papel quando o usuário segue ativo em outra empresa",
     "scim-server: PATCH active=false derruba o papel e active=true religa",
-    "scim-server: método sem rota no recurso é 405 (E-166)"
+    "scim-server: método sem rota no recurso é 405 (E-166)",
+    "scim-server: criar grupo preenche a coluna obrigatória e não usa upsert",
+    "scim-server: criar grupo que já existe não duplica",
+    "scim-server: lista usuários da empresa sem pedir vínculo que o banco não tem",
+    "scim-server: filtro por e-mail e busca por id trazem só quem é da empresa"
    ],
    "side_effects": [
     "invoke("
@@ -359449,7 +359559,7 @@
   },
   "supabase/functions/scim-server/index.ts": {
    "path": "supabase/functions/scim-server/index.ts",
-   "lines": 1220,
+   "lines": 1264,
    "exports": [
     "function createHandler",
     "const handler"
@@ -359484,11 +359594,19 @@
      "op": "select"
     },
     {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
      "table": "user_empresas",
      "op": "select"
     },
     {
      "table": "user_empresas",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
      "op": "select"
     },
     {
@@ -359508,10 +359626,6 @@
      "op": "update"
     },
     {
-     "table": "user_empresas",
-     "op": "select"
-    },
-    {
      "table": "profiles",
      "op": "update"
     },
@@ -359520,24 +359634,12 @@
      "op": "update"
     },
     {
-     "table": "user_empresas",
-     "op": "select"
-    },
-    {
-     "table": "user_empresas",
-     "op": "select"
-    },
-    {
      "table": "profiles",
      "op": "update"
     },
     {
      "table": "user_empresas",
      "op": "update"
-    },
-    {
-     "table": "user_empresas",
-     "op": "select"
     },
     {
      "table": "user_empresas",
@@ -359569,7 +359671,15 @@
     },
     {
      "table": "sso_role_mappings",
-     "op": "select,upsert"
+     "op": "select"
+    },
+    {
+     "table": "sso_role_mappings",
+     "op": "update"
+    },
+    {
+     "table": "sso_role_mappings",
+     "op": "insert"
     },
     {
      "table": "user_empresas",
@@ -360817,7 +360927,7 @@
   },
   "supabase/functions/sso-callback/index.ts": {
    "path": "supabase/functions/sso-callback/index.ts",
-   "lines": 1252,
+   "lines": 1251,
    "tables": [
     {
      "table": "profiles",
@@ -361072,7 +361182,7 @@
   },
   "supabase/functions/sso-initiate/index.ts": {
    "path": "supabase/functions/sso-initiate/index.ts",
-   "lines": 177,
+   "lines": 190,
    "tables": [
     {
      "table": "sso_providers",
@@ -361148,14 +361258,15 @@
   },
   "supabase/functions/sso-logout/index.test.ts": {
    "path": "supabase/functions/sso-logout/index.test.ts",
-   "lines": 77,
+   "lines": 84,
    "is_test": true,
    "tests": [
     "sso-logout: 401 sem bearer e com JWT inválido",
     "sso-logout: sem provider_id é 422 de contrato com CORS (E-167)",
     "sso-logout: return_origin que não é URL é 422",
     "sso-logout: provider inexistente é 404",
-    "sso-logout: monta a URL de SLO e audita"
+    "sso-logout: monta a URL de SLO e audita",
+    "sso-logout: registra a saída com o tipo de evento, obrigatório no banco"
    ],
    "side_effects": [
     "invoke("
@@ -361163,7 +361274,7 @@
   },
   "supabase/functions/sso-logout/index.ts": {
    "path": "supabase/functions/sso-logout/index.ts",
-   "lines": 173,
+   "lines": 174,
    "exports": [
     "interface DepsSsoLogout",
     "function createHandler",
@@ -362273,7 +362384,7 @@
   },
   "supabase/functions/verificar-conformidade-fiscal/index.ts": {
    "path": "supabase/functions/verificar-conformidade-fiscal/index.ts",
-   "lines": 342,
+   "lines": 343,
    "tables": [
     {
      "table": "user_roles",
@@ -370701,10 +370812,76 @@
   }
  },
  "git": {
-  "sha": "355b4c9bac05d469241f5f8133fb256627667b82",
+  "sha": "2e1e5a4f944c5e7210c6efbe51167d01bf335427",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "2e1e5a4",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: análise preditiva volta a gravar alertas e recomendações (#1567)",
+    "files": [
+     "supabase/functions/executar-analise-preditiva/index.ts",
+     "supabase/functions/executar-analise-preditiva/payload.ts",
+     "supabase/functions/executar-analise-preditiva/payload_test.ts"
+    ]
+   },
+   {
+    "sha": "849b39c",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: conformidade, evidências, ações recomendadas e trilhas voltam a gravar (#1566)",
+    "files": [
+     "supabase/functions/_shared/proxy-audit.ts",
+     "supabase/functions/gerar-acoes-recomendadas/index.ts",
+     "supabase/functions/gerar-alertas-tributarios/index.ts",
+     "supabase/functions/gerar-pacote-evidencias/index.ts",
+     "supabase/functions/processar-solicitacao-lgpd/index.ts",
+     "supabase/functions/verificar-conformidade-fiscal/index.ts"
+    ]
+   },
+   {
+    "sha": "527689f",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: cobranças e alertas enviados pelo servidor ficam registrados (#1565)",
+    "files": [
+     "supabase/functions/_shared/alerta-sistema.test.ts",
+     "supabase/functions/_shared/alerta-sistema.ts",
+     "supabase/functions/enviar-alerta-email/index.ts",
+     "supabase/functions/enviar-sms-cobranca/index.ts",
+     "supabase/functions/processar-fila-cobrancas/index.ts",
+     "supabase/functions/relatorio-diario-anomalias/index.ts"
+    ]
+   },
+   {
+    "sha": "52694b8",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: contabilização manual e histórico do SPED voltam a gravar (#1564)",
+    "files": [
+     "supabase/functions/contabilizar-evento/index.ts",
+     "supabase/functions/gerar-sped-ecd/index.ts",
+     "supabase/functions/gerar-sped-ecf/index.ts"
+    ]
+   },
+   {
+    "sha": "c045d60",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: login SSO, grupos e usuários vindos do provedor voltam a gravar (#1563)",
+    "files": [
+     "src/hooks/__tests__/useSSO.mapeamentos.test.tsx",
+     "src/hooks/useSSO.ts",
+     "supabase/functions/scim-server/index.test.ts",
+     "supabase/functions/scim-server/index.ts",
+     "supabase/functions/sso-callback/index.ts",
+     "supabase/functions/sso-initiate/index.ts",
+     "supabase/functions/sso-logout/index.test.ts",
+     "supabase/functions/sso-logout/index.ts"
+    ]
+   },
    {
     "sha": "355b4c9",
     "date": "2027-01-01",
@@ -371053,57 +371230,6 @@
      "supabase/functions/gerar-pdf-tributario/index.ts",
      "supabase/functions/projecao-reforma/index.ts"
     ]
-   },
-   {
-    "sha": "91ca70d",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: baixa em massa lança só o que falta do título (#1546)",
-    "files": [
-     "src/hooks/__tests__/baixaEmMassa.saldo.test.tsx",
-     "src/hooks/useContasPagarLogic.ts",
-     "src/hooks/useContasReceberLogic.ts",
-     "src/lib/financeiro/saldo-em-aberto.ts"
-    ]
-   },
-   {
-    "sha": "ff65f26",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)",
-    "files": [
-     "src/components/empresas/__tests__/empresa-form-model.test.ts",
-     "src/components/empresas/empresa-form-model.ts"
-    ]
-   },
-   {
-    "sha": "d480f3c",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: split payment deixa de gravar retenção que não aconteceu (#1544)",
-    "files": [
-     "src/components/reforma-tributaria/SplitPaymentPanel.tsx",
-     "src/components/reforma-tributaria/__tests__/SplitPaymentPanel.sem-processado.test.tsx",
-     "src/hooks/useSplitPayment.ts"
-    ]
-   },
-   {
-    "sha": "bba9330",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "e1fba12",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore: registra a auditoria de branches de 2026-12-31 (#1536)",
-    "files": [
-     "docs/auditoria-branches-261231.md"
-    ]
    }
   ],
   "hot_files": [
@@ -371112,79 +371238,79 @@
     2
    ],
    [
-    "src/hooks/useSplitPayment.ts",
-    2
-   ],
-   [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
    ],
    [
-    "src/hooks/useHealthScoreOperacional.ts",
+    "supabase/functions/executar-analise-preditiva/index.ts",
     1
    ],
    [
-    "supabase/functions/calcular-health-score-operacional/index.ts",
+    "supabase/functions/executar-analise-preditiva/payload.ts",
     1
    ],
    [
-    "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+    "supabase/functions/executar-analise-preditiva/payload_test.ts",
     1
    ],
    [
-    "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+    "supabase/functions/_shared/proxy-audit.ts",
     1
    ],
    [
-    "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+    "supabase/functions/gerar-acoes-recomendadas/index.ts",
     1
    ],
    [
-    "supabase/tests/sql/alcada_nao_se_forja.test.sql",
+    "supabase/functions/gerar-alertas-tributarios/index.ts",
     1
    ],
    [
-    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
+    "supabase/functions/gerar-pacote-evidencias/index.ts",
     1
    ],
    [
-    ".promo-tarefas.lock",
+    "supabase/functions/processar-solicitacao-lgpd/index.ts",
     1
    ],
    [
-    "env.manifest.json",
+    "supabase/functions/verificar-conformidade-fiscal/index.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/__tests__/supabaseTarefas.test.ts",
+    "supabase/functions/_shared/alerta-sistema.test.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/supabaseLogins.ts",
+    "supabase/functions/_shared/alerta-sistema.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/supabaseTarefas.ts",
+    "supabase/functions/enviar-alerta-email/index.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
+    "supabase/functions/enviar-sms-cobranca/index.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/components/acessos/LoginsDaEquipe.tsx",
+    "supabase/functions/processar-fila-cobrancas/index.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/components/acessos/__tests__/LoginsDaEquipe.test.tsx",
+    "supabase/functions/relatorio-diario-anomalias/index.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.destino.test.tsx",
+    "supabase/functions/contabilizar-evento/index.ts",
     1
    ],
    [
-    "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
+    "supabase/functions/gerar-sped-ecd/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/gerar-sped-ecf/index.ts",
     1
    ]
   ]

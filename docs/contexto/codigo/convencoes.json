@@ -21,9 +21,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (767)",
+   "co-localizado (__tests__) (768)",
    "outro (170)",
-   "co-localizado (*.test) (131)"
+   "co-localizado (*.test) (132)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: nota de saúde financeira volta a ser gravada todo dia (#1557)",
-   "feat(e708): alçada de pagamento não se forja (#1574)",
-   "feat(e272): nf.autorizada chega ao champions e ao supply (#1528)",
-   "feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)",
-   "fix: acordo cancelado devolve o título para a cobrança (#1550)"
+   "fix: análise preditiva volta a gravar alertas e recomendações (#1567)",
+   "fix: conformidade, evidências, ações recomendadas e trilhas voltam a gravar (#1566)",
+   "fix: cobranças e alertas enviados pelo servidor ficam registrados (#1565)",
+   "fix: contabilização manual e histórico do SPED voltam a gravar (#1564)",
+   "fix: login SSO, grupos e usuários vindos do provedor voltam a gravar (#1563)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

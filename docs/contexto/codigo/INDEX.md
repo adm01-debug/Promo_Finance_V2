@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `355b4c9bac05d469241f5f8133fb256627667b82` (2027-01-01T16:39:19-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e1e5a4f944c5e7210c6efbe51167d01bf335427` (2027-01-01T16:39:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3518), SQL (1509), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3521), SQL (1509), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5717 |
-| arquivos_codigo | 3671 |
-| linhas_codigo | 613108 |
+| arquivos_total | 5720 |
+| arquivos_codigo | 3674 |
+| linhas_codigo | 613480 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 399 |
 | migrations | 1334 |
 | cron_jobs | 42 |
-| testes | 1166 |
+| testes | 1168 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (328), src/components (28), src/pages (6)
 - servicos_logica: src/lib (354), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (767), outro (170), co-localizado (*.test) (131)
+- testes: co-localizado (__tests__) (768), outro (170), co-localizado (*.test) (132)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -336,7 +336,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `detectar-anomalias-financeiras` — tabelas: anomalia_detection_runs, anomalias_detectadas, contas_pagar, empresas, movimentacoes, regime_decision_cache, transacoes_bancarias; chamada por 2 arquivo(s) do front, por SQL/cron
 - `digest-silenciamentos-erro` (verify_jwt=false) — tabelas: profiles, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `entrar` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
-- `enviar-alerta-email` (verify_jwt=false) — tabelas: alertas; chamada por 0 arquivo(s) do front
+- `enviar-alerta-email` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `enviar-convite-organizacao` — tabelas: convites, organizacao_membros, organizacoes; chamada por 1 arquivo(s) do front
 - `enviar-digest-conformidade` — tabelas: alertas_tributarios, digest_envios_log, empresas, integration_secrets, profiles, user_digest_preferences, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `enviar-relatorios-tributarios-agendados` (verify_jwt=false) — tabelas: empresas, relatorios_tributarios_agendados; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -392,7 +392,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `projecao-reforma` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `receber-venda-aprovada` (verify_jwt=false) — tabelas: clientes, contas_receber, vendas_recebidas; chamada por 0 arquivo(s) do front
 - `registro-operacional` — tabelas: audit_logs, registro_operacional, registro_operacional_eventos, user_empresas; chamada por 5 arquivo(s) do front
-- `relatorio-diario-anomalias` — tabelas: alertas, anomalias_detectadas, profiles, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `relatorio-diario-anomalias` — tabelas: anomalias_detectadas, profiles, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `reprocessar-creditos-ibscbs` (verify_jwt=false) — tabelas: nfe_recebidas; chamada por 0 arquivo(s) do front, por SQL/cron
 - `scim-server` (verify_jwt=false) — tabelas: profiles, scim_operations_log, scim_tokens, sso_providers, sso_role_mappings, user_empresas, user_roles; chamada por 2 arquivo(s) do front
 - `sefaz-dfe-dispatcher` (verify_jwt=false) — tabelas: cron_job_logs, empresas_certificados, sefaz_dfe_cursor; chamada por 0 arquivo(s) do front
@@ -482,7 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN, BLING_CLIENT_ID, BLING_CLIENT_SECRET, CHAMPIONS_CREDITO_CALLBACK_SECRET, CI_GATE_LOG_SECRET, CNPJA_API_KEY, CRON_DISPATCH_SECRET, DEEPSEEK_API_KEY, EDGE_SENTRY_DSN, MAPBOX_ACCESS_TOKEN, N8N_DISPATCH_SECRET, OPEN_FINANCE_CLIENT_ID, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, PROMO_TAREFAS_WEBHOOK_SECRETS, REGUA_CRON_SECRET, RESEND_API_KEY, RESEND_FROM, SEFAZ_CRON_SECRET, SENTRY_DSN, SENTRY_ENVIRONMENT, SLACK_WEBHOOK_URL, SUPABASE_JWT_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, VITE_BLING_CLIENT_ID, VITE_SENTRY_DSN, WEBHOOK_AUTH_LEGADO, ZAPP_MENSAGENS_SECRET, ZENVIA_TOKEN
 
 ## Permissões / papéis
-- papéis no código: admin (56), alert (48), status (28), user (26), financeiro (20), system (19), visualizador (10), list (8), presentation (8), assistant (7), AMBOS (5), ORIGEM (5), progressbar (5), authenticated (4), combobox (4), dialog (4), group (4), img (4), region (4), DESTINO (3), anon (3), button (3), contador_readonly (3), diretora_financeira (3), manager (3), RESPONSAVEL (2), analista_financeiro (2), operacional (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), fornecedor (1), link (1), listbox (1), listitem (1), note (1), option (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), socio (1), sup (1), tool (1), treeitem (1), usuario (1)
+- papéis no código: admin (56), alert (48), status (28), user (26), financeiro (21), system (19), visualizador (10), list (8), presentation (8), assistant (7), AMBOS (5), ORIGEM (5), progressbar (5), authenticated (4), combobox (4), dialog (4), group (4), img (4), region (4), DESTINO (3), anon (3), button (3), contador_readonly (3), diretora_financeira (3), manager (3), RESPONSAVEL (2), analista_financeiro (2), operacional (2), MEMBRO (1), admins (1), agent (1), checkbox (1), cliente (1), contador (1), editor (1), fornecedor (1), link (1), listbox (1), listitem (1), note (1), option (1), papel_inexistente (1), radiogroup (1), root (1), separator (1), service_role (1), socio (1), sup (1), tool (1), treeitem (1), usuario (1)
 - enums de papel: app_role: admin|financeiro|operacional|visualizador|financeiro|operacional|visualizador|financeiro|operacional|visualizador|contador|viewer|manager|operator|viewer; org_papel: RESPONSAVEL|ADMIN|MEMBRO|LEITOR
 - guards: src/components/auth/EmpresaGuard.tsx, src/components/auth/ProtectedRoute.tsx, src/components/navigation/UnsavedGuardProvider.tsx, src/routes/layoutRoutes.tsx · rotas protegidas: 128 · públicas: /__especimes, /*, /auth, /auth/corporate, /contador/:token, /convite/:token, /design-system-debug, /portal/:token, /reset-password, /theme-diagnostics
 - feature flags: ENABLE_AUTHENTICATED_VISUAL_SNAPSHOTS, ENABLE_PRODUCTION_SIMULATION_AUDIT, FEATURE_X, nova-tela, novo-inbox
@@ -704,6 +704,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `2e1e5a4` fix: análise preditiva volta a gravar alertas e recomendações (#1567)
+- 2027-01-01 `849b39c` fix: conformidade, evidências, ações recomendadas e trilhas voltam a gravar (#1566)
+- 2027-01-01 `527689f` fix: cobranças e alertas enviados pelo servidor ficam registrados (#1565)
+- 2027-01-01 `52694b8` fix: contabilização manual e histórico do SPED voltam a gravar (#1564)
+- 2027-01-01 `c045d60` fix: login SSO, grupos e usuários vindos do provedor voltam a gravar (#1563)
 - 2027-01-01 `355b4c9` fix: nota de saúde financeira volta a ser gravada todo dia (#1557)
 - 2027-01-01 `d035205` feat(e708): alçada de pagamento não se forja (#1574)
 - 2027-01-01 `2256622` feat(e272): nf.autorizada chega ao champions e ao supply (#1528)
@@ -714,11 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `75de878` feat(e204): uma só máscara para todo envio de erro das funções (#1571)
 - 2027-01-01 `e57c97b` fix: apuração mensal deixa de somar nota excluída (#1570)
 - 2027-01-01 `384865a` fix: histórico geral de boletos volta a abrir (#1569)
-- 2027-01-01 `edf1a4a` fix: registro da importação da baixa automática deixa de dar erro (#1568)
-- 2027-01-01 `d6b1d73` fix: cancelar acordo avisa quando o título não volta para a cobrança (#1561)
-- 2027-01-01 `4daf19f` fix: telas de auditoria financeira param de pedir dado que não existe (#1560)
-- 2027-01-01 `e798c54` feat: histórico financeiro volta a ser gravado (#1559)
-- 2027-01-01 `52d3dbf` fix: chave PIX validada de novo no Singu volta a valer (#1558)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

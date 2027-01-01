@@ -14120,6 +14120,7 @@
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/enviar-alerta-email/index.ts": [
+   "supabase/functions/_shared/alerta-sistema.ts",
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/edge-observability.ts",
@@ -14817,6 +14818,7 @@
    "supabase/functions/_shared/zod.ts"
   ],
   "supabase/functions/relatorio-diario-anomalias/index.ts": [
+   "supabase/functions/_shared/alerta-sistema.ts",
    "supabase/functions/_shared/app-url.ts",
    "supabase/functions/_shared/auth-guard.ts",
    "supabase/functions/_shared/contract-validator.ts",

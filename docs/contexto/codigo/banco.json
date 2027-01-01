@@ -5871,11 +5871,9 @@
     "_shared",
     "calcular-health-score-operacional",
     "copilot-global",
-    "enviar-alerta-email",
     "gerar-alertas",
     "monitor-health",
     "processar-solicitacao-lgpd",
-    "relatorio-diario-anomalias",
     "send-push-notification"
    ],
    "triggers": [

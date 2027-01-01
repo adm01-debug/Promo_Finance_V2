@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "355b4c9bac05d469241f5f8133fb256627667b82",
+  "commit": "2e1e5a4f944c5e7210c6efbe51167d01bf335427",
   "branch": "main",
-  "data_commit": "2027-01-01T16:39:19-03:00",
+  "data_commit": "2027-01-01T16:39:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2e1e5a4",
+    "data": "2027-01-01",
+    "assunto": "fix: análise preditiva volta a gravar alertas e recomendações (#1567)"
+   },
+   {
+    "sha": "849b39c",
+    "data": "2027-01-01",
+    "assunto": "fix: conformidade, evidências, ações recomendadas e trilhas voltam a gravar (#1566)"
+   },
+   {
+    "sha": "527689f",
+    "data": "2027-01-01",
+    "assunto": "fix: cobranças e alertas enviados pelo servidor ficam registrados (#1565)"
+   },
+   {
+    "sha": "52694b8",
+    "data": "2027-01-01",
+    "assunto": "fix: contabilização manual e histórico do SPED voltam a gravar (#1564)"
+   },
+   {
+    "sha": "c045d60",
+    "data": "2027-01-01",
+    "assunto": "fix: login SSO, grupos e usuários vindos do provedor voltam a gravar (#1563)"
+   },
    {
     "sha": "355b4c9",
     "data": "2027-01-01",
@@ -106,42 +131,17 @@
     "sha": "fecf481",
     "data": "2026-12-31",
     "assunto": "fix: conta a pagar mostra os campos personalizados uma vez só (#1552)"
-   },
-   {
-    "sha": "982a71a",
-    "data": "2026-12-31",
-    "assunto": "fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)"
-   },
-   {
-    "sha": "ac39ef7",
-    "data": "2026-12-31",
-    "assunto": "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)"
-   },
-   {
-    "sha": "05cfe99",
-    "data": "2026-12-31",
-    "assunto": "fix: parcela de acordo paga entra no caixa (#1549)"
-   },
-   {
-    "sha": "ed56c8a",
-    "data": "2026-12-31",
-    "assunto": "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)"
-   },
-   {
-    "sha": "6c63bf3",
-    "data": "2026-12-31",
-    "assunto": "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)"
    }
   ],
-  "arquivos_mudados_7d": 1477,
+  "arquivos_mudados_7d": 1495,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 293
+    "mudancas": 296
    },
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 261
+    "mudancas": 260
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -149,11 +149,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 189
-   },
-   {
-    "pasta": "src/pages/tributario",
-    "mudancas": 171
+    "mudancas": 187
    },
    {
     "pasta": "src/components/contabilidade",
@@ -161,11 +157,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 169
+    "mudancas": 170
+   },
+   {
+    "pasta": "src/pages/tributario",
+    "mudancas": 167
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 149
+    "mudancas": 148
    },
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5717,
-  "arquivos_codigo": 3671,
-  "linhas_codigo": 613108,
+  "arquivos_total": 5720,
+  "arquivos_codigo": 3674,
+  "linhas_codigo": 613480,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 399,
   "migrations": 1334,
   "cron_jobs": 42,
-  "testes": 1166,
+  "testes": 1168,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 520,
-   "linhas": 72336
+   "arquivos": 521,
+   "linhas": 72400
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -755,8 +755,8 @@
    "linhas": 1070
   },
   "supabase/functions": {
-   "arquivos": 551,
-   "linhas": 89769
+   "arquivos": 553,
+   "linhas": 90077
   },
   "supabase/provas": {
    "arquivos": 1,
@@ -805,16 +805,16 @@
    "linhas": 1397
   },
   {
+   "arquivo": "supabase/functions/scim-server/index.ts",
+   "linhas": 1263
+  },
+  {
    "arquivo": "supabase/functions/sso-callback/index.ts",
-   "linhas": 1251
+   "linhas": 1250
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1244
-  },
-  {
-   "arquivo": "supabase/functions/scim-server/index.ts",
-   "linhas": 1219
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -882,7 +882,7 @@
   }
  ],
  "qualidade": {
-  "any": 405,
+  "any": 407,
   "console_log": 261,
   "ts_ignore": 2,
   "eslint_disable": 1,

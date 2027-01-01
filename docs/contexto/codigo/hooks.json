@@ -8746,7 +8746,7 @@
     "useTestSSOLogin",
     "useToggleSSOProvider"
    ],
-   "linhas": 231,
+   "linhas": 240,
    "dominio": "hooks",
    "tabelas": [
     "sso_login_attempts",
@@ -8783,7 +8783,7 @@
     "src/pages/admin/SSOAdmin.tsx",
     "src/pages/admin/SSOJitEvents.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSSOConsistency.ts",
