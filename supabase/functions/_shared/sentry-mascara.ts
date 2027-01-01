@@ -7,6 +7,18 @@
 // Limite conhecido: a máscara reconhece formato. Nome de pessoa em texto livre não
 // tem formato; por isso mensagem de erro não deve carregar nome.
 
+// CNPJ: mesma regra de `src/lib/sentryPrivacidade.ts` (telas). O log de logger e
+// console-persist já trocava CNPJ formatado por [CNPJ]; sem esta linha a troca
+// pelo mascarador único deixaria o CNPJ passar (o padrão de CPF não o cobre).
+const CNPJ = /\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g;
+
+// Fronteira de número: antes aceitava só "\b", que não separa dígito de letra
+// (em `inicio52998224725` o CPF passava). Agora não pode vir dígito colado.
+// Chave de acesso da NF-e (44 dígitos colados) fica fora: não é dado de pessoa.
+const CPF = /(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)/g;
+const TELEFONE_BR = /(?<!\d)\+?\b55[\s.-]?\(?[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}(?!\d)/g;
+const TELEFONE = /(?<!\d)(?:\+?55\s?)?\(?\b[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}(?!\d)/g;
+
 const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 
 // Segredo de integração no formato chave: prefixo com um dos acrônimos de
@@ -29,10 +41,11 @@ const PADROES: Array<[RegExp, string]> = [
   [/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g, '[ip]'],
   [/\b(?:[0-9a-f]{1,4}:){4,7}[0-9a-f]{1,4}\b/gi, '[ip]'],
   [/\b(?:[0-9a-f]{1,4}:){2,6}:(?:[0-9a-f]{1,4}(?::[0-9a-f]{1,4}){0,4}\b)?/gi, '[ip]'],
-  [/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[cpf]'],
-  [/\+?\b55[\s.-]?\(?[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, '[telefone]'],
-  [/(?:\+?55\s?)?\(?\b[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, '[telefone]'],
+  [CPF, '[cpf]'],
+  [TELEFONE_BR, '[telefone]'],
+  [TELEFONE, '[telefone]'],
   [CHAVE_CREDENCIAL, '[token]'],
+  [CNPJ, '[cnpj]'],
   [/[?&#][\w.%-]{1,60}=[^\s"<>]*/g, ''],
 ];
 
