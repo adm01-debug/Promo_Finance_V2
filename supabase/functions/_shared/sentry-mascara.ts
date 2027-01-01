@@ -9,6 +9,13 @@
 
 const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 
+// Segredo de integração no formato chave: prefixo com um dos acrônimos de
+// credencial (sk_live_, pk_test_, rk_live_, whsec_, ak_live_, tok_live_...)
+// e sufixo longo alfanumérico, com ou sem hífen. Sem regra dessas, uma chave
+// copiada para a mensagem de erro chegava legível ao Sentry e ao log.
+const CHAVE_CREDENCIAL =
+  /\b(?:sk|pk|rk|ak|tok|whs?ec|chave|key)_(?:live|test|prod|dev)_[0-9a-z_-]{16,}/gi;
+
 const PADROES: Array<[RegExp, string]> = [
   [/Failing row contains \([\s\S]*\)/g, 'Failing row contains ([valor])'],
   [
@@ -25,10 +32,34 @@ const PADROES: Array<[RegExp, string]> = [
   [/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[cpf]'],
   [/\+?\b55[\s.-]?\(?[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, '[telefone]'],
   [/(?:\+?55\s?)?\(?\b[1-9]\d\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, '[telefone]'],
+  [CHAVE_CREDENCIAL, '[token]'],
   [/[?&#][\w.%-]{1,60}=[^\s"<>]*/g, ''],
 ];
 
 /** Troca e-mail, CPF, telefone, token e IP por marcadores. Identificador (UUID) fica. */
+/** Valores de env que parecem credencial (KEY/SECRET/TOKEN/PASSWORD) também saem. */
+function segredosDoAmbiente(): string[] {
+  try {
+    return Object.entries(Deno.env.toObject())
+      .filter(([k, v]) => /(KEY|SECRET|TOKEN|PASSWORD)/.test(k) && v.length >= 8)
+      .map(([, v]) => v);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Máscara de texto livre com os segredos do ambiente além dos padrões.
+ * É a mesma porta para o Sentry (`limparEvento`) e para `edge_function_logs`
+ * (observability e console-persist): um CPF cru, telefone ou chave saem pelos
+ * mesmos marcadores em qualquer um dos destinos.
+ */
+export function mascararTextoLivro(texto: string): string {
+  let out = mascararTexto(texto);
+  for (const segredo of segredosDoAmbiente()) out = out.split(segredo).join('[REDACTED]');
+  return out;
+}
+
 export function mascararTexto(texto: string): string {
   const ids: string[] = [];
   let saida = texto.replace(UUID, (id) => `\uE000${ids.push(id) - 1}\uE000`);
@@ -44,18 +75,21 @@ const CHAVES_DE_PESSOA =
 const PROFUNDIDADE_MAXIMA = 8;
 
 /** Aplica a máscara em todo texto de um valor; fundo demais é cortado. */
-export function mascararValor(valor: unknown, profundidade = 0): unknown {
-  if (typeof valor === 'string') return mascararTexto(valor);
+export function mascararValor(valor: unknown, profundidade = 0, comSegredos = false): unknown {
+  const texto = comSegredos ? mascararTextoLivro : mascararTexto;
+  if (typeof valor === 'string') return texto(valor);
   if (valor === null || typeof valor !== 'object') return valor;
   if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]';
-  if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1));
-  if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) };
+  if (Array.isArray(valor)) {
+    return valor.map((item) => mascararValor(item, profundidade + 1, comSegredos));
+  }
+  if (valor instanceof Error) return { name: valor.name, message: texto(valor.message) };
   const saida: Record<string, unknown> = {};
   for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) {
     saida[chave] =
       CHAVES_SECRETAS.test(chave) || CHAVES_DE_PESSOA.test(chave)
         ? '[oculto]'
-        : mascararValor(item, profundidade + 1);
+        : mascararValor(item, profundidade + 1, comSegredos);
   }
   return saida;
 }
@@ -69,7 +103,7 @@ const PARTES_COM_TEXTO = ['message', 'exception', 'extra', 'tags', 'contexts', '
 export function limparEvento(evento: object): Record<string, unknown> {
   const saida: Record<string, unknown> = { ...(evento as Record<string, unknown>) };
   for (const parte of PARTES_COM_TEXTO) {
-    if (saida[parte] !== undefined) saida[parte] = mascararValor(saida[parte]);
+    if (saida[parte] !== undefined) saida[parte] = mascararValor(saida[parte], 0, true);
   }
   if (saida.user !== undefined) {
     const id = (saida.user as { id?: unknown } | null)?.id;
