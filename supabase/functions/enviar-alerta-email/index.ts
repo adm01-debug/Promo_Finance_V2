@@ -1,3 +1,4 @@
+import { registrarAlertaPorEmail } from '../_shared/alerta-sistema.ts';
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { exigirChamadaInterna } from '../_shared/auth-guard.ts';
@@ -59,13 +60,14 @@ export const handler = async (req: Request): Promise<Response> => {
       log.info('RESEND_API_KEY não configurada - simulando envio');
 
       // Registrar o alerta no banco mesmo sem enviar email
-      await supabase.from('alertas').insert({
+      const erroAlerta = await registrarAlertaPorEmail(supabase, [destinatario], {
         tipo: tipo,
         titulo: dados.titulo,
         mensagem: `[Email simulado para ${destinatario}] ${dados.mensagem}`,
         prioridade: tipo === 'ruptura' ? 'critica' : tipo === 'inadimplencia' ? 'alta' : 'media',
         acao_url: dados.urlAcao,
       });
+      if (erroAlerta) log.error('alerta não registrado', { error_message: erroAlerta });
 
       return new Response(
         JSON.stringify({
@@ -270,13 +272,14 @@ export const handler = async (req: Request): Promise<Response> => {
     }
 
     // Registrar o alerta no banco
-    await supabase.from('alertas').insert({
+    const erroAlerta2 = await registrarAlertaPorEmail(supabase, [destinatario], {
       tipo: tipo,
       titulo: dados.titulo,
       mensagem: `[Email enviado para ${destinatario}] ${dados.mensagem}`,
       prioridade: tipo === 'ruptura' ? 'critica' : tipo === 'inadimplencia' ? 'alta' : 'media',
       acao_url: dados.urlAcao,
     });
+    if (erroAlerta2) log.error('alerta não registrado', { error_message: erroAlerta2 });
 
     return new Response(JSON.stringify({ success: true, emailId: result.id }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

@@ -49,7 +49,7 @@ export const handler = async (req: Request) => {
       // com status='processando' por esta chamada, sem corrida com outra invocacao.
       const { data: detalhesFila, error: detalhesError } = await supabase
         .from('fila_cobrancas')
-        .select('id, empresa_id, cliente_id, tentativas')
+        .select('id, empresa_id, cliente_id, tentativas, contas_receber(user_id)')
         .in('id', filaIds);
 
       if (detalhesError) throw detalhesError;
@@ -140,7 +140,10 @@ export const handler = async (req: Request) => {
           // A RPC apenas reserva (FOR UPDATE SKIP LOCKED); sem mudança de status,
           // a linha continua 'pendente' e precisa ir para enviado/falhou aqui.
           // 2. Mover para execuções (log)
-          await supabase.from('execucoes_cobranca').insert({
+          const { error: erroRegistro } = await supabase.from('execucoes_cobranca').insert({
+            // Obrigatório e sem sessão aqui: quem disparou ou, no automático,
+            // o dono do título.
+            user_id: ctx.dados.userId ?? detalheItem?.contas_receber?.user_id,
             empresa_id: detalheItem?.empresa_id ?? null,
             conta_receber_id: item.conta_receber_id,
             cliente_id: detalheItem?.cliente_id ?? null,
@@ -153,6 +156,11 @@ export const handler = async (req: Request) => {
             provider: canal === 'email' ? 'resend' : canal === 'sms' ? 'sms' : 'whatsapp-ia',
             erro_mensagem: erroEnvio,
           });
+          if (erroRegistro) {
+            log.error(`Execução não registrada (${item.fila_id})`, {
+              error_message: erroRegistro.message,
+            });
+          }
 
           // 3. Atualizar status na fila
           await supabase

@@ -197,19 +197,25 @@ export const handler = async (req: Request): Promise<Response> => {
 
       // Auditoria no mesmo lugar em que o WhatsApp e o e-mail registram: a
       // régua (processar-fila-cobrancas) lê `execucoes_cobranca.canal`.
-      await supabase.from('execucoes_cobranca').insert({
-        empresa_id: payload.data.empresa_id,
-        cliente_id: conta.cliente_id,
-        conta_receber_id: conta.id,
-        cliente_nome: conta.cliente_nome,
-        destinatario: para,
-        canal: 'sms',
-        status: envio.ok ? 'enviado' : 'falhou',
-        mensagem: texto,
-        provider: provedor.tipo,
-        erro_mensagem: envio.ok ? null : envio.erro,
-        metadata: { provider_message_id: envio.ok ? envio.id : null },
-      });
+      // Chamada interna é a régua, que registra a execução ela mesma. Pelo botão,
+      // a linha é do usuário: `user_id` é obrigatório e aqui não há sessão.
+      if (auth.dados.origem === 'usuario') {
+        const { error: erroRegistro } = await supabase.from('execucoes_cobranca').insert({
+          user_id: auth.dados.userId,
+          empresa_id: payload.data.empresa_id,
+          cliente_id: conta.cliente_id,
+          conta_receber_id: conta.id,
+          cliente_nome: conta.cliente_nome,
+          destinatario: para,
+          canal: 'sms',
+          status: envio.ok ? 'enviado' : 'falhou',
+          mensagem: texto,
+          provider: provedor.tipo,
+          erro_mensagem: envio.ok ? null : envio.erro,
+          metadata: { provider_message_id: envio.ok ? envio.id : null },
+        });
+        if (erroRegistro) console.error('[enviar-sms-cobranca] registro:', erroRegistro.message);
+      }
 
       resultados.push(
         envio.ok
