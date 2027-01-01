@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1666237c2df14259a441074696f5685c7cd4bda7",
+  "commit": "2256622204d6e028279d6da0f9949fa4b99f8ffc",
   "branch": "main",
-  "data_commit": "2027-01-01T04:46:19-03:00",
+  "data_commit": "2027-01-01T06:16:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "2256622",
+    "data": "2027-01-01",
+    "assunto": "feat(e272): nf.autorizada chega ao champions e ao supply (#1528)"
+   },
    {
     "sha": "1666237",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "ff65f26",
     "data": "2026-12-31",
     "assunto": "fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)"
-   },
-   {
-    "sha": "d480f3c",
-    "data": "2026-12-31",
-    "assunto": "fix: split payment deixa de gravar retenção que não aconteceu (#1544)"
    }
   ],
-  "arquivos_mudados_7d": 1473,
+  "arquivos_mudados_7d": 1483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 280
+    "mudancas": 293
    },
    {
     "pasta": "src/lib/tributario",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/vendor/promo-tarefas",
-    "mudancas": 200
+    "mudancas": 214
    },
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "package.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5706,
-  "arquivos_codigo": 3665,
-  "linhas_codigo": 612191,
+  "arquivos_total": 5712,
+  "arquivos_codigo": 3669,
+  "linhas_codigo": 613017,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -321,10 +321,10 @@
   "componentes": 1117,
   "hooks": 368,
   "edge_functions": 127,
-  "tabelas": 395,
-  "migrations": 1332,
+  "tabelas": 399,
+  "migrations": 1333,
   "cron_jobs": 42,
-  "testes": 1162,
+  "testes": 1164,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -755,8 +755,8 @@
    "linhas": 1070
   },
   "supabase/functions": {
-   "arquivos": 545,
-   "linhas": 88854
+   "arquivos": 549,
+   "linhas": 89680
   },
   "supabase/provas": {
    "arquivos": 1,
@@ -797,12 +797,12 @@
    "linhas": 1623
   },
   {
-   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
-   "linhas": 1397
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 1592
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 1308
+   "arquivo": "scripts/security/test-canonical-db-gates.mjs",
+   "linhas": 1397
   },
   {
    "arquivo": "supabase/functions/sso-callback/index.ts",
@@ -1002,6 +1002,8 @@
    "companies"
   ],
   "tabelas_com_drift_migration_vs_types": [
+   "acesso_papeis",
+   "acesso_usuario",
    "acessos_suspeitos",
    "acoes_recomendadas",
    "alert_configurations",
@@ -1046,6 +1048,7 @@
    "contas_pagar",
    "contas_receber",
    "contratos",
+   "contratos_produzidos",
    "convites_contador",
    "creditos_tributarios",
    "cron_job_logs",
@@ -1059,6 +1062,9 @@
    "elisao_tarefas_acionaveis",
    "email_verifications",
    "empresas",
+   "evento_destinos",
+   "evento_inbox",
+   "evento_publicacao_falha",
    "eventos_contabilizacao_log",
    "evidencias_pacotes",
    "execucoes_cobranca",
@@ -1101,6 +1107,7 @@
    "operacoes_tributaveis",
    "oportunidades_elisao",
    "organizacoes",
+   "outbox",
    "overlay_rejeicoes_auditoria",
    "pagamentos_recorrentes",
    "parcelas_acordo",
@@ -1139,6 +1146,7 @@
    "sso_role_mappings",
    "sso_sandbox_runs",
    "sso_user_groups",
+   "tarefas",
    "tax_audit_trail",
    "templates_cobranca",
    "transacoes_bancarias",

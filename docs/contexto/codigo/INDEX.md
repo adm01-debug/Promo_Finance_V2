@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1666237c2df14259a441074696f5685c7cd4bda7` (2027-01-01T04:46:19-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2256622204d6e028279d6da0f9949fa4b99f8ffc` (2027-01-01T06:16:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3512), SQL (1504), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3516), SQL (1506), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5706 |
-| arquivos_codigo | 3665 |
-| linhas_codigo | 612191 |
+| arquivos_total | 5712 |
+| arquivos_codigo | 3669 |
+| linhas_codigo | 613017 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 1117 |
 | hooks | 368 |
 | edge_functions | 127 |
-| tabelas | 395 |
-| migrations | 1332 |
+| tabelas | 399 |
+| migrations | 1333 |
 | cron_jobs | 42 |
-| testes | 1162 |
+| testes | 1164 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (328), src/components (28), src/pages (6)
 - servicos_logica: src/lib (354), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (767), outro (170), co-localizado (*.test) (128)
+- testes: co-localizado (__tests__) (767), outro (170), co-localizado (*.test) (130)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -495,7 +495,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 2 — ex.: aviso-sistema, receive-credit-decision
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 1 — ex.: companies
-- tabelas_com_drift_migration_vs_types: 150 — ex.: acessos_suspeitos, acoes_recomendadas, alert_configurations
+- tabelas_com_drift_migration_vs_types: 158 — ex.: acesso_papeis, acesso_usuario, acessos_suspeitos
 - rpcs_sem_definicao: 1 — ex.: pg_try_advisory_lock
 - componentes_orfaos: 23 — ex.: src/components/compras/ConferenciaRecebimento.tsx, src/components/compras/PedidoCompraForm.tsx, src/components/nfe/SefazStatusPanel.tsx
 - componentes_com_nome_duplicado: 35 — ex.: Accordion, AccordionItem, Alertas
@@ -508,7 +508,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. Neste repo NÃO execute `graphify update .` (proibido por AGENTS.md, seção Graphify). O fluxo autorizado é o piloto: `npm run graphify:pilot`, ou `npm run graphify:analyze -- --profile NOME` (revise antes com `npm run graphify:inventory -- --profile NOME`). Resultados privados em graphify-out/piloto-*/; consulte apenas grafo cuja evidencia.json tenha piloto validado e hashes compatíveis com os arquivos atuais.
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- env.manifest.json (16)
+- env.manifest.json (17)
 - package.json (15)
 - src/integrations/supabase/types.ts (15)
 - bun.lock (13)
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `2256622` feat(e272): nf.autorizada chega ao champions e ao supply (#1528)
 - 2027-01-01 `1666237` feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)
 - 2027-01-01 `59ecb2e` fix: acordo cancelado devolve o título para a cobrança (#1550)
 - 2027-01-01 `82b79f0` fix: usuário novo nasce com perfil [DDL] (#1543)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `52d3dbf` fix: chave PIX validada de novo no Singu volta a valer (#1558)
 - 2027-01-01 `da2ecea` fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)
 - 2026-12-31 `2402fba` feat: boleto novo guarda rascunho até a emissão dar certo (#1555)
-- 2026-12-31 `6c22b4c` feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

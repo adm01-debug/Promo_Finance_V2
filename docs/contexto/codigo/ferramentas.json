@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3512)",
-   "SQL (1504)",
+   "TypeScript (3516)",
+   "SQL (1506)",
    "Markdown (284)",
    "JSON (118)",
    "JavaScript (109)",
@@ -1655,6 +1655,7 @@
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_ENVELOPE",
    "PROMO_EVENTOS_ENVELOPE_SUNSET",
+   "PROMO_EVENTOS_REMETENTE",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "PROMO_TAREFAS_CONTRATO",
    "PROMO_TAREFAS_ENVELOPE",
@@ -2420,6 +2421,10 @@
    },
    {
     "host": "x.co",
+    "arquivos": 1
+   },
+   {
+    "host": "x.invalid",
     "arquivos": 1
    },
    {
