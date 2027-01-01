@@ -545,6 +545,25 @@ jobs:
           fi
           echo "OK: quorum de aprovacao usa a faixa de valor (RPC e gatilho)."
 
+      - name: Guarda - destinos do barramento seguem a forma (pgTAP)
+        # pgTAP estatico: le o catalogo de evento_destinos e nao escreve nada,
+        # entao roda contra producao pela CI. Reprova destino cujo segredo_env
+        # nao seja nome de variavel PROMO_EVENTOS_*, tipo fora de tipo.evento,
+        # url ativa fora de https e max_tentativas fora de 1..20.
+        if: ${{ github.actor != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork }}
+        env:
+          DATABASE_URL: ${{ secrets.PROD_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
+            -f supabase/tests/sql/guarda_destinos_do_barramento.sql 2>&1 | tee destinos_barramento.tap
+          if grep -q "not ok" destinos_barramento.tap; then
+            echo "::error::Destino do barramento fora da forma: segredo, tipo, url ou tentativas."
+            grep "not ok" destinos_barramento.tap
+            exit 1
+          fi
+          echo "OK: destinos do barramento seguem a forma."
+
       - name: Gate #35 — Governança de retenção de dados
         # Falha o build se alguma tabela de log/histórico/telemetria com coluna
         # temporal for criada sem política em public.retencao_politicas (TTL ou
