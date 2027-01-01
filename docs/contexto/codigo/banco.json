@@ -31245,7 +31245,6 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
-    "calcular-health-score-operacional",
     "copilot-global",
     "gerar-acoes-recomendadas"
    ],

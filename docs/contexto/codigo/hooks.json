@@ -5259,7 +5259,7 @@
    "hooks_exportados": [
     "useHealthScoreOperacional"
    ],
-   "linhas": 56,
+   "linhas": 58,
    "dominio": "hooks",
    "tabelas": [
     "health_scores_operacionais"

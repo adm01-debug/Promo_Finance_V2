@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d035205ad6` · branch `main` · 2027-01-01 18:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `355b4c9bac` · branch `main` · 2027-01-01 19:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5532,7 +5532,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `PESO_NCM_EXATO` | `1000` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `PESO_CST` | `1` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `TJLP_ANUAL` | `0.0712` | `src/lib/tributario/elisao/types.ts` |
-| … +271 linhas — lista completa em `context.json` | | |
+| … +273 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5954,7 +5954,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | 20 | `supabase/functions/asaas-proxy/index.ts` |
 | 2 | `supabase/functions/asaas-webhook/index.ts` |
 | 1 | `supabase/functions/bling-proxy/index.ts` |
-| 1 | `supabase/functions/calcular-health-score-operacional/index.ts` |
+| 1 | `supabase/functions/calcular-health-score-operacional/snapshot.ts` |
 | 12 | `supabase/functions/comparar-benchmark-setorial/index.ts` |
 | 1 | `supabase/functions/consulta-tributaria/index.ts` |
 | 1 | `supabase/functions/copilot-global/index.ts` |
@@ -6391,7 +6391,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8294 testes em 881 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8298 testes em 882 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6695,7 +6695,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
-| … +581 linhas — lista completa em `context.json` | | |
+| … +582 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7319,4 +7319,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | por 10 minutos, então o snapshot não deve prometer mais que isso. | `src/hooks/useGerarEvidenciasStream.ts` |
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
-| … +981 linhas — lista completa em `context.json` | |
+| … +982 linhas — lista completa em `context.json` | |

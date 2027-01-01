@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1165,
+ "total": 1166,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1018
+  "unit": 1019
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 130
+   "arquivos": 131
   },
   {
    "padrao": "e2e/",
@@ -9391,6 +9391,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/calcular-health-score-operacional/snapshot.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -11341,6 +11350,7 @@
   "supabase/functions/bitrix24-webhook/index.ts": 2,
   "supabase/functions/bling-webhook/alertas.ts": 1,
   "supabase/functions/bling-webhook/index.ts": 3,
+  "supabase/functions/calcular-health-score-operacional/snapshot.ts": 1,
   "supabase/functions/calcular-slo-metrics-diario/index.ts": 1,
   "supabase/functions/categorizar-despesa/index.ts": 1,
   "supabase/functions/ci-security-gate-log/index.ts": 1,
@@ -11724,7 +11734,6 @@
    "analise-preditiva",
    "analyze-document",
    "benchmarking-setorial",
-   "calcular-health-score-operacional",
    "calculo-iva",
    "categorizar-despesa",
    "cnpja-lookup",

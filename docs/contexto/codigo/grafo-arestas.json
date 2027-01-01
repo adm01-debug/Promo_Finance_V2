@@ -13831,7 +13831,8 @@
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/calcular-health-score-operacional/snapshot.ts"
   ],
   "supabase/functions/calcular-health-score-operacional/schema.ts": [
    "supabase/functions/_shared/validation.ts"

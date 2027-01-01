@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d035205ad64a220825c2424e42ee493e10e5f65e` (2027-01-01T15:06:13-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `355b4c9bac05d469241f5f8133fb256627667b82` (2027-01-01T16:39:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3516), SQL (1509), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3518), SQL (1509), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5715 |
-| arquivos_codigo | 3669 |
-| linhas_codigo | 613017 |
+| arquivos_total | 5717 |
+| arquivos_codigo | 3671 |
+| linhas_codigo | 613108 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 399 |
 | migrations | 1334 |
 | cron_jobs | 42 |
-| testes | 1165 |
+| testes | 1166 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (328), src/components (28), src/pages (6)
 - servicos_logica: src/lib (354), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (767), outro (170), co-localizado (*.test) (130)
+- testes: co-localizado (__tests__) (767), outro (170), co-localizado (*.test) (131)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -314,7 +314,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `bitrix24-webhook` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `bling-proxy` (verify_jwt=false) — tabelas: bling_tokens, user_roles; chamada por 2 arquivo(s) do front
 - `bling-webhook` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
-- `calcular-health-score-operacional` — tabelas: alertas, apuracoes_tributarias, contas_bancarias, contas_receber, empresas, health_scores_operacionais, solicitacoes_lgpd, transacoes_bancarias, user_empresas; chamada por 1 arquivo(s) do front, por SQL/cron
+- `calcular-health-score-operacional` — tabelas: alertas, apuracoes_tributarias, contas_bancarias, contas_receber, empresas, solicitacoes_lgpd, transacoes_bancarias, user_empresas; chamada por 1 arquivo(s) do front, por SQL/cron
 - `calcular-slo-metrics-diario` (verify_jwt=false) — tabelas: slo_metrics_diarias, vw_edge_health; chamada por 0 arquivo(s) do front, por SQL/cron
 - `calculo-iva` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `categorizar-despesa` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
@@ -522,7 +522,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (7)
 - src/hooks/useConciliacaoTributaria.ts (7)
 - src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
-- docs/FUNCIONALIDADES_SEM_UI.md (6)
+- docs/RUNBOOK.md (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `355b4c9` fix: nota de saúde financeira volta a ser gravada todo dia (#1557)
 - 2027-01-01 `d035205` feat(e708): alçada de pagamento não se forja (#1574)
 - 2027-01-01 `2256622` feat(e272): nf.autorizada chega ao champions e ao supply (#1528)
 - 2027-01-01 `1666237` feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `4daf19f` fix: telas de auditoria financeira param de pedir dado que não existe (#1560)
 - 2027-01-01 `e798c54` feat: histórico financeiro volta a ser gravado (#1559)
 - 2027-01-01 `52d3dbf` fix: chave PIX validada de novo no Singu volta a valer (#1558)
-- 2027-01-01 `da2ecea` fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

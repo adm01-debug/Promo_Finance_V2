@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d035205ad64a220825c2424e42ee493e10e5f65e",
+  "sha": "355b4c9bac05d469241f5f8133fb256627667b82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 18:07 UTC",
-  "files_total": 5748,
-  "code_files": 5179,
-  "code_lines": 764948
+  "generated_at": "2027-01-01 19:40 UTC",
+  "files_total": 5750,
+  "code_files": 5181,
+  "code_lines": 765041
  },
  "version": "1.3.2",
- "facts_hash": "7ab489719df00985",
+ "facts_hash": "387cb7db6259e7e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,7 +384,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1954,
+   ".ts": 1956,
    ".tsx": 1561,
    ".sql": 1509,
    ".mjs": 91,
@@ -95647,7 +95647,6 @@
      "contas_receber",
      "edge_function_logs",
      "empresas",
-     "health_scores_operacionais",
      "integration_secrets",
      "solicitacoes_lgpd",
      "transacoes_bancarias",
@@ -104937,7 +104936,7 @@
   {
    "module": "src/hooks",
    "files": 520,
-   "lines": 72854,
+   "lines": 72856,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -105933,8 +105932,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 549,
-   "lines": 90229,
+   "files": 551,
+   "lines": 90320,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -107884,12 +107883,8 @@
    "health_scores_operacionais": {
     "select": [
      "src/hooks/useHealthScoreOperacional.ts",
-     "supabase/functions/calcular-health-score-operacional/index.ts",
      "supabase/functions/copilot-global/index.ts",
      "supabase/functions/gerar-acoes-recomendadas/index.ts"
-    ],
-    "ref": [
-     "supabase/functions/calcular-health-score-operacional/index.ts"
     ]
    },
    "historico_analises_preditivas": {
@@ -112630,6 +112625,10 @@
    {
     "file": "supabase/functions/_shared/nfe/xml-storage.ts",
     "count": 1
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+    "count": 4
    },
    {
     "file": "supabase/functions/gerar-pacote-evidencias/index.ts",
@@ -127106,6 +127105,10 @@
    {
     "file": "supabase/functions/calcular-health-score-operacional/schema.ts",
     "text": "* Contrato da função (E-162); o schema é compartilhado e vive em `_shared/validation.ts`. */"
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+    "text": "jsonb em produção e as linhas antigas a têm vazia. O limite de 14 dias evita"
    },
    {
     "file": "supabase/functions/calculo-iva/schema.ts",
@@ -146990,6 +146993,16 @@
     "file": "supabase/functions/bling-proxy/index.ts",
     "name": "BLING_FETCH_TIMEOUT_MS",
     "value": "10000"
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+    "name": "TABELA",
+    "value": "'health_scores_operacionais'"
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+    "name": "DIA_MS",
+    "value": "24"
    },
    {
     "file": "supabase/functions/cnpja-lookup/index.ts",
@@ -202795,6 +202808,22 @@
     "name": "empresa conectada sem nenhum destinatario vira RetryableError"
    },
    {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+    "name": "primeira nota do dia: insere"
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+    "name": "recalculada no mesmo dia: atualiza a mesma linha"
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+    "name": "recusa do banco não passa calada"
+   },
+   {
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+    "name": "tendência olha de 7 a 14 dias atrás"
+   },
+   {
     "file": "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
     "name": "payload do upsert preenche servico e todas as colunas obrigatorias"
    },
@@ -232434,7 +232463,7 @@
     "limit": "1"
    },
    {
-    "file": "supabase/functions/calcular-health-score-operacional/index.ts",
+    "file": "supabase/functions/calcular-health-score-operacional/snapshot.ts",
     "limit": "1"
    },
    {
@@ -268118,6 +268147,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/_shared/nfe/xml-storage.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/calcular-health-score-operacional/snapshot.ts"
     ]
    },
    {
@@ -306835,7 +306871,7 @@
   },
   "src/hooks/useHealthScoreOperacional.ts": {
    "path": "src/hooks/useHealthScoreOperacional.ts",
-   "lines": 57,
+   "lines": 59,
    "exports": [
     "interface HealthScore",
     "function useHealthScoreOperacional"
@@ -350647,7 +350683,7 @@
   },
   "supabase/functions/calcular-health-score-operacional/index.ts": {
    "path": "supabase/functions/calcular-health-score-operacional/index.ts",
-   "lines": 332,
+   "lines": 313,
    "tables": [
     {
      "table": "apuracoes_tributarias",
@@ -350684,14 +350720,6 @@
     {
      "table": "empresas",
      "op": "select"
-    },
-    {
-     "table": "health_scores_operacionais",
-     "op": "select"
-    },
-    {
-     "table": "health_scores_operacionais",
-     "op": "ref"
     }
    ],
    "table_cols": {
@@ -350730,10 +350758,6 @@
      "empresa_id",
      "id",
      "user_id"
-    ],
-    "health_scores_operacionais": [
-     "empresa_id",
-     "score_total"
     ]
    },
    "rpc": [
@@ -350786,9 +350810,6 @@
      "body": "const apiKey = Deno.env.get('DEEPSEEK_API_KEY'); if (!apiKey) return '_IA indisponível._'; try { const { response: resp, text: respText } = await fetchComTimeout(IA_CHAT_URL, { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', }, body: JSON.stringify({ ...IA_PADRAO, messages: [ { role: 'system', content: 'Você é consultor financeiro/tributário sênior. Gere 3 insights priorizados em markdown (use ✅/⚠️/🚨), curtos e acionáveis em português.', }, { rol …"
     }
    ],
-   "pagination": [
-    "1"
-   ],
    "uses_service_role": true
   },
   "supabase/functions/calcular-health-score-operacional/schema.ts": {
@@ -350798,6 +350819,42 @@
     "* Contrato da função (E-162); o schema é compartilhado e vive em `_shared/validation.ts`. */"
    ],
    "doc": "Contrato da função (E-162); o schema é compartilhado e vive em `_shared/validation.ts`."
+  },
+  "supabase/functions/calcular-health-score-operacional/snapshot.test.ts": {
+   "path": "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "primeira nota do dia: insere",
+    "recalculada no mesmo dia: atualiza a mesma linha",
+    "recusa do banco não passa calada",
+    "tendência olha de 7 a 14 dias atrás"
+   ]
+  },
+  "supabase/functions/calcular-health-score-operacional/snapshot.ts": {
+   "path": "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+   "lines": 57,
+   "exports": [
+    "function notaDaSemanaAnterior",
+    "function gravarNotaDoDia"
+   ],
+   "dyn_from": 4,
+   "params": [
+    {
+     "name": "TABELA",
+     "value": "'health_scores_operacionais'"
+    },
+    {
+     "name": "DIA_MS",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "jsonb em produção e as linhas antigas a têm vazia. O limite de 14 dias evita"
+   ],
+   "pagination": [
+    "1"
+   ]
   },
   "supabase/functions/calcular-slo-metrics-diario/index.test.ts": {
    "path": "supabase/functions/calcular-slo-metrics-diario/index.test.ts",
@@ -370644,10 +370701,22 @@
   }
  },
  "git": {
-  "sha": "d035205ad64a220825c2424e42ee493e10e5f65e",
+  "sha": "355b4c9bac05d469241f5f8133fb256627667b82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "355b4c9",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: nota de saúde financeira volta a ser gravada todo dia (#1557)",
+    "files": [
+     "src/hooks/useHealthScoreOperacional.ts",
+     "supabase/functions/calcular-health-score-operacional/index.ts",
+     "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+     "supabase/functions/calcular-health-score-operacional/snapshot.ts"
+    ]
+   },
    {
     "sha": "d035205",
     "date": "2027-01-01",
@@ -371035,16 +371104,6 @@
     "files": [
      "docs/auditoria-branches-261231.md"
     ]
-   },
-   {
-    "sha": "43f449d",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)",
-    "files": [
-     "src/pages/Integracoes.tsx",
-     "src/pages/tributario/OportunidadesElisao.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -371059,6 +371118,22 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "src/hooks/useHealthScoreOperacional.ts",
+    1
+   ],
+   [
+    "supabase/functions/calcular-health-score-operacional/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/calcular-health-score-operacional/snapshot.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/calcular-health-score-operacional/snapshot.ts",
+    1
    ],
    [
     "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
@@ -371110,22 +371185,6 @@
    ],
    [
     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/shared/CancelarTarefaDialog.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/shared/WorkItemSheet.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/shared/new-task/TaskTitleField.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelColaboracao.tsx",
     1
    ]
   ]
