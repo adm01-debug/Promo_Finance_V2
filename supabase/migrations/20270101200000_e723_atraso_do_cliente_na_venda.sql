@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS public.cliente_situacao_credito (
   CONSTRAINT cliente_situacao_credito_faixa_conta CHECK (
     (dias_atraso IS NULL AND faixa = 0 AND condicao = 'normal')
     OR (dias_atraso = 0 AND faixa = 0 AND condicao = 'normal')
-    OR (dias_atraso BETWEEN 1 AND 14 AND faixa = 1 AND condicao = 'paga_antes_de_entregar')
+    OR (dias_atraso BETWEEN 1 AND 14 AND faixa = 1 AND condicao = 'normal')
     OR (dias_atraso BETWEEN 15 AND 29 AND faixa = 15 AND condicao = 'paga_antes_de_entregar')
     OR (dias_atraso BETWEEN 30 AND 44 AND faixa = 30 AND condicao = 'paga_tudo_antes_de_produzir')
     OR (dias_atraso >= 45 AND faixa = 45 AND condicao = 'sem_pedido_novo_sem_acordo')
@@ -98,6 +98,7 @@ CREATE TABLE IF NOT EXISTS public.venda_excecoes (
   pedido_numero text NOT NULL CHECK (btrim(pedido_numero) <> ''),
   -- Faixa em que a excecao foi concedida: com 45 dias ela so vale com as duas.
   faixa integer NOT NULL CHECK (faixa IN (1, 15, 30, 45)),
+  -- 45 dias ou mais: exige tambem a segunda assinatura do dono.
   precisa_de_dono boolean NOT NULL DEFAULT false,
   -- Quem liberou (a Danila) e, com 45 dias, tambem o dono.
   liberado_por uuid NOT NULL,
@@ -110,9 +111,10 @@ CREATE TABLE IF NOT EXISTS public.venda_excecoes (
   -- Pode faltar a segunda assinatura enquanto o pedido ainda nao chegou a 45
   -- dias (a Danila libera sozinha e o dono assina quando o pedido chega la).
   CONSTRAINT venda_excecoes_dono_confere CHECK (
-    (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
-    OR (precisa_de_dono AND dono_liberou IS NULL AND faixa >= 45)
-    OR (NOT precisa_de_dono AND dono_liberou IS NULL)
+    -- A primeira assinatura e sempre da Diretora Financeira (decisao 4).
+    -- dono_liberou NULL = pendente da segunda assinatura do dono (qualquer faixa).
+    -- dono_liberou preenchido = o dono completou (exige 45 dias e pessoas diferentes).
+    dono_liberou IS NULL OR (faixa >= 45 AND dono_liberou <> liberado_por)
   )
 );
 -- Uma validade por pedido: a segunda liberacao simultanea nao cria outra.
@@ -125,15 +127,16 @@ CREATE INDEX IF NOT EXISTS idx_venda_excecoes_pedido ON public.venda_excecoes (p
 -- A trava do dono admite a segunda assinatura pendente ate o pedido chegar a 45 dias.
 ALTER TABLE public.venda_excecoes DROP CONSTRAINT IF EXISTS venda_excecoes_dono_confere;
 ALTER TABLE public.venda_excecoes ADD CONSTRAINT venda_excecoes_dono_confere CHECK (
-  (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
-  OR (precisa_de_dono AND dono_liberou IS NULL AND faixa >= 45)
-  OR (NOT precisa_de_dono AND dono_liberou IS NULL)
+  -- A primeira assinatura e sempre da Diretora Financeira (decisao 4).
+  -- dono_liberou NULL = pendente da segunda assinatura do dono (qualquer faixa).
+  -- dono_liberou preenchido = o dono completou (exige 45 dias e pessoas diferentes).
+  dono_liberou IS NULL OR (faixa >= 45 AND dono_liberou <> liberado_por)
 );
 
 COMMENT ON TABLE public.venda_excecoes IS
   'E723: pedido liberado apesar do atraso do cliente. Uma validade por pedido; com 45 dias exige a Danila E o dono (decisao 4).';
 COMMENT ON COLUMN public.venda_excecoes.precisa_de_dono IS
-  'false ate 44 dias (so a Danila); true a partir de 45 dias (Danila E o dono).';
+  'true a partir de 45 dias: so vale com a Danila E o dono; false ate 44 dias: a Danila assina sozinha.';
 
 -- 3. Permissoes -------------------------------------------------------------
 ALTER TABLE public.cliente_situacao_credito ENABLE ROW LEVEL SECURITY;
@@ -226,7 +229,7 @@ AS $fn$
     WHEN 45 THEN 'sem_pedido_novo_sem_acordo'
     WHEN 30 THEN 'paga_tudo_antes_de_produzir'
     WHEN 15 THEN 'paga_antes_de_entregar'
-    WHEN 1  THEN 'paga_antes_de_entregar'
+    WHEN 1  THEN 'normal'
     ELSE 'normal'
   END;
 $fn$;
@@ -277,7 +280,7 @@ BEGIN
      AND cr.deleted_at IS NULL
      AND cr.status NOT IN ('pago', 'recebido', 'cancelado','em_acordo');
 
-  v_dias := COALESCE(v_dias, 0);
+  v_dias := GREATEST(COALESCE(v_dias, 0), 0);
   v_faixa := private.faixa_do_atraso(v_dias);
 
   SELECT cr.data_vencimento INTO v_venc
@@ -364,6 +367,10 @@ BEGIN
        AND cr.deleted_at IS NULL
        AND cr.status NOT IN ('pago', 'recebido', 'cancelado')
        AND (p_empresa_id IS NULL OR cr.empresa_id = p_empresa_id)
+    UNION
+    SELECT s.empresa_id, s.cliente_id, s.pedido_numero
+      FROM public.cliente_situacao_credito s
+     WHERE p_empresa_id IS NULL OR s.empresa_id = p_empresa_id
   LOOP
     v_res := private.recalcular_situacao_do_pedido(r.empresa_id, r.cliente_id, r.pedido_numero, v_hoje);
     v_chaves := v_chaves + 1;
@@ -414,27 +421,28 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'cliente_nao_encontrado' USING ERRCODE = 'P0002';
   END IF;
-
-  -- A faixa do cliente para este pedido; sem pedido informado, a do pedido com
-  -- o maior atraso dele (a venda nova cai na trava mais dura que existe hoje).
-  IF btrim(COALESCE(p_pedido_numero, '')) = '' THEN
-    SELECT max(dias_atraso) INTO v_dias
-      FROM public.cliente_situacao_credito
-     WHERE cliente_id = p_cliente_id AND empresa_id = v_empresa;
-  ELSE
-    SELECT dias_atraso INTO v_dias
-      FROM public.cliente_situacao_credito
-     WHERE cliente_id = p_cliente_id AND empresa_id = v_empresa
-       AND pedido_numero = btrim(p_pedido_numero);
+  IF COALESCE(auth.role(), '') <> 'service_role'
+     AND NOT COALESCE(public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role])
+                      AND public.empresa_acessivel(v_empresa), false) THEN
+    RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501',
+      DETAIL = 'A trava e a excecao so sao visiveis para admin/financeiro da empresa.';
   END IF;
-  v_dias := COALESCE(v_dias, 0);
+
+  -- A faixa do cliente: a do pedido com o maior atraso dele (a trava mais
+  -- dura vale para qualquer pedido; a excecao e sempre do pedido informado).
+  SELECT max(dias_atraso) INTO v_dias
+    FROM public.cliente_situacao_credito
+   WHERE cliente_id = p_cliente_id AND empresa_id = v_empresa;
+  v_dias := GREATEST(COALESCE(v_dias, 0), 0);
   v_faixa := private.faixa_do_atraso(v_dias);
   v_cond := private.condicao_da_faixa(v_faixa);
 
-  IF v_faixa = 0 THEN
-    RETURN jsonb_build_object('liberado', true, 'faixa', 0, 'dias_atraso', v_dias,
+  -- Ate 14 dias (faixa 1) o vendedor e avisado e a venda segue normal.
+  IF v_faixa <= 1 THEN
+    RETURN jsonb_build_object('liberado', true, 'faixa', v_faixa, 'dias_atraso', v_dias,
                               'condicao', 'normal', 'cliente_nome', v_nome,
-                              'pode_vender', true, 'excecao_id', null);
+                              'pode_vender', true, 'excecao_id', null,
+                              'aviso_vendedor', v_faixa = 1);
   END IF;
 
   IF btrim(COALESCE(p_pedido_numero, '')) <> '' THEN
@@ -455,7 +463,7 @@ BEGIN
     'condicao', v_cond,
     'cliente_nome', v_nome,
     -- Com 45 dias: nenhum pedido novo sem acordo. Ate 44: so pagando antes.
-    'pode_vender', false,
+    'pode_vender', v_faixa = 1,
     'precisa_do_dono', v_faixa = 45,
     'excecao_id', v_excecao.id,
     'excecao_liberada_por', v_excecao.liberado_por,
@@ -476,15 +484,24 @@ STABLE
 SECURITY DEFINER
 SET search_path = ''
 AS $fn$
-  SELECT EXISTS (
-    SELECT 1 FROM public.venda_excecoes e
-     WHERE e.empresa_id = p_empresa_id
-       AND e.pedido_numero = btrim(COALESCE(p_pedido_numero, ''))
-       AND btrim(COALESCE(p_pedido_numero, '')) <> ''
-       AND e.revogado_em IS NULL
-       AND e.validade_ate > now()
-       AND (NOT e.precisa_de_dono OR e.dono_liberou IS NOT NULL)
-  );
+  SELECT
+    (COALESCE(auth.role(), '') = 'service_role'
+     OR COALESCE(public.has_any_role(auth.uid(), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role])
+                 AND public.empresa_acessivel(p_empresa_id), false))
+    AND EXISTS (
+      SELECT 1 FROM public.venda_excecoes e
+       WHERE e.empresa_id = p_empresa_id
+         AND e.pedido_numero = btrim(COALESCE(p_pedido_numero, ''))
+         AND btrim(COALESCE(p_pedido_numero, '')) <> ''
+         AND e.revogado_em IS NULL
+         AND e.validade_ate > now()
+         AND (e.dono_liberou IS NOT NULL
+              OR NOT e.precisa_de_dono
+              OR NOT EXISTS (SELECT 1 FROM public.cliente_situacao_credito s
+                              WHERE s.empresa_id = e.empresa_id
+                                AND s.cliente_id = e.cliente_id
+                                AND s.dias_atraso >= 45))
+    );
 $fn$;
 REVOKE ALL ON FUNCTION public.venda_excecao_valida(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.venda_excecao_valida(uuid, text) TO authenticated, service_role;
@@ -533,26 +550,28 @@ BEGIN
     RAISE EXCEPTION 'cliente_nao_encontrado' USING ERRCODE = 'P0002';
   END IF;
 
-  -- A faixa do pedido que se quer liberar.
-  SELECT dias_atraso INTO v_atraso
+  -- A faixa do cliente: o maior atraso entre os pedidos dele.
+  SELECT max(dias_atraso) INTO v_atraso
     FROM public.cliente_situacao_credito
-   WHERE cliente_id = p_cliente_id AND empresa_id = v_empresa
-     AND pedido_numero = btrim(p_pedido_numero);
-  v_atraso := COALESCE(v_atraso, 0);
+   WHERE cliente_id = p_cliente_id AND empresa_id = v_empresa;
+  v_atraso := GREATEST(COALESCE(v_atraso, 0), 0);
   v_faixa := private.faixa_do_atraso(v_atraso);
 
   IF v_faixa = 0 THEN
     RAISE EXCEPTION 'cliente_em_dia' USING ERRCODE = '23514',
       DETAIL = 'O cliente nao esta em atraso neste pedido: nada a liberar.';
   END IF;
+  IF v_faixa = 1 THEN
+    RAISE EXCEPTION 'cliente_em_dia' USING ERRCODE = '23514',
+      DETAIL = 'Com 1 dia de atraso so o vendedor e avisado: nao ha trava a liberar.';
+  END IF;
 
-  -- Quem pode: a Danila (diretora financeira ativa) sempre; o dono (admin) entra
-  -- como primeira assinatura ate 44 dias e como segunda a partir de 45.
+  -- Quem pode (decisao 4): a Danila (diretora financeira ativa) sempre abre;
+  -- o dono (admin ativo) so entra como segunda assinatura, a partir de 45 dias.
   IF NOT (private.e_diretora_financeira(v_uid) OR private.e_dono_do_financeiro(v_uid)) THEN
     RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501',
       DETAIL = 'Quem libera a venda de cliente em atraso e a Diretora Financeira (decisao 4).';
   END IF;
-
   SELECT * INTO v_existente FROM public.venda_excecoes
    WHERE empresa_id = v_empresa AND pedido_numero = btrim(p_pedido_numero)
      AND revogado_em IS NULL
@@ -568,7 +587,8 @@ BEGIN
       RAISE EXCEPTION 'ja_liberou' USING ERRCODE = '23505',
         DETAIL = 'Voce ja liberou este pedido: a mesma pessoa nao assina duas vezes.';
     END IF;
-    IF v_existente.precisa_de_dono AND v_existente.dono_liberou IS NULL
+    IF v_existente.dono_liberou IS NULL
+       AND private.e_diretora_financeira(v_existente.liberado_por)
        AND private.e_dono_do_financeiro(v_uid) THEN
       UPDATE public.venda_excecoes
          SET dono_liberou = v_uid
@@ -583,6 +603,10 @@ BEGIN
   END IF;
 
   -- 45 dias: a Danila abre e o dono assina (as duas identidades no servidor).
+  IF v_faixa = 45 AND NOT private.e_diretora_financeira(v_uid) THEN
+    RAISE EXCEPTION 'diretora_assina_primeiro' USING ERRCODE = '42501',
+      DETAIL = 'A liberacao comeca pela Diretora Financeira; o dono so completa como segunda assinatura.';
+  END IF;
   INSERT INTO public.venda_excecoes
     (empresa_id, cliente_id, cliente_nome, pedido_numero, faixa, precisa_de_dono,
      liberado_por, dono_liberou, justificativa, validade_ate)
@@ -682,8 +706,8 @@ GRANT EXECUTE ON FUNCTION private.contas_receber_atualiza_situacao_do_cliente() 
 
 DROP TRIGGER IF EXISTS trg_contas_receber_situacao_do_cliente ON public.contas_receber;
 CREATE TRIGGER trg_contas_receber_situacao_do_cliente
-  AFTER INSERT OR UPDATE OF status, valor, valor_recebido, data_vencimento,
-    pedido_numero, cliente_id, deleted_at
+  AFTER INSERT OR DELETE OR UPDATE OF status, valor, valor_recebido, data_vencimento,
+    pedido_numero, cliente_id, empresa_id, deleted_at
   ON public.contas_receber
   FOR EACH ROW EXECUTE FUNCTION private.contas_receber_atualiza_situacao_do_cliente();
 
