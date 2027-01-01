@@ -1,8 +1,21 @@
 -- Volta de 20261229192000_espera_apos_senha_errada.sql (PR #1438).
--- O que a migration fez: criou public.tentativa_de_entrada(text,inet,text) e
--- revogou EXECUTE de PUBLIC/anon/authenticated nas funcoes de controle de
--- tentativas. A volta devolve o estado original: remove a funcao nova e
--- devolve o EXECUTE que anon e authenticated tinham antes.
+--
+-- NAO e migration: fica em supabase/volta/ e roda so quando alguem decide desfazer.
+-- Em supabase/migrations/ viraria a proxima mudanca e anularia a propria 190200.
+--
+-- O que a 190200 fez e o que esta volta desfaz:
+--   1. criou public.tentativa_de_entrada(text, inet, text)  -> apaga
+--   2. revogou EXECUTE de PUBLIC/anon/authenticated em
+--      r2top5_registra_tentativa_falha e is_user_locked     -> NAO devolve
+--   3. converteu login_attempts.ip_address de text para inet
+--      (so quando ainda era text)                           -> NAO desfaz
+--
+-- Itens 2 e 3 ficam de fora de proposito, medido em producao
+-- (bwwbeyolnnzppeuhgkcd, 30/12/2026, so SELECT):
+--   * login_attempts.ip_address JA E inet no ar. Voltar para text apagaria o
+--     tipo que o #1328 (924b5d23) fixou e que o teto sem IP depende.
+--   * o fechamento de EXECUTE a anon/authenticated tambem veio do #1328. Devolver
+--     reabriria as RPCs a visitante e logado. A 190200 so repetiu o fechamento.
 \set ON_ERROR_STOP on
 
 BEGIN;
@@ -30,10 +43,5 @@ END
 $guarda$;
 
 DROP FUNCTION IF EXISTS public.tentativa_de_entrada(text, inet, text);
-
--- Devolve o EXECUTE que a producao ja tinha antes da migration.
-GRANT EXECUTE ON FUNCTION public.is_user_locked(text) TO anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.r2top5_registra_tentativa_falha(text, inet, text)
-  TO anon, authenticated;
 
 COMMIT;

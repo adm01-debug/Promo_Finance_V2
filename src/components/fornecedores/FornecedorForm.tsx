@@ -18,6 +18,8 @@ import { cn } from '@/lib/utils';
 import { validateCnpjCpf } from '@/lib/masks';
 import { logger } from '@/lib/logger';
 import { useAuth } from '@/hooks/useAuth';
+import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
+import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 import { FornecedorDadosBasicos } from './form/FornecedorDadosBasicos';
 import { FornecedorContatoEndereco } from './form/FornecedorContatoEndereco';
 import { FornecedorObservacoes } from './form/FornecedorObservacoes';
@@ -101,6 +103,9 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
     defaultValues: DEFAULT_VALUES,
   });
 
+  // Rascunho automático do cadastro novo (N-127); a edição não usa.
+  const rascunho = useRascunhoFormulario({ tipo: 'fornecedor', form, ativo: open && !isEditing });
+
   useEffect(() => {
     if (fornecedor && open) {
       form.reset({
@@ -158,6 +163,7 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
         title: 'Fornecedor cadastrado!',
         description: 'Fornecedor adicionado com sucesso.',
       });
+      rascunho.limpar();
       form.reset();
       onOpenChange(false);
     },
@@ -262,6 +268,12 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
           </DialogTitle>
         </DialogHeader>
 
+        <RascunhoBanner
+          em={rascunho.rascunhoEm}
+          onRecuperar={rascunho.recuperar}
+          onDescartar={rascunho.descartar}
+        />
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FornecedorDadosBasicos form={formForFields} />
@@ -304,7 +316,10 @@ export function FornecedorForm({ open, onOpenChange, fornecedor }: FornecedorFor
           description="Os dados preenchidos neste formulário serão perdidos."
           confirmText="Descartar"
           cancelText="Continuar editando"
-          onConfirm={fechar}
+          onConfirm={() => {
+            if (!isEditing) rascunho.descartar();
+            fechar();
+          }}
         />
       </DialogContent>
     </Dialog>

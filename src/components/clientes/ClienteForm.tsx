@@ -11,6 +11,8 @@ import { ClienteFormFields } from './ClienteFormFields';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
+import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 import { toast } from '@/hooks/use-toast';
 import { useConfetti } from '@/hooks/useConfetti';
 import { logger } from '@/lib/logger';
@@ -103,6 +105,9 @@ export function ClienteForm({ open, onOpenChange, cliente }: ClienteFormProps) {
     },
   });
 
+  // Rascunho automático do cadastro novo (N-127); a edição não usa.
+  const rascunho = useRascunhoFormulario({ tipo: 'cliente', form, ativo: open && !isEditing });
+
   useEffect(() => {
     if (cliente && open) {
       form.reset({
@@ -168,6 +173,7 @@ export function ClienteForm({ open, onOpenChange, cliente }: ClienteFormProps) {
         title: 'Cliente cadastrado!',
         description: 'Cliente adicionado com sucesso.',
       });
+      rascunho.limpar();
       form.reset();
       onOpenChange(false);
     },
@@ -284,6 +290,12 @@ export function ClienteForm({ open, onOpenChange, cliente }: ClienteFormProps) {
           </DialogTitle>
         </DialogHeader>
 
+        <RascunhoBanner
+          em={rascunho.rascunhoEm}
+          onRecuperar={rascunho.recuperar}
+          onDescartar={rascunho.descartar}
+        />
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <ClienteFormFields form={form as unknown as UseFormReturn<FieldValues>} />
@@ -325,7 +337,10 @@ export function ClienteForm({ open, onOpenChange, cliente }: ClienteFormProps) {
           description="Os dados preenchidos neste formulário serão perdidos."
           confirmText="Descartar"
           cancelText="Continuar editando"
-          onConfirm={fechar}
+          onConfirm={() => {
+            if (!isEditing) rascunho.descartar();
+            fechar();
+          }}
         />
       </DialogContent>
     </Dialog>
