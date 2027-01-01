@@ -103336,6 +103336,14 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useConciliacaoTributaria.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/hooks/useDivergenciasConciliacao.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useUserEmpresas.ts",
               "hits": 1
             },
@@ -103344,7 +103352,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],

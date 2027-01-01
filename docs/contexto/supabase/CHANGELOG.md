@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 03:19 UTC
+
+- **functions** alterado (1): `public.registrar_auditoria_config(_tipo_acao text, _empresa_id uuid, _detalhes jsonb)`
+
 ## 2027-01-01 02:20 UTC
 
 - **functions** alterado (2): `public.is_user_locked(_email text)`, `public.reset_failed_attempts(_email text)`
