@@ -3976,13 +3976,14 @@
     "ReguaStatusPanel"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 227,
    "dominio": "components/cobranca",
    "hooks_locais": [
     "useAuth",
     "useContasVencidas",
     "useExecucoesReguaCobranca",
-    "useReguaCobrancaStatus"
+    "useReguaCobrancaStatus",
+    "useUpdateEtapaCobranca"
    ],
    "tabelas": [],
    "edges": [],
@@ -13891,7 +13892,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {

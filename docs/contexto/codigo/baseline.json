@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fecf481c5e55817bbb0075568cbef13b5d7ad8a3",
+  "commit": "a58dcb6442e9af841cd8322208d77eb7c73ec0f9",
   "branch": "main",
-  "data_commit": "2026-12-31T23:02:44-03:00",
+  "data_commit": "2026-12-31T23:16:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "a58dcb6",
+    "data": "2026-12-31",
+    "assunto": "feat: mudar a etapa de cobrança direto na conta vencida (#1553)"
+   },
    {
     "sha": "fecf481",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "00907fb",
     "data": "2026-12-31",
     "assunto": "ci: ignora as 5 advisories herdadas que travam o Quality Gate de toda PR (#1525)"
-   },
-   {
-    "sha": "8616d7a",
-    "data": "2026-12-30",
-    "assunto": "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)"
    }
   ],
-  "arquivos_mudados_7d": 1447,
+  "arquivos_mudados_7d": 1451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 277
+    "mudancas": 276
    },
    {
     "pasta": "src/lib/tributario",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 162
+    "mudancas": 163
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -222,10 +222,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".env.example",
     "mudancas": 8
    },
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "supabase/functions/_shared/create-handler-gate_test.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 8
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5679,
-  "arquivos_codigo": 3656,
-  "linhas_codigo": 611123,
+  "arquivos_total": 5680,
+  "arquivos_codigo": 3657,
+  "linhas_codigo": 611267,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 393,
   "migrations": 1325,
   "cron_jobs": 42,
-  "testes": 1151,
+  "testes": 1152,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1318,
-   "linhas": 213598
+   "linhas": 213652
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 514,
-   "linhas": 71820
+   "arquivos": 515,
+   "linhas": 71910
   },
   "src/i18n.ts": {
    "arquivos": 1,

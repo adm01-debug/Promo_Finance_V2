@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fecf481c5e55817bbb0075568cbef13b5d7ad8a3` (2026-12-31T23:02:44-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a58dcb6442e9af841cd8322208d77eb7c73ec0f9` (2026-12-31T23:16:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3503), SQL (1486), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3504), SQL (1486), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5679 |
-| arquivos_codigo | 3656 |
-| linhas_codigo | 611123 |
+| arquivos_total | 5680 |
+| arquivos_codigo | 3657 |
+| linhas_codigo | 611267 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1325 |
 | cron_jobs | 42 |
-| testes | 1151 |
+| testes | 1152 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (327), src/components (28), src/pages (6)
 - servicos_logica: src/lib (353), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (760), outro (170), co-localizado (*.test) (128)
+- testes: co-localizado (__tests__) (761), outro (170), co-localizado (*.test) (128)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -514,11 +514,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (13)
 - scripts/integrity/baseline/schema-counts.json (12)
 - .github/workflows/ci.yml (11)
-- supabase/functions/_shared/testing/contracts.registry.ts (9)
 - .env.example (8)
 - docs/ci/README.md (8)
 - src/pages/Relatorios.tsx (8)
 - supabase/functions/_shared/create-handler-gate_test.ts (8)
+- supabase/functions/_shared/testing/contracts.registry.ts (8)
 - scripts/integrity/baseline/expected-policies.json (7)
 - src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (6)
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `a58dcb6` feat: mudar a etapa de cobrança direto na conta vencida (#1553)
 - 2026-12-31 `fecf481` fix: conta a pagar mostra os campos personalizados uma vez só (#1552)
 - 2026-12-31 `982a71a` fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)
 - 2026-12-31 `ac39ef7` fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `43f449d` fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)
 - 2026-12-31 `5ec6a0c` fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)
 - 2026-12-31 `6bebc44` fix: assistente Expert volta a usar o DeepSeek (#1538)
-- 2026-12-31 `aa4be55` fix: conta salva volta a contar como concluída no funil de tarefas (#1537)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

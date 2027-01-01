@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fecf481c5e55817bbb0075568cbef13b5d7ad8a3",
+  "sha": "a58dcb6442e9af841cd8322208d77eb7c73ec0f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 02:03 UTC",
-  "files_total": 5712,
-  "code_files": 5143,
-  "code_lines": 747095
+  "generated_at": "2027-01-01 02:17 UTC",
+  "files_total": 5713,
+  "code_files": 5144,
+  "code_lines": 747240
  },
  "version": "1.3.2",
- "facts_hash": "ad1e491da04d0f59",
+ "facts_hash": "37b865ac41920404",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,7 +385,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1948,
-   ".tsx": 1554,
+   ".tsx": 1555,
    ".sql": 1486,
    ".mjs": 91,
    ".py": 47,
@@ -100770,7 +100770,7 @@
   {
    "module": "src/components",
    "files": 1318,
-   "lines": 214916,
+   "lines": 214970,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -101068,8 +101068,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 514,
-   "lines": 72334,
+   "files": 515,
+   "lines": 72425,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -104876,10 +104876,13 @@
     ]
    },
    "regua_cobranca_status": {
-    "upsert": [
+    "select": [
      "src/hooks/useCobrancas.ts"
     ],
-    "select": [
+    "update": [
+     "src/hooks/useCobrancas.ts"
+    ],
+    "insert": [
      "src/hooks/useCobrancas.ts"
     ]
    },
@@ -106988,6 +106991,10 @@
     "ordem",
     "regua_id",
     "template_id"
+   ],
+   "regua_cobranca_status": [
+    "conta_receber_id",
+    "id"
    ],
    "relatorios_agendados": [
     "id"
@@ -112012,6 +112019,11 @@
     "values": "'pendente', 'validada', 'revogada'"
    },
    {
+    "file": "src/hooks/useCobrancas.ts",
+    "name": "ETAPAS_COBRANCA",
+    "values": "'preventiva', 'lembrete', 'cobranca', 'negociacao', 'juridico',"
+   },
+   {
     "file": "src/hooks/useCustomFields.ts",
     "name": "EntityType",
     "values": "contas_pagar | contas_receber | clientes | fornecedores | empresas"
@@ -116100,6 +116112,14 @@
     "msg": "CNPJá não retornou dados"
    },
    {
+    "file": "src/hooks/useCobrancas.ts",
+    "msg": "Não foi possível mudar a etapa: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useCobrancas.ts",
+    "msg": "Você não tem permissão para mudar a etapa deste título."
+   },
+   {
     "file": "src/hooks/useConciliacao.ts",
     "msg": "Conta bancária não selecionada"
    },
@@ -120018,6 +120038,10 @@
    {
     "file": "src/hooks/useCobrancas.ts",
     "text": "Filtrar as que foram pagas após o vencimento"
+   },
+   {
+    "file": "src/hooks/useCobrancas.ts",
+    "text": "Sem permissão a RLS não devolve erro, só nenhuma linha: `maybeSingle` pega esse caso."
    },
    {
     "file": "src/hooks/useComparativoConformidade.ts",
@@ -169193,6 +169217,10 @@
    },
    {
     "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    "name": "muda a etapa de cobrança da conta vencida"
+   },
+   {
+    "file": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
     "name": "lista os disparos com cliente, canal e a mensagem de erro real"
    },
    {
@@ -178986,6 +179014,22 @@
    {
     "file": "src/hooks/__tests__/useTrilhaDecisoesRegime.test.tsx",
     "name": "propaga erro do PostgREST"
+   },
+   {
+    "file": "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+    "name": "useUpdateEtapaCobranca"
+   },
+   {
+    "file": "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+    "name": "atualiza o status que já existe sem criar outro"
+   },
+   {
+    "file": "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+    "name": "cria o status na empresa do título quando ainda não existe"
+   },
+   {
+    "file": "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+    "name": "falha quando o banco não deixa mudar o título ou o status"
    },
    {
     "file": "src/hooks/__tests__/useUrlPage.test.tsx",
@@ -273389,7 +273433,7 @@
   },
   "src/components/cobranca/ReguaStatusPanel.tsx": {
    "path": "src/components/cobranca/ReguaStatusPanel.tsx",
-   "lines": 195,
+   "lines": 228,
    "exports": [
     "const ReguaStatusPanel"
    ],
@@ -273674,13 +273718,14 @@
   },
   "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx": {
    "path": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
-   "lines": 141,
+   "lines": 162,
    "is_test": true,
    "doc": "Painel de status da régua: título por etapa, contas vencidas e o que o executor realmente disparou. As três consultas existiam sem consumidor.",
    "tests": [
     "ReguaStatusPanel",
     "mostra etapa, próximo disparo e status de cada título da régua",
     "soma o valor em aberto das contas vencidas e mostra os dias de atraso",
+    "muda a etapa de cobrança da conta vencida",
     "lista os disparos com cliente, canal e a mensagem de erro real",
     "explica o vazio de cada bloco em vez de sumir com o painel",
     "mostra erro de consulta sem quebrar os outros blocos"
@@ -295545,7 +295590,7 @@
   },
   "src/hooks/useCobrancas.ts": {
    "path": "src/hooks/useCobrancas.ts",
-   "lines": 372,
+   "lines": 383,
    "exports": [
     "interface ContaVencida",
     "interface AgingData",
@@ -295557,6 +295602,7 @@
     "function useAgingData",
     "function useTopDevedores",
     "function useEtapasCobranca",
+    "const ETAPAS_COBRANCA",
     "function useUpdateEtapaCobranca",
     "function useReguaCobrancaStatus"
    ],
@@ -295587,15 +295633,15 @@
     },
     {
      "table": "contas_receber",
-     "op": "select"
-    },
-    {
-     "table": "contas_receber",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "regua_cobranca_status",
-     "op": "upsert"
+     "op": "select,update"
+    },
+    {
+     "table": "regua_cobranca_status",
+     "op": "insert"
     },
     {
      "table": "regua_cobranca_status",
@@ -295615,8 +295661,22 @@
      "status",
      "valor",
      "valor_recebido"
+    ],
+    "regua_cobranca_status": [
+     "conta_receber_id",
+     "id"
     ]
    },
+   "errors": [
+    "Não foi possível mudar a etapa: ${e.message}",
+    "Você não tem permissão para mudar a etapa deste título."
+   ],
+   "enums": [
+    {
+     "name": "ETAPAS_COBRANCA",
+     "values": "'preventiva', 'lembrete', 'cobranca', 'negociacao', 'juridico',"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -295625,7 +295685,8 @@
     }
    ],
    "rule_comments": [
-    "Filtrar as que foram pagas após o vencimento"
+    "Filtrar as que foram pagas após o vencimento",
+    "Sem permissão a RLS não devolve erro, só nenhuma linha: `maybeSingle` pega esse caso."
    ],
    "hooks": [
     "useContasVencidas",
@@ -308946,6 +309007,18 @@
     "aplica filtros de período, ação, IA e ordem asc",
     "não filtra ação quando ",
     "propaga erro do PostgREST"
+   ]
+  },
+  "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx": {
+   "path": "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "doc": "Mudar a etapa grava no título e no status da régua, sem engolir recusa do banco.",
+   "tests": [
+    "useUpdateEtapaCobranca",
+    "atualiza o status que já existe sem criar outro",
+    "cria o status na empresa do título quando ainda não existe",
+    "falha quando o banco não deixa mudar o título ou o status"
    ]
   },
   "src/hooks/__tests__/useUrlPage.test.tsx": {
@@ -362632,10 +362705,22 @@
   }
  },
  "git": {
-  "sha": "fecf481c5e55817bbb0075568cbef13b5d7ad8a3",
+  "sha": "a58dcb6442e9af841cd8322208d77eb7c73ec0f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "a58dcb6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat: mudar a etapa de cobrança direto na conta vencida (#1553)",
+    "files": [
+     "src/components/cobranca/ReguaStatusPanel.tsx",
+     "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+     "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+     "src/hooks/useCobrancas.ts"
+    ]
+   },
    {
     "sha": "fecf481",
     "date": "2026-12-31",
@@ -363005,26 +363090,9 @@
      "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
      "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql"
     ]
-   },
-   {
-    "sha": "84dd9a5",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix: fixa minimatch em 11.0.31 para destravar o Quality Gate (#1513)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "bun.lock",
-     "package.json",
-     "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
-     "supabase/provas/e270-2/prova_r13_rota.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    ".github/workflows/ci.yml",
-    3
-   ],
    [
     "src/components/contas-pagar/ContaPagarForm.tsx",
     2
@@ -363042,15 +363110,11 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql",
-    2
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -363062,8 +363126,20 @@
     2
    ],
    [
-    "supabase/provas/e270-2/prova_r13_rota.ts",
-    2
+    "src/components/cobranca/ReguaStatusPanel.tsx",
+    1
+   ],
+   [
+    "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCobrancas.ts",
+    1
    ],
    [
     ".github/workflows/functions-deploy.yml",
@@ -363095,10 +363171,6 @@
    ],
    [
     "src/lib/entrar.ts",
-    1
-   ],
-   [
-    "src/pages/Auth.hooks.ts",
     1
    ]
   ]

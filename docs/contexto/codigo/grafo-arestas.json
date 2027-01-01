@@ -2278,6 +2278,7 @@
   "src/components/cobranca/ReguaStatusPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useCobrancas.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fecf481c5e` · branch `main` · 2027-01-01 02:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a58dcb6442` · branch `main` · 2027-01-01 02:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1796,6 +1796,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | CategoriaCashback | cesta_basica \| energia_eletrica \| gas_cozinha \| agua_saneamento \| telecomunicacoes \| medicamentos \| transporte_publico \| demais | `src/hooks/useCashbackSimulador.ts` |
 | TIPOS_CHAVE_PIX | 'CNPJ', 'CPF', 'EMAIL', 'PHONE', 'EVP' | `src/hooks/useChavesPixFornecedor.ts` |
 | STATUS_CHAVE_PIX | 'pendente', 'validada', 'revogada' | `src/hooks/useChavesPixFornecedor.ts` |
+| ETAPAS_COBRANCA | 'preventiva', 'lembrete', 'cobranca', 'negociacao', 'juridico', | `src/hooks/useCobrancas.ts` |
 | EntityType | contas_pagar \| contas_receber \| clientes \| fornecedores \| empresas | `src/hooks/useCustomFields.ts` |
 | FieldType | text \| number \| date \| select \| boolean | `src/hooks/useCustomFields.ts` |
 | DecisaoDivergencia | aceito \| corrigido | `src/hooks/useDivergenciasConciliacao.ts` |
@@ -1980,8 +1981,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | RegimeAplicavel | simples \| presumido \| real \| todos | `src/lib/tributario/obrigacoes/types.ts` |
 | Periodicidade | mensal \| trimestral \| anual \| marco | `src/lib/tributario/obrigacoes/types.ts` |
 | Orgao | RFB \| SEFAZ \| CAIXA \| MTE | `src/lib/tributario/obrigacoes/types.ts` |
-| AjusteDiaNaoUtil | antecipa \| posterga | `src/lib/tributario/obrigacoes/types.ts` |
-| … +81 linhas — lista completa em `context.json` | | |
+| … +82 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -6302,7 +6302,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao atualizar a transação e ao reverter os vínculos parciais | `src/components/conciliacao/ConciliacaoSplitDialog.tsx` |
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Não foi possível salvar o layout | `src/components/conciliacao/ExtratoLayoutCsvEditor.tsx` |
-| … +1041 linhas — lista completa em `context.json` | |
+| … +1043 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6390,7 +6390,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8248 testes em 872 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8253 testes em 873 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6694,7 +6694,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +572 linhas — lista completa em `context.json` | | |
+| … +573 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7264,6 +7264,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | * Responde só do cache: não chama o provedor nem consome rate limit. */ | `src/hooks/useCnpjaLookup.ts` |
 | Tentar extrair detalhe (rate limit etc.) do contexto da resposta | `src/hooks/useCnpjaLookup.ts` |
 | Filtrar as que foram pagas após o vencimento | `src/hooks/useCobrancas.ts` |
+| Sem permissão a RLS não devolve erro, só nenhuma linha: `maybeSingle` pega esse caso. | `src/hooks/useCobrancas.ts` |
 | o ranking são feitos pelo motor puro `compararConformidade`, mantendo a regra | `src/hooks/useComparativoConformidade.ts` |
 | de negócio fora da camada de dados. | `src/hooks/useComparativoConformidade.ts` |
 | @param limitePorEmpresa nº máximo de competências consideradas por empresa | `src/hooks/useComparativoConformidade.ts` |
@@ -7317,5 +7318,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
 | Compensação de prejuízos (máximo 30%) | `src/hooks/useIRPJCSLL.ts` |
-| ADCT): 2026 é ano de teste, com destaque apenas informativo. | `src/hooks/useImportacaoXMLNFe.ts` |
-| … +965 linhas — lista completa em `context.json` | |
+| … +966 linhas — lista completa em `context.json` | |

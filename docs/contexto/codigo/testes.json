@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1151,
+ "total": 1152,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1009
+  "unit": 1010
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 760
+   "arquivos": 761
   },
   {
    "padrao": "outro",
@@ -1553,11 +1553,11 @@
   {
    "arquivo": "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 161,
    "testa": [
     "src/components/cobranca/ReguaStatusPanel.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/cobranca/previsao/__tests__/risco.test.ts",
@@ -4682,6 +4682,15 @@
     "src/hooks/useTrilhaDecisoesRegime.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/hooks/useCobrancas.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useUrlPage.test.tsx",
@@ -10724,7 +10733,7 @@
   "src/hooks/useCertificadosDigitais.ts": 2,
   "src/hooks/useChavesPixFornecedor.ts": 1,
   "src/hooks/useCnpjaLookup.ts": 3,
-  "src/hooks/useCobrancas.ts": 1,
+  "src/hooks/useCobrancas.ts": 2,
   "src/hooks/useComparativoRegimes.ts": 1,
   "src/hooks/useComplianceKpis.ts": 1,
   "src/hooks/useConciliacao.ts": 1,
