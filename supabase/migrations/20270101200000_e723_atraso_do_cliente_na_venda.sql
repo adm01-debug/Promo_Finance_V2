@@ -107,8 +107,11 @@ CREATE TABLE IF NOT EXISTS public.venda_excecoes (
   validade_ate timestamptz NOT NULL DEFAULT 'infinity',
   revogado_por uuid,
   revogado_em timestamptz,
+  -- Pode faltar a segunda assinatura enquanto o pedido ainda nao chegou a 45
+  -- dias (a Danila libera sozinha e o dono assina quando o pedido chega la).
   CONSTRAINT venda_excecoes_dono_confere CHECK (
     (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
+    OR (precisa_de_dono AND dono_liberou IS NULL AND faixa < 45)
     OR (NOT precisa_de_dono AND dono_liberou IS NULL)
   )
 );
@@ -118,6 +121,14 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_venda_excecoes_valida_por_pedido
 CREATE INDEX IF NOT EXISTS idx_venda_excecoes_cliente_id_fk
   ON public.venda_excecoes (cliente_id);
 CREATE INDEX IF NOT EXISTS idx_venda_excecoes_pedido ON public.venda_excecoes (pedido_numero);
+
+-- A trava do dono admite a segunda assinatura pendente ate o pedido chegar a 45 dias.
+ALTER TABLE public.venda_excecoes DROP CONSTRAINT IF EXISTS venda_excecoes_dono_confere;
+ALTER TABLE public.venda_excecoes ADD CONSTRAINT venda_excecoes_dono_confere CHECK (
+  (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
+  OR (precisa_de_dono AND dono_liberou IS NULL AND faixa < 45)
+  OR (NOT precisa_de_dono AND dono_liberou IS NULL)
+);
 
 COMMENT ON TABLE public.venda_excecoes IS
   'E723: pedido liberado apesar do atraso do cliente. Uma validade por pedido; com 45 dias exige a Danila E o dono (decisao 4).';
@@ -426,6 +437,11 @@ BEGIN
     SELECT * INTO v_excecao FROM public.venda_excecoes
      WHERE empresa_id = v_empresa AND pedido_numero = btrim(p_pedido_numero)
        AND revogado_em IS NULL AND validade_ate > now();
+  END IF;
+
+  -- Pedido que ja esta em 45 dias: a excecao so vale com a segunda assinatura.
+  IF v_faixa = 45 AND v_excecao.id IS NOT NULL AND v_excecao.dono_liberou IS NULL THEN
+    v_excecao.id := NULL;
   END IF;
 
   RETURN jsonb_build_object(
