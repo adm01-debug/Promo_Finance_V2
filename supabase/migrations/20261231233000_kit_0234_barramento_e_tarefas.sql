@@ -992,11 +992,6 @@ drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
 create trigger trg_evento_destino_ligou before insert or update of ativo, tipos on public.evento_destinos
   for each row execute function public.evento_destino_ligou();
 
--- 0.23.4.1: funcao de gatilho nao se executa por fora. No banco novo o EXECUTE vem de default privileges
--- (grant a public/anon); aqui o EXECUTE sai de public, anon e authenticated logo apos a criacao.
-revoke all on function public.evento_destino_ligou() from public, anon, authenticated;
-grant execute on function public.evento_destino_ligou() to service_role;
-
 -- -----------------------------------------------------------------------------
 -- 2. Outbox: o evento nasce na MESMA transação do fato (um INSERT, barato).
 -- -----------------------------------------------------------------------------
@@ -7826,6 +7821,13 @@ insert into public.tarefa_config (chave, valor, descricao) values
    'Quem recebe a tarefa "Tratar aviso parado" quando o aviso nao e de uma regra.')
 on conflict (chave) do update set valor = excluded.valor, atualizado_em = now()
  where nullif(public.tarefa_config.valor->>'time_id', '') is null;
+
+-- 0.23.4.1: funcao de gatilho nao se executa por fora. No banco novo o EXECUTE vem de default privileges
+-- (grant a public/anon); aqui o EXECUTE sai de public, anon e authenticated logo apos a criacao. Fica
+-- ANTES de qualquer DO/IF que releia a permissao e FORA da copia literal do kit (o kit 0.23.4 oficial
+-- nao tem este bloco; copia literal e byte a byte).
+revoke all on function public.evento_destino_ligou() from public, anon, authenticated;
+grant execute on function public.evento_destino_ligou() to service_role;
 
 do $confere$
 declare
