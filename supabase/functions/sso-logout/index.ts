@@ -116,6 +116,7 @@ async function processar(req: Request, deps: DepsSsoLogout): Promise<Response> {
 
     // Audit
     await admin.from('sso_login_attempts').insert({
+      event_type: 'logout',
       provider_id: providerId,
       email: userEmail,
       success: true,

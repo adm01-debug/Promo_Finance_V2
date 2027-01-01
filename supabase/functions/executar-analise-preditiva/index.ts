@@ -5,7 +5,7 @@ import { corsHeadersPara } from '../_shared/cors.ts';
 import { getRequestId, correlationHeaders } from '../_shared/correlation.ts';
 import { createLogger } from '../_shared/observability.ts';
 import { mensagemErro, contextoErro } from '../_shared/erros.ts';
-import { montarScoreHistorico } from './payload.ts';
+import { montarAlertaPreditivo, montarRecomendacaoMeta, montarScoreHistorico } from './payload.ts';
 import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { problem } from '../_shared/http-errors.ts';
 import { fetchComTimeout } from '../_shared/resilience.ts';
@@ -287,20 +287,9 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
   }
 
   // Salvar alertas preditivos
-  const alertasParaSalvar = (analise.alertas || []).map((alerta: any) => ({
-    empresa_id: empresaId,
-    tipo: alerta.tipo || 'tendencia_negativa',
-    titulo: alerta.titulo,
-    descricao: alerta.descricao,
-    probabilidade: alerta.probabilidade,
-    impacto_estimado: alerta.impacto_estimado,
-    data_previsao:
-      alerta.data_previsao ||
-      new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-    sugestoes: alerta.sugestoes,
-    prioridade: alerta.prioridade || 'media',
-    analise_preditiva_id: analiseRecord?.id,
-  }));
+  const alertasParaSalvar = (analise.alertas || []).map((alerta: any) =>
+    montarAlertaPreditivo(empresaId, alerta, analiseRecord?.id)
+  );
 
   if (alertasParaSalvar.length > 0) {
     const { error: alertasError } = await supabase
@@ -318,7 +307,7 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
 
     // Enviar push notifications para alertas críticos
     const alertasCriticos = alertasParaSalvar.filter(
-      (a: any) => a.prioridade === 'critica' || a.prioridade === 'alta'
+      (a: any) => a.metadata.prioridade === 'critica' || a.metadata.prioridade === 'alta'
     );
     // `send-push-notification` recusa chamada interna sem `userId` (422) para
     // não virar broadcast global — sem destinatário explícito estes pushes nunca
@@ -341,7 +330,7 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
               body: alerta.descricao,
               tag: `alerta-preditivo-${alerta.tipo}`,
               data: { url: '/alertas' },
-              prioridade: alerta.prioridade,
+              prioridade: alerta.metadata.prioridade,
             },
           });
         } catch (pushError) {
@@ -355,18 +344,9 @@ IMPORTANTE: Use valores numéricos reais. Responda APENAS com JSON válido.`;
   }
 
   // Salvar recomendações de metas
-  const recomendacoesParaSalvar = (analise.recomendacoes_metas || []).map((rec: any) => ({
-    empresa_id: empresaId,
-    tipo_meta: rec.tipo_meta,
-    valor_sugerido: rec.valor_sugerido,
-    justificativa: rec.justificativa,
-    baseado_em: { indicadores: analise.indicadores, tendencias: analise.tendencias },
-    confianca: rec.confianca,
-    periodo_referencia_inicio: new Date().toISOString().split('T')[0],
-    periodo_referencia_fim: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
-      .toISOString()
-      .split('T')[0],
-  }));
+  const recomendacoesParaSalvar = (analise.recomendacoes_metas || []).map((rec: any) =>
+    montarRecomendacaoMeta(empresaId, rec)
+  );
 
   if (recomendacoesParaSalvar.length > 0) {
     const { error: recError } = await supabase

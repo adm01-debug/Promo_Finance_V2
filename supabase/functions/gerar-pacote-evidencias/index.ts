@@ -196,7 +196,6 @@ Windows: Get-FileHash trilha-financeira.csv -Algorithm SHA256
   const { data: pacote, error: insErr } = await admin
     .from('evidencias_pacotes')
     .insert({
-      gerado_por: user.id,
       gerado_por_email: user.email,
       periodo_inicio: body.periodo_inicio,
       periodo_fim: body.periodo_fim,

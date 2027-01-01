@@ -206,7 +206,6 @@ Máximo 5 ações, ordenadas por urgência. Se nenhum sinal relevante, retorne a
                 link_resolucao: a.link_resolucao ?? null,
                 fonte: a.fonte,
                 ordem: idx,
-                metadata: { sinais },
               }));
               const { error: errIns } = await supabase.from('acoes_recomendadas').insert(rows);
               if (errIns) throw errIns;

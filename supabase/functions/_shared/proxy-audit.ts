@@ -39,17 +39,18 @@ async function persistAudit(
   }
 ): Promise<void> {
   try {
-    await admin.from('audit_logs').insert({
+    const { error } = await admin.from('audit_logs').insert({
       user_id: ctx.userId,
       action: `edge.${ctx.functionName}.${entry.action}`,
-      resource_type: entry.resource,
-      metadata: {
+      table_name: entry.resource,
+      new_data: {
         request_id: ctx.requestId,
         status: entry.status,
         duration_ms: Date.now() - ctx.startedAt,
         ...entry.details,
       },
     });
+    if (error) ctx.logger.warn('failed to persist audit log', { error: error.message });
   } catch (e) {
     ctx.logger.warn('failed to persist audit log', {
       error: e instanceof Error ? e.message : String(e),

@@ -462,7 +462,7 @@ export const handler = async (req: Request): Promise<Response> => {
         event: 'fn_success',
         duration_ms,
         status_code: 200,
-        context: {
+        metadata: {
           empresas_processadas: empresas?.length ?? 0,
           alertas_inseridos: inseridos,
         },

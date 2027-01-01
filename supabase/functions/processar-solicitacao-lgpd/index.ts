@@ -178,7 +178,8 @@ serve(
         });
 
         // Auditoria P9
-        await adminClient.from('auditoria_tributaria').insert({
+        const { error: erroTrilha } = await adminClient.from('auditoria_tributaria').insert({
+          empresa_id: sol.empresa_id ?? profile.data?.empresa_id,
           acao: 'update',
           entidade_tipo: 'solicitacoes_lgpd',
           entidade_id: sol.id,
@@ -190,6 +191,11 @@ serve(
             validade_url_dump_segundos: urlDump ? VALIDADE_DUMP_SEGUNDOS : null,
           },
         });
+        if (erroTrilha) {
+          log.error('trilha da solicitação LGPD não gravada', {
+            error_message: erroTrilha.message,
+          });
+        }
 
         return new Response(
           JSON.stringify({
