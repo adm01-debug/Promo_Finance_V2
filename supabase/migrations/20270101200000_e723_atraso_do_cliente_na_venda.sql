@@ -434,10 +434,12 @@ BEGIN
   v_faixa := private.faixa_do_atraso(v_dias);
   v_cond := private.condicao_da_faixa(v_faixa);
 
-  IF v_faixa = 0 THEN
-    RETURN jsonb_build_object('liberado', true, 'faixa', 0, 'dias_atraso', v_dias,
+  -- Ate 14 dias (faixa 1) o vendedor e avisado e a venda segue normal.
+  IF v_faixa <= 1 THEN
+    RETURN jsonb_build_object('liberado', true, 'faixa', v_faixa, 'dias_atraso', v_dias,
                               'condicao', 'normal', 'cliente_nome', v_nome,
-                              'pode_vender', true, 'excecao_id', null);
+                              'pode_vender', true, 'excecao_id', null,
+                              'aviso_vendedor', v_faixa = 1);
   END IF;
 
   IF btrim(COALESCE(p_pedido_numero, '')) <> '' THEN
@@ -458,7 +460,7 @@ BEGIN
     'condicao', v_cond,
     'cliente_nome', v_nome,
     -- Com 45 dias: nenhum pedido novo sem acordo. Ate 44: so pagando antes.
-    'pode_vender', false,
+    'pode_vender', v_faixa = 1,
     'precisa_do_dono', v_faixa = 45,
     'excecao_id', v_excecao.id,
     'excecao_liberada_por', v_excecao.liberado_por,
@@ -493,7 +495,12 @@ AS $fn$
          AND (e.dono_liberou IS NOT NULL OR (NOT e.precisa_de_dono AND NOT EXISTS (
                SELECT 1 FROM public.cliente_situacao_credito s
                 WHERE s.empresa_id = e.empresa_id AND s.cliente_id = e.cliente_id
-                  AND s.dias_atraso >= 45)))
+                  AND s.dias_atraso >= 45))
+              OR (e.dono_liberou IS NULL AND e.precisa_de_dono AND EXISTS (
+               SELECT 1 FROM public.cliente_situacao_credito s
+                WHERE s.empresa_id = e.empresa_id AND s.cliente_id = e.cliente_id
+                  AND s.dias_atraso <= 44
+                  AND s.dias_atraso >= 15)))
     );
 $fn$;
 REVOKE ALL ON FUNCTION public.venda_excecao_valida(uuid, text) FROM PUBLIC, anon;

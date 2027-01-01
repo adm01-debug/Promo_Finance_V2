@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(70);
+SELECT plan(57);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -163,15 +163,20 @@ SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
 
 -- ------------------------------------------ 4. pode vender / trava de verdade
 SELECT pg_temp.como((SELECT pg_temp.vendedor()));
-SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'pode_vender', 'false',
-          'E723: cliente em atraso nao fecha pedido sem liberacao');
-SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, false,
-          'E723: sem excecao, o pedido nao esta liberado');
+SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'pode_vender', 'true',
+          'E723: faixa 1 (ate 14 dias) nao trava: so avisa o vendedor');
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, true,
+          'E723: faixa 1 sai liberada sem excecao');
 SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'condicao',
-          'sem_pedido_novo_sem_acordo', 'E723: 45 dias ou mais trava todo pedido novo; a excecao e sempre do pedido');
--- 5. A trava vale para qualquer pedido: pedido novo (sem linha propria) do cliente em atraso.
-SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'NOVO-1')->>'pode_vender', 'false',
-          'E723: pedido novo de cliente com 45 dias no pedido A nao abre sozinho');
+          'normal', 'E723: faixa 1 mantem a condicao normal');
+SELECT is(public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'aviso_vendedor',
+          'true', 'E723: faixa 1 marca o aviso ao vendedor');
+SELECT pg_temp.dono();
+-- A faixa 1 nao tem o que liberar (o CHECK nao aceita condicao diferente de normal).
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'nao ha trava', 1) $$, (SELECT cliente FROM public._u)),
+  '23514', NULL, 'E723: faixa 1 nao cria excecao (nao ha trava a liberar)');
 SELECT pg_temp.dono();
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente_em_dia') AND pedido_numero = 'C-300'),
