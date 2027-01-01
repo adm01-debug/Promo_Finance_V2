@@ -71,7 +71,7 @@ async function silenciarClienteDoAsaas(customerId: string, apiKey: string): Prom
   });
   if (resp?.errors?.length) {
     throw new Error(
-      `Não deu para desligar os avisos do Asaas do cliente ${customerId}: ${JSON.stringify(resp.errors)}`,
+      `Não deu para desligar os avisos do Asaas do cliente ${customerId}: ${JSON.stringify(resp.errors)}`
     );
   }
 }
