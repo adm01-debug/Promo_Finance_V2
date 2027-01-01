@@ -1,7 +1,19 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useContasVencidas, useReguaCobrancaStatus } from '@/hooks/useCobrancas';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  ETAPAS_COBRANCA,
+  useContasVencidas,
+  useReguaCobrancaStatus,
+  useUpdateEtapaCobranca,
+} from '@/hooks/useCobrancas';
 import { useExecucoesReguaCobranca } from '@/hooks/useReguaCobranca';
 import { useAuth } from '@/hooks/useAuth';
 import {
@@ -49,6 +61,8 @@ export const ReguaStatusPanel = () => {
   const status = useReguaCobrancaStatus();
   const vencidas = useContasVencidas();
   const execucoes = useExecucoesReguaCobranca(currentEmpresaId ?? undefined);
+
+  const mudarEtapa = useUpdateEtapaCobranca();
 
   const titulos = (status.data ?? []) as StatusRegua[];
   const contas = vencidas.data ?? [];
@@ -138,9 +152,28 @@ export const ReguaStatusPanel = () => {
                       {conta.dias_atraso} dia(s) de atraso
                     </p>
                   </div>
-                  <Badge variant="outline" className="shrink-0 text-[10px]">
-                    {getEtapaCobrancaLabel(conta.etapa_cobranca ?? 'preventiva')}
-                  </Badge>
+                  <Select
+                    value={conta.etapa_cobranca ?? 'preventiva'}
+                    onValueChange={(valor) => {
+                      const etapa = ETAPAS_COBRANCA.find((opcao) => opcao === valor);
+                      if (etapa) mudarEtapa.mutate({ id: conta.id, etapa });
+                    }}
+                    disabled={mudarEtapa.isPending}
+                  >
+                    <SelectTrigger
+                      className="h-8 w-36 shrink-0 text-xs"
+                      aria-label={`Etapa de cobrança de ${conta.cliente_nome}`}
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {ETAPAS_COBRANCA.map((etapa) => (
+                        <SelectItem key={etapa} value={etapa}>
+                          {getEtapaCobrancaLabel(etapa)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               ))
             )}
