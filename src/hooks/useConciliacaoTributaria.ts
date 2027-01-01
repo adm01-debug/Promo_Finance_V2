@@ -200,7 +200,9 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
    * As divergencias deste hook sao calculadas em memoria (`id` no formato
    * `nfe-tributos-<uuid>`), nao sao linhas de `divergencias_conciliacao`.
    * A justificativa precisa sobreviver ao recarregamento, entao vai para
-   * `auditoria_tributaria`; o estado local so muda depois de gravar.
+   * a trilha (`audit_logs`, pela RPC `registrar_auditoria_config`: o INSERT
+   * direto em `auditoria_tributaria` e recusado pelo banco); o estado local so
+   * muda depois de gravar.
    */
   const justificarDivergencia = async (id: string, justificativa: string) => {
     const alvo = divergencias.find((d) => d.id === id);
@@ -219,22 +221,20 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       data: { user },
     } = await supabase.auth.getUser();
 
-    const { error } = await supabase.from('auditoria_tributaria').insert({
-      empresa_id: empresaId!,
-      user_id: user?.id ?? null,
-      user_email: user?.email ?? null,
-      acao: 'update',
-      entidade_tipo: 'conciliacao_tributaria_divergencia',
-      entidade_id: null,
-      payload_anterior: alvo
-        ? { status: alvo.status, justificativa: alvo.justificativa ?? null }
-        : null,
-      payload_novo: {
-        divergencia_id: id,
-        competencia: alvo?.competencia ?? competencia ?? null,
-        documento: alvo?.documento ?? null,
-        status: 'justificado',
-        justificativa: texto,
+    const { error } = await supabase.rpc('registrar_auditoria_config', {
+      _tipo_acao: 'divergencia_tributaria_justificada',
+      _empresa_id: empresaId!,
+      _detalhes: {
+        entidade_tipo: 'conciliacao_tributaria_divergencia',
+        user_email: user?.email ?? null,
+        anterior: alvo ? { status: alvo.status, justificativa: alvo.justificativa ?? null } : null,
+        novo: {
+          divergencia_id: id,
+          competencia: alvo?.competencia ?? competencia ?? null,
+          documento: alvo?.documento ?? null,
+          status: 'justificado',
+          justificativa: texto,
+        },
       },
     });
 
