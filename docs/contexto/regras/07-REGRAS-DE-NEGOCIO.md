@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82b79f0acf` · branch `main` · 2027-01-01 04:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59ecb2e258` · branch `main` · 2027-01-01 04:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1075,7 +1075,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_bloqueio_duplicidade_pagar_remoto` | supabase.dblink_port não configurado; auditoria de duplicidade desligada | `supabase/migrations/20261209200000_duplicidade_motor_sem_cnpj_e_policy.sql` |
 | `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_pagar de outra empresa (%) | `supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql` |
 | `fn_sync_valor_pago_movimentacao` | movimentacao vinculada a conta_receber de outra empresa (%) | `supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql` |
-| `contas_receber_transicao_status` | Transicao de status invalida em contas_receber: % -> % | `supabase/migrations/20261211091000_maquinas_estado_titulos.sql` |
 | `invocar_sincronizar_espelho` | Secret sincronizar_espelho ausente ou inválido em integration_secrets | `supabase/migrations/20261211170000_agendar_sincronizar_espelho.sql` |
 | `cadastrar_chave_pix_fornecedor` | not_authenticated | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
 | `cadastrar_chave_pix_fornecedor` | fornecedor_inacessivel | `supabase/migrations/20261213100000_trava_pix_fornecedor_alcada.sql` |
@@ -1228,6 +1227,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `singu_empresa` | % sem nome da empresa | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `singu_chave_pix` | % incompleto: fornecedor, chave ou tipo | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `singu_chave_pix` | fornecedor.chave_pix.validada sem titular, gravação ou data da validação | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | … +193 linhas — lista completa em `context.json` | | |
 

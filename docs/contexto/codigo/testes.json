@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1160,
+ "total": 1161,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -10331,6 +10331,7 @@
   }
  ],
  "sql": [
+  "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
   "supabase/tests/sql/alcada_diretora_financeira.test.sql",
   "supabase/tests/sql/alcada_pela_api.test.sql",

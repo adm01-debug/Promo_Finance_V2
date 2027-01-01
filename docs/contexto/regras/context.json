@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "82b79f0acf9e221655594c995a81986989d67c85",
+  "sha": "59ecb2e2582bd93147e91dc5ccfcbde06fb9b26a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 04:41 UTC",
-  "files_total": 5733,
-  "code_files": 5164,
-  "code_lines": 749164
+  "generated_at": "2027-01-01 04:42 UTC",
+  "files_total": 5736,
+  "code_files": 5167,
+  "code_lines": 749374
  },
  "version": "1.3.2",
- "facts_hash": "ec0bdea0b98394bb",
+ "facts_hash": "7c7cf1df38308102",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1950,
    ".tsx": 1561,
-   ".sql": 1498,
+   ".sql": 1501,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -34894,6 +34894,42 @@
     "comment": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
     "origin": "migration"
    },
+   "_t": {
+    "columns": [
+     {
+      "name": "tabela",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "colunas",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "valores",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     },
+     {
+      "name": "coluna",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_c": {
     "columns": [
      {
@@ -35081,42 +35117,6 @@
     ],
     "constraints": [],
     "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "_t": {
-    "columns": [
-     {
-      "name": "tabela",
-      "type": "text PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     },
-     {
-      "name": "colunas",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     },
-     {
-      "name": "valores",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     },
-     {
-      "name": "coluna",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/papeis_so_de_leitura.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -52717,7 +52717,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261211091000_maquinas_estado_titulos.sql",
+    "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_permitidos text[]; BEGIN IF auth.uid() IS NULL THEN RETURN NEW; END IF; IF OLD.status IS NOT DISTINCT FROM NEW.status THEN RETURN NEW; END IF; v_permitidos := CASE OLD.status WHEN 'pendente' THEN ARRAY['recebido','pago','parcial','cancelado','em_acordo','vencido','atrasado'] WHEN 'vencido' THEN ARRAY['recebido','pago','parcial','cancelado','em_acordo','atrasado','pendente'] WHEN 'atrasado' THEN ARRAY['recebido','pago','parcial','cancelado','em_acordo','vencido','pendente'] WHEN 'parcial' THEN ARRAY['recebido','pago','cancelado','em_acordo','vencido','atrasado','pendente'] WHEN 'em_acordo' THEN ARRAY['recebido','pago','parcial','cancelado'] WHEN 'recebido' THEN ARRAY['parcial'] WHEN …",
@@ -56819,6 +56819,71 @@
     "raises": [],
     "tables": []
    },
+   "api": {
+    "args": "p_quem text, p_sql text, OUT r text",
+    "returns": "?",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_p",
+     "r"
+    ]
+   },
+   "acordo": {
+    "args": "p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/baixa_confere_papel.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.criar_acordo_parcelamento(%L::jsonb)', jsonb_build_object( 'empresa_id', empresa, 'cliente_nome', '_t ' || p_quem, 'valor_original', 300, 'valor_total_acordo', 300, 'numero_parcelas', 1, 'valor_parcela', 300, 'data_primeiro_vencimento', hoje, 'dia_vencimento', 10, 'parcelas', jsonb_build_array(jsonb_build_object('numero_parcela', 1, 'valor', 300, 'data_vencimento', hoje))))) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "cancela": {
+    "args": "p text, p_quem text, p_motivo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api(p_quem, format('SELECT public.cancelar_liberacao_dupla(%L, %L)::text', pg_temp.id(p), p_motivo)), ''), 'cancelada')",
+    "raises": [],
+    "tables": []
+   },
+   "devolve": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(format('UPDATE public.contas_receber SET status = ''pendente'' WHERE id = %L AND status = ''em_acordo''', titulo)) FROM _t WHERE nome = p_nome",
+    "raises": [],
+    "tables": [
+     "_t",
+     "contas_receber"
+    ]
+   },
+   "status": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome)",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
    "como": {
     "args": "p uuid",
     "returns": "void",
@@ -56913,20 +56978,6 @@
      "contas_pagar"
     ]
    },
-   "api": {
-    "args": "p_quem text, p_sql text, OUT r text",
-    "returns": "?",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
-    "raises": [],
-    "tables": [
-     "_p",
-     "r"
-    ]
-   },
    "forn": {
     "args": "p_nome text",
     "returns": "uuid",
@@ -57005,19 +57056,6 @@
      "_fx",
      "anexos_financeiros",
      "storage"
-    ]
-   },
-   "status": {
-    "args": "p_nome text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome)",
-    "raises": [],
-    "tables": [
-     "contas_pagar"
     ]
    },
    "caixa": {
@@ -57475,17 +57513,6 @@
      "marcar_ausencia_alcada"
     ]
    },
-   "cancela": {
-    "args": "p text, p_quem text, p_motivo text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT COALESCE(NULLIF(pg_temp.api(p_quem, format('SELECT public.cancelar_liberacao_dupla(%L, %L)::text', pg_temp.id(p), p_motivo)), ''), 'cancelada')",
-    "raises": [],
-    "tables": []
-   },
    "passam_horas": {
     "args": "p text",
     "returns": "void",
@@ -57579,19 +57606,6 @@
     "raises": [],
     "tables": [
      "_conta"
-    ]
-   },
-   "acordo": {
-    "args": "p_quem text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/baixa_confere_papel.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.criar_acordo_parcelamento(%L::jsonb)', jsonb_build_object( 'empresa_id', empresa, 'cliente_nome', '_t ' || p_quem, 'valor_original', 300, 'valor_total_acordo', 300, 'numero_parcelas', 1, 'valor_parcela', 300, 'data_primeiro_vencimento', hoje, 'dia_vencimento', 10, 'parcelas', jsonb_build_array(jsonb_build_object('numero_parcela', 1, 'valor', 300, 'data_vencimento', hoje))))) FROM _fx",
-    "raises": [],
-    "tables": [
-     "_fx"
     ]
    },
    "valor": {
@@ -69305,6 +69319,7 @@
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql",
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+   "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql",
    "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
    "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
    "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
@@ -69315,6 +69330,7 @@
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/rollback/20261229190210_baixa_e_acordo_conferem_papel.sql",
+   "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
@@ -69395,6 +69411,7 @@
    "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
    "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
+   "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql",
    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
    "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
@@ -84804,6 +84821,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.contas_receber_transicao_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "fn_auditoria_financeira",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -86496,6 +86521,14 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_receber_transicao_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
    }
   ],
   "raises": [
@@ -87228,11 +87261,6 @@
     "function": "fn_sync_valor_pago_movimentacao",
     "msg": "movimentacao vinculada a conta_receber de outra empresa (%)",
     "src": "supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql"
-   },
-   {
-    "function": "contas_receber_transicao_status",
-    "msg": "Transicao de status invalida em contas_receber: % -> %",
-    "src": "supabase/migrations/20261211091000_maquinas_estado_titulos.sql"
    },
    {
     "function": "invocar_sincronizar_espelho",
@@ -88943,6 +88971,11 @@
     "function": "registrar_evento_receber",
     "msg": "Acesso negado a empresa da conta informada",
     "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "contas_receber_transicao_status",
+    "msg": "Transicao de status invalida em contas_receber: % -> %",
+    "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
    },
    {
     "function": "registrar_comprovante_pagamento_pix",
@@ -102513,8 +102546,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1330,
-   "lines": 134031,
+   "files": 1331,
+   "lines": 134106,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102669,8 +102702,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 59,
-   "lines": 11233,
+   "files": 60,
+   "lines": 11314,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102684,6 +102717,7 @@
    "file_list": [
     "supabase/tests/test_harness.js",
     "supabase/tests/test_harness_v2.js",
+    "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
     "supabase/tests/sql/alcada_pela_api.test.sql",
@@ -102745,8 +102779,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 27,
-   "lines": 1885,
+   "files": 28,
+   "lines": 1939,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102776,6 +102810,7 @@
     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
     "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
+    "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql",
     "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
     "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
     "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
@@ -140454,6 +140489,11 @@
     "rule": "constraint chave_mestra_alvo_tabela_qualificada check (tabela ~ '^[a-z_][a-z0-9_]*\\.[a-z_][a-z0-9_]*$')"
    },
    {
+    "table": "_t",
+    "column": "tabela",
+    "rule": "PK"
+   },
+   {
     "table": "_c",
     "column": "nome",
     "rule": "PK"
@@ -140496,11 +140536,6 @@
    {
     "table": "_contas",
     "column": "rotulo",
-    "rule": "PK"
-   },
-   {
-    "table": "_t",
-    "column": "tabela",
     "rule": "PK"
    },
    {
@@ -218580,7 +218615,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261211091000_maquinas_estado_titulos.sql",
+    "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_permitidos text[]; BEGIN IF auth.uid() IS NULL THEN RETURN NEW; END IF; IF OLD.status IS NOT DISTINCT FROM NEW.status THEN RETURN NEW; END IF; v_permitidos := CASE OLD.status WHEN 'pendente' THEN ARRAY['recebido','pago','parcial','cancelado','em_acordo','vencido','atrasado'] WHEN 'vencido' THEN ARRAY['recebido','pago','parcial','cancelado','em_acordo','atrasado','pendente'] WHEN 'atrasado' THEN ARRAY['recebido','pago','parcial','cancelado','em_acordo','vencido','pendente'] WHEN 'parcial' THEN ARRAY['recebido','pago','cancelado','em_acordo','vencido','atrasado','pendente'] WHEN 'em_acordo' THEN ARRAY['recebido','pago','parcial','cancelado'] WHEN 'recebido' THEN ARRAY['parcial'] WHEN …",
@@ -222682,6 +222717,71 @@
     "raises": [],
     "tables": []
    },
+   "api": {
+    "args": "p_quem text, p_sql text, OUT r text",
+    "returns": "?",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
+    "raises": [],
+    "tables": [
+     "_p",
+     "r"
+    ]
+   },
+   "acordo": {
+    "args": "p_quem text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/baixa_confere_papel.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.criar_acordo_parcelamento(%L::jsonb)', jsonb_build_object( 'empresa_id', empresa, 'cliente_nome', '_t ' || p_quem, 'valor_original', 300, 'valor_total_acordo', 300, 'numero_parcelas', 1, 'valor_parcela', 300, 'data_primeiro_vencimento', hoje, 'dia_vencimento', 10, 'parcelas', jsonb_build_array(jsonb_build_object('numero_parcela', 1, 'valor', 300, 'data_vencimento', hoje))))) FROM _fx",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "cancela": {
+    "args": "p text, p_quem text, p_motivo text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(NULLIF(pg_temp.api(p_quem, format('SELECT public.cancelar_liberacao_dupla(%L, %L)::text', pg_temp.id(p), p_motivo)), ''), 'cancelada')",
+    "raises": [],
+    "tables": []
+   },
+   "devolve": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.api(format('UPDATE public.contas_receber SET status = ''pendente'' WHERE id = %L AND status = ''em_acordo''', titulo)) FROM _t WHERE nome = p_nome",
+    "raises": [],
+    "tables": [
+     "_t",
+     "contas_receber"
+    ]
+   },
+   "status": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome)",
+    "raises": [],
+    "tables": [
+     "contas_pagar"
+    ]
+   },
    "como": {
     "args": "p uuid",
     "returns": "void",
@@ -222776,20 +222876,6 @@
      "contas_pagar"
     ]
    },
-   "api": {
-    "args": "p_quem text, p_sql text, OUT r text",
-    "returns": "?",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/soma_por_recebedor.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v_uid text := COALESCE((SELECT id::text FROM _p WHERE nome = p_quem), ''); BEGIN PERFORM set_config('request.jwt.claim.sub', v_uid, true), set_config('request.jwt.claim.role', 'authenticated', true), set_config('request.jwt.claims', jsonb_build_object('sub', v_uid, 'role', 'authenticated')::text, true); SET LOCAL ROLE authenticated; EXECUTE p_sql INTO r; RESET ROLE; PERFORM set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true); EXCEPTION WHEN OTHERS THEN r := SQLERRM; END",
-    "raises": [],
-    "tables": [
-     "_p",
-     "r"
-    ]
-   },
    "forn": {
     "args": "p_nome text",
     "returns": "uuid",
@@ -222868,19 +222954,6 @@
      "_fx",
      "anexos_financeiros",
      "storage"
-    ]
-   },
-   "status": {
-    "args": "p_nome text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT status FROM public.contas_pagar WHERE id = pg_temp.id(p_nome)",
-    "raises": [],
-    "tables": [
-     "contas_pagar"
     ]
    },
    "caixa": {
@@ -223338,17 +223411,6 @@
      "marcar_ausencia_alcada"
     ]
    },
-   "cancela": {
-    "args": "p text, p_quem text, p_motivo text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/assinatura_dupla_na_ausencia.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT COALESCE(NULLIF(pg_temp.api(p_quem, format('SELECT public.cancelar_liberacao_dupla(%L, %L)::text', pg_temp.id(p), p_motivo)), ''), 'cancelada')",
-    "raises": [],
-    "tables": []
-   },
    "passam_horas": {
     "args": "p text",
     "returns": "void",
@@ -223442,19 +223504,6 @@
     "raises": [],
     "tables": [
      "_conta"
-    ]
-   },
-   "acordo": {
-    "args": "p_quem text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/baixa_confere_papel.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT pg_temp.api(p_quem, format('SELECT public.criar_acordo_parcelamento(%L::jsonb)', jsonb_build_object( 'empresa_id', empresa, 'cliente_nome', '_t ' || p_quem, 'valor_original', 300, 'valor_total_acordo', 300, 'numero_parcelas', 1, 'valor_parcela', 300, 'data_primeiro_vencimento', hoje, 'dia_vencimento', 10, 'parcelas', jsonb_build_array(jsonb_build_object('numero_parcela', 1, 'valor', 300, 'data_vencimento', hoje))))) FROM _fx",
-    "raises": [],
-    "tables": [
-     "_fx"
     ]
    },
    "valor": {
@@ -225644,11 +225693,6 @@
     "src": "supabase/migrations/20261209210000_sync_valor_pago_nao_ressuscita_titulo.sql"
    },
    {
-    "function": "contas_receber_transicao_status",
-    "msg": "Transicao de status invalida em contas_receber: % -> %",
-    "src": "supabase/migrations/20261211091000_maquinas_estado_titulos.sql"
-   },
-   {
     "function": "invocar_sincronizar_espelho",
     "msg": "Secret sincronizar_espelho ausente ou inválido em integration_secrets",
     "src": "supabase/migrations/20261211170000_agendar_sincronizar_espelho.sql"
@@ -227357,6 +227401,11 @@
     "function": "registrar_evento_receber",
     "msg": "Acesso negado a empresa da conta informada",
     "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "contas_receber_transicao_status",
+    "msg": "Transicao de status invalida em contas_receber: % -> %",
+    "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
    },
    {
     "function": "registrar_comprovante_pagamento_pix",
@@ -254168,6 +254217,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.contas_receber_transicao_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "fn_auditoria_financeira",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -255860,6 +255917,14 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/trava_pix_fornecedor.test.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_receber_transicao_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
    }
   ],
   "guards": [
@@ -259017,6 +259082,7 @@
    "chave_mestra_alvo": [
     "criado_em"
    ],
+   "_t": [],
    "_c": [],
    "_f": [],
    "_fx": [],
@@ -259025,7 +259091,6 @@
    "_contas": [],
    "_envios": [],
    "_v": [],
-   "_t": [],
    "_r": [],
    "_m": [],
    "_pares": [],
@@ -260233,14 +260298,14 @@
     "numeric"
    ],
    [
-    "_contas",
-    "valor",
-    "numeric"
-   ],
-   [
     "_t",
     "valores",
     "text"
+   ],
+   [
+    "_contas",
+    "valor",
+    "numeric"
    ],
    [
     "pagamentos_desfeitos",
@@ -362656,6 +362721,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql": {
+   "path": "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql",
+   "lines": 75
+  },
   "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql": {
    "path": "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
    "lines": 114
@@ -362808,6 +362877,11 @@
     "ok(A,\"service_role statement_timeout=60s\",cfgStr.includes(\"statement_timeout=60s\"));"
    ],
    "uses_service_role": true
+  },
+  "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql": {
+   "path": "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
+   "lines": 81,
+   "is_test": true
   },
   "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql": {
    "path": "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
@@ -363416,6 +363490,10 @@
    "path": "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
    "lines": 9
   },
+  "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql": {
+   "path": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql",
+   "lines": 54
+  },
   "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql": {
    "path": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "lines": 107
@@ -363438,10 +363516,21 @@
   }
  },
  "git": {
-  "sha": "82b79f0acf9e221655594c995a81986989d67c85",
+  "sha": "59ecb2e2582bd93147e91dc5ccfcbde06fb9b26a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "59ecb2e",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: acordo cancelado devolve o título para a cobrança (#1550)",
+    "files": [
+     "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql",
+     "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
+     "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
+    ]
+   },
    {
     "sha": "82b79f0",
     "date": "2027-01-01",
@@ -363794,16 +363883,6 @@
      "src/components/contas-receber/ContaReceberForm.tsx",
      "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx"
     ]
-   },
-   {
-    "sha": "8b1ae12",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)",
-    "files": [
-     "supabase/functions/external-data/consulta-externa.test.ts",
-     "supabase/functions/external-data/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -363826,6 +363905,18 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql",
+    1
    ],
    [
     "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql",
@@ -363873,18 +363964,6 @@
    ],
    [
     "supabase/functions/_shared/sentry-mascara_test.ts",
-    1
-   ],
-   [
-    "src/hooks/useApuracoesTributarias.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useHistoricoBoletos.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useHistoricoBoletos.ts",
     1
    ]
   ]

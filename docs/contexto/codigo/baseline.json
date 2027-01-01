@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "82b79f0acf9e221655594c995a81986989d67c85",
+  "commit": "59ecb2e2582bd93147e91dc5ccfcbde06fb9b26a",
   "branch": "main",
-  "data_commit": "2027-01-01T01:39:27-03:00",
+  "data_commit": "2027-01-01T01:40:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "59ecb2e",
+    "data": "2027-01-01",
+    "assunto": "fix: acordo cancelado devolve o título para a cobrança (#1550)"
+   },
    {
     "sha": "82b79f0",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "bba9330",
     "data": "2026-12-31",
     "assunto": "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)"
-   },
-   {
-    "sha": "e1fba12",
-    "data": "2026-12-31",
-    "assunto": "chore: registra a auditoria de branches de 2026-12-31 (#1536)"
    }
   ],
-  "arquivos_mudados_7d": 1482,
+  "arquivos_mudados_7d": 1485,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 263
+    "mudancas": 261
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -165,14 +165,14 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 152
-   },
-   {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 138
+    "mudancas": 150
    },
    {
     "pasta": "src/components/ui",
+    "mudancas": 137
+   },
+   {
+    "pasta": "src/lib/__tests__",
     "mudancas": 137
    },
    {
@@ -181,15 +181,15 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 91
+    "mudancas": 92
    },
    {
     "pasta": "src/components/contas-receber",
-    "mudancas": 85
+    "mudancas": 83
    },
    {
     "pasta": "src/components/contas-pagar",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "src/components/layout",
@@ -199,10 +199,6 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "env.manifest.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 16
    },
    {
@@ -210,15 +206,19 @@
     "mudancas": 15
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 15
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 10
    },
    {
@@ -266,10 +266,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/generate-env-manifest.mjs",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5700,
+  "arquivos_total": 5703,
   "arquivos_codigo": 3665,
   "linhas_codigo": 612191,
   "rotas": 138,
@@ -322,9 +322,9 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 393,
-  "migrations": 1330,
+  "migrations": 1331,
   "cron_jobs": 42,
-  "testes": 1160,
+  "testes": 1161,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
