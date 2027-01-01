@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a58dcb6442e9af841cd8322208d77eb7c73ec0f9` (2026-12-31T23:16:30-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6c22b4c7ba45ce150025f136fe7c72befa542d89` (2026-12-31T23:36:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3504), SQL (1486), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3505), SQL (1486), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5680 |
-| arquivos_codigo | 3657 |
-| linhas_codigo | 611267 |
+| arquivos_total | 5681 |
+| arquivos_codigo | 3658 |
+| linhas_codigo | 611381 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1325 |
 | cron_jobs | 42 |
-| testes | 1152 |
+| testes | 1153 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (327), src/components (28), src/pages (6)
 - servicos_logica: src/lib (353), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (761), outro (170), co-localizado (*.test) (128)
+- testes: co-localizado (__tests__) (762), outro (170), co-localizado (*.test) (128)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -78,7 +78,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/bi | 0 | 0 | 6 | 7 | 0 | 5 |
 | components/bling | 0 | 0 | 14 | 45 | 2 | 22 |
 | components/boletos | 0 | 0 | 5 | 8 | 0 | 8 |
-| components/clientes | 0 | 0 | 10 | 41 | 3 | 19 |
+| components/clientes | 0 | 0 | 10 | 42 | 3 | 19 |
 | components/cobranca | 0 | 0 | 25 | 58 | 3 | 31 |
 | components/compliance | 0 | 0 | 17 | 9 | 1 | 8 |
 | components/conciliacao | 0 | 0 | 33 | 50 | 3 | 34 |
@@ -92,7 +92,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/empresas | 0 | 0 | 9 | 25 | 0 | 14 |
 | components/expert | 0 | 0 | 7 | 13 | 2 | 13 |
 | components/fluxo-caixa | 0 | 0 | 12 | 13 | 1 | 13 |
-| components/fornecedores | 0 | 0 | 9 | 38 | 2 | 18 |
+| components/fornecedores | 0 | 0 | 9 | 39 | 2 | 18 |
 | components/insights-ia | 0 | 0 | 15 | 14 | 3 | 11 |
 | components/integracoes | 0 | 0 | 7 | 2 | 3 | 6 |
 | components/layout | 0 | 0 | 29 | 39 | 0 | 14 |
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `6c22b4c` feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)
 - 2026-12-31 `a58dcb6` feat: mudar a etapa de cobrança direto na conta vencida (#1553)
 - 2026-12-31 `fecf481` fix: conta a pagar mostra os campos personalizados uma vez só (#1552)
 - 2026-12-31 `982a71a` fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `e1fba12` chore: registra a auditoria de branches de 2026-12-31 (#1536)
 - 2026-12-31 `43f449d` fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)
 - 2026-12-31 `5ec6a0c` fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)
-- 2026-12-31 `6bebc44` fix: assistente Expert volta a usar o DeepSeek (#1538)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a58dcb6442` · branch `main` · 2027-01-01 02:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c22b4c7ba` · branch `main` · 2027-01-01 02:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1675,7 +1675,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `sem_alteracao` | compara | `src/components/admin/telemetry/CoberturaFiscalUFPanel.tsx` |
 | `status` | `sem_catalogo` | compara, escreve | `src/lib/tributario/ipi-iss/overlay-iss.ts`<br>`src/pages/tributario/IssSimulador.tsx` |
 | `status` | `sem_grupo` | escreve | `supabase/functions/reprocessar-creditos-ibscbs/index.ts` |
-| … +334 linhas — lista completa em `context.json` | | | |
+| … +335 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -6390,7 +6390,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8253 testes em 873 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8256 testes em 874 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6694,7 +6694,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
 | `src/lib/tributario/__tests__/catalogos-coerencia.test.ts` | 9 | coerência entre catálogo do banco e constantes do motor · não acusa divergência quando o catálogo espelha o código · cobre as 30 faixas (5 anexos × 6 faixas) · detecta alíquota divergente … |
 | `src/lib/tributario/__tests__/rbt12-por-recebimentos.test.ts` | 9 | rbt12PorRecebimentos · soma o que foi recebido dentro dos ultimos 12 meses · ignora conta cuja competencia caiu antes da janela · ignora canceladas e as que ainda nao foram recebidas … |
-| … +573 linhas — lista completa em `context.json` | | |
+| … +574 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

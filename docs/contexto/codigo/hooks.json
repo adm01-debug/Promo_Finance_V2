@@ -7388,10 +7388,12 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/clientes/ClienteForm.tsx",
     "src/components/contas-pagar/ContaPagarForm.tsx",
-    "src/components/contas-receber/ContaReceberForm.tsx"
+    "src/components/contas-receber/ContaReceberForm.tsx",
+    "src/components/fornecedores/FornecedorForm.tsx"
    ],
    "coberto_por_testes": 1
   },

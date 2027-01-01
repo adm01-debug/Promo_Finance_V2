@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a58dcb6442e9af841cd8322208d77eb7c73ec0f9",
+  "sha": "6c22b4c7ba45ce150025f136fe7c72befa542d89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 02:17 UTC",
-  "files_total": 5713,
-  "code_files": 5144,
-  "code_lines": 747240
+  "generated_at": "2027-01-01 02:38 UTC",
+  "files_total": 5714,
+  "code_files": 5145,
+  "code_lines": 747355
  },
  "version": "1.3.2",
- "facts_hash": "37b865ac41920404",
+ "facts_hash": "05374f4e5785d402",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,7 +385,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1948,
-   ".tsx": 1555,
+   ".tsx": 1556,
    ".sql": 1486,
    ".mjs": 91,
    ".py": 47,
@@ -90311,7 +90311,7 @@
      "log_audit",
      "registrar_auditoria_config"
     ],
-    "deps_count": 122
+    "deps_count": 125
    },
    {
     "path": "/cobrancas",
@@ -90962,7 +90962,7 @@
      "registrar_auditoria_config",
      "validar_chave_pix_fornecedor"
     ],
-    "deps_count": 117
+    "deps_count": 120
    },
    {
     "path": "/integracoes",
@@ -96847,7 +96847,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1321,
+  "components_count": 1322,
   "hooks": [
    {
     "name": "useContacts",
@@ -100769,8 +100769,8 @@
   },
   {
    "module": "src/components",
-   "files": 1318,
-   "lines": 214970,
+   "files": 1319,
+   "lines": 215085,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -145400,6 +145400,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/clientes/ClienteForm.tsx",
+    "field": "tipo",
+    "value": "cliente",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/cobranca/CobrancaKpis.tsx",
     "field": "type",
     "value": "spring",
@@ -148728,6 +148734,12 @@
     "field": "status",
     "value": "parcial",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/fornecedores/FornecedorForm.tsx",
+    "field": "tipo",
+    "value": "fornecedor",
+    "kind": "escreve"
    },
    {
     "file": "src/components/fornecedores/FornecedoresFiltersPanel.tsx",
@@ -173366,6 +173378,18 @@
    {
     "file": "src/components/shared/__tests__/SituacaoCadastralBadge.test.tsx",
     "name": "com data de consulta o badge expõe o detalhe da consulta"
+   },
+   {
+    "file": "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
+    "name": "oferece de volta o que foi digitado antes de a tela cair"
+   },
+   {
+    "file": "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
+    "name": "apaga o rascunho depois de salvar"
+   },
+   {
+    "file": "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
+    "name": "apaga o rascunho quando a pessoa escolhe descartar"
    },
    {
     "file": "src/components/shared/saved-filters-bar/__tests__/SavePresetDialog.test.tsx",
@@ -230974,6 +230998,9 @@
       "escreve:src/components/boletos/NovoBoletoForm.tsx",
       "escreve:src/components/contas-receber/ContaReceberFormFields.tsx"
      ],
+     "cliente": [
+      "escreve:src/components/clientes/ClienteForm.tsx"
+     ],
      "desconto": [
       "compara:src/components/cobranca/NegociacaoIA.tsx",
       "escreve:src/components/cobranca/NegociacaoIA.tsx"
@@ -231283,6 +231310,10 @@
      ],
      "EVP": [
       "compara:src/components/fornecedores/ChavePixFornecedorDialogs.tsx"
+     ],
+     "fornecedor": [
+      "escreve:src/components/fornecedores/FornecedorForm.tsx",
+      "escreve:supabase/functions/_shared/eventos-supply_test.ts"
      ],
      "selecao": [
       "compara:src/components/integracoes/WebhookReplayPanel.tsx",
@@ -231755,9 +231786,6 @@
      ],
      "errado": [
       "escreve:supabase/functions/_shared/contract-exaustivo_test.ts"
-     ],
-     "fornecedor": [
-      "escreve:supabase/functions/_shared/eventos-supply_test.ts"
      ],
      "registration": [
       "escreve:supabase/functions/_shared/webauthn-regras_test.ts",
@@ -272780,7 +272808,7 @@
   },
   "src/components/clientes/ClienteForm.tsx": {
    "path": "src/components/clientes/ClienteForm.tsx",
-   "lines": 334,
+   "lines": 349,
    "exports": [
     "function ClienteForm"
    ],
@@ -272815,6 +272843,13 @@
       "E-mail muito longo"
      ],
      "chain": []
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "cliente",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -282847,7 +282882,7 @@
   },
   "src/components/fornecedores/FornecedorForm.tsx": {
    "path": "src/components/fornecedores/FornecedorForm.tsx",
-   "lines": 313,
+   "lines": 328,
    "exports": [
     "function FornecedorForm"
    ],
@@ -282882,6 +282917,13 @@
       "E-mail muito longo"
      ],
      "chain": []
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "fornecedor",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -287844,6 +287886,17 @@
     "situação ausente não vira badge verde",
     "renderiza o rótulo da situação",
     "com data de consulta o badge expõe o detalhe da consulta"
+   ]
+  },
+  "src/components/shared/__tests__/rascunho-cadastros.test.tsx": {
+   "path": "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "doc": "Cadastro novo de cliente e fornecedor guarda rascunho (N-127), como nas contas.",
+   "tests": [
+    "oferece de volta o que foi digitado antes de a tela cair",
+    "apaga o rascunho depois de salvar",
+    "apaga o rascunho quando a pessoa escolhe descartar"
    ]
   },
   "src/components/shared/saved-filters-bar/PresetListItem.tsx": {
@@ -362705,10 +362758,21 @@
   }
  },
  "git": {
-  "sha": "a58dcb6442e9af841cd8322208d77eb7c73ec0f9",
+  "sha": "6c22b4c7ba45ce150025f136fe7c72befa542d89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "6c22b4c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)",
+    "files": [
+     "src/components/clientes/ClienteForm.tsx",
+     "src/components/fornecedores/FornecedorForm.tsx",
+     "src/components/shared/__tests__/rascunho-cadastros.test.tsx"
+    ]
+   },
    {
     "sha": "a58dcb6",
     "date": "2026-12-31",
@@ -363080,16 +363144,6 @@
      "supabase/volta/20261231200400_e016_faixas_da_alcada_em_dia.volta.sql",
      "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql"
     ]
-   },
-   {
-    "sha": "db8f109",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(nf): aviso de NF autorizada nao derruba mais a gravacao (depende da #1495) (#1509)",
-    "files": [
-     "supabase/migrations/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.sql",
-     "supabase/volta/20261230120000_nf_autorizada_aviso_nao_derruba_gravacao.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -363126,6 +363180,18 @@
     2
    ],
    [
+    "src/components/clientes/ClienteForm.tsx",
+    1
+   ],
+   [
+    "src/components/fornecedores/FornecedorForm.tsx",
+    1
+   ],
+   [
+    "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
+    1
+   ],
+   [
     "src/components/cobranca/ReguaStatusPanel.tsx",
     1
    ],
@@ -363159,18 +363225,6 @@
    ],
    [
     "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAuthValidation.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/entrar.test.ts",
-    1
-   ],
-   [
-    "src/lib/entrar.ts",
     1
    ]
   ]

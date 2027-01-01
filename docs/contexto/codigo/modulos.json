@@ -1585,7 +1585,7 @@
    "modulo": "components/clientes",
    "arquivos": 10,
    "testes": 4,
-   "linhas": 2187,
+   "linhas": 2202,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1618,6 +1618,7 @@
     "useFornecedoresPaginated",
     "usePortalClienteAcessos",
     "usePortalClienteTokens",
+    "useRascunhoFormulario",
     "useRevokePortalToken",
     "useRiscoCreditoCliente",
     "useSaveCustomFieldDefinition",
@@ -1684,7 +1685,8 @@
     "alert",
     "button",
     "dialog",
-    "progressbar"
+    "progressbar",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -4718,7 +4720,7 @@
    "modulo": "components/fornecedores",
    "arquivos": 9,
    "testes": 1,
-   "linhas": 1496,
+   "linhas": 1511,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4749,6 +4751,7 @@
     "useEmpresas",
     "useFornecedores",
     "useFornecedoresPaginated",
+    "useRascunhoFormulario",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
     "useSaveCustomFieldValues",
@@ -4813,7 +4816,8 @@
     "admin",
     "alert",
     "button",
-    "dialog"
+    "dialog",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -7013,7 +7017,7 @@
   {
    "modulo": "components/shared",
    "arquivos": 20,
-   "testes": 4,
+   "testes": 5,
    "linhas": 2325,
    "itens_menu": [],
    "telas": [],

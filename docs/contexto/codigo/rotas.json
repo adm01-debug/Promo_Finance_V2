@@ -3654,6 +3654,7 @@
     "usePrefetchCriticalData",
     "useQuery",
     "useQueryClient",
+    "useRascunhoFormulario",
     "useRef",
     "useRiscoCreditoCliente",
     "useSaveCustomFieldDefinition",
@@ -3709,6 +3710,7 @@
     "useManagedFilters",
     "useNumericInput",
     "usePrefetchCriticalData",
+    "useRascunhoFormulario",
     "useRiscoCreditoCliente",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
@@ -3770,7 +3772,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 132
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,
@@ -7485,6 +7487,7 @@
     "usePrefetchCriticalData",
     "useQuery",
     "useQueryClient",
+    "useRascunhoFormulario",
     "useRef",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
@@ -7542,6 +7545,7 @@
     "useManagedFilters",
     "useNumericInput",
     "usePrefetchCriticalData",
+    "useRascunhoFormulario",
     "useSaveCustomFieldDefinition",
     "useSaveCustomFieldValue",
     "useSaveCustomFieldValues",
@@ -7604,7 +7608,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 127
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,

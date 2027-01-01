@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1152,
+ "total": 1153,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1010
+  "unit": 1011
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 761
+   "arquivos": 762
   },
   {
    "padrao": "outro",
@@ -2900,6 +2900,16 @@
     "src/components/shared/BotaoBuscarCnpj.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/shared/__tests__/rascunho-cadastros.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/components/clientes/ClienteForm.tsx",
+    "src/components/fornecedores/FornecedorForm.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/shared/__tests__/SeloCnpj.test.tsx",
@@ -10435,7 +10445,7 @@
   "src/components/categorias/CategoriaTable.tsx": 1,
   "src/components/categorias/categoria-icones.ts": 1,
   "src/components/clientes/AnaliseCreditoPanel.tsx": 1,
-  "src/components/clientes/ClienteForm.tsx": 2,
+  "src/components/clientes/ClienteForm.tsx": 3,
   "src/components/clientes/PortalClientePanel.tsx": 1,
   "src/components/clientes/RiscoCreditoCard.tsx": 1,
   "src/components/cobranca/AcordoParcelamentoDialog.tsx": 2,
@@ -10541,7 +10551,7 @@
   "src/components/financeiro/cobranca/WhatsAppHistoryIA.tsx": 1,
   "src/components/fluxo-caixa/RealizadoDiario.tsx": 1,
   "src/components/fluxo-caixa/SimulacaoMonteCarlo.tsx": 1,
-  "src/components/fornecedores/FornecedorForm.tsx": 3,
+  "src/components/fornecedores/FornecedorForm.tsx": 4,
   "src/components/integracoes/OpenFinancePanel.tsx": 1,
   "src/components/integracoes/WebhookEventsPanel.tsx": 1,
   "src/components/integracoes/WebhookReplayPanel.tsx": 1,

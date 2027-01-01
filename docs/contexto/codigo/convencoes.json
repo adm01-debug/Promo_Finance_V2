@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (761)",
+   "co-localizado (__tests__) (762)",
    "outro (170)",
    "co-localizado (*.test) (128)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)",
    "feat: mudar a etapa de cobrança direto na conta vencida (#1553)",
    "fix: conta a pagar mostra os campos personalizados uma vez só (#1552)",
    "fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)",
-   "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)",
-   "fix: parcela de acordo paga entra no caixa (#1549)"
+   "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

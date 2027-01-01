@@ -3553,11 +3553,12 @@
     "ClienteForm"
    ],
    "export_default": null,
-   "linhas": 333,
+   "linhas": 348,
    "dominio": "components/clientes",
    "hooks_locais": [
     "useAuth",
     "useConfetti",
+    "useRascunhoFormulario",
     "useUnsavedChangesGuard"
    ],
    "tabelas": [
@@ -8660,11 +8661,12 @@
     "FornecedorForm"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 327,
    "dominio": "components/fornecedores",
    "hooks_locais": [
     "useAuth",
     "useConfetti",
+    "useRascunhoFormulario",
     "useUnsavedChangesGuard"
    ],
    "tabelas": [
@@ -11534,7 +11536,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "orfao": false
   },
   {
