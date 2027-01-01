@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1f9690e268f58850ab0264a8c7d6112c10175885",
+  "sha": "82b79f0acf9e221655594c995a81986989d67c85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 04:31 UTC",
-  "files_total": 5730,
-  "code_files": 5161,
-  "code_lines": 749085
+  "generated_at": "2027-01-01 04:41 UTC",
+  "files_total": 5733,
+  "code_files": 5164,
+  "code_lines": 749164
  },
  "version": "1.3.2",
- "facts_hash": "267185b5ab9d0cdc",
+ "facts_hash": "ec0bdea0b98394bb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1950,
    ".tsx": 1561,
-   ".sql": 1495,
+   ".sql": 1498,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -1786,7 +1786,9 @@
       "src": "supabase/migrations/20261117220000_colunas_declaradas_classe_select.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint _t_recusa CHECK (email <> 'falha@teste.invalid') NOT VALID"
+    ],
     "src": "supabase/migrations/20260518153054_4ca5dab9-c6b0-451e-994c-78cde2596fb2.sql",
     "comment": "",
     "origin": "migration"
@@ -69301,6 +69303,7 @@
    "supabase/migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql",
    "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
+   "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql",
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
    "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
@@ -69356,6 +69359,7 @@
    "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
    "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
    "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+   "supabase/tests/sql/perfil_do_usuario_novo.test.sql",
    "supabase/tests/sql/pix_entra_no_caixa.test.sql",
    "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
    "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
@@ -69390,6 +69394,7 @@
    "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
    "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
+   "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
    "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
@@ -84755,6 +84760,14 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.perfil_do_usuario_novo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql"
    },
    {
     "kind": "revoke",
@@ -102500,8 +102513,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1329,
-   "lines": 133992,
+   "files": 1330,
+   "lines": 134031,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102656,8 +102669,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 58,
-   "lines": 11202,
+   "files": 59,
+   "lines": 11233,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102715,6 +102728,7 @@
     "supabase/tests/sql/pagamento_manual_comprovante.test.sql",
     "supabase/tests/sql/pagamento_solicitado_supply.test.sql",
     "supabase/tests/sql/papeis_so_de_leitura.test.sql",
+    "supabase/tests/sql/perfil_do_usuario_novo.test.sql",
     "supabase/tests/sql/pix_entra_no_caixa.test.sql",
     "supabase/tests/sql/quem_pediu_aprovacao.test.sql",
     "supabase/tests/sql/quorum_aprovacao_por_faixa.test.sql",
@@ -102731,8 +102745,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 26,
-   "lines": 1876,
+   "files": 27,
+   "lines": 1885,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102761,6 +102775,7 @@
     "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
+    "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
     "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
     "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
     "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
@@ -124827,6 +124842,11 @@
     "table": "profiles",
     "column": "updated_at",
     "rule": "default timezone('utc'::text"
+   },
+   {
+    "table": "profiles",
+    "column": "(tabela)",
+    "rule": "constraint _t_recusa CHECK (email <> 'falha@teste.invalid') NOT VALID"
    },
    {
     "table": "user_roles",
@@ -254108,6 +254128,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.perfil_do_usuario_novo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "tentativa_de_entrada",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -362610,6 +362638,10 @@
    "lines": 132,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql": {
+   "path": "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql",
+   "lines": 39
+  },
   "supabase/migrations/20270101080000_espera_apos_senha_errada.sql": {
    "path": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "lines": 82,
@@ -363149,6 +363181,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/sql/perfil_do_usuario_novo.test.sql": {
+   "path": "supabase/tests/sql/perfil_do_usuario_novo.test.sql",
+   "lines": 31,
+   "is_test": true
+  },
   "supabase/tests/sql/pix_entra_no_caixa.test.sql": {
    "path": "supabase/tests/sql/pix_entra_no_caixa.test.sql",
    "lines": 115,
@@ -363375,6 +363412,10 @@
    "path": "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
    "lines": 43
   },
+  "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql": {
+   "path": "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
+   "lines": 9
+  },
   "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql": {
    "path": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "lines": 107
@@ -363397,10 +363438,21 @@
   }
  },
  "git": {
-  "sha": "1f9690e268f58850ab0264a8c7d6112c10175885",
+  "sha": "82b79f0acf9e221655594c995a81986989d67c85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "82b79f0",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: usuário novo nasce com perfil [DDL] (#1543)",
+    "files": [
+     "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql",
+     "supabase/tests/sql/perfil_do_usuario_novo.test.sql",
+     "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql"
+    ]
+   },
    {
     "sha": "1f9690e",
     "date": "2027-01-01",
@@ -363752,17 +363804,6 @@
      "supabase/functions/external-data/consulta-externa.test.ts",
      "supabase/functions/external-data/index.ts"
     ]
-   },
-   {
-    "sha": "a3c8540",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(volta): desfazer recusado para de verdade, com BEGIN e COMMIT (#1533)",
-    "files": [
-     "supabase/volta/20261229203600_vw_navegacao_7d.volta.sql",
-     "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
-     "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -363785,6 +363826,18 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261231224000_perfil_do_usuario_novo.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/perfil_do_usuario_novo.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231224000_perfil_do_usuario_novo.volta.sql",
+    1
    ],
    [
     "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
@@ -363832,18 +363885,6 @@
    ],
    [
     "src/hooks/useHistoricoBoletos.ts",
-    1
-   ],
-   [
-    "src/components/contas-receber/BaixaAutomaticaDialog.tsx",
-    1
-   ],
-   [
-    "src/components/contas-receber/__tests__/baixa-automatica-confirmacao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAcordosParcelamento.cancelamento.test.tsx",
     1
    ]
   ]

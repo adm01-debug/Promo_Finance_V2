@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f9690e268` · branch `main` · 2027-01-01 04:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82b79f0acf` · branch `main` · 2027-01-01 04:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -420,6 +420,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `profiles` | `role` | default 'visualizador' |
 | `profiles` | `created_at` | default timezone('utc'::text |
 | `profiles` | `updated_at` | default timezone('utc'::text |
+| `profiles` | `(tabela)` | constraint _t_recusa CHECK (email <> 'falha@teste.invalid') NOT VALID |
 | `user_roles` | `id` | default gen_random_uuid() |
 | `user_roles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `user_roles` | `role` | default 'visualizador'::public.app_role |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_conciliacao_ia` | `motivos` | default '[]' |
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
-| `feedback_conciliacao_ia` | `user_id` | FK → users.id |
-| … +2990 linhas — lista completa em `context.json` | | |
+| … +2991 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

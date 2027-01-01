@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1f9690e268f58850ab0264a8c7d6112c10175885",
+  "commit": "82b79f0acf9e221655594c995a81986989d67c85",
   "branch": "main",
-  "data_commit": "2027-01-01T01:31:15-03:00",
+  "data_commit": "2027-01-01T01:39:27-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "82b79f0",
+    "data": "2027-01-01",
+    "assunto": "fix: usuário novo nasce com perfil [DDL] (#1543)"
+   },
    {
     "sha": "1f9690e",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "e1fba12",
     "data": "2026-12-31",
     "assunto": "chore: registra a auditoria de branches de 2026-12-31 (#1536)"
-   },
-   {
-    "sha": "43f449d",
-    "data": "2026-12-31",
-    "assunto": "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)"
    }
   ],
-  "arquivos_mudados_7d": 1479,
+  "arquivos_mudados_7d": 1482,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 90
+    "mudancas": 91
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5697,
+  "arquivos_total": 5700,
   "arquivos_codigo": 3665,
   "linhas_codigo": 612191,
   "rotas": 138,
@@ -322,9 +322,9 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 393,
-  "migrations": 1329,
+  "migrations": 1330,
   "cron_jobs": 42,
-  "testes": 1159,
+  "testes": 1160,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284

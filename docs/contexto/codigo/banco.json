@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1329,
+ "migrations": 1330,
  "seeds": [],
  "avisos": [
   "249 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1139,6 +1139,13 @@
    "evento": "insert",
    "tabela": "auth.users",
    "funcao": "handle_new_user"
+  },
+  {
+   "nome": "perfil_do_usuario_novo",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "auth.users",
+   "funcao": "private"
   },
   {
    "nome": "trg_benchmarks_setoriais_updated_at",
