@@ -78,3 +78,5 @@ inventario/estado/
 /.tools/repo-automation/
 /.tools/graphify/local-state/
 /.tools/graphify/.venv/
+
+publication-parity.json

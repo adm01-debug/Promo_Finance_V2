@@ -4,7 +4,7 @@
 > `estado-real.yml` roda `--check` e abre PR quando este arquivo divergir do bloco
 > `# docs:` de cada workflow. Para mudar o que está aqui, mude o bloco no YAML.
 
-**25 workflows — 11 com bloco `# docs:`, 14 sem.**
+**26 workflows — 12 com bloco `# docs:`, 14 sem.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -15,6 +15,7 @@
 | Contexto para agentes de IA (10 min) | [`contexto.yml`](../../.github/workflows/contexto.yml) | push em main que toque código, banco, scripts das automações ou docs/contexto/regras/manual/; a cada 10 min (minuto 7); dispatch | branch contexto com docs/contexto/{codigo,supabase,regras}/ regerados das três fontes de verdade (código em main, banco oficial bwwbeyolnnzppeuhgkcd, código+migrations+manual/) e docs/contexto/00-INDEX.md montado a partir dos manifests | falha fatal de produtor reprova o workflow; fontes com artefato publicam e as demais mantêm a última versão | ninguém (a branch contexto é a prova; errors.md em supabase/ lista seções com falha) | 5602.1 | 1.4% |
 | Estado real (CI e edge functions) | [`estado-real.yml`](../../.github/workflows/estado-real.yml) | segunda 11:38 UTC (08:38 BRT), push em main que toque workflows ou supabase/functions, e dispatch | docs/ci/README.md, docs/ci/MATRIZ_EDGE_TABELA.md e docs/ci/kpi.json refeitos do estado real (YAML dos workflows, .from() das edge functions, API do Actions) | o job fica vermelho e os docs gerados continuam como estavam | PR automation/estado-real quando algum doc divergir, e a issue [kpi-actions] com o custo semanal | 433.4 | 34.3% |
 | Freio de atualização em massa | [`freio-atualizacoes.yml`](../../.github/workflows/freio-atualizacoes.yml) | push na main, agendado (a cada 15 min) e dispatch (com simulação) | no máximo 3 PRs que só receberam a main rodam a bateria pesada ao mesmo tempo | nada é adiado e a fila volta a se comportar como antes | Job Summary com as PRs mantidas, adiadas e retomadas | — | — |
+| Publicação das funções (main × canônico) | [`functions-publicacao-parity.yml`](../../.github/workflows/functions-publicacao-parity.yml) | segunda 06:40 UTC, push em main que toque supabase/functions, e dispatch | atestacao publication-parity.json (artifact): funcoes ausentes do canonico e funcoes cujo ultimo commit em main e posterior a publicacao | o job fica vermelho e lista as funções, com as duas datas | sem SUPABASE_ACCESS_TOKEN ou PROD_PROJECT_REF, emite warning e sai 0 | — | — |
 | Grafo do Graphify (diario) | [`graphify-diario.yml`](../../.github/workflows/graphify-diario.yml) | agendado (todo dia 06:17 UTC) e dispatch manual | graphify-out/GRAPH_REPORT.md e graphify-out/manifest.json regerados do codigo da main (graphify update, so AST, sem IA) | o job fica vermelho e o grafo guardado na main nao e atualizado | PR automation/graphify com o grafo novo (auto-merge quando a CI passar) | — | — |
 | Inventário do estado real (semanal) | [`inventario-estado.yml`](../../.github/workflows/inventario-estado.yml) | agendado (segunda 09:41 UTC), push em main que toque rotas/menu/edges/types/scripts do inventário, PR que toque os scripts (só testes) e dispatch | branch `inventario` com inventario/estado/{banco,rotas,edges}.json refeitos do banco oficial (somente leitura) e do código em main | o job fica vermelho e a branch `inventario` mantém a última versão publicada | ninguém (a branch é a prova; `alertas` dentro de banco.json lista o que está fora do lugar) | 876.8 | 66.7% |
 | Vigilância de versões RFB (upstream watch) | [`rfb-upstream-watch.yml`](../../.github/workflows/rfb-upstream-watch.yml) | segunda ~06:23 BRT (09:23 UTC) e dispatch manual | compara a tag mais recente e o hash do CHANGELOG.md de cada repositório ReceitaFederal/calculadora-rtc-* contra docs/receitafederal/rfb-changelog-state.json | o job fica vermelho só se a API do GitHub ou o raw.githubusercontent.com estiverem inacessíveis ou o push da branch automation/rfb-upstream-watch for rejeitado; divergência de versão não é falha, é issue | issue com a label rfb-upstream quando tag ou CHANGELOG.md mudar, e PR automation/rfb-upstream-watch atualizando o state file | — | — |
@@ -71,6 +72,13 @@
 - **Quando falha:** nada é adiado e a fila volta a se comportar como antes
 - **Quem é avisado:** Job Summary com as PRs mantidas, adiadas e retomadas
 
+### Publicação das funções (main × canônico) (`functions-publicacao-parity.yml`)
+
+- **Gatilho:** segunda 06:40 UTC, push em main que toque supabase/functions, e dispatch
+- **O que prova:** atestacao publication-parity.json (artifact): funcoes ausentes do canonico e funcoes cujo ultimo commit em main e posterior a publicacao
+- **Quando falha:** o job fica vermelho e lista as funções, com as duas datas
+- **Quem é avisado:** sem SUPABASE_ACCESS_TOKEN ou PROD_PROJECT_REF, emite warning e sai 0
+
 ### Grafo do Graphify (diario) (`graphify-diario.yml`)
 
 - **Gatilho:** agendado (todo dia 06:17 UTC) e dispatch manual
@@ -122,6 +130,9 @@
 | [`estado-real.yml`](../../.github/workflows/estado-real.yml) | **sem-bloco-docs** | workflow ainda sem bloco `# docs:` entra na lista de pendencias do README, nao reprova o job |
 | [`estado-real.yml`](../../.github/workflows/estado-real.yml) | **kpi-sem-timing** | a duracao vem de run_started_at/updated_at porque /timing devolve billable vazio em repo publico |
 | [`freio-atualizacoes.yml`](../../.github/workflows/freio-atualizacoes.yml) | **check cancelado em PR só atualizada** | a bateria foi adiada; roda quando abre vaga (PR com auto-merge) ou com "Re-run jobs", e até lá o merge fica bloqueado |
+| [`functions-publicacao-parity.yml`](../../.github/workflows/functions-publicacao-parity.yml) | **sem-created-at** | o inventário remoto sem data entra como "sem comparação" |
+| [`functions-publicacao-parity.yml`](../../.github/workflows/functions-publicacao-parity.yml) | **sobrando** | função publicada que saiu da main é listada, não reprova |
+| [`functions-publicacao-parity.yml`](../../.github/workflows/functions-publicacao-parity.yml) | **unidade** | os 12 casos rodam com dados simulados (node --test), sem rede |
 | [`inventario-estado.yml`](../../.github/workflows/inventario-estado.yml) | **sem-publicacao** | "nada mudou" significa que o conteúdo é igual ao publicado fora dos carimbos de data e da telemetria rolante do cron |
 | [`inventario-estado.yml`](../../.github/workflows/inventario-estado.yml) | **sem-token** | sem o secret SUPABASE_ACCESS_TOKEN o job falha de propósito — sem ele não há estado real do banco para inventariar |
 
