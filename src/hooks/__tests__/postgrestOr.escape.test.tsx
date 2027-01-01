@@ -74,7 +74,7 @@ describe('E-053 — `.or()` com texto do usuário', () => {
     [
       'trilha financeira',
       () => useTrilhaAuditoria('financeira', { busca: MALICIOSO }),
-      `tabela.ilike.${TERMO},operacao.ilike.${TERMO}`,
+      `tabela.ilike.${TERMO},acao.ilike.${TERMO}`,
     ],
     [
       'trilha do sistema',
@@ -110,6 +110,6 @@ describe('E-053 — `.or()` com texto do usuário', () => {
 
   it('curinga digitado é literal, não "qualquer coisa"', async () => {
     const or = await orDe(() => useTrilhaAuditoria('financeira', { busca: '50%' }));
-    expect(or).toBe('tabela.ilike."%50\\\\%%",operacao.ilike."%50\\\\%%"');
+    expect(or).toBe('tabela.ilike."%50\\\\%%",acao.ilike."%50\\\\%%"');
   });
 });

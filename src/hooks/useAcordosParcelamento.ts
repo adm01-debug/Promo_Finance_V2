@@ -275,38 +275,19 @@ export function useAcordosParcelamento() {
 
       // Acordo cancelado: a conta volta a ser cobrada pela régua automática.
       const contasParaReverter = acordoCancelado.contas_receber_ids ?? [];
-      if (contasParaReverter.length === 0) return { contasPresas: 0 };
+      if (contasParaReverter.length > 0) {
+        const { error: revertError } = await supabase
+          .from('contas_receber')
+          .update({ status: 'pendente' })
+          .in('id', contasParaReverter)
+          .eq('status', 'em_acordo');
 
-      const { error: revertError } = await supabase
-        .from('contas_receber')
-        .update({ status: 'pendente' })
-        .in('id', contasParaReverter)
-        .eq('status', 'em_acordo');
-      if (revertError)
-        logger.error('Erro ao reverter status das contas do acordo cancelado:', revertError);
-
-      // Zero linhas acima pode ser o certo (conta já paga). O que não pode é sobrar
-      // conta em acordo: ela fica fora da régua e ninguém a cobra.
-      const { data: presas, error: erroConferencia } = await supabase
-        .from('contas_receber')
-        .select('id')
-        .in('id', contasParaReverter)
-        .eq('status', 'em_acordo');
-      if (erroConferencia) logger.error('Erro ao conferir as contas do acordo:', erroConferencia);
-      return { contasPresas: presas?.length ?? contasParaReverter.length };
-    },
-    onSuccess: ({ contasPresas }) => {
-      queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
-      if (contasPresas > 0) {
-        toast.warning('Acordo cancelado, mas o título não voltou para a cobrança', {
-          description:
-            contasPresas === 1
-              ? '1 conta segue "em acordo". Cobre à mão até ela ser liberada.'
-              : `${contasPresas} contas seguem "em acordo". Cobre à mão até elas serem liberadas.`,
-        });
-        return;
+        if (revertError)
+          logger.error('Erro ao reverter status das contas do acordo cancelado:', revertError);
       }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['acordos-parcelamento'] });
       toast.success('Acordo cancelado');
     },
     onError: (error: unknown) => {

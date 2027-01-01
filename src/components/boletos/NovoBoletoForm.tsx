@@ -19,8 +19,6 @@ import { EmpresaActionPicker } from '@/components/empresa/EmpresaActionPicker';
 import { empresasParaCandidatas } from '@/lib/tributario/empresa-candidata';
 import { useRbt12PorEmpresa } from '@/hooks/financial/useRbt12PorEmpresa';
 import { useMargemPorEmpresa } from '@/hooks/financial/useMargemPorEmpresa';
-import { useRascunhoEstado } from '@/hooks/useRascunhoEstado';
-import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
 
 interface NovoBoletoFormProps {
   onClose: () => void;
@@ -38,7 +36,7 @@ interface NovoBoletoFormProps {
   contasBancarias:
     | Array<{ id: string; banco: string; agencia: string; conta: string; empresa_id: string }>
     | undefined;
-  onSubmit: (data: NovoBoletoData, opcoes?: { onSuccess?: () => void }) => void;
+  onSubmit: (data: NovoBoletoData) => void;
   isCreating: boolean;
 }
 
@@ -78,14 +76,6 @@ export function NovoBoletoForm({
   const searchParams = new URLSearchParams(window.location.search);
   const prefillReceberId = searchParams.get('receber_id');
   const prefillPagarId = searchParams.get('pagar_id');
-
-  // Boleto aberto a partir de uma conta já vem preenchido: não usa rascunho.
-  const rascunho = useRascunhoEstado({
-    tipo: 'boleto',
-    valores: formData,
-    sujo: Object.values(formData).some((campo) => campo !== ''),
-    ativo: !prefillReceberId && !prefillPagarId,
-  });
 
   const { data: prefillData } = useQuery({
     queryKey: ['boleto-prefill', prefillReceberId, prefillPagarId],
@@ -155,9 +145,7 @@ export function NovoBoletoForm({
       toast.error('Informe um valor maior que zero');
       return;
     }
-    // A tela fecha antes da resposta do provedor: se ele recusar, o rascunho fica.
-    rascunho.guardar();
-    const boleto: NovoBoletoData = {
+    onSubmit({
       sacado_nome: formData.sacado_nome,
       sacado_cpf_cnpj: formData.sacado_cpf_cnpj,
       valor,
@@ -168,21 +156,12 @@ export function NovoBoletoForm({
       conta_receber_id: formData.conta_receber_id || undefined,
       conta_pagar_id: formData.conta_pagar_id || undefined,
       provider: 'asaas',
-    };
-    onSubmit(boleto, { onSuccess: rascunho.limpar });
+    });
     onClose();
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 p-4">
-      <RascunhoBanner
-        em={rascunho.oferta?.ts ?? null}
-        onRecuperar={() => {
-          if (rascunho.oferta) setFormData(rascunho.oferta.valores);
-          rascunho.aceitar();
-        }}
-        onDescartar={rascunho.limpar}
-      />
       <div className="grid grid-cols-2 gap-4">
         <div className="col-span-2">
           <Label htmlFor="sacado_nome">Pagador/Recebedor</Label>

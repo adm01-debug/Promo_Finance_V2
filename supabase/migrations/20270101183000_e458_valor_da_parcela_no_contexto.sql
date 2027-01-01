@@ -112,6 +112,11 @@ BEGIN
     'gatilho', v_psp.gatilho,
     'liberada', v_psp.liberacao_status = 'liberada',
     'prioridade_supply', v_psp.prioridade,
+    -- `valor` sem sufixo é o nome que as regras R-01 leem (`valor > 0`: parcela
+    -- quitada pelo crédito do fornecedor não vira tarefa); os demais nomes ficam
+    -- como estão. Sem esta chave a regra descartava toda parcela e nenhuma tarefa
+    -- nascia no quadro Contas a Pagar.
+    'valor', COALESCE(v_valor, v_psp.valor_solicitado),
     'valor_parcela', COALESCE(v_valor, v_psp.valor_solicitado),
     'valor_parcela_texto', replace(replace(replace(
         to_char(COALESCE(v_valor, v_psp.valor_solicitado), 'FM999,999,999,990.00'), ',', '#'), '.', ','), '#', '.'),

@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { exigirEmpresa } from '@/lib/escopoEmpresa';
-import { buscarNomesUsuarios, rotuloUsuario } from '@/lib/nomesUsuarios';
 
 export interface AuditoriaLancamentoRow {
   id: string;
@@ -37,7 +36,7 @@ export function useAuditoriaLancamentos(params: UseAuditoriaLancamentosParams) {
     queryFn: async (): Promise<AuditoriaLancamentoRow[]> => {
       let query = supabase
         .from('auditoria_financeira')
-        .select('*')
+        .select('*, usuario:profiles!user_id(full_name, email)')
         .eq('empresa_id', exigirEmpresa(empresaId))
         .order('created_at', { ascending: false })
         .limit(limit);
@@ -56,7 +55,6 @@ export function useAuditoriaLancamentos(params: UseAuditoriaLancamentosParams) {
       if (error) throw error;
 
       const rows = (data || []) as unknown as AuditoriaLancamentoRow[];
-      const nomes = await buscarNomesUsuarios(rows.map((r) => r.user_id));
 
       // Enriquecer com numero_lancamento/historico/data
       const enriched = rows.map((r) => {
@@ -64,9 +62,18 @@ export function useAuditoriaLancamentos(params: UseAuditoriaLancamentosParams) {
         const antigos = (r.dados_antigos || {}) as Record<string, unknown>;
         const src = Object.keys(novos).length ? novos : antigos;
 
+        // Resolve o nome do usuário a partir da join
+        const userProfile = r.usuario as unknown as {
+          full_name: string | null;
+          email: string | null;
+        } | null;
+        const usuarioNome = userProfile
+          ? userProfile.full_name || userProfile.email || 'Sistema'
+          : 'Sistema';
+
         return {
           ...r,
-          usuario: rotuloUsuario(nomes, r.user_id),
+          usuario: usuarioNome,
           numero_lancamento: (src.numero_lancamento as number) ?? null,
           historico: (src.historico as string) ?? null,
           data_lancamento: (src.data_lancamento as string) ?? null,

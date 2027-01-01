@@ -111,13 +111,14 @@ async function logAttempt(args: {
       error_code: args.errCode,
       error_message: args.errMsg,
       duration_ms: Date.now() - args.t0,
-      event_type: args.success ? 'login_succeeded' : 'login_failed',
+      ip_address: args.ip ?? null,
+      user_agent: args.ua ?? null,
       app_redirect: args.appRedirect ?? null,
-      // A tabela não tem coluna de IP nem de navegador: vão no contexto.
-      context: { ...args.context, ip_address: args.ip ?? null, user_agent: args.ua ?? null },
     };
-    const { error } = await admin.from('sso_login_attempts').insert(row);
-    if (error) log.warn('tentativa de SSO não registrada', { error_message: error.message });
+    if (args.context && Object.keys(args.context).length > 0) {
+      row.context = args.context;
+    }
+    await admin.from('sso_login_attempts').insert(row);
   } catch {
     /* não propagar */
   }

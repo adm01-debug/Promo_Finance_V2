@@ -17,7 +17,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(40);
+SELECT plan(41);
 
 -- No cluster do replay (scripts/db/replay-migrations.sh)
 -- `configuracoes_duplicidade.campos_validacao` nasce text[]; em produção é jsonb,
@@ -242,6 +242,15 @@ SELECT ok(pg_temp.receber(ev3, 'pagamento.solicitado', pg_temp.evento_supply(
 SELECT is((SELECT array_agg(t.responsavel_id ORDER BY t.chave_idempotencia) FROM public.tarefas t, _fx
             WHERE t.tipo = 'pagar_fornecedor' AND t.compra_id = oc3),
   (SELECT ARRAY[diretora, diretora] FROM _fx), 'as duas parcelas seguem a alçada do total da OC');
+
+-- E458: a condição da R-01 tem `valor > 0`, mas o contexto do pagamento não
+-- trazia a chave `valor`; `tarefas_avaliar_folha` lia nulo, respondia falso e
+-- nenhuma parcela virava tarefa — o quadro Contas a Pagar ficou vazio em produção.
+-- O contexto tem de entregar o valor da parcela com esse nome.
+SELECT ok((private.tarefas_contexto_pagamento(
+            (SELECT jsonb_build_object('supply_pedido_compra_id', oc1, 'parcela', 1) FROM _fx),
+            '{}'::jsonb) ? 'valor'),
+  'contexto do pagamento traz a chave `valor` que a regra R-01 confere');
 
 -- Soma do dia do mesmo fornecedor: a 1ª OC de R$ 3.000 é do analista; a 2ª, que
 -- leva o dia a R$ 6.000, é da diretora.
