@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2256622204d6e028279d6da0f9949fa4b99f8ffc` (2027-01-01T06:16:39-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d035205ad64a220825c2424e42ee493e10e5f65e` (2027-01-01T15:06:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3516), SQL (1506), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3516), SQL (1509), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5712 |
+| arquivos_total | 5715 |
 | arquivos_codigo | 3669 |
 | linhas_codigo | 613017 |
 | rotas | 138 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 368 |
 | edge_functions | 127 |
 | tabelas | 399 |
-| migrations | 1333 |
+| migrations | 1334 |
 | cron_jobs | 42 |
-| testes | 1164 |
+| testes | 1165 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `d035205` feat(e708): alçada de pagamento não se forja (#1574)
 - 2027-01-01 `2256622` feat(e272): nf.autorizada chega ao champions e ao supply (#1528)
 - 2027-01-01 `1666237` feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)
 - 2027-01-01 `59ecb2e` fix: acordo cancelado devolve o título para a cobrança (#1550)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `e798c54` feat: histórico financeiro volta a ser gravado (#1559)
 - 2027-01-01 `52d3dbf` fix: chave PIX validada de novo no Singu volta a valer (#1558)
 - 2027-01-01 `da2ecea` fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)
-- 2026-12-31 `2402fba` feat: boleto novo guarda rascunho até a emissão dar certo (#1555)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1333,
+ "migrations": 1334,
  "seeds": [],
  "avisos": [
   "255 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -985,6 +985,13 @@
    "nome": "trg_assinatura_grava_valor_visto",
    "quando": "before",
    "evento": "insert",
+   "tabela": "aprovacao_assinaturas",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_assinatura_so_pela_aprovacao",
+   "quando": "before",
+   "evento": "insert or update or delete",
    "tabela": "aprovacao_assinaturas",
    "funcao": "private"
   },
@@ -8972,6 +8979,7 @@
    "triggers": [
     "trg_assinatura_devolucao_na_alcada",
     "trg_assinatura_grava_valor_visto",
+    "trg_assinatura_so_pela_aprovacao",
     "trg_dupla_avisa"
    ],
    "sem_rls": false,

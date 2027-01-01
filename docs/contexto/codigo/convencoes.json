@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e708): alçada de pagamento não se forja (#1574)",
    "feat(e272): nf.autorizada chega ao champions e ao supply (#1528)",
    "feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)",
    "fix: acordo cancelado devolve o título para a cobrança (#1550)",
-   "fix: usuário novo nasce com perfil [DDL] (#1543)",
-   "fix(e273): alçada limita leitura a quem está na alçada e alerta vai ao admin; migrations renomeadas (#1572)"
+   "fix: usuário novo nasce com perfil [DDL] (#1543)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

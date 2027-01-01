@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2256622204d6e028279d6da0f9949fa4b99f8ffc",
+  "commit": "d035205ad64a220825c2424e42ee493e10e5f65e",
   "branch": "main",
-  "data_commit": "2027-01-01T06:16:39-03:00",
+  "data_commit": "2027-01-01T15:06:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d035205",
+    "data": "2027-01-01",
+    "assunto": "feat(e708): alçada de pagamento não se forja (#1574)"
+   },
    {
     "sha": "2256622",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "91ca70d",
     "data": "2026-12-31",
     "assunto": "fix: baixa em massa lança só o que falta do título (#1546)"
-   },
-   {
-    "sha": "ff65f26",
-    "data": "2026-12-31",
-    "assunto": "fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)"
    }
   ],
-  "arquivos_mudados_7d": 1483,
+  "arquivos_mudados_7d": 1480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 150
+    "mudancas": 149
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 93
+    "mudancas": 94
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5712,
+  "arquivos_total": 5715,
   "arquivos_codigo": 3669,
   "linhas_codigo": 613017,
   "rotas": 138,
@@ -322,9 +322,9 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 399,
-  "migrations": 1333,
+  "migrations": 1334,
   "cron_jobs": 42,
-  "testes": 1164,
+  "testes": 1165,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284

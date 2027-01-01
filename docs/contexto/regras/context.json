@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2256622204d6e028279d6da0f9949fa4b99f8ffc",
+  "sha": "d035205ad64a220825c2424e42ee493e10e5f65e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 09:18 UTC",
-  "files_total": 5745,
-  "code_files": 5176,
-  "code_lines": 764240
+  "generated_at": "2027-01-01 18:07 UTC",
+  "files_total": 5748,
+  "code_files": 5179,
+  "code_lines": 764948
  },
  "version": "1.3.2",
- "facts_hash": "36e2db8184af214b",
+ "facts_hash": "7ab489719df00985",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1954,
    ".tsx": 1561,
-   ".sql": 1506,
+   ".sql": 1509,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -52445,7 +52445,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; v_substituto boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON …",
@@ -55838,7 +55838,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; IF NEW.conta_pagar_id IS NOT N …",
@@ -56804,7 +56804,7 @@
     "args": "p_conta_pagar_id uuid, p_motivo text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_solicitacao uuid; BEGIN IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio')) OR NOT EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND public.empresa_acessivel(c.empresa_id)) THEN RAISE EXCEPTION 'Só a Diretora Financeira ou um sócio cancela a liberação' USING ERRCODE = '42501'; END IF; IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN RAISE EXCEPTION 'Diga o motivo do cancelamento' USING ERRCODE = '22023'; END IF; PERFORM 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id FOR UPDATE; IF EXISTS (SELECT 1 FROM pub …",
@@ -57454,21 +57454,6 @@
      "contas_pagar"
     ]
    },
-   "forn": {
-    "args": "p_nome text",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v uuid; BEGIN SELECT id INTO v FROM _f WHERE nome = p_nome; IF v IS NULL THEN INSERT INTO _f (nome, cnpj) VALUES (p_nome, nextval('pg_temp.seq_cnpj')::text || '000199') RETURNING id INTO v; INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT f.id, '_t ' || p_nome, f.cnpj, x.empresa FROM _f f, _fx x WHERE f.id = v; END IF; RETURN v; END",
-    "raises": [],
-    "tables": [
-     "_f",
-     "fornecedores",
-     "v"
-    ]
-   },
    "id": {
     "args": "p text",
     "returns": "uuid",
@@ -57493,6 +57478,49 @@
     "raises": [],
     "tables": [
      "solicitacoes_aprovacao"
+    ]
+   },
+   "solta": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "assinaturas": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_nao_se_forja.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(CASE a.user_id WHEN f.analista THEN 'analista' WHEN f.diretora THEN 'diretora' ELSE 'lanca' END, ', ' ORDER BY 1), 'ninguém') FROM public.aprovacao_assinaturas a JOIN _fx f ON true WHERE a.solicitacao_id = pg_temp.sol(p_nome)",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "aprovacao_assinaturas"
+    ]
+   },
+   "forn": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid; BEGIN SELECT id INTO v FROM _f WHERE nome = p_nome; IF v IS NULL THEN INSERT INTO _f (nome, cnpj) VALUES (p_nome, nextval('pg_temp.seq_cnpj')::text || '000199') RETURNING id INTO v; INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT f.id, '_t ' || p_nome, f.cnpj, x.empresa FROM _f f, _fx x WHERE f.id = v; END IF; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_f",
+     "fornecedores",
+     "v"
     ]
    },
    "muda": {
@@ -57799,20 +57827,6 @@
      "_l",
      "transacoes_bancarias",
      "v"
-    ]
-   },
-   "solta": {
-    "args": "p text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p",
-    "raises": [],
-    "tables": [
-     "_l",
-     "transacoes_bancarias"
     ]
    },
    "solta_linha": {
@@ -70358,6 +70372,7 @@
    "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
    "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
    "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+   "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -70367,6 +70382,7 @@
    "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+   "supabase/tests/sql/alcada_nao_se_forja.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
@@ -70453,6 +70469,7 @@
    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
    "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
    "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql",
+   "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -87792,6 +87809,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.assinatura_so_pela_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "aprovacao_assinaturas",
+    "objkind": "table",
+    "roles": "authenticated, anon, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "aprovacao_assinaturas",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -89908,6 +89981,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "aprovacao_assinaturas",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
    }
   ],
   "raises": [
@@ -91447,36 +91536,6 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "Só a Diretora Financeira ou um sócio cancela a liberação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "Diga o motivo do cancelamento",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "O pagamento já saiu ou está saindo",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "Este pagamento não foi liberado por dois substitutos",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "solicitacao_registro_da_alcada",
-    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "solicitacao_registro_da_alcada",
-    "msg": "O pagamento é aprovado pela tela de aprovações",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
     "function": "assinatura_devolucao_na_alcada",
     "msg": "alcada_insuficiente",
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
@@ -91534,46 +91593,6 @@
    {
     "function": "contas_pagar_alcada_aprovacao",
     "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "ja_assinou",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
@@ -91935,6 +91954,16 @@
     "function": "contas_receber_cancelado_vira_credito",
     "msg": "motivo_obrigatorio",
     "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "assinatura_so_pela_aprovacao",
+    "msg": "A assinatura sai da tela de aprovações",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "function": "assinatura_so_pela_aprovacao",
+    "msg": "Assinatura não muda e não se apaga",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
    },
    {
     "function": "acesso_login_exigir_admin",
@@ -92565,6 +92594,76 @@
     "function": "tarefas_varrer_atrasos",
     "msg": "varrer_atrasos_sem_data",
     "src": "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "O pagamento é aprovado pela tela de aprovações",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "ja_assinou",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Só a Diretora Financeira ou um sócio cancela a liberação",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Diga o motivo do cancelamento",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "O pagamento já saiu ou está saindo",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Este pagamento não foi liberado por dois substitutos",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
    }
   ],
   "seed": [
@@ -106125,8 +106224,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1333,
-   "lines": 142401,
+   "files": 1334,
+   "lines": 142710,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -106281,8 +106380,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 61,
-   "lines": 11506,
+   "files": 62,
+   "lines": 11664,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106299,6 +106398,7 @@
     "supabase/tests/sql/acordo_cancelado_volta_a_cobrar.test.sql",
     "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
     "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+    "supabase/tests/sql/alcada_nao_se_forja.test.sql",
     "supabase/tests/sql/alcada_pela_api.test.sql",
     "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
     "supabase/tests/sql/arquivar_linha_removida.test.sql",
@@ -106359,8 +106459,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 30,
-   "lines": 6164,
+   "files": 31,
+   "lines": 6405,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106396,7 +106496,8 @@
     "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
     "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
     "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
-    "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql"
+    "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql",
+    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
    ]
   }
  ],
@@ -206082,6 +206183,10 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+    "call": "asaas"
+   },
+   {
     "file": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "call": "asaas"
    },
@@ -206099,6 +206204,10 @@
    },
    {
     "file": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "call": "asaas"
    }
   ],
@@ -221951,7 +222060,7 @@
     "args": "p_solicitacao_id uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_conta_pagar_id uuid; v_empresa_id uuid; v_solicitante_id uuid; v_fornecedor_id uuid; v_categoria_id uuid; v_valor numeric; v_lancador_id uuid; v_valor_alcada numeric; v_fornecedor text; v_linhas integer; v_assinaturas integer; v_quorum integer; v_substituto boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'not_authenticated' USING ERRCODE = '42501'; END IF; SELECT s.conta_pagar_id, cp.empresa_id, s.user_id, cp.fornecedor_id, cp.categoria_id, cp.valor, cp.user_id INTO v_conta_pagar_id, v_empresa_id, v_solicitante_id, v_fornecedor_id, v_categoria_id, v_valor, v_lancador_id FROM public.solicitacoes_aprovacao s LEFT JOIN public.contas_pagar cp ON …",
@@ -225344,7 +225453,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF NOT private.sessao_da_api() THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN IF v_uid IS NOT NULL THEN NEW.user_id := v_uid; NEW.solicitado_por := v_uid; END IF; NEW.status := 'pendente'; NEW.aprovado_por := NULL; NEW.aprovado_em := NULL; NEW.solicitado_em := clock_timestamp(); RETURN NEW; END IF; IF NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501'; END IF; IF NEW.conta_pagar_id IS NOT N …",
@@ -226310,7 +226419,7 @@
     "args": "p_conta_pagar_id uuid, p_motivo text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_solicitacao uuid; BEGIN IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio')) OR NOT EXISTS (SELECT 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id AND public.empresa_acessivel(c.empresa_id)) THEN RAISE EXCEPTION 'Só a Diretora Financeira ou um sócio cancela a liberação' USING ERRCODE = '42501'; END IF; IF length(btrim(COALESCE(p_motivo, ''))) < 5 THEN RAISE EXCEPTION 'Diga o motivo do cancelamento' USING ERRCODE = '22023'; END IF; PERFORM 1 FROM public.contas_pagar c WHERE c.id = p_conta_pagar_id FOR UPDATE; IF EXISTS (SELECT 1 FROM pub …",
@@ -226960,21 +227069,6 @@
      "contas_pagar"
     ]
    },
-   "forn": {
-    "args": "p_nome text",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "DECLARE v uuid; BEGIN SELECT id INTO v FROM _f WHERE nome = p_nome; IF v IS NULL THEN INSERT INTO _f (nome, cnpj) VALUES (p_nome, nextval('pg_temp.seq_cnpj')::text || '000199') RETURNING id INTO v; INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT f.id, '_t ' || p_nome, f.cnpj, x.empresa FROM _f f, _fx x WHERE f.id = v; END IF; RETURN v; END",
-    "raises": [],
-    "tables": [
-     "_f",
-     "fornecedores",
-     "v"
-    ]
-   },
    "id": {
     "args": "p text",
     "returns": "uuid",
@@ -226999,6 +227093,49 @@
     "raises": [],
     "tables": [
      "solicitacoes_aprovacao"
+    ]
+   },
+   "solta": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p",
+    "raises": [],
+    "tables": [
+     "_l",
+     "transacoes_bancarias"
+    ]
+   },
+   "assinaturas": {
+    "args": "p_nome text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/alcada_nao_se_forja.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT COALESCE(string_agg(CASE a.user_id WHEN f.analista THEN 'analista' WHEN f.diretora THEN 'diretora' ELSE 'lanca' END, ', ' ORDER BY 1), 'ninguém') FROM public.aprovacao_assinaturas a JOIN _fx f ON true WHERE a.solicitacao_id = pg_temp.sol(p_nome)",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "aprovacao_assinaturas"
+    ]
+   },
+   "forn": {
+    "args": "p_nome text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/alcada_pela_api.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid; BEGIN SELECT id INTO v FROM _f WHERE nome = p_nome; IF v IS NULL THEN INSERT INTO _f (nome, cnpj) VALUES (p_nome, nextval('pg_temp.seq_cnpj')::text || '000199') RETURNING id INTO v; INSERT INTO public.fornecedores (id, razao_social, cnpj, empresa_id) SELECT f.id, '_t ' || p_nome, f.cnpj, x.empresa FROM _f f, _fx x WHERE f.id = v; END IF; RETURN v; END",
+    "raises": [],
+    "tables": [
+     "_f",
+     "fornecedores",
+     "v"
     ]
    },
    "muda": {
@@ -227305,20 +227442,6 @@
      "_l",
      "transacoes_bancarias",
      "v"
-    ]
-   },
-   "solta": {
-    "args": "p text",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/sql/asaas_uma_vez_no_caixa.test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT CASE WHEN conciliada THEN 'ligada' ELSE 'solta' END FROM public.transacoes_bancarias t JOIN _l l ON l.id = t.id WHERE l.nome = p",
-    "raises": [],
-    "tables": [
-     "_l",
-     "transacoes_bancarias"
     ]
    },
    "solta_linha": {
@@ -230602,36 +230725,6 @@
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
    },
    {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "Só a Diretora Financeira ou um sócio cancela a liberação",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "Diga o motivo do cancelamento",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "O pagamento já saiu ou está saindo",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "cancelar_liberacao_dupla",
-    "msg": "Este pagamento não foi liberado por dois substitutos",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "solicitacao_registro_da_alcada",
-    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
-    "function": "solicitacao_registro_da_alcada",
-    "msg": "O pagamento é aprovado pela tela de aprovações",
-    "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
-   },
-   {
     "function": "assinatura_devolucao_na_alcada",
     "msg": "alcada_insuficiente",
     "src": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql"
@@ -230689,46 +230782,6 @@
    {
     "function": "contas_pagar_alcada_aprovacao",
     "msg": "Pagamento acima da alçada exige aprovação",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "not_authenticated",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_nao_pendente",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_sem_conta_pagar",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "autoaprovacao_nao_permitida",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "alcada_insuficiente",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "ja_assinou",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "conta_pagar_inacessivel",
-    "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
-   },
-   {
-    "function": "aprovar_solicitacao_pagamento",
-    "msg": "solicitacao_inacessivel",
     "src": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql"
    },
    {
@@ -231090,6 +231143,16 @@
     "function": "contas_receber_cancelado_vira_credito",
     "msg": "motivo_obrigatorio",
     "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "assinatura_so_pela_aprovacao",
+    "msg": "A assinatura sai da tela de aprovações",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "function": "assinatura_so_pela_aprovacao",
+    "msg": "Assinatura não muda e não se apaga",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
    },
    {
     "function": "acesso_login_exigir_admin",
@@ -231720,6 +231783,76 @@
     "function": "tarefas_varrer_atrasos",
     "msg": "varrer_atrasos_sem_data",
     "src": "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "Quem pediu, quando pediu e a conta do pedido não mudam",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "solicitacao_registro_da_alcada",
+    "msg": "O pagamento é aprovado pela tela de aprovações",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "not_authenticated",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_nao_pendente",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_sem_conta_pagar",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "autoaprovacao_nao_permitida",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "alcada_insuficiente",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "ja_assinou",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "conta_pagar_inacessivel",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "aprovar_solicitacao_pagamento",
+    "msg": "solicitacao_inacessivel",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Só a Diretora Financeira ou um sócio cancela a liberação",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Diga o motivo do cancelamento",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "O pagamento já saiu ou está saindo",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "function": "cancelar_liberacao_dupla",
+    "msg": "Este pagamento não foi liberado por dois substitutos",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
    }
   ],
   "db_generated": [
@@ -242934,6 +243067,7 @@
    "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
    "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
    "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
+   "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -242941,6 +243075,7 @@
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/tests/sql/alcada_aprovacao_contas_pagar.test.sql",
    "supabase/tests/sql/alcada_diretora_financeira.test.sql",
+   "supabase/tests/sql/alcada_nao_se_forja.test.sql",
    "supabase/tests/sql/alcada_pela_api.test.sql",
    "supabase/tests/sql/alerta_decisao_atrasada.test.sql",
    "supabase/tests/sql/arquivar_linha_removida.test.sql",
@@ -242977,7 +243112,8 @@
    "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
    "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
-   "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql"
+   "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql",
+   "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -260501,6 +260637,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.assinatura_so_pela_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "aprovacao_assinaturas",
+    "objkind": "table",
+    "roles": "authenticated, anon, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "aprovacao_assinaturas",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -262617,6 +262809,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "aprovacao_assinaturas",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "auditoria_financeira",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
    }
   ],
   "guards": [
@@ -369606,6 +369814,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql": {
+   "path": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+   "lines": 309,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -369768,6 +369984,12 @@
    "side_effects": [
     "asaas"
    ],
+   "uses_service_role": true
+  },
+  "supabase/tests/sql/alcada_nao_se_forja.test.sql": {
+   "path": "supabase/tests/sql/alcada_nao_se_forja.test.sql",
+   "lines": 158,
+   "is_test": true,
    "uses_service_role": true
   },
   "supabase/tests/sql/alcada_pela_api.test.sql": {
@@ -370411,13 +370633,32 @@
     "v_resta := p_horas * interval '1 hour';"
    ],
    "uses_service_role": true
+  },
+  "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql": {
+   "path": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
+   "lines": 241,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "2256622204d6e028279d6da0f9949fa4b99f8ffc",
+  "sha": "d035205ad64a220825c2424e42ee493e10e5f65e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "d035205",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e708): alçada de pagamento não se forja (#1574)",
+    "files": [
+     "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+     "supabase/tests/sql/alcada_nao_se_forja.test.sql",
+     "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+    ]
+   },
    {
     "sha": "2256622",
     "date": "2027-01-01",
@@ -370804,16 +371045,6 @@
      "src/pages/Integracoes.tsx",
      "src/pages/tributario/OportunidadesElisao.tsx"
     ]
-   },
-   {
-    "sha": "5ec6a0c",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)",
-    "files": [
-     "src/components/providers/NavigationTracker.tsx",
-     "src/components/providers/__tests__/NavigationTracker.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -370828,6 +371059,18 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/alcada_nao_se_forja.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
+    1
    ],
    [
     ".promo-tarefas.lock",
@@ -370883,18 +371126,6 @@
    ],
    [
     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelColaboracao.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/hooks/tasks/workItemMachine.ts",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
     1
    ]
   ]

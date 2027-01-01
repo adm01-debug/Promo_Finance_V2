@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2256622204` · branch `main` · 2027-01-01 09:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d035205ad6` · branch `main` · 2027-01-01 18:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1229,7 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `singu_chave_pix` | fornecedor.chave_pix.validada sem titular, gravação ou data da validação | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
-| … +231 linhas — lista completa em `context.json` | | |
+| … +233 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -7013,7 +7013,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +93 linhas — lista completa em `context.json` | |
+| … +95 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 
