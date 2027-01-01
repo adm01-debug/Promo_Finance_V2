@@ -38,7 +38,6 @@ export function TaskTitleField({ value, onChange, onBlur, error, id = 'new-task-
 
       <Input
         id={id}
-        aria-label="Título da tarefa"
         autoFocus
         value={value}
         maxLength={TITLE_MAX}

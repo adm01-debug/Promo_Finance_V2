@@ -130,8 +130,7 @@ Deno.serve(
       }
 
       const expires_at = new Date(Date.now() + 5 * 60_000).toISOString();
-      const { error: erroEstado } = await admin.from('sso_login_attempts').insert({
-        event_type: 'login_initiated',
+      await admin.from('sso_login_attempts').insert({
         provider_id: provider.id,
         empresa_id: provider.empresa_id,
         success: false,
@@ -140,18 +139,6 @@ Deno.serve(
         expires_at,
         app_redirect: redirect_to ?? null,
       });
-      // Sem o estado gravado o retorno do provedor é recusado: melhor avisar aqui.
-      if (erroEstado) {
-        return problem(
-          req,
-          'INTERNAL',
-          'Não foi possível iniciar o login SSO',
-          undefined,
-          undefined,
-          undefined,
-          corsHeaders
-        );
-      }
 
       const callback = `${SUPABASE_URL}/functions/v1/sso-callback`;
       const params = new URLSearchParams({

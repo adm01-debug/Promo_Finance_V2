@@ -228,15 +228,17 @@ export function MFASettings() {
                 </div>
                 <div className="flex items-center gap-3">
                   <IpMaskToggle />
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="text-destructive"
-                    onClick={revokeAllOtherSessions}
-                  >
-                    <LogOut className="h-4 w-4 mr-2" />
-                    Encerrar Outras
-                  </Button>
+                  {sessions.length > 1 && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-destructive"
+                      onClick={revokeAllOtherSessions}
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Encerrar Outras
+                    </Button>
+                  )}
                 </div>
               </div>
             </CardHeader>

@@ -49,7 +49,7 @@ test.describe('Autenticação', () => {
 
       let authRequestObserved = false;
       page.on('request', (request) => {
-        if (/\/(auth\/v1\/token|functions\/v1\/entrar)$/.test(new URL(request.url()).pathname)) {
+        if (new URL(request.url()).pathname.endsWith('/auth/v1/token')) {
           authRequestObserved = true;
         }
       });

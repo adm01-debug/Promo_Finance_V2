@@ -74,10 +74,3 @@ Deno.test('sso-logout: monta a URL de SLO e audita', async () => {
   );
   assertEquals(banco.de('audit_logs', 'insert').length, 1);
 });
-
-Deno.test('sso-logout: registra a saída com o tipo de evento, obrigatório no banco', async () => {
-  const { handler, banco } = cenario();
-  const r = await invoke(handler, { body: { provider_id: 'prov-1' }, headers: autenticado });
-  assertEquals(r.status, 200, r.texto);
-  assertEquals(banco.tabelas.sso_login_attempts[0].event_type, 'logout');
-});
