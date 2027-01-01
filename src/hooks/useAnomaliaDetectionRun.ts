@@ -80,26 +80,10 @@ export function useAnomaliaDetectionRun() {
 
   const disparar = useMutation({
     mutationFn: async () => {
-      const { data: userData } = await supabase.auth.getUser();
-      const uid = userData.user?.id ?? null;
-
-      // Cria registro queued
-      const { data: runRow, error: insertErr } = await supabase
-        .from('anomalia_detection_runs')
-        .insert({
-          status: 'queued',
-          triggered_by: uid,
-          trigger_source: 'manual',
-        })
-        .select('id')
-        .single();
-
-      if (insertErr || !runRow) {
-        throw new Error(insertErr?.message ?? 'Falha ao criar execução');
-      }
-
+      // Quem cria a execução é a edge: `anomalia_detection_runs` não aceita INSERT
+      // do navegador, e a tentativa parava o botão antes de chegar à detecção.
       const { data, error } = await supabase.functions.invoke('detectar-anomalias-financeiras', {
-        body: { run_id: runRow.id },
+        body: {},
       });
 
       // FunctionsHttpError: a edge respondeu non-2xx (ex.: 409 already_running)
