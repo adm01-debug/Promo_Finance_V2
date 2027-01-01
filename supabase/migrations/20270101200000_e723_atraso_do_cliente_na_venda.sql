@@ -448,6 +448,7 @@ BEGIN
   IF btrim(COALESCE(p_pedido_numero, '')) <> '' THEN
     SELECT * INTO v_excecao FROM public.venda_excecoes
      WHERE empresa_id = v_empresa AND pedido_numero = btrim(p_pedido_numero)
+       AND cliente_id = p_cliente_id
        AND revogado_em IS NULL AND validade_ate > now();
   END IF;
 
@@ -529,6 +530,14 @@ DECLARE
   v_nova public.venda_excecoes%ROWTYPE;
 BEGIN
   v_uid := auth.uid();
+  -- Quem pode (decisao 4): a Danila (diretora financeira ativa) sempre abre;
+  -- o dono (admin ativo) so entra como segunda assinatura, a partir de 45 dias.
+  -- O papel e conferido antes de qualquer leitura: quem nao tem o papel
+  -- recebe sem_permissao sem descobrir nada do cliente.
+  IF NOT (private.e_diretora_financeira(v_uid) OR private.e_dono_do_financeiro(v_uid)) THEN
+    RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501',
+      DETAIL = 'Quem libera a venda de cliente em atraso e a Diretora Financeira (decisao 4).';
+  END IF;
   IF btrim(COALESCE(p_pedido_numero, '')) = '' THEN
     RAISE EXCEPTION 'pedido_obrigatorio' USING ERRCODE = '23514',
       DETAIL = 'A excecao vale para um pedido por vez.';
@@ -565,19 +574,17 @@ BEGIN
       DETAIL = 'Com 1 dia de atraso so o vendedor e avisado: nao ha trava a liberar.';
   END IF;
 
-  -- Quem pode (decisao 4): a Danila (diretora financeira ativa) sempre abre;
-  -- o dono (admin ativo) so entra como segunda assinatura, a partir de 45 dias.
-  IF NOT (private.e_diretora_financeira(v_uid) OR private.e_dono_do_financeiro(v_uid)) THEN
-    RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501',
-      DETAIL = 'Quem libera a venda de cliente em atraso e a Diretora Financeira (decisao 4).';
-  END IF;
   SELECT * INTO v_existente FROM public.venda_excecoes
    WHERE empresa_id = v_empresa AND pedido_numero = btrim(p_pedido_numero)
      AND revogado_em IS NULL
    FOR UPDATE;
 
-  -- Ja existe validade para este pedido.
+  -- Ja existe validade para este pedido (de outro cliente com o mesmo numero
+  -- de pedido nao e deste cliente).
   IF FOUND THEN
+    IF v_existente.cliente_id IS DISTINCT FROM p_cliente_id THEN
+      RAISE EXCEPTION 'pedido_de_outro_cliente' USING ERRCODE = '23514';
+    END IF;
     IF v_existente.validade_ate <= now() THEN
       RAISE EXCEPTION 'excecao_vencida' USING ERRCODE = '23505',
         DETAIL = 'A liberacao deste pedido venceu: revogue e libere de novo.';
@@ -625,6 +632,9 @@ BEGIN
     SELECT * INTO v_nova FROM public.venda_excecoes
      WHERE empresa_id = v_empresa AND pedido_numero = btrim(p_pedido_numero)
        AND revogado_em IS NULL;
+    IF v_nova.cliente_id IS DISTINCT FROM p_cliente_id THEN
+      RAISE EXCEPTION 'pedido_de_outro_cliente' USING ERRCODE = '23514';
+    END IF;
     RETURN jsonb_build_object('excecao_id', v_nova.id, 'repetido', true,
                               'ja_liberada_por', v_nova.liberado_por,
                               'precisa_do_dono', v_nova.precisa_de_dono,
