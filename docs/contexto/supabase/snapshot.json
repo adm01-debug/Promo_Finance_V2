@@ -86124,9 +86124,13 @@
             {
               "file": "supabase/migrations/20261231200400_e016_faixas_da_alcada_em_dia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "private.aprovador_na_alcada",
@@ -86454,9 +86458,13 @@
             {
               "file": "supabase/migrations/20261229190200_cancelar_transferencia_com_duas_pessoas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
@@ -87440,9 +87448,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.aprovar_solicitacao_pagamento"
@@ -88032,9 +88044,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -88373,9 +88389,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.aprovar_solicitacao_pagamento"
@@ -90463,9 +90483,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -90763,9 +90787,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.categoria_dispensada_so_admin",
@@ -91055,9 +91083,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "private.assinatura_devolucao_na_alcada",
@@ -91644,9 +91676,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "private.assinatura_grava_valor_visto",
@@ -95477,7 +95513,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 139,
+          "code_total_files": 140,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
