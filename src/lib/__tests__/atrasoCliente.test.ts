@@ -25,7 +25,21 @@ describe('faixaDoAtraso', () => {
 
   it('condicao acompanha a faixa', () => {
     expect(condicaoDoAtraso(0)).toBe('normal');
-    expect(condicaoDoAtraso(3)).toBe('paga_antes_de_entregar');
+    expect(condicaoDoAtraso(1)).toBe('normal');
+    expect(condicaoDoAtraso(14)).toBe('normal');
+    expect(condicaoDoAtraso(15)).toBe('paga_antes_de_entregar');
+    expect(condicaoDoAtraso(31)).toBe('paga_tudo_antes_de_produzir');
+    expect(condicaoDoAtraso(60)).toBe('sem_pedido_novo_sem_acordo');
+  });
+
+  it('faixa 1 nao trava a venda: so avisa', () => {
+    expect(
+      textoDaTrava({ liberado: true, faixa: 1, dias_atraso: 3, condicao: 'normal', pode_vender: true, aviso_vendedor: true }),
+    ).toContain('avise o vendedor');
+  });
+
+  it('condicao acompanha a faixa (nomes)', () => {
+    expect(condicaoDoAtraso(0)).toBe('normal');
     expect(condicaoDoAtraso(31)).toBe('paga_tudo_antes_de_produzir');
     expect(condicaoDoAtraso(60)).toBe('sem_pedido_novo_sem_acordo');
   });

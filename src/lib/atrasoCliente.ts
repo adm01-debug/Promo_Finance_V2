@@ -5,9 +5,10 @@
  */
 export type FaixaAtraso = 0 | 1 | 15 | 30 | 45;
 
+// Faixa 1 (ate 14 dias) nao trava: so avisa o vendedor. A condicao continua "normal".
 export const CONDICAO_POR_FAIXA: Record<FaixaAtraso, string> = {
   0: 'normal',
-  1: 'paga_antes_de_entregar',
+  1: 'normal',
   15: 'paga_antes_de_entregar',
   30: 'paga_tudo_antes_de_produzir',
   45: 'sem_pedido_novo_sem_acordo',
@@ -104,6 +105,7 @@ export function excecaoValeAgora(excecao: VendaExcecao | null | undefined, agora
 export function textoDaTrava(resultado: ResultadoPodeVender | null | undefined): string {
   if (!resultado) return '';
   if (resultado.faixa === 0) return 'Cliente em dia: venda liberada.';
+  if (resultado.faixa === 1) return 'Cliente com atraso de ate 14 dias: venda liberada, avise o vendedor.';
   const base = CONDICAO_LEGIVEL[resultado.condicao] ?? resultado.condicao;
   if (resultado.liberado) return `${base} - excecao valida ate ${resultado.excecao_validade ?? '-'}.`;
   if (resultado.precisa_do_dono) return `${base} - falta a assinatura do dono.`;
