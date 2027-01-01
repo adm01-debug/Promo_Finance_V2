@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52d3dbf5fbf8f37e23e2a9be66d1b9ac446dc362",
+  "commit": "e798c546bbbba1d97a4829d62159ef140e6c0674",
   "branch": "main",
-  "data_commit": "2027-01-01T00:22:02-03:00",
+  "data_commit": "2027-01-01T00:22:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e798c54",
+    "data": "2027-01-01",
+    "assunto": "feat: histórico financeiro volta a ser gravado (#1559)"
+   },
    {
     "sha": "52d3dbf",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "83dd3ef",
     "data": "2026-12-31",
     "assunto": "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)"
-   },
-   {
-    "sha": "6920767",
-    "data": "2026-12-30",
-    "assunto": "feat: EFD-Contribuicoes passa a escrever os lancamentos (C170/M200 + 9900 correto) (#1524)"
    }
   ],
-  "arquivos_mudados_7d": 1461,
+  "arquivos_mudados_7d": 1464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5686,
+  "arquivos_total": 5689,
   "arquivos_codigo": 3661,
   "linhas_codigo": 611691,
   "rotas": 138,
@@ -322,9 +322,9 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 393,
-  "migrations": 1326,
+  "migrations": 1327,
   "cron_jobs": 42,
-  "testes": 1155,
+  "testes": 1156,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284

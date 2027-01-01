@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "52d3dbf5fbf8f37e23e2a9be66d1b9ac446dc362",
+  "sha": "e798c546bbbba1d97a4829d62159ef140e6c0674",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 03:31 UTC",
-  "files_total": 5719,
-  "code_files": 5150,
-  "code_lines": 747915
+  "generated_at": "2027-01-01 03:38 UTC",
+  "files_total": 5722,
+  "code_files": 5153,
+  "code_lines": 748052
  },
  "version": "1.3.2",
- "facts_hash": "ac41ed064941150d",
+ "facts_hash": "726346ddc52fdf93",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1949,
    ".tsx": 1558,
-   ".sql": 1488,
+   ".sql": 1491,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -10800,7 +10800,9 @@
       "src": "supabase/migrations/20260518165826_e969533a-d7d8-43b0-b080-14e45222dca9.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint _t_recusa CHECK (operacao <> 'DELETE') NOT VALID"
+    ],
     "src": "supabase/migrations/20260518165826_e969533a-d7d8-43b0-b080-14e45222dca9.sql",
     "comment": "",
     "origin": "migration"
@@ -46076,15 +46078,6 @@
     "src": "supabase/migrations/20260422120756_9ff79b5f-4781-4825-9569-dffd8d06df9f.sql"
    },
    {
-    "name": "trg_audit_partidas_contabeis",
-    "when": "AFTER INSERT OR UPDATE OR DELETE",
-    "table": "partidas_contabeis",
-    "function": "fn_auditoria_financeira",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260422174201_f5188340-31c4-4f70-8003-b8e365e9b727.sql"
-   },
-   {
     "name": "trg_user_active_filters_uat",
     "when": "BEFORE UPDATE",
     "table": "user_active_filters",
@@ -48843,19 +48836,6 @@
      "movimentacoes",
      "transferencias",
      "v_mov_saida_id"
-    ]
-   },
-   "fn_auditoria_financeira": {
-    "args": "",
-    "returns": "TRIGGER",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260317000928_196c5fd2-d3a0-4ea5-8042-5aa6ba14e479.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN INSERT INTO auditoria_financeira (tabela, operacao, registro_id, dados_antigos, dados_novos, user_id) VALUES ( TG_TABLE_NAME, TG_OP, COALESCE(NEW.id, OLD.id), CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END, CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) ELSE NULL END, auth.uid() ); RETURN COALESCE(NEW, OLD); END;",
-    "raises": [],
-    "tables": [
-     "auditoria_financeira"
     ]
    },
    "processar_fila_cobrancas": {
@@ -57935,6 +57915,20 @@
     "tables": [
      "pg_namespace",
      "pg_proc"
+    ]
+   },
+   "linhas": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/sql/historico_financeiro.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT count(*) FROM public.auditoria_financeira WHERE tabela = 'centros_custo' AND registro_id = (SELECT centro FROM _fx)",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "auditoria_financeira"
     ]
    },
    "aprovar": {
@@ -69229,6 +69223,7 @@
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+   "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69265,6 +69260,7 @@
    "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
    "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
    "supabase/tests/sql/has_any_role_is_active.test.sql",
+   "supabase/tests/sql/historico_financeiro.test.sql",
    "supabase/tests/sql/ida_e_volta_supply.test.sql",
    "supabase/tests/sql/infra.test.sql",
    "supabase/tests/sql/integrity_cycle.test.sql",
@@ -69313,6 +69309,7 @@
    "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
+   "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -84710,6 +84707,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_auditoria_financeira",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -86306,6 +86311,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/historico_financeiro.test.sql"
    },
    {
     "kind": "grant",
@@ -102385,8 +102398,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1326,
-   "lines": 133702,
+   "files": 1327,
+   "lines": 133775,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102541,8 +102554,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 57,
-   "lines": 11004,
+   "files": 58,
+   "lines": 11051,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102586,6 +102599,7 @@
     "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
     "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
     "supabase/tests/sql/has_any_role_is_active.test.sql",
+    "supabase/tests/sql/historico_financeiro.test.sql",
     "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "supabase/tests/sql/infra.test.sql",
     "supabase/tests/sql/integrity_cycle.test.sql",
@@ -102615,8 +102629,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 23,
-   "lines": 1698,
+   "files": 24,
+   "lines": 1715,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102645,7 +102659,8 @@
     "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql",
     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
-    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql"
+    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
+    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql"
    ]
   }
  ],
@@ -128461,6 +128476,11 @@
     "table": "auditoria_financeira",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "auditoria_financeira",
+    "column": "(tabela)",
+    "rule": "constraint _t_recusa CHECK (operacao <> 'DELETE') NOT VALID"
    },
    {
     "table": "webhooks_log",
@@ -211693,15 +211713,6 @@
     "src": "supabase/migrations/20260422120756_9ff79b5f-4781-4825-9569-dffd8d06df9f.sql"
    },
    {
-    "name": "trg_audit_partidas_contabeis",
-    "when": "AFTER INSERT OR UPDATE OR DELETE",
-    "table": "partidas_contabeis",
-    "function": "fn_auditoria_financeira",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260422174201_f5188340-31c4-4f70-8003-b8e365e9b727.sql"
-   },
-   {
     "name": "trg_user_active_filters_uat",
     "when": "BEFORE UPDATE",
     "table": "user_active_filters",
@@ -214460,19 +214471,6 @@
      "movimentacoes",
      "transferencias",
      "v_mov_saida_id"
-    ]
-   },
-   "fn_auditoria_financeira": {
-    "args": "",
-    "returns": "TRIGGER",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260317000928_196c5fd2-d3a0-4ea5-8042-5aa6ba14e479.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN INSERT INTO auditoria_financeira (tabela, operacao, registro_id, dados_antigos, dados_novos, user_id) VALUES ( TG_TABLE_NAME, TG_OP, COALESCE(NEW.id, OLD.id), CASE WHEN TG_OP IN ('UPDATE', 'DELETE') THEN to_jsonb(OLD) ELSE NULL END, CASE WHEN TG_OP IN ('INSERT', 'UPDATE') THEN to_jsonb(NEW) ELSE NULL END, auth.uid() ); RETURN COALESCE(NEW, OLD); END;",
-    "raises": [],
-    "tables": [
-     "auditoria_financeira"
     ]
    },
    "processar_fila_cobrancas": {
@@ -223552,6 +223550,20 @@
     "tables": [
      "pg_namespace",
      "pg_proc"
+    ]
+   },
+   "linhas": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/sql/historico_financeiro.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT count(*) FROM public.auditoria_financeira WHERE tabela = 'centros_custo' AND registro_id = (SELECT centro FROM _fx)",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "auditoria_financeira"
     ]
    },
    "aprovar": {
@@ -238399,7 +238411,6 @@
    "fn_atualizar_saldo_movimentacao",
    "fn_audit_sso_changes",
    "fn_audit_tributario",
-   "fn_auditoria_financeira",
    "fn_invalidar_regime_cache",
    "fn_lanc_numero_sequencial",
    "fn_notificar_alerta_critico_push",
@@ -253829,6 +253840,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_auditoria_financeira",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -255425,6 +255444,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/sql/fornecedor_cadastrado_para_pagar.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/historico_financeiro.test.sql"
    },
    {
     "kind": "grant",
@@ -362178,6 +362205,10 @@
    "path": "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
    "lines": 114
   },
+  "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql": {
+   "path": "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
+   "lines": 73
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -362550,6 +362581,14 @@
     "asaas"
    ]
   },
+  "supabase/tests/sql/historico_financeiro.test.sql": {
+   "path": "supabase/tests/sql/historico_financeiro.test.sql",
+   "lines": 47,
+   "is_test": true,
+   "temporal": [
+    "UPDATE public.centros_custo SET updated_at = now() + interval '1 hour' WHERE id = (SELECT centro FROM _fx);"
+   ]
+  },
   "supabase/tests/sql/ida_e_volta_supply.test.sql": {
    "path": "supabase/tests/sql/ida_e_volta_supply.test.sql",
    "lines": 186,
@@ -362903,13 +362942,28 @@
   "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql": {
    "path": "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "lines": 107
+  },
+  "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql": {
+   "path": "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
+   "lines": 17
   }
  },
  "git": {
-  "sha": "52d3dbf5fbf8f37e23e2a9be66d1b9ac446dc362",
+  "sha": "e798c546bbbba1d97a4829d62159ef140e6c0674",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "e798c54",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat: histórico financeiro volta a ser gravado (#1559)",
+    "files": [
+     "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
+     "supabase/tests/sql/historico_financeiro.test.sql",
+     "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql"
+    ]
+   },
    {
     "sha": "52d3dbf",
     "date": "2027-01-01",
@@ -363259,27 +363313,9 @@
      "docs/garimpo/INVENTARIO.md",
      "docs/garimpo/garimpo_confere.py"
     ]
-   },
-   {
-    "sha": "8616d7a",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)",
-    "files": [
-     "supabase/migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql",
-     "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
-     "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
-     "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
-     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
-     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
-    2
-   ],
    [
     "src/components/contas-pagar/ContaPagarForm.tsx",
     2
@@ -363305,7 +363341,23 @@
     2
    ],
    [
+    "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/historico_financeiro.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
+    1
+   ],
+   [
     "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
     1
    ],
    [
@@ -363342,18 +363394,6 @@
    ],
    [
     "src/components/boletos/NovoBoletoForm.tsx",
-    1
-   ],
-   [
-    "src/components/boletos/__tests__/NovoBoletoForm.rascunho.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useRascunhoEstado.ts",
-    1
-   ],
-   [
-    "src/components/clientes/ClienteForm.tsx",
     1
    ]
   ]

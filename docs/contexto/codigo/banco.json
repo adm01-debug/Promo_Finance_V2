@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1326,
+ "migrations": 1327,
  "seeds": [],
  "avisos": [
-  "248 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "249 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -2363,13 +2363,6 @@
    "evento": "insert or update of ativo",
    "tabela": "papeis_alcada_pagamento",
    "funcao": "private"
-  },
-  {
-   "nome": "trg_audit_partidas_contabeis",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "partidas_contabeis",
-   "funcao": "fn_auditoria_financeira"
   },
   {
    "nome": "trg_normalizar_tipo_partida",
@@ -11830,6 +11823,11 @@
     {
      "nome": "idx_auditoria_financeira_created",
      "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_auditoria_financeira_registro",
+     "colunas": "tabela, registro_id, created_at DESC",
      "unico": false
     }
    ],
@@ -40441,7 +40439,6 @@
     "contabilizar-evento"
    ],
    "triggers": [
-    "trg_audit_partidas_contabeis",
     "trg_normalizar_tipo_partida"
    ],
    "sem_rls": false,

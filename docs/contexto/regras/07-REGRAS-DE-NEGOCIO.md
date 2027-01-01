@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52d3dbf5fb` · branch `main` · 2027-01-01 03:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e798c546bb` · branch `main` · 2027-01-01 03:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
-| … +2988 linhas — lista completa em `context.json` | | |
+| … +2989 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -707,7 +707,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
 | trg_user_anomalia_prefs_updated | BEFORE UPDATE | `user_anomalia_preferences` | `update_updated_at_column` |  |
 | trg_sfs_updated_at | BEFORE UPDATE | `saved_filter_subscriptions` | `update_updated_at_column` |  |
-| trg_audit_partidas_contabeis | AFTER INSERT OR UPDATE OR DELETE | `partidas_contabeis` | `fn_auditoria_financeira` |  |
 | trg_user_active_filters_uat | BEFORE UPDATE | `user_active_filters` | `update_updated_at` |  |
 | trg_scim_setup_checklist_updated_at | BEFORE UPDATE | `scim_setup_checklist` | `update_updated_at_column` |  |
 | trg_notificar_filtro_compartilhado | AFTER INSERT OR UPDATE OF IS_SHARED, SHARED_WITH_ROLES, EMPRESA_ID | `saved_filters` | `fn_notificar_filtro_compartilhado` |  |
@@ -923,7 +922,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_audit_regime_decision_cache | AFTER INSERT OR UPDATE OR DELETE | `regime_decision_cache` | `fn_audit_tributario` |  |
 | trg_audit_verificacoes_conformidade | AFTER INSERT OR UPDATE OR DELETE | `verificacoes_conformidade` | `fn_audit_tributario` |  |
 | trg_audit_relatorios_tributarios_agendados | AFTER INSERT OR UPDATE OR DELETE | `relatorios_tributarios_agendados` | `fn_audit_tributario` |  |
-| … +57 linhas — lista completa em `context.json` | | | | |
+| trg_valida_aprovacao_pedido_compra | BEFORE UPDATE | `pedidos_compra` | `fn_valida_aprovacao_pedido_compra` |  |
+| … +56 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 

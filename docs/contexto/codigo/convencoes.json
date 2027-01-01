@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: histórico financeiro volta a ser gravado (#1559)",
    "fix: chave PIX validada de novo no Singu volta a valer (#1558)",
    "fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)",
    "feat: boleto novo guarda rascunho até a emissão dar certo (#1555)",
-   "feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)",
-   "feat: mudar a etapa de cobrança direto na conta vencida (#1553)"
+   "feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

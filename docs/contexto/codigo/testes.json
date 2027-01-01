@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1155,
+ "total": 1156,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -10331,6 +10331,7 @@
   "supabase/tests/sql/funcoes_superadas_removidas.test.sql",
   "supabase/tests/sql/guarda_quorum_aprovacao_por_faixa.sql",
   "supabase/tests/sql/has_any_role_is_active.test.sql",
+  "supabase/tests/sql/historico_financeiro.test.sql",
   "supabase/tests/sql/ida_e_volta_supply.test.sql",
   "supabase/tests/sql/infra.test.sql",
   "supabase/tests/sql/integrity_cycle.test.sql",
