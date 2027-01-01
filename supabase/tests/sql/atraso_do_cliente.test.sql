@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(114);
+SELECT plan(110);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -94,8 +94,7 @@ SELECT danila, 'financeiro'::public.app_role, true FROM _fx
 UNION ALL SELECT dono, 'admin'::public.app_role, true FROM _fx
 UNION ALL SELECT vendedor, 'visualizador'::public.app_role, true FROM _fx
 UNION ALL SELECT gerente, 'financeiro'::public.app_role, true FROM _fx
-UNION ALL SELECT financeiro, 'financeiro'::public.app_role, true FROM _fx
-UNION ALL SELECT chefe, 'admin'::public.app_role, true FROM _fx;
+UNION ALL SELECT financeiro, 'financeiro'::public.app_role, true FROM _fx;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel, ativo) SELECT danila, 'diretora_financeira', true FROM _fx;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel, ativo) SELECT gerente, 'diretora_financeira', true FROM _fx;
 
@@ -326,11 +325,21 @@ SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'financeiro tentou', 1) $$, pg_temp.id('cliente')),
   '42501', 'sem_permissao',
   'E723: financeiro sem o papel de diretora recebe sem_permissao');
+-- admin apenas da empresa (user_empresas), sem papel de dono em user_roles nem de
+-- diretora: tambem cai em sem_permissao, seja qual for a situacao do cliente.
 SELECT pg_temp.como((SELECT pg_temp.chefe()));
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'B-900', 'admin tentou', 1) $$, pg_temp.id('cliente_b')),
   '42501', 'sem_permissao',
-  'E723: admin sem o papel de diretora recebe sem_permissao, sem descobrir o cliente');
+  'E723: admin de empresa sem dono nem diretora recebe sem_permissao para cliente em dia');
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'admin tentou', 1) $$, pg_temp.id('cliente')),
+  '42501', 'sem_permissao',
+  'E723: admin de empresa sem dono nem diretora recebe sem_permissao para cliente de 45 dias');
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'X-900', 'admin tentou', 1) $$, gen_random_uuid()),
+  '42501', 'sem_permissao',
+  'E723: admin de empresa sem dono nem diretora recebe sem_permissao para cliente inexistente');
 SELECT pg_temp.sem_claims();
 -- Cliente abaixo de 45: a Danila assina sozinha e ja vale.
 SELECT pg_temp.dono();
@@ -590,7 +599,7 @@ SELECT throws_ok(
 SELECT pg_temp.como((SELECT pg_temp.chefe()));
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'admin tentou', 1) $$, (SELECT cliente FROM public._u)),
-  '42501', NULL,
+  '42501', 'sem_permissao',
   'E723: admin sem o papel de diretora nao libera cliente de 30 dias');
 
 -- 15 dias: mesma recusa.
@@ -604,7 +613,7 @@ SELECT throws_ok(
 SELECT pg_temp.como((SELECT pg_temp.chefe()));
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'admin tentou', 1) $$, (SELECT cliente FROM public._u)),
-  '42501', NULL,
+  '42501', 'sem_permissao',
   'E723: admin sem o papel de diretora nao libera cliente de 15 dias');
 SELECT pg_temp.sem_claims();
 SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'F-600'), 0::bigint,
