@@ -124,6 +124,7 @@ AS $function$
 DECLARE
   v_uid uuid := auth.uid();
   v_solicitacao uuid;
+  v_linhas integer;
 BEGIN
   IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p
        WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))
@@ -148,8 +149,9 @@ BEGIN
      SET status = 'rejeitado', aprovado_por = v_uid, aprovado_em = now(), motivo_rejeicao = 'Liberação cancelada: ' || btrim(p_motivo)
    WHERE s.id = v_solicitacao AND s.status = 'aprovado'
      AND EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = s.id AND a.como = 'substituto');
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
   PERFORM set_config('app.aprovacao_rpc', 'off', true);
-  IF NOT FOUND THEN
+  IF v_linhas = 0 THEN
     RAISE EXCEPTION 'Este pagamento não foi liberado por dois substitutos' USING ERRCODE = '22023';
   END IF;
 END
@@ -241,10 +243,22 @@ BEGIN
     v_quorum := GREATEST(v_quorum, 2);
   END IF;
 
+  -- A chave fica ligada só enquanto a função grava a assinatura e o nome do aprovador; depois volta a fechar.
+  PERFORM set_config('app.aprovacao_rpc', 'on', true);
   IF NOT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND a.user_id = v_uid) THEN
     INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
     VALUES (p_solicitacao_id, v_uid)
     ON CONFLICT (solicitacao_id, user_id) DO NOTHING;
+  END IF;
+  UPDATE public.contas_pagar
+     SET aprovado_por = v_uid,
+         updated_at = now()
+   WHERE id = v_conta_pagar_id
+  RETURNING fornecedor_nome INTO v_fornecedor;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
+  IF v_linhas <> 1 THEN
+    RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
 
   -- Quem aprova só lê a própria assinatura; a contagem é do banco.
@@ -257,17 +271,6 @@ BEGIN
       'assinaturas', v_assinaturas,
       'quorum', v_quorum
     );
-  END IF;
-
-  UPDATE public.contas_pagar
-     SET aprovado_por = v_uid,
-         updated_at = now()
-   WHERE id = v_conta_pagar_id
-  RETURNING fornecedor_nome INTO v_fornecedor;
-
-  GET DIAGNOSTICS v_linhas = ROW_COUNT;
-  IF v_linhas <> 1 THEN
-    RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
 
   -- O pedido só vira "aprovado" pela função de aprovar, que confere a alçada e conta as assinaturas.

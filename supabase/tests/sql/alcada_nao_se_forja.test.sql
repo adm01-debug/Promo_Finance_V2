@@ -66,8 +66,10 @@ CREATE FUNCTION pg_temp.sol(p_nome text) RETURNS uuid LANGUAGE sql AS $$
   SELECT id FROM public.solicitacoes_aprovacao WHERE conta_pagar_id = pg_temp.id(p_nome) ORDER BY solicitado_em DESC, created_at DESC, id DESC LIMIT 1 $$;
 CREATE FUNCTION pg_temp.aprova(p_quem text, p_nome text) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.api(p_quem, format('SELECT public.aprovar_solicitacao_pagamento(%L)', pg_temp.sol(p_nome))) $$;
+-- Quem registra o pagamento é o Financeiro; sem `lanca` logado, o papel não se confunde com quem pediu.
 CREATE FUNCTION pg_temp.paga(p_nome text, p_quem text) RETURNS text LANGUAGE sql AS $$
-  SELECT pg_temp.api(p_quem, format('UPDATE public.contas_pagar SET status = ''pago'', valor_pago = valor WHERE id = %L', pg_temp.id(p_nome))) $$;
+  SELECT pg_temp.api(p_quem, format('SELECT public.registrar_pagamento_titulo(%L, (SELECT valor FROM public.contas_pagar WHERE id = %L), (now() AT TIME ZONE ''America/Sao_Paulo'')::date, NULL, %L)',
+    pg_temp.id(p_nome), pg_temp.id(p_nome), '_t ' || p_nome)) $$;
 -- Marca o pedido como rejeitado como a API faz (UPDATE da própria solicitação como quem tem o papel de Financeiro).
 CREATE FUNCTION pg_temp.solta(p_nome text, p_quem text) RETURNS text LANGUAGE sql AS $$
   SELECT pg_temp.api(p_quem, format('UPDATE public.solicitacoes_aprovacao SET status = ''rejeitado'', motivo_rejeicao = ''revisar'' WHERE id = %L', pg_temp.sol(p_nome))) $$;
