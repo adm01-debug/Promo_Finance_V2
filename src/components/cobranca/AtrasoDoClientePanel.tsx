@@ -42,7 +42,9 @@ const corDaFaixa: Record<number, string> = {
 export function AtrasoDoClientePanel() {
   const { currentEmpresaId } = useAuth();
   const { data: situacoes, isLoading } = useSituacaoCredito(currentEmpresaId ?? undefined);
-  const { data: excecoes, isLoading: loadingExcecoes } = useExcecoesDeVenda(currentEmpresaId ?? undefined);
+  const { data: excecoes, isLoading: loadingExcecoes } = useExcecoesDeVenda(
+    currentEmpresaId ?? undefined
+  );
   const liberar = useLiberarExcecao();
   const revogar = useRevogarExcecao();
   const recalcular = useRecalcularAtraso();
@@ -53,10 +55,13 @@ export function AtrasoDoClientePanel() {
   const [validade, setValidade] = useState('1');
   const [motivo, setMotivo] = useState('');
 
-  const liberacoesValidas = useMemo(() => (excecoes ?? []).filter((e) => excecaoValeAgora(e)), [excecoes]);
+  const liberacoesValidas = useMemo(
+    () => (excecoes ?? []).filter((e) => excecaoValeAgora(e)),
+    [excecoes]
+  );
   const pedidosLiberados = useMemo(
     () => new Set(liberacoesValidas.map((e) => `${e.cliente_id ?? ''}|${e.pedido_numero}`)),
-    [liberacoesValidas],
+    [liberacoesValidas]
   );
 
   const abrirLiberacao = (linha: SituacaoCredito) => {
@@ -82,7 +87,7 @@ export function AtrasoDoClientePanel() {
           if (data?.assinou_dono || !data?.precisa_do_dono) setAlvo(null);
           else setJustificativa('');
         },
-      },
+      }
     );
   };
 
@@ -95,7 +100,7 @@ export function AtrasoDoClientePanel() {
           setRevogando(null);
           setMotivo('');
         },
-      },
+      }
     );
   };
 
@@ -105,8 +110,8 @@ export function AtrasoDoClientePanel() {
         <div>
           <h3 className="text-lg font-semibold">Atraso do cliente na venda</h3>
           <p className="text-sm text-muted-foreground">
-            1 dia avisa o vendedor; 15 paga antes de entregar; 30 paga tudo antes de produzir; 45 nenhum pedido
-            novo sem acordo - e a excecao exige a Diretoria Financeira e o dono.
+            1 dia avisa o vendedor; 15 paga antes de entregar; 30 paga tudo antes de produzir; 45
+            nenhum pedido novo sem acordo - e a excecao exige a Diretoria Financeira e o dono.
           </p>
         </div>
         <Button
@@ -156,7 +161,9 @@ export function AtrasoDoClientePanel() {
                       <Badge className={corDaFaixa[linha.faixa] ?? ''}>
                         {linha.dias_atraso ?? 0} dia(s) de atraso
                       </Badge>
-                      {linha.vendedor_avisar && <Badge variant="secondary">Avisar o vendedor</Badge>}
+                      {linha.vendedor_avisar && (
+                        <Badge variant="secondary">Avisar o vendedor</Badge>
+                      )}
                       {liberado ? (
                         <Badge className="bg-success/10 text-success">
                           <ShieldCheck className="mr-1 h-3 w-3" /> Liberado
@@ -236,8 +243,8 @@ export function AtrasoDoClientePanel() {
           <DialogHeader>
             <DialogTitle>Liberar venda do pedido {alvo?.pedido_numero}</DialogTitle>
             <DialogDescription>
-              {alvo?.cliente_nome} esta com {alvo?.dias_atraso ?? 0} dia(s) de atraso. A liberacao vale para este
-              pedido e por tempo limitado; a mesma pessoa nao assina duas vezes.
+              {alvo?.cliente_nome} esta com {alvo?.dias_atraso ?? 0} dia(s) de atraso. A liberacao
+              vale para este pedido e por tempo limitado; a mesma pessoa nao assina duas vezes.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
@@ -282,7 +289,8 @@ export function AtrasoDoClientePanel() {
           <DialogHeader>
             <DialogTitle>Revogar liberacao do pedido {revogando?.pedido_numero}</DialogTitle>
             <DialogDescription>
-              O pedido volta a ficar travado assim que a liberacao for revogada. O motivo fica na trilha.
+              O pedido volta a ficar travado assim que a liberacao for revogada. O motivo fica na
+              trilha.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -298,7 +306,11 @@ export function AtrasoDoClientePanel() {
             <Button variant="outline" onClick={() => setRevogando(null)}>
               Cancelar
             </Button>
-            <Button variant="destructive" onClick={confirmarRevogacao} disabled={revogar.isPending || !motivo.trim()}>
+            <Button
+              variant="destructive"
+              onClick={confirmarRevogacao}
+              disabled={revogar.isPending || !motivo.trim()}
+            >
               {revogar.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Revogar
             </Button>
