@@ -174,10 +174,11 @@ SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT lives_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'cliente prometeu o saldo', 2) $$, (SELECT cliente FROM public._u)),
   'E723: a Danila libera a venda de cliente em atraso');
+SELECT pg_temp.dono();
 SELECT is((SELECT precisa_de_dono FROM public.venda_excecoes WHERE pedido_numero = 'A-100'),
           false, 'E723: ate 44 dias a excecao nao precisa do dono');
 SELECT is((SELECT liberado_por FROM public.venda_excecoes WHERE pedido_numero = 'A-100'),
-          pg_temp.danila(), 'E723: a trilha guarda quem liberou');
+          (SELECT danila FROM _fx), 'E723: a trilha guarda quem liberou');
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, true,
           'E723: com a excecao, aquele pedido passa');
 
