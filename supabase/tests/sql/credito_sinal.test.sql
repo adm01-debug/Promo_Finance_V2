@@ -56,7 +56,9 @@ UPDATE public.contas_receber SET cliente_id = NULL WHERE pedido_numero IN ('PED-
 -- O Supply avisou que comprou o material dos pedidos comprados.
 INSERT INTO public.evento_inbox (evento_id, tipo, origem, ids, dados) VALUES
   (gen_random_uuid(), 'compra.criada', 'supply', '{}'::jsonb, '{"pedido_numero":"PED-COMPRADO"}'::jsonb),
-  (gen_random_uuid(), 'compra.criada', 'supply', '{}'::jsonb, '{"pedido_numero":"PED-300"}'::jsonb);
+  (gen_random_uuid(), 'compra.criada', 'supply', '{}'::jsonb, '{"pedido_numero":"PED-300"}'::jsonb),
+  (gen_random_uuid(), 'compra.criada', 'supply', '{}'::jsonb, '{"pedido_numero":"PED-SEM-SINAL"}'::jsonb),
+  (gen_random_uuid(), 'compra.criada', 'supply', '{}'::jsonb, '{"pedido_numero":"PED-OUTRO"}'::jsonb);
 
 -- Sem permissão: recusa, nada gravado.
 SELECT pg_temp.como((SELECT leitor FROM _fx));
@@ -115,19 +117,21 @@ INSERT INTO _r SELECT 'u3', public.abater_credito_no_pedido(
 SELECT is((SELECT (j->>'valor_usado')::numeric FROM _r WHERE n = 'u3'), 150.00, 'crédito igual ao pedido abate inteiro');
 SELECT is((SELECT (j->>'saldo_depois')::numeric FROM _r WHERE n = 'u3'), 0.00, 'sem valor negativo');
 
--- Outro cliente: crédito é de quem cancelou, não do pedido
-SELECT is((SELECT count(*)::int FROM public.creditos_sinal c JOIN _fx ON true
-            WHERE c.pedido_numero = 'PED-OUTRO'), 0, 'não existe crédito no pedido de outro cliente');
+-- Crédito de outro cliente (PED-OUTRO): existe um crédito, ligado ao pedido que o originou
+SELECT is((SELECT count(*)::int FROM public.creditos_sinal c
+            WHERE c.pedido_numero = 'PED-OUTRO'), 1, 'crédito do PED-OUTRO existe (o próprio pedido cancelado)');
 SELECT throws_ok($$ SELECT public.abater_credito_no_pedido((SELECT (j->>'credito_id')::uuid FROM _r WHERE n = 'c1'),
   'PED-COMPRADO', 'chave-5', 500.00) $$, '23514', 'credito_do_proprio_pedido',
   'não abate o crédito no pedido que o originou');
 
 -- Erro: falha no meio desfaz tudo
 SELECT pg_temp.dono();
-UPDATE public.creditos_sinal SET valor_usado = 300, status = 'usado'
+UPDATE public.creditos_sinal SET valor = 300, valor_usado = 300, status = 'usado'
  WHERE id = (SELECT (j->>'credito_id')::uuid FROM _r WHERE n = 'c3');
 SELECT throws_ok($$ UPDATE public.creditos_sinal SET valor_usado = 999 WHERE valor = 300 $$,
   '23514', NULL, 'uso não pode passar do valor do crédito');
+SELECT throws_ok($$ UPDATE public.creditos_sinal SET status = 'usado' WHERE valor = 300 AND status = 'aberto' $$,
+  '23514', NULL, 'marcar usado sem abater o valor inteiro também é recusado');
 
 SELECT * FROM finish();
 ROLLBACK;
