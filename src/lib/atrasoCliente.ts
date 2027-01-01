@@ -95,6 +95,9 @@ export function excecaoValeAgora(excecao: VendaExcecao | null | undefined, agora
   if (!excecao) return false;
   if (excecao.revogado_em) return false;
   if (excecaoVencida(excecao.validade_ate, agora)) return false;
+  // Faixa 45 exige a segunda assinatura mesmo na linha gravada antes de o
+  // pedido chegar aos 45 dias (o CHECK admite a pendencia; a trava nao).
+  if (faixaDoAtraso(excecao.faixa) === 45) return !!excecao.dono_liberou;
   return excecao.precisa_de_dono ? !!excecao.dono_liberou : true;
 }
 

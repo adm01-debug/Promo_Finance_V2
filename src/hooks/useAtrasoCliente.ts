@@ -47,7 +47,7 @@ export function usePodeVenderPara(clienteId?: string | null, pedidoNumero?: stri
     enabled: !!clienteId,
     queryFn: async () => {
       const { data, error } = await supabase.rpc('pode_vender_para', {
-        p_cliente_id: clienteId,
+        p_cliente_id: clienteId as string,
         p_pedido_numero: pedidoNumero ?? '',
       });
       if (error) throw error;
