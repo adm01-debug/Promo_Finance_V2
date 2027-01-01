@@ -34,61 +34,25 @@ beforeEach(() => {
   mocks.from.mockReturnValue({ insert: mocks.insert });
 });
 
-describe('logLoginAttempt (R2-TOP5)', () => {
-  it('não escreve em login_attempts: antes do login o RLS recusaria o insert', async () => {
-    mocks.rpc.mockResolvedValue({ data: [{ bloqueado: false, tentativas: 1 }], error: null });
-    const { result } = renderHook(() => useAuthValidation());
-
-    await act(async () => {
-      await result.current.logLoginAttempt('alvo@empresa.com', false, 'senha incorreta');
-    });
-
-    expect(mocks.insert).not.toHaveBeenCalled();
-    expect(mocks.rpc).toHaveBeenCalledWith(
-      'r2top5_registra_tentativa_falha',
-      expect.objectContaining({ p_email: 'alvo@empresa.com' })
-    );
-  });
-
-  it('avisa o usuário quando o banco informa bloqueio', async () => {
-    mocks.rpc.mockResolvedValue({
-      data: [{ bloqueado: true, tentativas: 5, motivo: 'Possível ataque de força bruta' }],
-      error: null,
-    });
-    const { result } = renderHook(() => useAuthValidation());
-
-    await act(async () => {
-      await result.current.logLoginAttempt('alvo@empresa.com', false, 'senha incorreta');
-    });
-
-    expect(mocks.warn).toHaveBeenCalledWith('Possível ataque de força bruta');
-  });
-
-  it('login bem-sucedido zera o contador em vez de gravar sucesso', async () => {
+describe('limparTentativas', () => {
+  it('zera as tentativas da própria conta e o navegador não registra nada', async () => {
     mocks.rpc.mockResolvedValue({ data: null, error: null });
     const { result } = renderHook(() => useAuthValidation());
 
     await act(async () => {
-      await result.current.logLoginAttempt('alvo@empresa.com', true);
+      await result.current.limparTentativas('alvo@empresa.com');
     });
 
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
     expect(mocks.rpc).toHaveBeenCalledWith('r2top5_limpa_tentativas', {
       p_email: 'alvo@empresa.com',
     });
-    expect(mocks.rpc).not.toHaveBeenCalledWith(
-      'r2top5_registra_tentativa_falha',
-      expect.anything()
-    );
+    expect(mocks.insert).not.toHaveBeenCalled();
   });
 
-  it('não avisa bloqueio quando o registro falha (falha aberta)', async () => {
+  it('falha na limpeza não interrompe o login', async () => {
     mocks.rpc.mockResolvedValue({ data: null, error: { message: 'offline' } });
     const { result } = renderHook(() => useAuthValidation());
-
-    await act(async () => {
-      await result.current.logLoginAttempt('alvo@empresa.com', false, 'senha incorreta');
-    });
-
-    expect(mocks.warn).not.toHaveBeenCalled();
+    await expect(result.current.limparTentativas('alvo@empresa.com')).resolves.toBeUndefined();
   });
 });
