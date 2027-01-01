@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(49);
+SELECT plan(56);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -323,13 +323,50 @@ SELECT pg_temp.dono();
 SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'
             AND revogado_em IS NULL AND validade_ate > now()),
           1::bigint, 'E723: o pedido B segue liberado ate revogar');
+SELECT pg_temp.sem_claims();
+CREATE TEMP TABLE _ex_b AS
+  SELECT id FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL;
+GRANT SELECT ON _ex_b TO authenticated;
+SELECT isnt((SELECT id FROM _ex_b), NULL::uuid,
+            'E723: a excecao do pedido B existe antes da revogacao');
 SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT lives_ok(
   format($$ SELECT public.revogar_excecao_venda(%L, 'cliente pagou parte') $$,
-         (SELECT id FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL)),
+         (SELECT id FROM _ex_b)),
   'E723: a Danila revoga a excecao com motivo');
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'
+            AND revogado_em IS NULL AND validade_ate > now()),
+          0::bigint, 'E723: revogada, a excecao do pedido B nao vale mais');
+
+-- --------------------------------- 13. a trava continua valendo apos revogar
+SELECT pg_temp.sem_claims();
+UPDATE public.contas_receber SET status = 'cancelado'
+ WHERE pedido_numero = 'B-200' AND status <> 'cancelado';
+INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
+  data_vencimento, status, pedido_numero)
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente'), 'Cliente E723', 'Saldo novo pedido B',
+       300, current_date - 50, 'vencido', 'B-200' FROM _fx;
+SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
+            WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'B-200'),
+          50, 'E723: titulo cancelado sai da conta e o novo titulo reabre o atraso');
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'liberado')::boolean, false,
+          'E723: sem excecao valida o pedido de 50 dias segue travado');
+SELECT pg_temp.sem_claims();
+UPDATE public.contas_receber SET status = 'em_acordo'
+ WHERE pedido_numero = 'A-100' AND status <> 'em_acordo';
+SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
+            WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'A-100'),
+          0::bigint, 'E723: titulo em acordo sai da conta do atraso');
+-- Cena nova em pedido com atraso (o A-100 acabou de ficar sem atraso): a
+-- validacao da justificativa vem antes de qualquer regra de faixa.
+INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
+  data_vencimento, status, pedido_numero)
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente'), 'Cliente E723', 'Saldo pedido D',
+       400, current_date - 20, 'vencido', 'D-400' FROM _fx;
+SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT throws_ok(
-  format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'sem justificativa', 1) $$, (SELECT cliente FROM public._u)),
+  format($$ SELECT public.liberar_excecao_venda(%L, 'D-400', '   ', 1) $$, (SELECT cliente FROM public._u)),
   '23514', 'justificativa_obrigatoria',
   'E723: sem justificativa a liberacao e recusada');
 

@@ -275,8 +275,7 @@ BEGIN
      AND cr.cliente_id = p_cliente_id
      AND btrim(COALESCE(cr.pedido_numero, '')) = v_pedido
      AND cr.deleted_at IS NULL
-     AND cr.status NOT IN ('pago', 'recebido', 'cancelado')
-     AND cr.data_vencimento < v_hoje;
+     AND cr.status NOT IN ('pago', 'recebido', 'cancelado','em_acordo');
 
   v_dias := COALESCE(v_dias, 0);
   v_faixa := private.faixa_do_atraso(v_dias);
@@ -287,7 +286,7 @@ BEGIN
      AND cr.cliente_id = p_cliente_id
      AND btrim(COALESCE(cr.pedido_numero, '')) = v_pedido
      AND cr.deleted_at IS NULL
-     AND cr.status NOT IN ('pago', 'recebido', 'cancelado')
+     AND cr.status NOT IN ('pago', 'recebido', 'cancelado','em_acordo')
      AND cr.data_vencimento < v_hoje
    ORDER BY cr.data_vencimento ASC
    LIMIT 1;

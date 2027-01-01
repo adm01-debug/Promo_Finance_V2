@@ -48,6 +48,8 @@ DROP FUNCTION IF EXISTS private.e_diretora_financeira(uuid);
 
 -- As tabelas ficam; escrita so pelo dono do banco (o app perde a liberacao).
 REVOKE INSERT, UPDATE ON public.venda_excecoes FROM service_role;
+REVOKE INSERT, UPDATE, DELETE ON public.cliente_situacao_credito FROM service_role;
 REVOKE ALL ON public.cliente_situacao_credito, public.venda_excecoes FROM anon;
 
 COMMIT;
+
