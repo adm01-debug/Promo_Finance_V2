@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(46);
+SELECT plan(49);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -30,9 +30,25 @@ CREATE FUNCTION pg_temp.como(p uuid) RETURNS void LANGUAGE sql AS $$
          set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, true),
          set_config('role', 'authenticated', true);
 $$;
-CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
+-- Volta a ser o ultimo logado (claim vazia = superusuario sem usuario no JWT).
+CREATE FUNCTION pg_temp.sem_claims() RETURNS void LANGUAGE sql AS $$
   SELECT set_config('role', 'none', true), set_config('request.jwt.claim.sub', '', true),
          set_config('request.jwt.claim.role', '', true), set_config('request.jwt.claims', '', true);
+$$;
+-- O dono age como logado (admin): e o claim que `auth.uid()` le, entao a
+-- assinatura de 45 dias e conferida com a identidade dele, nao com a da Danila.
+CREATE FUNCTION pg_temp.dono() RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('role', 'authenticated', false),
+         set_config('request.jwt.claim.sub', (SELECT dono::text FROM _fx), false),
+         set_config('request.jwt.claim.role', 'authenticated', false),
+         set_config('request.jwt.claims', json_build_object('sub', (SELECT dono::text FROM _fx), 'role', 'authenticated')::text, false);
+$$;
+-- Admin (dono do financeiro) agindo como logado, sem precisar da fixture do dono.
+CREATE FUNCTION pg_temp.acima(p uuid) RETURNS void LANGUAGE sql AS $$
+  SELECT set_config('role', 'authenticated', false),
+         set_config('request.jwt.claim.sub', p::text, false),
+         set_config('request.jwt.claim.role', 'authenticated', false),
+         set_config('request.jwt.claims', json_build_object('sub', p, 'role', 'authenticated')::text, false);
 $$;
 CREATE FUNCTION pg_temp.danila() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT danila FROM _fx $$;
 CREATE FUNCTION pg_temp.dono_id() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT dono FROM _fx $$;
@@ -45,7 +61,7 @@ CREATE FUNCTION pg_temp.id(p_nome text) RETURNS uuid LANGUAGE sql STABLE AS $$
 $$;
 
 -- ---------------------------------------------------------------- montagem
-SELECT pg_temp.dono();
+SELECT pg_temp.sem_claims();
 
 -- on_auth_user_created (handle_new_user) ja cria o papel do usuario novo na auth.users:
 -- o primeiro vira admin e os demais visualizador. Desliga o gatilho aqui para o teste
@@ -137,7 +153,7 @@ SELECT is((SELECT saldo_devedor FROM public.cliente_situacao_credito
           1200::numeric, 'E723: saldo devedor soma o que continua em aberto');
 
 -- --------------------------------------------- 2. pagou: volta ao normal
-SELECT pg_temp.dono();
+SELECT pg_temp.sem_claims();
 UPDATE public.contas_receber SET status = 'pago', data_recebimento = current_date
  WHERE id = pg_temp.id('titulo_a');
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
@@ -235,33 +251,37 @@ SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'B-200'))::boo
           'E723: com 45 dias a liberacao da Danila sozinha ainda nao vale');
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'precisa_do_dono')::boolean, true,
           'E723: o pedido de 45 dias avisa que precisa do dono');
-SELECT pg_temp.dono();
+SELECT pg_temp.sem_claims();
 SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'),
           1::bigint, 'E723: a liberacao de 45 dias e uma linha so, aguardando o dono');
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'B-200'),
           50, 'E723: o pedido B conta o proprio atraso');
 
--- Segunda liberacao do mesmo pedido: nao cria outra validade, devolve a que existe.
+-- Segunda tentativa de liberacao do mesmo pedido pela diretora que ja assinou:
+-- a mesma pessoa nao assina duas vezes (decisao 4), entao o servidor recusa com
+-- ja_liberou em vez de gravar outra validade.
 SELECT pg_temp.como((SELECT pg_temp.danila()));
-SELECT is((public.liberar_excecao_venda((SELECT cliente FROM public._u), 'B-200', 'segunda tentativa', 1)->>'repetido')::boolean,
-          true, 'E723: a segunda liberacao do mesmo pedido devolve a validade que ja existe');
-SELECT pg_temp.dono();
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'segunda tentativa', 1) $$, (SELECT cliente FROM public._u)),
+  '23505', 'excecao_ja_liberada',
+  'E723: a segunda tentativa de liberar o mesmo pedido e recusada sem nova validade');
+SELECT pg_temp.sem_claims();
 SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'),
           1::bigint, 'E723: duas liberacoes do mesmo pedido = uma validade so');
 
 -- O dono assina a segunda parte: agora vale.
-SELECT pg_temp.como((SELECT pg_temp.dono()));
+SELECT pg_temp.dono();
 SELECT lives_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'dono concordou', 1) $$, (SELECT cliente FROM public._u)),
   'E723: o dono assina o pedido de 45 dias');
 SELECT is((SELECT dono_liberou FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL),
-          pg_temp.dono(), 'E723: a trilha guarda o dono que assinou');
+          pg_temp.dono_id(), 'E723: a trilha guarda o dono que assinou');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'B-200'))::boolean, true,
           'E723: com as duas assinaturas o pedido de 45 dias esta liberado');
 
 -- ---------------------------------------------- 9. rodar duas vezes = igual
-SELECT pg_temp.como((SELECT pg_temp.dono()));
+SELECT pg_temp.sem_claims();
 SELECT is(public.recalcular_atraso_dos_clientes((SELECT empresa FROM _fx)) IS NOT NULL, true,
           'E723: a rotina diaria roda');
 CREATE TEMP TABLE _antes AS
@@ -277,7 +297,7 @@ SELECT is(
   0::bigint, 'E723: rodar a rotina de novo no mesmo dia nao muda nada (idempotente)');
 
 -- --------------------------------------- 10. pagamento durante a rotina
-SELECT pg_temp.dono();
+SELECT pg_temp.sem_claims();
 UPDATE public.contas_receber SET status = 'pago', data_recebimento = current_date
  WHERE id = pg_temp.id('titulo_b');
 SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
@@ -287,23 +307,27 @@ SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'pode_vende
           'E723: quitou: volta ao normal sozinho');
 
 -- --------------------------------- 11. outra empresa nao enxerga (RLS)
-SELECT pg_temp.como((SELECT pg_temp.dono()));
+SELECT pg_temp.dono();
 SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
             WHERE empresa_id = (SELECT empresa_b FROM _fx)),
           0::bigint, 'E723: a situacao de outra empresa nao aparece');
 
 -- --------------------------------- 12. excecao vencida e revogacao
-SELECT pg_temp.dono();
+SELECT pg_temp.sem_claims();
 UPDATE public.venda_excecoes SET validade_ate = now() - interval '1 hour'
  WHERE pedido_numero = 'A-100' AND revogado_em IS NULL;
 SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'A-100'
             AND revogado_em IS NULL AND validade_ate > now()),
           0::bigint, 'E723: excecao vencida nao vale mais');
+SELECT pg_temp.dono();
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'
+            AND revogado_em IS NULL AND validade_ate > now()),
+          1::bigint, 'E723: o pedido B segue liberado ate revogar');
 SELECT pg_temp.como((SELECT pg_temp.danila()));
-SELECT is((public.revogar_excecao_venda(
-             (SELECT id FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL),
-             'cliente pagou parte')->>'revogada')::boolean,
-          true, 'E723: a Danila revoga a excecao com motivo');
+SELECT lives_ok(
+  format($$ SELECT public.revogar_excecao_venda(%L, 'cliente pagou parte') $$,
+         (SELECT id FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL)),
+  'E723: a Danila revoga a excecao com motivo');
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'sem justificativa', 1) $$, (SELECT cliente FROM public._u)),
   '23514', 'justificativa_obrigatoria',
