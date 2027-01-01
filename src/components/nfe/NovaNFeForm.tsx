@@ -34,6 +34,24 @@ import { NotaFiscal, ItemNFe } from './nfe-types';
 /** Ano do cronograma usado na estimativa local do grupo IBS/CBS. */
 const ANO_REFERENCIA = new Date().getFullYear();
 
+type CampoBase = 'vFrete' | 'vSeg' | 'vOutro' | 'vDesc' | 'vICMS' | 'vFCP' | 'vPIS' | 'vCOFINS';
+
+/** Valores do item que somam ou descontam da base do IBS/CBS. PIS/COFINS só existem até 2026. */
+const CAMPOS_BASE: ReadonlyArray<{ campo: CampoBase; rotulo: string }> = [
+  { campo: 'vFrete', rotulo: 'Frete' },
+  { campo: 'vSeg', rotulo: 'Seguro' },
+  { campo: 'vOutro', rotulo: 'Outras Despesas' },
+  { campo: 'vDesc', rotulo: 'Desconto' },
+  { campo: 'vICMS', rotulo: 'ICMS' },
+  { campo: 'vFCP', rotulo: 'FCP' },
+  ...(ANO_REFERENCIA <= 2026
+    ? ([
+        { campo: 'vPIS', rotulo: 'PIS' },
+        { campo: 'vCOFINS', rotulo: 'COFINS' },
+      ] as const)
+    : []),
+];
+
 interface NovaNFeFormProps {
   onClose: () => void;
   onSuccess: (nota: NotaFiscal) => void;
@@ -94,12 +112,22 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
   };
 
   /**
-   * Base oficial do grupo IBS/CBS (art. 11 da LC 214/2025): valor do item menos
-   * ICMS, FCP e (em 2026) PIS/COFINS. O formulario ainda nao coleta esses campos,
-   * entao a base sai pelo valor do item e o aviso da Fase 2 aparece no rodape.
+   * Base oficial do grupo IBS/CBS (art. 12 da LC 214/2025): item + frete, seguro e
+   * outras despesas, menos desconto, ICMS, FCP e (em 2026) PIS/COFINS.
    */
-  const calcularBaseItem = (item: ItemNFe) =>
-    calcularBaseCalculo({ vProd: item.valorTotal }, ANO_REFERENCIA);
+  const calcularBaseItem = (item: ItemNFe) => {
+    const { baseRG, avisos } = calcularBaseCalculo(
+      { ...item, vProd: item.valorTotal },
+      ANO_REFERENCIA
+    );
+    return {
+      baseRG,
+      avisos:
+        item.valorTotal > 0 && item.vICMS === undefined
+          ? [...avisos, 'ICMS não informado: a base do IBS/CBS pode estar acima do correto.']
+          : avisos,
+    };
+  };
 
   /**
    * Recalcula o grupo IBS/CBS do item a partir do enquadramento escolhido.
@@ -196,6 +224,20 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
     }
     newItens[index] = comGrupo(newItens[index], enquadramentoApos(anterior, field, value));
     setItens(newItens);
+  };
+
+  const updateValorBase = (index: number, campo: CampoBase, texto: string) => {
+    const valor = Number.parseFloat(texto);
+    setItens(
+      itens.map((item, i) =>
+        i === index
+          ? comGrupo(
+              { ...item, [campo]: Number.isNaN(valor) ? undefined : valor },
+              enquadramentoDoItem(item)
+            )
+          : item
+      )
+    );
   };
 
   const totalProdutos = itens.reduce((acc, item) => acc + item.valorTotal, 0);
@@ -445,6 +487,36 @@ export function NovaNFeForm({ onClose }: NovaNFeFormProps) {
                   className="bg-muted"
                 />
               </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-3">
+              {CAMPOS_BASE.map(({ campo, rotulo }) => (
+                <div key={campo}>
+                  <Label htmlFor={`${campo}-${index}`}>{rotulo}</Label>
+                  <Input
+                    id={`${campo}-${index}`}
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={item[campo] ?? ''}
+                    onChange={(e) => updateValorBase(index, campo, e.target.value)}
+                    placeholder="0,00"
+                  />
+                </div>
+              ))}
+              <div className="col-span-2">
+                <Label htmlFor={`base-ibs-cbs-${index}`}>Base do IBS/CBS</Label>
+                <Input
+                  id={`base-ibs-cbs-${index}`}
+                  value={formatCurrency(calcularBaseItem(item).baseRG)}
+                  disabled
+                  className="bg-muted"
+                />
+              </div>
+              <p className="col-span-4 text-xs text-muted-foreground">
+                Frete, seguro e outras despesas somam na base; desconto e tributos saem dela. Na
+                venda para outro estado, some ao ICMS e ao FCP a parte devida ao estado de destino.
+              </p>
             </div>
 
             <div className="grid grid-cols-4 gap-3">

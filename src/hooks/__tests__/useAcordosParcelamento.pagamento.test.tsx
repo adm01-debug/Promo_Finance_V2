@@ -15,13 +15,16 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import type { QueryClient } from '@tanstack/react-query';
 
-const { mockFrom, toastErro, toastSucesso } = vi.hoisted(() => ({
+const { mockFrom, mockRpc, toastErro, toastSucesso } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
+  mockRpc: vi.fn(),
   toastErro: vi.fn(),
   toastSucesso: vi.fn(),
 }));
 
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mockFrom } }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { from: mockFrom, rpc: mockRpc },
+}));
 vi.mock('sonner', () => ({ toast: { success: toastSucesso, error: toastErro } }));
 vi.mock('@/hooks/useAuth', () => ({
   useAuth: () => ({ user: { id: 'user-1' } }),
@@ -47,6 +50,7 @@ const wrapper = criarWrapper(() => queryClient);
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockRpc.mockResolvedValue({ data: true, error: null });
   queryClient = criarQueryClient();
 });
 
@@ -60,7 +64,10 @@ async function montaHook(respostas: Record<string, Resultado[]>) {
 describe('registrarPagamento', () => {
   it('grava data_pagamento e valor_pago na parcela', async () => {
     const { result, escritas } = await montaHook({
-      acordos_parcelamento: [{ data: [], error: null }],
+      acordos_parcelamento: [
+        { data: [], error: null },
+        { data: [{ id: 'ac-1', contas_receber_ids: [] }], error: null },
+      ],
       parcelas_acordo: filaParcelas({ data: [{ status: 'pendente' }], error: null }),
     });
 
@@ -97,58 +104,30 @@ describe('registrarPagamento', () => {
     );
   });
 
-  it('quita o acordo e reverte contas_receber vinculadas para "recebido"', async () => {
-    // Regressão: quitação total marcava o acordo como 'quitado' mas nunca
-    // tocava contas_receber, que ficava 'em_acordo' para sempre mesmo paga.
+  it('quitar encerra as contas do acordo sem gravar valor recebido à mão', async () => {
+    // Regressão: a quitação gravava valor_recebido direto no título, sem
+    // movimentação de caixa (CP-03 / E128).
     const { result, escritas } = await montaHook({
       acordos_parcelamento: [
         { data: [], error: null },
-        // Acordo com desconto: total pago (640) < nominal das contas (800).
-        {
-          data: [{ id: 'ac-1', contas_receber_ids: ['cr-1', 'cr-2'], valor_total_acordo: 640 }],
-          error: null,
-        },
+        { data: [{ id: 'ac-1', numero_acordo: 'A-1', contas_receber_ids: ['cr-1'] }], error: null },
       ],
-      parcelas_acordo: filaParcelas({
-        data: [{ status: 'pago' }, { status: 'pago' }],
-        error: null,
-      }),
-      // 1ª chamada: select do conjunto contratado (id+valor+valor_recebido+
-      // status); as demais são os updates linha a linha (valor_recebido é
-      // por linha — não dá para ratear num update em massa via PostgREST).
+      parcelas_acordo: filaParcelas({ data: [{ status: 'pago' }], error: null }),
       contas_receber: [
         {
-          data: [
-            { id: 'cr-1', valor: 500, valor_recebido: 0, status: 'em_acordo' },
-            { id: 'cr-2', valor: 300, valor_recebido: 0, status: 'em_acordo' },
-          ],
+          data: [{ id: 'cr-1', valor: 800, valor_recebido: 0, status: 'em_acordo' }],
           error: null,
         },
-        { data: [{ id: 'cr-ok' }], error: null },
+        { data: [{ id: 'cr-1' }], error: null },
       ],
     });
 
     act(() => result.current.registrarPagamento(PAGAMENTO));
 
-    await waitFor(() =>
-      expect(escritas.some((e) => e.tabela === 'contas_receber' && e.metodo === 'update')).toBe(
-        true
-      )
-    );
-
-    const escritaContasReceber = escritas.find(
-      (e) => e.tabela === 'contas_receber' && e.metodo === 'update'
-    );
-    expect(escritaContasReceber?.payload).toMatchObject({ status: 'pago' });
-    expect(
-      (escritaContasReceber?.payload as { data_recebimento?: string })?.data_recebimento
-    ).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    // valor_recebido recebe a cota pro-rata do valor_total_acordo (o que foi
-    // pago de fato: 640 × 500/800 = 400) — nunca o nominal, senão o desconto
-    // do acordo apareceria como caixa recebido nos KPIs.
-    expect((escritaContasReceber?.payload as { valor_recebido?: number })?.valor_recebido).toBe(
-      400
-    );
+    await waitFor(() => expect(toastSucesso).toHaveBeenCalled());
+    expect(escritas.filter((e) => e.tabela === 'contas_receber').map((e) => e.payload)).toEqual([
+      { status: 'pago', data_recebimento: '2026-04-10' },
+    ]);
   });
 
   it('quita o acordo sem quebrar quando contas_receber_ids vem vazio/nulo', async () => {
@@ -171,11 +150,15 @@ describe('registrarPagamento', () => {
       ).toBe(true)
     );
     expect(escritas.some((e) => e.tabela === 'contas_receber')).toBe(false);
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 
   it('não quita quando ainda há parcela pendente', async () => {
     const { result, escritas } = await montaHook({
-      acordos_parcelamento: [{ data: [], error: null }],
+      acordos_parcelamento: [
+        { data: [], error: null },
+        { data: [{ id: 'ac-1', contas_receber_ids: [] }], error: null },
+      ],
       parcelas_acordo: filaParcelas({
         data: [{ status: 'pago' }, { status: 'pendente' }],
         error: null,
@@ -192,7 +175,10 @@ describe('registrarPagamento', () => {
     // A RLS devolvendo zero linhas fazia o acordo ser quitado sem nenhuma
     // parcela paga, e o toast confirmava.
     const { result, escritas } = await montaHook({
-      acordos_parcelamento: [{ data: [], error: null }],
+      acordos_parcelamento: [
+        { data: [], error: null },
+        { data: [{ id: 'ac-1', contas_receber_ids: [] }], error: null },
+      ],
       parcelas_acordo: filaParcelas({ data: [], error: null }),
     });
 
@@ -204,7 +190,10 @@ describe('registrarPagamento', () => {
 
   it('falha quando a conferência das parcelas dá erro', async () => {
     const { result } = await montaHook({
-      acordos_parcelamento: [{ data: [], error: null }],
+      acordos_parcelamento: [
+        { data: [], error: null },
+        { data: [{ id: 'ac-1', contas_receber_ids: [] }], error: null },
+      ],
       parcelas_acordo: filaParcelas({
         data: null,
         error: { code: '42501', message: 'sem permissão' },
@@ -221,6 +210,7 @@ describe('registrarPagamento', () => {
     const { result } = await montaHook({
       acordos_parcelamento: [
         { data: [], error: null },
+        { data: [{ id: 'ac-1', contas_receber_ids: [] }], error: null },
         { data: [], error: null },
       ],
       parcelas_acordo: filaParcelas({ data: [{ status: 'pago' }], error: null }),

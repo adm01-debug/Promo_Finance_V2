@@ -9,6 +9,7 @@ import { Edit, DollarSign } from 'lucide-react';
 import { ActionButton } from '@/components/ui/action-button';
 import { supabase } from '@/integrations/supabase/client';
 import { useFunilFormulario } from '@/hooks/useFunilFormulario';
+import { concluirTarefa } from '@/lib/task-funnel';
 import { useAuth } from '@/hooks/useAuth';
 import {
   useClientes,
@@ -35,7 +36,6 @@ import { ContaReceberFormFields } from './ContaReceberFormFields';
 import { AnexoList } from '@/components/financeiro/AnexoList';
 import { CamposPersonalizados } from '@/components/custom-fields/CamposPersonalizados';
 import { invalidarContaReceber } from '@/components/contas-receber/invalidarContaReceber';
-import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 const contaReceberSchema = z.object({
   cliente_id: z.string().optional(),
@@ -142,7 +142,6 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   const requestClose = (next: boolean) => {
     if (!next) {
       // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
-      if (!isEditing) abandonarTarefa('conta_receber_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }
@@ -368,11 +367,7 @@ export function ContaReceberForm({ open, onOpenChange, conta }: ContaReceberForm
   });
 
   // N-157: funil de criacao (abriu -> salvou | abandonou).
-  useFunilFormulario('conta_receber_nova', {
-    aberto: open,
-    editando: isEditing,
-    concluida: createMutation.isSuccess,
-  });
+  useFunilFormulario('conta_receber_nova', { aberto: open, editando: isEditing });
 
   const onSubmit = (data: ContaReceberFormData) => {
     if (isEditing) {

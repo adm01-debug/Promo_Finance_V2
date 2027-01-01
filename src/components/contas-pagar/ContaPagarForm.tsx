@@ -7,6 +7,7 @@ import { Building2, DollarSign, Edit, Scan, Loader2 } from 'lucide-react';
 import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
 import { useFunilFormulario } from '@/hooks/useFunilFormulario';
+import { concluirTarefa } from '@/lib/task-funnel';
 import {
   useCentrosCusto,
   useContasBancarias,
@@ -35,7 +36,6 @@ import { contaPagarSchema } from './ContaPagarForm.helpers';
 import { ContaPagarFormFormulario } from './ContaPagarFormFormulario';
 import { useRascunhoFormulario } from '@/hooks/useRascunhoFormulario';
 import { RascunhoBanner } from '@/components/shared/RascunhoBanner';
-import { concluirTarefa, abandonarTarefa } from '@/lib/task-funnel';
 
 export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProps) {
   const { celebrateSuccess } = useCelebrations();
@@ -84,7 +84,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   const requestClose = (next: boolean) => {
     if (!next) {
       // N-157: fechar a criação sem salvar é abandono do funil de tarefas.
-      if (!isEditing) abandonarTarefa('conta_pagar_nova');
       navigateWithUnsavedGuard(() => onOpenChange(false));
       return;
     }

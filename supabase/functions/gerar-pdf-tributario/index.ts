@@ -15,6 +15,7 @@ import { withEdgeObservability } from '../_shared/edge-observability.ts';
 import { RequestSchema } from './schema.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rate-limit.ts';
 import { problem } from '../_shared/http-errors.ts';
+import { textoAliquotas } from '../_shared/cronograma-ibs-cbs.ts';
 
 // No Deno o default deste pacote CJS chega como objeto; a função fica em `.default`.
 const autoTable = ((autoTableModulo as unknown as { default?: unknown }).default ??
@@ -291,14 +292,14 @@ Deno.serve(
         startY: 28,
         head: [['Ano', 'Marco', 'Alíquotas']],
         body: [
-          ['2026', 'Teste de transição', 'CBS 0,9% + IBS 0,1%'],
-          ['2027', 'CBS plena, fim PIS/COFINS', 'CBS ~9%'],
-          ['2028', 'CBS consolidada', 'CBS ~9%'],
-          ['2029', 'IBS inicia (10%)', 'CBS ~9% + IBS ~1,8%'],
-          ['2030', 'IBS 20%', 'CBS ~9% + IBS ~3,6%'],
-          ['2031', 'IBS 30%', 'CBS ~9% + IBS ~5,4%'],
-          ['2032', 'IBS 40%', 'CBS ~9% + IBS ~7,2%'],
-          ['2033', 'IBS pleno, fim ICMS/ISS', 'CBS ~9% + IBS ~18%'],
+          ['2026', 'Teste de transição', textoAliquotas(2026)],
+          ['2027', 'CBS plena, fim PIS/COFINS', textoAliquotas(2027)],
+          ['2028', 'CBS consolidada', textoAliquotas(2028)],
+          ['2029', 'IBS inicia (10%)', textoAliquotas(2029)],
+          ['2030', 'IBS 20%', textoAliquotas(2030)],
+          ['2031', 'IBS 30%', textoAliquotas(2031)],
+          ['2032', 'IBS 40%', textoAliquotas(2032)],
+          ['2033', 'IBS pleno, fim ICMS/ISS', textoAliquotas(2033)],
         ],
         styles: { fontSize: 9 },
         headStyles: { fillColor: [37, 99, 235] },

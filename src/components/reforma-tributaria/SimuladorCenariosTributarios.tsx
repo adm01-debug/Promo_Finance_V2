@@ -116,7 +116,7 @@ export function SimuladorCenariosTributarios() {
           >
             <option value="">Tabela de transição (padrão)</option>
             <option value="tcu">
-              {REF_CBS_2027.toFixed(1).replace('.', ',')}% — Referência TCU
+              {REF_CBS_2027.toFixed(1).replace('.', ',')}% — Referência do Senado (2027)
             </option>
             <option value="livre">Valor livre</option>
           </select>
@@ -138,7 +138,7 @@ export function SimuladorCenariosTributarios() {
         )}
         {isSimulado && (
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 text-xs font-semibold">
-            ⚠️ Simulado — alíquota CBS sujeita à resolução do Senado
+            ⚠️ Simulado — a CBS de 2028 em diante ainda depende de resolução do Senado
           </span>
         )}
       </div>

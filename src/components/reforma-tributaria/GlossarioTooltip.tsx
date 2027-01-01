@@ -11,7 +11,7 @@ const GLOSSARIO: Record<string, { titulo: string; descricao: string; fundamentoL
   CBS: {
     titulo: 'Contribuição sobre Bens e Serviços',
     descricao:
-      'Tributo federal que substitui PIS e COFINS. Alíquota de referência pendente de resolução do Senado (LC 214/2025, art. 347) — o valor exibido no período pode diferir da referência plena.',
+      'Tributo federal que substitui PIS e COFINS. A referência de 2027 é a da Resolução do Senado nº 61/2026, menos 0,1 ponto em 2027 e 2028 (LC 214/2025, art. 347); a de 2028 em diante ainda depende de resolução.',
     fundamentoLegal: 'LC 214/2025, Art. 1º',
   },
   IBS: {

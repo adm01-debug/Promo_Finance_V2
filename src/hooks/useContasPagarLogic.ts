@@ -24,6 +24,7 @@ import { supabaseDyn } from '@/lib/supabase-dynamic';
 import { AdvancedFilters } from '@/components/ui/advanced-filters';
 import { useGlobalFinancialFilter } from '@/hooks/useGlobalFinancialFilter';
 import { useUrlPage } from '@/hooks/useUrlPage';
+import { saldoEmAberto } from '@/lib/financeiro/saldo-em-aberto';
 import type { ContaPagarType } from './useContasPagarLogic.types';
 import {
   calcularKpisContasPagar,
@@ -341,6 +342,7 @@ export function useContasPagarLogic() {
   type ContaSelecionada = {
     updated_at: string | null;
     valor: number | null;
+    valor_pago: number | null;
     status: string | null;
     aprovado_por: string | null;
     fornecedor_id: string | null;
@@ -360,6 +362,7 @@ export function useContasPagarLogic() {
       selecionadas.set(id, {
         updated_at: versoesNaSelecao.current.get(id) ?? local.updated_at,
         valor: local.valor,
+        valor_pago: local.valor_pago ?? null,
         status: local.status,
         aprovado_por: local.aprovado_por,
         fornecedor_id: local.fornecedor_id ?? null,
@@ -414,7 +417,9 @@ export function useContasPagarLogic() {
         // se alguém mexeu no título nesse meio-tempo.
         const { error } = await supabaseDyn.rpc('registrar_pagamento_titulo', {
           p_conta_pagar_id: id,
-          p_valor: conta?.valor || 0,
+          // Só o que falta: o valor cheio pagaria de novo o que um título
+          // parcial já pagou.
+          p_valor: saldoEmAberto(conta?.valor, conta?.valor_pago),
           p_data: todayISOLocal(),
           p_observacoes: 'Baixa em massa',
           p_expected_updated_at: conta?.updated_at ?? undefined,

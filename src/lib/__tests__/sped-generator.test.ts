@@ -62,6 +62,24 @@ describe('SPED Generator', () => {
       expect(sped).toContain('|9999|');
     });
 
+    it('escreve C170 e M200 com as operações da competência', () => {
+      const sped = gerarEFD_Contribuicoes(empresa, '2024-01', operacoes, creditos);
+      expect(sped).toContain('|C170|');
+      expect(sped).toContain('|M200|');
+      expect(sped).toContain('|M210|');
+      // o 9900 tem de contar o que o arquivo tem, não ficar fixo
+      expect(sped).toContain('|9900|C170|1|');
+      expect(sped).toMatch(/\|9900\|9001\|1\|/);
+      expect(sped.split('\r\n').filter((l) => l.startsWith('|9001|')).length).toBe(1);
+    });
+
+    it('arquivo sem operação usa C001/M001 como bloco sem dados', () => {
+      const sped = gerarEFD_Contribuicoes(empresa, '2024-01', [], []);
+      expect(sped).toContain('|C001|0|');
+      expect(sped).not.toContain('|C170|');
+      expect(sped).toContain('|M200|');
+    });
+
     it('não inventa UF quando a empresa não tem estado (FIS-19)', () => {
       const sped = gerarEFD_Contribuicoes({ ...empresa, uf: '' }, '2024-01', operacoes, creditos);
       const campos0000 = sped.split('\r\n')[0].split('|');

@@ -86,7 +86,9 @@ SELECT is(pg_temp.marca('dora', 3, 5), 'marcada', 'viagem na semana que vem');
 SELECT is(pg_temp.conta('f1', 8000) || ' ' || pg_temp.assina('f1', 'ana'), 'ok ok alcada_insuficiente', 'enquanto ela não sai, nada muda');
 SELECT is(pg_temp.marca('dora', 4, 9), 'Já existe uma ausência marcada nesse período', 'sem dois períodos por cima');
 SELECT is(pg_temp.marca('dora', 0, 1), 'marcada', 'e ausência a partir de hoje');
-SELECT matches(pg_temp.api('ana', 'INSERT INTO public.ausencias_alcada (user_id, inicio, fim) SELECT id, now(), now() FROM public.profiles LIMIT 1 RETURNING ''gravou'''), 'permission denied', 'ninguém marca a ausência de outra pessoa');
+-- Não há policy de INSERT em ausencias_alcada: o recado é "violates row-level security policy"
+-- (42501). O outro texto possível, "permission denied", é o mesmo 42501 quando falta o GRANT.
+SELECT matches(pg_temp.api('ana', 'INSERT INTO public.ausencias_alcada (user_id, inicio, fim) SELECT id, now(), now() FROM public.profiles LIMIT 1 RETURNING ''gravou'''), 'permission denied|violates row-level security policy', 'ninguém marca a ausência de outra pessoa');
 
 -- 3. Os dois assinam ---------------------------------------------------------------------------------------
 SELECT is(pg_temp.podem('f1'), 'ana, beto', 'a tela diz quem assina');

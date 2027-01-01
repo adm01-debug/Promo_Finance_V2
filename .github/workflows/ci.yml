@@ -248,32 +248,36 @@ jobs:
         # devDependency; `glob` não está em `dependencies`. A glob@14.0.6
         # também instalada já não é afetada. Revisitar quando sucrase e
         # @sentry/bundler-plugins subirem para glob >=14.0.6.
-        # GHSA-rfgr-cjwv-66j6 (semver >=7.0.0 <7.8.6, ReDoS no parse de
-        # range): so entra por ferramentas de build/lint (eslint-plugin-
-        # import/-react, typescript-eslint, @vitest/coverage-v8 > make-dir).
-        # Os ranges auditados sao os nossos, nunca input de usuario. Sem
-        # consumidor direto de `semver`, forcar o bump exigiria overrides
-        # sobre 4 transitivas. Revisitar quando essas ferramentas pedirem
-        # semver >=7.8.6.
         # GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, DoS por pareamento
         # incorreto de low-surrogate): entra só por `jsdom` (devDependency,
-        # ambiente de teste). O jsdom 23.2.0 exige parse5 ^7 — o parse5 8 é
-        # ESM puro (quebra `require` do jsdom 23) — e o fix só entra com
-        # jsdom >=28 (31.3.0 usa parse5 ^8.1.1). Bump 23 → 31.3.0 foi medido:
-        # zera o audit (parse5 8.1.1), mas quebra 10 testes em 4 arquivos
-        # (ex.: scrollIntoView do Radix em jsdom 31). Migração própria,
-        # fora deste diff. Além disso a entrada é HTML controlado (fixtures
-        # de teste), nunca de terceiro; prod é build estático na Vercel,
-        # sem jsdom. Revisitar no bump do jsdom para a linha >=28.
-        # GHSA-3924-r96c-gp9w (minimatch >=11.0.6 <=11.0.9): chave de
-        # prototype contorna a ponderação do cache compartilhado do matcher.
-        # Mesmos caminhos devDependency do GHSA-c859-jr93-m5j4 acima (eslint,
-        # eslint-plugin-import/-jsx-a11y/-react, typescript-eslint,
-        # @sentry/vite-plugin, tailwindcss > sucrase). O fix saiu na 11.0.10,
-        # fora da faixa que os consumidores pedem: forçar exigiria `overrides`
-        # sobre dependência transitiva, com os outros majors instalados
-        # (3.1.x, 9.0.9, 10.2.5) no mesmo override. Revisitar quando essas
-        # ferramentas pedirem minimatch >=11.0.10.
+        # ambiente de teste). O jsdom 26.1.0 exige parse5 ^7; o fix só existe
+        # em parse5 >=8.1.1, que os jsdom 28+ usam. Bumps medidos neste diff:
+        # jsdom 28, 29, 30.1.3 e 31.3.0 instalam parse5 8.1.1 e zeram o audit,
+        # mas mudam o CSSOM (white-space do texto quebra o nome acessível
+        # "Contas a Pagar" em "ContasaPagar") e falham 3 asserções de
+        # acessibilidade; happy-dom quebra 19 testes. Migração de ambiente
+        # própria, fora deste diff. Entrada é HTML controlado (fixtures de
+        # teste); prod é build estático na Vercel, sem jsdom.
+        # Revisitar no bump do jsdom para a linha >=28.
+        # --- 30/12/2026: 5 advisories novas, todas em devDependency ---
+        # glob (3): GHSA-c2rc-mfgr-7g6v (ignore absoluto burlado quando o
+        #   `root` tem barra invertida em POSIX), GHSA-hp5p-9wvv-f553 (fix
+        #   incompleto do CVE-2026-144291 com chaves + windowsPathsNoEscape) e
+        #   GHSA-ph72-6qx5-m2gq (includeChildMatches:false vaza filhos).
+        #   Entram por @sentry/vite-plugin > @sentry/bundler-plugins > glob@14.0.6.
+        #   @sentry/vite-plugin é devDependency, roda só no build; os padrões
+        #   glob são do próprio projeto. Revisitar quando @sentry/bundler-plugins
+        #   puxar glob >=14.0.9 (ou >=15.0.5 para o segundo).
+        # GHSA-rx28-c24h-x234 e GHSA-w7p6-25gg-jppr (ws >=8.0.0 <8.23.2, DoS):
+        #   entra por jsdom, @supabase/realtime-js e happy-dom. `ws` não está em
+        #   `dependencies`; em produção o realtime do Supabase usa o WebSocket
+        #   nativo do browser, não o pacote `ws`. No serverless da Vercel não há
+        #   processo Node com `ws` exposto. Revisitar quando essas árvores
+        #   subirem para ws >=8.23.2.
+        # GHSA-2xrw-5p2q-h55j (js-yaml >=4.0.0 <4.3.3, consumo de recurso):
+        #   entra por eslint > @eslint/eslintrc, devDependency executada só no
+        #   CI sobre o próprio `.eslintrc`. Nenhum YAML de terceiro é parseado em
+        #   runtime. Revisitar quando eslint puxar js-yaml >=4.3.3.
         run: >
           bun audit
           --ignore=GHSA-vfj7-8cjw-p6xm
@@ -290,12 +294,13 @@ jobs:
           --ignore=GHSA-xp26-3454-mjgp
           --ignore=GHSA-g3hv-75wg-m249
           --ignore=GHSA-c859-jr93-m5j4
-          --ignore=GHSA-3g3m-2fjr-6pw4
-          --ignore=GHSA-fc5q-39xc-vjpf
-          --ignore=GHSA-c6wh-w8c3-cv3g
-          --ignore=GHSA-3924-r96c-gp9w
-          --ignore=GHSA-rfgr-cjwv-66j6
           --ignore=GHSA-wp8c-jm64-5g84
+          --ignore=GHSA-c2rc-mfgr-7g6v
+          --ignore=GHSA-hp5p-9wvv-f553
+          --ignore=GHSA-ph72-6qx5-m2gq
+          --ignore=GHSA-rx28-c24h-x234
+          --ignore=GHSA-w7p6-25gg-jppr
+          --ignore=GHSA-2xrw-5p2q-h55j
 
       - name: External secret isolation guard
         # Impede que EXTERNAL_SUPABASE_SERVICE_ROLE_KEY seja lido fora da
@@ -1169,7 +1174,15 @@ jobs:
       # aborta nomeando o que falta em vez de reportar falha enganosa.
       - name: Instalar Postgres 16 e as extensões do replay
         run: |
-          sudo apt-get update -qq
+          # So as fontes do Ubuntu: o runner traz repos de terceiros (ex.:
+          # packages.microsoft.com) que respondem 403 e abortam o update,
+          # derrubando o job por motivos alheios ao repositorio.
+          sudo apt-get update -qq \
+            -o Dir::Etc::sourceparts=/dev/null \
+            -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources \
+          || sudo apt-get update -qq \
+            -o Dir::Etc::sourceparts=/dev/null \
+            -o Dir::Etc::sourcelist=/etc/apt/sources.list
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             postgresql-16 postgresql-16-cron postgresql-contrib
           # pg_net nao tem pacote em Debian/Ubuntu; o script instala o stub

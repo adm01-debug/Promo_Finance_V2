@@ -19,9 +19,10 @@ import { join } from 'node:path';
  * chamador único e confiável).
  */
 const DIR = join(process.cwd(), 'supabase/functions');
-// DeepSeek: as edges usam IA_CHAT_URL / IA_OCR_URL de `_shared/ia.ts`.
 const ENDPOINT_IA =
-  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com|\bIA_(CHAT|OCR)_URL\b/;
+  /ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai\/api|api\.deepseek\.com/;
+// Nome do provider no `_shared/ia.ts` (URL importada, não literal na edge).
+const PROVIDER_COMPARTILHADO = /IA_CHAT_URL|IA_OCR_URL/;
 
 function edgesQueChamamIA() {
   return readdirSync(DIR, { withFileTypes: true })
@@ -29,9 +30,16 @@ function edgesQueChamamIA() {
     .filter((entrada) => existsSync(join(DIR, entrada.name, 'index.ts')))
     .map((entrada) => ({
       nome: entrada.name,
-      fonte: readFileSync(join(DIR, entrada.name, 'index.ts'), 'utf8'),
+      // A edge pode importar o URL de `_shared` (ex.: `ia.ts` com o provider
+      // atual); varre também os módulos locais para n?o deixar de ver a chamada.
+      fonte:
+        readFileSync(join(DIR, entrada.name, 'index.ts'), 'utf8') +
+        readdirSync(join(DIR, entrada.name))
+          .filter((arq) => arq.endsWith('.ts') && !arq.includes('_test') && arq !== 'index.ts')
+          .map((arq) => readFileSync(join(DIR, entrada.name, arq), 'utf8'))
+          .join('\n'),
     }))
-    .filter((edge) => ENDPOINT_IA.test(edge.fonte));
+    .filter((edge) => ENDPOINT_IA.test(edge.fonte) || PROVIDER_COMPARTILHADO.test(edge.fonte));
 }
 
 describe('rate limit nas edges que chamam IA', () => {
@@ -39,6 +47,14 @@ describe('rate limit nas edges que chamam IA', () => {
 
   it('detecta as edges de IA (proteção contra regex silenciosamente quebrada)', () => {
     expect(edges.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('nenhuma edge volta para um provedor de IA abandonado', () => {
+    // A #1492 devolveu o expert-agent ao OpenRouter sem ninguém perceber.
+    const abandonado = /https:\/\/(?:ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai)/;
+    expect(edges.filter((edge) => abandonado.test(edge.fonte)).map((edge) => edge.nome)).toEqual(
+      []
+    );
   });
 
   it.each(edgesQueChamamIA().map((edge) => edge.nome))(

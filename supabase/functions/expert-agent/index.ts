@@ -117,7 +117,7 @@ Você tem acesso ao histórico da conversa atual. Use-o para:
 - Emissão de NF-e integrada com SEFAZ
 - Sistema de aprovações por alçada de valor
 - Régua de cobrança automatizada
-- Integração com Bitrix24 CRM`;
+- Registro operacional interno (tarefas, boletos e análises)`;
 
 export const handler = async (req: Request) => {
   const corsHeaders = corsHeadersPara(req);

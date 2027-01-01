@@ -41,6 +41,7 @@ import { ROTULO_FONTE, buscarFontesContabeis } from '@/lib/contabilidade/fontes-
 import { montarLinhasTributos } from '@/lib/contabilidade/tributos-detalhados';
 import type { AnexoSimples } from '@/lib/tributario/calculadora/types';
 import { cn } from '@/lib/utils';
+import { REF_CBS_2027 } from '@/config/reforma-tributaria';
 
 interface Props {
   open: boolean;
@@ -361,7 +362,9 @@ export function NovaSimulacaoElisaoDialog({ open, onOpenChange, empresaId }: Pro
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="cronograma">Cronograma oficial (LC 214/2025)</SelectItem>
-                  <SelectItem value="tcu">Estimativa TCU (11,2%)</SelectItem>
+                  <SelectItem value="tcu">
+                    Referência do Senado ({REF_CBS_2027.toFixed(1).replace('.', ',')}%)
+                  </SelectItem>
                   <SelectItem value="livre">Alíquota livre</SelectItem>
                 </SelectContent>
               </Select>

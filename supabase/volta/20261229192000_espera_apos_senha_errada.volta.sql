@@ -1,8 +1,7 @@
 -- Volta de 20261229192000_espera_apos_senha_errada.sql (PR #1438).
 --
 -- NAO e migration: fica em supabase/volta/ e roda so quando alguem decide desfazer.
--- Se estivesse em supabase/migrations/, viraria a proxima mudanca e anularia a
--- propria 190200.
+-- Em supabase/migrations/ viraria a proxima mudanca e anularia a propria 190200.
 --
 -- O que a 190200 fez e o que esta volta desfaz:
 --   1. criou public.tentativa_de_entrada(text, inet, text)  -> apaga
