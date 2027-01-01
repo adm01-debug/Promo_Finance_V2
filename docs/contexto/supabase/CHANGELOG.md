@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 08:19 UTC
+
+- **functions** alterado (2): `public.empresa_acessivel(_empresa_id uuid)`, `public.has_any_role(_user_id uuid, _roles app_role[])`
+
 ## 2027-01-01 05:16 UTC
 
 - **functions** alterado (6): `private.avisa_alcada(p_quem uuid[], p_titulo text, p_mensagem text, p_conta_pagar_id uuid)`, `private.finance_fato_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `private.pagamento_na_alcada(p_conta_pagar_id uuid, p_valor numeric, p_dia date)`, `private.quem_aprova(p_conta_pagar_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.pessoas_da_alcada()`
