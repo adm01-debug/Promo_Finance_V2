@@ -234,6 +234,10 @@ BEGIN
   IF NOT FOUND OR NOT public.empresa_acessivel(v_titulo.empresa_id) THEN
     RAISE EXCEPTION 'titulo_nao_encontrado' USING ERRCODE = 'P0002';
   END IF;
+  IF v_titulo.status IS DISTINCT FROM 'cancelado' THEN
+    RAISE EXCEPTION 'titulo_nao_cancelado' USING ERRCODE = '23514',
+      DETAIL = 'O crédito só nasce de título cancelado.';
+  END IF;
   RETURN private.abrir_credito_de_sinal_cancelado_interno(p_conta_receber_id, p_motivo, v_uid);
 END
 $fn$;
@@ -251,7 +255,7 @@ CREATE OR REPLACE FUNCTION public.abater_credito_no_pedido(
   p_credito_id uuid,
   p_pedido_numero text,
   p_chave_idempotencia text,
-  p_valor_pedido numeric DEFAULT NULL
+  p_valor_pedido numeric
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -265,6 +269,7 @@ DECLARE
   v_limite numeric(15,2);
   v_saldo numeric(15,2);
   v_abate numeric(15,2);
+  v_ja_abatido numeric(15,2);
 BEGIN
   IF NOT public.has_any_role(v_uid, ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) THEN
     RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501';
@@ -275,6 +280,10 @@ BEGIN
   IF btrim(COALESCE(p_chave_idempotencia, '')) = '' THEN
     RAISE EXCEPTION 'chave_obrigatoria' USING ERRCODE = '23514',
       DETAIL = 'O abatimento precisa da chave da operação para não abater duas vezes.';
+  END IF;
+  IF p_valor_pedido IS NULL OR p_valor_pedido <= 0 THEN
+    RAISE EXCEPTION 'valor_do_pedido_invalido' USING ERRCODE = '23514',
+      DETAIL = 'Sem o valor do pedido o crédito seria consumido inteiro.';
   END IF;
 
   -- Repetição: a mesma chamada devolve exatamente o que aconteceu na primeira.
@@ -297,6 +306,18 @@ BEGIN
     RAISE EXCEPTION 'credito_do_proprio_pedido' USING ERRCODE = '23514',
       DETAIL = 'O crédito nasceu deste pedido cancelado: não se abate nele mesmo.';
   END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.contas_receber t
+     WHERE t.empresa_id = v_credito.empresa_id
+       AND btrim(t.pedido_numero) = btrim(p_pedido_numero)
+       AND t.deleted_at IS NULL
+       AND t.status <> 'cancelado'
+       AND (t.cliente_id = v_credito.cliente_id
+            OR (v_credito.cliente_id IS NULL AND btrim(t.cliente_nome) = btrim(v_credito.cliente_nome)))
+  ) THEN
+    RAISE EXCEPTION 'pedido_de_outro_cliente_ou_inexistente' USING ERRCODE = '23514',
+      DETAIL = 'O crédito só abate em pedido ativo da mesma empresa e do mesmo cliente.';
+  END IF;
 
   -- Mesmo crédito no mesmo pedido: já foi usado, devolve o uso existente.
   SELECT * INTO v_uso FROM public.creditos_sinal_uso
@@ -312,12 +333,18 @@ BEGIN
                               'saldo_depois', v_saldo, 'repetido', false);
   END IF;
 
-  v_limite := v_saldo;
-  IF p_valor_pedido IS NOT NULL THEN
-    IF p_valor_pedido <= 0 THEN
-      RAISE EXCEPTION 'valor_do_pedido_invalido' USING ERRCODE = '23514';
-    END IF;
-    v_limite := LEAST(v_saldo, p_valor_pedido);
+  -- Trava por pedido (não só por crédito): dois créditos diferentes no mesmo
+  -- pedido nunca somam mais que o valor do pedido.
+  PERFORM pg_advisory_xact_lock(hashtextextended(v_credito.empresa_id::text || ':' || btrim(p_pedido_numero), 0));
+  SELECT COALESCE(sum(u.valor_usado), 0) INTO v_ja_abatido
+    FROM public.creditos_sinal_uso u
+    JOIN public.creditos_sinal c ON c.id = u.credito_id
+   WHERE c.empresa_id = v_credito.empresa_id
+     AND u.pedido_numero = btrim(p_pedido_numero);
+  v_limite := LEAST(v_saldo, p_valor_pedido - v_ja_abatido);
+  IF v_limite <= 0 THEN
+    RETURN jsonb_build_object('credito_id', v_credito.id, 'valor_usado', 0,
+                              'saldo_depois', v_saldo, 'repetido', false);
   END IF;
 
   INSERT INTO public.creditos_sinal_uso
