@@ -59,6 +59,7 @@ BEGIN
 END $$;
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_cliente ON public.creditos_sinal (empresa_id, cliente_id, status);
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_pedido ON public.creditos_sinal (pedido_numero);
+CREATE INDEX IF NOT EXISTS idx_creditos_sinal_cliente_id_fk ON public.creditos_sinal (cliente_id);
 
 COMMENT ON TABLE public.creditos_sinal IS
   'Sinal de pedido cancelado DEPOIS da compra: vira crédito do cliente (regra do dono 27/12, item 10). Um crédito por título de origem.';
