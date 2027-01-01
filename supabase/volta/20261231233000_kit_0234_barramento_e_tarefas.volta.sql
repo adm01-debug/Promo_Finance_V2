@@ -35,6 +35,12 @@
 -- REVISOES DO KIT 0.23.4 (cada uma apaga o efeito dela; nenhuma apaga dado)
 -- Gatilhos que o kit 0.23.4 criou (as funcoes voltam ao texto do ar acima; os
 -- gatilhos saem para o comportamento ser o de antes do kit). Nenhum dado se perde.
+-- Somente os que nasceram com o kit saem: trg_evento_destino_ligou e
+-- acesso_papeis_administrador. Os gatilhos de tarefas, tarefas_robos,
+-- tarefa_comentarios e evento_inbox ja existiam no ar e ficam de pe — e sao o que
+-- segura versao, historico em tarefa_eventos, checklist, prazo e a trava que
+-- impede concluir a mao uma tarefa de pagamento. As funcoes deles voltam por
+-- CREATE OR REPLACE, que funciona com o gatilho ligado.
 -- Gatilho antes da funcao: `drop function` recusa quando um gatilho ainda aponta para ela.
 drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
 -- A funcao de gatilho nao se executa por fora. O EXECUTE a visitante/sem-login que a 0.23.4 (ou o banco)
@@ -44,17 +50,7 @@ do $x$ begin
     execute 'revoke all on function public.evento_destino_ligou() from public, anon, authenticated';
   end if;
 end $x$;
-drop trigger if exists trg_evento_inbox_processar on public.evento_inbox;
 drop trigger if exists acesso_papeis_administrador on public.acesso_papeis;
-drop trigger if exists tarefas_antes_de_gravar on public.tarefas;
-drop trigger if exists tarefas_registrar_evento on public.tarefas;
-drop trigger if exists tarefas_conferir_checklist on public.tarefas;
-drop trigger if exists tarefas_conferir_fechamento on public.tarefas;
-drop trigger if exists tarefas_conferir_coluna on public.tarefas;
-drop trigger if exists tarefas_robo_antes_de_gravar on public.tarefa_robos;
-drop trigger if exists tarefas_robo_guardar_versao on public.tarefa_robos;
-drop trigger if exists tarefas_robos_disparar on public.tarefas;
-drop trigger if exists tarefas_robos_disparar_comentario on public.tarefa_comentarios;
 
 
 -- Funcoes que o kit 0.23.4 acrescentou: nao existiam no ar antes dele, entao a volta as apaga
