@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75de8780cf` · branch `main` · 2027-01-01 04:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1f9690e268` · branch `main` · 2027-01-01 04:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
 | `feedback_conciliacao_ia` | `user_id` | FK → users.id |
-| … +2989 linhas — lista completa em `context.json` | | |
+| … +2990 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1128,10 +1128,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `resolver_pagamento_nao_realizado` | Sem permissão para resolver pagamento não realizado | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
 | `resolver_pagamento_nao_realizado` | Informe como o pagamento foi resolvido | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
 | `resolver_pagamento_nao_realizado` | Ocorrência não encontrada ou já resolvida | `supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql` |
-| `registrar_comprovante_pagamento_pix` | registrar_comprovante_pagamento_pix é só do servidor | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
-| `registrar_comprovante_pagamento_pix` | Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
-| `registrar_comprovante_pagamento_pix` | Transferência % não existe | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
-| `registrar_comprovante_pagamento_pix` | Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %) | `supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql` |
 | `arquivar_competencia_financeira` | Somente administrador ou financeiro pode arquivar. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
 | `arquivar_competencia_financeira` | Tabela não permitida. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
 | `arquivar_competencia_financeira` | Mês não encontrado. | `supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql` |
@@ -1229,6 +1225,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `decidir_desfazer_pagamento` | % | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `pagamentos_da_conta` | Conta não encontrada | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `singu_empresa` | % sem singu_empresa_id ou versao_registro | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `singu_empresa` | % sem nome da empresa | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `singu_chave_pix` | % incompleto: fornecedor, chave ou tipo | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `singu_chave_pix` | fornecedor.chave_pix.validada sem titular, gravação ou data da validação | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
+| `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | … +193 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
@@ -7012,7 +7012,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `notify_slack` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_sms` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
 | `notify_whatsapp` | `supabase/migrations/20260712223141_stub-alerts-tables.sql` |
-| … +91 linhas — lista completa em `context.json` | |
+| … +93 linhas — lista completa em `context.json` | |
 
 ## N. Regras citadas em comentários do código
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "75de8780cf84e9b9bfbb46f46d49c23ff9665066",
+  "sha": "1f9690e268f58850ab0264a8c7d6112c10175885",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 04:17 UTC",
-  "files_total": 5726,
-  "code_files": 5157,
-  "code_lines": 748556
+  "generated_at": "2027-01-01 04:31 UTC",
+  "files_total": 5730,
+  "code_files": 5161,
+  "code_lines": 749085
  },
  "version": "1.3.2",
- "facts_hash": "d1be91fcc0646905",
+ "facts_hash": "267185b5ab9d0cdc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1950,
    ".tsx": 1561,
-   ".sql": 1491,
+   ".sql": 1495,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -35289,6 +35289,21 @@
     "comment": "",
     "origin": "migration"
    },
+   "_t_chaves": {
+    "columns": [
+     {
+      "name": "n",
+      "type": "bigint PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/ida_e_volta_supply.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "_k": {
     "columns": [
      {
@@ -53541,10 +53556,10 @@
     ]
    },
    "registrar_comprovante_pagamento_pix": {
-    "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamp with time zone, p_data_pagamento date default null",
+    "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamp with time zone, p_data_pagamento date DEFAULT NULL::date",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_t record; v_psp record; v_chave text; v_evento uuid; v_existente uuid; v_data date; BEGIN IF COALESCE(auth.role(), 'service_role') <> 'service_role' THEN RAISE EXCEPTION 'registrar_comprovante_pagamento_pix é só do servidor' USING ERRCODE = '42501'; END IF; IF p_caminho IS NULL OR btrim(p_caminho) = '' OR p_mime NOT IN ('application/pdf', 'image/png', 'image/jpeg') OR COALESCE(p_tamanho_bytes, 0) <= 0 OR p_sha256 IS NULL OR p_sha256 !~ '^[0-9a-f]{64}$' OR p_url_assinada IS NULL OR btrim(p_url_assinada) = '' OR p_url_expira_em IS NULL OR p_url_expira_em <= now() THEN RAISE EXCEPTION 'Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado vá …",
@@ -57497,20 +57512,17 @@
     ]
    },
    "nova": {
-    "args": "p_nome text, p_forn uuid, p_valor numeric, p_doc text",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_id uuid; v_emp uuid; v_eu uuid; BEGIN SELECT empresa, eu INTO v_emp, v_eu FROM _ctx; INSERT INTO _contas (nome) VALUES (p_nome) RETURNING id INTO v_id; INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento) VALUES (v_id, '_t ' || p_nome, p_valor, current_date, 'pendente', v_emp, p_forn, v_eu, p_doc); RETURN 'gravou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "body": "WITH u AS (UPDATE public._t_chaves SET n = n + 1 RETURNING n) SELECT md5(clock_timestamp()::text || random()::text || n::text)::uuid FROM u;",
     "raises": [],
     "tables": [
-     "_contas",
-     "_ctx",
-     "contas_pagar",
-     "v_emp",
-     "v_id"
+     "_t_chaves",
+     "u"
     ]
    },
    "lento": {
@@ -57946,6 +57958,21 @@
      "v_sol"
     ]
    },
+   "chave_pix": {
+    "args": "p_fornecedor uuid, p_email text, p_titular text DEFAULT '33000167000101'",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_id uuid; BEGIN IF p_fornecedor IS NULL THEN RETURN NULL; END IF; SELECT id INTO v_id FROM public.fornecedor_chaves_pix WHERE fornecedor_id = p_fornecedor AND chave_pix = p_email; IF v_id IS NOT NULL THEN RETURN v_id; END IF; PERFORM pg_temp.como((SELECT lanca FROM _fx)); v_id := public.cadastrar_chave_pix_fornecedor(p_fornecedor, p_email, 'EMAIL', p_titular); PERFORM pg_temp.como((SELECT analista FROM _fx)); PERFORM public.validar_chave_pix_fornecedor(v_id, 'gravacao-de-teste'); PERFORM pg_temp.dono(); UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "fornecedor_chaves_pix",
+     "v_id"
+    ]
+   },
    "reservar": {
     "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
     "returns": "jsonb",
@@ -57959,17 +57986,56 @@
      "_fx"
     ]
    },
-   "confirmar": {
+   "pix_confirmado": {
     "args": "p_conta uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_t uuid; BEGIN SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta AND status = 'DONE'; IF v_t IS NULL THEN UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE id = (SELECT id FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at DESC LIMIT 1) RETURNING id INTO v_t; END IF; IF v_t IS NULL THEN INSERT INTO public.asaas_transfers (empresa_id, conta_pagar_id, fornecedor_id, valor, status, asaas_id, idempotency_key) SELECT c.empresa_id, c.id, c.fornecedor_id, c.valor, 'DONE', '_t_' || c.id, '_t_pix_' || c.id FROM public.contas_pagar c WHERE c.id = p_conta RETURNING id INTO v_t; END IF; RETURN v_t; END",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "contas_pagar",
+     "v_t"
+    ]
+   },
+   "confirmar_valor": {
+    "args": "p_conta uuid, p_tamanho integer",
     "returns": "jsonb",
     "lang": "plpgsql",
     "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_t uuid; v jsonb; BEGIN PERFORM pg_temp.como_servico(); UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t; v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days'); PERFORM pg_temp.dono(); RETURN v; END",
+    "body": "DECLARE v_t uuid; v jsonb; BEGIN PERFORM pg_temp.dono(); v_t := pg_temp.pix_confirmado(p_conta); PERFORM pg_temp.como_servico(); v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', p_tamanho, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10'); PERFORM pg_temp.dono(); RETURN v; END",
+    "raises": [],
+    "tables": []
+   },
+   "confirmar": {
+    "args": "p_conta uuid",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.confirmar_valor(p_conta, 1234)",
+    "raises": [],
+    "tables": []
+   },
+   "registrar": {
+    "args": "p_oc uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_t uuid; v jsonb; c uuid; BEGIN SELECT conta_pagar_id INTO c FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc AND parcela = 1; SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = c AND status = 'DONE'; IF v_t IS NULL THEN PERFORM pg_temp.dono(); v_t := pg_temp.pix_confirmado(c); END IF; PERFORM pg_temp.como_servico(); IF v_t IS NOT NULL THEN v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10'); END IF; PERFORM pg_temp.dono(); RETURN C …",
     "raises": [],
     "tables": [
      "asaas_transfers",
+     "c",
+     "pagamento_solicitado_parcelas",
      "v_t"
     ]
    },
@@ -58588,6 +58654,20 @@
     "body": "SELECT COALESCE(NULLIF(btrim(b.motivo_bloqueio), ''), 'Bloqueada no Singu') FROM private.singu_chaves_pix b WHERE b.bloqueada_em IS NOT NULL AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(p_chave, p_tipo) ORDER BY b.bloqueada_em DESC LIMIT 1",
     "raises": [],
     "tables": [
+     "private"
+    ]
+   },
+   "valor_para_alcada": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT GREATEST( p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.no_dia), 0), p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.na_semana), 0), (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1))) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q",
+    "raises": [],
+    "tables": [
+     "pagamento_solicitado_parcelas",
      "private"
     ]
    },
@@ -69224,6 +69304,8 @@
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
    "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
+   "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
+   "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69310,6 +69392,8 @@
    "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
    "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
+   "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
+   "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -84715,6 +84799,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "profiles_da_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "profiles_da_alcada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -87382,26 +87482,6 @@
     "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
    },
    {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "registrar_comprovante_pagamento_pix é só do servidor",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "Transferência % não existe",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
     "function": "arquivar_competencia_financeira",
     "msg": "Somente administrador ou financeiro pode arquivar.",
     "src": "supabase/migrations/20261220130000_folha_faturamento_acesso_e_arquivo.sql"
@@ -88850,6 +88930,26 @@
     "function": "registrar_evento_receber",
     "msg": "Acesso negado a empresa da conta informada",
     "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "registrar_comprovante_pagamento_pix é só do servidor",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Transferência % não existe",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
    }
   ],
   "seed": [
@@ -102400,8 +102500,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1327,
-   "lines": 133775,
+   "files": 1329,
+   "lines": 133992,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102557,7 +102657,7 @@
   {
    "module": "supabase/tests",
    "files": 58,
-   "lines": 11051,
+   "lines": 11202,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102631,8 +102731,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 24,
-   "lines": 1715,
+   "files": 26,
+   "lines": 1876,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102662,7 +102762,9 @@
     "supabase/volta/20261231222000_e272_nf_autorizada_chega_ao_kit.volta.sql",
     "supabase/volta/20261231223000_e266_bloqueio_vale_pela_chave.volta.sql",
     "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
-    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql"
+    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
+    "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
+    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
    ]
   }
  ],
@@ -109033,6 +109135,7 @@
    "_s",
    "_sinal",
    "_t",
+   "_t_chaves",
    "_v",
    "acesso_auditoria",
    "acesso_delegacao",
@@ -140424,6 +140527,11 @@
     "table": "_m",
     "column": "prov",
     "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "_t_chaves",
+    "column": "n",
+    "rule": "PK"
    },
    {
     "table": "_av",
@@ -201846,6 +201954,10 @@
     "call": "asaas"
    },
    {
+    "file": "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+    "call": "asaas"
+   },
+   {
     "file": "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
     "call": "asaas"
    },
@@ -201859,6 +201971,10 @@
    },
    {
     "file": "supabase/volta/20261231200500_updated_at_onde_o_gatilho_depende.volta.sql",
+    "call": "asaas"
+   },
+   {
+    "file": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
     "call": "asaas"
    }
   ],
@@ -219285,10 +219401,10 @@
     ]
    },
    "registrar_comprovante_pagamento_pix": {
-    "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamp with time zone, p_data_pagamento date default null",
+    "args": "p_transferencia_id uuid, p_caminho text, p_mime text, p_tamanho_bytes integer, p_sha256 text, p_url_assinada text, p_url_expira_em timestamp with time zone, p_data_pagamento date DEFAULT NULL::date",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_t record; v_psp record; v_chave text; v_evento uuid; v_existente uuid; v_data date; BEGIN IF COALESCE(auth.role(), 'service_role') <> 'service_role' THEN RAISE EXCEPTION 'registrar_comprovante_pagamento_pix é só do servidor' USING ERRCODE = '42501'; END IF; IF p_caminho IS NULL OR btrim(p_caminho) = '' OR p_mime NOT IN ('application/pdf', 'image/png', 'image/jpeg') OR COALESCE(p_tamanho_bytes, 0) <= 0 OR p_sha256 IS NULL OR p_sha256 !~ '^[0-9a-f]{64}$' OR p_url_assinada IS NULL OR btrim(p_url_assinada) = '' OR p_url_expira_em IS NULL OR p_url_expira_em <= now() THEN RAISE EXCEPTION 'Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado vá …",
@@ -223241,20 +223357,17 @@
     ]
    },
    "nova": {
-    "args": "p_nome text, p_forn uuid, p_valor numeric, p_doc text",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_id uuid; v_emp uuid; v_eu uuid; BEGIN SELECT empresa, eu INTO v_emp, v_eu FROM _ctx; INSERT INTO _contas (nome) VALUES (p_nome) RETURNING id INTO v_id; INSERT INTO public.contas_pagar (id, descricao, valor, data_vencimento, status, empresa_id, fornecedor_id, user_id, numero_documento) VALUES (v_id, '_t ' || p_nome, p_valor, current_date, 'pendente', v_emp, p_forn, v_eu, p_doc); RETURN 'gravou'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END",
+    "body": "WITH u AS (UPDATE public._t_chaves SET n = n + 1 RETURNING n) SELECT md5(clock_timestamp()::text || random()::text || n::text)::uuid FROM u;",
     "raises": [],
     "tables": [
-     "_contas",
-     "_ctx",
-     "contas_pagar",
-     "v_emp",
-     "v_id"
+     "_t_chaves",
+     "u"
     ]
    },
    "lento": {
@@ -223690,6 +223803,21 @@
      "v_sol"
     ]
    },
+   "chave_pix": {
+    "args": "p_fornecedor uuid, p_email text, p_titular text DEFAULT '33000167000101'",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_id uuid; BEGIN IF p_fornecedor IS NULL THEN RETURN NULL; END IF; SELECT id INTO v_id FROM public.fornecedor_chaves_pix WHERE fornecedor_id = p_fornecedor AND chave_pix = p_email; IF v_id IS NOT NULL THEN RETURN v_id; END IF; PERFORM pg_temp.como((SELECT lanca FROM _fx)); v_id := public.cadastrar_chave_pix_fornecedor(p_fornecedor, p_email, 'EMAIL', p_titular); PERFORM pg_temp.como((SELECT analista FROM _fx)); PERFORM public.validar_chave_pix_fornecedor(v_id, 'gravacao-de-teste'); PERFORM pg_temp.dono(); UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "_fx",
+     "fornecedor_chaves_pix",
+     "v_id"
+    ]
+   },
    "reservar": {
     "args": "p_conta uuid, p_valor numeric, p_idem text, p_chave text DEFAULT NULL, p_confirmar boolean DEFAULT false",
     "returns": "jsonb",
@@ -223703,17 +223831,56 @@
      "_fx"
     ]
    },
-   "confirmar": {
+   "pix_confirmado": {
     "args": "p_conta uuid",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_t uuid; BEGIN SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = p_conta AND status = 'DONE'; IF v_t IS NULL THEN UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE id = (SELECT id FROM public.asaas_transfers WHERE conta_pagar_id = p_conta ORDER BY created_at DESC LIMIT 1) RETURNING id INTO v_t; END IF; IF v_t IS NULL THEN INSERT INTO public.asaas_transfers (empresa_id, conta_pagar_id, fornecedor_id, valor, status, asaas_id, idempotency_key) SELECT c.empresa_id, c.id, c.fornecedor_id, c.valor, 'DONE', '_t_' || c.id, '_t_pix_' || c.id FROM public.contas_pagar c WHERE c.id = p_conta RETURNING id INTO v_t; END IF; RETURN v_t; END",
+    "raises": [],
+    "tables": [
+     "asaas_transfers",
+     "contas_pagar",
+     "v_t"
+    ]
+   },
+   "confirmar_valor": {
+    "args": "p_conta uuid, p_tamanho integer",
     "returns": "jsonb",
     "lang": "plpgsql",
     "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v_t uuid; v jsonb; BEGIN PERFORM pg_temp.como_servico(); UPDATE public.asaas_transfers SET status = 'DONE', asaas_id = '_t_' || p_conta WHERE conta_pagar_id = p_conta RETURNING id INTO v_t; v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days'); PERFORM pg_temp.dono(); RETURN v; END",
+    "body": "DECLARE v_t uuid; v jsonb; BEGIN PERFORM pg_temp.dono(); v_t := pg_temp.pix_confirmado(p_conta); PERFORM pg_temp.como_servico(); v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', p_tamanho, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10'); PERFORM pg_temp.dono(); RETURN v; END",
+    "raises": [],
+    "tables": []
+   },
+   "confirmar": {
+    "args": "p_conta uuid",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT pg_temp.confirmar_valor(p_conta, 1234)",
+    "raises": [],
+    "tables": []
+   },
+   "registrar": {
+    "args": "p_oc uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_t uuid; v jsonb; c uuid; BEGIN SELECT conta_pagar_id INTO c FROM public.pagamento_solicitado_parcelas WHERE supply_pedido_compra_id = p_oc AND parcela = 1; SELECT id INTO v_t FROM public.asaas_transfers WHERE conta_pagar_id = c AND status = 'DONE'; IF v_t IS NULL THEN PERFORM pg_temp.dono(); v_t := pg_temp.pix_confirmado(c); END IF; PERFORM pg_temp.como_servico(); IF v_t IS NOT NULL THEN v := public.registrar_comprovante_pagamento_pix(v_t, '_t/' || v_t || '.pdf', 'application/pdf', 1234, repeat('a', 64), 'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10'); END IF; PERFORM pg_temp.dono(); RETURN C …",
     "raises": [],
     "tables": [
      "asaas_transfers",
+     "c",
+     "pagamento_solicitado_parcelas",
      "v_t"
     ]
    },
@@ -224332,6 +224499,20 @@
     "body": "SELECT COALESCE(NULLIF(btrim(b.motivo_bloqueio), ''), 'Bloqueada no Singu') FROM private.singu_chaves_pix b WHERE b.bloqueada_em IS NOT NULL AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave) = private.chave_pix_comparavel(p_chave, p_tipo) ORDER BY b.bloqueada_em DESC LIMIT 1",
     "raises": [],
     "tables": [
+     "private"
+    ]
+   },
+   "valor_para_alcada": {
+    "args": "p_conta_pagar_id uuid, p_valor numeric, p_dia date DEFAULT NULL::date",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT GREATEST( p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.no_dia), 0), p_valor + COALESCE(sum(q.valor) FILTER (WHERE q.na_semana), 0), (SELECT COALESCE(sum(p.valor_solicitado), 0) FROM public.pagamento_solicitado_parcelas p WHERE p.supply_pedido_compra_id = (SELECT x.supply_pedido_compra_id FROM public.pagamento_solicitado_parcelas x WHERE x.conta_pagar_id = p_conta_pagar_id LIMIT 1))) FROM private.contas_que_somam(p_conta_pagar_id, p_dia) q",
+    "raises": [],
+    "tables": [
+     "pagamento_solicitado_parcelas",
      "private"
     ]
    },
@@ -225706,26 +225887,6 @@
     "function": "resolver_pagamento_nao_realizado",
     "msg": "Ocorrência não encontrada ou já resolvida",
     "src": "supabase/migrations/20261215100000_pagamento_manual_comprovante_nao_realizado_fila.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "registrar_comprovante_pagamento_pix é só do servidor",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "Transferência % não existe",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
-   },
-   {
-    "function": "registrar_comprovante_pagamento_pix",
-    "msg": "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)",
-    "src": "supabase/migrations/20261216120000_pagamento_efetuado_contrato.sql"
    },
    {
     "function": "arquivar_competencia_financeira",
@@ -227176,6 +227337,26 @@
     "function": "registrar_evento_receber",
     "msg": "Acesso negado a empresa da conta informada",
     "src": "supabase/volta/20261231200100_registrar_evento_receber_servico_sem_jwt.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "registrar_comprovante_pagamento_pix é só do servidor",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Comprovante incompleto: precisa de caminho, tipo (PDF/PNG/JPEG), tamanho, SHA-256 e link assinado válido",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Transferência % não existe",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   },
+   {
+    "function": "registrar_comprovante_pagamento_pix",
+    "msg": "Pagamento só é efetuado com a transferência confirmada pelo banco (status atual: %)",
+    "src": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
    }
   ],
   "db_generated": [
@@ -232660,6 +232841,13 @@
     "DELETE": []
    },
    "_t": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "_t_chaves": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -238324,6 +238512,7 @@
    "supabase/migrations/20261231200000_asaas_entra_uma_vez_no_caixa.sql",
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
+   "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -238364,7 +238553,8 @@
    "supabase/tests/test_harness.js",
    "supabase/tests/test_harness_v2.js",
    "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
-   "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql"
+   "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
+   "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -238781,6 +238971,7 @@
    "validar_chave_pix_fornecedor",
    "validar_duplicidade_avancada",
    "validar_duplicidade_financeira",
+   "valor_para_alcada",
    "vincular_criador_empresa",
    "watch_cron_failures",
    "webhook_claim",
@@ -253957,6 +254148,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "profiles_da_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "profiles_da_alcada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -258794,6 +259001,7 @@
    "_r": [],
    "_m": [],
    "_pares": [],
+   "_t_chaves": [],
    "_k": [],
    "_av": [],
    "_sinal": [],
@@ -261122,7 +261330,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "334/363 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "335/364 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -362424,6 +362632,18 @@
    "path": "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
    "lines": 73
   },
+  "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql": {
+   "path": "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
+   "lines": 42
+  },
+  "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql": {
+   "path": "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+   "lines": 175,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -362806,11 +363026,12 @@
   },
   "supabase/tests/sql/ida_e_volta_supply.test.sql": {
    "path": "supabase/tests/sql/ida_e_volta_supply.test.sql",
-   "lines": 186,
+   "lines": 337,
    "is_test": true,
    "temporal": [
-    "'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days');",
-    "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = (SELECT id FROM _k);"
+    "'https://exemplo.supabase.co/storage/v1/object/sign/comprovantes-financeiro/_t.pdf?token=t', now() + interval '7 days', DATE '2031-03-10');",
+    "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = (SELECT id FROM _k);",
+    "UPDATE public.fornecedor_chaves_pix SET cadastrada_em = now() - interval '25 hours' WHERE id = v_id;"
    ],
    "side_effects": [
     "asaas"
@@ -363161,13 +363382,38 @@
   "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql": {
    "path": "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
    "lines": 17
+  },
+  "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql": {
+   "path": "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
+   "lines": 8
+  },
+  "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql": {
+   "path": "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+   "lines": 153,
+   "side_effects": [
+    "asaas"
+   ],
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "75de8780cf84e9b9bfbb46f46d49c23ff9665066",
+  "sha": "1f9690e268f58850ab0264a8c7d6112c10175885",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1f9690e",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e273): alçada limita leitura a quem está na alçada e alerta vai ao admin; migrations renomeadas (#1572)",
+    "files": [
+     "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
+     "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+     "supabase/tests/sql/ida_e_volta_supply.test.sql",
+     "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
+     "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+    ]
+   },
    {
     "sha": "75de878",
     "date": "2027-01-01",
@@ -363517,23 +363763,6 @@
      "supabase/volta/20261230030000_e266_chave_sem_video_nao_derruba_sincronizacao.volta.sql",
      "supabase/volta/20261231200200_asaas_transfers_metadata.volta.sql"
     ]
-   },
-   {
-    "sha": "bd09403",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)",
-    "files": [
-     "src/components/asaas/TransacaoPixDialog.tsx",
-     "src/components/asaas/TransacaoPixHistoryPanel.tsx",
-     "src/components/asaas/TransferenciaPixDialog.tsx",
-     "src/components/asaas/__tests__/TransacaoPixDialog.test.tsx",
-     "src/components/contas-pagar/PagarViaPixDialog.tsx",
-     "src/components/contas-pagar/__tests__/PagarViaPixDialog.recusa.test.tsx",
-     "src/lib/edge-function-error.ts",
-     "src/pages/Asaas.tsx",
-     "src/pages/ContasPagar.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -363556,6 +363785,26 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/ida_e_volta_supply.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+    1
    ],
    [
     "supabase/functions/_shared/console-persist.ts",
@@ -363595,26 +363844,6 @@
    ],
    [
     "src/hooks/__tests__/useAcordosParcelamento.cancelamento.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/auditoria-financeira-telas.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/postgrestOr.escape.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAuditoriaLancamentos.ts",
-    1
-   ],
-   [
-    "src/hooks/useTrilhaAuditoria.ts",
-    1
-   ],
-   [
-    "src/lib/nomesUsuarios.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75de8780cf84e9b9bfbb46f46d49c23ff9665066",
+  "commit": "1f9690e268f58850ab0264a8c7d6112c10175885",
   "branch": "main",
-  "data_commit": "2027-01-01T01:16:26-03:00",
+  "data_commit": "2027-01-01T01:31:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1f9690e",
+    "data": "2027-01-01",
+    "assunto": "fix(e273): alçada limita leitura a quem está na alçada e alerta vai ao admin; migrations renomeadas (#1572)"
+   },
    {
     "sha": "75de878",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "43f449d",
     "data": "2026-12-31",
     "assunto": "fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)"
-   },
-   {
-    "sha": "5ec6a0c",
-    "data": "2026-12-31",
-    "assunto": "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)"
    }
   ],
-  "arquivos_mudados_7d": 1475,
+  "arquivos_mudados_7d": 1479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "src/components/contas-receber",
@@ -226,10 +226,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 8
    },
@@ -240,6 +236,10 @@
    {
     "arquivo": "supabase/functions/_shared/testing/contracts.registry.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5693,
+  "arquivos_total": 5697,
   "arquivos_codigo": 3665,
   "linhas_codigo": 612191,
   "rotas": 138,
@@ -322,7 +322,7 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 393,
-  "migrations": 1327,
+  "migrations": 1329,
   "cron_jobs": 42,
   "testes": 1159,
   "workflows": 25,
