@@ -47,16 +47,9 @@ CREATE TABLE IF NOT EXISTS public.creditos_sinal (
     CHECK (status = ANY (ARRAY['aberto', 'usado', 'anulado']::text[])),
   criado_por uuid,
   criado_em timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT creditos_sinal_uso_dentro_do_valor CHECK (valor_usado <= valor)
+  CONSTRAINT creditos_sinal_uso_dentro_do_valor CHECK (valor_usado <= valor),
+  CONSTRAINT creditos_sinal_saldo_confere CHECK ((status = 'usado') = (valor_usado = valor))
 );
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'creditos_sinal_saldo_confere') THEN
-    ALTER TABLE public.creditos_sinal
-      ADD CONSTRAINT creditos_sinal_saldo_confere
-      CHECK ((status = 'usado') = (valor_usado = valor));
-  END IF;
-END $$;
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_cliente ON public.creditos_sinal (empresa_id, cliente_id, status);
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_pedido ON public.creditos_sinal (pedido_numero);
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_cliente_id_fk ON public.creditos_sinal (cliente_id);
