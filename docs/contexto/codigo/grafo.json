@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2562,
- "arestas": 11038,
+ "arestas": 11040,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/observability.ts",
-   "importado_por": 89
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/switch.tsx",

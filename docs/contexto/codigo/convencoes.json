@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e204): uma só máscara para todo envio de erro das funções (#1571)",
    "fix: apuração mensal deixa de somar nota excluída (#1570)",
    "fix: histórico geral de boletos volta a abrir (#1569)",
    "fix: registro da importação da baixa automática deixa de dar erro (#1568)",
-   "fix: cancelar acordo avisa quando o título não volta para a cobrança (#1561)",
-   "fix: telas de auditoria financeira param de pedir dado que não existe (#1560)"
+   "fix: cancelar acordo avisa quando o título não volta para a cobrança (#1561)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

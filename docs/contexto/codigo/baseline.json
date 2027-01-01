@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e57c97bb11a1e0c7b70aabe4b916f4b58c8bb31d",
+  "commit": "75de8780cf84e9b9bfbb46f46d49c23ff9665066",
   "branch": "main",
-  "data_commit": "2027-01-01T00:47:32-03:00",
+  "data_commit": "2027-01-01T01:16:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "75de878",
+    "data": "2027-01-01",
+    "assunto": "feat(e204): uma só máscara para todo envio de erro das funções (#1571)"
+   },
    {
     "sha": "e57c97b",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "5ec6a0c",
     "data": "2026-12-31",
     "assunto": "fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)"
-   },
-   {
-    "sha": "6bebc44",
-    "data": "2026-12-31",
-    "assunto": "fix: assistente Expert volta a usar o DeepSeek (#1538)"
    }
   ],
-  "arquivos_mudados_7d": 1474,
+  "arquivos_mudados_7d": 1475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 276
+    "mudancas": 280
    },
    {
     "pasta": "src/lib/tributario",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/pages/tributario",
-    "mudancas": 172
+    "mudancas": 171
    },
    {
     "pasta": "src/components/contabilidade",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5693,
   "arquivos_codigo": 3665,
-  "linhas_codigo": 611957,
+  "linhas_codigo": 612191,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -756,7 +756,7 @@
   },
   "supabase/functions": {
    "arquivos": 545,
-   "linhas": 88620
+   "linhas": 88854
   },
   "supabase/provas": {
    "arquivos": 1,

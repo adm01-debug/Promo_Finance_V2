@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e57c97bb11` · branch `main` · 2027-01-01 03:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `75de8780cf` · branch `main` · 2027-01-01 04:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4642,9 +4642,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```
   const tipo = detectarTipo(head); if (EXECUTAVEIS.has(tipo)) { return `${nome}: conteúdo executável não é permitido em uploads`; } const ext = nome.split('.').pop()?.toLowerCase() ?? ''; if (EXTENSOES_BLOQUEADAS.has(ext)) { return `${nome}: extensão .${ext} não é permitida em uploads`; } const esperados = EXTENSAO_PARA_TIPOS[ext]; if (esperados && !esperados.includes(tipo)) { return `${nome}: conteúdo (${tipo}) não corresponde à extensão .${ext}`; } if (tipo === 'zip') { const entradas = entradas …
   ```
-- **mascararValor(valor: unknown, profundidade = 0)** — `supabase/functions/_shared/sentry-mascara.ts`
+- **mascararValor(valor: unknown, profundidade = 0, comSegredos = false)** — `supabase/functions/_shared/sentry-mascara.ts`
   ```
-  if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { said …
+  const texto = comSegredos ? mascararTextoLivro : mascararTexto; if (typeof valor === 'string') return texto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) { return valor.map((item) => mascararValor(item, profundidade + 1, comSegredos)); } if (valor instanceof Error) return { name: valor.name, message: texto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, …
   ```
 - **validarChamadasSelect(statement: string)** — `supabase/functions/_shared/sql-write-guard.ts`
   ```
@@ -5531,7 +5531,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `PESO_NCM_EXATO` | `1000` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `PESO_CST` | `1` | `src/lib/tributario/elisao/regras-creditos.ts` |
 | `TJLP_ANUAL` | `0.0712` | `src/lib/tributario/elisao/types.ts` |
-| … +268 linhas — lista completa em `context.json` | | |
+| … +271 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -7318,4 +7318,4 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | por 10 minutos, então o snapshot não deve prometer mais que isso. | `src/hooks/useGerarEvidenciasStream.ts` |
 | permissão, ou registro removido). Avisa e limpa o param. | `src/hooks/useHighlightFromUrl.ts` |
 | Limite de isenção do adicional de IRPJ por mês | `src/hooks/useIRPJCSLL.ts` |
-| … +969 linhas — lista completa em `context.json` | |
+| … +974 linhas — lista completa em `context.json` | |

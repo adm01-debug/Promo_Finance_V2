@@ -13461,6 +13461,9 @@
   "supabase/functions/_shared/comprovante-transferencia.ts": [
    "supabase/functions/_shared/magic-bytes.ts"
   ],
+  "supabase/functions/_shared/console-persist.ts": [
+   "supabase/functions/_shared/sentry-mascara.ts"
+  ],
   "supabase/functions/_shared/contract-response.ts": [
    "supabase/functions/_shared/zod.ts"
   ],
@@ -13506,6 +13509,9 @@
   ],
   "supabase/functions/_shared/obrigacoes/preferencias-digest.ts": [
    "supabase/functions/_shared/obrigacoes/digest.ts"
+  ],
+  "supabase/functions/_shared/observability.ts": [
+   "supabase/functions/_shared/sentry-mascara.ts"
   ],
   "supabase/functions/_shared/previsao-carga.ts": [
    "supabase/functions/_shared/carga-tributaria.ts"

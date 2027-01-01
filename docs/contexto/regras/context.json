@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e57c97bb11a1e0c7b70aabe4b916f4b58c8bb31d",
+  "sha": "75de8780cf84e9b9bfbb46f46d49c23ff9665066",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 03:48 UTC",
+  "generated_at": "2027-01-01 04:17 UTC",
   "files_total": 5726,
   "code_files": 5157,
-  "code_lines": 748322
+  "code_lines": 748556
  },
  "version": "1.3.2",
- "facts_hash": "f32eb46f162a2f99",
+ "facts_hash": "d1be91fcc0646905",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -102110,7 +102110,7 @@
   {
    "module": "supabase/functions",
    "files": 545,
-   "lines": 89165,
+   "lines": 89399,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -102290,7 +102290,7 @@
     "rate-limit.ts: RateLimitOptions, RateLimitResult, checkRateLimit, rateLimitResponse",
     "resilience.ts: RetryOptions, withRetry, createCircuitBreaker, integracaoDesativada, respostaIntegracaoDesativada, withTimeout",
     "rfb-dados-abertos.ts: BASE_DADOS_ABERTOS, VIGENCIA_BASE_CATALOGO, VersaoApi, hojeBrasilia, normalizarData, compararVersao",
-    "sentry-mascara.ts: mascararTexto, mascararValor, limparEvento",
+    "sentry-mascara.ts: mascararTextoLivro, mascararTexto, mascararValor, limparEvento",
     "sentry.ts: captureException",
     "sql-write-guard.ts: ComandoSqlMcp, AnaliseSqlMcp, removerComentariosELiterais, analisarSqlMcp, validarEscritaEscopada"
    ],
@@ -122585,6 +122585,26 @@
     "text": "tem formato; por isso mensagem de erro não deve carregar nome."
    },
    {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "text": "CNPJ: mesma regra de `src/lib/sentryPrivacidade.ts` (telas). O log de logger e"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "text": "(em `inicio52998224725` o CPF passava). Agora não pode vir dígito colado."
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara.ts",
+    "text": "e sufixo longo alfanumérico, com ou sem hífen. Sem regra dessas, uma chave"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "text": "E204 — a máscara não pode depender de o dado ter pontos: CPF cru, telefone"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "text": "E204 — o envio final (capturado na rede, sem destino real) e os casos-limite"
+   },
+   {
     "file": "supabase/functions/_shared/sql-write-guard.ts",
     "text": "- permitir leituras `SELECT` e `WITH ... SELECT` somente leitura;"
    },
@@ -142604,8 +142624,23 @@
    },
    {
     "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "name": "CPF_SEM_PONTOS",
+    "value": "'52998224725'"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
     "name": "FONE",
     "value": "'(11) 98765-4321'"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "name": "CNPJ",
+    "value": "'12.345.678/0001-95'"
+   },
+   {
+    "file": "supabase/functions/_shared/sentry-mascara_test.ts",
+    "name": "SEGREDO_ENV",
+    "value": "'segredoDeTesteE204x9'"
    },
    {
     "file": "supabase/functions/_shared/tributario-logic.ts",
@@ -163177,8 +163212,8 @@
    {
     "file": "supabase/functions/_shared/sentry-mascara.ts",
     "name": "mascararValor",
-    "params": "valor: unknown, profundidade = 0",
-    "body": "if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { said …"
+    "params": "valor: unknown, profundidade = 0, comSegredos = false",
+    "body": "const texto = comSegredos ? mascararTextoLivro : mascararTexto; if (typeof valor === 'string') return texto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) { return valor.map((item) => mascararValor(item, profundidade + 1, comSegredos)); } if (valor instanceof Error) return { name: valor.name, message: texto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, …"
    },
    {
     "file": "supabase/functions/_shared/sql-write-guard.ts",
@@ -337288,7 +337323,7 @@
   },
   "supabase/functions/_shared/console-persist.ts": {
    "path": "supabase/functions/_shared/console-persist.ts",
-   "lines": 326,
+   "lines": 304,
    "tables": [
     {
      "table": "edge_function_logs",
@@ -338004,7 +338039,7 @@
   },
   "supabase/functions/_shared/observability.ts": {
    "path": "supabase/functions/_shared/observability.ts",
-   "lines": 155,
+   "lines": 128,
    "exports": [
     "function redigir",
     "function redigirTexto",
@@ -338257,8 +338292,9 @@
   },
   "supabase/functions/_shared/sentry-mascara.ts": {
    "path": "supabase/functions/_shared/sentry-mascara.ts",
-   "lines": 81,
+   "lines": 128,
    "exports": [
+    "function mascararTextoLivro",
     "function mascararTexto",
     "function mascararValor",
     "function limparEvento"
@@ -338271,20 +338307,23 @@
    ],
    "rule_comments": [
     "// Limite conhecido: a máscara reconhece formato. Nome de pessoa em texto livre não",
-    "tem formato; por isso mensagem de erro não deve carregar nome."
+    "tem formato; por isso mensagem de erro não deve carregar nome.",
+    "CNPJ: mesma regra de `src/lib/sentryPrivacidade.ts` (telas). O log de logger e",
+    "(em `inicio52998224725` o CPF passava). Agora não pode vir dígito colado.",
+    "e sufixo longo alfanumérico, com ou sem hífen. Sem regra dessas, uma chave"
    ],
    "doc": "Máscara do que sai das funções de servidor para o Sentry (serviço externo). GUARD: nenhuma informação de pessoa sai do sistema (decisão do dono, 25/12/2026). Todo envio ao Sentry passa por `limparEvento` imediatamente antes de serializar. Os padrões são os mesmos de `src/lib/sentryPrivacidade.ts` (t …",
    "calc_fns": [
     {
      "name": "mascararValor",
-     "params": "valor: unknown, profundidade = 0",
-     "body": "if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); if (valor instanceof Error) return { name: valor.name, message: mascararTexto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { said …"
+     "params": "valor: unknown, profundidade = 0, comSegredos = false",
+     "body": "const texto = comSegredos ? mascararTextoLivro : mascararTexto; if (typeof valor === 'string') return texto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) { return valor.map((item) => mascararValor(item, profundidade + 1, comSegredos)); } if (valor instanceof Error) return { name: valor.name, message: texto(valor.message) }; const saida: Record<string, unknown> = {}; for (const [chave, …"
     }
    ]
   },
   "supabase/functions/_shared/sentry-mascara_test.ts": {
    "path": "supabase/functions/_shared/sentry-mascara_test.ts",
-   "lines": 72,
+   "lines": 308,
    "params": [
     {
      "name": "EMAIL",
@@ -338295,9 +338334,25 @@
      "value": "'529.982.247-25'"
     },
     {
+     "name": "CPF_SEM_PONTOS",
+     "value": "'52998224725'"
+    },
+    {
      "name": "FONE",
      "value": "'(11) 98765-4321'"
+    },
+    {
+     "name": "CNPJ",
+     "value": "'12.345.678/0001-95'"
+    },
+    {
+     "name": "SEGREDO_ENV",
+     "value": "'segredoDeTesteE204x9'"
     }
+   ],
+   "rule_comments": [
+    "E204 — a máscara não pode depender de o dado ter pontos: CPF cru, telefone",
+    "E204 — o envio final (capturado na rede, sem destino real) e os casos-limite"
    ]
   },
   "supabase/functions/_shared/sentry.ts": {
@@ -363109,10 +363164,22 @@
   }
  },
  "git": {
-  "sha": "e57c97bb11a1e0c7b70aabe4b916f4b58c8bb31d",
+  "sha": "75de8780cf84e9b9bfbb46f46d49c23ff9665066",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "75de878",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e204): uma só máscara para todo envio de erro das funções (#1571)",
+    "files": [
+     "supabase/functions/_shared/console-persist.ts",
+     "supabase/functions/_shared/observability.ts",
+     "supabase/functions/_shared/sentry-mascara.ts",
+     "supabase/functions/_shared/sentry-mascara_test.ts"
+    ]
+   },
    {
     "sha": "e57c97b",
     "date": "2027-01-01",
@@ -363467,16 +363534,6 @@
      "src/pages/Asaas.tsx",
      "src/pages/ContasPagar.tsx"
     ]
-   },
-   {
-    "sha": "83dd3ef",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -363499,6 +363556,22 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "supabase/functions/_shared/console-persist.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/observability.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sentry-mascara.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/sentry-mascara_test.ts",
+    1
    ],
    [
     "src/hooks/useApuracoesTributarias.ts",
@@ -363542,22 +363615,6 @@
    ],
    [
     "src/lib/nomesUsuarios.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/historico_financeiro.test.sql",
-    1
-   ],
-   [
-    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql",
     1
    ]
   ]
