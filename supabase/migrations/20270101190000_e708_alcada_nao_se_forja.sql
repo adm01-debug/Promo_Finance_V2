@@ -257,17 +257,6 @@ BEGIN
     VALUES (p_solicitacao_id, v_uid)
     ON CONFLICT (solicitacao_id, user_id) DO NOTHING;
   END IF;
-  UPDATE public.contas_pagar
-     SET aprovado_por = v_uid,
-         updated_at = now()
-   WHERE id = v_conta_pagar_id
-  RETURNING fornecedor_nome INTO v_fornecedor;
-  GET DIAGNOSTICS v_linhas = ROW_COUNT;
-  PERFORM set_config('app.aprovacao_rpc', 'off', true);
-  IF v_linhas <> 1 THEN
-    RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
-  END IF;
-
   -- Quem aprova só lê a própria assinatura; a contagem é do banco.
   v_assinaturas := private.conta_assinaturas(p_solicitacao_id, v_substituto);
 
@@ -278,6 +267,17 @@ BEGIN
       'assinaturas', v_assinaturas,
       'quorum', v_quorum
     );
+  END IF;
+
+  UPDATE public.contas_pagar
+     SET aprovado_por = v_uid,
+         updated_at = now()
+   WHERE id = v_conta_pagar_id
+  RETURNING fornecedor_nome INTO v_fornecedor;
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
+  IF v_linhas <> 1 THEN
+    RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
 
   -- O pedido só vira "aprovado" pela função de aprovar, que confere a alçada e conta as assinaturas.
