@@ -21,7 +21,7 @@ export interface LinhaCronograma {
   /** Origem/fundamento da alíquota de CBS do ano (`cbs`). */
   origem: OrigemValor;
   fundamento: string;
-  /** Origem/fundamento da alíquota de IBS do ano (`ibsUf`+`ibsMun`) — diverge de `origem`/`fundamento` em 2027-2028, quando o IBS já é fixado por lei (art. 344) mas a CBS ainda depende de estimativa. */
+  /** Origem/fundamento da alíquota de IBS do ano (`ibsUf`+`ibsMun`) — diverge de `origem` em 2028, quando o IBS já é fixado por lei (art. 344) mas a CBS ainda depende de estimativa. */
   origemIbs: OrigemValor;
   fundamentoIbs: string;
   /**
@@ -39,13 +39,16 @@ const FUNDAMENTO_2026 =
 const FUNDAMENTO_TRANSICAO_IBS =
   'ADCT (EC 132/2023) — cronograma de substituição gradual de ICMS/ISS por IBS, 2029-2032';
 const FUNDAMENTO_PLENO = 'ADCT (EC 132/2023) — regime definitivo a partir de 2033';
-const FUNDAMENTO_CBS_SIMULADO =
-  'LC 214/2025 art. 347 — CBS 2027/2028 = REF_CBS_2027 (TCU, TC 006.529/2026-7) − 0,1 p.p.; ' +
-  'redução vale só para 2027 e 2028 (não se estende a 2029+); ' +
-  'alíquota legal definitiva pendente de resolução do Senado até 15/12/2026';
+const FUNDAMENTO_CBS_2027 =
+  'Resolução do Senado nº 61/2026, art. 1º (referência de 10,5%) − 0,1 p.p. do art. 347 da ' +
+  'LC 214/2025; aplicação confirmada pelo Ato Conjunto RFB/CGIBS nº 29/2026, arts. 2º e 3º';
+const FUNDAMENTO_CBS_2028_SIMULADO =
+  'LC 214/2025 art. 347 — CBS 2028 = referência de 2027 (REF_CBS_2027) − 0,1 p.p.; ' +
+  'a referência de 2028 ainda depende de resolução do Senado';
 const FUNDAMENTO_CBS_PLENA_SIMULADA =
   'A partir de 2029 a redução de 0,1 p.p. do art. 347 não se aplica mais — CBS usa REF_CBS_2027 ' +
-  '(TCU, TC 006.529/2026-7) sem desconto; alíquota legal definitiva pendente do Senado';
+  '(Resolução do Senado nº 61/2026, válida só para 2027) sem desconto, como estimativa; ' +
+  'a referência de cada ano ainda depende de resolução do Senado';
 const FUNDAMENTO_IBS_2027_2028 =
   'LC 214/2025 art. 344 — IBS 2027/2028 fixado em lei: 0,05% estadual + 0,05% municipal';
 const FUNDAMENTO_IBS_TRANSICAO_SIMULADO =
@@ -86,8 +89,8 @@ export const CRONOGRAMA_OFICIAL: LinhaCronograma[] = [
     issResidual: 100,
     pisResidual: 0,
     cofinsResidual: 0,
-    origem: 'simulado',
-    fundamento: FUNDAMENTO_CBS_SIMULADO,
+    origem: 'lei',
+    fundamento: FUNDAMENTO_CBS_2027,
     origemIbs: 'lei',
     fundamentoIbs: FUNDAMENTO_IBS_2027_2028,
   },
@@ -101,7 +104,7 @@ export const CRONOGRAMA_OFICIAL: LinhaCronograma[] = [
     pisResidual: 0,
     cofinsResidual: 0,
     origem: 'simulado',
-    fundamento: FUNDAMENTO_CBS_SIMULADO,
+    fundamento: FUNDAMENTO_CBS_2028_SIMULADO,
     origemIbs: 'lei',
     fundamentoIbs: FUNDAMENTO_IBS_2027_2028,
   },
@@ -207,4 +210,10 @@ export function obterLinhaCronograma(ano: number): LinhaCronograma {
     throw new Error(`[reforma-tributaria] Sem linha de cronograma para o ano ${ano}`);
   }
   return linha;
+}
+
+/** CBS e IBS (estadual + municipal) do ano como fração: 0.112 = 11,2%. */
+export function fracoesCbsIbs(ano: number): { cbs: number; ibs: number } {
+  const linha = obterLinhaCronograma(ano);
+  return { cbs: linha.cbs / 100, ibs: (linha.ibsUf + linha.ibsMun) / 100 };
 }
