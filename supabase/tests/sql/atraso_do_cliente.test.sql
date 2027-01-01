@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(89);
+SELECT plan(98);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -110,10 +110,10 @@ INSERT INTO _ids SELECT 'cliente_em_dia', id FROM public.clientes WHERE nome = '
 
 INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa, 'Cliente faixa 1', 'Cliente faixa 1', '55.555.555/0001-55' FROM _fx;
+INSERT INTO _ids SELECT 'cliente_f1', id FROM public.clientes WHERE nome = 'Cliente faixa 1';
 INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa_b, 'Cliente E723 B', 'Cliente E723 B', '66.666.666/0001-66' FROM _fx;
 INSERT INTO _ids SELECT 'cliente_b', id FROM public.clientes WHERE nome = 'Cliente E723 B';
-INSERT INTO _ids SELECT 'cliente_f1', id FROM public.clientes WHERE nome = 'Cliente faixa 1';
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
 SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_f1'), 'Cliente faixa 1', 'Sinal pedido E',
@@ -511,7 +511,7 @@ SELECT is(public.recalcular_atraso_dos_clientes((SELECT empresa FROM _fx)) IS NO
 SELECT pg_temp.sem_claims();
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
-SELECT gen_random_uuid(), empresa, pg_temp.id('cliente'), 'Cliente E723', 'Saldo pedido F', 250, current_date - 30, 'vencido', 'F-600' FROM _fx;
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_f1'), 'Cliente E723', 'Saldo pedido F', 250, current_date - 30, 'vencido', 'F-600' FROM _fx;
 
 -- Os dois cargos que nao sao a diretora tentam abrir cada faixa.
 SELECT pg_temp.como((SELECT pg_temp.financeiro()));
@@ -558,7 +558,7 @@ UPDATE public.contas_receber SET data_vencimento = current_date - 50 WHERE pedid
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'F-600'))::boolean, false,
   'E723: excecao de 30 dias nao vale mais quando o cliente passa a 45 dias sem o dono');
 SELECT pg_temp.como((SELECT pg_temp.danila()));
-SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'F-600')->>'liberado')::boolean, false,
+SELECT is((public.pode_vender_para(pg_temp.id('cliente_f1'), 'F-600')->>'liberado')::boolean, false,
   'E723: pode_vender_para tambem barra o F-600 com 45 dias sem o dono');
 -- conserto 2: o dono completa a excecao aberta a 30 dias, com o cliente ja em 45
 SELECT pg_temp.dono();
@@ -574,16 +574,16 @@ SELECT is((SELECT dono_liberou FROM public.venda_excecoes WHERE pedido_numero = 
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'F-600'))::boolean, true,
   'E723: com as duas assinaturas o F-600 volta a valer');
 SELECT pg_temp.como((SELECT pg_temp.danila()));
-SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'F-600')->>'liberado')::boolean, true,
+SELECT is((public.pode_vender_para(pg_temp.id('cliente_f1'), 'F-600')->>'liberado')::boolean, true,
   'E723: e pode_vender_para libera o F-600 com as duas assinaturas');
 SELECT pg_temp.sem_claims();
 
 -- conserto 4: a migration deixa a situacao ja calculada (carga inicial)
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
-           WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'F-600'), 50,
+           WHERE cliente_id = pg_temp.id('cliente_f1') AND pedido_numero = 'F-600'), 50,
   'E723: a situacao do cliente ja esta calculada com 50 dias');
 SELECT is((SELECT faixa FROM public.cliente_situacao_credito
-           WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'F-600'), 45,
+           WHERE cliente_id = pg_temp.id('cliente_f1') AND pedido_numero = 'F-600'), 45,
   'E723: e a faixa dele e 45');
 
 SELECT * FROM finish();
