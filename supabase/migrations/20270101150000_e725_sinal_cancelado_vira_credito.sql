@@ -47,18 +47,12 @@ CREATE TABLE IF NOT EXISTS public.creditos_sinal (
     CHECK (status = ANY (ARRAY['aberto', 'usado', 'anulado']::text[])),
   criado_por uuid,
   criado_em timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT creditos_sinal_uso_dentro_do_valor CHECK (valor_usado <= valor)
+  CONSTRAINT creditos_sinal_uso_dentro_do_valor CHECK (valor_usado <= valor),
+  CONSTRAINT creditos_sinal_saldo_confere CHECK ((status = 'usado') = (valor_usado = valor))
 );
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'creditos_sinal_saldo_confere') THEN
-    ALTER TABLE public.creditos_sinal
-      ADD CONSTRAINT creditos_sinal_saldo_confere
-      CHECK ((status = 'usado') = (valor_usado = valor));
-  END IF;
-END $$;
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_cliente ON public.creditos_sinal (empresa_id, cliente_id, status);
 CREATE INDEX IF NOT EXISTS idx_creditos_sinal_pedido ON public.creditos_sinal (pedido_numero);
+CREATE INDEX IF NOT EXISTS idx_creditos_sinal_cliente_id_fk ON public.creditos_sinal (cliente_id);
 
 COMMENT ON TABLE public.creditos_sinal IS
   'Sinal de pedido cancelado DEPOIS da compra: vira crédito do cliente (regra do dono 27/12, item 10). Um crédito por título de origem.';
@@ -131,9 +125,15 @@ $fn$;
 -- p_motivo:           motivo do cancelamento (obrigatório, trava C2 do DOMINIO).
 -- Devolve o crédito. Se já existe crédito para este título, devolve o mesmo
 -- (cancelar duas vezes continua dando um crédito só).
-CREATE OR REPLACE FUNCTION public.abrir_credito_de_sinal_cancelado(
+-- Interna: mesma regra, sem portal. Quem chama já provou o papel:
+--   * o gatilho do cancelamento (título que já existe no banco: a checagem de
+--     tenant/papel da pública não se aplica quando quem cancela é o servidor,
+--     auth.uid() nulo — o crédito fica sem autor e a trilha é a do cancelamento);
+--   * a pública, depois de checar papel e tenant.
+CREATE OR REPLACE FUNCTION private.abrir_credito_de_sinal_cancelado_interno(
   p_conta_receber_id uuid,
-  p_motivo text
+  p_motivo text,
+  p_criado_por uuid
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -141,23 +141,20 @@ SECURITY DEFINER
 SET search_path = ''
 AS $fn$
 DECLARE
-  v_uid uuid := auth.uid();
+  v_uid uuid := p_criado_por;
   v_titulo public.contas_receber%ROWTYPE;
   v_recebido numeric(15,2);
   v_nome text;
   v_existente public.creditos_sinal%ROWTYPE;
   v_credito public.creditos_sinal%ROWTYPE;
 BEGIN
-  IF NOT public.has_any_role(v_uid, ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) THEN
-    RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501';
-  END IF;
   IF btrim(COALESCE(p_motivo, '')) = '' THEN
     RAISE EXCEPTION 'motivo_obrigatorio' USING ERRCODE = '23514';
   END IF;
 
   SELECT * INTO v_titulo FROM public.contas_receber
    WHERE id = p_conta_receber_id AND deleted_at IS NULL;
-  IF NOT FOUND OR NOT public.empresa_acessivel(v_titulo.empresa_id) THEN
+  IF NOT FOUND THEN
     RAISE EXCEPTION 'titulo_nao_encontrado' USING ERRCODE = 'P0002';
   END IF;
 
@@ -213,6 +210,37 @@ BEGIN
                             'pedido_numero', v_credito.pedido_numero);
 END
 $fn$;
+REVOKE ALL ON FUNCTION private.abrir_credito_de_sinal_cancelado_interno(uuid, text, uuid) FROM PUBLIC, anon, authenticated;
+
+-- Publica: o portal. Checa papel e tenant; a regra é a mesma da interna.
+CREATE OR REPLACE FUNCTION public.abrir_credito_de_sinal_cancelado(
+  p_conta_receber_id uuid,
+  p_motivo text
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $fn$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_titulo public.contas_receber%ROWTYPE;
+BEGIN
+  IF NOT public.has_any_role(v_uid, ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) THEN
+    RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501';
+  END IF;
+  SELECT * INTO v_titulo FROM public.contas_receber
+   WHERE id = p_conta_receber_id AND deleted_at IS NULL;
+  IF NOT FOUND OR NOT public.empresa_acessivel(v_titulo.empresa_id) THEN
+    RAISE EXCEPTION 'titulo_nao_encontrado' USING ERRCODE = 'P0002';
+  END IF;
+  IF v_titulo.status IS DISTINCT FROM 'cancelado' THEN
+    RAISE EXCEPTION 'titulo_nao_cancelado' USING ERRCODE = '23514',
+      DETAIL = 'O crédito só nasce de título cancelado.';
+  END IF;
+  RETURN private.abrir_credito_de_sinal_cancelado_interno(p_conta_receber_id, p_motivo, v_uid);
+END
+$fn$;
 REVOKE ALL ON FUNCTION public.abrir_credito_de_sinal_cancelado(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.abrir_credito_de_sinal_cancelado(uuid, text) TO authenticated;
 
@@ -227,7 +255,7 @@ CREATE OR REPLACE FUNCTION public.abater_credito_no_pedido(
   p_credito_id uuid,
   p_pedido_numero text,
   p_chave_idempotencia text,
-  p_valor_pedido numeric DEFAULT NULL
+  p_valor_pedido numeric
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -241,6 +269,7 @@ DECLARE
   v_limite numeric(15,2);
   v_saldo numeric(15,2);
   v_abate numeric(15,2);
+  v_ja_abatido numeric(15,2);
 BEGIN
   IF NOT public.has_any_role(v_uid, ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) THEN
     RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501';
@@ -251,6 +280,10 @@ BEGIN
   IF btrim(COALESCE(p_chave_idempotencia, '')) = '' THEN
     RAISE EXCEPTION 'chave_obrigatoria' USING ERRCODE = '23514',
       DETAIL = 'O abatimento precisa da chave da operação para não abater duas vezes.';
+  END IF;
+  IF p_valor_pedido IS NULL OR p_valor_pedido <= 0 THEN
+    RAISE EXCEPTION 'valor_do_pedido_invalido' USING ERRCODE = '23514',
+      DETAIL = 'Sem o valor do pedido o crédito seria consumido inteiro.';
   END IF;
 
   -- Repetição: a mesma chamada devolve exatamente o que aconteceu na primeira.
@@ -273,6 +306,18 @@ BEGIN
     RAISE EXCEPTION 'credito_do_proprio_pedido' USING ERRCODE = '23514',
       DETAIL = 'O crédito nasceu deste pedido cancelado: não se abate nele mesmo.';
   END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.contas_receber t
+     WHERE t.empresa_id = v_credito.empresa_id
+       AND btrim(t.pedido_numero) = btrim(p_pedido_numero)
+       AND t.deleted_at IS NULL
+       AND t.status <> 'cancelado'
+       AND (t.cliente_id = v_credito.cliente_id
+            OR (v_credito.cliente_id IS NULL AND btrim(t.cliente_nome) = btrim(v_credito.cliente_nome)))
+  ) THEN
+    RAISE EXCEPTION 'pedido_de_outro_cliente_ou_inexistente' USING ERRCODE = '23514',
+      DETAIL = 'O crédito só abate em pedido ativo da mesma empresa e do mesmo cliente.';
+  END IF;
 
   -- Mesmo crédito no mesmo pedido: já foi usado, devolve o uso existente.
   SELECT * INTO v_uso FROM public.creditos_sinal_uso
@@ -288,12 +333,18 @@ BEGIN
                               'saldo_depois', v_saldo, 'repetido', false);
   END IF;
 
-  v_limite := v_saldo;
-  IF p_valor_pedido IS NOT NULL THEN
-    IF p_valor_pedido <= 0 THEN
-      RAISE EXCEPTION 'valor_do_pedido_invalido' USING ERRCODE = '23514';
-    END IF;
-    v_limite := LEAST(v_saldo, p_valor_pedido);
+  -- Trava por pedido (não só por crédito): dois créditos diferentes no mesmo
+  -- pedido nunca somam mais que o valor do pedido.
+  PERFORM pg_advisory_xact_lock(hashtextextended(v_credito.empresa_id::text || ':' || btrim(p_pedido_numero), 0));
+  SELECT COALESCE(sum(u.valor_usado), 0) INTO v_ja_abatido
+    FROM public.creditos_sinal_uso u
+    JOIN public.creditos_sinal c ON c.id = u.credito_id
+   WHERE c.empresa_id = v_credito.empresa_id
+     AND u.pedido_numero = btrim(p_pedido_numero);
+  v_limite := LEAST(v_saldo, p_valor_pedido - v_ja_abatido);
+  IF v_limite <= 0 THEN
+    RETURN jsonb_build_object('credito_id', v_credito.id, 'valor_usado', 0,
+                              'saldo_depois', v_saldo, 'repetido', false);
   END IF;
 
   INSERT INTO public.creditos_sinal_uso
@@ -361,7 +412,7 @@ BEGIN
 
   -- auth.uid() é nulo quando quem cancela é o servidor: o crédito fica sem autor,
   -- e a trilha é a do cancelamento.
-  PERFORM public.abrir_credito_de_sinal_cancelado(NEW.id, v_motivo);
+  PERFORM private.abrir_credito_de_sinal_cancelado_interno(NEW.id, v_motivo, auth.uid());
   RETURN NEW;
 END
 $fn$;
