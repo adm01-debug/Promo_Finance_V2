@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(76);
+SELECT plan(89);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -13,7 +13,9 @@ CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS danila,          -- diretora financeira (papeis_alcada_pagamento)
   gen_random_uuid() AS dono,            -- admin (user_roles)
   gen_random_uuid() AS vendedor,        -- nem diretora nem admin
-  gen_random_uuid() AS gerente;         -- diretora, para a segunda assinatura
+  gen_random_uuid() AS gerente,         -- diretora, para a segunda assinatura
+  gen_random_uuid() AS financeiro,      -- financeiro/admin que nao e a diretora
+  gen_random_uuid() AS chefe;           -- admin da empresa, sem papel de diretora
 GRANT SELECT ON _fx TO authenticated;
 
 CREATE TEMP TABLE _r (n text PRIMARY KEY, j jsonb);
@@ -47,6 +49,8 @@ CREATE FUNCTION pg_temp.danila() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT d
 CREATE FUNCTION pg_temp.dono_id() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT dono FROM _fx $$;
 CREATE FUNCTION pg_temp.vendedor() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT vendedor FROM _fx $$;
 CREATE FUNCTION pg_temp.gerente() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT gerente FROM _fx $$;
+CREATE FUNCTION pg_temp.financeiro() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT financeiro FROM _fx $$;
+CREATE FUNCTION pg_temp.chefe() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT chefe FROM _fx $$;
 CREATE FUNCTION pg_temp.empresa() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT empresa FROM _fx $$;
 CREATE FUNCTION pg_temp.empresa_b() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT empresa_b FROM _fx $$;
 CREATE FUNCTION pg_temp.id(p_nome text) RETURNS uuid LANGUAGE sql STABLE AS $$
@@ -64,7 +68,9 @@ INSERT INTO auth.users (id, email)
 SELECT danila, danila::text || '@teste.invalid' FROM _fx
 UNION ALL SELECT dono, dono::text || '@teste.invalid' FROM _fx
 UNION ALL SELECT vendedor, vendedor::text || '@teste.invalid' FROM _fx
-UNION ALL SELECT gerente, gerente::text || '@teste.invalid' FROM _fx;
+UNION ALL SELECT gerente, gerente::text || '@teste.invalid' FROM _fx
+UNION ALL SELECT financeiro, financeiro::text || '@teste.invalid' FROM _fx
+UNION ALL SELECT chefe, chefe::text || '@teste.invalid' FROM _fx;
 ALTER TABLE auth.users ENABLE TRIGGER on_auth_user_created;
 
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
@@ -77,13 +83,17 @@ SELECT danila, empresa, 'financeiro'::public.app_role, true FROM _fx
 UNION ALL SELECT dono, empresa, 'admin'::public.app_role, true FROM _fx
 UNION ALL SELECT vendedor, empresa, 'visualizador'::public.app_role, true FROM _fx
 UNION ALL SELECT gerente, empresa, 'financeiro'::public.app_role, true FROM _fx
+UNION ALL SELECT financeiro, empresa, 'financeiro'::public.app_role, true FROM _fx
+UNION ALL SELECT chefe, empresa, 'admin'::public.app_role, true FROM _fx
 UNION ALL SELECT dono, empresa_b, 'admin'::public.app_role, true FROM _fx;
 
 INSERT INTO public.user_roles (user_id, role, is_active)
 SELECT danila, 'financeiro'::public.app_role, true FROM _fx
 UNION ALL SELECT dono, 'admin'::public.app_role, true FROM _fx
 UNION ALL SELECT vendedor, 'visualizador'::public.app_role, true FROM _fx
-UNION ALL SELECT gerente, 'financeiro'::public.app_role, true FROM _fx;
+UNION ALL SELECT gerente, 'financeiro'::public.app_role, true FROM _fx
+UNION ALL SELECT financeiro, 'financeiro'::public.app_role, true FROM _fx
+UNION ALL SELECT chefe, 'admin'::public.app_role, true FROM _fx;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel, ativo) SELECT danila, 'diretora_financeira', true FROM _fx;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel, ativo) SELECT gerente, 'diretora_financeira', true FROM _fx;
 
@@ -91,6 +101,8 @@ INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa, 'Cliente E723', 'Cliente E723', '33.333.333/0001-33' FROM _fx;
 INSERT INTO _ids SELECT 'cliente', id FROM public.clientes WHERE nome = 'Cliente E723';
 INSERT INTO public._u SELECT danila, pg_temp.id('cliente'), empresa FROM _fx;
+ALTER TABLE public._u ADD COLUMN financeiro uuid, ADD COLUMN chefe uuid;
+UPDATE public._u SET financeiro = (SELECT financeiro FROM _fx), chefe = (SELECT chefe FROM _fx);
 
 INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa, 'Cliente em dia', 'Cliente em dia', '44.444.444/0001-44' FROM _fx;
@@ -98,6 +110,9 @@ INSERT INTO _ids SELECT 'cliente_em_dia', id FROM public.clientes WHERE nome = '
 
 INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
 SELECT gen_random_uuid(), empresa, 'Cliente faixa 1', 'Cliente faixa 1', '55.555.555/0001-55' FROM _fx;
+INSERT INTO public.clientes (id, empresa_id, nome, razao_social, cpf_cnpj)
+SELECT gen_random_uuid(), empresa_b, 'Cliente E723 B', 'Cliente E723 B', '66.666.666/0001-66' FROM _fx;
+INSERT INTO _ids SELECT 'cliente_b', id FROM public.clientes WHERE nome = 'Cliente E723 B';
 INSERT INTO _ids SELECT 'cliente_f1', id FROM public.clientes WHERE nome = 'Cliente faixa 1';
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
@@ -298,11 +313,19 @@ SELECT throws_ok(
 SELECT pg_temp.dono();
 UPDATE public.contas_receber SET data_vencimento = current_date - 50
  WHERE pedido_numero = 'A-100' AND status = 'vencido';
+-- A secao 6 ja liberou o B-200 abaixo de 45 dias; para exercitar o 45 dias a
+-- liberacao antiga e' revogada (revogado_em), entao a cena comeca limpa.
+SELECT pg_temp.sem_claims();
+UPDATE public.venda_excecoes SET revogado_em = now()
+ WHERE pedido_numero = 'B-200' AND revogado_em IS NULL;
 SELECT pg_temp.como((SELECT pg_temp.gerente()));
-SELECT throws_ok(
+SELECT lives_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'A-200', 'pedido novo', 1) $$, (SELECT cliente FROM public._u)),
-  '23514', 'cliente_em_dia',
-  'E723: pedido sem atraso nao tem o que liberar');
+  'E723: pedido novo do cliente em atraso e liberavel pela diretora (a trava e do cliente)');
+-- A excecao vale so para o pedido liberado: o A-200 nao herda nada do A-100.
+SELECT pg_temp.sem_claims();
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'A-200' AND revogado_em IS NULL),
+          1::bigint, 'E723: a liberacao do pedido novo virou uma linha');
 
 -- Pedido B com 50 dias: exige a Danila E o dono.
 SELECT pg_temp.dono();
@@ -327,7 +350,7 @@ SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'B-200'))::boo
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'precisa_do_dono')::boolean, true,
           'E723: o pedido de 45 dias avisa que precisa do dono');
 SELECT pg_temp.sem_claims();
-SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'),
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL),
           1::bigint, 'E723: a liberacao de 45 dias e uma linha so, aguardando o dono');
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'B-200'),
@@ -342,7 +365,7 @@ SELECT throws_ok(
   '23505', 'ja_liberou',
   'E723: a segunda tentativa de liberar o mesmo pedido e recusada sem nova validade');
 SELECT pg_temp.sem_claims();
-SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'),
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200' AND revogado_em IS NULL),
           1::bigint, 'E723: duas liberacoes do mesmo pedido = uma validade so');
 
 -- O dono assina a segunda parte: agora vale.
@@ -374,12 +397,22 @@ SELECT is(
 -- --------------------------------------- 10. pagamento durante a rotina
 SELECT pg_temp.sem_claims();
 UPDATE public.contas_receber SET status = 'pago', data_recebimento = current_date
- WHERE id = pg_temp.id('titulo_b');
+ WHERE pedido_numero = 'B-200';
 SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'B-200'),
           0::bigint, 'E723: quitou o pedido: a situacao de atraso sai');
+-- Cabealho da E723: a faixa e' a do maior atraso que sobrou do cliente. Aqui o
+-- A-100 ainda deve 50 dias, entao a trava segue de pe' mesmo com o B-200 pago.
 SELECT pg_temp.como((SELECT pg_temp.danila()));
-SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'pode_vender')::boolean, true,
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'faixa')::int, 45,
+          'E723: pagou o B mas o A-100 vencido ainda segura a faixa 45');
+-- Quitando o que sobrou do cliente, a faixa volta ao normal sozinha.
+SELECT pg_temp.sem_claims();
+UPDATE public.contas_receber SET status = 'pago', data_recebimento = current_date
+ WHERE cliente_id = pg_temp.id('cliente') AND status <> 'pago'
+   AND pedido_numero <> 'C-300';
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'liberado')::boolean, true,
           'E723: quitou: volta ao normal sozinho');
 
 -- --------------------------------- 11. outra empresa nao enxerga (RLS)
@@ -453,24 +486,105 @@ SELECT throws_ok(
   '42501', NULL, 'E723: usuario de papel fora do financeiro nao le a trava do cliente');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-100'))::boolean, false,
           'E723: sem papel na empresa, venda_excecao_valida responde nao');
-SELECT pg_temp.como((SELECT pg_temp.dono()));
+SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT throws_ok(
-  format($$ SELECT public.pode_vender_para(%L, 'A-100') $$, (SELECT cliente_id FROM public.clientes WHERE empresa_id = (SELECT empresa_b FROM _fx) AND nome = 'Cliente E723')),
+  format($$ SELECT public.pode_vender_para(%L, 'A-100') $$, pg_temp.id('cliente_b')),
   '42501', NULL, 'E723: empresa que o usuario nao acessa nao expoe o atraso');
 
 -- ---------------------- 15. A rotina limpa a linha orfa quando nao ha titulo aberto
 SELECT pg_temp.sem_claims();
 INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
   data_vencimento, status, pedido_numero)
-SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_em_dia'), 'Cliente em dia', 'Titulo D-400',
-       200, current_date - 20, 'vencido', 'D-400' FROM _fx;
-SELECT is((SELECT count(*) FROM public.cliente_situacao_credito WHERE pedido_numero = 'D-400'),
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente_em_dia'), 'Cliente em dia', 'Titulo D-500',
+       200, current_date - 20, 'vencido', 'D-500' FROM _fx;
+SELECT is((SELECT count(*) FROM public.cliente_situacao_credito WHERE pedido_numero = 'D-500'),
           1::bigint, 'E723: titulo vencido cria a linha do pedido');
-DELETE FROM public.contas_receber WHERE pedido_numero = 'D-400';
-SELECT is((SELECT count(*) FROM public.cliente_situacao_credito WHERE pedido_numero = 'D-400'),
+DELETE FROM public.contas_receber WHERE pedido_numero = 'D-500';
+SELECT is((SELECT count(*) FROM public.cliente_situacao_credito WHERE pedido_numero = 'D-500'),
           0::bigint, 'E723: apagar o titulo tira a linha na hora (gatilho tambem no DELETE)');
 SELECT is(public.recalcular_atraso_dos_clientes((SELECT empresa FROM _fx)) IS NOT NULL, true,
           'E723: a rotina passa pelas linhas gravadas sem abortar');
+
+-- ---- 16. conserto 1: admin/financeiro sem o papel de diretora nao libera em faixa nenhuma
+-- Cliente com 30 dias (faixa 30): a trava e de 15 a 44 dias e a primeira assinatura
+-- e sempre da Diretora Financeira (decisao 4).
+SELECT pg_temp.sem_claims();
+INSERT INTO public.contas_receber (id, empresa_id, cliente_id, cliente_nome, descricao, valor,
+  data_vencimento, status, pedido_numero)
+SELECT gen_random_uuid(), empresa, pg_temp.id('cliente'), 'Cliente E723', 'Saldo pedido F', 250, current_date - 30, 'vencido', 'F-600' FROM _fx;
+
+-- Os dois cargos que nao sao a diretora tentam abrir cada faixa.
+SELECT pg_temp.como((SELECT pg_temp.financeiro()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'financeiro tentou', 1) $$, (SELECT cliente FROM public._u)),
+  '42501', NULL,
+  'E723: financeiro sem o papel de diretora nao libera cliente de 30 dias');
+SELECT pg_temp.como((SELECT pg_temp.chefe()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'admin tentou', 1) $$, (SELECT cliente FROM public._u)),
+  '42501', NULL,
+  'E723: admin sem o papel de diretora nao libera cliente de 30 dias');
+
+-- 15 dias: mesma recusa.
+SELECT pg_temp.sem_claims();
+UPDATE public.contas_receber SET data_vencimento = current_date - 15 WHERE pedido_numero = 'F-600';
+SELECT pg_temp.como((SELECT pg_temp.financeiro()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'financeiro tentou', 1) $$, (SELECT cliente FROM public._u)),
+  '42501', NULL,
+  'E723: financeiro sem o papel de diretora nao libera cliente de 15 dias');
+SELECT pg_temp.como((SELECT pg_temp.chefe()));
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'admin tentou', 1) $$, (SELECT cliente FROM public._u)),
+  '42501', NULL,
+  'E723: admin sem o papel de diretora nao libera cliente de 15 dias');
+SELECT pg_temp.sem_claims();
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'F-600'), 0::bigint,
+  'E723: nenhuma tentativa sem a diretora criou excecao');
+
+-- 30 dias: a Danila abre (faixa 30 gravada, sem dono) e vale sozinha.
+UPDATE public.contas_receber SET data_vencimento = current_date - 30 WHERE pedido_numero = 'F-600';
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT lives_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'cliente prometeu o saldo', 30) $$, (SELECT cliente FROM public._u)),
+  'E723: a diretora abre a excecao de 30 dias sozinha');
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((SELECT faixa FROM public.venda_excecoes WHERE pedido_numero = 'F-600' AND revogado_em IS NULL), 30,
+  'E723: excecao aberta com 30 dias fica na faixa 30');
+SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'F-600'))::boolean, true,
+  'E723: excecao de 30 dias vale sozinha enquanto o cliente esta em 30 dias');
+-- conserto 3: o cliente chega a 45 dias; sem o dono a excecao nao vale mais
+UPDATE public.contas_receber SET data_vencimento = current_date - 50 WHERE pedido_numero = 'F-600';
+SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'F-600'))::boolean, false,
+  'E723: excecao de 30 dias nao vale mais quando o cliente passa a 45 dias sem o dono');
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'F-600')->>'liberado')::boolean, false,
+  'E723: pode_vender_para tambem barra o F-600 com 45 dias sem o dono');
+-- conserto 2: o dono completa a excecao aberta a 30 dias, com o cliente ja em 45
+SELECT pg_temp.dono();
+SELECT lives_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'F-600', 'dono concordou', 1) $$, (SELECT cliente FROM public._u)),
+  'E723: o dono completa a excecao aberta a 30 dias quando o cliente chega a 45');
+SELECT is((SELECT faixa FROM public.venda_excecoes WHERE pedido_numero = 'F-600' AND revogado_em IS NULL), 45,
+  'E723: com o dono a excecao sobe para a faixa 45');
+SELECT is((SELECT precisa_de_dono FROM public.venda_excecoes WHERE pedido_numero = 'F-600' AND revogado_em IS NULL), true,
+  'E723: com o dono a excecao passa a exigir dono');
+SELECT is((SELECT dono_liberou FROM public.venda_excecoes WHERE pedido_numero = 'F-600' AND revogado_em IS NULL), pg_temp.dono_id(),
+  'E723: a assinatura do dono fica gravada');
+SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'F-600'))::boolean, true,
+  'E723: com as duas assinaturas o F-600 volta a valer');
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'F-600')->>'liberado')::boolean, true,
+  'E723: e pode_vender_para libera o F-600 com as duas assinaturas');
+SELECT pg_temp.sem_claims();
+
+-- conserto 4: a migration deixa a situacao ja calculada (carga inicial)
+SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
+           WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'F-600'), 50,
+  'E723: a situacao do cliente ja esta calculada com 50 dias');
+SELECT is((SELECT faixa FROM public.cliente_situacao_credito
+           WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'F-600'), 45,
+  'E723: e a faixa dele e 45');
 
 SELECT * FROM finish();
 ROLLBACK;

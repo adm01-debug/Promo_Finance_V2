@@ -496,7 +496,6 @@ AS $fn$
          AND e.revogado_em IS NULL
          AND e.validade_ate > now()
          AND (e.dono_liberou IS NOT NULL
-              OR NOT e.precisa_de_dono
               OR NOT EXISTS (SELECT 1 FROM public.cliente_situacao_credito s
                               WHERE s.empresa_id = e.empresa_id
                                 AND s.cliente_id = e.cliente_id
@@ -590,8 +589,12 @@ BEGIN
     IF v_existente.dono_liberou IS NULL
        AND private.e_diretora_financeira(v_existente.liberado_por)
        AND private.e_dono_do_financeiro(v_uid) THEN
+      IF GREATEST(v_existente.faixa, v_faixa) < 45 THEN
+        RAISE EXCEPTION 'dono_nao_necessario' USING ERRCODE = '23514',
+          DETAIL = 'A excecao ao dono so vale a partir de 45 dias de atraso.';
+      END IF;
       UPDATE public.venda_excecoes
-         SET dono_liberou = v_uid
+         SET dono_liberou = v_uid, faixa = 45, precisa_de_dono = true
        WHERE id = v_existente.id
       RETURNING * INTO v_nova;
       RETURN jsonb_build_object('excecao_id', v_nova.id, 'repetido', false, 'assinou_dono', true,
@@ -603,7 +606,7 @@ BEGIN
   END IF;
 
   -- 45 dias: a Danila abre e o dono assina (as duas identidades no servidor).
-  IF v_faixa = 45 AND NOT private.e_diretora_financeira(v_uid) THEN
+  IF NOT private.e_diretora_financeira(v_uid) THEN
     RAISE EXCEPTION 'diretora_assina_primeiro' USING ERRCODE = '42501',
       DETAIL = 'A liberacao comeca pela Diretora Financeira; o dono so completa como segunda assinatura.';
   END IF;
@@ -723,3 +726,8 @@ BEGIN
   END IF;
 END
 $cron$;
+
+-- Carga inicial: a tabela nasce vazia e o gatilho so enche quando o titulo muda.
+-- Sem isto, entre a aplicacao e a primeira rotina o cliente com 45 dias leria
+-- faixa 0 e sairia liberado. Idempotente (atualiza linhas velhas na reaplicacao).
+SELECT public.recalcular_atraso_dos_clientes();
