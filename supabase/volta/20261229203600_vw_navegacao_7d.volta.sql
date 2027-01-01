@@ -4,6 +4,8 @@
 -- useNavegacao7d (branch claude/feat-recupera-funil-offline-261224-2350) e o
 -- painel de navegacao do front as consulta. Por isso a volta NAO as dropa.
 -- Aqui nao ha nada a desfazer nesta migration.
+BEGIN;
+
 DO $volta$
 BEGIN
   RAISE NOTICE 'vw_navegacao_7d e vw_navegacao_voltar_7d: preexistentes, nada a desfazer';
@@ -67,3 +69,5 @@ BEGIN
   RAISE NOTICE 'Volta concluida: 4 tabelas vazias derrubadas, views preexistentes intactas.';
 END
 $volta$;
+
+COMMIT;

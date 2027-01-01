@@ -17,7 +17,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap;
 
-SELECT plan(6);
+SELECT plan(10);
 
 -- ---------- fixtures ----------
 CREATE TEMP TABLE _fx AS SELECT
@@ -98,6 +98,32 @@ SELECT is(
      FROM public.fornecedor_chaves_pix WHERE id = (SELECT chave_id FROM _fx)),
   'revogada Conta encerrada por fraude',
   'a chave do fornecedor sem Singu fica revogada, com o motivo gravado');
+
+-- ---------- 4. validada de novo ----------
+CREATE FUNCTION pg_temp.valida_no_singu(p_cadastro uuid, p_quando timestamptz) RETURNS void LANGUAGE sql AS $$
+  INSERT INTO private.singu_chaves_pix
+    (singu_chave_pix_id, singu_empresa_id, tipo_chave, chave_pix, titular_documento,
+     video_validacao_ref, cadastrada_por, cadastrada_em, validada_por, validada_em)
+  SELECT gen_random_uuid(), p_cadastro, 'PHONE', telefone, cnpj, 'video/novo', user_pediu, p_quando, user_pediu, p_quando
+    FROM _fx $$;
+
+SELECT pg_temp.valida_no_singu(gen_random_uuid(), now() - interval '1 day') FROM _fx;
+SELECT is(private.chave_bloqueada_no_singu((SELECT telefone FROM _fx), 'PHONE'), 'Conta encerrada por fraude',
+          'a validacao de outro cadastro nao libera a chave');
+
+SELECT pg_temp.valida_no_singu(singu_empresa, now() - interval '3 days') FROM _fx;
+SELECT is(private.chave_bloqueada_no_singu((SELECT telefone FROM _fx), 'PHONE'), 'Conta encerrada por fraude',
+          'nem a validacao anterior ao bloqueio');
+
+SELECT pg_temp.valida_no_singu(singu_empresa, now() - interval '1 day') FROM _fx;
+SELECT is(private.chave_bloqueada_no_singu((SELECT telefone FROM _fx), 'PHONE'), NULL::text,
+          'o mesmo cadastro validou depois do bloqueio: a chave esta livre');
+
+UPDATE public.fornecedor_chaves_pix SET status = 'validada', revogada_em = NULL, motivo_revogacao = NULL
+ WHERE id = (SELECT chave_id FROM _fx);
+SELECT private.aplica_chave_pix_singu(singu_empresa) FROM _fx;
+SELECT is((SELECT status FROM public.fornecedor_chaves_pix WHERE id = (SELECT chave_id FROM _fx)), 'validada',
+          'e a rotina nao revoga de novo');
 
 SELECT * FROM finish();
 

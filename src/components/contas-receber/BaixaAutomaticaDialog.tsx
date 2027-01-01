@@ -491,21 +491,22 @@ export function BaixaAutomaticaDialog({
         }
 
         // Registra log global da importação
-        // arquivo_nome/total_registros/sucesso_count/falha_count são NOT NULL na
-        // tabela: iam todos dentro de `detalhes`, o insert falhava em produção
-        // e o alerta realtime (useFinancialAlerts, filtra por empresa_id) nunca
-        // recebia o evento.
+        // A tabela só tem `resultado`, `mensagem` e `detalhes`: os números da
+        // importação vão em `detalhes`.
         const { error: logError } = await supabase.from('logs_baixa_automatica').insert([
           {
             user_id: user.id,
-            empresa_id: empresaId,
-            arquivo_nome: resultado?.extrato?.nomeArquivo ?? 'extrato',
-            total_registros: resultado?.extrato?.transacoes.length || 0,
-            sucesso_count: successCount,
-            falha_count: failCount,
             resultado: `Arquivo ${resultado?.extrato?.nomeArquivo || 'unknown'}: ${successCount}/${matches.length} sucesso`,
             mensagem: `Importação concluída`,
-            detalhes: { falhas_auxiliares: auxFailCount, alertas_falhos: alertasFalhos },
+            detalhes: {
+              empresa_id: empresaId,
+              arquivo_nome: resultado?.extrato?.nomeArquivo ?? 'extrato',
+              total_registros: resultado?.extrato?.transacoes.length || 0,
+              sucesso_count: successCount,
+              falha_count: failCount,
+              falhas_auxiliares: auxFailCount,
+              alertas_falhos: alertasFalhos,
+            },
           },
         ]);
         if (logError) {

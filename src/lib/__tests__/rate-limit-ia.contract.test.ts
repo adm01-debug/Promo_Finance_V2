@@ -49,6 +49,14 @@ describe('rate limit nas edges que chamam IA', () => {
     expect(edges.length).toBeGreaterThanOrEqual(15);
   });
 
+  it('nenhuma edge volta para um provedor de IA abandonado', () => {
+    // A #1492 devolveu o expert-agent ao OpenRouter sem ninguém perceber.
+    const abandonado = /https:\/\/(?:ai\.gateway\.lovable\.dev|api\.openai\.com|openrouter\.ai)/;
+    expect(edges.filter((edge) => abandonado.test(edge.fonte)).map((edge) => edge.nome)).toEqual(
+      []
+    );
+  });
+
   it.each(edgesQueChamamIA().map((edge) => edge.nome))(
     '%s limita chamadas ou é exclusiva de automação interna',
     (nome) => {

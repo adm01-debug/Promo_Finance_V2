@@ -7,6 +7,7 @@ import { Building2, DollarSign, Edit, Scan, Loader2 } from 'lucide-react';
 import { LeitorCodigoBarras } from './LeitorCodigoBarras';
 import { DadosBoleto } from '@/lib/barcode-parser';
 import { useFunilFormulario } from '@/hooks/useFunilFormulario';
+import { concluirTarefa } from '@/lib/task-funnel';
 import {
   useCentrosCusto,
   useContasBancarias,
@@ -24,7 +25,6 @@ import { ConflitoVersaoError } from '@/lib/optimistic-lock';
 import { useUnsavedChangesGuard } from '@/components/navigation/unsaved-guard-context';
 import { navigateWithUnsavedGuard } from '@/lib/unsaved-guard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { CustomFieldsPanel } from '@/components/custom-fields/CustomFieldsPanel';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -45,13 +45,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
   // em ConflitoVersaoError recarregamos o updated_at para a proxima tentativa.
   const [versaoEsperada, setVersaoEsperada] = useState<string | null>(null);
   const isEditing = !!conta;
-  // N-157: o hook cuida do ciclo iniciar/concluir/abandonar do funil.
-  const [funilConcluido, setFunilConcluido] = useState(false);
-  useFunilFormulario('conta_pagar_nova', {
-    aberto: open,
-    editando: isEditing,
-    concluida: funilConcluido,
-  });
 
   const { data: centrosCusto = [] } = useCentrosCusto();
   const { data: contasBancarias = [] } = useContasBancarias();
@@ -216,7 +209,7 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
       createMutation.mutate(data, {
         onSuccess: () => {
           celebrateSuccess('Conta criada com sucesso!');
-          setFunilConcluido(true);
+          concluirTarefa('conta_pagar_nova');
           rascunho.limpar();
           form.reset();
           onOpenChange(false);
@@ -409,8 +402,6 @@ export function ContaPagarForm({ open, onOpenChange, conta }: ContaPagarFormProp
             requestClose={requestClose}
             isPending={isPending}
           />
-
-          <CustomFieldsPanel entityType="contas_pagar" entityId={conta?.id} />
         </DialogContent>
       </Dialog>
     </>

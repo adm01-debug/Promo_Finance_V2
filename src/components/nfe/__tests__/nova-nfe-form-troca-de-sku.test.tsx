@@ -243,6 +243,43 @@ describe('NovaNFeForm: totais do grupo e CRT do emitente', () => {
   });
 });
 
+describe('NovaNFeForm: base do IBS/CBS', () => {
+  const digitar = (rotulo: string, valor: string) =>
+    fireEvent.change(campoDoItem(rotulo), { target: { value: valor } });
+
+  beforeEach(() => {
+    catalogo.opcoes = [
+      { cst: '200', cclasstrib: '200032', descricao: 'tributado', vigencia_inicio: '2026-01-01' },
+    ];
+    render(<NovaNFeForm onClose={() => {}} onSuccess={() => {}} />);
+    digitarSku('KIT-1');
+    digitar('Valor Unitário', '1000');
+  });
+
+  it('soma frete, seguro e despesas e tira desconto, ICMS e FCP', () => {
+    expect(campoDoItem('Base do IBS/CBS').value).toBe(formatCurrency(1000));
+    const impostoCheio = campoDoItem('CBS + IBS').value;
+
+    digitar('Frete', '100');
+    digitar('Seguro', '20');
+    digitar('Outras Despesas', '30');
+    digitar('Desconto', '50');
+    digitar('ICMS', '180');
+    digitar('FCP', '20');
+
+    expect(campoDoItem('Base do IBS/CBS').value).toBe(formatCurrency(900));
+    expect(campoDoItem('CBS + IBS').value).not.toBe(impostoCheio);
+  });
+
+  it('avisa enquanto o ICMS nao foi informado e aceita zero como resposta', () => {
+    expect(screen.queryByText(/ICMS não informado/)).not.toBeNull();
+    digitar('ICMS', '0');
+    expect(screen.queryByText(/ICMS não informado/)).toBeNull();
+    digitar('ICMS', '');
+    expect(screen.queryByText(/ICMS não informado/)).not.toBeNull();
+  });
+});
+
 describe('NovaNFeForm dentro do dialog (E-131)', () => {
   // jsdom não faz layout; a rolagem foi conferida no Chrome a 1280x768 (só o
   // DialogContent rola; título e ações parados após rolar 600px). Aqui fica a

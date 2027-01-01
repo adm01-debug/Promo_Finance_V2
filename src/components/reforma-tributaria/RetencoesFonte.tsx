@@ -23,7 +23,7 @@ import {
 import { Receipt, FileText, Plus, AlertTriangle, CheckCircle2, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
 import { formatCurrency, parseDateOnly } from '@/lib/formatters';
-import useRetencoesFonte, { TipoRetencao } from '@/hooks/useRetencoesFonte';
+import useRetencoesFonte, { aliquotaRetencao, TipoRetencao } from '@/hooks/useRetencoesFonte';
 import { useAllEmpresas } from '@/hooks/useEmpresas';
 import { RetencoesTable } from './retencoes/RetencoesTable';
 import { DARFsTable } from './retencoes/DARFsTable';
@@ -48,7 +48,6 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
     criarRetencao,
     gerarDARF,
     pagarDARF,
-    ALIQUOTAS_RETENCAO,
   } = useRetencoesFonte(empresaId || undefined, competencia);
 
   const retencoesFiltradas = useMemo(
@@ -66,9 +65,10 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
     data_fato_gerador: format(new Date(), 'yyyy-MM-dd'),
   });
 
+  const aliquota = aliquotaRetencao(novaRetencao.tipo_retencao, novaRetencao.data_fato_gerador);
+
   const handleCriarRetencao = () => {
     if (!empresaId) return;
-    const aliquota = ALIQUOTAS_RETENCAO[novaRetencao.tipo_retencao];
     criarRetencao.mutate({
       empresa_id: empresaId,
       tipo_retencao: novaRetencao.tipo_retencao,
@@ -287,16 +287,12 @@ export function RetencoesFonte({ empresaId: initialEmpresaId }: Props) {
                   <div className="p-3 bg-muted rounded-lg">
                     <div className="flex justify-between text-sm">
                       <span>Alíquota:</span>
-                      <span className="font-medium">
-                        {(ALIQUOTAS_RETENCAO[novaRetencao.tipo_retencao] * 100).toFixed(2)}%
-                      </span>
+                      <span className="font-medium">{(aliquota * 100).toFixed(2)}%</span>
                     </div>
                     <div className="flex justify-between text-sm mt-1">
                       <span>Valor Retido:</span>
                       <span className="font-bold text-primary">
-                        {formatCurrency(
-                          novaRetencao.valor_base * ALIQUOTAS_RETENCAO[novaRetencao.tipo_retencao]
-                        )}
+                        {formatCurrency(novaRetencao.valor_base * aliquota)}
                       </span>
                     </div>
                   </div>
