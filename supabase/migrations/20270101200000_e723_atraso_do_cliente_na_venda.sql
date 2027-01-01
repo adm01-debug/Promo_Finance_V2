@@ -572,11 +572,6 @@ BEGIN
     RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501',
       DETAIL = 'Quem libera a venda de cliente em atraso e a Diretora Financeira (decisao 4).';
   END IF;
-  IF NOT private.e_diretora_financeira(v_uid) THEN
-    RAISE EXCEPTION 'diretora_assina_primeiro' USING ERRCODE = '42501',
-      DETAIL = 'A liberacao comeca pela Diretora Financeira; o dono so completa como segunda assinatura.';
-  END IF;
-
   SELECT * INTO v_existente FROM public.venda_excecoes
    WHERE empresa_id = v_empresa AND pedido_numero = btrim(p_pedido_numero)
      AND revogado_em IS NULL
@@ -608,6 +603,10 @@ BEGIN
   END IF;
 
   -- 45 dias: a Danila abre e o dono assina (as duas identidades no servidor).
+  IF v_faixa = 45 AND NOT private.e_diretora_financeira(v_uid) THEN
+    RAISE EXCEPTION 'diretora_assina_primeiro' USING ERRCODE = '42501',
+      DETAIL = 'A liberacao comeca pela Diretora Financeira; o dono so completa como segunda assinatura.';
+  END IF;
   INSERT INTO public.venda_excecoes
     (empresa_id, cliente_id, cliente_nome, pedido_numero, faixa, precisa_de_dono,
      liberado_por, dono_liberou, justificativa, validade_ate)
