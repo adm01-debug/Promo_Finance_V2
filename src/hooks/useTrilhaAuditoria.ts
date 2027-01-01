@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { manterPaginaAnterior } from '@/lib/queryClient';
 import { supabase } from '@/integrations/supabase/client';
 import { padraoIlikeContem } from '@/lib/postgrest-filtros';
-import { buscarNomesUsuarios, rotuloUsuario } from '@/lib/nomesUsuarios';
 
 export type TrilhaTipo = 'financeira' | 'tributaria' | 'sistema' | 'conformidade';
 
@@ -17,7 +16,7 @@ export interface TrilhaFiltros {
 }
 
 const TABELA_POR_TIPO: Record<TrilhaTipo, { table: string; dateCol: string; userCol?: string }> = {
-  financeira: { table: 'auditoria_financeira', dateCol: 'created_at' },
+  financeira: { table: 'auditoria_financeira', dateCol: 'created_at', userCol: 'user_email' },
   tributaria: { table: 'auditoria_tributaria', dateCol: 'criado_em', userCol: 'user_email' },
   sistema: { table: 'audit_logs', dateCol: 'created_at', userCol: 'user_email' },
   conformidade: { table: 'verificacoes_conformidade', dateCol: 'created_at' },
@@ -72,7 +71,7 @@ function aplicarFiltros(q: QueryBuilder, tipo: TrilhaTipo, f: TrilhaFiltros): Qu
     // eram lidos como gramática do `.or()` e quebravam ou alteravam o filtro.
     if (tipo === 'financeira')
       q = q.or(
-        `tabela.ilike.${padraoIlikeContem(f.busca)},operacao.ilike.${padraoIlikeContem(f.busca)}`
+        `tabela.ilike.${padraoIlikeContem(f.busca)},acao.ilike.${padraoIlikeContem(f.busca)}`
       );
     else if (tipo === 'tributaria')
       q = q.or(
@@ -84,16 +83,6 @@ function aplicarFiltros(q: QueryBuilder, tipo: TrilhaTipo, f: TrilhaFiltros): Qu
       );
   }
   return q;
-}
-
-/** A trilha financeira guarda só o id de quem mexeu; as outras já trazem o e-mail. */
-async function comUsuario(
-  tipo: TrilhaTipo,
-  rows: Record<string, unknown>[]
-): Promise<Record<string, unknown>[]> {
-  if (tipo !== 'financeira') return rows;
-  const nomes = await buscarNomesUsuarios(rows.map((r) => r.user_id as string | null));
-  return rows.map((r) => ({ ...r, usuario: rotuloUsuario(nomes, r.user_id as string | null) }));
 }
 
 export function useTrilhaAuditoria(tipo: TrilhaTipo, filtros: TrilhaFiltros = {}) {
@@ -120,8 +109,7 @@ export function useTrilhaAuditoria(tipo: TrilhaTipo, filtros: TrilhaFiltros = {}
       q = q.range(from, from + porPagina - 1);
       const { data, error, count } = await q;
       if (error) throw error;
-      const rows = await comUsuario(tipo, (data ?? []) as Record<string, unknown>[]);
-      return { rows, total: count ?? 0 };
+      return { rows: (data ?? []) as Record<string, unknown>[], total: count ?? 0 };
     },
     // Paginação/filtro mantém a página atual como "atualizando"; trocar de
     // trilha (outra tabela, outras colunas) não reaproveita a lista (E-044).
@@ -142,7 +130,7 @@ export async function fetchTrilhaCompleto(tipo: TrilhaTipo, filtros: TrilhaFiltr
   const { data, error } = await q;
   if (error) throw error;
   return {
-    rows: await comUsuario(tipo, (data ?? []) as Record<string, unknown>[]),
+    rows: (data ?? []) as Record<string, unknown>[],
     truncado: (data?.length ?? 0) >= EXPORT_CAP,
     cap: EXPORT_CAP,
   };

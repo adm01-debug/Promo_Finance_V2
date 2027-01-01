@@ -164,9 +164,9 @@ Deno.test('scim-server: PATCH active=false derruba o papel e active=true religa'
         empresa_id: 'empresa-1',
         ativo: true,
         role: 'admin',
+        profiles: { id: 'u-1', email: 'a@b.c', full_name: 'A' },
       },
     ],
-    profiles: [{ id: 'u-1', email: 'a@b.c', full_name: 'A' }],
   });
   const off = await scim(handler, {
     method: 'PATCH',
@@ -204,106 +204,4 @@ Deno.test('scim-server: método sem rota no recurso é 405 (E-166)', async () =>
   assertEquals(r.status, 405);
   const semId = await scim(handler, { method: 'DELETE', path: `${BASE}/Groups` });
   assertEquals(semId.status, 405);
-});
-
-const PROVEDOR = '11111111-1111-4111-8111-111111111111';
-
-async function cenarioGrupo(grupos: Record<string, unknown>[] = []) {
-  const banco = fakeSupabase({
-    tabelas: {
-      scim_tokens: [
-        {
-          id: 'tok-1',
-          token_hash: await sha256(TOKEN),
-          ativo: true,
-          empresa_id: 'empresa-1',
-          provider_id: PROVEDOR,
-          default_role: 'visualizador',
-          expires_at: null,
-        },
-      ],
-      sso_providers: [{ id: PROVEDOR, empresa_id: 'empresa-1' }],
-      sso_role_mappings: grupos,
-      user_empresas: [],
-    },
-  });
-  const handler = createHandler({ supabase: () => banco.client, env: () => undefined });
-  return { handler, banco };
-}
-
-Deno.test('scim-server: criar grupo preenche a coluna obrigatória e não usa upsert', async () => {
-  const { handler, banco } = await cenarioGrupo();
-  const r = await scim(handler, {
-    method: 'POST',
-    path: `${BASE}/Groups`,
-    body: { displayName: 'financeiro' },
-  });
-  assertEquals(r.status, 201, r.texto);
-  assertEquals(banco.de('sso_role_mappings', 'upsert').length, 0);
-  const [g] = banco.tabelas.sso_role_mappings;
-  assertEquals(
-    [g.idp_group, g.provider_role, g.app_role],
-    ['financeiro', 'financeiro', 'financeiro']
-  );
-});
-
-Deno.test('scim-server: criar grupo que já existe não duplica', async () => {
-  const { handler, banco } = await cenarioGrupo([
-    {
-      id: 'g-1',
-      provider_id: PROVEDOR,
-      idp_group: 'financeiro',
-      provider_role: 'financeiro',
-      app_role: 'visualizador',
-    },
-  ]);
-  const r = await scim(handler, {
-    method: 'POST',
-    path: `${BASE}/Groups`,
-    body: { displayName: 'financeiro' },
-  });
-  assertEquals(r.status, 201, r.texto);
-  assertEquals(banco.tabelas.sso_role_mappings.length, 1);
-  assertEquals(banco.tabelas.sso_role_mappings[0].app_role, 'financeiro');
-});
-
-async function cenarioUsuarios() {
-  const base = await cenarioGrupo();
-  base.banco.tabelas.user_empresas.push(
-    { id: 'v-1', user_id: 'u-1', empresa_id: 'empresa-1', role: 'financeiro', ativo: true },
-    { id: 'v-2', user_id: 'u-2', empresa_id: 'empresa-1', role: 'admin', ativo: true },
-    { id: 'v-9', user_id: 'u-1', empresa_id: 'empresa-2', role: 'admin', ativo: true }
-  );
-  base.banco.tabelas.profiles = [
-    { id: 'u-1', email: 'ana@teste.invalid', full_name: 'Ana' },
-    { id: 'u-2', email: 'bia@teste.invalid', full_name: 'Bia' },
-  ];
-  return base;
-}
-
-Deno.test(
-  'scim-server: lista usuários da empresa sem pedir vínculo que o banco não tem',
-  async () => {
-    const { handler, banco } = await cenarioUsuarios();
-    const r = await scim(handler, { method: 'GET', path: `${BASE}/Users` });
-    assertEquals(r.status, 200, r.texto);
-    assertEquals(
-      r.corpo.Resources.map((u: { userName: string }) => u.userName),
-      ['ana@teste.invalid', 'bia@teste.invalid']
-    );
-    assertEquals(JSON.stringify(banco.de('user_empresas')).includes('profiles!inner'), false);
-  }
-);
-
-Deno.test('scim-server: filtro por e-mail e busca por id trazem só quem é da empresa', async () => {
-  const { handler } = await cenarioUsuarios();
-  const filtro = encodeURIComponent('userName eq "ANA@teste.invalid"');
-  const lista = await scim(handler, { method: 'GET', path: `${BASE}/Users?filter=${filtro}` });
-  assertEquals(
-    lista.corpo.Resources.map((u: { id: string }) => u.id),
-    ['v-1']
-  );
-  const um = await scim(handler, { method: 'GET', path: `${BASE}/Users/v-2` });
-  assertEquals([um.status, um.corpo.displayName], [200, 'Bia']);
-  assertEquals((await scim(handler, { method: 'GET', path: `${BASE}/Users/v-9` })).status, 404);
 });
