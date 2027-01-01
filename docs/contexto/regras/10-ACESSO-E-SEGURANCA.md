@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2402fbabe5` · branch `main` · 2027-01-01 02:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da2eceaf50` · branch `main` · 2027-01-01 03:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1235,7 +1235,6 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
-| `auditoria_tributaria` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoTributaria.ts`<br>`src/hooks/useDivergenciasConciliacao.ts` |
 | `incentivos_fiscais` | RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useIncentivosFiscais.ts` |
 | `logs_conciliacao_retroativa` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoRetroativa.ts` |
 | `operacoes_tributaveis` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useOperacoesTributaveis.ts` |

@@ -1723,7 +1723,7 @@
    "hooks_exportados": [
     "useAnomaliaDetectionRun"
    ],
-   "linhas": 140,
+   "linhas": 124,
    "dominio": "hooks",
    "tabelas": [
     "anomalia_detection_runs"
@@ -1747,7 +1747,7 @@
     "src/components/admin/AnomaliasDetectadasPanel.tsx",
     "src/components/admin/DetectionRunProgress.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAnomaliaPreferences.ts",
@@ -3543,12 +3543,13 @@
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
-    "auditoria_tributaria",
     "creditos_tributarios",
     "notas_fiscais",
     "operacoes_tributaveis"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [],
    "hooks_internos": [
     "useMemo",
@@ -4428,14 +4429,15 @@
    "hooks_exportados": [
     "useDivergenciasConciliacao"
    ],
-   "linhas": 134,
+   "linhas": 136,
    "dominio": "hooks",
    "tabelas": [
-    "auditoria_tributaria",
     "contas_bancarias",
     "divergencias_conciliacao"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [],
    "hooks_internos": [
     "useMutation",
@@ -8336,7 +8338,7 @@
    "hooks_exportados": [
     "useSessions"
    ],
-   "linhas": 215,
+   "linhas": 217,
    "dominio": "hooks",
    "tabelas": [
     "user_sessions"
@@ -8356,7 +8358,7 @@
    "usado_por_arquivos": [
     "src/components/auth/MFASettings.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSessoesConciliacao.ts",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1154,
+ "total": 1155,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1012
+  "unit": 1013
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 763
+   "arquivos": 764
   },
   {
    "padrao": "outro",
@@ -3400,6 +3400,16 @@
     "src/lib/financeiro/saldo-em-aberto.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "src/hooks/useAnomaliaDetectionRun.ts",
+    "src/hooks/useSessions.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/colunasReligadas.test.tsx",
@@ -10721,6 +10731,7 @@
   "src/hooks/useAlertasTributarios.ts": 5,
   "src/hooks/useAlertasTributariosCount.ts": 1,
   "src/hooks/useAnalisesCredito.ts": 1,
+  "src/hooks/useAnomaliaDetectionRun.ts": 1,
   "src/hooks/useAnomaliaPreferences.ts": 1,
   "src/hooks/useAnomaliasDetectadas.ts": 2,
   "src/hooks/useApiKeys.ts": 1,
@@ -10847,7 +10858,7 @@
   "src/hooks/useRuntimeErrorLogs.ts": 1,
   "src/hooks/useScoringClientes.ts": 2,
   "src/hooks/useSelectiveEmpresaInvalidation.ts": 1,
-  "src/hooks/useSessions.ts": 2,
+  "src/hooks/useSessions.ts": 3,
   "src/hooks/useSessoesConciliacao.ts": 1,
   "src/hooks/useSimulacaoRegimes.ts": 2,
   "src/hooks/useSituacaoCadastral.ts": 1,
@@ -11488,7 +11499,6 @@
    "src/hooks/useAliquotasReferencia.ts",
    "src/hooks/useAnomaliaAuditHistory.ts",
    "src/hooks/useAnomaliaDetalhe.ts",
-   "src/hooks/useAnomaliaDetectionRun.ts",
    "src/hooks/useAnomaliasCriticasCount.ts",
    "src/hooks/useAnomaliasReabertasIndex.ts",
    "src/hooks/useAsaas.helpers.ts",

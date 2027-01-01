@@ -2904,7 +2904,7 @@
     "MFASettings"
    ],
    "export_default": null,
-   "linhas": 343,
+   "linhas": 341,
    "dominio": "components/auth",
    "hooks_locais": [
     "useIpMaskPreference",

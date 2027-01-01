@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2402fbabe507f8dcfb6cde2d065191644766e9df",
+  "sha": "da2eceaf5049f9c9a22da3cb8b0f45386c720a11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 02:55 UTC",
-  "files_total": 5716,
-  "code_files": 5147,
-  "code_lines": 747562
+  "generated_at": "2027-01-01 03:08 UTC",
+  "files_total": 5717,
+  "code_files": 5148,
+  "code_lines": 747668
  },
  "version": "1.3.2",
- "facts_hash": "f8f8014d35fef96b",
+ "facts_hash": "2c07007d896f417e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -385,7 +385,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 1949,
-   ".tsx": 1557,
+   ".tsx": 1558,
    ".sql": 1486,
    ".mjs": 91,
    ".py": 47,
@@ -89870,7 +89870,6 @@
      "aliquotas_interestaduais",
      "aliquotas_iss_municipal",
      "asaas_customers",
-     "auditoria_tributaria",
      "bloqueios_duplicidade",
      "boletos",
      "budgets",
@@ -90379,7 +90378,6 @@
     "component": "Conciliacao",
     "tables_transitive": [
      "alertas",
-     "auditoria_tributaria",
      "boletos",
      "centros_custo",
      "clientes",
@@ -91176,7 +91174,6 @@
      "alertas_tributarios",
      "apuracoes_irpj_csll",
      "apuracoes_tributarias",
-     "auditoria_tributaria",
      "catalogo_cclasstrib",
      "catalogo_fundamentacao",
      "catalogo_ncm",
@@ -100774,7 +100771,7 @@
   {
    "module": "src/components",
    "files": 1320,
-   "lines": 215212,
+   "lines": 215210,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -101072,8 +101069,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 516,
-   "lines": 72505,
+   "files": 517,
+   "lines": 72613,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -101100,7 +101097,6 @@
     "asaas_transfers",
     "audit_logs",
     "auditoria_financeira",
-    "auditoria_tributaria",
     "ausencias_alcada",
     "auth_logs",
     "benchmarks_setoriais",
@@ -102810,11 +102806,10 @@
      "src/hooks/useAnomaliaDetectionRun.ts",
      "supabase/functions/detectar-anomalias-financeiras/index.ts"
     ],
-    "insert": [
-     "src/hooks/useAnomaliaDetectionRun.ts",
+    "update": [
      "supabase/functions/detectar-anomalias-financeiras/index.ts"
     ],
-    "update": [
+    "insert": [
      "supabase/functions/detectar-anomalias-financeiras/index.ts"
     ]
    },
@@ -103040,8 +103035,6 @@
    },
    "auditoria_tributaria": {
     "insert": [
-     "src/hooks/useConciliacaoTributaria.ts",
-     "src/hooks/useDivergenciasConciliacao.ts",
      "supabase/functions/processar-solicitacao-lgpd/index.ts"
     ]
    },
@@ -107317,7 +107310,6 @@
    ],
    "user_sessions": [
     "id",
-    "is_current",
     "revoked",
     "user_id"
    ],
@@ -108271,6 +108263,8 @@
     "supabase/functions/_shared/rate-limit_test.ts"
    ],
    "registrar_auditoria_config": [
+    "src/hooks/useConciliacaoTributaria.ts",
+    "src/hooks/useDivergenciasConciliacao.ts",
     "src/hooks/useUserEmpresas.ts"
    ],
    "registrar_comprovante_pagamento_pix": [
@@ -117062,6 +117056,10 @@
    {
     "file": "src/hooks/useSessions.ts",
     "msg": "Erro ao encerrar sessões"
+   },
+   {
+    "file": "src/hooks/useSessions.ts",
+    "msg": "Esta sessão não pôde ser encerrada sozinha. Use "
    },
    {
     "file": "src/hooks/useSimulacaoRegimes.ts",
@@ -151145,12 +151143,6 @@
    {
     "file": "src/hooks/useAnomaliaDetectionRun.ts",
     "field": "status",
-    "value": "queued",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useAnomaliaDetectionRun.ts",
-    "field": "status",
     "value": "completed",
     "kind": "compara"
    },
@@ -175227,6 +175219,30 @@
     "name": "o saldo sai em centavos exatos e nunca fica negativo"
    },
    {
+    "file": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    "name": "detectar anomalias agora"
+   },
+   {
+    "file": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    "name": "chama a detecção sem tentar criar a execução pelo navegador"
+   },
+   {
+    "file": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    "name": "encerrar sessões"
+   },
+   {
+    "file": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    "name": "não diz "
+   },
+   {
+    "file": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    "name": "tira da lista quando o banco confirma"
+   },
+   {
+    "file": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    "name": "avisa o erro quando o servidor recusa"
+   },
+   {
     "file": "src/hooks/__tests__/colunasReligadas.test.tsx",
     "name": "créditos tributários"
    },
@@ -177648,7 +177664,7 @@
    },
    {
     "file": "src/hooks/__tests__/useDivergenciasConciliacao.grava.test.tsx",
-    "name": "grava decisao e justificativa em auditoria_tributaria"
+    "name": "grava decisao e justificativa na trilha, pela funcao que o banco aceita"
    },
    {
     "file": "src/hooks/__tests__/useDivergenciasConciliacao.grava.test.tsx",
@@ -237571,14 +237587,6 @@
   },
   "risky": [
    {
-    "table": "auditoria_tributaria",
-    "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
-    "files": [
-     "src/hooks/useConciliacaoTributaria.ts",
-     "src/hooks/useDivergenciasConciliacao.ts"
-    ]
-   },
-   {
     "table": "incentivos_fiscais",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": [
@@ -260520,14 +260528,6 @@
    },
    {
     "kind": "rls",
-    "msg": "`auditoria_tributaria`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
-    "where": [
-     "src/hooks/useConciliacaoTributaria.ts",
-     "src/hooks/useDivergenciasConciliacao.ts"
-    ]
-   },
-   {
-    "kind": "rls",
     "msg": "`incentivos_fiscais`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": [
      "src/hooks/useIncentivosFiscais.ts"
@@ -271799,7 +271799,7 @@
   },
   "src/components/auth/MFASettings.tsx": {
    "path": "src/components/auth/MFASettings.tsx",
-   "lines": 344,
+   "lines": 342,
    "exports": [
     "function MFASettings"
    ],
@@ -292968,7 +292968,7 @@
   },
   "src/hooks/useAnomaliaDetectionRun.ts": {
    "path": "src/hooks/useAnomaliaDetectionRun.ts",
-   "lines": 141,
+   "lines": 125,
    "exports": [
     "interface AnomaliaDetectionRun",
     "function useAnomaliaDetectionRun"
@@ -292977,15 +292977,10 @@
     {
      "table": "anomalia_detection_runs",
      "op": "select"
-    },
-    {
-     "table": "anomalia_detection_runs",
-     "op": "insert,select"
     }
    ],
    "table_cols": {
     "anomalia_detection_runs": [
-     "id",
      "status"
     ]
    },
@@ -293000,11 +292995,6 @@
     "Erro ao iniciar detecção: ${e.message}"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "queued",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "queued",
@@ -296290,10 +296280,6 @@
     {
      "table": "creditos_tributarios",
      "op": "select"
-    },
-    {
-     "table": "auditoria_tributaria",
-     "op": "insert"
     }
    ],
    "table_cols": {
@@ -296301,6 +296287,9 @@
      "empresa_id"
     ]
    },
+   "rpc": [
+    "registrar_auditoria_config"
+   ],
    "errors": [
     "Erro na conciliação: ",
     "Informe a justificativa",
@@ -298014,7 +298003,7 @@
   },
   "src/hooks/useDivergenciasConciliacao.ts": {
    "path": "src/hooks/useDivergenciasConciliacao.ts",
-   "lines": 135,
+   "lines": 137,
    "exports": [
     "interface Divergencia",
     "type DecisaoDivergencia",
@@ -298032,10 +298021,6 @@
     {
      "table": "divergencias_conciliacao",
      "op": "update"
-    },
-    {
-     "table": "auditoria_tributaria",
-     "op": "insert"
     }
    ],
    "table_cols": {
@@ -298047,6 +298032,9 @@
      "id"
     ]
    },
+   "rpc": [
+    "registrar_auditoria_config"
+   ],
    "errors": [
     "Não foi possível registrar a divergência: ",
     "a divergência não está ligada a nenhuma empresa"
@@ -305122,7 +305110,7 @@
   },
   "src/hooks/useSessions.ts": {
    "path": "src/hooks/useSessions.ts",
-   "lines": 216,
+   "lines": 218,
    "exports": [
     "function useSessions"
    ],
@@ -305137,11 +305125,7 @@
     },
     {
      "table": "user_sessions",
-     "op": "update"
-    },
-    {
-     "table": "user_sessions",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "user_sessions",
@@ -305151,7 +305135,6 @@
    "table_cols": {
     "user_sessions": [
      "id",
-     "is_current",
      "revoked",
      "user_id"
     ]
@@ -305161,7 +305144,8 @@
    ],
    "errors": [
     "Erro ao encerrar sessão",
-    "Erro ao encerrar sessões"
+    "Erro ao encerrar sessões",
+    "Esta sessão não pôde ser encerrada sozinha. Use "
    ],
    "hooks": [
     "useSessions"
@@ -306938,6 +306922,20 @@
     "o saldo sai em centavos exatos e nunca fica negativo"
    ]
   },
+  "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx": {
+   "path": "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "doc": "Três botões pediam ao banco uma gravação que ele não aceita do navegador: detectar anomalias parava antes de começar, e encerrar sessão respondia \"encerrada\" sem encerrar nada.",
+   "tests": [
+    "detectar anomalias agora",
+    "chama a detecção sem tentar criar a execução pelo navegador",
+    "encerrar sessões",
+    "não diz ",
+    "tira da lista quando o banco confirma",
+    "avisa o erro quando o servidor recusa"
+   ]
+  },
   "src/hooks/__tests__/colunasReligadas.test.tsx": {
    "path": "src/hooks/__tests__/colunasReligadas.test.tsx",
    "lines": 137,
@@ -308261,7 +308259,7 @@
    "tests": [
     "useDivergenciasConciliacao grava a decisao",
     "marca resolvida com quem resolveu e quando, no schema real",
-    "grava decisao e justificativa em auditoria_tributaria",
+    "grava decisao e justificativa na trilha, pela funcao que o banco aceita",
     "nao grava auditoria quando a atualizacao da divergencia falha"
    ]
   },
@@ -362839,10 +362837,25 @@
   }
  },
  "git": {
-  "sha": "2402fbabe507f8dcfb6cde2d065191644766e9df",
+  "sha": "da2eceaf5049f9c9a22da3cb8b0f45386c720a11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "da2ecea",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)",
+    "files": [
+     "src/components/auth/MFASettings.tsx",
+     "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+     "src/hooks/__tests__/useDivergenciasConciliacao.grava.test.tsx",
+     "src/hooks/useAnomaliaDetectionRun.ts",
+     "src/hooks/useConciliacaoTributaria.ts",
+     "src/hooks/useDivergenciasConciliacao.ts",
+     "src/hooks/useSessions.ts"
+    ]
+   },
    {
     "sha": "2402fba",
     "date": "2026-12-31",
@@ -363191,18 +363204,6 @@
      "supabase/tests/sql/avaliar_regras_duplicidade_tipo_array.test.sql",
      "supabase/volta/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.volta.sql"
     ]
-   },
-   {
-    "sha": "b9da47c",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(R-13): pedido formalizado abre o boleto do sinal em Contas a Receber (#1518)",
-    "files": [
-     "scripts/db/replay-bootstrap.sql",
-     "supabase/migrations/20261231220000_liga_regra_r13_titulos_a_receber.sql",
-     "supabase/provas/e270-2/prova_r13_rota.ts",
-     "supabase/volta/20261231220000_liga_regra_r13_titulos_a_receber.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -363231,6 +363232,34 @@
     2
    ],
    [
+    "src/components/auth/MFASettings.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/botoes-que-o-banco-aceita.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useDivergenciasConciliacao.grava.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAnomaliaDetectionRun.ts",
+    1
+   ],
+   [
+    "src/hooks/useConciliacaoTributaria.ts",
+    1
+   ],
+   [
+    "src/hooks/useDivergenciasConciliacao.ts",
+    1
+   ],
+   [
+    "src/hooks/useSessions.ts",
+    1
+   ],
+   [
     "src/components/boletos/NovoBoletoForm.tsx",
     1
    ],
@@ -363256,34 +363285,6 @@
    ],
    [
     "src/components/cobranca/ReguaStatusPanel.tsx",
-    1
-   ],
-   [
-    "src/components/cobranca/__tests__/ReguaStatusPanel.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useUpdateEtapaCobranca.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCobrancas.ts",
-    1
-   ],
-   [
-    ".github/workflows/functions-deploy.yml",
-    1
-   ],
-   [
-    "e2e/auth/auth.setup.ts",
-    1
-   ],
-   [
-    "e2e/auth/login.e2e.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/ip-geo-servidor.test.tsx",
     1
    ]
   ]

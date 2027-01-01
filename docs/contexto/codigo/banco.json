@@ -12026,7 +12026,7 @@
      "updated_at"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 0,
    "usada_em_edges": [
     "processar-solicitacao-lgpd"
    ],
@@ -61048,7 +61048,7 @@
   {
    "nome": "registrar_auditoria_config",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 3
   },
   {
    "nome": "registrar_comprovante_pagamento_pix",

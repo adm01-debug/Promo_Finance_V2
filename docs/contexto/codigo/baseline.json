@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2402fbabe507f8dcfb6cde2d065191644766e9df",
+  "commit": "da2eceaf5049f9c9a22da3cb8b0f45386c720a11",
   "branch": "main",
-  "data_commit": "2026-12-31T23:52:16-03:00",
+  "data_commit": "2027-01-01T00:06:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "da2ecea",
+    "data": "2027-01-01",
+    "assunto": "fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)"
+   },
    {
     "sha": "2402fba",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "71504fc",
     "data": "2026-12-30",
     "assunto": "fix: card PER/DCOMP abre a tela que ja funciona (#1523)"
-   },
-   {
-    "sha": "e9faf39",
-    "data": "2026-12-31",
-    "assunto": "[DDL] feat: resgata migrations (navegacao, Gate #35, SSO) e HOC withPermission (#1475)"
    }
   ],
-  "arquivos_mudados_7d": 1456,
+  "arquivos_mudados_7d": 1459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 163
+    "mudancas": 165
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -214,11 +214,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 12
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 11
    },
    {
@@ -243,6 +243,10 @@
    },
    {
     "arquivo": "scripts/integrity/baseline/expected-policies.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useConciliacaoTributaria.ts",
     "mudancas": 7
    },
    {
@@ -290,10 +294,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useConciliacaoTributaria.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
    }
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5683,
-  "arquivos_codigo": 3660,
-  "linhas_codigo": 611586,
+  "arquivos_total": 5684,
+  "arquivos_codigo": 3661,
+  "linhas_codigo": 611691,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 393,
   "migrations": 1325,
   "cron_jobs": 42,
-  "testes": 1154,
+  "testes": 1155,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1320,
-   "linhas": 213892
+   "linhas": 213890
   },
   "src/config": {
    "arquivos": 3,
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 516,
-   "linhas": 71989
+   "arquivos": 517,
+   "linhas": 72096
   },
   "src/i18n.ts": {
    "arquivos": 1,

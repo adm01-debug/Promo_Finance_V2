@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2402fbabe5` · branch `main` · 2027-01-01 02:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da2eceaf50` · branch `main` · 2027-01-01 03:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -416,7 +416,6 @@
 | tabela | tabela `companies` usada no código não existe nas migrations/types do repo | `supabase/functions/external-data/index.ts` |
 | tabela | tabela `contas` usada no código não existe nas migrations/types do repo | `supabase/functions/_shared/testing/contract-harness_test.ts` |
 | tabela | tabela `t` usada no código não existe nas migrations/types do repo | `supabase/functions/_shared/contract-coverage_test.ts` |
-| rls | `auditoria_tributaria`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoTributaria.ts`<br>`src/hooks/useDivergenciasConciliacao.ts` |
 | rls | `incentivos_fiscais`: RLS ligado sem nenhuma política → só service_role acessa | `src/hooks/useIncentivosFiscais.ts` |
 | rls | `logs_conciliacao_retroativa`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useConciliacaoRetroativa.ts` |
 | rls | `operacoes_tributaveis`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useOperacoesTributaveis.ts` |

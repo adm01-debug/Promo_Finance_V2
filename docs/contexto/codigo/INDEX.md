@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2402fbabe507f8dcfb6cde2d065191644766e9df` (2026-12-31T23:52:16-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `da2eceaf5049f9c9a22da3cb8b0f45386c720a11` (2027-01-01T00:06:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3507), SQL (1486), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3508), SQL (1486), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5683 |
-| arquivos_codigo | 3660 |
-| linhas_codigo | 611586 |
+| arquivos_total | 5684 |
+| arquivos_codigo | 3661 |
+| linhas_codigo | 611691 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1325 |
 | cron_jobs | 42 |
-| testes | 1154 |
+| testes | 1155 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (328), src/components (28), src/pages (6)
 - servicos_logica: src/lib (353), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (763), outro (170), co-localizado (*.test) (128)
+- testes: co-localizado (__tests__) (764), outro (170), co-localizado (*.test) (128)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -81,13 +81,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/clientes | 0 | 0 | 10 | 42 | 3 | 19 |
 | components/cobranca | 0 | 0 | 25 | 58 | 3 | 31 |
 | components/compliance | 0 | 0 | 17 | 9 | 1 | 8 |
-| components/conciliacao | 0 | 0 | 33 | 50 | 3 | 34 |
+| components/conciliacao | 0 | 0 | 33 | 50 | 3 | 33 |
 | components/configuracoes | 0 | 0 | 15 | 36 | 2 | 14 |
 | components/contabilidade | 0 | 0 | 111 | 58 | 5 | 35 |
 | components/contas-bancarias | 0 | 0 | 6 | 33 | 1 | 21 |
 | components/contas-pagar | 0 | 0 | 23 | 65 | 4 | 29 |
 | components/contas-receber | 0 | 0 | 40 | 50 | 4 | 32 |
-| components/dashboard | 0 | 0 | 28 | 101 | 9 | 48 |
+| components/dashboard | 0 | 0 | 28 | 101 | 9 | 47 |
 | components/demonstrativos | 0 | 0 | 9 | 27 | 1 | 17 |
 | components/empresas | 0 | 0 | 9 | 25 | 0 | 14 |
 | components/expert | 0 | 0 | 7 | 13 | 2 | 13 |
@@ -98,14 +98,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/layout | 0 | 0 | 29 | 39 | 0 | 14 |
 | components/navigation | 0 | 0 | 6 | 8 | 0 | 4 |
 | components/nfe | 0 | 0 | 33 | 35 | 4 | 31 |
-| components/reforma-tributaria | 0 | 0 | 72 | 39 | 1 | 36 |
+| components/reforma-tributaria | 0 | 0 | 72 | 39 | 1 | 35 |
 | components/relatorios | 0 | 0 | 22 | 31 | 4 | 18 |
 | components/security | 0 | 0 | 11 | 18 | 2 | 13 |
 | components/shared | 0 | 0 | 20 | 6 | 1 | 6 |
 | components/tesouraria | 0 | 0 | 6 | 24 | 1 | 17 |
 | components/tributario | 0 | 0 | 79 | 71 | 13 | 52 |
 | components/ui | 0 | 0 | 94 | 18 | 0 | 5 |
-| hooks | 0 | 0 | 312 | 626 | 63 | 242 |
+| hooks | 0 | 0 | 312 | 626 | 63 | 241 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 15 | 38 | 1 | 18 |
 | lib | 0 | 0 | 102 | 17 | 5 | 13 |
@@ -120,7 +120,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sefaz-simulator | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/transaction-matcher | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/tributario | 0 | 0 | 138 | 0 | 0 | 14 |
-| pages | 11 | 67 | 113 | 495 | 54 | 216 |
+| pages | 11 | 67 | 113 | 495 | 54 | 215 |
 | pages/admin | 0 | 17 | 26 | 170 | 18 | 89 |
 | pages/auth | 0 | 1 | 2 | 5 | 1 | 2 |
 | pages/bloqueios-duplicidade | 0 | 0 | 10 | 3 | 0 | 4 |
@@ -128,8 +128,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/configuracoes | 0 | 4 | 14 | 6 | 0 | 7 |
 | pages/dev | 0 | 1 | 1 | 2 | 0 | 0 |
 | pages/organizacoes | 0 | 2 | 3 | 16 | 2 | 8 |
-| pages/tributario | 0 | 43 | 98 | 128 | 21 | 76 |
-| routes | 0 | 0 | 17 | 654 | 74 | 261 |
+| pages/tributario | 0 | 43 | 98 | 128 | 21 | 75 |
+| routes | 0 | 0 | 17 | 654 | 74 | 260 |
 | types/reforma-tributaria | 0 | 0 | 13 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -512,17 +512,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (16)
 - package.json (15)
 - bun.lock (13)
-- scripts/integrity/baseline/schema-counts.json (12)
 - .github/workflows/ci.yml (11)
+- scripts/integrity/baseline/schema-counts.json (11)
 - .env.example (8)
 - docs/ci/README.md (8)
 - src/pages/Relatorios.tsx (8)
 - supabase/functions/_shared/create-handler-gate_test.ts (8)
 - supabase/functions/_shared/testing/contracts.registry.ts (8)
 - scripts/integrity/baseline/expected-policies.json (7)
+- src/hooks/useConciliacaoTributaria.ts (7)
 - src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
 - docs/FUNCIONALIDADES_SEM_UI.md (6)
-- docs/RUNBOOK.md (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `da2ecea` fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)
 - 2026-12-31 `2402fba` feat: boleto novo guarda rascunho até a emissão dar certo (#1555)
 - 2026-12-31 `6c22b4c` feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)
 - 2026-12-31 `a58dcb6` feat: mudar a etapa de cobrança direto na conta vencida (#1553)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `d480f3c` fix: split payment deixa de gravar retenção que não aconteceu (#1544)
 - 2026-12-31 `bba9330` infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)
 - 2026-12-31 `e1fba12` chore: registra a auditoria de branches de 2026-12-31 (#1536)
-- 2026-12-31 `43f449d` fix: cabeçalho de Integrações e de Elisão volta a quebrar linha no celular (#1540)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
