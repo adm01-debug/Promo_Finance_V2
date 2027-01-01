@@ -98,6 +98,7 @@ CREATE TABLE IF NOT EXISTS public.venda_excecoes (
   pedido_numero text NOT NULL CHECK (btrim(pedido_numero) <> ''),
   -- Faixa em que a excecao foi concedida: com 45 dias ela so vale com as duas.
   faixa integer NOT NULL CHECK (faixa IN (1, 15, 30, 45)),
+  -- 45 dias ou mais: exige tambem a segunda assinatura do dono.
   precisa_de_dono boolean NOT NULL DEFAULT false,
   -- Quem liberou (a Danila) e, com 45 dias, tambem o dono.
   liberado_por uuid NOT NULL,
@@ -110,9 +111,10 @@ CREATE TABLE IF NOT EXISTS public.venda_excecoes (
   -- Pode faltar a segunda assinatura enquanto o pedido ainda nao chegou a 45
   -- dias (a Danila libera sozinha e o dono assina quando o pedido chega la).
   CONSTRAINT venda_excecoes_dono_confere CHECK (
-    (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
-    OR (precisa_de_dono AND dono_liberou IS NULL AND faixa >= 45)
-    OR (NOT precisa_de_dono AND dono_liberou IS NULL)
+    -- A primeira assinatura e sempre da Diretora Financeira (decisao 4).
+    -- dono_liberou NULL = pendente da segunda assinatura do dono (qualquer faixa).
+    -- dono_liberou preenchido = o dono completou (exige 45 dias e pessoas diferentes).
+    dono_liberou IS NULL OR (faixa >= 45 AND dono_liberou <> liberado_por)
   )
 );
 -- Uma validade por pedido: a segunda liberacao simultanea nao cria outra.
@@ -125,15 +127,16 @@ CREATE INDEX IF NOT EXISTS idx_venda_excecoes_pedido ON public.venda_excecoes (p
 -- A trava do dono admite a segunda assinatura pendente ate o pedido chegar a 45 dias.
 ALTER TABLE public.venda_excecoes DROP CONSTRAINT IF EXISTS venda_excecoes_dono_confere;
 ALTER TABLE public.venda_excecoes ADD CONSTRAINT venda_excecoes_dono_confere CHECK (
-  (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
-  OR (precisa_de_dono AND dono_liberou IS NULL AND faixa >= 45)
-  OR (NOT precisa_de_dono AND dono_liberou IS NULL)
+  -- A primeira assinatura e sempre da Diretora Financeira (decisao 4).
+  -- dono_liberou NULL = pendente da segunda assinatura do dono (qualquer faixa).
+  -- dono_liberou preenchido = o dono completou (exige 45 dias e pessoas diferentes).
+  dono_liberou IS NULL OR (faixa >= 45 AND dono_liberou <> liberado_por)
 );
 
 COMMENT ON TABLE public.venda_excecoes IS
   'E723: pedido liberado apesar do atraso do cliente. Uma validade por pedido; com 45 dias exige a Danila E o dono (decisao 4).';
 COMMENT ON COLUMN public.venda_excecoes.precisa_de_dono IS
-  'false ate 44 dias (so a Danila); true a partir de 45 dias (Danila E o dono).';
+  'true a partir de 45 dias: so vale com a Danila E o dono; false ate 44 dias: a Danila assina sozinha.';
 
 -- 3. Permissoes -------------------------------------------------------------
 ALTER TABLE public.cliente_situacao_credito ENABLE ROW LEVEL SECURITY;
@@ -492,15 +495,12 @@ AS $fn$
          AND btrim(COALESCE(p_pedido_numero, '')) <> ''
          AND e.revogado_em IS NULL
          AND e.validade_ate > now()
-         AND (e.dono_liberou IS NOT NULL OR (NOT e.precisa_de_dono AND NOT EXISTS (
-               SELECT 1 FROM public.cliente_situacao_credito s
-                WHERE s.empresa_id = e.empresa_id AND s.cliente_id = e.cliente_id
-                  AND s.dias_atraso >= 45))
-              OR (e.dono_liberou IS NULL AND e.precisa_de_dono AND EXISTS (
-               SELECT 1 FROM public.cliente_situacao_credito s
-                WHERE s.empresa_id = e.empresa_id AND s.cliente_id = e.cliente_id
-                  AND s.dias_atraso <= 44
-                  AND s.dias_atraso >= 15)))
+         AND (e.dono_liberou IS NOT NULL
+              OR NOT e.precisa_de_dono
+              OR NOT EXISTS (SELECT 1 FROM public.cliente_situacao_credito s
+                              WHERE s.empresa_id = e.empresa_id
+                                AND s.cliente_id = e.cliente_id
+                                AND s.dias_atraso >= 45))
     );
 $fn$;
 REVOKE ALL ON FUNCTION public.venda_excecao_valida(uuid, text) FROM PUBLIC, anon;
@@ -566,15 +566,15 @@ BEGIN
       DETAIL = 'Com 1 dia de atraso so o vendedor e avisado: nao ha trava a liberar.';
   END IF;
 
-  -- Quem pode: a Danila (diretora financeira ativa) sempre; o dono (admin) entra
-  -- como primeira assinatura ate 44 dias e como segunda a partir de 45.
+  -- Quem pode (decisao 4): a Danila (diretora financeira ativa) sempre abre;
+  -- o dono (admin ativo) so entra como segunda assinatura, a partir de 45 dias.
   IF NOT (private.e_diretora_financeira(v_uid) OR private.e_dono_do_financeiro(v_uid)) THEN
     RAISE EXCEPTION 'sem_permissao' USING ERRCODE = '42501',
       DETAIL = 'Quem libera a venda de cliente em atraso e a Diretora Financeira (decisao 4).';
   END IF;
-  IF v_faixa = 45 AND NOT private.e_diretora_financeira(v_uid) THEN
+  IF NOT private.e_diretora_financeira(v_uid) THEN
     RAISE EXCEPTION 'diretora_assina_primeiro' USING ERRCODE = '42501',
-      DETAIL = 'Com 45 dias ou mais a Diretora Financeira assina primeiro; o dono so completa.';
+      DETAIL = 'A liberacao comeca pela Diretora Financeira; o dono so completa como segunda assinatura.';
   END IF;
 
   SELECT * INTO v_existente FROM public.venda_excecoes

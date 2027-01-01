@@ -5,7 +5,7 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-SELECT plan(61);
+SELECT plan(76);
 
 CREATE TEMP TABLE _fx AS SELECT
   gen_random_uuid() AS empresa,
@@ -79,7 +79,11 @@ UNION ALL SELECT vendedor, empresa, 'visualizador'::public.app_role, true FROM _
 UNION ALL SELECT gerente, empresa, 'financeiro'::public.app_role, true FROM _fx
 UNION ALL SELECT dono, empresa_b, 'admin'::public.app_role, true FROM _fx;
 
-INSERT INTO public.user_roles (user_id, role, is_active) SELECT dono, 'admin'::public.app_role, true FROM _fx;
+INSERT INTO public.user_roles (user_id, role, is_active)
+SELECT danila, 'financeiro'::public.app_role, true FROM _fx
+UNION ALL SELECT dono, 'admin'::public.app_role, true FROM _fx
+UNION ALL SELECT vendedor, 'visualizador'::public.app_role, true FROM _fx
+UNION ALL SELECT gerente, 'financeiro'::public.app_role, true FROM _fx;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel, ativo) SELECT danila, 'diretora_financeira', true FROM _fx;
 INSERT INTO public.papeis_alcada_pagamento (user_id, papel, ativo) SELECT gerente, 'diretora_financeira', true FROM _fx;
 
@@ -170,7 +174,13 @@ SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
           0::bigint, 'E723: a conta e por cliente e pedido (pedido de outro cliente nao entra)');
 
 -- ------------------------------------------ 4. pode vender / trava de verdade
+-- Quem ve a trava e o financeiro (admin ou financeiro da empresa); o vendedor nao
+-- le o atraso de cliente de outra carteira (conserto 2).
 SELECT pg_temp.como((SELECT pg_temp.vendedor()));
+SELECT throws_ok(
+  $$ SELECT public.pode_vender_para((SELECT cliente FROM public._u), 'E-500') $$,
+  '42501', NULL, 'E723: vendedor nao le a trava nem a excecao do cliente');
+SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT is(public.pode_vender_para(pg_temp.id('cliente_f1'), 'E-500')->>'pode_vender', 'true',
           'E723: faixa 1 (ate 14 dias) nao trava: so avisa o vendedor');
 SELECT is((public.pode_vender_para(pg_temp.id('cliente_f1'), 'E-500')->>'liberado')::boolean, true,
@@ -206,17 +216,49 @@ SELECT throws_ok(
 -- -------------------------------------------- 6. a Danila libera ate 44 dias
 -- A funcao de papel rodou como `authenticated` e por isso o pg_temp.id() de dentro
 -- das chamadas de liberacao precisaria ser visivel a ela; o uuid da Danila vai literal.
+-- O pagamento do titulo antigo derrubou o cliente para 3 dias (faixa 1): devolve
+-- o vencimento original (A-100 e B-200 com atraso) para exercitar a trava de 44/45.
+UPDATE public.contas_receber SET status = 'vencido', data_vencimento = current_date - 50
+ WHERE id = pg_temp.id('titulo_a');
+SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
+            WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'A-100'),
+          50, 'E723: titulo vencido de volta leva o cliente a faixa 45');
 SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT lives_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'cliente prometeu o saldo', 2) $$, (SELECT cliente FROM public._u)),
   'E723: a Danila libera a venda de cliente em atraso');
 SELECT pg_temp.dono();
-SELECT is((SELECT precisa_de_dono FROM public.venda_excecoes WHERE pedido_numero = 'A-100'),
-          false, 'E723: ate 44 dias a excecao nao precisa do dono');
-SELECT is((SELECT liberado_por FROM public.venda_excecoes WHERE pedido_numero = 'A-100'),
+SELECT is((SELECT precisa_de_dono FROM public.venda_excecoes WHERE pedido_numero = 'A-100' AND revogado_em IS NULL),
+          true, 'E723: com 45 dias a excecao exige a segunda assinatura do dono');
+SELECT is((SELECT liberado_por FROM public.venda_excecoes WHERE pedido_numero = 'A-100' AND revogado_em IS NULL),
           (SELECT danila FROM _fx), 'E723: a trilha guarda quem liberou');
+SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-100'))::boolean, false,
+          'E723: com 45 dias a assinatura da Danila sozinha ainda nao vale');
+-- O dono e a segunda assinatura: completa o A-100.
+SELECT lives_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'dono concordou', 1) $$, (SELECT cliente FROM public._u)),
+  'E723: o dono completa a segunda assinatura do A-100');
+SELECT is((SELECT dono_liberou FROM public.venda_excecoes WHERE pedido_numero = 'A-100' AND revogado_em IS NULL),
+          pg_temp.dono_id(), 'E723: a trilha guarda o dono que assinou');
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'A-100')->>'liberado')::boolean, true,
           'E723: com a excecao, aquele pedido passa');
+-- Cliente abaixo de 45: a Danila assina sozinha e ja vale.
+SELECT pg_temp.dono();
+UPDATE public.contas_receber SET data_vencimento = current_date - 10
+ WHERE pedido_numero = 'B-200' AND status = 'vencido';
+SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-100'))::boolean, true,
+          'E723: A-100 com as duas assinaturas vale mesmo com o cliente abaixo de 45');
+SELECT lives_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'cliente prometeu o saldo', 2) $$, (SELECT cliente FROM public._u)),
+  'E723: a Danila libera o B-200 (abaixo de 45 dias) sozinha');
+SELECT pg_temp.dono();
+SELECT pg_temp.id('titulo_b');
+SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'A-100'),
+          1::bigint, 'E723: a mesma liberacao do A-100 nao virou duas linhas');
+-- Volta o B-200 ao atraso de 45 para o resto da cena.
+UPDATE public.contas_receber SET data_vencimento = current_date - 50
+ WHERE pedido_numero = 'B-200' AND status = 'vencido';
 
 -- A excecao vale para UM pedido so (decisao 4).
 -- A-999 nao tem atraso: "liberado" so responde false quando existe atraso barrado;
@@ -232,6 +274,11 @@ SELECT throws_ok(
   '42501', NULL, 'E723: com 45 dias o dono sozinho nao abre a excecao');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-999'))::boolean, false,
           'E723: venda_excecao_valida responde nao para outro pedido');
+-- Decisao 4: o dono nunca abre no lugar da Danila, nem abaixo de 45 dias.
+SELECT throws_ok(
+  format($$ SELECT public.liberar_excecao_venda(%L, 'A-200', 'dono tentou abrir', 1) $$, (SELECT cliente FROM public._u)),
+  '42501', 'diretora_assina_primeiro',
+  'E723: o dono sozinho nunca abre a excecao (nem ate 44 dias)');
 
 -- ------------------------------------------------- 7. a mesma pessoa nao assina duas vezes
 SELECT pg_temp.como((SELECT pg_temp.danila()));
@@ -282,10 +329,10 @@ SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
 -- Segunda tentativa de liberacao do mesmo pedido pela diretora que ja assinou:
 -- a mesma pessoa nao assina duas vezes (decisao 4), entao o servidor recusa com
 -- ja_liberou em vez de gravar outra validade.
-SELECT pg_temp.como((SELECT pg_temp.danila()));
+SELECT pg_temp.como((SELECT pg_temp.gerente()));
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'segunda tentativa', 1) $$, (SELECT cliente FROM public._u)),
-  '23505', 'excecao_ja_liberada',
+  '23505', 'ja_liberou',
   'E723: a segunda tentativa de liberar o mesmo pedido e recusada sem nova validade');
 SELECT pg_temp.sem_claims();
 SELECT is((SELECT count(*) FROM public.venda_excecoes WHERE pedido_numero = 'B-200'),
