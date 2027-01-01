@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "59ecb2e2582bd93147e91dc5ccfcbde06fb9b26a",
+  "commit": "1666237c2df14259a441074696f5685c7cd4bda7",
   "branch": "main",
-  "data_commit": "2027-01-01T01:40:24-03:00",
+  "data_commit": "2027-01-01T04:46:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "1666237",
+    "data": "2027-01-01",
+    "assunto": "feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)"
+   },
    {
     "sha": "59ecb2e",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "d480f3c",
     "data": "2026-12-31",
     "assunto": "fix: split payment deixa de gravar retenção que não aconteceu (#1544)"
-   },
-   {
-    "sha": "bba9330",
-    "data": "2026-12-31",
-    "assunto": "infra: replay das migrations instala o Postgres só pelas fontes do Ubuntu (#1542)"
    }
   ],
-  "arquivos_mudados_7d": 1485,
+  "arquivos_mudados_7d": 1473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5703,
+  "arquivos_total": 5706,
   "arquivos_codigo": 3665,
   "linhas_codigo": 612191,
   "rotas": 138,
@@ -321,10 +321,10 @@
   "componentes": 1117,
   "hooks": 368,
   "edge_functions": 127,
-  "tabelas": 393,
-  "migrations": 1331,
+  "tabelas": 395,
+  "migrations": 1332,
   "cron_jobs": 42,
-  "testes": 1161,
+  "testes": 1162,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284

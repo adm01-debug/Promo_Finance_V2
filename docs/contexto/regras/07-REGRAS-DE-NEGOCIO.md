@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59ecb2e258` · branch `main` · 2027-01-01 04:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1666237c2d` · branch `main` · 2027-01-01 07:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alertas` | alertas_owner_delete | DELETE | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas` | alertas_owner_select | SELECT | authenticated | permissive | `(( SELECT (SELECT auth.uid()) AS uid) = user_id)` |  |
 | `alertas_preditivos` | alertas_preditivos_empresa_select | SELECT | authenticated | permissive | `public.empresa_acessivel(empresa_id)` |  |
-| … +620 linhas — lista completa em `context.json` | | | | | | |
+| … +622 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_conciliacao_ia` | `motivos` | default '[]' |
 | `feedback_conciliacao_ia` | `id` | PK; default gen_random_uuid() |
 | `feedback_conciliacao_ia` | `transacao_id` | FK → transacoes_bancarias.id |
-| … +2991 linhas — lista completa em `context.json` | | |
+| … +3011 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1229,7 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `singu_chave_pix` | fornecedor.chave_pix.validada sem titular, gravação ou data da validação | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
 | `fornecedor_do_singu_nao_se_edita` | O vínculo com o Singu é feito ao escolher o fornecedor na lista | `supabase/migrations/20261229170300_desfazer_pagamento_e_cadastro_do_singu.sql` |
-| … +193 linhas — lista completa em `context.json` | | |
+| … +208 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1362,6 +1362,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `devolucoes_sinal` | `status` | `anulada`, `devolvida`, `pendente` | `pendente` |
 | `tarefa_ferias` | `situacao` | `cancelada`, `encerrada`, `marcada` |  |
 | `transferencias_canceladas` | `status` | `cancelado`, `confirmado`, `pendente`, `recusado` | `pendente` |
+| `creditos_sinal` | `status` | `aberto`, `anulado`, `usado` | `aberto` |
 | `_res` | `estado` | **livre (sem enum/CHECK)** |  |
 | `pagamentos_desfeitos` | `status` | **livre (sem enum/CHECK)** |  |
 | `pagamentos_sem_cadastro` | `situacao` | **livre (sem enum/CHECK)** |  |

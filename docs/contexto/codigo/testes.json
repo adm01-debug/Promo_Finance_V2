@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1161,
+ "total": 1162,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
@@ -10347,6 +10347,7 @@
   "supabase/tests/sql/cancelar_transferencia.test.sql",
   "supabase/tests/sql/catalogos_tributarios.test.sql",
   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+  "supabase/tests/sql/credito_sinal.test.sql",
   "supabase/tests/sql/decisao_do_pedido.test.sql",
   "supabase/tests/sql/desfazer_pagamento.test.sql",
   "supabase/tests/sql/devolucao_sinal.test.sql",

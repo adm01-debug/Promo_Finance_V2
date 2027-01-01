@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1331,
+ "migrations": 1332,
  "seeds": [],
  "avisos": [
   "249 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -319,6 +319,8 @@
   "vw_webhooks_recentes"
  ],
  "funcoes": [
+  "abater_credito_no_pedido",
+  "abrir_credito_de_sinal_cancelado",
   "acesso_auditar",
   "acesso_chefe_id",
   "acesso_meu_colaborador_id",
@@ -1578,6 +1580,13 @@
    "nome": "trg_cobranca_tenta_de_novo_no_caixa",
    "quando": "after",
    "evento": "update of valor_recebido",
+   "tabela": "contas_receber",
+   "funcao": "private"
+  },
+  {
+   "nome": "trg_contas_receber_cancelado_vira_credito",
+   "quando": "before",
+   "evento": "update of status",
    "tabela": "contas_receber",
    "funcao": "private"
   },
@@ -19873,6 +19882,7 @@
     "trg_audit_contas_receber",
     "trg_auditoria_contas_receber",
     "trg_cobranca_tenta_de_novo_no_caixa",
+    "trg_contas_receber_cancelado_vira_credito",
     "trg_contas_receber_transicao_status",
     "trg_log_receber_status",
     "trg_sync_valor_cr",
@@ -20376,6 +20386,233 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "creditos_sinal": {
+   "colunas": {
+    "cliente_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "clientes"
+    },
+    "cliente_nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conta_receber_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "contas_receber"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_numero": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aberto'",
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric(15,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_usado": {
+     "tipo": "numeric(15,2)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "creditos_sinal_leitura_financeiro",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_creditos_sinal_cliente",
+     "colunas": "empresa_id, cliente_id, status",
+     "unico": false
+    },
+    {
+     "nome": "idx_creditos_sinal_cliente_id_fk",
+     "colunas": "cliente_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_creditos_sinal_pedido",
+     "colunas": "pedido_numero",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "cliente_id->clientes",
+    "conta_receber_id->contas_receber",
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20270101150000_e725_sinal_cancelado_vira_credito.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "creditos_sinal_uso": {
+   "colunas": {
+    "chave_idempotencia": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "credito_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "creditos_sinal"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "clock_timestamp()",
+     "ref": null
+    },
+    "criado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "pedido_numero": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "saldo_depois": {
+     "tipo": "numeric(15,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_pedido": {
+     "tipo": "numeric(15,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_usado": {
+     "tipo": "numeric(15,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "creditos_sinal_uso_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_creditos_sinal_uso_credito",
+     "colunas": "credito_id",
+     "unico": false
+    },
+    {
+     "nome": "uq_creditos_sinal_uso_chave",
+     "colunas": "chave_idempotencia",
+     "unico": true
+    },
+    {
+     "nome": "uq_creditos_sinal_uso_pedido",
+     "colunas": "credito_id, pedido_numero",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "credito_id->creditos_sinal"
+   ],
+   "criada_em": "20270101150000_e725_sinal_cancelado_vira_credito.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "creditos_tributarios": {
    "colunas": {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59ecb2e258` · branch `main` · 2027-01-01 04:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1666237c2d` · branch `main` · 2027-01-01 07:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -118,6 +118,8 @@
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `convites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `convites_contador` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `creditos_sinal` | E725: crédito do sinal de pedido cancelado depois da compra. Volta aplicada: tabela preservada sem escrita (dados mantidos). | 12 colunas | migration |
+| `creditos_sinal_uso` | E725: abatimentos de crédito do sinal em pedido novo. Volta aplicada: tabela preservada sem escrita (dados mantidos). | 9 colunas | migration |
 | `creditos_tributarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cron.job_run_details` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -305,9 +307,7 @@
 | `security_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sefaz_dfe_cursor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `sessoes_conciliacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `simulacao_tributos_detalhados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
-| `simulacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
-| … +446 linhas — lista completa em `context.json` | | | |
+| … +448 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -576,8 +576,9 @@
 - `devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `creditos_sinal.status` tem valores ['aberto', 'anulado', 'usado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 335/364 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
+- 335/366 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

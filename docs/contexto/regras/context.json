@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "59ecb2e2582bd93147e91dc5ccfcbde06fb9b26a",
+  "sha": "1666237c2df14259a441074696f5685c7cd4bda7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 04:42 UTC",
-  "files_total": 5736,
-  "code_files": 5167,
-  "code_lines": 749374
+  "generated_at": "2027-01-01 07:46 UTC",
+  "files_total": 5739,
+  "code_files": 5170,
+  "code_lines": 750026
  },
  "version": "1.3.2",
- "facts_hash": "7c7cf1df38308102",
+ "facts_hash": "0cf2755b92a1ca64",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1950,
    ".tsx": 1561,
-   ".sql": 1501,
+   ".sql": 1504,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -34813,6 +34813,172 @@
     "comment": "Quanto se deve na compra encerrada com menos peças ou com desconto de ocorrência. Escrita só pelo banco.",
     "origin": "migration"
    },
+   "creditos_sinal": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id) ON DELETE RESTRICT",
+      "fk": "empresas.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "cliente_id",
+      "type": "uuid REFERENCES public.clientes(id) ON DELETE RESTRICT",
+      "fk": "clientes.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "cliente_nome",
+      "type": "text NOT NULL CHECK (btrim(cliente_nome) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "pedido_numero",
+      "type": "text NOT NULL CHECK (btrim(pedido_numero) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "conta_receber_id",
+      "type": "uuid NOT NULL UNIQUE REFERENCES public.contas_receber(id) ON DELETE RESTRICT",
+      "fk": "contas_receber.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "valor",
+      "type": "numeric(15,2) NOT NULL CHECK (valor > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "valor_usado",
+      "type": "numeric(15,2) NOT NULL DEFAULT 0 CHECK (valor_usado >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL CHECK (btrim(motivo) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'aberto' CHECK (status = ANY (ARRAY['aberto', 'usado', 'anulado']::text[]))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "criado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT creditos_sinal_uso_dentro_do_valor CHECK (valor_usado <= valor)",
+     "CONSTRAINT creditos_sinal_saldo_confere CHECK ((status = 'usado') = (valor_usado = valor))"
+    ],
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
+    "comment": "E725: crédito do sinal de pedido cancelado depois da compra. Volta aplicada: tabela preservada sem escrita (dados mantidos).",
+    "origin": "migration"
+   },
+   "creditos_sinal_uso": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "credito_id",
+      "type": "uuid NOT NULL REFERENCES public.creditos_sinal(id) ON DELETE RESTRICT",
+      "fk": "creditos_sinal.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "pedido_numero",
+      "type": "text NOT NULL CHECK (btrim(pedido_numero) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "chave_idempotencia",
+      "type": "text NOT NULL CHECK (btrim(chave_idempotencia) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "valor_usado",
+      "type": "numeric(15,2) NOT NULL CHECK (valor_usado > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "valor_pedido",
+      "type": "numeric(15,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "saldo_depois",
+      "type": "numeric(15,2) NOT NULL CHECK (saldo_depois >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "criado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT clock_timestamp()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
+    "comment": "E725: abatimentos de crédito do sinal em pedido novo. Volta aplicada: tabela preservada sem escrita (dados mantidos).",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -45045,6 +45211,26 @@
     "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin', 'financeiro']::public.app_role[]) AND public.empresa_acessivel(empresa_id)",
     "check": "",
     "src": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql"
+   },
+   {
+    "name": "creditos_sinal_leitura_financeiro",
+    "table": "creditos_sinal",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "creditos_sinal_uso_leitura",
+    "table": "creditos_sinal_uso",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.creditos_sinal c WHERE c.id = credito_id)",
+    "check": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -67121,6 +67307,54 @@
     "src": "supabase/migrations/20261229203300_promo_tarefas_indices_fk.sql"
    },
    {
+    "name": "idx_creditos_sinal_cliente",
+    "table": "creditos_sinal",
+    "columns": "empresa_id, cliente_id, status",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "idx_creditos_sinal_pedido",
+    "table": "creditos_sinal",
+    "columns": "pedido_numero",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "idx_creditos_sinal_cliente_id_fk",
+    "table": "creditos_sinal",
+    "columns": "cliente_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "uq_creditos_sinal_uso_chave",
+    "table": "creditos_sinal_uso",
+    "columns": "chave_idempotencia",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "uq_creditos_sinal_uso_pedido",
+    "table": "creditos_sinal_uso",
+    "columns": "credito_id, pedido_numero",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "idx_creditos_sinal_uso_credito",
+    "table": "creditos_sinal_uso",
+    "columns": "credito_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -69324,6 +69558,7 @@
    "supabase/migrations/20270101130000_historico_financeiro_volta_a_gravar.sql",
    "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
    "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+   "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -69346,6 +69581,7 @@
    "supabase/tests/sql/cancelar_transferencia.test.sql",
    "supabase/tests/sql/catalogos_tributarios.test.sql",
    "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+   "supabase/tests/sql/credito_sinal.test.sql",
    "supabase/tests/sql/decisao_do_pedido.test.sql",
    "supabase/tests/sql/desfazer_pagamento.test.sql",
    "supabase/tests/sql/devolucao_sinal.test.sql",
@@ -69416,6 +69652,7 @@
    "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
    "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+   "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -69741,6 +69978,8 @@
    "parametros_pagamento": "enabled",
    "transferencias_canceladas": "enabled",
    "compras_ajustes": "enabled",
+   "creditos_sinal": "enabled",
+   "creditos_sinal_uso": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "storage.objects": "enabled"
@@ -84853,6 +85092,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.abrir_credito_de_sinal_cancelado_interno",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abrir_credito_de_sinal_cancelado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abrir_credito_de_sinal_cancelado",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abater_credito_no_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abater_credito_no_pedido",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_receber_cancelado_vira_credito",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -86415,6 +86702,22 @@
     "privs": "select",
     "object": "_fx",
     "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/credito_sinal.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_r",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/credito_sinal.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
     "roles": "authenticated, service_role",
     "src": "supabase/tests/sql/decisao_do_pedido.test.sql"
    },
@@ -86529,6 +86832,46 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_receber_cancelado_vira_credito",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.compra_ja_ocorreu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.abrir_credito_de_sinal_cancelado_interno",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abrir_credito_de_sinal_cancelado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abater_credito_no_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
    }
   ],
   "raises": [
@@ -88483,6 +88826,81 @@
     "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
    },
    {
+    "function": "abrir_credito_de_sinal_cancelado_interno",
+    "msg": "motivo_obrigatorio",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado_interno",
+    "msg": "titulo_nao_encontrado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado_interno",
+    "msg": "cancelamento_antes_da_compra",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado",
+    "msg": "sem_permissao",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado",
+    "msg": "titulo_nao_encontrado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado",
+    "msg": "titulo_nao_cancelado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "sem_permissao",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "pedido_obrigatorio",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "chave_obrigatoria",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "valor_do_pedido_invalido",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "credito_nao_encontrado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "credito_anulado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "credito_do_proprio_pedido",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "pedido_de_outro_cliente_ou_inexistente",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "contas_receber_cancelado_vira_credito",
+    "msg": "motivo_obrigatorio",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -89157,6 +89575,10 @@
    "column:movimentacoes.conta_receber_desfeita_id": "A conta que este recebimento quitava, antes de ser devolvido.",
    "column:movimentacoes.transacao_bancaria_id": "A linha do extrato que mostra este lançamento automático do Asaas.",
    "column:asaas_transfers.metadata": "Marcas da reserva do PIX a fornecedor. Hoje: {\"duplicidade_confirmada\": bool}.",
+   "table:creditos_sinal": "E725: crédito do sinal de pedido cancelado depois da compra. Volta aplicada: tabela preservada sem escrita (dados mantidos).",
+   "column:creditos_sinal.conta_receber_id": "Título que originou o crédito. UNIQUE: cancelar duas vezes não gera dois créditos.",
+   "column:creditos_sinal.valor_usado": "Quanto do crédito já foi abatido em pedidos. Nunca passa do valor (constraint).",
+   "table:creditos_sinal_uso": "E725: abatimentos de crédito do sinal em pedido novo. Volta aplicada: tabela preservada sem escrita (dados mantidos).",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -102546,8 +102968,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1331,
-   "lines": 134106,
+   "files": 1332,
+   "lines": 134531,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -102702,8 +103124,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 60,
-   "lines": 11314,
+   "files": 61,
+   "lines": 11506,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102733,6 +103155,7 @@
     "supabase/tests/sql/cancelar_transferencia.test.sql",
     "supabase/tests/sql/catalogos_tributarios.test.sql",
     "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
+    "supabase/tests/sql/credito_sinal.test.sql",
     "supabase/tests/sql/decisao_do_pedido.test.sql",
     "supabase/tests/sql/desfazer_pagamento.test.sql",
     "supabase/tests/sql/devolucao_sinal.test.sql",
@@ -102779,8 +103202,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 28,
-   "lines": 1939,
+   "files": 29,
+   "lines": 1974,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -102814,7 +103237,8 @@
     "supabase/volta/20270101120000_chave_pix_revalidada_volta_a_valer.volta.sql",
     "supabase/volta/20270101130000_historico_financeiro_volta_a_gravar.volta.sql",
     "supabase/volta/20270101140000_e016_tela_da_alcada_mostra_os_nomes.volta.sql",
-    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+    "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+    "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
    ]
   }
  ],
@@ -109209,6 +109633,8 @@
    "competencias_arquivadas",
    "contas_dispensadas_depois",
    "contratos_produzidos",
+   "creditos_sinal",
+   "creditos_sinal_uso",
    "devolucoes_sinal_historico",
    "devolucoes_sinal_titulos",
    "dispositivos_conhecidos",
@@ -140437,6 +140863,106 @@
     "table": "compras_ajustes",
     "column": "atualizado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "cliente_id",
+    "rule": "FK → clientes.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "cliente_nome",
+    "rule": "obrigatório; CHECK btrim(cliente_nome) <> ''"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "pedido_numero",
+    "rule": "obrigatório; CHECK btrim(pedido_numero) <> ''"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "conta_receber_id",
+    "rule": "obrigatório; único; FK → contas_receber.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "valor",
+    "rule": "obrigatório; CHECK valor > 0"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "valor_usado",
+    "rule": "default 0; CHECK valor_usado >= 0"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "motivo",
+    "rule": "obrigatório; CHECK btrim(motivo) <> ''"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "status",
+    "rule": "default 'aberto'; CHECK status = ANY (ARRAY['aberto', 'usado', 'anulado']::text[])"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT creditos_sinal_uso_dentro_do_valor CHECK (valor_usado <= valor)"
+   },
+   {
+    "table": "creditos_sinal",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT creditos_sinal_saldo_confere CHECK ((status = 'usado') = (valor_usado = valor))"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "credito_id",
+    "rule": "obrigatório; FK → creditos_sinal.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "pedido_numero",
+    "rule": "obrigatório; CHECK btrim(pedido_numero) <> ''"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "chave_idempotencia",
+    "rule": "obrigatório; CHECK btrim(chave_idempotencia) <> ''"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "valor_usado",
+    "rule": "obrigatório; CHECK valor_usado > 0"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "saldo_depois",
+    "rule": "obrigatório; CHECK saldo_depois >= 0"
+   },
+   {
+    "table": "creditos_sinal_uso",
+    "column": "criado_em",
+    "rule": "default clock_timestamp()"
    },
    {
     "table": "chave_mestra_registro",
@@ -210945,6 +211471,26 @@
     "src": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql"
    },
    {
+    "name": "creditos_sinal_leitura_financeiro",
+    "table": "creditos_sinal",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_any_role((SELECT auth.uid()), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND public.empresa_acessivel(empresa_id)",
+    "check": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "name": "creditos_sinal_uso_leitura",
+    "table": "creditos_sinal_uso",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.creditos_sinal c WHERE c.id = credito_id)",
+    "check": "",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -226913,6 +227459,81 @@
     "src": "supabase/migrations/20270101080000_espera_apos_senha_errada.sql"
    },
    {
+    "function": "abrir_credito_de_sinal_cancelado_interno",
+    "msg": "motivo_obrigatorio",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado_interno",
+    "msg": "titulo_nao_encontrado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado_interno",
+    "msg": "cancelamento_antes_da_compra",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado",
+    "msg": "sem_permissao",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado",
+    "msg": "titulo_nao_encontrado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abrir_credito_de_sinal_cancelado",
+    "msg": "titulo_nao_cancelado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "sem_permissao",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "pedido_obrigatorio",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "chave_obrigatoria",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "valor_do_pedido_invalido",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "credito_nao_encontrado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "credito_anulado",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "credito_do_proprio_pedido",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "abater_credito_no_pedido",
+    "msg": "pedido_de_outro_cliente_ou_inexistente",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "function": "contas_receber_cancelado_vira_credito",
+    "msg": "motivo_obrigatorio",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -229417,6 +230038,18 @@
      ],
      "default": "pendente",
      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'confirmado', 'recusado', 'cancelado'))"
+    },
+    {
+     "table": "creditos_sinal",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "aberto",
+      "anulado",
+      "usado"
+     ],
+     "default": "aberto",
+     "type": "text NOT NULL DEFAULT 'aberto' CHECK (status = ANY (ARRAY['aberto', 'usado', 'anulado']::text[]))"
     },
     {
      "table": "_res",
@@ -234356,6 +234989,24 @@
     ],
     "DELETE": []
    },
+   "creditos_sinal": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_any_role((SELECT auth.uid()), ARRAY['admin'::public.app_role, 'financeiro'::public.app_role]) AND public.empresa_a …"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "creditos_sinal_uso": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.creditos_sinal c WHERE c.id = credito_id)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "creditos_tributarios": {
     "rls": "enabled",
     "SELECT": [
@@ -238582,6 +239233,7 @@
    "supabase/migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql",
    "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
    "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+   "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -238623,7 +239275,8 @@
    "supabase/tests/test_harness_v2.js",
    "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
    "supabase/volta/20261231200000_asaas_entra_uma_vez_no_caixa.volta.sql",
-   "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql"
+   "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
+   "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -254249,6 +254902,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.abrir_credito_de_sinal_cancelado_interno",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abrir_credito_de_sinal_cancelado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abrir_credito_de_sinal_cancelado",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abater_credito_no_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "abater_credito_no_pedido",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_receber_cancelado_vira_credito",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -255811,6 +256512,22 @@
     "privs": "select",
     "object": "_fx",
     "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/credito_sinal.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_r",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/credito_sinal.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "_fx",
+    "objkind": "table",
     "roles": "authenticated, service_role",
     "src": "supabase/tests/sql/decisao_do_pedido.test.sql"
    },
@@ -255925,6 +256642,46 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/volta/20270101110000_acordo_cancelado_volta_a_cobrar.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.contas_receber_cancelado_vira_credito",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.compra_ja_ocorreu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.abrir_credito_de_sinal_cancelado_interno",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abrir_credito_de_sinal_cancelado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "abater_credito_no_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
    }
   ],
   "guards": [
@@ -257652,6 +258409,7 @@
    "compras_encerradas",
    "transferencias_canceladas",
    "compras_ajustes",
+   "creditos_sinal",
    "pagamentos_desfeitos",
    "pagamentos_sem_cadastro",
    "registro_operacional"
@@ -259076,6 +259834,14 @@
    "compras_ajustes": [
     "atualizado_em"
    ],
+   "creditos_sinal": [
+    "criado_em",
+    "criado_por"
+   ],
+   "creditos_sinal_uso": [
+    "criado_em",
+    "criado_por"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -260298,6 +261064,31 @@
     "numeric"
    ],
    [
+    "creditos_sinal",
+    "valor",
+    "numeric(15,2)"
+   ],
+   [
+    "creditos_sinal",
+    "valor_usado",
+    "numeric(15,2)"
+   ],
+   [
+    "creditos_sinal_uso",
+    "valor_usado",
+    "numeric(15,2)"
+   ],
+   [
+    "creditos_sinal_uso",
+    "valor_pedido",
+    "numeric(15,2)"
+   ],
+   [
+    "creditos_sinal_uso",
+    "saldo_depois",
+    "numeric(15,2)"
+   ],
+   [
     "_t",
     "valores",
     "text"
@@ -261422,8 +262213,9 @@
    "`devolucoes_sinal.status` tem valores ['anulada', 'devolvida', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`transferencias_canceladas.status` tem valores ['cancelado', 'confirmado', 'pendente', 'recusado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`creditos_sinal.status` tem valores ['aberto', 'anulado', 'usado'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`_res.estado` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "335/364 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
+   "335/366 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `clientes`, `fornecedores`, `contas_pagar`, `contas_receber`, `categorias`, `profiles`, `user_roles`, `empresas`, `contas_bancarias`, `centros_custo`, `transacoes_bancarias`, `notas_fiscais` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -362745,6 +363537,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql": {
+   "path": "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
+   "lines": 425,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -363011,6 +363808,11 @@
   "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql": {
    "path": "supabase/tests/sql/coleta_autorizada_libera_parcela.test.sql",
    "lines": 100,
+   "is_test": true
+  },
+  "supabase/tests/sql/credito_sinal.test.sql": {
+   "path": "supabase/tests/sql/credito_sinal.test.sql",
+   "lines": 192,
    "is_test": true
   },
   "supabase/tests/sql/decisao_do_pedido.test.sql": {
@@ -363513,13 +364315,29 @@
     "asaas"
    ],
    "uses_service_role": true
+  },
+  "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql": {
+   "path": "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
+   "lines": 35,
+   "uses_service_role": true
   }
  },
  "git": {
-  "sha": "59ecb2e2582bd93147e91dc5ccfcbde06fb9b26a",
+  "sha": "1666237c2df14259a441074696f5685c7cd4bda7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "1666237",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)",
+    "files": [
+     "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
+     "supabase/tests/sql/credito_sinal.test.sql",
+     "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql"
+    ]
+   },
    {
     "sha": "59ecb2e",
     "date": "2027-01-01",
@@ -363871,31 +364689,11 @@
      "src/lib/__tests__/rate-limit-ia.contract.test.ts",
      "supabase/functions/expert-agent/index.ts"
     ]
-   },
-   {
-    "sha": "aa4be55",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: conta salva volta a contar como concluída no funil de tarefas (#1537)",
-    "files": [
-     "src/components/contas-pagar/ContaPagarForm.tsx",
-     "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
-     "src/components/contas-receber/ContaReceberForm.tsx",
-     "src/components/contas-receber/__tests__/ContaReceberForm.funil.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/hooks/useAcordosParcelamento.ts",
-    2
-   ],
-   [
-    "src/components/contas-pagar/ContaPagarForm.tsx",
-    2
-   ],
-   [
-    "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
     2
    ],
    [
@@ -363905,6 +364703,18 @@
    [
     "src/lib/reforma-tributaria/cronograma-oficial.ts",
     2
+   ],
+   [
+    "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/credito_sinal.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
+    1
    ],
    [
     "supabase/migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql",
@@ -363960,10 +364770,6 @@
    ],
    [
     "supabase/functions/_shared/sentry-mascara.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/sentry-mascara_test.ts",
     1
    ]
   ]
