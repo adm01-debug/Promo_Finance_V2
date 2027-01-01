@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "384865a9d3b21049dc2a09c420020c0a64b0b686",
+  "commit": "e57c97bb11a1e0c7b70aabe4b916f4b58c8bb31d",
   "branch": "main",
-  "data_commit": "2027-01-01T00:45:01-03:00",
+  "data_commit": "2027-01-01T00:47:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "e57c97b",
+    "data": "2027-01-01",
+    "assunto": "fix: apuração mensal deixa de somar nota excluída (#1570)"
+   },
    {
     "sha": "384865a",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "6bebc44",
     "data": "2026-12-31",
     "assunto": "fix: assistente Expert volta a usar o DeepSeek (#1538)"
-   },
-   {
-    "sha": "aa4be55",
-    "data": "2026-12-31",
-    "assunto": "fix: conta salva volta a contar como concluída no funil de tarefas (#1537)"
    }
   ],
-  "arquivos_mudados_7d": 1473,
+  "arquivos_mudados_7d": 1474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5693,
   "arquivos_codigo": 3665,
-  "linhas_codigo": 611956,
+  "linhas_codigo": 611957,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -720,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 520,
-   "linhas": 72333
+   "linhas": 72334
   },
   "src/i18n.ts": {
    "arquivos": 1,

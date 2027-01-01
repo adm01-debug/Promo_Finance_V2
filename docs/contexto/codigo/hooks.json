@@ -1999,7 +1999,7 @@
    "hooks_exportados": [
     "useApuracoesTributarias"
    ],
-   "linhas": 401,
+   "linhas": 402,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
