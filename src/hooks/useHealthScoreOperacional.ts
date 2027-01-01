@@ -29,7 +29,9 @@ export function useHealthScoreOperacional(empresaId?: string | null) {
         .from('health_scores_operacionais')
         .select('*')
         .eq('empresa_id', exigirEmpresa(empresaId))
-        .order('snapshot_data', { ascending: false })
+        // `snapshot_data` é jsonb e vem vazia nas notas antigas: ordenar por ela
+        // deixaria a nota de julho na frente da nota de hoje.
+        .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
       if (error) throw error;
