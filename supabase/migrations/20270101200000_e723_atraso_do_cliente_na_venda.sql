@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS public.venda_excecoes (
   -- dias (a Danila libera sozinha e o dono assina quando o pedido chega la).
   CONSTRAINT venda_excecoes_dono_confere CHECK (
     (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
-    OR (precisa_de_dono AND dono_liberou IS NULL AND faixa < 45)
+    OR (precisa_de_dono AND dono_liberou IS NULL AND faixa >= 45)
     OR (NOT precisa_de_dono AND dono_liberou IS NULL)
   )
 );
@@ -126,7 +126,7 @@ CREATE INDEX IF NOT EXISTS idx_venda_excecoes_pedido ON public.venda_excecoes (p
 ALTER TABLE public.venda_excecoes DROP CONSTRAINT IF EXISTS venda_excecoes_dono_confere;
 ALTER TABLE public.venda_excecoes ADD CONSTRAINT venda_excecoes_dono_confere CHECK (
   (precisa_de_dono AND dono_liberou IS NOT NULL AND dono_liberou <> liberado_por)
-  OR (precisa_de_dono AND dono_liberou IS NULL AND faixa < 45)
+  OR (precisa_de_dono AND dono_liberou IS NULL AND faixa >= 45)
   OR (NOT precisa_de_dono AND dono_liberou IS NULL)
 );
 
@@ -179,6 +179,7 @@ AS $fn$
   );
 $fn$;
 REVOKE ALL ON FUNCTION private.e_diretora_financeira(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.e_diretora_financeira(uuid) TO authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION private.e_dono_do_financeiro(p_user_id uuid)
 RETURNS boolean
@@ -196,6 +197,7 @@ AS $fn$
   );
 $fn$;
 REVOKE ALL ON FUNCTION private.e_dono_do_financeiro(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.e_dono_do_financeiro(uuid) TO authenticated;
 
 -- A faixa a partir dos dias de atraso. Uma conta so, usada pelo calculo e pela
 -- liberacao: tela e servidor nunca divergem.
@@ -213,6 +215,7 @@ AS $fn$
   END;
 $fn$;
 REVOKE ALL ON FUNCTION private.faixa_do_atraso(integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.faixa_do_atraso(integer) TO authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION private.condicao_da_faixa(p_faixa integer)
 RETURNS text
@@ -228,6 +231,7 @@ AS $fn$
   END;
 $fn$;
 REVOKE ALL ON FUNCTION private.condicao_da_faixa(integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.condicao_da_faixa(integer) TO authenticated, service_role;
 
 -- 5. O calculo, um pedido por vez (chamado pelo gatilho e pela rotina) -------
 CREATE OR REPLACE FUNCTION private.recalcular_situacao_do_pedido(
@@ -334,6 +338,7 @@ BEGIN
 END
 $fn$;
 REVOKE ALL ON FUNCTION private.recalcular_situacao_do_pedido(uuid, uuid, text, date) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.recalcular_situacao_do_pedido(uuid, uuid, text, date) TO service_role;
 
 -- 6. A rotina do dia: recalcula TODOS os clientes/pedidos com saldo ----------
 -- Idempotente: rodar duas vezes no mesmo dia nao muda nada (grava so o que muda).
@@ -674,6 +679,7 @@ BEGIN
 END
 $fn$;
 REVOKE ALL ON FUNCTION private.contas_receber_atualiza_situacao_do_cliente() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION private.contas_receber_atualiza_situacao_do_cliente() TO service_role;
 
 DROP TRIGGER IF EXISTS trg_contas_receber_situacao_do_cliente ON public.contas_receber;
 CREATE TRIGGER trg_contas_receber_situacao_do_cliente

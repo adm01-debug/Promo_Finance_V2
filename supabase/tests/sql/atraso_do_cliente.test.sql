@@ -5,7 +5,6 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
 GRANT USAGE ON SCHEMA public TO authenticated;
 GRANT USAGE ON SCHEMA private TO authenticated;
-GRANT USAGE ON SCHEMA public TO authenticated;
 SELECT plan(46);
 
 CREATE TEMP TABLE _fx AS SELECT
@@ -48,11 +47,16 @@ $$;
 -- ---------------------------------------------------------------- montagem
 SELECT pg_temp.dono();
 
+-- on_auth_user_created (handle_new_user) ja cria o papel do usuario novo na auth.users:
+-- o primeiro vira admin e os demais visualizador. Desliga o gatilho aqui para o teste
+-- controlar os papeis abaixo sem herdar um admin inesperado.
+ALTER TABLE auth.users DISABLE TRIGGER on_auth_user_created;
 INSERT INTO auth.users (id, email)
 SELECT danila, danila::text || '@teste.invalid' FROM _fx
 UNION ALL SELECT dono, dono::text || '@teste.invalid' FROM _fx
 UNION ALL SELECT vendedor, vendedor::text || '@teste.invalid' FROM _fx
 UNION ALL SELECT gerente, gerente::text || '@teste.invalid' FROM _fx;
+ALTER TABLE auth.users ENABLE TRIGGER on_auth_user_created;
 
 INSERT INTO public.empresas (id, user_id, razao_social, cnpj)
 SELECT empresa, dono, '_t E723 A', '11444777000161' FROM _fx
@@ -191,6 +195,7 @@ SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'A-999'))::boo
           'E723: venda_excecao_valida responde nao para outro pedido');
 
 -- ------------------------------------------------- 7. a mesma pessoa nao assina duas vezes
+SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'A-100', 'de novo', 1) $$, (SELECT cliente FROM public._u)),
   '23505', NULL,
@@ -218,10 +223,12 @@ SELECT throws_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'cliente antigo', 1) $$, (SELECT cliente FROM public._u)),
   '42501', NULL,
   'E723: com 45 dias o vendedor continua sem liberar');
-SELECT pg_temp.como((SELECT pg_temp.danila()));
+-- Quem abre o pedido de 45 dias e a gerente (a Danila ja assinou o A-100 e a
+-- mesma pessoa nao assina duas vezes, decisao 4).
+SELECT pg_temp.como((SELECT pg_temp.gerente()));
 SELECT lives_ok(
   format($$ SELECT public.liberar_excecao_venda(%L, 'B-200', 'acordo assinado', 1) $$, (SELECT cliente FROM public._u)),
-  'E723: a Danila abre a excecao de 45 dias');
+  'E723: a diretora abre a excecao de 45 dias');
 SELECT is((public.venda_excecao_valida((SELECT empresa FROM _fx), 'B-200'))::boolean, false,
           'E723: com 45 dias a liberacao da Danila sozinha ainda nao vale');
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'precisa_do_dono')::boolean, true,
