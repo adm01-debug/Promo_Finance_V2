@@ -9,7 +9,7 @@
 -- ============================================================
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(27);
+SELECT plan(36);
 
 CREATE TEMP TABLE _fx AS
 SELECT gen_random_uuid() AS lanca, gen_random_uuid() AS analista, gen_random_uuid() AS diretora,
@@ -135,6 +135,23 @@ SELECT is(pg_temp.api('analista', 'UPDATE public.auditoria_financeira SET dados_
   'a trilha financeira não é reescrita pelo cliente logado');
 SELECT is(pg_temp.api('servico', 'INSERT INTO public.auditoria_financeira (tabela, operacao) VALUES (''t'', ''INSERT'')'), 'ok 1',
   'a regravação de produção continua podendo escrever a trilha');
+
+-- 8. Duas assinaturas: a conta só ganha aprovador quando o quórum fecha ---------------------
+SELECT is(pg_temp.api('servico', format('UPDATE public.configuracoes_aprovacao SET aprovadores_obrigatorios = 2 WHERE empresa_id = %L', (SELECT empresa FROM _fx))),
+  'ok 1', 'a empresa passa a exigir duas assinaturas');
+SELECT is(pg_temp.conta('duo', 3000), 'ok 1', 'conta de R$ 3.000 com duas assinaturas exigidas');
+SELECT is(pg_temp.aprova('analista', 'duo'), 'ok 1', 'a primeira assinatura é registrada');
+SELECT is((SELECT count(*) FROM public.aprovacao_assinaturas WHERE solicitacao_id = pg_temp.sol('duo')), 1::bigint,
+  'e é uma assinatura só: o pedido segue pendente');
+SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('duo')), 'pendente',
+  'com uma assinatura o pedido não está aprovado');
+SELECT is((SELECT aprovado_por FROM public.contas_pagar WHERE id = pg_temp.id('duo')), NULL::uuid,
+  'e a conta não recebe aprovador antes da segunda assinatura');
+SELECT is(pg_temp.aprova('diretora', 'duo'), 'ok 1', 'a segunda assinatura fecha o quórum');
+SELECT is((SELECT status FROM public.solicitacoes_aprovacao WHERE id = pg_temp.sol('duo')), 'aprovado',
+  'aí sim o pedido está aprovado');
+SELECT is((SELECT aprovado_por FROM public.contas_pagar WHERE id = pg_temp.id('duo')), (SELECT diretora FROM _fx),
+  'e a conta passa a ter aprovador: quem fechou o quórum');
 
 SELECT * FROM finish();
 ROLLBACK;
