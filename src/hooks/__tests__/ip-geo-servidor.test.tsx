@@ -71,7 +71,7 @@ describe('E-012: IP/geo só no servidor', () => {
     let validacao: { allowed: boolean } | undefined;
     await act(async () => {
       validacao = await result.current.validateIp();
-      await result.current.limparTentativas('a@b.c');
+      await result.current.logLoginAttempt('a@b.c', true);
     });
 
     expect(validacao?.allowed).toBe(true);

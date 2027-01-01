@@ -41,7 +41,6 @@ on:
           - decidir-regime
           - detectar-anomalias-financeiras
           - digest-silenciamentos-erro
-          - entrar
           - enviar-alerta-email
           - enviar-convite-organizacao
           - enviar-digest-conformidade

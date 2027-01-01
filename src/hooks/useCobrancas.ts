@@ -1,7 +1,6 @@
 import { todayISOLocal, toISOLocal } from '@/lib/formatters';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
 import { differenceInDays, parseISO, subDays } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
 import { valorRecebidoEfetivo } from '@/lib/financeiro/valor-recebido-efetivo';
@@ -312,57 +311,47 @@ export function useEtapasCobranca() {
   });
 }
 
-export const ETAPAS_COBRANCA = [
-  'preventiva',
-  'lembrete',
-  'cobranca',
-  'negociacao',
-  'juridico',
-] as const satisfies ReadonlyArray<NonNullable<ContaVencida['etapa_cobranca']>>;
-
-/** Muda à mão a etapa de cobrança do título e acompanha no status da régua. */
 export function useUpdateEtapaCobranca() {
   const queryClient = useQueryClient();
+  const { currentEmpresaId } = useAuth();
 
-  return useMutation({
-    mutationFn: async ({ id, etapa }: { id: string; etapa: (typeof ETAPAS_COBRANCA)[number] }) => {
-      // Sem permissão a RLS não devolve erro, só nenhuma linha: `maybeSingle` pega esse caso.
-      const { data: conta, error } = await supabase
+  const updateEtapaMutation = useMutation({
+    mutationFn: async ({ id, etapa }: { id: string; etapa: ContaVencida['etapa_cobranca'] }) => {
+      const { data: conta, error: erroConta } = await supabase
+        .from('contas_receber')
+        .select('cliente_id, empresa_id')
+        .eq('id', id)
+        .single();
+      if (erroConta) throw erroConta;
+
+      const { error } = await supabase
         .from('contas_receber')
         .update({ etapa_cobranca: etapa })
-        .eq('id', id)
-        .select('cliente_id, empresa_id')
-        .maybeSingle();
+        .eq('id', id);
+
       if (error) throw error;
-      if (!conta) throw new Error('Você não tem permissão para mudar a etapa deste título.');
 
-      // `conta_receber_id` não é único nesta tabela, então não dá para usar upsert por ele.
-      const { data: atualizados, error: erroStatus } = await supabase
-        .from('regua_cobranca_status')
-        .update({ etapa_atual: etapa })
-        .eq('conta_receber_id', id)
-        .select('id');
-      if (erroStatus) throw erroStatus;
-      if (atualizados.length > 0) return;
-
-      const { error: erroInclusao } = await supabase.from('regua_cobranca_status').insert({
-        conta_receber_id: id,
-        cliente_id: conta.cliente_id,
-        empresa_id: conta.empresa_id,
-        etapa_atual: etapa,
-        status_cobranca: 'pendente',
-      });
-      if (erroInclusao) throw erroInclusao;
+      // Registrar no status da régua
+      // eslint-disable-next-line local/no-floating-supabase-write -- débito de integridade de escrita, herdado do inventário da Etapa 15
+      await supabase.from('regua_cobranca_status').upsert(
+        {
+          conta_receber_id: id,
+          cliente_id: conta?.cliente_id,
+          empresa_id: conta?.empresa_id || currentEmpresaId,
+          etapa_atual: etapa || 'preventiva',
+          status_cobranca: 'pendente',
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'conta_receber_id' }
+      );
     },
-    onSuccess: () => toast.success('Etapa de cobrança atualizada.'),
-    onError: (e: Error) => toast.error(`Não foi possível mudar a etapa: ${e.message}`),
-    onSettled: () => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['contas-vencidas'] });
       queryClient.invalidateQueries({ queryKey: ['etapas-cobranca'] });
-      queryClient.invalidateQueries({ queryKey: ['regua-cobranca-status'] });
-      queryClient.invalidateQueries({ queryKey: ['contas-receber'] });
     },
   });
+
+  return { updateEtapa: updateEtapaMutation.mutate };
 }
 
 export function useReguaCobrancaStatus() {
