@@ -1923,7 +1923,7 @@
   {
    "arquivo": "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 101,
    "testa": [
     "src/components/contas-pagar/ContaPagarForm.tsx"
    ],

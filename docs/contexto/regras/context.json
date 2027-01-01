@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "982a71a1020196e17405c897ca509bc539c17b89",
+  "sha": "fecf481c5e55817bbb0075568cbef13b5d7ad8a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-01 01:45 UTC",
+  "generated_at": "2027-01-01 02:03 UTC",
   "files_total": 5712,
   "code_files": 5143,
-  "code_lines": 747099
+  "code_lines": 747095
  },
  "version": "1.3.2",
- "facts_hash": "4c1833e096eb45f2",
+ "facts_hash": "ad1e491da04d0f59",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -90647,7 +90647,7 @@
      "situacao_aprovacao_conta",
      "usar_fornecedor_do_singu"
     ],
-    "deps_count": 196
+    "deps_count": 194
    },
    {
     "path": "/contas-pagar/bloqueios",
@@ -100770,7 +100770,7 @@
   {
    "module": "src/components",
    "files": 1318,
-   "lines": 214920,
+   "lines": 214916,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -278372,7 +278372,7 @@
   },
   "src/components/contas-pagar/ContaPagarForm.tsx": {
    "path": "src/components/contas-pagar/ContaPagarForm.tsx",
-   "lines": 413,
+   "lines": 410,
    "exports": [
     "function ContaPagarForm"
    ],
@@ -278755,7 +278755,7 @@
   },
   "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx": {
    "path": "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
-   "lines": 103,
+   "lines": 102,
    "is_test": true,
    "tests": [
     "ContaPagarForm: funil de tarefas (N-157)",
@@ -362632,10 +362632,20 @@
   }
  },
  "git": {
-  "sha": "982a71a1020196e17405c897ca509bc539c17b89",
+  "sha": "fecf481c5e55817bbb0075568cbef13b5d7ad8a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "fecf481",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: conta a pagar mostra os campos personalizados uma vez só (#1552)",
+    "files": [
+     "src/components/contas-pagar/ContaPagarForm.tsx",
+     "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx"
+    ]
+   },
    {
     "sha": "982a71a",
     "date": "2026-12-31",
@@ -363008,23 +363018,20 @@
      "src/components/reforma-tributaria/__tests__/HeroKPIs.test.tsx",
      "supabase/provas/e270-2/prova_r13_rota.ts"
     ]
-   },
-   {
-    "sha": "b587d5e",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: arquivos de desfazer da PR #1475 (sso, vw_navegacao, gate35) (#1502)",
-    "files": [
-     "supabase/volta/20261229193000_log_sso_onboarding_event_guarda_email.volta.sql",
-     "supabase/volta/20261229193100_vw_navegacao_7d.volta.sql",
-     "supabase/volta/20261229193200_gate35_isencao_audit_logs_arquivo.volta.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/components/contas-pagar/ContaPagarForm.tsx",
+    2
+   ],
+   [
+    "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx",
+    2
    ],
    [
     "src/hooks/useSplitPayment.ts",
@@ -363092,14 +363099,6 @@
    ],
    [
     "src/pages/Auth.hooks.ts",
-    1
-   ],
-   [
-    "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ip-cliente.ts",
     1
    ]
   ]

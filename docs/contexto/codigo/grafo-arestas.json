@@ -3909,7 +3909,6 @@
    "src/components/contas-pagar/ContaPagarFormFormulario.tsx",
    "src/components/contas-pagar/EscolherFornecedorDialog.tsx",
    "src/components/contas-pagar/LeitorCodigoBarras.tsx",
-   "src/components/custom-fields/CustomFieldsPanel.tsx",
    "src/components/navigation/unsaved-guard-context.ts",
    "src/components/shared/RascunhoBanner.tsx",
    "src/components/ui/button.tsx",

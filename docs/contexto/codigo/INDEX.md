@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `982a71a1020196e17405c897ca509bc539c17b89` (2026-12-31T22:44:53-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fecf481c5e55817bbb0075568cbef13b5d7ad8a3` (2026-12-31T23:02:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5679 |
 | arquivos_codigo | 3656 |
-| linhas_codigo | 611127 |
+| linhas_codigo | 611123 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -85,7 +85,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/configuracoes | 0 | 0 | 15 | 36 | 2 | 14 |
 | components/contabilidade | 0 | 0 | 111 | 58 | 5 | 35 |
 | components/contas-bancarias | 0 | 0 | 6 | 33 | 1 | 21 |
-| components/contas-pagar | 0 | 0 | 23 | 66 | 4 | 29 |
+| components/contas-pagar | 0 | 0 | 23 | 65 | 4 | 29 |
 | components/contas-receber | 0 | 0 | 40 | 50 | 4 | 32 |
 | components/dashboard | 0 | 0 | 28 | 101 | 9 | 48 |
 | components/demonstrativos | 0 | 0 | 9 | 27 | 1 | 17 |
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `fecf481` fix: conta a pagar mostra os campos personalizados uma vez só (#1552)
 - 2026-12-31 `982a71a` fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)
 - 2026-12-31 `ac39ef7` fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)
 - 2026-12-31 `05cfe99` fix: parcela de acordo paga entra no caixa (#1549)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `5ec6a0c` fix: favorito da barra lateral volta a guardar o filtro da tela (#1539)
 - 2026-12-31 `6bebc44` fix: assistente Expert volta a usar o DeepSeek (#1538)
 - 2026-12-31 `aa4be55` fix: conta salva volta a contar como concluída no funil de tarefas (#1537)
-- 2026-12-31 `8b1ae12` fix: lista de fornecedores do cadastro externo volta a abrir e a lista não corta em 50 (#1535)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

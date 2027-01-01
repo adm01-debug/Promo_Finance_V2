@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: conta a pagar mostra os campos personalizados uma vez só (#1552)",
    "fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)",
    "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)",
    "fix: parcela de acordo paga entra no caixa (#1549)",
-   "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)",
-   "fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)"
+   "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

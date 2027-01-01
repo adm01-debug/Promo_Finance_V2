@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "982a71a1020196e17405c897ca509bc539c17b89",
+  "commit": "fecf481c5e55817bbb0075568cbef13b5d7ad8a3",
   "branch": "main",
-  "data_commit": "2026-12-31T22:44:53-03:00",
+  "data_commit": "2026-12-31T23:02:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "fecf481",
+    "data": "2026-12-31",
+    "assunto": "fix: conta a pagar mostra os campos personalizados uma vez só (#1552)"
+   },
    {
     "sha": "982a71a",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "8616d7a",
     "data": "2026-12-30",
     "assunto": "fix(E266+E272): bloqueio de chave PIX vale pela chave e nf.autorizada chega ao kit (#1520)"
-   },
-   {
-    "sha": "7420aae",
-    "data": "2026-12-30",
-    "assunto": "fix(E266): avaliar duplicidade le a coluna como text[] ou jsonb, sem estourar (#1519)"
    }
   ],
   "arquivos_mudados_7d": 1447,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/contas-pagar",
-    "mudancas": 72
+    "mudancas": 74
    },
    {
     "pasta": "src/components/layout",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/contas-pagar/ContaPagarForm.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/contas-pagar/RegistrarPagamentoDialog.tsx",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5679,
   "arquivos_codigo": 3656,
-  "linhas_codigo": 611127,
+  "linhas_codigo": 611123,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -708,7 +708,7 @@
   },
   "src/components": {
    "arquivos": 1318,
-   "linhas": 213602
+   "linhas": 213598
   },
   "src/config": {
    "arquivos": 3,
