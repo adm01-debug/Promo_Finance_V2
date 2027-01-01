@@ -200,7 +200,7 @@ SELECT is((SELECT vendedor_avisar FROM public.cliente_situacao_credito
 -- A faixa 1 nao tem o que liberar (o CHECK nao aceita condicao diferente de normal).
 SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT throws_ok(
-  format($$ SELECT public.liberar_excecao_venda(%L, 'E-500', 'nao ha trava', 1) $$, (SELECT cliente FROM public._u)),
+  format($$ SELECT public.liberar_excecao_venda(%L, 'E-500', 'nao ha trava', 1) $$, (SELECT cliente_id FROM public.cliente_situacao_credito WHERE pedido_numero = 'E-500' AND cliente_id <> (SELECT cliente FROM public._u))),
   '23514', NULL, 'E723: faixa 1 nao cria excecao (nao ha trava a liberar)');
 SELECT pg_temp.dono();
 SELECT is((SELECT dias_atraso FROM public.cliente_situacao_credito
@@ -223,6 +223,8 @@ SELECT throws_ok(
 -- das chamadas de liberacao precisaria ser visivel a ela; o uuid da Danila vai literal.
 -- O pagamento do titulo antigo derrubou o cliente para 3 dias (faixa 1): devolve
 -- o vencimento original (A-100 e B-200 com atraso) para exercitar a trava de 44/45.
+-- Quem devolve e o servidor (sem_claims): o vendedor da secao 5 nao tem a RLS de UPDATE.
+SELECT pg_temp.sem_claims();
 UPDATE public.contas_receber SET status = 'vencido', data_vencimento = current_date - 50
  WHERE id = pg_temp.id('titulo_a');
 SELECT is((SELECT max(dias_atraso) FROM public.cliente_situacao_credito
@@ -376,6 +378,7 @@ UPDATE public.contas_receber SET status = 'pago', data_recebimento = current_dat
 SELECT is((SELECT count(*) FROM public.cliente_situacao_credito
             WHERE cliente_id = pg_temp.id('cliente') AND pedido_numero = 'B-200'),
           0::bigint, 'E723: quitou o pedido: a situacao de atraso sai');
+SELECT pg_temp.como((SELECT pg_temp.danila()));
 SELECT is((public.pode_vender_para(pg_temp.id('cliente'), 'B-200')->>'pode_vender')::boolean, true,
           'E723: quitou: volta ao normal sozinho');
 
