@@ -1,4 +1,4 @@
--- Volta de 20270101140200_kit_0234_barramento_e_tarefas.sql
+-- Volta de 20270101185500_kit_0234_barramento_e_tarefas.sql
 -- (kit promo-tarefas 0.23.4).
 --
 -- O que esta volta faz: devolve o TEXTO que esta no ar hoje (producao) para
