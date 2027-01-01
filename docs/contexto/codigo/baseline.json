@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e798c546bbbba1d97a4829d62159ef140e6c0674",
+  "commit": "4daf19fa864c685e836443c4e0b05ef9ea36c796",
   "branch": "main",
-  "data_commit": "2027-01-01T00:22:18-03:00",
+  "data_commit": "2027-01-01T00:39:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "4daf19f",
+    "data": "2027-01-01",
+    "assunto": "fix: telas de auditoria financeira param de pedir dado que não existe (#1560)"
+   },
    {
     "sha": "e798c54",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "bd09403",
     "data": "2026-12-31",
     "assunto": "fix(e266): PIX sai por um título e mostra o motivo da recusa (#1530)"
-   },
-   {
-    "sha": "83dd3ef",
-    "data": "2026-12-31",
-    "assunto": "chore(deps): overrides levam glob a 15.0.20 e ws a 8.23.4 e fecham as advisories (#1532)"
    }
   ],
-  "arquivos_mudados_7d": 1464,
+  "arquivos_mudados_7d": 1469,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 165
+    "mudancas": 167
    },
    {
     "pasta": "src/components/reforma-tributaria",
@@ -214,12 +214,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/integrity/baseline/schema-counts.json",
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/integrity/baseline/schema-counts.json",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": ".env.example",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5689,
-  "arquivos_codigo": 3661,
-  "linhas_codigo": 611691,
+  "arquivos_total": 5691,
+  "arquivos_codigo": 3663,
+  "linhas_codigo": 611808,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 393,
   "migrations": 1327,
   "cron_jobs": 42,
-  "testes": 1156,
+  "testes": 1157,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -719,8 +719,8 @@
    "linhas": 1205
   },
   "src/hooks": {
-   "arquivos": 517,
-   "linhas": 72096
+   "arquivos": 518,
+   "linhas": 72188
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -731,8 +731,8 @@
    "linhas": 25041
   },
   "src/lib": {
-   "arquivos": 642,
-   "linhas": 87846
+   "arquivos": 643,
+   "linhas": 87871
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e798c546bbbba1d97a4829d62159ef140e6c0674` (2027-01-01T00:22:18-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4daf19fa864c685e836443c4e0b05ef9ea36c796` (2027-01-01T00:39:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3508), SQL (1491), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3510), SQL (1491), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5689 |
-| arquivos_codigo | 3661 |
-| linhas_codigo | 611691 |
+| arquivos_total | 5691 |
+| arquivos_codigo | 3663 |
+| linhas_codigo | 611808 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 393 |
 | migrations | 1327 |
 | cron_jobs | 42 |
-| testes | 1156 |
+| testes | 1157 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (135)
 - componentes: src/components (885), src/pages (225), src/contexts (2)
 - hooks: src/hooks (328), src/components (28), src/pages (6)
-- servicos_logica: src/lib (353), scripts/graphify (7), src/integrations (3)
-- testes: co-localizado (__tests__) (764), outro (170), co-localizado (*.test) (128)
+- servicos_logica: src/lib (354), scripts/graphify (7), src/integrations (3)
+- testes: co-localizado (__tests__) (765), outro (170), co-localizado (*.test) (128)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/integrity (23), scripts/ci (22), scripts/security (21)
@@ -80,10 +80,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/boletos | 0 | 0 | 5 | 9 | 0 | 8 |
 | components/clientes | 0 | 0 | 10 | 42 | 3 | 19 |
 | components/cobranca | 0 | 0 | 25 | 58 | 3 | 31 |
-| components/compliance | 0 | 0 | 17 | 9 | 1 | 8 |
+| components/compliance | 0 | 0 | 17 | 9 | 1 | 9 |
 | components/conciliacao | 0 | 0 | 33 | 50 | 3 | 33 |
 | components/configuracoes | 0 | 0 | 15 | 36 | 2 | 14 |
-| components/contabilidade | 0 | 0 | 111 | 58 | 5 | 35 |
+| components/contabilidade | 0 | 0 | 111 | 58 | 5 | 36 |
 | components/contas-bancarias | 0 | 0 | 6 | 33 | 1 | 21 |
 | components/contas-pagar | 0 | 0 | 23 | 65 | 4 | 29 |
 | components/contas-receber | 0 | 0 | 40 | 50 | 4 | 32 |
@@ -108,7 +108,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 312 | 626 | 63 | 241 |
 | hooks/bling | 0 | 0 | 11 | 40 | 2 | 9 |
 | hooks/financial | 0 | 0 | 15 | 38 | 1 | 18 |
-| lib | 0 | 0 | 102 | 17 | 5 | 13 |
+| lib | 0 | 0 | 103 | 17 | 5 | 14 |
 | lib/brazilian-validators | 0 | 0 | 9 | 0 | 0 | 0 |
 | lib/contabil | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib/export-contabil | 0 | 0 | 8 | 0 | 0 | 0 |
@@ -512,8 +512,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (16)
 - package.json (15)
 - bun.lock (13)
-- .github/workflows/ci.yml (11)
 - scripts/integrity/baseline/schema-counts.json (11)
+- .github/workflows/ci.yml (10)
 - .env.example (8)
 - docs/ci/README.md (8)
 - src/pages/Relatorios.tsx (8)
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `4daf19f` fix: telas de auditoria financeira param de pedir dado que não existe (#1560)
 - 2027-01-01 `e798c54` feat: histórico financeiro volta a ser gravado (#1559)
 - 2027-01-01 `52d3dbf` fix: chave PIX validada de novo no Singu volta a valer (#1558)
 - 2027-01-01 `da2ecea` fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `6c63bf3` fix: CBS de 2027 passa a ser a fixada pelo Senado (10,5%) (#1547)
 - 2026-12-31 `91ca70d` fix: baixa em massa lança só o que falta do título (#1546)
 - 2026-12-31 `ff65f26` fix: cadastro de empresa recusa CNPJ com dígito errado (#1545)
-- 2026-12-31 `d480f3c` fix: split payment deixa de gravar retenção que não aconteceu (#1544)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

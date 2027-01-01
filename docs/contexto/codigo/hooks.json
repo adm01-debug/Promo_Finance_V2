@@ -2313,7 +2313,7 @@
    "hooks_exportados": [
     "useAuditoriaLancamentos"
    ],
-   "linhas": 110,
+   "linhas": 103,
    "dominio": "hooks",
    "tabelas": [
     "auditoria_financeira"
@@ -2328,7 +2328,7 @@
    "usado_por_arquivos": [
     "src/components/contabilidade/AuditoriaLancamentosPanel.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAusenciaAlcada.ts",
@@ -9048,7 +9048,7 @@
    "hooks_exportados": [
     "useTrilhaAuditoria"
    ],
-   "linhas": 154,
+   "linhas": 166,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -9061,7 +9061,7 @@
    "usado_por_arquivos": [
     "src/components/compliance/TrilhaTable.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useTrilhaDecisoesRegime.ts",

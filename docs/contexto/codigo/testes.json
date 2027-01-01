@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1156,
+ "total": 1157,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1013
+  "unit": 1014
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 764
+   "arquivos": 765
   },
   {
    "padrao": "outro",
@@ -3379,6 +3379,16 @@
     "src/hooks/useAnomaliaPreferences.ts"
    ],
    "casos": 21
+  },
+  {
+   "arquivo": "src/hooks/__tests__/auditoria-financeira-telas.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/useAuditoriaLancamentos.ts",
+    "src/hooks/useTrilhaAuditoria.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/AuthProvider.papel.test.tsx",
@@ -10745,7 +10755,7 @@
   "src/hooks/useAuditLog.ts": 1,
   "src/hooks/useAuditoriaCompliance.ts": 1,
   "src/hooks/useAuditoriaIA.ts": 1,
-  "src/hooks/useAuditoriaLancamentos.ts": 1,
+  "src/hooks/useAuditoriaLancamentos.ts": 2,
   "src/hooks/useAuth.tsx": 5,
   "src/hooks/useAuthValidation.ts": 2,
   "src/hooks/useBenchmarksSetoriais.ts": 1,
@@ -10868,7 +10878,7 @@
   "src/hooks/useSplitPayment.ts": 2,
   "src/hooks/useSsoDomainResolver.ts": 1,
   "src/hooks/useTributosDetalhadosSimulacao.ts": 1,
-  "src/hooks/useTrilhaAuditoria.ts": 1,
+  "src/hooks/useTrilhaAuditoria.ts": 2,
   "src/hooks/useTrilhaDecisoesRegime.ts": 1,
   "src/hooks/useUrlPage.ts": 1,
   "src/hooks/useUrlTab.ts": 1,

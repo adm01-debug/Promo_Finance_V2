@@ -906,6 +906,7 @@
     "evidencias_pacotes",
     "frontend_error_logs",
     "frontend_performance_logs",
+    "profiles",
     "tax_audit_trail",
     "user_empresas",
     "user_roles",
@@ -931,7 +932,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -5229,6 +5230,7 @@
     "notas_fiscais",
     "partidas_contabeis",
     "plano_contas",
+    "profiles",
     "regras_contabilizacao_automatica",
     "regras_roteamento_financeiro",
     "simulacao_tributos_detalhados",
@@ -5271,7 +5273,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 291
+   "arquivos_puxados": 292
   },
   {
    "protegida": false,
