@@ -86684,9 +86684,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.avisa_ausencia",
@@ -88698,9 +88702,13 @@
             {
               "file": "supabase/migrations/20261229190300_ocorrencia_segura_o_saldo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.liberar_parcelas",
@@ -89934,9 +89942,13 @@
             {
               "file": "supabase/migrations/20261229190100_soma_por_recebedor_pelo_registro.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "private.contas_pagar_alcada_aprovacao",
@@ -90357,9 +90369,13 @@
             {
               "file": "supabase/migrations/20261229180000_assinatura_dupla_na_ausencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101140100_e273_efetuado_confere_alcada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "private.dupla_avisa"
@@ -100255,7 +100271,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 242,
+          "code_total_files": 243,
           "cron": [],
           "db": [
             "private.categoria_dispensada_so_admin",
@@ -102413,9 +102429,13 @@
             {
               "file": "src/hooks/useAusenciaAlcada.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
