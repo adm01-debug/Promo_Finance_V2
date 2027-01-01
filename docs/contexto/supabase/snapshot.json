@@ -101159,10 +101159,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/pages/Auth.hooks.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260903001300_add_is_user_locked_function.sql",
               "hits": 1
             },
@@ -101175,7 +101171,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104262,10 +104258,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/pages/Auth.hooks.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260711182305_235d2c5d-ac26-468a-88df-339dbccf4c61.sql",
               "hits": 1
             },
@@ -104274,7 +104266,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

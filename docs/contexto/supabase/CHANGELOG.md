@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 02:20 UTC
+
+- **functions** alterado (2): `public.is_user_locked(_email text)`, `public.reset_failed_attempts(_email text)`
+
 ## 2026-12-31 20:41 UTC
 
 - **functions** alterado (1): `public.registrar_recebimento_titulo(p_conta_receber_id uuid, p_valor numeric, p_data date, p_conta_bancaria_id uuid, p_observacoes text, p_expected_updated_at timestamp with time zone, p_ref_origem text)`
