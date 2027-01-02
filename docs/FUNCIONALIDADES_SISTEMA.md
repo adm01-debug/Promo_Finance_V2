@@ -187,7 +187,7 @@
 
 | Funcionalidade      | Descrição                    | Localização              | Status |
 | ------------------- | ---------------------------- | ------------------------ | ------ |
-| Emissão NFe         | Geração + assinatura digital | `pages/NotasFiscais.tsx` | ✅     |
+| Emissão NFe         | Envio bloqueado (decisão D07)| `pages/NotasFiscais.tsx` | ❌     |
 | Cancelamento NFe    | Fluxo SEFAZ com prazo        | `CancelamentoNFe.tsx`    | ✅     |
 | Contingência        | Modo offline SEFAZ           | `ContingenciaNFe.tsx`    | ✅     |
 | Alertas de rejeição | Códigos SEFAZ explicados     | `AlertasRejeicao.tsx`    | ✅     |
@@ -303,7 +303,7 @@
 | --------------------- | --------------------------------- | -------------------------- | ------ |
 | Onboarding tour       | 8 passos react-joyride            | `OnboardingTour.tsx`       | ✅     |
 | PWA install prompt    | Instalação como app               | `PWAInstallPrompt.tsx`     | ✅     |
-| Offline sync          | Fila de operações offline         | `useOfflineSync`           | ✅     |
+| Offline sync          | Fila só para criar/excluir metas  | `useOfflineSync`           | ✅     |
 | Network status        | Indicador online/offline          | `NetworkStatus.tsx`        | ✅     |
 | Skeletons             | Loading states em todas as listas | shadcn `skeleton`          | ✅     |
 | ErrorBoundary         | Captura de erros globais          | `ErrorBoundary.tsx`        | ✅     |

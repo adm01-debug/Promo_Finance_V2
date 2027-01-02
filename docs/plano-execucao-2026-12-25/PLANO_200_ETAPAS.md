@@ -1456,6 +1456,8 @@ graph LR
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
 
+**Resultado em 2027-01-02 (parcial):** E006, E007, E010, E011 e E013 conferidas no código. E008, E009, E014 e E015 estavam incompletas e foram corrigidas (E015 depende de publicar a migration `20270101250000`). E012: a função responde (405/422, e não 404) e a mensagem de link inválido foi corrigida; a página em produção não abriu (`503 DEPLOYMENT_PAUSED`). E016 segue pendente até o site voltar e a conferência em produção ser feita.
+
 ---
 
 ## Onda 2 — O imposto calculado e mostrado bate com a regra oficial (E017–E033)

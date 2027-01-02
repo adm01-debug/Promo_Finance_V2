@@ -34,7 +34,6 @@ export function JustificarDivergencia({ documento, onGravar }: Props) {
         aria-label={`Justificativa do documento ${documento}`}
         value={texto}
         maxLength={500}
-        autoFocus
         onChange={(e) => setTexto(e.target.value)}
       />
       <Button size="sm" type="submit" disabled={gravando || !texto.trim()}>
