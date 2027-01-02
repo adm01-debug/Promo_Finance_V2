@@ -13,6 +13,7 @@ import {
   type OperacaoParaConciliacao,
 } from '@/lib/conciliacao-tributaria';
 import { parseDateOnly } from '@/lib/formatters';
+import { lerMarcacoes } from '@/lib/tributario/marcacoes';
 
 export interface DiferencaConciliacao {
   id: string;
@@ -182,6 +183,21 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
         })
       );
 
+      if (empresaValida) {
+        try {
+          const marcas = await lerMarcacoes([empresaId!]);
+          for (const d of novasDivergencias) {
+            const marca = marcas.get(d.id);
+            if (marca) {
+              d.status = 'justificado';
+              d.justificativa = marca.dados.justificativa;
+            }
+          }
+        } catch {
+          toast.error('Não foi possível ler as justificativas já gravadas');
+        }
+      }
+
       setDivergencias(novasDivergencias);
       return novasDivergencias;
     },
@@ -209,12 +225,12 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
     const texto = justificativa.trim();
     if (!texto) {
       toast.error('Informe a justificativa');
-      return;
+      return false;
     }
     // A trilha é por empresa: com "todas", não há onde registrar.
     if (!empresaValida) {
       toast.error('Selecione uma empresa para registrar a justificativa');
-      return;
+      return false;
     }
 
     const {
@@ -240,7 +256,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
 
     if (error) {
       toast.error('Não foi possível gravar a justificativa: ' + error.message);
-      return;
+      return false;
     }
 
     setDivergencias((prev) =>
@@ -249,6 +265,7 @@ export function useConciliacaoTributaria(empresaId?: string, competencia?: strin
       )
     );
     toast.success('Divergência justificada');
+    return true;
   };
 
   // Resumo

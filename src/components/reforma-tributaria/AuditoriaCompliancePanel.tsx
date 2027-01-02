@@ -12,6 +12,8 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { useAuditoriaCompliance } from '@/hooks/useAuditoriaCompliance';
+import { useAuth } from '@/hooks/useAuth';
+import { PAPEIS_QUE_MARCAM } from '@/lib/tributario/marcacoes';
 import { formatCurrency } from '@/lib/formatters';
 import type { EscopoEmpresas } from '@/lib/escopoEmpresa';
 
@@ -23,6 +25,7 @@ interface Props {
 export function AuditoriaCompliancePanel({ empresaId }: Props) {
   const { achamentos, resumo, isExecutando, executarAuditoria, resolverAchamento } =
     useAuditoriaCompliance(empresaId);
+  const podeMarcar = useAuth().hasRole(PAPEIS_QUE_MARCAM);
 
   const getSeverityBadge = (severity: string) => {
     switch (severity) {
@@ -124,7 +127,8 @@ export function AuditoriaCompliancePanel({ empresaId }: Props) {
                         <p className="text-sm font-medium">Recomendação:</p>
                         <p className="text-sm">{item.recomendacao}</p>
                       </div>
-                      {item.status === 'pendente' && (
+                      {item.status === 'resolvido' && <Badge variant="outline">Resolvido</Badge>}
+                      {item.status === 'pendente' && podeMarcar && (
                         <Button size="sm" onClick={() => resolverAchamento(item.id)}>
                           Marcar como resolvido
                         </Button>
