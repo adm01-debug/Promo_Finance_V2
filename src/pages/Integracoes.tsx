@@ -31,10 +31,14 @@ import { WebhookReplayPanel } from '@/components/integracoes/WebhookReplayPanel'
 import { Separator } from '@/components/ui/separator';
 import { Link } from 'react-router-dom';
 
+// E014: não há API pública para parceiros. A aba e o contador ficam escondidos até
+// existir; o código (DocumentacaoAPI e endpoints-api) continua no lugar.
+const API_PUBLICA_DISPONIVEL: boolean = false;
+
 const INTEGRACOES_TABS = [
   'open-finance',
   'whatsapp',
-  'api-docs',
+  ...(API_PUBLICA_DISPONIVEL ? (['api-docs'] as const) : []),
   'credentials',
   'simulation',
   'reprocessar',
@@ -104,12 +108,16 @@ export default function Integracoes() {
       icon: RefreshCw,
       color: 'text-warning',
     },
-    {
-      label: 'Endpoints documentados',
-      value: String(ENDPOINTS_API.length),
-      icon: Code2,
-      color: 'text-primary',
-    },
+    ...(API_PUBLICA_DISPONIVEL
+      ? [
+          {
+            label: 'Endpoints documentados',
+            value: String(ENDPOINTS_API.length),
+            icon: Code2,
+            color: 'text-primary',
+          },
+        ]
+      : []),
     {
       label: 'Requisições/24h',
       value: '—',
@@ -166,9 +174,8 @@ export default function Integracoes() {
       </motion.div>
 
       <p className="-mt-2 text-xs text-muted-foreground">
-        Contagens derivadas dos conectores listados abaixo; endpoints são os documentados na aba API
-        &amp; Webhooks. O tráfego por integração ainda não é instrumentado — por isso
-        &quot;Requisições/24h&quot; aparece vazio.
+        Contagens derivadas dos conectores listados abaixo. O tráfego por integração ainda não é
+        instrumentado — por isso &quot;Requisições/24h&quot; aparece vazio.
       </p>
 
       {/* Quick List */}
@@ -239,9 +246,11 @@ export default function Integracoes() {
             <TabsTrigger value="whatsapp" className="gap-2 rounded-lg">
               <Phone className="h-4 w-4" /> WhatsApp Config
             </TabsTrigger>
-            <TabsTrigger value="api-docs" className="gap-2 rounded-lg">
-              <Code2 className="h-4 w-4" /> API & Webhooks
-            </TabsTrigger>
+            {API_PUBLICA_DISPONIVEL && (
+              <TabsTrigger value="api-docs" className="gap-2 rounded-lg">
+                <Code2 className="h-4 w-4" /> API & Webhooks
+              </TabsTrigger>
+            )}
             <TabsTrigger value="credentials" className="gap-2 rounded-lg">
               <Key className="h-4 w-4" /> Credenciais
             </TabsTrigger>
@@ -261,9 +270,11 @@ export default function Integracoes() {
             <WhatsAppConfigPanel />
           </TabsContent>
 
-          <TabsContent value="api-docs" className="space-y-6">
-            <DocumentacaoAPI />
-          </TabsContent>
+          {API_PUBLICA_DISPONIVEL && (
+            <TabsContent value="api-docs" className="space-y-6">
+              <DocumentacaoAPI />
+            </TabsContent>
+          )}
 
           <TabsContent value="credentials">
             <Card className="border-border/50">

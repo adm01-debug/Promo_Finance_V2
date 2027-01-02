@@ -4,45 +4,45 @@
 
 ## 1. Cabeçalho
 
-| Campo | Valor |
-|---|---|
-| Sistema | Promo Finance V2 (inclui o módulo Tributário) |
-| Repositório | `adm01-debug/Promo_Finance_V2` · base `main` · público |
-| Auditoria usada | `docs/auditoria/orfaos-e-pendencias-2026-12-14/` (README + `itens-213.csv` + `orfaos.csv` + `rotas-sem-menu.csv`) e `docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md`, que sucede a parte de órfãos |
-| HEAD auditado | `786aad68d` (14/12; a auditoria registra revarreduras em `0ce6c919b` e `83ef2262a` e uma atualização em 24/12 pela #1363) |
-| HEAD conferido pelo plano | `479ab2a06` (25/12 02:34 -03) — 131 commits e 506 arquivos depois do HEAD auditado, conferidos item a item no código e por consulta somente-leitura em produção |
-| HEAD no fechamento do plano | `c42dd8c80` (25/12; 1 commit a mais, a #1331, que só acrescenta o gate de colisão de migration) |
-| Itens da auditoria | 213 no total · 68 resolvidos na própria auditoria · 145 abertos em 14/12 |
-| Itens em aberto em 25/12 | **126** (19 dos 145 foram resolvidos depois da auditoria) + **13 órfãos** de código (2 bloqueados, 10 substituídos, 1 morto) |
-| Etapas | **200** — E001–E005 preparação · E006–E190 execução em 9 ondas · E191–E200 fechamento |
-| Etapas R3 (aprovação humana) | 78 |
-| Decisões pendentes | 32 (seção 3) |
-| Agentes executores | agentes de IA, sem nome definido |
+| Campo                        | Valor                                                                                                                                                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sistema                      | Promo Finance V2 (inclui o módulo Tributário)                                                                                                                                                         |
+| Repositório                  | `adm01-debug/Promo_Finance_V2` · base `main` · público                                                                                                                                                |
+| Auditoria usada              | `docs/auditoria/orfaos-e-pendencias-2026-12-14/` (README + `itens-213.csv` + `orfaos.csv` + `rotas-sem-menu.csv`) e `docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md`, que sucede a parte de órfãos |
+| HEAD auditado                | `786aad68d` (14/12; a auditoria registra revarreduras em `0ce6c919b` e `83ef2262a` e uma atualização em 24/12 pela #1363)                                                                             |
+| HEAD conferido pelo plano    | `479ab2a06` (25/12 02:34 -03) — 131 commits e 506 arquivos depois do HEAD auditado, conferidos item a item no código e por consulta somente-leitura em produção                                       |
+| HEAD no fechamento do plano  | `c42dd8c80` (25/12; 1 commit a mais, a #1331, que só acrescenta o gate de colisão de migration)                                                                                                       |
+| Itens da auditoria           | 213 no total · 68 resolvidos na própria auditoria · 145 abertos em 14/12                                                                                                                              |
+| Itens em aberto em 25/12     | **126** (19 dos 145 foram resolvidos depois da auditoria) + **13 órfãos** de código (2 bloqueados, 10 substituídos, 1 morto)                                                                          |
+| Etapas                       | **200** — E001–E005 preparação · E006–E190 execução em 9 ondas · E191–E200 fechamento                                                                                                                 |
+| Etapas R3 (aprovação humana) | 78                                                                                                                                                                                                    |
+| Decisões pendentes           | 32 (seção 3)                                                                                                                                                                                          |
+| Agentes executores           | agentes de IA, sem nome definido                                                                                                                                                                      |
 
 **Por que 200 etapas:** a conta por item deu mais que 200; etapas de mesmo arquivo e mesmo tipo foram agrupadas e migration + aplicação ficaram na mesma etapa (neste repositório as duas são a mesma PR), sem etapa de enchimento.
 
 **Auditorias existentes e por que esta foi a usada.** O repositório tem uma linhagem de cinco documentos sobre o mesmo assunto. Cada um sucede o anterior; o plano usa o último e trata os outros como linhagem substituída:
 
-| Documento | Tamanho | HEAD | Situação |
-|---|---|---|---|
-| `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` (PR 149) | 149 KB | `1897442` | substituída — o próprio cabeçalho diz "documento histórico — não trate os PARCIAL daqui como fila de trabalho" |
-| `docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md` (PR 480) | 597 KB | `a406e99` | substituída — o cabeçalho diz que "não deve ser usada como lista de pendências" |
-| `docs/auditoria/AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md` + `.itens.json.gz` | 53 KB + 235 KB | `1a48b2d` | substituída — 1.589 entradas (≈760 únicas) que a auditoria de 14/12 consolidou em 213 itens |
-| `docs/auditoria/orfaos-e-pendencias-2026-12-14/` | 453 KB + anexos | `786aad68d` | **usada** — 213 itens com veredito de um segundo agente ("cético") e conferência em produção |
-| `docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md` | 39 KB | varredura de 17/12 | **usada** para os órfãos (43 arquivos, por grafo de imports) |
+| Documento                                                                   | Tamanho         | HEAD               | Situação                                                                                                       |
+| --------------------------------------------------------------------------- | --------------- | ------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `docs/AUDITORIA_PLANEJADO_X_EXECUTADO_2026-10-12.md` (PR 149)               | 149 KB          | `1897442`          | substituída — o próprio cabeçalho diz "documento histórico — não trate os PARCIAL daqui como fila de trabalho" |
+| `docs/auditoria/AUDITORIA_PLANEJADO_X_IMPLEMENTADO_2026-11-20.md` (PR 480)  | 597 KB          | `a406e99`          | substituída — o cabeçalho diz que "não deve ser usada como lista de pendências"                                |
+| `docs/auditoria/AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md` + `.itens.json.gz` | 53 KB + 235 KB  | `1a48b2d`          | substituída — 1.589 entradas (≈760 únicas) que a auditoria de 14/12 consolidou em 213 itens                    |
+| `docs/auditoria/orfaos-e-pendencias-2026-12-14/`                            | 453 KB + anexos | `786aad68d`        | **usada** — 213 itens com veredito de um segundo agente ("cético") e conferência em produção                   |
+| `docs/auditoria/ORFAOS_CLASSIFICADOS_2026-12-17.md`                         | 39 KB           | varredura de 17/12 | **usada** para os órfãos (43 arquivos, por grafo de imports)                                                   |
 
 **Arquivos lidos (autoverificação, item 1).**
 
-| Arquivo | Tamanho | Leitura |
-|---|---|---|
-| `orfaos-e-pendencias-2026-12-14/README.md` | 453.100 bytes · 692 linhas | linhas 1–239, 528–602 e 674–693 lidas direto; as tabelas das Partes 2 e 4 (linhas 240–527 e 603–673) foram lidas pelo CSV abaixo, que traz as mesmas linhas |
-| `orfaos-e-pendencias-2026-12-14/itens-213.csv` | 231.604 bytes · 213 itens | 145 abertos: todas as colunas; 68 resolvidos: chave, título, situação e PR |
-| `orfaos-e-pendencias-2026-12-14/orfaos.csv` | 14.942 bytes · 55 linhas | inteiro |
-| `orfaos-e-pendencias-2026-12-14/rotas-sem-menu.csv` | 4.413 bytes · 11 linhas | inteiro |
-| `orfaos-e-pendencias-2026-12-14/evidencia-grep-orfaos.txt` e `metodo/` (6 arquivos) | 17.963 + 7.802 bytes | lidos em parte — são o log bruto de `grep` e os scripts do método; não trazem itens |
-| `ORFAOS_CLASSIFICADOS_2026-12-17.md` | 38.797 bytes | inteiro |
-| `AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md` | 53.460 bytes · 823 linhas | inteiro (linhagem) |
-| Auditorias de 12/10 e 20/11 | 149 KB e 597 KB | só cabeçalho e estrutura (linhagem substituída) |
+| Arquivo                                                                             | Tamanho                    | Leitura                                                                                                                                                     |
+| ----------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `orfaos-e-pendencias-2026-12-14/README.md`                                          | 453.100 bytes · 692 linhas | linhas 1–239, 528–602 e 674–693 lidas direto; as tabelas das Partes 2 e 4 (linhas 240–527 e 603–673) foram lidas pelo CSV abaixo, que traz as mesmas linhas |
+| `orfaos-e-pendencias-2026-12-14/itens-213.csv`                                      | 231.604 bytes · 213 itens  | 145 abertos: todas as colunas; 68 resolvidos: chave, título, situação e PR                                                                                  |
+| `orfaos-e-pendencias-2026-12-14/orfaos.csv`                                         | 14.942 bytes · 55 linhas   | inteiro                                                                                                                                                     |
+| `orfaos-e-pendencias-2026-12-14/rotas-sem-menu.csv`                                 | 4.413 bytes · 11 linhas    | inteiro                                                                                                                                                     |
+| `orfaos-e-pendencias-2026-12-14/evidencia-grep-orfaos.txt` e `metodo/` (6 arquivos) | 17.963 + 7.802 bytes       | lidos em parte — são o log bruto de `grep` e os scripts do método; não trazem itens                                                                         |
+| `ORFAOS_CLASSIFICADOS_2026-12-17.md`                                                | 38.797 bytes               | inteiro                                                                                                                                                     |
+| `AUDITORIA_PENDENCIAS_DOCS_2026-12-05.md`                                           | 53.460 bytes · 823 linhas  | inteiro (linhagem)                                                                                                                                          |
+| Auditorias de 12/10 e 20/11                                                         | 149 KB e 597 KB            | só cabeçalho e estrutura (linhagem substituída)                                                                                                             |
 
 **Limites deste plano — o que não foi verificado e por quê.**
 
@@ -360,19 +360,19 @@ Como este repositório funciona (necessário para cumprir os checklists):
 
 ## 5. Mapa de ondas
 
-| Onda | Objetivo de negócio | Etapas | Depende de | Paralelismo |
-|---|---|---|---|---|
-| Preparação | Confirmar o terreno: HEAD, acessos e as três medições que destravam o resto | E001–E005 (5) | — | sequencial |
-| Onda 1 | Nenhuma tela ou documento promete o que o sistema não faz | E006–E016 (11) | E001, E004 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E016 fecha a onda |
-| Onda 2 | O imposto calculado e mostrado bate com a regra oficial | E017–E033 (17) | E001, E005 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E033 fecha a onda |
-| Onda 3 | As rotinas, integrações e deploys que deveriam rodar passam a rodar e a avisar quando falham | E034–E057 (24) | E001, E003–E005 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E057 fecha a onda |
-| Onda 4 | O que foi construído e ficou solto é ligado ou sai do código | E058–E065 (8) | E001, E004–E005, E034 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E065 fecha a onda |
-| Onda 5 | O banco do repositório volta a ser o de produção e o CI passa a barrar o que hoje escapa | E066–E094 (29) | E001–E002, E005, E036 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E094 fecha a onda |
-| Onda 6 | Cada empresa só vê e altera o que é dela, e o acesso de produção fica protegido | E095–E125 (31) | E002, E005, E039, E043, E083 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E125 fecha a onda |
-| Onda 7 | Títulos, caixa, cobrança e contabilidade fecham sem duplicar, sem sumir e com rastro | E126–E160 (35) | E005, E031, E034, E038, E043, E053 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E160 fecha a onda |
-| Onda 8 | Obrigações fiscais e NF-e: completar o que falta e executar o que depender das decisões do dono | E161–E181 (21) | E006–E008, E021–E022, E024, E029, E032, E038, E050 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E181 fecha a onda |
-| Onda 9 | Limpar as sobras que só saem com aprovação: funções, chaves, colunas e tabelas sem uso | E182–E190 (9) | E014, E038, E044, E068 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E190 fecha a onda |
-| Fechamento | Corrigir a documentação que a auditoria apontou como falsa e fechar o inventário | E191–E200 (10) | E016, E033, E056–E057, E065, E078, E094, E122, E125, E160, E181, E190 | sequencial |
+| Onda       | Objetivo de negócio                                                                             | Etapas         | Depende de                                                            | Paralelismo                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Preparação | Confirmar o terreno: HEAD, acessos e as três medições que destravam o resto                     | E001–E005 (5)  | —                                                                     | sequencial                                                                                             |
+| Onda 1     | Nenhuma tela ou documento promete o que o sistema não faz                                       | E006–E016 (11) | E001, E004                                                            | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E016 fecha a onda |
+| Onda 2     | O imposto calculado e mostrado bate com a regra oficial                                         | E017–E033 (17) | E001, E005                                                            | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E033 fecha a onda |
+| Onda 3     | As rotinas, integrações e deploys que deveriam rodar passam a rodar e a avisar quando falham    | E034–E057 (24) | E001, E003–E005                                                       | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E057 fecha a onda |
+| Onda 4     | O que foi construído e ficou solto é ligado ou sai do código                                    | E058–E065 (8)  | E001, E004–E005, E034                                                 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E065 fecha a onda |
+| Onda 5     | O banco do repositório volta a ser o de produção e o CI passa a barrar o que hoje escapa        | E066–E094 (29) | E001–E002, E005, E036                                                 | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E094 fecha a onda |
+| Onda 6     | Cada empresa só vê e altera o que é dela, e o acesso de produção fica protegido                 | E095–E125 (31) | E002, E005, E039, E043, E083                                          | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E125 fecha a onda |
+| Onda 7     | Títulos, caixa, cobrança e contabilidade fecham sem duplicar, sem sumir e com rastro            | E126–E160 (35) | E005, E031, E034, E038, E043, E053                                    | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E160 fecha a onda |
+| Onda 8     | Obrigações fiscais e NF-e: completar o que falta e executar o que depender das decisões do dono | E161–E181 (21) | E006–E008, E021–E022, E024, E029, E032, E038, E050                    | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E181 fecha a onda |
+| Onda 9     | Limpar as sobras que só saem com aprovação: funções, chaves, colunas e tabelas sem uso          | E182–E190 (9)  | E014, E038, E044, E068                                                | paralelizáveis entre si conforme o campo "Onda / ordem" de cada etapa; a verificação E190 fecha a onda |
+| Fechamento | Corrigir a documentação que a auditoria apontou como falsa e fechar o inventário                | E191–E200 (10) | E016, E033, E056–E057, E065, E078, E094, E122, E125, E160, E181, E190 | sequencial                                                                                             |
 
 ### Diagramas de dependência por onda
 
@@ -1180,7 +1180,6 @@ graph LR
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
-
 ---
 
 ## Onda 1 — Nenhuma tela ou documento promete o que o sistema não faz (E006–E016)
@@ -1455,6 +1454,7 @@ graph LR
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
+**Resultado em 2027-01-02 (parcial):** E006, E007, E010, E011 e E013 conferidas no código. E008, E009, E014 e E015 estavam incompletas e foram corrigidas (E015 depende de publicar a migration `20270101250000`). E012: a função responde (405/422, e não 404) e a mensagem de link inválido foi corrigida; a página em produção não abriu (`503 DEPLOYMENT_PAUSED`). E016 segue pendente até o site voltar e a conferência em produção ser feita.
 
 ---
 
@@ -1892,7 +1892,6 @@ graph LR
 - **Evidência a anexar no fechamento:** saídas do checklist e a decisão de fluxo.
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
-
 
 ---
 
@@ -2512,7 +2511,6 @@ graph LR
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
-
 ---
 
 ## Onda 4 — O que foi construído e ficou solto é ligado ou sai do código (E058–E065)
@@ -2731,7 +2729,6 @@ graph LR
 - **Evidência a anexar no fechamento:** saídas do checklist e a decisão de fluxo.
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
-
 
 ---
 
@@ -3453,7 +3450,6 @@ graph LR
 - **Evidência a anexar no fechamento:** saídas do checklist e a decisão de fluxo.
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
-
 
 ---
 
@@ -4219,7 +4215,6 @@ graph LR
 - **Evidência a anexar no fechamento:** saídas do checklist e a decisão de fluxo.
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
-
 
 ---
 
@@ -5122,7 +5117,6 @@ graph LR
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
-
 ---
 
 ## Onda 8 — Obrigações fiscais e NF-e: completar o que falta e executar o que depender das decisões do dono (E161–E181)
@@ -5644,7 +5638,6 @@ graph LR
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
-
 ---
 
 ## Onda 9 — Limpar as sobras que só saem com aprovação: funções, chaves, colunas e tabelas sem uso (E182–E190)
@@ -5876,7 +5869,6 @@ graph LR
 - **Rollback:** não se aplica (somente leitura).
 - **Se travar:** marcar `⛔ bloqueada — motivo` aqui e no CSV, não pular para etapa dependente e não ampliar o escopo.
 
-
 ---
 
 ## Fechamento — Corrigir a documentação que a auditoria apontou como falsa e fechar o inventário (E191–E200)
@@ -6098,147 +6090,147 @@ graph LR
 
 Uma linha por ID em aberto. "Etapas" lista todas as etapas de trabalho que tocam o ID; "Fecha em" é a etapa cujo checklist traz o item `Inventário atualizado`. As verificações de onda e as etapas E198–E200 conferem todos os IDs e não aparecem aqui. A coluna "Risco" é o maior risco entre as etapas do ID. `🔄` = houve commit ou PR aberta depois do HEAD auditado; a primeira ação da etapa é revalidar.
 
-| ID | Item (resumo) | Classificação em 25/12 | Risco | Etapas | Fecha em |
-|---|---|---|---|---|---|
-| BD-05 | O repositório não descreve o banco de produção: tabelas, policies, views, funções, FKs e índices divergem ou foram fe… | 🟨 Parcial | R3 | E005, E066–E068 | E068 |
-| BD-06 | Colunas divergentes entre o repositório e produção, inclusive tipos numéricos e colunas fiscais | ⚠️ Não verificável | R3 | E066, E069 | E069 |
-| BD-08 | Sem gate de CI que barre migration mergeada e não aplicada no banco | 🟦 Órfão (falta ligar) · 🔄 | R3 | E001, E005, E036–E037 | E037 |
-| BD-09 | Backup/PITR não confirmado e restore nunca testado, sem plano de recuperação de desastre | ❌ Não iniciado (bloqueado por terceiro) | R3 | E002, E078, E197 | E197 |
-| BD-12 | Constraints CHECK/UNIQUE/FK divergentes entre o repositório e produção | 🟨 Parcial | R3 | E066, E070–E071 | E071 |
-| BD-13 | Sobrecargas conflitantes de funções RPC (watch_cron_failures, can_access_saved_filter) | 🟨 Parcial | R3 | E073 | E073 |
-| BD-14 | Funções de limpeza: o repositório versiona stubs e a produção tem o corpo real | 🟨 Parcial · 🔄 | R3 | E001, E074 | E074 |
-| BD-15 | Tabelas de auditoria e de histórico de cobrança sem nenhuma FK | 🟨 Parcial | R3 | E070–E071 | E071 |
-| BD-16 | Embeddings PostgREST sem FK garantida (profiles em auditoria e no SCIM, boletos) e types.ts defasado em relação à pro… | 🟨 Parcial | R3 | E071–E072 | E072 |
-| BD-17 | Particionamento de audit_logs/frontend_error_logs declarado no repo, mas não em produção; há partições órfãs | 🟨 Parcial | R3 | E187–E188 | E188 |
-| BD-18 | Migrations fora do padrão de nome, incluindo seed de dados de teste | ❌ Não iniciado (decisão do dono) | R3 | E189 | E189 |
-| BD-19 | Funções SQL de dinheiro sem versionamento por domínio nem teste pgTAP | 🟦 Órfão (falta ligar) | R3 | E075–E076 | E076 |
-| BD-20 | Não existe staging: os secrets STAGING_* não existem e o deploy vai direto para produção, sem healthcheck pós-corte | ❌ Não iniciado (bloqueado por terceiro) | R3 | E077 | E077 |
-| CX-06 | Sugestões automáticas de conciliação são um stub vazio, e a edge responde ok:true | 🟨 Parcial | R3 | E052–E053 | E053 |
-| CX-07 | Open Finance sem provedor homologado (a edge responde 503), embora o CHANGELOG e a documentação digam que funciona | ❌ Não iniciado (bloqueado por terceiro) | R0 | E006, E180 | E180 |
-| CX-09 | Importação de extrato sem idempotência no banco (FITID/chave sem UNIQUE) | 🟨 Parcial | R3 | E144–E145 | E145 |
-| CX-10 | Conciliação limitada a 500 transações, sem paginação | 🟨 Parcial | R1 | E146 | E146 |
-| CI-04 | Gates SQL de integridade e de isolamento entre empresas (16_isolamento, 09_views e outros) fora do CI | 🟦 Órfão (falta ligar) | R3 | E079–E080 | E080 |
-| CI-06 | A Vercel publica em produção independente do CI, e nenhum job verifica o deploy nem testa o Preview | ❌ Não iniciado | R3 | E056, E194 | E194 |
-| CI-07 | 19 de 30 specs E2E fora dos gates (incluindo contas a pagar, conciliação e SPED), specs com credencial pulam e há ass… | 🟨 Parcial | R3 | E081–E082 | E082 |
-| CI-09 | Imports de CDN externo (deno.land) em 78 funções, incluindo zod v3, contra a regra npm:/jsr: | 🟨 Parcial | R2 | E083–E084 | E084 |
-| CI-10 | O deploy de Edge Functions não roda smoke pós-deploy, não é guiado por diff e a lista omite 4 funções (incl. XML de N… | 🟦 Órfão (falta ligar) | R3 | E035 | E035 |
-| CI-11 | Gates de CI fracos: E2E contra dev server, CI sem lint:strict e cobertura sem include | 🟨 Parcial | R1 | E085 | E085 |
-| CI-12 | Contratos de Edge sem teste HTTP real (34 de 106 têm teste; proxies críticos como bling-proxy não têm) | 🟦 Órfão (falta ligar) | R3 | E086–E087 | E087 |
-| CI-13 | CI Deno parcial: deno check em allowlist, --no-lock, --no-check na integração e lint com regras excluídas | 🟨 Parcial | R3 | E088–E089 | E089 |
-| CI-14 | O required check de integração chama sso-test-login em produção | 🟨 Parcial | R3 | E090 | E090 |
-| CI-15 | Os E2E de cobrança e da reforma tributária só renderizam ou conferem títulos, sem percorrer o fluxo | 🟨 Parcial | R1 | E091 | E091 |
-| CI-16 | Segredos do Vault para o deploy controlado de Edge (29) sem confirmação | ⚠️ Não verificável | R3 | E002–E003, E038 | E038 |
-| COB-01 | Fila de cobrança sem a RPC processar_fila_cobrancas em produção e sem cron | 🟦 Órfão (falta ligar) · 🔄 | R3 | E001, E041–E042 | E042 |
-| COB-03 | Cobrança por WhatsApp sem provedor real: só links wa.me, a configuração não salva e a régua não manda mensagem | ❌ Não iniciado (decisão do dono) · 🔄 | R3 | E001, E149–E150 | E150 |
-| COB-06 | Webhook Asaas: pagamento sem título local é marcado como processado e se perde; não existe baixa automática (handle_a… | 🟨 Parcial · 🔄 | R2 | E001, E043 | E043 |
-| COB-07 | Régua de cobrança sem UI para confirmar envio, editar etapa e ver status e contas vencidas | 🟦 Órfão (falta ligar) · 🔄 | R1 | E001, E060 | E060 |
-| COB-09 | Cobrança por SMS marcada como pronta, mas aparece 'em breve' | 🟦 Órfão (falta ligar) | R1 | E151 | E151 |
-| COB-11 | Número de boleto gerado no cliente (último + 1), sem UNIQUE no banco | 🟨 Parcial | R3 | E147–E148 | E148 |
-| COB-12 | Emissão de boleto pelo Banco Inter não implementada | ❌ Não iniciado (bloqueado por terceiro) | R3 | E152–E154 | E154 |
-| CT-01 | Sem trava de período contábil fechado | ❌ Não iniciado | R3 | E141–E142 | E142 |
-| CT-02 | Contabilização automática sem unicidade por origem (risco de lançamento contábil em dobro) | 🟨 Parcial | R3 | E143 | E143 |
-| CP-02 | Status de título fora de um vocabulário canônico ('pago'/'recebido'/sinônimos): telas, views e o CHECK enxergam subco… | 🟨 Parcial | R3 | E126–E127 | E127 |
-| CP-03 | valor_pago/valor_recebido têm vários escritores (gatilho, conciliação, diálogos e baixa em massa) que se sobrescrevem | 🟨 Parcial · 🔄 | R2 | E001, E043, E128–E129 | E129 |
-| CP-04 | Não há máquina de estados nos títulos: um título pago pode virar cancelado, e um cancelado pode voltar a pendente | 🟨 Parcial | R2 | E129 | E129 |
-| CP-05 | Exclusão física de contas a pagar e a receber, sem soft delete nem cancelamento com motivo | 🟨 Parcial | R3 | E130–E131 | E131 |
-| CP-06 | Não existe estorno de pagamento nem nota de crédito | ❌ Não iniciado | R3 | E132–E134 | E134 |
-| CP-08 | Contas a pagar sem proteção contra duplicidade: faltam idempotency_key, o escritor de bloqueios_duplicidade e os índi… | 🟨 Parcial | R3 | E135 | E135 |
-| CP-09 | Pagamento direto sem segregação de funções (a SoD só vale na aprovação) | ❌ Não iniciado (decisão do dono) | R3 | E136 | E136 |
-| CP-11 | KPIs de contas a pagar/receber calculados no navegador, baixando a view inteira | 🟦 Órfão (falta ligar) | R1 | E137 | E137 |
-| CP-13 | A checagem de 'precisa de aprovação' e a edição de nível do fluxo de aprovação não estão ligadas a nenhuma tela | 🟦 Órfão (falta ligar) · 🔄 | R0 | E001, E059 | E059 |
-| CP-14 | Portal do cliente: os tokens são gerados, mas nenhuma rota ou edge os consome | 🟦 Órfão (falta ligar) · 🔄 | R3 | E001, E004, E012, E034 | E034 |
-| CP-15 | Indexadores do BCB (Selic, IPCA, PTAX) inexistentes | ❌ Não iniciado | R3 | E138–E140 | E140 |
-| FIS-03 | Apuração mensal de IBS/CBS soma as notas de compra como débito (notas_fiscais não tem coluna de direção) | 🟨 Parcial | R3 | E018–E019 | E019 |
-| FIS-04 | Split payment ativado antes do ato conjunto: o botão 'Processar' grava status processado com protocolo fabricado | 🟨 Parcial | R1 | E017 | E017 |
-| FIS-06 | O motor ignora a base de cálculo oficial: usa valorOperacao cru, e base-calculo.ts não está ligado ao motor | 🟦 Órfão (falta ligar) | R1 | E020–E021 | E021 |
-| FIS-07 | Reduções de alíquota fixas no código por regime (ZFM 100/100, artigos errados) em vez do catálogo cClassTrib | 🟨 Parcial | R1 | E022 | E022 |
-| FIS-08 | Tabelas paralelas de alíquotas com valores errados (CBS 8,8 / IBS 17,8) em edges, hooks e telas, fora do cronograma o… | 🟨 Parcial · 🔄 | R2 | E001, E023–E024 | E024 |
-| FIS-14 | SPED EFD-Contribuições incompleto no front e na edge: o arquivo não é transmissível, mas a tela mostra sucesso | 🟨 Parcial | R2 | E008, E161–E163 | E163 |
-| FIS-15 | CNPJ alfanumérico rejeitado: a edge e o hook cnpja-lookup apagam as letras, e a constraint do banco só aceita 14 dígi… | 🟨 Parcial | R3 | E030–E031 | E031 |
-| FIS-16 | Dinheiro sem helper central de centavos, e datas fiscais ainda com toISOString().slice(0,10) | 🟨 Parcial | R1 | E027 | E027 |
-| FIS-17 | Tabelas tributárias de design conflitante não convergidas (decisão pendente) | ❌ Não iniciado | R3 | E185–E186 | E186 |
-| FIS-20 | EFD-IBS/CBS, DCTF e PER/DCOMP aparecem como 'Em breve', sem gerador, e o processamento é simulado | ❌ Não iniciado | R1 | E008, E164–E165 | E165 |
-| FIS-21 | Transmissão de PER/DCOMP e da apuração (SPED/eSocial) indisponível, com o botão de transmitir ativo e falhando sempre | 🟨 Parcial | R1 | E007, E166 | E166 |
-| FIS-22 | Formulários de cliente, fornecedor e empresa não validam CPF/CNPJ | 🟨 Parcial | R1 | E029 | E029 |
-| FIS-23 | Tributos residuais e créditos sem arredondamento, e o crédito não usa a alíquota de origem | 🟨 Parcial | R1 | E028 | E028 |
-| FIS-26 | As calculadoras não usam as alíquotas de referência do catálogo, e não há resolução por UF/município | 🟦 Órfão (falta ligar) · 🔄 | R1 | E001, E025–E026 | E026 |
-| FIS-27 | O motor não trata monofasia/diferimento de IBS/CBS nem compras governamentais | ❌ Não iniciado | R1 | E167–E168 | E168 |
-| FIS-28 | Simples Nacional na reforma não implementado: faixas oficiais, atividades, tpRegimeIBSCBS e alíquotas efetivas | ❌ Não iniciado | R3 | E169–E171 | E171 |
-| FIS-29 | Alertas tributários sem as regras novas (crédito, monofasia, IS) | ❌ Não iniciado | R2 | E172 | E172 |
-| FIS-30 | Os jobs sync-catalogo/aliquota/fundamentação apontam para o host piloto da RFB, e a execução real não foi confirmada | ❌ Não iniciado (bloqueado por terceiro) | R0 | E049 | E049 |
-| FIS-31 | O cron diário de recarga de seeds fiscais não faz nada (NO-OP) | 🟨 Parcial | R3 | E048 | E048 |
-| FIS-32 | Motor tributário duplicado entre o front e a Edge | ❌ Não iniciado | R2 | E173–E174 | E174 |
-| FIS-33 | A constraint faixas_simples_reparticao_soma_chk está NOT VALID (14 linhas legadas inválidas) | 🟨 Parcial | R3 | E032 | E032 |
-| FIS-35 | Sem badge de situação cadastral nem reconsulta de CNPJ no cadastro | 🟦 Órfão (falta ligar) · 🔄 | R0 | E001, E061 | E061 |
-| GOV-02 | AI_RULES com stack errada e índice de memórias com 42 de 54 links quebrados | 🟨 Parcial | R0 | E191 | E191 |
-| GOV-03 | A auditoria de workflows marca como feitos itens que não existem (lint:strict, JUnit, README de CI, triggers) | 🟨 Parcial | R0 | E192 | E192 |
-| GOV-04 | 12 decisões do proprietário (D1-D12) não executadas, incluindo orçamento de IA e staging | ❌ Não iniciado (decisão do dono) | R0 | E196 | E196 |
-| GOV-05 | Branch protection fraca: sem revisão obrigatória, sem histórico linear e sem ruleset | ❌ Não iniciado (decisão do dono) | R3 | E093 | E093 |
-| IA-01 | LOVABLE_API_KEY ausente nos secrets das Edge Functions: IA, OCR, copilotos e assistente especialista falham em produç… | 🟨 Parcial · 🔄 | R3 | E001, E003, E039–E040 | E040 |
-| IA-02 | Rate limit e teto de custo ausentes nas edges de IA (processar-nf-ocr, gerar-acoes-recomendadas e outras) | ❌ Não iniciado (decisão do dono) | R3 | E124 | E124 |
-| INT-03 | Credenciais de Asaas e Bling no Vault com valor placeholder, e segredos de produção alterados fora do git | ❌ Não iniciado (bloqueado por terceiro) | R3 | E003, E038, E184 | E184 |
-| INT-05 | Webhooks aceitam por padrão o HMAC legado, sem timestamp/nonce (sem anti-replay) | 🟦 Órfão (falta ligar) | R3 | E121–E122 | E122 |
-| INT-07 | Autenticação de origem dos webhooks externos não unificada: o Asaas usa checagem própria e o n8n não tem webhook dedi… | 🟦 Órfão (falta ligar) | R2 | E123 | E123 |
-| INT-08 | Outros secrets de produção sem confirmação (CNPJá, Resend, Sentry etc.) | ⚠️ Não verificável | R3 | E002–E003, E038 | E038 |
-| INT-09 | Endereço do Supabase montado à mão em vários pontos do front | 🟦 Órfão (falta ligar) | R1 | E092 | E092 |
-| INT-10 | n8n-callback ainda aceita o segredo estático por padrão (HMAC opcional) e importa zod de CDN; a doc fala em CRON_SECR… | 🟨 Parcial | R3 | E083, E122, E195 | E195 |
-| INT-12 | bling-webhook sem discriminador de empresa: o evento do Bling não é roteado por empresa | ❌ Não iniciado | R2 | E156 | E156 |
-| INT-13 | A consulta de CNPJ depende de um único provedor (CNPJá), sem fallback, cache de origem nem kill-switch | ❌ Não iniciado | R2 | E157 | E157 |
-| INT-14 | Circuit breaker só em memória, com 30 s fixos e só em bling-proxy/asaas-proxy; não há estado de integração indisponív… | ❌ Não iniciado | R3 | E158–E159 | E159 |
-| INT-15 | 8 secrets usados pelas edges estão fora do inventário .env.example | 🟨 Parcial | R0 | E193 | E193 |
-| INT-16 | external-data dá timeout ao listar clientes e fornecedores do banco externo | 🟨 Parcial · 🔄 | R2 | E001, E051 | E051 |
-| INT-17 | A tela documenta uma API REST pública que não existe, e as chaves de API criadas não são validadas por nenhum endpoint | 🟨 Parcial · 🔄 | R3 | E001, E014, E183 | E183 |
-| NF-02 | Emissão, cancelamento, inutilização e contingência de NF-e na SEFAZ não existem, embora o CHANGELOG e a documentação … | ❌ Não iniciado (bloqueado por terceiro) | R2 | E006, E175, E178 | E178 |
-| NF-03 | Não há emissor de NF-e com o grupo IBS/CBS (obrigatório desde 03/08/2026): o payload criar_nfe do Bling não traz IBS/… | ❌ Não iniciado (decisão do dono) | R3 | E175–E176 | E176 |
-| NF-04 | Captação e manifestação de DF-e dependem de certificado A1, e a tabela certificados_digitais não existe em produção | ❌ Não iniciado (bloqueado por terceiro) | R0 | E050 | E050 |
-| NF-05 | A pré-validação IBS/CBS, o CST/cClassTrib por item e o cClassTrib padrão do produto ficam fora do caminho real de emi… | ❌ Não iniciado (bloqueado por terceiro) | R1 | E177 | E177 |
-| NF-06 | Regras fiscais prontas sem consumidor: totalização da NT 2025.002 (rejeição 1091) e CFOP por UF | 🟦 Órfão (falta ligar) | R1 | E177 | E177 |
-| NF-08 | A manifestação do destinatário assina com SHA1 sobre a string crua (C14N simplificado) | 🟨 Parcial | R2 | E179 | E179 |
-| NF-09 | Cursores de DF-e da SEFAZ parados há mais de 6 h e timeouts nos crons da SEFAZ | ❌ Não iniciado (bloqueado por terceiro) | R0 | E050 | E050 |
-| OBS-01 | Correções mergeadas sem deploy de Edge Function desde 2026-12-01 e possível drift entre o código e as funções em prod… | 🟨 Parcial | R3 | E004, E034 | E034 |
-| OBS-03 | Rotinas automáticas sem agendador: SLO diário, relatório diário de anomalias, alertas-dispatcher, relatórios agendado… | 🟦 Órfão (falta ligar) · 🔄 | R3 | E001, E044–E045 | E045 |
-| OBS-04 | Falha de cron sem alerta em canal externo | 🟦 Órfão (falta ligar) | R3 | E046 | E046 |
-| OBS-07 | Health score operacional falha: a coluna detalhes não existe | 🟨 Parcial | R3 | E047 | E047 |
-| OBS-11 | Functions órfãs implantadas sem invocador (calculo-iva, n8n-dispatch, webhook-replay, get-mapbox-token etc.) | 🟦 Órfão (falta ligar) · 🔄 | R3 | E001, E044, E182 | E182 |
-| OBS-12 | main vermelha sem alerta, auditoria pós-merge desligada e sem monitor de uptime externo | ❌ Não iniciado · 🔄 | R3 | E001, E054–E055 | E055 |
-| REL-03 | Benchmark setorial da edge é stub: cai em referência fixa (a tabela está vazia, a MV e o refresh foram dropados) | 🟦 Órfão (falta ligar) | R0 | E155 | E155 |
-| SEG-01 | Segredos de produção (PROD_DB_URL, SUPABASE_SERVICE_ROLE_KEY) estão no escopo do repositório, fora do environment Pro… | 🟨 Parcial | R3 | E095–E096 | E096 |
-| SEG-03 | Repositório público com 23 credenciais no histórico (incl. a service_role do projeto externo xyykivpcdbfukaongpbw), s… | 🟨 Parcial | R3 | E097–E098 | E098 |
-| SEG-05 | anon (sem login) executa funções SECURITY DEFINER | 🟨 Parcial · 🔄 | R3 | E001, E099 | E099 |
-| SEG-06 | 55 funções SECURITY DEFINER liberadas a qualquer usuário logado, e o REVOKE das RPCs foi aplicado à mão, fora do vers… | 🟨 Parcial | R3 | E100–E101 | E101 |
-| SEG-09 | Papéis globais em vez de por empresa (ADR-003 só proposto): admin e financeiro têm poder em todas as empresas, inclus… | ❌ Não iniciado (decisão do dono) | R3 | E102–E104 | E104 |
-| SEG-12 | O papel 'contador' recebe as permissões de 'financeiro' (escrita e aprovação), quando deveria só ler | 🟨 Parcial | R1 | E105 | E105 |
-| SEG-13 | 62 Edge Functions com verify_jwt=false, sem justificativa e sem teste negativo; o gate de justificativa está só na PR… | 🟦 Órfão (falta ligar) | R1 | E106–E107 | E107 |
-| SEG-14 | Service role usada em 85 Edge Functions sem auditoria nem lista de exceções | 🟦 Órfão (falta ligar) | R1 | E108 | E108 |
-| SEG-21 | Possível usuário de teste E2E ativo em produção e papéis/vínculos de empresa desalinhados | ❌ Não iniciado (decisão do dono) | R3 | E109 | E109 |
-| SEG-23 | Sem teste automatizado de 403 entre empresas nas guardas de asaas-proxy e sefaz-manifestar | ❌ Não iniciado · 🔄 | R1 | E001, E110 | E110 |
-| SEG-24 | Asaas: policy de asaas_config não verificada e consulta de saldo sem vínculo de empresa | ❌ Não iniciado (decisão do dono) | R2 | E111 | E111 |
-| SEG-26 | A rota /status segue pública em produção | ❌ Não iniciado (decisão do dono) | R1 | E013 | E013 |
-| SEG-27 | O login social ainda depende do broker Lovable Cloud Auth | ❌ Não iniciado | R3 | E112 | E112 |
-| SEG-32 | CSP de produção com 'unsafe-eval', 'unsafe-inline', img-src https: amplo, hosts Lovable/Bitrix e sem report-to | 🟨 Parcial · 🔄 | R2 | E001, E113 | E113 |
-| SEG-33 | Bloqueio de tentativas de login só no cliente, sem Auth Hook no servidor | ❌ Não iniciado | R3 | E114 | E114 |
-| SEG-34 | MFA de admin é opcional e aal2 não é exigido no banco para operações sensíveis | ❌ Não iniciado | R3 | E115–E116 | E116 |
-| SEG-35 | Advisors do Supabase pendentes: proteção contra senha vazada desligada, initplan em policies {public} e policies perm… | ⚠️ Não verificável | R3 | E002, E117 | E117 |
-| SEG-36 | FORCE ROW LEVEL SECURITY só em 14 de 284 tabelas | 🟦 Órfão (falta ligar) | R3 | E118–E120 | E120 |
-| SEG-39 | Passkeys (WebAuthn) desligadas: não há verificação no servidor e a RPC falta em types.ts | 🟦 Órfão (falta ligar) | R1 | E004, E063 | E063 |
-| SEG-40 | Views: o repo declara mcp_probe sem security_invoker (objeto de teste), mas em produção as 17 views são security_invo… | 🟨 Parcial | R3 | E064 | E064 |
-| UX-01 | Ações que mostram sucesso sem executar nada: reenvio com bypass de duplicidade, sugestões de IA do pré-SPED, resolver… | 🟨 Parcial · 🔄 | R1 | E001, E015 | E015 |
-| UX-02 | ErrorBoundary único para o app inteiro e contatos de suporte inválidos | ❌ Não iniciado | R1 | E010–E011 | E011 |
-| UX-03 | Sessão expirada (401) recarrega a página inteira e perde o formulário em edição | 🟦 Órfão (falta ligar) | R1 | E062 | E062 |
-| UX-04 | A fila de sincronização offline não existe; o botão 'sincronizar' é um setTimeout | 🟨 Parcial · 🔄 | R1 | E001, E009 | E009 |
-| ORF-A01 | `src/components/nfe/SefazStatusPanel.tsx` — painel de status SEFAZ usado só por teste | 🟦 Órfão (bloqueado: SEFAZ não homologada) | R2 | E178 | E178 |
-| ORF-A02 | `src/hooks/useCancelamentoNFe.ts` — cancelamento de NF-e usado só por teste | 🟦 Órfão (bloqueado: SEFAZ não homologada) | R2 | E178 | E178 |
-| ORF-B01 | `src/components/auth/PermissionGate.hoc.tsx` — substituído por `PermissionGate` | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B02 | `src/components/contabilidade/sped-ecd-atoms.tsx` — substituído por `SpedEcdWizard` | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B03 | `src/components/contabilidade/sped-ecd-types.ts` — ilha do anterior | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B04 | `src/components/layout/page-transition.constants.ts` — `@deprecated` | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B05 | `src/components/reforma-tributaria/KPIComparativo.tsx` — badge já existe inline | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B06 | `src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts` — substituído por `lib/tributario/obrigacoes` | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B07 | `src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts` — idem | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B08 | `src/components/tributario/calculadora/schemas.ts` — schemas sem importador | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B09 | `src/hooks/usePrefetchRoutes.tsx` — duplicata de `usePrefetchRoutes.ts` | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-B10 | `src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx` — portado para `CatalogoEstrategiasTab` | 🟦 Órfão (substituído) | R0 | E058 | E058 |
-| ORF-C01 | `src/hooks/useGlobalFilterSync.ts` — só mostra um aviso falso; a auditoria diz "não ligar" | 🟦 Órfão (morto) | R0 | E058 | E058 |
+| ID      | Item (resumo)                                                                                                          | Classificação em 25/12                     | Risco | Etapas                 | Fecha em |
+| ------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----- | ---------------------- | -------- |
+| BD-05   | O repositório não descreve o banco de produção: tabelas, policies, views, funções, FKs e índices divergem ou foram fe… | 🟨 Parcial                                 | R3    | E005, E066–E068        | E068     |
+| BD-06   | Colunas divergentes entre o repositório e produção, inclusive tipos numéricos e colunas fiscais                        | ⚠️ Não verificável                         | R3    | E066, E069             | E069     |
+| BD-08   | Sem gate de CI que barre migration mergeada e não aplicada no banco                                                    | 🟦 Órfão (falta ligar) · 🔄                | R3    | E001, E005, E036–E037  | E037     |
+| BD-09   | Backup/PITR não confirmado e restore nunca testado, sem plano de recuperação de desastre                               | ❌ Não iniciado (bloqueado por terceiro)   | R3    | E002, E078, E197       | E197     |
+| BD-12   | Constraints CHECK/UNIQUE/FK divergentes entre o repositório e produção                                                 | 🟨 Parcial                                 | R3    | E066, E070–E071        | E071     |
+| BD-13   | Sobrecargas conflitantes de funções RPC (watch_cron_failures, can_access_saved_filter)                                 | 🟨 Parcial                                 | R3    | E073                   | E073     |
+| BD-14   | Funções de limpeza: o repositório versiona stubs e a produção tem o corpo real                                         | 🟨 Parcial · 🔄                            | R3    | E001, E074             | E074     |
+| BD-15   | Tabelas de auditoria e de histórico de cobrança sem nenhuma FK                                                         | 🟨 Parcial                                 | R3    | E070–E071              | E071     |
+| BD-16   | Embeddings PostgREST sem FK garantida (profiles em auditoria e no SCIM, boletos) e types.ts defasado em relação à pro… | 🟨 Parcial                                 | R3    | E071–E072              | E072     |
+| BD-17   | Particionamento de audit_logs/frontend_error_logs declarado no repo, mas não em produção; há partições órfãs           | 🟨 Parcial                                 | R3    | E187–E188              | E188     |
+| BD-18   | Migrations fora do padrão de nome, incluindo seed de dados de teste                                                    | ❌ Não iniciado (decisão do dono)          | R3    | E189                   | E189     |
+| BD-19   | Funções SQL de dinheiro sem versionamento por domínio nem teste pgTAP                                                  | 🟦 Órfão (falta ligar)                     | R3    | E075–E076              | E076     |
+| BD-20   | Não existe staging: os secrets STAGING_* não existem e o deploy vai direto para produção, sem healthcheck pós-corte    | ❌ Não iniciado (bloqueado por terceiro)   | R3    | E077                   | E077     |
+| CX-06   | Sugestões automáticas de conciliação são um stub vazio, e a edge responde ok:true                                      | 🟨 Parcial                                 | R3    | E052–E053              | E053     |
+| CX-07   | Open Finance sem provedor homologado (a edge responde 503), embora o CHANGELOG e a documentação digam que funciona     | ❌ Não iniciado (bloqueado por terceiro)   | R0    | E006, E180             | E180     |
+| CX-09   | Importação de extrato sem idempotência no banco (FITID/chave sem UNIQUE)                                               | 🟨 Parcial                                 | R3    | E144–E145              | E145     |
+| CX-10   | Conciliação limitada a 500 transações, sem paginação                                                                   | 🟨 Parcial                                 | R1    | E146                   | E146     |
+| CI-04   | Gates SQL de integridade e de isolamento entre empresas (16_isolamento, 09_views e outros) fora do CI                  | 🟦 Órfão (falta ligar)                     | R3    | E079–E080              | E080     |
+| CI-06   | A Vercel publica em produção independente do CI, e nenhum job verifica o deploy nem testa o Preview                    | ❌ Não iniciado                            | R3    | E056, E194             | E194     |
+| CI-07   | 19 de 30 specs E2E fora dos gates (incluindo contas a pagar, conciliação e SPED), specs com credencial pulam e há ass… | 🟨 Parcial                                 | R3    | E081–E082              | E082     |
+| CI-09   | Imports de CDN externo (deno.land) em 78 funções, incluindo zod v3, contra a regra npm:/jsr:                           | 🟨 Parcial                                 | R2    | E083–E084              | E084     |
+| CI-10   | O deploy de Edge Functions não roda smoke pós-deploy, não é guiado por diff e a lista omite 4 funções (incl. XML de N… | 🟦 Órfão (falta ligar)                     | R3    | E035                   | E035     |
+| CI-11   | Gates de CI fracos: E2E contra dev server, CI sem lint:strict e cobertura sem include                                  | 🟨 Parcial                                 | R1    | E085                   | E085     |
+| CI-12   | Contratos de Edge sem teste HTTP real (34 de 106 têm teste; proxies críticos como bling-proxy não têm)                 | 🟦 Órfão (falta ligar)                     | R3    | E086–E087              | E087     |
+| CI-13   | CI Deno parcial: deno check em allowlist, --no-lock, --no-check na integração e lint com regras excluídas              | 🟨 Parcial                                 | R3    | E088–E089              | E089     |
+| CI-14   | O required check de integração chama sso-test-login em produção                                                        | 🟨 Parcial                                 | R3    | E090                   | E090     |
+| CI-15   | Os E2E de cobrança e da reforma tributária só renderizam ou conferem títulos, sem percorrer o fluxo                    | 🟨 Parcial                                 | R1    | E091                   | E091     |
+| CI-16   | Segredos do Vault para o deploy controlado de Edge (29) sem confirmação                                                | ⚠️ Não verificável                         | R3    | E002–E003, E038        | E038     |
+| COB-01  | Fila de cobrança sem a RPC processar_fila_cobrancas em produção e sem cron                                             | 🟦 Órfão (falta ligar) · 🔄                | R3    | E001, E041–E042        | E042     |
+| COB-03  | Cobrança por WhatsApp sem provedor real: só links wa.me, a configuração não salva e a régua não manda mensagem         | ❌ Não iniciado (decisão do dono) · 🔄     | R3    | E001, E149–E150        | E150     |
+| COB-06  | Webhook Asaas: pagamento sem título local é marcado como processado e se perde; não existe baixa automática (handle_a… | 🟨 Parcial · 🔄                            | R2    | E001, E043             | E043     |
+| COB-07  | Régua de cobrança sem UI para confirmar envio, editar etapa e ver status e contas vencidas                             | 🟦 Órfão (falta ligar) · 🔄                | R1    | E001, E060             | E060     |
+| COB-09  | Cobrança por SMS marcada como pronta, mas aparece 'em breve'                                                           | 🟦 Órfão (falta ligar)                     | R1    | E151                   | E151     |
+| COB-11  | Número de boleto gerado no cliente (último + 1), sem UNIQUE no banco                                                   | 🟨 Parcial                                 | R3    | E147–E148              | E148     |
+| COB-12  | Emissão de boleto pelo Banco Inter não implementada                                                                    | ❌ Não iniciado (bloqueado por terceiro)   | R3    | E152–E154              | E154     |
+| CT-01   | Sem trava de período contábil fechado                                                                                  | ❌ Não iniciado                            | R3    | E141–E142              | E142     |
+| CT-02   | Contabilização automática sem unicidade por origem (risco de lançamento contábil em dobro)                             | 🟨 Parcial                                 | R3    | E143                   | E143     |
+| CP-02   | Status de título fora de um vocabulário canônico ('pago'/'recebido'/sinônimos): telas, views e o CHECK enxergam subco… | 🟨 Parcial                                 | R3    | E126–E127              | E127     |
+| CP-03   | valor_pago/valor_recebido têm vários escritores (gatilho, conciliação, diálogos e baixa em massa) que se sobrescrevem  | 🟨 Parcial · 🔄                            | R2    | E001, E043, E128–E129  | E129     |
+| CP-04   | Não há máquina de estados nos títulos: um título pago pode virar cancelado, e um cancelado pode voltar a pendente      | 🟨 Parcial                                 | R2    | E129                   | E129     |
+| CP-05   | Exclusão física de contas a pagar e a receber, sem soft delete nem cancelamento com motivo                             | 🟨 Parcial                                 | R3    | E130–E131              | E131     |
+| CP-06   | Não existe estorno de pagamento nem nota de crédito                                                                    | ❌ Não iniciado                            | R3    | E132–E134              | E134     |
+| CP-08   | Contas a pagar sem proteção contra duplicidade: faltam idempotency_key, o escritor de bloqueios_duplicidade e os índi… | 🟨 Parcial                                 | R3    | E135                   | E135     |
+| CP-09   | Pagamento direto sem segregação de funções (a SoD só vale na aprovação)                                                | ❌ Não iniciado (decisão do dono)          | R3    | E136                   | E136     |
+| CP-11   | KPIs de contas a pagar/receber calculados no navegador, baixando a view inteira                                        | 🟦 Órfão (falta ligar)                     | R1    | E137                   | E137     |
+| CP-13   | A checagem de 'precisa de aprovação' e a edição de nível do fluxo de aprovação não estão ligadas a nenhuma tela        | 🟦 Órfão (falta ligar) · 🔄                | R0    | E001, E059             | E059     |
+| CP-14   | Portal do cliente: os tokens são gerados, mas nenhuma rota ou edge os consome                                          | 🟦 Órfão (falta ligar) · 🔄                | R3    | E001, E004, E012, E034 | E034     |
+| CP-15   | Indexadores do BCB (Selic, IPCA, PTAX) inexistentes                                                                    | ❌ Não iniciado                            | R3    | E138–E140              | E140     |
+| FIS-03  | Apuração mensal de IBS/CBS soma as notas de compra como débito (notas_fiscais não tem coluna de direção)               | 🟨 Parcial                                 | R3    | E018–E019              | E019     |
+| FIS-04  | Split payment ativado antes do ato conjunto: o botão 'Processar' grava status processado com protocolo fabricado       | 🟨 Parcial                                 | R1    | E017                   | E017     |
+| FIS-06  | O motor ignora a base de cálculo oficial: usa valorOperacao cru, e base-calculo.ts não está ligado ao motor            | 🟦 Órfão (falta ligar)                     | R1    | E020–E021              | E021     |
+| FIS-07  | Reduções de alíquota fixas no código por regime (ZFM 100/100, artigos errados) em vez do catálogo cClassTrib           | 🟨 Parcial                                 | R1    | E022                   | E022     |
+| FIS-08  | Tabelas paralelas de alíquotas com valores errados (CBS 8,8 / IBS 17,8) em edges, hooks e telas, fora do cronograma o… | 🟨 Parcial · 🔄                            | R2    | E001, E023–E024        | E024     |
+| FIS-14  | SPED EFD-Contribuições incompleto no front e na edge: o arquivo não é transmissível, mas a tela mostra sucesso         | 🟨 Parcial                                 | R2    | E008, E161–E163        | E163     |
+| FIS-15  | CNPJ alfanumérico rejeitado: a edge e o hook cnpja-lookup apagam as letras, e a constraint do banco só aceita 14 dígi… | 🟨 Parcial                                 | R3    | E030–E031              | E031     |
+| FIS-16  | Dinheiro sem helper central de centavos, e datas fiscais ainda com toISOString().slice(0,10)                           | 🟨 Parcial                                 | R1    | E027                   | E027     |
+| FIS-17  | Tabelas tributárias de design conflitante não convergidas (decisão pendente)                                           | ❌ Não iniciado                            | R3    | E185–E186              | E186     |
+| FIS-20  | EFD-IBS/CBS, DCTF e PER/DCOMP aparecem como 'Em breve', sem gerador, e o processamento é simulado                      | ❌ Não iniciado                            | R1    | E008, E164–E165        | E165     |
+| FIS-21  | Transmissão de PER/DCOMP e da apuração (SPED/eSocial) indisponível, com o botão de transmitir ativo e falhando sempre  | 🟨 Parcial                                 | R1    | E007, E166             | E166     |
+| FIS-22  | Formulários de cliente, fornecedor e empresa não validam CPF/CNPJ                                                      | 🟨 Parcial                                 | R1    | E029                   | E029     |
+| FIS-23  | Tributos residuais e créditos sem arredondamento, e o crédito não usa a alíquota de origem                             | 🟨 Parcial                                 | R1    | E028                   | E028     |
+| FIS-26  | As calculadoras não usam as alíquotas de referência do catálogo, e não há resolução por UF/município                   | 🟦 Órfão (falta ligar) · 🔄                | R1    | E001, E025–E026        | E026     |
+| FIS-27  | O motor não trata monofasia/diferimento de IBS/CBS nem compras governamentais                                          | ❌ Não iniciado                            | R1    | E167–E168              | E168     |
+| FIS-28  | Simples Nacional na reforma não implementado: faixas oficiais, atividades, tpRegimeIBSCBS e alíquotas efetivas         | ❌ Não iniciado                            | R3    | E169–E171              | E171     |
+| FIS-29  | Alertas tributários sem as regras novas (crédito, monofasia, IS)                                                       | ❌ Não iniciado                            | R2    | E172                   | E172     |
+| FIS-30  | Os jobs sync-catalogo/aliquota/fundamentação apontam para o host piloto da RFB, e a execução real não foi confirmada   | ❌ Não iniciado (bloqueado por terceiro)   | R0    | E049                   | E049     |
+| FIS-31  | O cron diário de recarga de seeds fiscais não faz nada (NO-OP)                                                         | 🟨 Parcial                                 | R3    | E048                   | E048     |
+| FIS-32  | Motor tributário duplicado entre o front e a Edge                                                                      | ❌ Não iniciado                            | R2    | E173–E174              | E174     |
+| FIS-33  | A constraint faixas_simples_reparticao_soma_chk está NOT VALID (14 linhas legadas inválidas)                           | 🟨 Parcial                                 | R3    | E032                   | E032     |
+| FIS-35  | Sem badge de situação cadastral nem reconsulta de CNPJ no cadastro                                                     | 🟦 Órfão (falta ligar) · 🔄                | R0    | E001, E061             | E061     |
+| GOV-02  | AI_RULES com stack errada e índice de memórias com 42 de 54 links quebrados                                            | 🟨 Parcial                                 | R0    | E191                   | E191     |
+| GOV-03  | A auditoria de workflows marca como feitos itens que não existem (lint:strict, JUnit, README de CI, triggers)          | 🟨 Parcial                                 | R0    | E192                   | E192     |
+| GOV-04  | 12 decisões do proprietário (D1-D12) não executadas, incluindo orçamento de IA e staging                               | ❌ Não iniciado (decisão do dono)          | R0    | E196                   | E196     |
+| GOV-05  | Branch protection fraca: sem revisão obrigatória, sem histórico linear e sem ruleset                                   | ❌ Não iniciado (decisão do dono)          | R3    | E093                   | E093     |
+| IA-01   | LOVABLE_API_KEY ausente nos secrets das Edge Functions: IA, OCR, copilotos e assistente especialista falham em produç… | 🟨 Parcial · 🔄                            | R3    | E001, E003, E039–E040  | E040     |
+| IA-02   | Rate limit e teto de custo ausentes nas edges de IA (processar-nf-ocr, gerar-acoes-recomendadas e outras)              | ❌ Não iniciado (decisão do dono)          | R3    | E124                   | E124     |
+| INT-03  | Credenciais de Asaas e Bling no Vault com valor placeholder, e segredos de produção alterados fora do git              | ❌ Não iniciado (bloqueado por terceiro)   | R3    | E003, E038, E184       | E184     |
+| INT-05  | Webhooks aceitam por padrão o HMAC legado, sem timestamp/nonce (sem anti-replay)                                       | 🟦 Órfão (falta ligar)                     | R3    | E121–E122              | E122     |
+| INT-07  | Autenticação de origem dos webhooks externos não unificada: o Asaas usa checagem própria e o n8n não tem webhook dedi… | 🟦 Órfão (falta ligar)                     | R2    | E123                   | E123     |
+| INT-08  | Outros secrets de produção sem confirmação (CNPJá, Resend, Sentry etc.)                                                | ⚠️ Não verificável                         | R3    | E002–E003, E038        | E038     |
+| INT-09  | Endereço do Supabase montado à mão em vários pontos do front                                                           | 🟦 Órfão (falta ligar)                     | R1    | E092                   | E092     |
+| INT-10  | n8n-callback ainda aceita o segredo estático por padrão (HMAC opcional) e importa zod de CDN; a doc fala em CRON_SECR… | 🟨 Parcial                                 | R3    | E083, E122, E195       | E195     |
+| INT-12  | bling-webhook sem discriminador de empresa: o evento do Bling não é roteado por empresa                                | ❌ Não iniciado                            | R2    | E156                   | E156     |
+| INT-13  | A consulta de CNPJ depende de um único provedor (CNPJá), sem fallback, cache de origem nem kill-switch                 | ❌ Não iniciado                            | R2    | E157                   | E157     |
+| INT-14  | Circuit breaker só em memória, com 30 s fixos e só em bling-proxy/asaas-proxy; não há estado de integração indisponív… | ❌ Não iniciado                            | R3    | E158–E159              | E159     |
+| INT-15  | 8 secrets usados pelas edges estão fora do inventário .env.example                                                     | 🟨 Parcial                                 | R0    | E193                   | E193     |
+| INT-16  | external-data dá timeout ao listar clientes e fornecedores do banco externo                                            | 🟨 Parcial · 🔄                            | R2    | E001, E051             | E051     |
+| INT-17  | A tela documenta uma API REST pública que não existe, e as chaves de API criadas não são validadas por nenhum endpoint | 🟨 Parcial · 🔄                            | R3    | E001, E014, E183       | E183     |
+| NF-02   | Emissão, cancelamento, inutilização e contingência de NF-e na SEFAZ não existem, embora o CHANGELOG e a documentação … | ❌ Não iniciado (bloqueado por terceiro)   | R2    | E006, E175, E178       | E178     |
+| NF-03   | Não há emissor de NF-e com o grupo IBS/CBS (obrigatório desde 03/08/2026): o payload criar_nfe do Bling não traz IBS/… | ❌ Não iniciado (decisão do dono)          | R3    | E175–E176              | E176     |
+| NF-04   | Captação e manifestação de DF-e dependem de certificado A1, e a tabela certificados_digitais não existe em produção    | ❌ Não iniciado (bloqueado por terceiro)   | R0    | E050                   | E050     |
+| NF-05   | A pré-validação IBS/CBS, o CST/cClassTrib por item e o cClassTrib padrão do produto ficam fora do caminho real de emi… | ❌ Não iniciado (bloqueado por terceiro)   | R1    | E177                   | E177     |
+| NF-06   | Regras fiscais prontas sem consumidor: totalização da NT 2025.002 (rejeição 1091) e CFOP por UF                        | 🟦 Órfão (falta ligar)                     | R1    | E177                   | E177     |
+| NF-08   | A manifestação do destinatário assina com SHA1 sobre a string crua (C14N simplificado)                                 | 🟨 Parcial                                 | R2    | E179                   | E179     |
+| NF-09   | Cursores de DF-e da SEFAZ parados há mais de 6 h e timeouts nos crons da SEFAZ                                         | ❌ Não iniciado (bloqueado por terceiro)   | R0    | E050                   | E050     |
+| OBS-01  | Correções mergeadas sem deploy de Edge Function desde 2026-12-01 e possível drift entre o código e as funções em prod… | 🟨 Parcial                                 | R3    | E004, E034             | E034     |
+| OBS-03  | Rotinas automáticas sem agendador: SLO diário, relatório diário de anomalias, alertas-dispatcher, relatórios agendado… | 🟦 Órfão (falta ligar) · 🔄                | R3    | E001, E044–E045        | E045     |
+| OBS-04  | Falha de cron sem alerta em canal externo                                                                              | 🟦 Órfão (falta ligar)                     | R3    | E046                   | E046     |
+| OBS-07  | Health score operacional falha: a coluna detalhes não existe                                                           | 🟨 Parcial                                 | R3    | E047                   | E047     |
+| OBS-11  | Functions órfãs implantadas sem invocador (calculo-iva, n8n-dispatch, webhook-replay, get-mapbox-token etc.)           | 🟦 Órfão (falta ligar) · 🔄                | R3    | E001, E044, E182       | E182     |
+| OBS-12  | main vermelha sem alerta, auditoria pós-merge desligada e sem monitor de uptime externo                                | ❌ Não iniciado · 🔄                       | R3    | E001, E054–E055        | E055     |
+| REL-03  | Benchmark setorial da edge é stub: cai em referência fixa (a tabela está vazia, a MV e o refresh foram dropados)       | 🟦 Órfão (falta ligar)                     | R0    | E155                   | E155     |
+| SEG-01  | Segredos de produção (PROD_DB_URL, SUPABASE_SERVICE_ROLE_KEY) estão no escopo do repositório, fora do environment Pro… | 🟨 Parcial                                 | R3    | E095–E096              | E096     |
+| SEG-03  | Repositório público com 23 credenciais no histórico (incl. a service_role do projeto externo xyykivpcdbfukaongpbw), s… | 🟨 Parcial                                 | R3    | E097–E098              | E098     |
+| SEG-05  | anon (sem login) executa funções SECURITY DEFINER                                                                      | 🟨 Parcial · 🔄                            | R3    | E001, E099             | E099     |
+| SEG-06  | 55 funções SECURITY DEFINER liberadas a qualquer usuário logado, e o REVOKE das RPCs foi aplicado à mão, fora do vers… | 🟨 Parcial                                 | R3    | E100–E101              | E101     |
+| SEG-09  | Papéis globais em vez de por empresa (ADR-003 só proposto): admin e financeiro têm poder em todas as empresas, inclus… | ❌ Não iniciado (decisão do dono)          | R3    | E102–E104              | E104     |
+| SEG-12  | O papel 'contador' recebe as permissões de 'financeiro' (escrita e aprovação), quando deveria só ler                   | 🟨 Parcial                                 | R1    | E105                   | E105     |
+| SEG-13  | 62 Edge Functions com verify_jwt=false, sem justificativa e sem teste negativo; o gate de justificativa está só na PR… | 🟦 Órfão (falta ligar)                     | R1    | E106–E107              | E107     |
+| SEG-14  | Service role usada em 85 Edge Functions sem auditoria nem lista de exceções                                            | 🟦 Órfão (falta ligar)                     | R1    | E108                   | E108     |
+| SEG-21  | Possível usuário de teste E2E ativo em produção e papéis/vínculos de empresa desalinhados                              | ❌ Não iniciado (decisão do dono)          | R3    | E109                   | E109     |
+| SEG-23  | Sem teste automatizado de 403 entre empresas nas guardas de asaas-proxy e sefaz-manifestar                             | ❌ Não iniciado · 🔄                       | R1    | E001, E110             | E110     |
+| SEG-24  | Asaas: policy de asaas_config não verificada e consulta de saldo sem vínculo de empresa                                | ❌ Não iniciado (decisão do dono)          | R2    | E111                   | E111     |
+| SEG-26  | A rota /status segue pública em produção                                                                               | ❌ Não iniciado (decisão do dono)          | R1    | E013                   | E013     |
+| SEG-27  | O login social ainda depende do broker Lovable Cloud Auth                                                              | ❌ Não iniciado                            | R3    | E112                   | E112     |
+| SEG-32  | CSP de produção com 'unsafe-eval', 'unsafe-inline', img-src https: amplo, hosts Lovable/Bitrix e sem report-to         | 🟨 Parcial · 🔄                            | R2    | E001, E113             | E113     |
+| SEG-33  | Bloqueio de tentativas de login só no cliente, sem Auth Hook no servidor                                               | ❌ Não iniciado                            | R3    | E114                   | E114     |
+| SEG-34  | MFA de admin é opcional e aal2 não é exigido no banco para operações sensíveis                                         | ❌ Não iniciado                            | R3    | E115–E116              | E116     |
+| SEG-35  | Advisors do Supabase pendentes: proteção contra senha vazada desligada, initplan em policies {public} e policies perm… | ⚠️ Não verificável                         | R3    | E002, E117             | E117     |
+| SEG-36  | FORCE ROW LEVEL SECURITY só em 14 de 284 tabelas                                                                       | 🟦 Órfão (falta ligar)                     | R3    | E118–E120              | E120     |
+| SEG-39  | Passkeys (WebAuthn) desligadas: não há verificação no servidor e a RPC falta em types.ts                               | 🟦 Órfão (falta ligar)                     | R1    | E004, E063             | E063     |
+| SEG-40  | Views: o repo declara mcp_probe sem security_invoker (objeto de teste), mas em produção as 17 views são security_invo… | 🟨 Parcial                                 | R3    | E064                   | E064     |
+| UX-01   | Ações que mostram sucesso sem executar nada: reenvio com bypass de duplicidade, sugestões de IA do pré-SPED, resolver… | 🟨 Parcial · 🔄                            | R1    | E001, E015             | E015     |
+| UX-02   | ErrorBoundary único para o app inteiro e contatos de suporte inválidos                                                 | ❌ Não iniciado                            | R1    | E010–E011              | E011     |
+| UX-03   | Sessão expirada (401) recarrega a página inteira e perde o formulário em edição                                        | 🟦 Órfão (falta ligar)                     | R1    | E062                   | E062     |
+| UX-04   | A fila de sincronização offline não existe; o botão 'sincronizar' é um setTimeout                                      | 🟨 Parcial · 🔄                            | R1    | E001, E009             | E009     |
+| ORF-A01 | `src/components/nfe/SefazStatusPanel.tsx` — painel de status SEFAZ usado só por teste                                  | 🟦 Órfão (bloqueado: SEFAZ não homologada) | R2    | E178                   | E178     |
+| ORF-A02 | `src/hooks/useCancelamentoNFe.ts` — cancelamento de NF-e usado só por teste                                            | 🟦 Órfão (bloqueado: SEFAZ não homologada) | R2    | E178                   | E178     |
+| ORF-B01 | `src/components/auth/PermissionGate.hoc.tsx` — substituído por `PermissionGate`                                        | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B02 | `src/components/contabilidade/sped-ecd-atoms.tsx` — substituído por `SpedEcdWizard`                                    | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B03 | `src/components/contabilidade/sped-ecd-types.ts` — ilha do anterior                                                    | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B04 | `src/components/layout/page-transition.constants.ts` — `@deprecated`                                                   | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B05 | `src/components/reforma-tributaria/KPIComparativo.tsx` — badge já existe inline                                        | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B06 | `src/components/reforma-tributaria/ObrigacoesAcessorias.helpers.ts` — substituído por `lib/tributario/obrigacoes`      | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B07 | `src/components/reforma-tributaria/ObrigacoesAcessorias.types.ts` — idem                                               | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B08 | `src/components/tributario/calculadora/schemas.ts` — schemas sem importador                                            | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B09 | `src/hooks/usePrefetchRoutes.tsx` — duplicata de `usePrefetchRoutes.ts`                                                | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-B10 | `src/pages/tributario/oportunidades-elisao/CatalogoTab.tsx` — portado para `CatalogoEstrategiasTab`                    | 🟦 Órfão (substituído)                     | R0    | E058                   | E058     |
+| ORF-C01 | `src/hooks/useGlobalFilterSync.ts` — só mostra um aviso falso; a auditoria diz "não ligar"                             | 🟦 Órfão (morto)                           | R0    | E058                   | E058     |
 
 Itens fora do plano (motivo no apêndice): BD-01, BD-02, BD-03, BD-04, BD-07, BD-10, BD-11, CI-01, CI-02, CI-03, CI-05, CI-08, COB-02, COB-04, COB-05, COB-08, COB-10, CP-01, CP-07, CP-10, CP-12, CP-16, CT-03, CT-04, CT-05, CX-01, CX-02, CX-03, CX-04, CX-05, CX-08, FIS-01, FIS-02, FIS-05, FIS-09, FIS-10, FIS-11, FIS-12, FIS-13, FIS-18, FIS-19, FIS-24, FIS-25, FIS-34, GOV-01, IA-03, IA-04, IA-05, INT-01, INT-02, INT-04, INT-06, INT-11, NF-01, NF-07, OBS-02, OBS-05, OBS-06, OBS-08, OBS-09, OBS-10, OBS-13, REL-01, REL-02, REL-04, REL-05, SEG-02, SEG-04, SEG-07, SEG-08, SEG-10, SEG-11, SEG-15, SEG-16, SEG-17, SEG-18, SEG-19, SEG-20, SEG-22, SEG-25, SEG-28, SEG-29, SEG-30, SEG-31, SEG-37, SEG-38, UX-05.
 
@@ -6250,120 +6242,120 @@ Cada item fora do plano, com o motivo em uma linha.
 
 Conferidos pelo planejador no código do HEAD e, quando o item é de banco, por `SELECT` em produção em 25/12.
 
-| ID | Motivo da exclusão (evidência) |
-|---|---|
-| CT-03 | ✅ resolvido: os literais '100% CONFORME' e '8.4' saíram de `LancamentosTab.tsx` e `ElisaoStatCards.tsx` (`git grep` = 0); sem simulação o card mostra "—" |
-| CT-04 | ✅ resolvido: #1230 — `contabilizar-evento/index.ts` passou a tratar o erro da conferência e dos registros de log |
-| CP-10 | ✅ resolvido: #1329 — baixas individuais e em massa enviam `p_expected_updated_at`; migration `20261224002100` (remove a sobrecarga sem lock) está no ledger de produção |
-| FIS-09 | ✅ resolvido: #1195 — o heatmap tributário lê `apuracoes_tributarias` (dado real) |
-| FIS-10 | ✅ resolvido: #1226 — `gerar-dre-tributaria/index.ts:75-90` trata `erroFat` em vez de sair zerada |
-| FIS-19 | ✅ resolvido: #1100 — `efd-contribuicoes.ts:39` não inventa mais a UF 'SP' |
-| FIS-24 | ✅ resolvido: #1205 — `aplicarOrdemBeneficios` é chamado em `src/lib/reforma-tributaria/regras.ts` e tem teste (`regimes-ordem-beneficios.test.ts`) |
-| FIS-25 | ✅ resolvido: #1101, #1206 e #1248 — a conciliação tributária compara CBS/IBS das operações, não o ICMS |
-| FIS-34 | ✅ resolvido: #1104 — `useOperacoesTributaveis.ts:202` calcula pelo motor único (`calcularTributosReforma`) |
-| NF-01 | ✅ resolvido: #1092 — `useImportacaoXMLNFe.ts` não envia mais `natureza_operacao` nem `created_by` |
-| NF-07 | ✅ resolvido: #1339 — a chave de acesso passa a exigir o dígito verificador (`_shared/sefaz/parser.ts`) |
-| REL-01 | ✅ resolvido: os 6 literais citados (94.2%, -2.4%, 12.4%, 98.5%, +2.4%, Confiança Alpha IA) saíram de `src` (`git grep` = 0) |
-| REL-02 | ✅ resolvido: #1227 — o literal '35% atingido' saiu (`git grep` = 0); o painel mostra o realizado do mês |
-| SEG-02 | ✅ resolvido: #1202 — a função valida a empresa do registro antes de gravar; o import por CDN que sobrou é tratado em CI-09 |
-| SEG-17 | ✅ resolvido: a policy do vigia de saúde ganhou filtro de empresa em produção (migration `20261219140000` no ledger) |
-| SEG-25 | ✅ resolvido: #1228 — a função exige prova de origem (`exigirInternaOuUsuarioComPapel`) |
-| UX-05 | ✅ resolvido: #1061 — formato de data e fuso são lidos em `src/lib/formatters.ts`; backup já estava resolvido na #927 |
-| IA-04 | ✅ resolvido: #1270 — nenhum arquivo de `supabase/functions` cita mais `ai.gateway.lovable.dev` (`git grep` = 0) |
-| OBS-08 | ✅ resolvido: #1105 — sem provedor, `enviar-alerta-email` responde `success:false, delivered:false` (`index.ts:70-84`) |
+| ID     | Motivo da exclusão (evidência)                                                                                                                                           |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CT-03  | ✅ resolvido: os literais '100% CONFORME' e '8.4' saíram de `LancamentosTab.tsx` e `ElisaoStatCards.tsx` (`git grep` = 0); sem simulação o card mostra "—"               |
+| CT-04  | ✅ resolvido: #1230 — `contabilizar-evento/index.ts` passou a tratar o erro da conferência e dos registros de log                                                        |
+| CP-10  | ✅ resolvido: #1329 — baixas individuais e em massa enviam `p_expected_updated_at`; migration `20261224002100` (remove a sobrecarga sem lock) está no ledger de produção |
+| FIS-09 | ✅ resolvido: #1195 — o heatmap tributário lê `apuracoes_tributarias` (dado real)                                                                                        |
+| FIS-10 | ✅ resolvido: #1226 — `gerar-dre-tributaria/index.ts:75-90` trata `erroFat` em vez de sair zerada                                                                        |
+| FIS-19 | ✅ resolvido: #1100 — `efd-contribuicoes.ts:39` não inventa mais a UF 'SP'                                                                                               |
+| FIS-24 | ✅ resolvido: #1205 — `aplicarOrdemBeneficios` é chamado em `src/lib/reforma-tributaria/regras.ts` e tem teste (`regimes-ordem-beneficios.test.ts`)                      |
+| FIS-25 | ✅ resolvido: #1101, #1206 e #1248 — a conciliação tributária compara CBS/IBS das operações, não o ICMS                                                                  |
+| FIS-34 | ✅ resolvido: #1104 — `useOperacoesTributaveis.ts:202` calcula pelo motor único (`calcularTributosReforma`)                                                              |
+| NF-01  | ✅ resolvido: #1092 — `useImportacaoXMLNFe.ts` não envia mais `natureza_operacao` nem `created_by`                                                                       |
+| NF-07  | ✅ resolvido: #1339 — a chave de acesso passa a exigir o dígito verificador (`_shared/sefaz/parser.ts`)                                                                  |
+| REL-01 | ✅ resolvido: os 6 literais citados (94.2%, -2.4%, 12.4%, 98.5%, +2.4%, Confiança Alpha IA) saíram de `src` (`git grep` = 0)                                             |
+| REL-02 | ✅ resolvido: #1227 — o literal '35% atingido' saiu (`git grep` = 0); o painel mostra o realizado do mês                                                                 |
+| SEG-02 | ✅ resolvido: #1202 — a função valida a empresa do registro antes de gravar; o import por CDN que sobrou é tratado em CI-09                                              |
+| SEG-17 | ✅ resolvido: a policy do vigia de saúde ganhou filtro de empresa em produção (migration `20261219140000` no ledger)                                                     |
+| SEG-25 | ✅ resolvido: #1228 — a função exige prova de origem (`exigirInternaOuUsuarioComPapel`)                                                                                  |
+| UX-05  | ✅ resolvido: #1061 — formato de data e fuso são lidos em `src/lib/formatters.ts`; backup já estava resolvido na #927                                                    |
+| IA-04  | ✅ resolvido: #1270 — nenhum arquivo de `supabase/functions` cita mais `ai.gateway.lovable.dev` (`git grep` = 0)                                                         |
+| OBS-08 | ✅ resolvido: #1105 — sem provedor, `enviar-alerta-email` responde `success:false, delivered:false` (`index.ts:70-84`)                                                   |
 
 ### 8.2 Resolvidos na própria auditoria de 14/12 — 68 itens
 
 Situação "Resolvido desde 05/12" em `itens-213.csv`; o planejador não reconferiu estes itens.
 
-| ID | Motivo da exclusão |
-|---|---|
-| BD-01 | ✅ resolvido até 14/12 — #768 (b236fa0f0), #838 (814c0ea21); #749/#750 fechadas sem merge, conteúdo absorvido pela… |
-| BD-02 | ✅ resolvido até 14/12 — #838 (814c0ea21); #729 fechada sem merge |
-| BD-03 | ✅ resolvido até 14/12 — #838 (814c0ea21, inclui renumeração da #839) |
-| BD-04 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| BD-07 | ✅ resolvido até 14/12 — reconcile do ledger em 14/11 (docs/prod-readiness.md:811); #838 |
-| BD-10 | ✅ resolvido até 14/12 |
-| BD-11 | ✅ resolvido até 14/12 |
-| CX-01 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CX-02 | ✅ resolvido até 14/12 — #784 (bace51dd4), #838 (814c0ea21) |
-| CX-03 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CX-04 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CX-05 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CX-08 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CI-01 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CI-02 | ✅ resolvido até 14/12 |
-| CI-03 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CI-05 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| CI-08 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| COB-02 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| COB-04 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| COB-05 | ✅ resolvido até 14/12 — #838 (814c0ea21), #768 (b236fa0f0) |
-| COB-08 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| COB-10 | ✅ resolvido até 14/12 — 814c0ea21 (#838) |
-| CT-05 | ✅ resolvido até 14/12 |
-| CP-01 | ✅ resolvido até 14/12 — #743 fechada sem merge; correção não identificada |
-| CP-07 | ✅ resolvido até 14/12 — 814c0ea21 (#838) |
-| CP-12 | ✅ resolvido até 14/12 — #858 (6a237e206) |
-| CP-16 | ✅ resolvido até 14/12 — #885 (cfd39e61f) |
-| FIS-01 | ✅ resolvido até 14/12 — dcc5c506c (branch claude/fix-fechamento-tributario-tabelas-261212-2300) |
-| FIS-02 | ✅ resolvido até 14/12 — 0fc1e66f2 (branch claude/fix-residuais-transicao-261212-0230) |
-| FIS-05 | ✅ resolvido até 14/12 — 0fc1e66f2 |
-| FIS-11 | ✅ resolvido até 14/12 — f6caa8a0c (branch claude/fix-previsao-carga-real-261212-2100) |
-| FIS-12 | ✅ resolvido até 14/12 — #918 (commit b51aa419c, mergeada em 2026-12-12) |
-| FIS-13 | ✅ resolvido até 14/12 — #923 (commit 166e7fdd5) |
-| FIS-18 | ✅ resolvido até 14/12 — #850 (commit 6e7c84da4) |
-| GOV-01 | ✅ resolvido até 14/12 — #838 |
-| IA-03 | ✅ resolvido até 14/12 — #838 |
-| IA-05 | ✅ resolvido até 14/12 — #932 |
-| INT-01 | ✅ resolvido até 14/12 — #838 |
-| INT-02 | ✅ resolvido até 14/12 — #838 |
-| INT-04 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| INT-06 | ✅ resolvido até 14/12 — #695 (714a94569), #838 |
-| INT-11 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| OBS-02 | ✅ resolvido até 14/12 — #838 (c6e07496b) |
-| OBS-05 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| OBS-06 | ✅ resolvido até 14/12 — #768 |
-| OBS-09 | ✅ resolvido até 14/12 |
-| OBS-10 | ✅ resolvido até 14/12 — #967, #768 |
-| OBS-13 | ✅ resolvido até 14/12 — #838 (commit 814c0ea21, resgate das #735/#750) |
-| REL-04 | ✅ resolvido até 14/12 — #848 (3d8bdf22d) e commit fdf43a868 |
-| REL-05 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-04 | ✅ resolvido até 14/12 — #838 (814c0ea21, resgate da #750) |
-| SEG-07 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-08 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-10 | ✅ resolvido até 14/12 — #838 (814c0ea21) e migrations 20261210130000/20261213140000 |
-| SEG-11 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-15 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-16 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-18 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-19 | ✅ resolvido até 14/12 |
-| SEG-20 | ✅ resolvido até 14/12 — migration 20261211120000 (main) |
-| SEG-22 | ✅ resolvido até 14/12 |
-| SEG-28 | ✅ resolvido até 14/12 — #838 (814c0ea21); #716 fechada sem merge |
-| SEG-29 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-30 | ✅ resolvido até 14/12 — #838 (814c0ea21); complemento em #1036 (aberta) |
-| SEG-31 | ✅ resolvido até 14/12 — #838 (814c0ea21) |
-| SEG-37 | ✅ resolvido até 14/12 — 20260913120000 |
-| SEG-38 | ✅ resolvido até 14/12 — #962 |
+| ID     | Motivo da exclusão                                                                                                  |
+| ------ | ------------------------------------------------------------------------------------------------------------------- |
+| BD-01  | ✅ resolvido até 14/12 — #768 (b236fa0f0), #838 (814c0ea21); #749/#750 fechadas sem merge, conteúdo absorvido pela… |
+| BD-02  | ✅ resolvido até 14/12 — #838 (814c0ea21); #729 fechada sem merge                                                   |
+| BD-03  | ✅ resolvido até 14/12 — #838 (814c0ea21, inclui renumeração da #839)                                               |
+| BD-04  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| BD-07  | ✅ resolvido até 14/12 — reconcile do ledger em 14/11 (docs/prod-readiness.md:811); #838                            |
+| BD-10  | ✅ resolvido até 14/12                                                                                              |
+| BD-11  | ✅ resolvido até 14/12                                                                                              |
+| CX-01  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CX-02  | ✅ resolvido até 14/12 — #784 (bace51dd4), #838 (814c0ea21)                                                         |
+| CX-03  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CX-04  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CX-05  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CX-08  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CI-01  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CI-02  | ✅ resolvido até 14/12                                                                                              |
+| CI-03  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CI-05  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| CI-08  | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| COB-02 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| COB-04 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| COB-05 | ✅ resolvido até 14/12 — #838 (814c0ea21), #768 (b236fa0f0)                                                         |
+| COB-08 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| COB-10 | ✅ resolvido até 14/12 — 814c0ea21 (#838)                                                                           |
+| CT-05  | ✅ resolvido até 14/12                                                                                              |
+| CP-01  | ✅ resolvido até 14/12 — #743 fechada sem merge; correção não identificada                                          |
+| CP-07  | ✅ resolvido até 14/12 — 814c0ea21 (#838)                                                                           |
+| CP-12  | ✅ resolvido até 14/12 — #858 (6a237e206)                                                                           |
+| CP-16  | ✅ resolvido até 14/12 — #885 (cfd39e61f)                                                                           |
+| FIS-01 | ✅ resolvido até 14/12 — dcc5c506c (branch claude/fix-fechamento-tributario-tabelas-261212-2300)                    |
+| FIS-02 | ✅ resolvido até 14/12 — 0fc1e66f2 (branch claude/fix-residuais-transicao-261212-0230)                              |
+| FIS-05 | ✅ resolvido até 14/12 — 0fc1e66f2                                                                                  |
+| FIS-11 | ✅ resolvido até 14/12 — f6caa8a0c (branch claude/fix-previsao-carga-real-261212-2100)                              |
+| FIS-12 | ✅ resolvido até 14/12 — #918 (commit b51aa419c, mergeada em 2026-12-12)                                            |
+| FIS-13 | ✅ resolvido até 14/12 — #923 (commit 166e7fdd5)                                                                    |
+| FIS-18 | ✅ resolvido até 14/12 — #850 (commit 6e7c84da4)                                                                    |
+| GOV-01 | ✅ resolvido até 14/12 — #838                                                                                       |
+| IA-03  | ✅ resolvido até 14/12 — #838                                                                                       |
+| IA-05  | ✅ resolvido até 14/12 — #932                                                                                       |
+| INT-01 | ✅ resolvido até 14/12 — #838                                                                                       |
+| INT-02 | ✅ resolvido até 14/12 — #838                                                                                       |
+| INT-04 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| INT-06 | ✅ resolvido até 14/12 — #695 (714a94569), #838                                                                     |
+| INT-11 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| OBS-02 | ✅ resolvido até 14/12 — #838 (c6e07496b)                                                                           |
+| OBS-05 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| OBS-06 | ✅ resolvido até 14/12 — #768                                                                                       |
+| OBS-09 | ✅ resolvido até 14/12                                                                                              |
+| OBS-10 | ✅ resolvido até 14/12 — #967, #768                                                                                 |
+| OBS-13 | ✅ resolvido até 14/12 — #838 (commit 814c0ea21, resgate das #735/#750)                                             |
+| REL-04 | ✅ resolvido até 14/12 — #848 (3d8bdf22d) e commit fdf43a868                                                        |
+| REL-05 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-04 | ✅ resolvido até 14/12 — #838 (814c0ea21, resgate da #750)                                                          |
+| SEG-07 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-08 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-10 | ✅ resolvido até 14/12 — #838 (814c0ea21) e migrations 20261210130000/20261213140000                                |
+| SEG-11 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-15 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-16 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-18 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-19 | ✅ resolvido até 14/12                                                                                              |
+| SEG-20 | ✅ resolvido até 14/12 — migration 20261211120000 (main)                                                            |
+| SEG-22 | ✅ resolvido até 14/12                                                                                              |
+| SEG-28 | ✅ resolvido até 14/12 — #838 (814c0ea21); #716 fechada sem merge                                                   |
+| SEG-29 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-30 | ✅ resolvido até 14/12 — #838 (814c0ea21); complemento em #1036 (aberta)                                            |
+| SEG-31 | ✅ resolvido até 14/12 — #838 (814c0ea21)                                                                           |
+| SEG-37 | ✅ resolvido até 14/12 — 20260913120000                                                                             |
+| SEG-38 | ✅ resolvido até 14/12 — #962                                                                                       |
 
 ### 8.3 Órfãos e rotas fora do plano
 
-| Item | Motivo da exclusão |
-|---|---|
-| ORF-D (34 arquivos: 27 em `src/components/ui/`, 2 em `src/lib/arquitetura/`, 5 em `src/types/reforma-tributaria/`) | intencionais — kit de design system, ferramentas de arquitetura usadas pelos gates e tipos expostos por barrel (17/12, §2 categoria D) |
-| ORF-A03 `src/lib/conciliacao-tributaria.ts` | ✅ religado pela #1248 (17/12, §4) |
-| Exports mortos `calcularFatorR` e `determinarAnexoPorFatorR` em `src/lib/tributario/fator-r.ts` | a auditoria de 17/12 (§3) registra "fica como registro, sem alteração" — não pede ação |
+| Item                                                                                                                                                                                                                                                        | Motivo da exclusão                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| ORF-D (34 arquivos: 27 em `src/components/ui/`, 2 em `src/lib/arquitetura/`, 5 em `src/types/reforma-tributaria/`)                                                                                                                                          | intencionais — kit de design system, ferramentas de arquitetura usadas pelos gates e tipos expostos por barrel (17/12, §2 categoria D)         |
+| ORF-A03 `src/lib/conciliacao-tributaria.ts`                                                                                                                                                                                                                 | ✅ religado pela #1248 (17/12, §4)                                                                                                             |
+| Exports mortos `calcularFatorR` e `determinarAnexoPorFatorR` em `src/lib/tributario/fator-r.ts`                                                                                                                                                             | a auditoria de 17/12 (§3) registra "fica como registro, sem alteração" — não pede ação                                                         |
 | Órfãos de 14/12 que não constam em 17/12 (`QuickCreateModal.hooks.tsx`, `brazilian-validators/{bank,cep,documento,pix}.ts`, `sefaz-simulator/handlers.ts`, `sefaz-contingency/xml.ts`, `rbt12.ts`, `obrigacoes/digest.ts`, 3 tipos de `reforma-tributaria`) | reclassificados como consumidos na varredura por grafo de 17/12 (§3) ou somados à categoria D; em 25/12 nenhum está na lista do gate de órfãos |
-| 7 rotas sem menu de 14/12 (`/tributario/auditoria-overlay`, `glossario`, `onboarding`, `pf-vinculada`, `calculadora`, `catalogos-fiscais`, `recomendacao`) | ✅ ganharam menu na #1033; a varredura de 17/12 mede 0 rota sem menu |
-| 4 rotas sem menu intencionais (`/status`, `/reset-password`, `/contador/:token`, `/theme-diagnostics`) | categoria D em `rotas-sem-menu.csv`; a `/status` é tratada como SEG-26 |
+| 7 rotas sem menu de 14/12 (`/tributario/auditoria-overlay`, `glossario`, `onboarding`, `pf-vinculada`, `calculadora`, `catalogos-fiscais`, `recomendacao`)                                                                                                  | ✅ ganharam menu na #1033; a varredura de 17/12 mede 0 rota sem menu                                                                           |
+| 4 rotas sem menu intencionais (`/status`, `/reset-password`, `/contador/:token`, `/theme-diagnostics`)                                                                                                                                                      | categoria D em `rotas-sem-menu.csv`; a `/status` é tratada como SEG-26                                                                         |
 
 ### 8.4 Linhagem substituída
 
-| Fonte | Motivo da exclusão |
-|---|---|
-| Auditoria de 12/10 (PR 149) | substituída pelas seguintes; o cabeçalho pede para não usar como fila de trabalho |
-| Auditoria de 20/11 (PR 480) | substituída; o cabeçalho pede para não usar como lista de pendências |
+| Fonte                                                        | Motivo da exclusão                                                                                                    |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Auditoria de 12/10 (PR 149)                                  | substituída pelas seguintes; o cabeçalho pede para não usar como fila de trabalho                                     |
+| Auditoria de 20/11 (PR 480)                                  | substituída; o cabeçalho pede para não usar como lista de pendências                                                  |
 | Auditoria de 05/12 — entradas não consolidadas nos 213 itens | sem correspondência de ID com 14/12 e sem reconferência desde `1a48b2d`; não verificadas (ver "Limites" no cabeçalho) |
 
 ### 8.5 "Won't Have" e abandonados
@@ -6375,4 +6367,4 @@ A auditoria de 14/12 não rotula nenhum item aberto como "Won't Have/Futuro". O 
 _Seção reservada aos executores (regra global 4). Vazia na entrega do plano._
 
 | Data | Etapa | Achado | Evidência | Quem registrou |
-|---|---|---|---|---|
+| ---- | ----- | ------ | --------- | -------------- |

@@ -117,15 +117,15 @@
 
 ## 5. Conciliação bancária
 
-| Funcionalidade        | Descrição                           | Localização             | Status |
-| --------------------- | ----------------------------------- | ----------------------- | ------ |
+| Funcionalidade        | Descrição                                  | Localização             | Status |
+| --------------------- | ------------------------------------------ | ----------------------- | ------ |
 | Extrato bancário      | Upload OFX/CSV (Open Finance indisponível) | `pages/Conciliacao.tsx` | ✅     |
-| Regras automáticas    | Match por descrição/valor           | `regras_conciliacao`    | ✅     |
-| Conciliação IA        | Match probabilístico                | `conciliacao-ia` edge   | 🤖     |
-| Conciliações parciais | Múltiplos lançamentos por transação | `conciliacao_itens`     | ✅     |
-| Feedback IA           | Reforço de aprendizado              | `useConciliacaoIA`      | 🤖     |
-| Histórico             | Períodos finalizados auditáveis     | `conciliacoes` table    | ✅     |
-| Webhooks de extrato   | Recebimento automático              | `bling_webhook_events`  | ✅     |
+| Regras automáticas    | Match por descrição/valor                  | `regras_conciliacao`    | ✅     |
+| Conciliação IA        | Match probabilístico                       | `conciliacao-ia` edge   | 🤖     |
+| Conciliações parciais | Múltiplos lançamentos por transação        | `conciliacao_itens`     | ✅     |
+| Feedback IA           | Reforço de aprendizado                     | `useConciliacaoIA`      | 🤖     |
+| Histórico             | Períodos finalizados auditáveis            | `conciliacoes` table    | ✅     |
+| Webhooks de extrato   | Recebimento automático                     | `bling_webhook_events`  | ✅     |
 
 ---
 
@@ -185,16 +185,16 @@
 
 ## 8. NFe & SEFAZ
 
-| Funcionalidade      | Descrição                    | Localização              | Status |
-| ------------------- | ---------------------------- | ------------------------ | ------ |
-| Emissão NFe         | Geração + assinatura digital | `pages/NotasFiscais.tsx` | ✅     |
-| Cancelamento NFe    | Fluxo SEFAZ com prazo        | `CancelamentoNFe.tsx`    | ✅     |
-| Contingência        | Modo offline SEFAZ           | `ContingenciaNFe.tsx`    | ✅     |
-| Alertas de rejeição | Códigos SEFAZ explicados     | `AlertasRejeicao.tsx`    | ✅     |
-| SEFAZ Monitor       | Status em tempo real         | `SefazMonitor.tsx`       | ✅     |
-| SEFAZ Analytics     | Taxa rejeição/aprovação      | `SefazAnalytics.tsx`     | ✅     |
-| OCR de NFe          | Vision IA extrai 8+ campos   | `processar-nf-ocr` edge  | 🤖     |
-| Comprovante OCR     | Reconhecimento de pagamentos | OCR pipeline             | 🤖     |
+| Funcionalidade      | Descrição                     | Localização              | Status |
+| ------------------- | ----------------------------- | ------------------------ | ------ |
+| Emissão NFe         | Envio bloqueado (decisão D07) | `pages/NotasFiscais.tsx` | ❌     |
+| Cancelamento NFe    | Fluxo SEFAZ com prazo         | `CancelamentoNFe.tsx`    | ✅     |
+| Contingência        | Modo offline SEFAZ            | `ContingenciaNFe.tsx`    | ✅     |
+| Alertas de rejeição | Códigos SEFAZ explicados      | `AlertasRejeicao.tsx`    | ✅     |
+| SEFAZ Monitor       | Status em tempo real          | `SefazMonitor.tsx`       | ✅     |
+| SEFAZ Analytics     | Taxa rejeição/aprovação       | `SefazAnalytics.tsx`     | ✅     |
+| OCR de NFe          | Vision IA extrai 8+ campos    | `processar-nf-ocr` edge  | 🤖     |
+| Comprovante OCR     | Reconhecimento de pagamentos  | OCR pipeline             | 🤖     |
 
 ---
 
@@ -211,19 +211,19 @@
 
 ## 10. Integrações
 
-| Integração             | Recurso                                                   | Edge Function                                    | Status              |
-| ---------------------- | --------------------------------------------------------- | ------------------------------------------------ | ------------------- |
-| Bling ERP v3           | OAuth + sync produtos/notas/pedidos (backoff exponencial) | `bling-*`                                        | ✅                  |
-| ASAAS                  | Boletos, Pix, cartão, webhooks                            | `asaas-*`                                        | ✅                  |
-| Bitrix24 CRM           | Contatos, deals, webhooks                                 | `bitrix24-sync`                                  | ✅                  |
-| Open Finance           | Saldos + extratos padronizados (responde 503 — não homologada) | `open-finance`                                   | ❌                 |
-| CNPJa Lookup           | Cache 30d + rate limit 10/h                               | `cnpja-lookup`                                   | ✅                  |
-| Resend                 | Envio de emails transacionais                             | Múltiplas edges                                  | ✅                  |
-| WhatsApp IA            | Conversas proativas                                       | `whatsapp-*`                                     | 🤖                  |
-| Proxy Supabase externo | Sync clientes/fornecedores legacy                         | `external-data`                                  | ✅                  |
-| Assinatura digital     | Simulada na tela (sem edge, sem certificado)              | `components/documentos/AssinaturaDigital.tsx:52` | ⚠️ não implementada |
-| Portal cliente         | Acesso público via token                                  | `pages/PortalCliente.tsx`                        | ✅                  |
-| Convite contador       | Read-only JWT 30d                                         | `convidar-contador`                              | ✅                  |
+| Integração             | Recurso                                                        | Edge Function                                    | Status              |
+| ---------------------- | -------------------------------------------------------------- | ------------------------------------------------ | ------------------- |
+| Bling ERP v3           | OAuth + sync produtos/notas/pedidos (backoff exponencial)      | `bling-*`                                        | ✅                  |
+| ASAAS                  | Boletos, Pix, cartão, webhooks                                 | `asaas-*`                                        | ✅                  |
+| Bitrix24 CRM           | Contatos, deals, webhooks                                      | `bitrix24-sync`                                  | ✅                  |
+| Open Finance           | Saldos + extratos padronizados (responde 503 — não homologada) | `open-finance`                                   | ❌                  |
+| CNPJa Lookup           | Cache 30d + rate limit 10/h                                    | `cnpja-lookup`                                   | ✅                  |
+| Resend                 | Envio de emails transacionais                                  | Múltiplas edges                                  | ✅                  |
+| WhatsApp IA            | Conversas proativas                                            | `whatsapp-*`                                     | 🤖                  |
+| Proxy Supabase externo | Sync clientes/fornecedores legacy                              | `external-data`                                  | ✅                  |
+| Assinatura digital     | Simulada na tela (sem edge, sem certificado)                   | `components/documentos/AssinaturaDigital.tsx:52` | ⚠️ não implementada |
+| Portal cliente         | Acesso público via token                                       | `pages/PortalCliente.tsx`                        | ✅                  |
+| Convite contador       | Read-only JWT 30d                                              | `convidar-contador`                              | ✅                  |
 
 ---
 
@@ -303,7 +303,7 @@
 | --------------------- | --------------------------------- | -------------------------- | ------ |
 | Onboarding tour       | 8 passos react-joyride            | `OnboardingTour.tsx`       | ✅     |
 | PWA install prompt    | Instalação como app               | `PWAInstallPrompt.tsx`     | ✅     |
-| Offline sync          | Fila de operações offline         | `useOfflineSync`           | ✅     |
+| Offline sync          | Fila só para criar/excluir metas  | `useOfflineSync`           | ✅     |
 | Network status        | Indicador online/offline          | `NetworkStatus.tsx`        | ✅     |
 | Skeletons             | Loading states em todas as listas | shadcn `skeleton`          | ✅     |
 | ErrorBoundary         | Captura de erros globais          | `ErrorBoundary.tsx`        | ✅     |

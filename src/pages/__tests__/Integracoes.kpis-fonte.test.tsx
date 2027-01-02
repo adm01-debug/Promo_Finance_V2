@@ -6,7 +6,7 @@
  * aparece como não instrumentado.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 vi.mock('@/hooks/useUrlTab', () => ({ useUrlTab: () => ['open-finance', vi.fn()] }));
@@ -20,7 +20,6 @@ vi.mock('@/hooks/useAuth', () => ({
 }));
 
 import Integracoes from '../Integracoes';
-import { ENDPOINTS_API } from '@/components/api/endpoints-api';
 
 function valorDoKpi(rotulo: string): string {
   const label = Array.from(document.querySelectorAll('p')).find(
@@ -41,13 +40,16 @@ describe('Integracoes - KPIs com fonte (item 43)', () => {
     expect(valorDoKpi('Em Configuração')).toBe('0');
   });
 
-  it('endpoints vêm da lista documentada, não de um literal', () => {
+  it('não oferece API pública que não existe (E014)', () => {
     render(
-      <MemoryRouter initialEntries={['/integracoes']}>
+      <MemoryRouter initialEntries={['/integracoes?tab=api-docs']}>
         <Integracoes />
       </MemoryRouter>
     );
-    expect(valorDoKpi('Endpoints documentados')).toBe(String(ENDPOINTS_API.length));
+    expect(screen.queryByRole('tab', { name: /API & Webhooks/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('Endpoints documentados')).not.toBeInTheDocument();
+    expect(screen.queryByText('Documentação da API')).not.toBeInTheDocument();
+    expect(screen.queryByText('/api/contas-receber')).not.toBeInTheDocument();
   });
 
   it('não exibe tráfego inventado nem o contador antigo de endpoints', () => {
