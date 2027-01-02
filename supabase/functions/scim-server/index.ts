@@ -204,49 +204,6 @@ function parseFilter(filter: string): FilterClause[] | null {
 
 // ============================== SCIM serializers ==============================
 
-type Perfil = { id: string; email: string; full_name: string | null };
-
-/**
- * Junta o perfil a cada vínculo. São duas consultas porque `user_empresas` e
- * `profiles` não têm vínculo declarado no banco: pedir os dois juntos
- * (`profiles!inner`) é recusado. Quem ainda não tem perfil vem do cadastro de login.
- */
-async function comPerfis(admin: SupabaseClient, vinculos: any[]): Promise<any[]> {
-  if (!vinculos.length) return [];
-  const { data, error } = await admin
-    .from('profiles')
-    .select('id, email, full_name')
-    .in('id', [...new Set(vinculos.map((v) => v.user_id as string))]);
-  if (error) throw new Error(error.message);
-  const perfis = new Map((data ?? []).map((p: any) => [p.id as string, p as Perfil]));
-  return await Promise.all(
-    vinculos.map(async (v) => {
-      let perfil = perfis.get(v.user_id);
-      if (!perfil?.email) {
-        const { data: login } = await admin.auth.admin.getUserById(v.user_id);
-        perfil = {
-          id: v.user_id,
-          email: login?.user?.email ?? '',
-          full_name: perfil?.full_name ?? null,
-        };
-      }
-      return { ...v, profiles: perfil };
-    })
-  );
-}
-
-/** Vínculo com perfil, ou `null` se não existe. */
-async function buscarVinculo(admin: SupabaseClient, empresaId: string, id: string) {
-  const { data, error } = await admin
-    .from('user_empresas')
-    .select('*')
-    .eq('id', id)
-    .eq('empresa_id', empresaId)
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  return data ? (await comPerfis(admin, [data]))[0] : null;
-}
-
 function userToScim(
   profile: { email: string; full_name: string | null },
   link: any,
@@ -432,21 +389,16 @@ async function listUsers(admin: SupabaseClient, empresaId: string, url: URL) {
       hint: 'Use eq with quoted strings, e.g. userName eq "alice@example.com"',
     });
 
-  let q = admin.from('user_empresas').select('*', { count: 'exact' }).eq('empresa_id', empresaId);
+  let q = admin
+    .from('user_empresas')
+    .select('*, profiles!inner(id,email,full_name)', { count: 'exact' })
+    .eq('empresa_id', empresaId);
 
   for (const c of clauses) {
     const a = c.attr.toLowerCase();
-    if (a === 'username' || a === 'emails' || a === 'emails.value') {
-      const { data: donos, error } = await admin
-        .from('profiles')
-        .select('id')
-        .eq('email', c.value.toLowerCase());
-      if (error) return err(500, error.message);
-      q = q.in(
-        'user_id',
-        (donos ?? []).map((p: any) => p.id)
-      );
-    } else if (a === 'externalid') q = q.eq('scim_external_id', c.value);
+    if (a === 'username' || a === 'emails' || a === 'emails.value')
+      q = q.eq('profiles.email', c.value.toLowerCase());
+    else if (a === 'externalid') q = q.eq('scim_external_id', c.value);
     else if (a === 'active') q = q.eq('ativo', c.value === 'true');
     else if (
       a === 'usertype' ||
@@ -468,14 +420,17 @@ async function listUsers(admin: SupabaseClient, empresaId: string, url: URL) {
     return ok(listResp([], total ?? 0, startIndex));
   }
   const { data, count: total } = await q.range(startIndex - 1, startIndex - 1 + count - 1);
-  const Resources = (await comPerfis(admin, data ?? [])).map((row) =>
-    userToScim(row.profiles, row, empresaId)
-  );
+  const Resources = (data ?? []).map((row: any) => userToScim(row.profiles, row, empresaId));
   return ok(listResp(Resources, total ?? Resources.length, startIndex));
 }
 
 async function getUser(admin: SupabaseClient, empresaId: string, id: string) {
-  const link = await buscarVinculo(admin, empresaId, id);
+  const { data: link } = await admin
+    .from('user_empresas')
+    .select('*, profiles!inner(id,email,full_name)')
+    .eq('id', id)
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
   if (!link) return err(404, 'User not found');
   return ok(userToScim((link as any).profiles, link, empresaId));
 }
@@ -527,14 +482,13 @@ async function createUser(
       },
       { onConflict: 'user_id,empresa_id' }
     )
-    .select('*')
+    .select('*, profiles!inner(id,email,full_name)')
     .single();
   if (linkErr || !link) return err(500, linkErr?.message || 'Failed to upsert user_empresas');
-  const [comPerfil] = await comPerfis(admin, [link]);
 
   await syncUserRole(admin, user.id, role);
 
-  return ok(userToScim(comPerfil.profiles, link, empresaId), 201);
+  return ok(userToScim((link as any).profiles, link, empresaId), 201);
 }
 
 interface UserPatchResult {
@@ -702,7 +656,12 @@ async function patchUser(
   id: string,
   body: any
 ) {
-  const link = await buscarVinculo(admin, empresaId, id);
+  const { data: link } = await admin
+    .from('user_empresas')
+    .select('*, profiles!inner(id,email,full_name)')
+    .eq('id', id)
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
   if (!link) return err(404, 'User not found');
 
   // Validação básica do envelope SCIM PatchOp
@@ -770,7 +729,11 @@ async function patchUser(
     await desativarPapeisSemVinculo(admin, link.user_id as string);
   }
 
-  const fresh = await buscarVinculo(admin, empresaId, id);
+  const { data: fresh } = await admin
+    .from('user_empresas')
+    .select('*, profiles!inner(id,email,full_name)')
+    .eq('id', id)
+    .maybeSingle();
   return ok(userToScim((fresh as any).profiles, fresh, empresaId));
 }
 
@@ -782,7 +745,12 @@ async function putUser(
   id: string,
   body: any
 ) {
-  const link = await buscarVinculo(admin, empresaId, id);
+  const { data: link } = await admin
+    .from('user_empresas')
+    .select('*, profiles!inner(id,email,full_name)')
+    .eq('id', id)
+    .eq('empresa_id', empresaId)
+    .maybeSingle();
   if (!link) return err(404, 'User not found');
 
   const ext = body?.['urn:ietf:params:scim:schemas:extension:enterprise:2.0:User'];
@@ -825,7 +793,11 @@ async function putUser(
   if (active) await syncUserRole(admin, link.user_id as string, role);
   else await desativarPapeisSemVinculo(admin, link.user_id as string);
 
-  const fresh = await buscarVinculo(admin, empresaId, id);
+  const { data: fresh } = await admin
+    .from('user_empresas')
+    .select('*, profiles!inner(id,email,full_name)')
+    .eq('id', id)
+    .maybeSingle();
   return ok(userToScim((fresh as any).profiles, fresh, empresaId));
 }
 
@@ -861,11 +833,11 @@ async function listProviderIdsForEmpresa(
 async function fetchGroupMembers(admin: SupabaseClient, empresaId: string, role: AppRole) {
   const { data } = await admin
     .from('user_empresas')
-    .select('id, user_id')
+    .select('id, profiles!inner(email)')
     .eq('empresa_id', empresaId)
     .eq('role', role)
     .eq('ativo', true);
-  return (await comPerfis(admin, data ?? [])).map((r) => ({
+  return (data ?? []).map((r: any) => ({
     value: r.id as string,
     display: r.profiles.email as string,
   }));
@@ -953,26 +925,12 @@ async function createGroup(
   if (!displayName) return err(400, 'displayName required', 'invalidValue');
   const role = await resolveRole(admin, providerId, displayName);
 
-  // Sem upsert: em produção a tabela não tem chave única de provedor e grupo.
-  const { data: existente, error: erroLeitura } = await admin
+  const { data: g, error } = await admin
     .from('sso_role_mappings')
-    .select('id')
-    .eq('provider_id', providerId)
-    .eq('idp_group', displayName)
-    .limit(1)
-    .maybeSingle();
-  if (erroLeitura) return err(500, erroLeitura.message);
-  const linha = {
-    provider_id: providerId,
-    idp_group: displayName,
-    provider_role: displayName,
-    app_role: role,
-  };
-  const { data: g, error } = await (
-    existente
-      ? admin.from('sso_role_mappings').update(linha).eq('id', existente.id)
-      : admin.from('sso_role_mappings').insert(linha)
-  )
+    .upsert(
+      { provider_id: providerId, idp_group: displayName, app_role: role },
+      { onConflict: 'provider_id,idp_group' }
+    )
     .select()
     .single();
   if (error || !g) return err(500, error?.message || 'Failed to create group');
@@ -1020,12 +978,10 @@ async function patchGroup(admin: SupabaseClient, empresaId: string, id: string, 
     const value = op?.value;
 
     if (rawPath === 'displayname') {
-      const nome = String(value ?? '');
-      const { error } = await admin
+      await admin
         .from('sso_role_mappings')
-        .update({ idp_group: nome, provider_role: nome })
+        .update({ idp_group: String(value ?? '') })
         .eq('id', id);
-      if (error) return err(500, error.message);
       continue;
     }
     if (rawPath === 'members' || rawPath.startsWith('members')) {

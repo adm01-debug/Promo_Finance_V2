@@ -5,10 +5,9 @@ import { toast } from 'sonner';
 /**
  * Linha de `divergencias_conciliacao`. O schema real (migration
  * 20260518171844) usa `resolvida`/`resolvida_por`/`resolvida_em`; nao existe
- * coluna `status`. A decisao (aceitar/revisar) e a justificativa ficam na
- * trilha (`audit_logs`, pela RPC `registrar_auditoria_config`), porque esta
- * tabela nao tem coluna propria para elas. `auditoria_tributaria` so aceita
- * escrita dos gatilhos do banco: o INSERT direto daqui era recusado.
+ * coluna `status`. A decisao (aceitar/revisar) e a justificativa ficam
+ * gravadas em `auditoria_tributaria` (payload_novo), porque esta tabela nao
+ * tem coluna propria para elas.
  */
 export interface Divergencia {
   id: string;
@@ -32,7 +31,7 @@ const ROTULO_DECISAO: Record<DecisaoDivergencia, string> = {
 };
 
 /**
- * Empresa da trilha (a RPC confere o acesso a ela): a da divergência
+ * Empresa da trilha (`auditoria_tributaria.empresa_id` é obrigatória): a da divergência
  * ou a da conta bancária dela. Sem nenhuma das duas, recusa: gravar a decisão na
  * trilha de outra empresa seria pior que não gravar.
  */
@@ -102,20 +101,19 @@ export function useDivergenciasConciliacao() {
 
       if (error) throw error;
 
-      const { error: erroAuditoria } = await supabase.rpc('registrar_auditoria_config', {
-        _tipo_acao: 'divergencia_conciliacao_resolvida',
-        _empresa_id: empresaId,
-        _detalhes: {
-          entidade_tipo: 'divergencias_conciliacao',
-          entidade_id: id,
-          user_email: user?.email ?? null,
-          anterior: atual ? { resolvida: atual.resolvida ?? false } : null,
-          novo: {
-            resolvida: true,
-            resolvida_em: agora,
-            decisao,
-            justificativa: justificativa?.trim() || null,
-          },
+      const { error: erroAuditoria } = await supabase.from('auditoria_tributaria').insert({
+        empresa_id: empresaId,
+        user_id: user?.id ?? null,
+        user_email: user?.email ?? null,
+        acao: 'update',
+        entidade_tipo: 'divergencias_conciliacao',
+        entidade_id: id,
+        payload_anterior: atual ? { resolvida: atual.resolvida ?? false } : null,
+        payload_novo: {
+          resolvida: true,
+          resolvida_em: agora,
+          decisao,
+          justificativa: justificativa?.trim() || null,
         },
       });
 

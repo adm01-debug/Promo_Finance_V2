@@ -283,7 +283,6 @@ Deno.serve(
         .from('verificacoes_conformidade')
         .insert({
           empresa_id,
-          titulo: `Conformidade fiscal ${periodo}`,
           periodo,
           score,
           nivel,
