@@ -56,6 +56,25 @@ const ASAAS_BASE_URL = 'https://api.asaas.com/v3';
  * https://docs.asaas.com/docs/notificacoes
  */
 const SEM_AVISO_DO_ASAAS = { notificationDisabled: true } as const;
+
+/**
+ * Cobrança avulsa e assinatura não ligam o aviso do Asaas: o cliente pode ter nascido fora
+ * daqui (ou antes do cadastro sem aviso). Toda cobrança nova passa por aqui e deixa o
+ * cliente existente sem e-mail, SMS e robô de voz. Falhou o desligamento? A cobrança NÃO
+ * nasce (lança), porque cobrar avisando o cliente é pior do que cobrar na próxima tentativa.
+ * https://docs.asaas.com/docs/notificacoes
+ */
+async function silenciarClienteDoAsaas(customerId: string, apiKey: string): Promise<void> {
+  const resp = await asaasFetch(`/customers/${customerId}`, apiKey, {
+    method: 'POST',
+    body: JSON.stringify(SEM_AVISO_DO_ASAAS),
+  });
+  if (resp?.errors?.length) {
+    throw new Error(
+      `Não deu para desligar os avisos do Asaas do cliente ${customerId}: ${JSON.stringify(resp.errors)}`
+    );
+  }
+}
 const asaasCB = createCircuitBreaker('asaas');
 const ASAAS_FETCH_TIMEOUT_MS = 10000;
 
@@ -521,9 +540,9 @@ export const handler = async (req: Request) => {
           };
         }
 
-        if (data.desativar_notificacoes) {
-          payload.postalService = false;
-        }
+        // Sem aviso do Asaas em cobrança: e-mail, SMS, robô de voz e carta ficam sempre desligados.
+        await silenciarClienteDoAsaas(String(payload.customer), ASAAS_API_KEY);
+        payload.postalService = false;
 
         // Split de pagamento: a tela envia, o Asaas só aplica se o proxy repassar.
         const splitValidado = normalizarSplit(data.split);
@@ -727,6 +746,7 @@ export const handler = async (req: Request) => {
           anual: 'YEARLY',
         };
 
+        await silenciarClienteDoAsaas(data.asaas_customer_id, ASAAS_API_KEY);
         result = await asaasFetch('/subscriptions', ASAAS_API_KEY, {
           method: 'POST',
           body: JSON.stringify({
