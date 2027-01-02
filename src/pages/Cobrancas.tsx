@@ -35,6 +35,7 @@ import { ReguaStatusPanel } from '@/components/cobranca/ReguaStatusPanel';
 import { ReguaEtapasEditor } from '@/components/cobranca/ReguaEtapasEditor';
 import { FilaCobrancasPanel } from '@/components/cobranca/FilaCobrancasPanel';
 import { NegativacoesProtestosPanel } from '@/components/cobranca/NegativacoesProtestosPanel';
+import { AtrasoDoClientePanel } from '@/components/cobranca/AtrasoDoClientePanel';
 import { WhatsAppHistoryPanel } from '@/components/cobranca/WhatsAppHistoryPanel';
 import { WhatsAppProativoPanel } from '@/components/cobranca/WhatsAppProativoPanel';
 import { CobrancaKpis } from '@/components/cobranca/CobrancaKpis';
@@ -183,6 +184,7 @@ export default function Cobrancas() {
           <TabsTrigger value="engine">Engine & Fila</TabsTrigger>
           <TabsTrigger value="regua">Régua & Templates</TabsTrigger>
           <TabsTrigger value="negativacoes">Negativações & Protestos</TabsTrigger>
+          <TabsTrigger value="atraso">Atraso do Cliente</TabsTrigger>
           <TabsTrigger value="whatsapp">WhatsApp</TabsTrigger>
         </TabsList>
 
@@ -217,6 +219,9 @@ export default function Cobrancas() {
 
         <TabsContent value="negativacoes">
           <NegativacoesProtestosPanel />
+        </TabsContent>
+        <TabsContent value="atraso">
+          <AtrasoDoClientePanel />
         </TabsContent>
 
         <TabsContent value="whatsapp" className="space-y-4">

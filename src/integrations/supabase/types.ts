@@ -11811,6 +11811,107 @@ export type Database = {
           },
         ]
       }
+      cliente_situacao_credito: {
+        Row: {
+          calculado_em: string
+          cliente_id: string
+          cliente_nome: string
+          condicao: string
+          dias_atraso: number | null
+          empresa_id: string
+          faixa: number
+          id: string
+          pedido_numero: string
+          qtd_titulos_abertos: number
+          saldo_devedor: number
+          vencimento_mais_antigo: string | null
+          vendedor_avisar: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          calculado_em?: string
+          cliente_id: string
+          cliente_nome: string
+          condicao?: string
+          dias_atraso?: number | null
+          empresa_id: string
+          faixa?: number
+          id?: string
+          pedido_numero: string
+          qtd_titulos_abertos?: number
+          saldo_devedor?: number
+          vencimento_mais_antigo?: string | null
+          vendedor_avisar?: boolean
+        }
+        Update: {
+          calculado_em?: string
+          cliente_id?: string
+          cliente_nome?: string
+          condicao?: string
+          dias_atraso?: number | null
+          empresa_id?: string
+          faixa?: number
+          id?: string
+          pedido_numero?: string
+          qtd_titulos_abertos?: number
+          saldo_devedor?: number
+          vencimento_mais_antigo?: string | null
+          vendedor_avisar?: boolean
+        }
+        Relationships: []
+      }
+      venda_excecoes: {
+        Row: {
+          cliente_id: string | null
+          cliente_nome: string
+          dono_liberou: string | null
+          empresa_id: string
+          faixa: number
+          id: string
+          justificativa: string
+          liberado_em: string
+          liberado_por: string
+          pedido_numero: string
+          precisa_de_dono: boolean
+          revogado_em: string | null
+          revogado_por: string | null
+          validade_ate: string
+        }
+        ComputedFields: never
+        Insert: {
+          cliente_id?: string | null
+          cliente_nome: string
+          dono_liberou?: string | null
+          empresa_id: string
+          faixa: number
+          id?: string
+          justificativa: string
+          liberado_em?: string
+          liberado_por: string
+          pedido_numero: string
+          precisa_de_dono?: boolean
+          revogado_em?: string | null
+          revogado_por?: string | null
+          validade_ate?: string
+        }
+        Update: {
+          cliente_id?: string | null
+          cliente_nome?: string
+          dono_liberou?: string | null
+          empresa_id?: string
+          faixa?: number
+          id?: string
+          justificativa?: string
+          liberado_em?: string
+          liberado_por?: string
+          pedido_numero?: string
+          precisa_de_dono?: boolean
+          revogado_em?: string | null
+          revogado_por?: string | null
+          validade_ate?: string
+        }
+        Relationships: []
+      }
       new_device_alerts: {
         Row: {
           created_at: string | null
@@ -22056,6 +22157,27 @@ export type Database = {
       }
     }
     Functions: {
+      pode_vender_para: {
+        Args: { p_cliente_id: string; p_pedido_numero: string }
+        Returns: Json
+      }
+      recalcular_atraso_dos_clientes: {
+        Args: { p_empresa_id?: string | null }
+        Returns: Json
+      }
+      liberar_excecao_venda: {
+        Args: {
+          p_cliente_id: string
+          p_justificativa: string
+          p_pedido_numero: string
+          p_validade_dias?: number
+        }
+        Returns: Json
+      }
+      revogar_excecao_venda: {
+        Args: { p_excecao_id: string; p_motivo: string }
+        Returns: Json
+      }
       acesso_auditar: {
         Args: {
           p_acao: string
