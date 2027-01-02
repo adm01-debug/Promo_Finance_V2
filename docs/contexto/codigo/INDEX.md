@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e1e5a4f944c5e7210c6efbe51167d01bf335427` (2027-01-01T16:39:41-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0a3105b56579fe33a597e0b4c9f155e43b19c6a` (2027-01-01T22:37:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5720 |
 | arquivos_codigo | 3674 |
-| linhas_codigo | 613480 |
+| linhas_codigo | 613535 |
 | rotas | 138 |
 | rotas_http_backend | 25 |
 | vistas_por_id | 0 |
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `d0a3105` fix(e722): cobrança avulsa e assinatura desligam os avisos do Asaas no cliente (#1587)
 - 2027-01-01 `2e1e5a4` fix: análise preditiva volta a gravar alertas e recomendações (#1567)
 - 2027-01-01 `849b39c` fix: conformidade, evidências, ações recomendadas e trilhas voltam a gravar (#1566)
 - 2027-01-01 `527689f` fix: cobranças e alertas enviados pelo servidor ficam registrados (#1565)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `1f9690e` fix(e273): alçada limita leitura a quem está na alçada e alerta vai ao admin; migrations renomeadas (#1572)
 - 2027-01-01 `75de878` feat(e204): uma só máscara para todo envio de erro das funções (#1571)
 - 2027-01-01 `e57c97b` fix: apuração mensal deixa de somar nota excluída (#1570)
-- 2027-01-01 `384865a` fix: histórico geral de boletos volta a abrir (#1569)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

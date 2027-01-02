@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e1e5a4f944c5e7210c6efbe51167d01bf335427",
+  "commit": "d0a3105b56579fe33a597e0b4c9f155e43b19c6a",
   "branch": "main",
-  "data_commit": "2027-01-01T16:39:41-03:00",
+  "data_commit": "2027-01-01T22:37:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0a3105",
+    "data": "2027-01-01",
+    "assunto": "fix(e722): cobrança avulsa e assinatura desligam os avisos do Asaas no cliente (#1587)"
+   },
    {
     "sha": "2e1e5a4",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "a58dcb6",
     "data": "2026-12-31",
     "assunto": "feat: mudar a etapa de cobrança direto na conta vencida (#1553)"
-   },
-   {
-    "sha": "fecf481",
-    "data": "2026-12-31",
-    "assunto": "fix: conta a pagar mostra os campos personalizados uma vez só (#1552)"
    }
   ],
-  "arquivos_mudados_7d": 1495,
+  "arquivos_mudados_7d": 1488,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/asaas-webhook/index.test.ts",
+    "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5720,
   "arquivos_codigo": 3674,
-  "linhas_codigo": 613480,
+  "linhas_codigo": 613535,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
@@ -756,7 +756,7 @@
   },
   "supabase/functions": {
    "arquivos": 553,
-   "linhas": 90077
+   "linhas": 90132
   },
   "supabase/provas": {
    "arquivos": 1,
@@ -794,7 +794,7 @@
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/index.ts",
-   "linhas": 1623
+   "linhas": 1643
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",

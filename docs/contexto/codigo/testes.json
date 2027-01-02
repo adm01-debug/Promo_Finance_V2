@@ -9292,11 +9292,11 @@
   {
    "arquivo": "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
    "tipo": "unit",
-   "linhas": 215,
+   "linhas": 250,
    "testa": [
     "supabase/functions/asaas-proxy/index.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/asaas-proxy/credit-risk.test.ts",
