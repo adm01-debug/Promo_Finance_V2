@@ -63,7 +63,13 @@ export default function PortalClientePublico() {
       });
       if (!ativo) return;
       if (error) {
-        setEstado({ carregando: false, erro: 'Não foi possível abrir o portal agora' });
+        // A edge recusa link inexistente (404), desativado/expirado (403) e malformado (422).
+        const status = (error as { context?: { status?: number } }).context?.status;
+        const recusado = status === 403 || status === 404 || status === 422;
+        setEstado({
+          carregando: false,
+          erro: recusado ? 'Link inválido ou expirado' : 'Não foi possível abrir o portal agora',
+        });
         return;
       }
       if (!data?.success) {

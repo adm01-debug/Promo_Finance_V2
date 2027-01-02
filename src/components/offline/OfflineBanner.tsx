@@ -94,7 +94,7 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                     <p className="text-xs opacity-80">
                       {totalPendentes > 0
                         ? `${totalPendentes} alteração${totalPendentes > 1 ? 'ões' : ''} aguardando sincronização`
-                        : 'Suas alterações serão sincronizadas quando a conexão for restaurada'}
+                        : 'Sem conexão, só a criação e a exclusão de metas ficam na fila de envio; o restante não é salvo'}
                     </p>
                   </div>
                 </div>
@@ -170,7 +170,11 @@ export const OfflineBanner = forwardRef<HTMLDivElement, OfflineBannerProps>(func
                 <div className="flex-1">
                   <p className="font-medium text-sm">Conexão restaurada!</p>
                   <p className="text-xs opacity-80">
-                    {isSyncing ? 'Sincronizando suas alterações...' : 'Alterações sincronizadas.'}
+                    {isSyncing
+                      ? 'Sincronizando suas alterações...'
+                      : totalPendentes > 0
+                        ? `${totalPendentes} pendente${totalPendentes > 1 ? 's' : ''} de envio`
+                        : 'Você está online novamente.'}
                   </p>
                 </div>
 

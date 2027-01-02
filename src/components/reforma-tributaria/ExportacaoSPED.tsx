@@ -173,7 +173,10 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
       downloadArquivoSPED(conteudo, nomeArquivo);
       setProgresso(100);
 
-      toast.success('Arquivo SPED gerado', { description: nomeArquivo });
+      // E008: enquanto o gerador não estiver completo (E163), gerar não é "sucesso".
+      toast.warning('Arquivo incompleto — não transmita', {
+        description: `${nomeArquivo} serve só para conferência.`,
+      });
     } catch (error: unknown) {
       toast.error('Erro ao gerar arquivo');
       logger.error('Erro ao gerar SPED:', error);
@@ -192,7 +195,7 @@ export function ExportacaoSPED({ empresaId: initialEmpresaId }: Props) {
             Exportação SPED/EFD
           </CardTitle>
           <CardDescription>
-            Gere arquivos no formato oficial para transmissão ao Fisco
+            Arquivo parcial para conferência: ainda não serve para transmissão ao Fisco
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
