@@ -23,6 +23,9 @@ import {
 import { Progress } from '@/components/ui/progress';
 import { useConciliacaoTributaria } from '@/hooks/useConciliacaoTributaria';
 import { formatCurrency } from '@/lib/formatters';
+import { useAuth } from '@/hooks/useAuth';
+import { PAPEIS_QUE_MARCAM } from '@/lib/tributario/marcacoes';
+import { JustificarDivergencia } from './JustificarDivergencia';
 import { ConciliacaoExtratoAssistido } from './ConciliacaoExtratoAssistido';
 
 interface Props {
@@ -34,8 +37,9 @@ export function ConciliacaoTributariaPanel({ empresaId }: Props) {
   const [mes, setMes] = useState(new Date().getMonth() + 1);
   const empresaValida = Boolean(empresaId && !['todas', 'all', 'default'].includes(empresaId));
 
-  const { divergencias, resumo, isAnalisando, executarConciliacao } =
+  const { divergencias, resumo, isAnalisando, executarConciliacao, justificarDivergencia } =
     useConciliacaoTributaria(empresaId);
+  const podeMarcar = useAuth().hasRole(PAPEIS_QUE_MARCAM);
 
   const meses = Array.from({ length: 12 }, (_, i) => ({
     value: i + 1,
@@ -145,6 +149,7 @@ export function ConciliacaoTributariaPanel({ empresaId }: Props) {
                   <TableHead className="text-right">Encontrado</TableHead>
                   <TableHead className="text-right">Diferença</TableHead>
                   <TableHead>Gravidade</TableHead>
+                  <TableHead>Justificativa</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -163,6 +168,21 @@ export function ConciliacaoTributariaPanel({ empresaId }: Props) {
                       <Badge variant={d.gravidade === 'critica' ? 'destructive' : 'outline'}>
                         {d.gravidade}
                       </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {d.status === 'justificado' ? (
+                        <>
+                          <Badge variant="secondary">Justificada</Badge>
+                          <p className="text-xs text-muted-foreground">{d.justificativa}</p>
+                        </>
+                      ) : (
+                        podeMarcar && (
+                          <JustificarDivergencia
+                            documento={d.documento}
+                            onGravar={(texto) => justificarDivergencia(d.id, texto)}
+                          />
+                        )
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}
