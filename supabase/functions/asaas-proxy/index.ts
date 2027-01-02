@@ -540,11 +540,9 @@ export const handler = async (req: Request) => {
           };
         }
 
-        // Sem aviso do Asaas em cobrança: e-mail/SMS/robô do cliente ficam desligados, e o
-        // postal (carta) só sai quando o pagador pediu. Antes esta flag mandava só o postal e
-        // nunca era enviada pela tela, então o cliente continuava sendo avisado pelo Asaas.
+        // Sem aviso do Asaas em cobrança: e-mail, SMS, robô de voz e carta ficam sempre desligados.
         await silenciarClienteDoAsaas(String(payload.customer), ASAAS_API_KEY);
-        payload.postalService = Boolean(data.desativar_notificacoes) === true;
+        payload.postalService = false;
 
         // Split de pagamento: a tela envia, o Asaas só aplica se o proxy repassar.
         const splitValidado = normalizarSplit(data.split);

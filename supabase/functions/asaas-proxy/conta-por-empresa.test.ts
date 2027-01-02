@@ -206,7 +206,13 @@ const SEM_AVISO: [string, Record<string, unknown>, Record<string, unknown>][] = 
 for (const [action, data] of [
   [
     'criar_cobranca',
-    { asaas_customer_id: 'cus_A', tipo: 'pix', valor: 10, data_vencimento: '2099-01-01' },
+    {
+      asaas_customer_id: 'cus_A',
+      tipo: 'pix',
+      valor: 10,
+      data_vencimento: '2099-01-01',
+      desativar_notificacoes: true,
+    },
   ],
   ['criar_assinatura', { asaas_customer_id: 'cus_A', valor: 10, ciclo: 'mensal' }],
 ] as [string, Record<string, unknown>][]) {
@@ -224,6 +230,8 @@ for (const [action, data] of [
         'a cobrança nasceu antes de desligar os avisos'
       );
       assertEquals(r.enviados[posSilenciar], { notificationDisabled: true });
+      const posCobranca = caminhos.indexOf('/v3/payments');
+      if (posCobranca >= 0) assertEquals(r.enviados[posCobranca].postalService, false);
     },
   });
 }
