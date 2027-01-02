@@ -39,7 +39,10 @@ export function useExportarSped() {
         }) ?? null;
     },
     onSuccess: (data) => {
-      toast.success(`SPED gerado (${data.total_linhas} linhas)`);
+      // E008: o arquivo ainda não é validado para transmissão (E163).
+      toast.warning('Arquivo incompleto — não transmita', {
+        description: `${data.total_linhas} linhas, só para conferência.`,
+      });
       if (jobIdRef.current) {
         jobs?.concluir(jobIdRef.current, {
           url: data.url,

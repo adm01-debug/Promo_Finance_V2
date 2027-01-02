@@ -1,7 +1,7 @@
 // HOOK: AUDITORIA DE COMPLIANCE
 // Verificação automática de inconsistências
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { idsDoEscopo, type EscopoEmpresas } from '@/lib/escopoEmpresa';
@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
 import { ALIQUOTAS_TRANSICAO } from '@/types/reforma-tributaria';
 import { parseDateOnly } from '@/lib/formatters';
+import { lerMarcacoes } from '@/lib/tributario/marcacoes';
 
 export interface AchamentoAuditoria {
   id: string;
@@ -22,6 +23,7 @@ export interface AchamentoAuditoria {
   impactoFinanceiro?: number;
   entidadeId?: string;
   entidadeTipo?: string;
+  empresaId?: string | null;
   fundamentoLegal?: string;
   dataIdentificacao: Date;
   dataResolucao?: Date;
@@ -110,6 +112,7 @@ export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
             recomendacao: 'Recalcular tributos da NF-e',
             impactoFinanceiro: (nf.valor_total || 0) * ((aliquotas.cbs + aliquotas.ibs) / 100),
             entidadeId: nf.id,
+            empresaId: nf.empresa_id,
             entidadeTipo: 'nota_fiscal',
             dataIdentificacao: new Date(),
           });
@@ -136,6 +139,7 @@ export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
             recomendacao: 'Transmitir apuração imediatamente',
             impactoFinanceiro: (ap.total_geral || 0) * 0.2,
             entidadeId: ap.id,
+            empresaId: ap.empresa_id,
             entidadeTipo: 'apuracao',
             fundamentoLegal: 'Art. 44 da Lei 9.430/96',
             dataIdentificacao: new Date(),
@@ -165,6 +169,7 @@ export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
             recomendacao: 'Utilizar ou compensar o crédito antes da expiração',
             impactoFinanceiro: cr.saldo_disponivel || 0,
             entidadeId: cr.id,
+            empresaId: cr.empresa_id,
             entidadeTipo: 'credito',
             dataIdentificacao: new Date(),
           });
@@ -186,11 +191,26 @@ export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
             recomendacao: 'Verificar se há créditos de CBS/IBS a apropriar',
             impactoFinanceiro: (nf.valor_total || 0) * ((aliquotas.cbs + aliquotas.ibs) / 100),
             entidadeId: nf.id,
+            empresaId: nf.empresa_id,
             entidadeTipo: 'nota_fiscal',
             dataIdentificacao: new Date(),
           });
         }
       });
+
+      try {
+        const marcas = await lerMarcacoes(ids);
+        for (const achado of novosAchamentos) {
+          const marca = marcas.get(achado.id);
+          if (marca) {
+            achado.status = 'resolvido';
+            achado.dataResolucao = marca.marcadoEm;
+          }
+        }
+      } catch (error: unknown) {
+        toast.error('Não foi possível ler o que já foi resolvido');
+        logger.error('Erro ao ler marcações da auditoria:', error);
+      }
 
       setAchamentos(novosAchamentos);
       toast.success(`Auditoria concluída: ${novosAchamentos.length} achamentos`);
@@ -202,8 +222,25 @@ export function useAuditoriaCompliance(empresaId?: EscopoEmpresas) {
     }
   };
 
-  // Resolver achamento
-  const resolverAchamento = (id: string) => {
+  // Resolver achamento: só muda na tela depois de gravar na trilha da empresa.
+  const gravando = useRef(new Set<string>());
+  const resolverAchamento = async (id: string) => {
+    const empresa = achamentos.find((a) => a.id === id)?.empresaId;
+    if (!empresa || gravando.current.has(id)) return;
+    gravando.current.add(id);
+    const { error } = await supabase.rpc('registrar_auditoria_config', {
+      _tipo_acao: 'achado_auditoria_resolvido',
+      _empresa_id: empresa,
+      _detalhes: {
+        entidade_tipo: 'auditoria_compliance_achado',
+        novo: { achado_id: id, status: 'resolvido' },
+      },
+    });
+    gravando.current.delete(id);
+    if (error) {
+      toast.error('Não foi possível gravar a resolução: ' + error.message);
+      return;
+    }
     setAchamentos((prev) =>
       prev.map((a) =>
         a.id === id ? { ...a, status: 'resolvido' as const, dataResolucao: new Date() } : a
