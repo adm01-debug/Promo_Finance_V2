@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 1336,
+ "migrations": 1337,
  "seeds": [],
  "avisos": [
   "255 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -571,6 +571,7 @@
   "log_rpc_observability_call",
   "log_sso_onboarding_event",
   "maintain_monthly_partitions",
+  "marcacoes_tributarias",
   "marcar_ausencia_alcada",
   "marcar_contas_vencidas",
   "mark_conta_pagar_as_paid",
@@ -61598,6 +61599,11 @@
    "usada_em": 2
   },
   {
+   "nome": "marcacoes_tributarias",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "marcar_ausencia_alcada",
    "definida": true,
    "usada_em": 1
@@ -61665,7 +61671,7 @@
   {
    "nome": "registrar_auditoria_config",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "registrar_comprovante_pagamento_pix",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1117,
+ "total": 1118,
  "orfaos": 23,
  "nomes_duplicados": {
   "Accordion": [
@@ -9766,7 +9766,7 @@
     "OfflineIndicator"
    ],
    "export_default": "OfflineBanner",
-   "linhas": 220,
+   "linhas": 224,
    "dominio": "components/offline",
    "hooks_locais": [
     "useNetworkStatus",
@@ -10141,10 +10141,11 @@
     "AuditoriaCompliancePanel"
    ],
    "export_default": "AuditoriaCompliancePanel",
-   "linhas": 154,
+   "linhas": 158,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
-    "useAuditoriaCompliance"
+    "useAuditoriaCompliance",
+    "useAuth"
    ],
    "tabelas": [],
    "edges": [],
@@ -10239,9 +10240,10 @@
     "ConciliacaoTributariaPanel"
    ],
    "export_default": "ConciliacaoTributariaPanel",
-   "linhas": 192,
+   "linhas": 212,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
+    "useAuth",
     "useConciliacaoTributaria"
    ],
    "tabelas": [],
@@ -10397,7 +10399,7 @@
     "ExportacaoSPED"
    ],
    "export_default": "ExportacaoSPED",
-   "linhas": 358,
+   "linhas": 361,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [
     "useAllEmpresas",
@@ -10550,6 +10552,20 @@
    ],
    "export_default": null,
    "linhas": 76,
+   "dominio": "components/reforma-tributaria",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/JustificarDivergencia.tsx",
+   "exports": [
+    "JustificarDivergencia"
+   ],
+   "export_default": null,
+   "linhas": 44,
    "dominio": "components/reforma-tributaria",
    "hooks_locais": [],
    "tabelas": [],
@@ -13109,7 +13125,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 624,
+   "usado_por": 625,
    "orfao": false
   },
   {
@@ -13549,7 +13565,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 267,
+   "usado_por": 268,
    "orfao": false
   },
   {
@@ -16308,7 +16324,7 @@
     "Integracoes"
    ],
    "export_default": "Integracoes",
-   "linhas": 332,
+   "linhas": 343,
    "dominio": "pages",
    "hooks_locais": [
     "useUrlTab"
@@ -16581,7 +16597,7 @@
     "PortalClientePublico"
    ],
    "export_default": "PortalClientePublico",
-   "linhas": 240,
+   "linhas": 246,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

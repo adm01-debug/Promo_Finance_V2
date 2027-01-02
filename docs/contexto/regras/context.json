@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dcf7797b85be43c933969bd938045f5f977bfb0b",
+  "sha": "66a7c12134bc328054bc33801aaf8845f43d6691",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-02 02:17 UTC",
-  "files_total": 5758,
-  "code_files": 5189,
-  "code_lines": 765811
+  "generated_at": "2027-01-02 10:40 UTC",
+  "files_total": 5766,
+  "code_files": 5197,
+  "code_lines": 766313
  },
  "version": "1.3.2",
- "facts_hash": "26a755ca21288979",
+ "facts_hash": "f2ca900257fc07e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -384,9 +384,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 1958,
-   ".tsx": 1562,
-   ".sql": 1514,
+   ".ts": 1959,
+   ".tsx": 1567,
+   ".sql": 1516,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -70375,6 +70375,7 @@
    "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
    "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql",
    "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
+   "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -70475,6 +70476,7 @@
    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
    "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
    "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
+   "supabase/volta/20270101250000_e155_marcacoes_tributarias_legiveis.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -87878,6 +87880,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "marcacoes_tributarias",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "marcacoes_tributarias",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -95090,11 +95108,12 @@
      "gerar_darf_retencoes",
      "get_retencoes_pendentes_count",
      "log_audit",
+     "marcacoes_tributarias",
      "pagar_darf_retencoes",
      "registrar_auditoria_config",
      "registrar_nfe_com_creditos"
     ],
-    "deps_count": 168
+    "deps_count": 171
    },
    {
     "path": "/registro-operacional",
@@ -100042,6 +100061,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/portal/:token",
+    "component": "PortalClientePublico",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/__tests__/PortalClientePublico.link.test.tsx"
+   },
+   {
     "path": "/quebrada",
     "component": "PaginaQuebrada",
     "guard": "",
@@ -100733,7 +100759,7 @@
     "file": ".github/workflows/settings-guard.yml"
    }
   ],
-  "components_count": 1323,
+  "components_count": 1327,
   "hooks": [
    {
     "name": "useContacts",
@@ -104659,8 +104685,8 @@
   },
   {
    "module": "src/components",
-   "files": 1320,
-   "lines": 215213,
+   "files": 1324,
+   "lines": 215534,
    "tables": [
     "acordos_parcelamento",
     "alertas",
@@ -104959,7 +104985,7 @@
   {
    "module": "src/hooks",
    "files": 521,
-   "lines": 72921,
+   "lines": 72978,
    "tables": [
     "acesso_usuario",
     "acoes_recomendadas",
@@ -105354,8 +105380,8 @@
   },
   {
    "module": "src/lib",
-   "files": 643,
-   "lines": 88514,
+   "files": 644,
+   "lines": 88544,
    "tables": [
     "a",
     "aliquotas_interestaduais",
@@ -105568,8 +105594,8 @@
   },
   {
    "module": "src/pages",
-   "files": 335,
-   "lines": 55673,
+   "files": 336,
+   "lines": 55724,
    "tables": [
     "audit_logs",
     "bloqueios_duplicidade",
@@ -106246,8 +106272,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1336,
-   "lines": 142840,
+   "files": 1337,
+   "lines": 142880,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -106482,8 +106508,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 33,
-   "lines": 6503,
+   "files": 34,
+   "lines": 6506,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106522,7 +106548,8 @@
     "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql",
     "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
     "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
-    "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql"
+    "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
+    "supabase/volta/20270101250000_e155_marcacoes_tributarias_legiveis.volta.sql"
    ]
   }
  ],
@@ -112130,6 +112157,9 @@
     "src/hooks/useSsoOnboardingAudit.ts",
     "src/lib/sso-slo-audit.ts"
    ],
+   "marcacoes_tributarias": [
+    "src/lib/tributario/marcacoes.ts"
+   ],
    "marcar_ausencia_alcada": [
     "src/hooks/useAusenciaAlcada.ts"
    ],
@@ -112171,6 +112201,7 @@
     "supabase/functions/_shared/rate-limit_test.ts"
    ],
    "registrar_auditoria_config": [
+    "src/hooks/useAuditoriaCompliance.ts",
     "src/hooks/useConciliacaoTributaria.ts",
     "src/hooks/useDivergenciasConciliacao.ts",
     "src/hooks/useUserEmpresas.ts"
@@ -119290,6 +119321,10 @@
    },
    {
     "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+    "msg": "Arquivo incompleto — não transmita"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     "msg": "Empresa selecionada não possui CNPJ cadastrado"
    },
    {
@@ -119845,6 +119880,14 @@
     "msg": "Erro ao executar auditoria"
    },
    {
+    "file": "src/hooks/useAuditoriaCompliance.ts",
+    "msg": "Não foi possível gravar a resolução: "
+   },
+   {
+    "file": "src/hooks/useAuditoriaCompliance.ts",
+    "msg": "Não foi possível ler o que já foi resolvido"
+   },
+   {
     "file": "src/hooks/useAuth.tsx",
     "msg": "useAuth must be used within an AuthProvider"
    },
@@ -120126,6 +120169,10 @@
    },
    {
     "file": "src/hooks/useConciliacaoTributaria.ts",
+    "msg": "Não foi possível ler as justificativas já gravadas"
+   },
+   {
+    "file": "src/hooks/useConciliacaoTributaria.ts",
     "msg": "Selecione uma empresa para registrar a justificativa"
    },
    {
@@ -120287,6 +120334,10 @@
    {
     "file": "src/hooks/useExpertConversations.ts",
     "msg": "Usuário não autenticado"
+   },
+   {
+    "file": "src/hooks/useExportarSped.ts",
+    "msg": "Arquivo incompleto — não transmita"
    },
    {
     "file": "src/hooks/useFechamentoTributario.ts",
@@ -153916,6 +153967,12 @@
    {
     "file": "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
     "field": "status",
+    "value": "resolvido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
+    "field": "status",
     "value": "pendente",
     "kind": "compara"
    },
@@ -153947,6 +154004,12 @@
     "file": "src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx",
     "field": "status",
     "value": "nao_encontrada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
+    "field": "status",
+    "value": "justificado",
     "kind": "compara"
    },
    {
@@ -155669,6 +155732,12 @@
     "file": "src/hooks/useAuditoriaCompliance.ts",
     "field": "status",
     "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useAuditoriaCompliance.ts",
+    "field": "status",
+    "value": "resolvido",
     "kind": "escreve"
    },
    {
@@ -176828,6 +176897,18 @@
     "name": "exibe a rejeicao com o motivo vindo da resposta, sem inventar protocolo"
    },
    {
+    "file": "src/components/offline/__tests__/OfflineBanner.test.tsx",
+    "name": "OfflineBanner (E009)"
+   },
+   {
+    "file": "src/components/offline/__tests__/OfflineBanner.test.tsx",
+    "name": "sem conexão, não promete sincronizar o que a fila não guarda"
+   },
+   {
+    "file": "src/components/offline/__tests__/OfflineBanner.test.tsx",
+    "name": "ao reconectar com pendências, não diz que sincronizou"
+   },
+   {
     "file": "src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx",
     "name": "indiceRetomada"
    },
@@ -177206,6 +177287,14 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/EmptyStateTributario.test.tsx",
     "name": "exibe seção de dicas com ícone lâmpada"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx",
+    "name": "ExportacaoSPED (E008)"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx",
+    "name": "gerar EFD-Contribuições avisa que é incompleto, sem "
    },
    {
     "file": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
@@ -177590,6 +177679,34 @@
    {
     "file": "src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts",
     "name": "descarta a apuracao enquanto a lista do periodo ainda nao carregou"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "resolver achado"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "grava na trilha da empresa e continua resolvido ao montar de novo"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "falha na gravação não vira sucesso"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "somente leitura não vê o botão"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "justificar divergência"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "tem botão, grava e continua justificada ao montar de novo"
+   },
+   {
+    "file": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+    "name": "somente leitura não vê o botão"
    },
    {
     "file": "src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx",
@@ -200005,7 +200122,7 @@
    },
    {
     "file": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
-    "name": "endpoints vêm da lista documentada, não de um literal"
+    "name": "não oferece API pública que não existe (E014)"
    },
    {
     "file": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
@@ -200074,6 +200191,18 @@
    {
     "file": "src/pages/__tests__/PixHub.empresa.test.tsx",
     "name": "sem empresa escolhida, não deixa receber"
+   },
+   {
+    "file": "src/pages/__tests__/PortalClientePublico.link.test.tsx",
+    "name": "PortalClientePublico — link recusado (E012)"
+   },
+   {
+    "file": "src/pages/__tests__/PortalClientePublico.link.test.tsx",
+    "name": "status %i mostra link inválido, não erro genérico"
+   },
+   {
+    "file": "src/pages/__tests__/PortalClientePublico.link.test.tsx",
+    "name": "falha do servidor continua como erro de abertura"
    },
    {
     "file": "src/pages/__tests__/ResetPassword.test.tsx",
@@ -235506,11 +235635,20 @@
      "retificado": [
       "compara:src/components/reforma-tributaria/ApuracaoMensal.tsx"
      ],
+     "resolvido": [
+      "compara:src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
+      "compara:src/hooks/useAuditoriaCompliance.ts",
+      "escreve:src/hooks/useAuditoriaCompliance.ts"
+     ],
      "divergencia": [
       "compara:src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx"
      ],
      "nao_encontrada": [
       "compara:src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx"
+     ],
+     "justificado": [
+      "compara:src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
+      "escreve:src/hooks/useConciliacaoTributaria.ts"
      ],
      "em_andamento": [
       "compara:src/components/reforma-tributaria/CronogramaTransicao.tsx"
@@ -235605,10 +235743,6 @@
       "compara:src/hooks/useAsaasFilaAuditoria.ts",
       "escreve:supabase/functions/asaas-proxy/index.ts"
      ],
-     "resolvido": [
-      "compara:src/hooks/useAuditoriaCompliance.ts",
-      "escreve:src/hooks/useAuditoriaCompliance.ts"
-     ],
      "ignorado": [
       "escreve:src/hooks/useAuditoriaCompliance.ts"
      ],
@@ -235617,9 +235751,6 @@
      ],
      "fulfilled": [
       "compara:src/hooks/useConciliacaoIgnorarActions.ts"
-     ],
-     "justificado": [
-      "escreve:src/hooks/useConciliacaoTributaria.ts"
      ],
      "revogado": [
       "escreve:src/hooks/useConvitesContador.ts"
@@ -243181,6 +243312,7 @@
    "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
    "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
    "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+   "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -260814,6 +260946,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "marcacoes_tributarias",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "marcacoes_tributarias",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -267685,6 +267833,23 @@
    },
    {
     "kind": "status",
+    "msg": "valor `resolvido` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
+     "compara:src/hooks/useAuditoriaCompliance.ts",
+     "escreve:src/hooks/useAuditoriaCompliance.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `justificado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
+     "escreve:src/hooks/useConciliacaoTributaria.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `importado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/reforma-tributaria/ImportacaoXMLPanel.tsx",
@@ -267729,24 +267894,9 @@
    },
    {
     "kind": "status",
-    "msg": "valor `resolvido` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useAuditoriaCompliance.ts",
-     "escreve:src/hooks/useAuditoriaCompliance.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useConciliacaoIgnorarActions.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `justificado` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/hooks/useConciliacaoTributaria.ts"
     ]
    },
    {
@@ -268142,6 +268292,13 @@
     "msg": "RPC `indicadores_360_finance` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/indicadores-360/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `marcacoes_tributarias` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/lib/tributario/marcacoes.ts"
     ]
    },
    {
@@ -292825,7 +292982,7 @@
   },
   "src/components/offline/OfflineBanner.tsx": {
    "path": "src/components/offline/OfflineBanner.tsx",
-   "lines": 221,
+   "lines": 225,
    "exports": [
     "const OfflineBanner",
     "function OfflineIndicator"
@@ -292839,6 +292996,16 @@
    ],
    "temporal": [
     "const timer = setTimeout(() => { setShowReconnected(false); setWasOffline(false); }, 3000);"
+   ]
+  },
+  "src/components/offline/__tests__/OfflineBanner.test.tsx": {
+   "path": "src/components/offline/__tests__/OfflineBanner.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "OfflineBanner (E009)",
+    "sem conexão, não promete sincronizar o que a fila não guarda",
+    "ao reconectar com pendências, não diz que sincronizou"
    ]
   },
   "src/components/onboarding/GuidedTour.tsx": {
@@ -293377,11 +293544,16 @@
   },
   "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx": {
    "path": "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
-   "lines": 155,
+   "lines": 159,
    "exports": [
     "function AuditoriaCompliancePanel"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "resolvido",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "pendente",
@@ -293495,9 +293667,16 @@
   },
   "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx": {
    "path": "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
-   "lines": 193,
+   "lines": 213,
    "exports": [
     "function ConciliacaoTributariaPanel"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "justificado",
+     "kind": "compara"
+    }
    ],
    "doc": "COMPONENTE: CONCILIAÇÃO TRIBUTÁRIA AUTOMÁTICA"
   },
@@ -293663,13 +293842,14 @@
   },
   "src/components/reforma-tributaria/ExportacaoSPED.tsx": {
    "path": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-   "lines": 359,
+   "lines": 362,
    "exports": [
     "function ExportacaoSPED"
    ],
    "errors": [
     ";\nimport { Progress } from ",
     "Arquivo gerado com avisos",
+    "Arquivo incompleto — não transmita",
     "Empresa selecionada não possui CNPJ cadastrado",
     "Empresa selecionada não possui UF cadastrada",
     "Erro ao gerar arquivo",
@@ -293829,6 +294009,13 @@
    "lines": 94,
    "exports": [
     "function IncentivosFiscaisPanelCardsResumo"
+   ]
+  },
+  "src/components/reforma-tributaria/JustificarDivergencia.tsx": {
+   "path": "src/components/reforma-tributaria/JustificarDivergencia.tsx",
+   "lines": 45,
+   "exports": [
+    "function JustificarDivergencia"
    ]
   },
   "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx": {
@@ -294288,6 +294475,15 @@
     "exibe seção de dicas com ícone lâmpada"
    ]
   },
+  "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx": {
+   "path": "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "ExportacaoSPED (E008)",
+    "gerar EFD-Contribuições avisa que é incompleto, sem "
+   ]
+  },
   "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx": {
    "path": "src/components/reforma-tributaria/__tests__/GestorCreditosTributarios.test.tsx",
    "lines": 150,
@@ -294465,6 +294661,21 @@
     "descarta a apuracao que nao e da empresa/ano exibidos",
     "mantem os valores digitados quando a apuracao e da empresa exibida",
     "descarta a apuracao enquanto a lista do periodo ainda nao carregou"
+   ]
+  },
+  "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx": {
+   "path": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+   "lines": 158,
+   "is_test": true,
+   "doc": "E155 / E015 — resolver achado e justificar divergência ficam gravados, e a tela relê o que foi gravado depois de recarregar (montar de novo).",
+   "tests": [
+    "resolver achado",
+    "grava na trilha da empresa e continua resolvido ao montar de novo",
+    "falha na gravação não vira sucesso",
+    "somente leitura não vê o botão",
+    "justificar divergência",
+    "tem botão, grava e continua justificada ao montar de novo",
+    "somente leitura não vê o botão"
    ]
   },
   "src/components/reforma-tributaria/__tests__/projecao-reforma-persistencia.test.tsx": {
@@ -301559,7 +301770,7 @@
   },
   "src/hooks/useAuditoriaCompliance.ts": {
    "path": "src/hooks/useAuditoriaCompliance.ts",
-   "lines": 259,
+   "lines": 296,
    "exports": [
     "interface AchamentoAuditoria",
     "interface ResumoAuditoria",
@@ -301579,9 +301790,14 @@
      "op": "select"
     }
    ],
+   "rpc": [
+    "registrar_auditoria_config"
+   ],
    "errors": [
     "Empresa não selecionada",
-    "Erro ao executar auditoria"
+    "Erro ao executar auditoria",
+    "Não foi possível gravar a resolução: ",
+    "Não foi possível ler o que já foi resolvido"
    ],
    "status_values": [
     {
@@ -301627,6 +301843,11 @@
     {
      "field": "status",
      "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "resolvido",
      "kind": "escreve"
     },
     {
@@ -303844,7 +304065,7 @@
   },
   "src/hooks/useConciliacaoTributaria.ts": {
    "path": "src/hooks/useConciliacaoTributaria.ts",
-   "lines": 285,
+   "lines": 302,
    "exports": [
     "interface DiferencaConciliacao",
     "interface ResumoConciliacao",
@@ -303880,6 +304101,7 @@
     "Erro na conciliação: ",
     "Informe a justificativa",
     "Não foi possível gravar a justificativa: ",
+    "Não foi possível ler as justificativas já gravadas",
     "Selecione uma empresa para registrar a justificativa",
     "Selecione uma empresa válida antes de executar a conciliação"
    ],
@@ -306294,9 +306516,12 @@
   },
   "src/hooks/useExportarSped.ts": {
    "path": "src/hooks/useExportarSped.ts",
-   "lines": 62,
+   "lines": 65,
    "exports": [
     "function useExportarSped"
+   ],
+   "errors": [
+    "Arquivo incompleto — não transmita"
    ],
    "status_values": [
     {
@@ -329204,6 +329429,18 @@
     "* - excede até R$ 50k (total mensal R$ 100k) → 5%"
    ]
   },
+  "src/lib/tributario/marcacoes.ts": {
+   "path": "src/lib/tributario/marcacoes.ts",
+   "lines": 30,
+   "exports": [
+    "const PAPEIS_QUE_MARCAM",
+    "interface Marcacao",
+    "function lerMarcacoes"
+   ],
+   "rpc": [
+    "marcacoes_tributarias"
+   ]
+  },
   "src/lib/tributario/margem-por-empresa.ts": {
    "path": "src/lib/tributario/margem-por-empresa.ts",
    "lines": 85,
@@ -337948,7 +338185,7 @@
   },
   "src/pages/Integracoes.tsx": {
    "path": "src/pages/Integracoes.tsx",
-   "lines": 333,
+   "lines": 344,
    "exports": [
     "function Integracoes"
    ],
@@ -338254,7 +338491,7 @@
   },
   "src/pages/PortalClientePublico.tsx": {
    "path": "src/pages/PortalClientePublico.tsx",
-   "lines": 241,
+   "lines": 247,
    "exports": [
     "function PortalClientePublico"
    ],
@@ -338830,7 +339067,7 @@
   },
   "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx": {
    "path": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
-   "lines": 65,
+   "lines": 67,
    "is_test": true,
    "doc": "Item 43 da auditoria de pendências: os quatro KPIs do Hub de Integrações eram literais fixos (\"Ativas: 4\", \"Em Configuração: 2\", \"Endpoints API: 54\", \"Requisições/24h: 12.4k\") e nem batiam com a lista de conectores logo abaixo. Agora derivam da lista e dos endpoints documentados; o tráfego aparece c …",
    "calc_fns": [
@@ -338843,7 +339080,7 @@
    "tests": [
     "Integracoes - KPIs com fonte (item 43)",
     "conta conectores ativos e em configuração a partir da lista real",
-    "endpoints vêm da lista documentada, não de um literal",
+    "não oferece API pública que não existe (E014)",
     "não exibe tráfego inventado nem o contador antigo de endpoints"
    ]
   },
@@ -338918,6 +339155,24 @@
    ],
    "side_effects": [
     "asaas"
+   ]
+  },
+  "src/pages/__tests__/PortalClientePublico.link.test.tsx": {
+   "path": "src/pages/__tests__/PortalClientePublico.link.test.tsx",
+   "lines": 32,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/portal/:token",
+     "component": "PortalClientePublico",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "PortalClientePublico — link recusado (E012)",
+    "status %i mostra link inválido, não erro genérico",
+    "falha do servidor continua como erro de abertura"
    ]
   },
   "src/pages/__tests__/ResetPassword.test.tsx": {
@@ -370044,6 +370299,11 @@
    "path": "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
    "lines": 34
   },
+  "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql": {
+   "path": "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql",
+   "lines": 40,
+   "uses_service_role": true
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -370876,13 +371136,45 @@
   "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql": {
    "path": "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
    "lines": 10
+  },
+  "supabase/volta/20270101250000_e155_marcacoes_tributarias_legiveis.volta.sql": {
+   "path": "supabase/volta/20270101250000_e155_marcacoes_tributarias_legiveis.volta.sql",
+   "lines": 3
   }
  },
  "git": {
-  "sha": "dcf7797b85be43c933969bd938045f5f977bfb0b",
+  "sha": "66a7c12134bc328054bc33801aaf8845f43d6691",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "66a7c12",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e155): telas deixam de prometer o que não fazem (SPED, offline, API, auditoria, portal) [DDL] (#1591)",
+    "files": [
+     "docs/FUNCIONALIDADES_SISTEMA.md",
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "src/components/offline/OfflineBanner.tsx",
+     "src/components/offline/__tests__/OfflineBanner.test.tsx",
+     "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
+     "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
+     "src/components/reforma-tributaria/ExportacaoSPED.tsx",
+     "src/components/reforma-tributaria/JustificarDivergencia.tsx",
+     "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx",
+     "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+     "src/hooks/useAuditoriaCompliance.ts",
+     "src/hooks/useConciliacaoTributaria.ts",
+     "src/hooks/useExportarSped.ts",
+     "src/lib/tributario/marcacoes.ts",
+     "src/pages/Integracoes.tsx",
+     "src/pages/PortalClientePublico.tsx",
+     "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
+     "src/pages/__tests__/PortalClientePublico.link.test.tsx",
+     "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql",
+     "supabase/volta/20270101250000_e155_marcacoes_tributarias_legiveis.volta.sql"
+    ]
+   },
    {
     "sha": "dcf7797",
     "date": "2027-01-01",
@@ -371249,114 +371541,87 @@
      "src/components/contas-pagar/ContaPagarForm.tsx",
      "src/components/contas-pagar/__tests__/ContaPagarForm.funil.test.tsx"
     ]
-   },
-   {
-    "sha": "982a71a",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(login): volta da 190200 em supabase/volta, sem desfazer o #1328 (#1526)",
-    "files": [
-     ".github/workflows/functions-deploy.yml",
-     "e2e/auth/auth.setup.ts",
-     "e2e/auth/login.e2e.ts",
-     "src/hooks/__tests__/ip-geo-servidor.test.tsx",
-     "src/hooks/__tests__/useAuthValidation.tentativas.test.tsx",
-     "src/hooks/useAuthValidation.ts",
-     "src/lib/__tests__/entrar.test.ts",
-     "src/lib/entrar.ts",
-     "src/pages/Auth.hooks.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/ip-cliente.ts",
-     "supabase/functions/_shared/testing/contracts.registry.ts",
-     "supabase/functions/entrar/index.test.ts",
-     "supabase/functions/entrar/index.ts",
-     "supabase/functions/entrar/schema.ts",
-     "supabase/functions/validate-ip-geo/index.ts",
-     "supabase/migrations/20270101080000_espera_apos_senha_errada.sql",
-     "supabase/tests/sql/tentativa_de_entrada.test.sql",
-     "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/hooks/useConciliacaoTributaria.ts",
+    2
+   ],
    [
     "deno.lock",
     2
    ],
    [
-    "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
+    "docs/FUNCIONALIDADES_SISTEMA.md",
     1
    ],
    [
-    "supabase/tests/sql/e272_destinos_desligados.test.sql",
+    "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
     1
    ],
    [
-    "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
+    "src/components/offline/OfflineBanner.tsx",
     1
    ],
    [
-    "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql",
+    "src/components/offline/__tests__/OfflineBanner.test.tsx",
     1
    ],
    [
-    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
     1
    ],
    [
-    "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
+    "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx",
     1
    ],
    [
-    "supabase/functions/asaas-proxy/conta-por-empresa.test.ts",
+    "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     1
    ],
    [
-    "supabase/functions/asaas-proxy/index.ts",
+    "src/components/reforma-tributaria/JustificarDivergencia.tsx",
     1
    ],
    [
-    "supabase/functions/executar-analise-preditiva/index.ts",
+    "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx",
     1
    ],
    [
-    "supabase/functions/executar-analise-preditiva/payload.ts",
+    "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
     1
    ],
    [
-    "supabase/functions/executar-analise-preditiva/payload_test.ts",
+    "src/hooks/useAuditoriaCompliance.ts",
     1
    ],
    [
-    "supabase/functions/_shared/proxy-audit.ts",
+    "src/hooks/useExportarSped.ts",
     1
    ],
    [
-    "supabase/functions/gerar-acoes-recomendadas/index.ts",
+    "src/lib/tributario/marcacoes.ts",
     1
    ],
    [
-    "supabase/functions/gerar-alertas-tributarios/index.ts",
+    "src/pages/Integracoes.tsx",
     1
    ],
    [
-    "supabase/functions/gerar-pacote-evidencias/index.ts",
+    "src/pages/PortalClientePublico.tsx",
     1
    ],
    [
-    "supabase/functions/processar-solicitacao-lgpd/index.ts",
+    "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
     1
    ],
    [
-    "supabase/functions/verificar-conformidade-fiscal/index.ts",
+    "src/pages/__tests__/PortalClientePublico.link.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/alerta-sistema.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/alerta-sistema.ts",
+    "supabase/migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql",
     1
    ]
   ]

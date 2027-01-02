@@ -6018,8 +6018,10 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useAuditoriaCompliance.ts",
+   "src/hooks/useAuth.tsx",
    "src/lib/escopoEmpresa.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/tributario/marcacoes.ts"
   ],
   "src/components/reforma-tributaria/CalculadoraTributos.tsx": [
    "src/components/reforma-tributaria/ResultadoTributos.tsx",
@@ -6077,14 +6079,17 @@
   ],
   "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx": [
    "src/components/reforma-tributaria/ConciliacaoExtratoAssistido.tsx",
+   "src/components/reforma-tributaria/JustificarDivergencia.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useConciliacaoTributaria.ts",
-   "src/lib/formatters.ts"
+   "src/lib/formatters.ts",
+   "src/lib/tributario/marcacoes.ts"
   ],
   "src/components/reforma-tributaria/CreditoManualDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -6269,6 +6274,10 @@
   "src/components/reforma-tributaria/IncentivosFiscaisPanelCardsResumo.tsx": [
    "src/components/ui/card.tsx",
    "src/lib/formatters.ts"
+  ],
+  "src/components/reforma-tributaria/JustificarDivergencia.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx"
   ],
   "src/components/reforma-tributaria/ModuloIRPJCSLL.tsx": [
    "src/components/empresa/EscolhaDaEmpresa.tsx",
@@ -8342,6 +8351,7 @@
    "src/lib/escopoEmpresa.ts",
    "src/lib/formatters.ts",
    "src/lib/logger.ts",
+   "src/lib/tributario/marcacoes.ts",
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useAuditoriaIA.ts": [
@@ -8596,6 +8606,7 @@
    "src/lib/conciliacao-tributaria.ts",
    "src/lib/formatters.ts",
    "src/lib/reforma-tributaria/conciliacao-nota.ts",
+   "src/lib/tributario/marcacoes.ts",
    "src/types/reforma-tributaria.ts"
   ],
   "src/hooks/useConfetti.ts": [
@@ -10394,6 +10405,10 @@
   ],
   "src/lib/tributario/irpj-csll/tabelas.ts": [
    "src/lib/tributario/irpj-csll/types.ts"
+  ],
+  "src/lib/tributario/marcacoes.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/tributario/monofasico/calcular.ts": [
    "src/lib/formatters.ts",

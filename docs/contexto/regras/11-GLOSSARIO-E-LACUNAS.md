@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dcf7797b85` · branch `main` · 2027-01-02 02:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `66a7c12134` · branch `main` · 2027-01-02 10:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -359,15 +359,15 @@
 | status | valor `calculado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/reforma-tributaria/ApuracaoMensal.tsx`<br>`escreve:src/hooks/useApuracoesTributarias.ts`<br>`escreve:src/hooks/useIRPJCSLL.ts` |
 | status | valor `revisado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/reforma-tributaria/ApuracaoMensal.tsx` |
 | status | valor `retificado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/reforma-tributaria/ApuracaoMensal.tsx` |
+| status | valor `resolvido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx`<br>`compara:src/hooks/useAuditoriaCompliance.ts`<br>`escreve:src/hooks/useAuditoriaCompliance.ts` |
+| status | valor `justificado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx`<br>`escreve:src/hooks/useConciliacaoTributaria.ts` |
 | status | valor `importado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/reforma-tributaria/ImportacaoXMLPanel.tsx`<br>`escreve:src/hooks/useImportacaoXMLNFe.ts` |
 | status | valor `Conciliado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/relatorios/RelatoriosDetalhado.tsx` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/badge.tsx` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAprovacoesPendentesCount.ts` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAprovacoesPendentesCount.ts` |
 | status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAprovacoesPendentesCount.ts`<br>`escreve:supabase/functions/_shared/resilience.ts` |
-| status | valor `resolvido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAuditoriaCompliance.ts`<br>`escreve:src/hooks/useAuditoriaCompliance.ts` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useConciliacaoIgnorarActions.ts` |
-| status | valor `justificado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useConciliacaoTributaria.ts` |
 | status | valor `gap` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/pdf-generator/benchmarking.ts`<br>`compara:src/pages/benchmarking/BenchmarkingConcorrentes.tsx`<br>`escreve:src/pages/benchmarking/BenchmarkingConcorrentes.tsx` |
 | status | valor `ativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
 | status | valor `inativas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/tributario/elisao/regras-creditos.ts`<br>`compara:src/pages/tributario/oportunidades-elisao/catalogo/catalogo-filtros.ts` |
@@ -424,6 +424,7 @@
 | rls | `webhook_nonce`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | dinheiro | `pg_stat_statements_baseline.total_exec_time` guarda dinheiro em `DOUBLE PRECISION` (ponto flutuante) — arredondamento imprevisível; padrão é numeric |  |
 | rpc | RPC `indicadores_360_finance` chamada mas não definida nas migrations/types | `supabase/functions/indicadores-360/index.ts` |
+| rpc | RPC `marcacoes_tributarias` chamada mas não definida nas migrations/types | `src/lib/tributario/marcacoes.ts` |
 | rpc | RPC `pg_try_advisory_lock` chamada mas não definida nas migrations/types | `supabase/functions/detectar-anomalias-financeiras/index.ts` |
 | rpc | RPC `tentativa_de_entrada` chamada mas não definida nas migrations/types | `supabase/functions/entrar/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `eslint.config.js` |

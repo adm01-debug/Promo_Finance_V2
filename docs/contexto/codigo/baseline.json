@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dcf7797b85be43c933969bd938045f5f977bfb0b",
+  "commit": "66a7c12134bc328054bc33801aaf8845f43d6691",
   "branch": "main",
-  "data_commit": "2027-01-01T22:52:24-03:00",
+  "data_commit": "2027-01-02T07:39:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "66a7c12",
+    "data": "2027-01-02",
+    "assunto": "fix(e155): telas deixam de prometer o que não fazem (SPED, offline, API, auditoria, portal) [DDL] (#1591)"
+   },
    {
     "sha": "dcf7797",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "52d3dbf",
     "data": "2027-01-01",
     "assunto": "fix: chave PIX validada de novo no Singu volta a valer (#1558)"
-   },
-   {
-    "sha": "da2ecea",
-    "data": "2027-01-01",
-    "assunto": "fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)"
    }
   ],
-  "arquivos_mudados_7d": 1492,
+  "arquivos_mudados_7d": 1500,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/lib/tributario",
-    "mudancas": 260
+    "mudancas": 261
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/reforma-tributaria",
-    "mudancas": 148
+    "mudancas": 154
    },
    {
     "pasta": "src/components/ui",
@@ -226,6 +226,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/hooks/useConciliacaoTributaria.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/Relatorios.tsx",
     "mudancas": 8
    },
@@ -246,7 +250,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useConciliacaoTributaria.ts",
+    "arquivo": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
     "mudancas": 7
    },
    {
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/reforma-tributaria/ExportacaoSPED.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/navigation.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
+    "arquivo": "src/pages/Integracoes.tsx",
     "mudancas": 6
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5725,
-  "arquivos_codigo": 3674,
-  "linhas_codigo": 613535,
+  "arquivos_total": 5733,
+  "arquivos_codigo": 3680,
+  "linhas_codigo": 613988,
   "rotas": 138,
   "rotas_http_backend": 25,
   "vistas_por_id": 0,
   "itens_menu": 31,
   "modulos": 144,
-  "componentes": 1117,
+  "componentes": 1118,
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 399,
-  "migrations": 1336,
+  "migrations": 1337,
   "cron_jobs": 42,
-  "testes": 1169,
+  "testes": 1173,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
@@ -707,8 +707,8 @@
    "linhas": 204
   },
   "src/components": {
-   "arquivos": 1320,
-   "linhas": 213893
+   "arquivos": 1324,
+   "linhas": 214210
   },
   "src/config": {
    "arquivos": 3,
@@ -720,7 +720,7 @@
   },
   "src/hooks": {
    "arquivos": 521,
-   "linhas": 72400
+   "linhas": 72457
   },
   "src/i18n.ts": {
    "arquivos": 1,
@@ -731,16 +731,16 @@
    "linhas": 25041
   },
   "src/lib": {
-   "arquivos": 643,
-   "linhas": 87871
+   "arquivos": 644,
+   "linhas": 87900
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 68
   },
   "src/pages": {
-   "arquivos": 335,
-   "linhas": 55338
+   "arquivos": 336,
+   "linhas": 55388
   },
   "src/routes": {
    "arquivos": 20,
@@ -882,7 +882,7 @@
   }
  ],
  "qualidade": {
-  "any": 407,
+  "any": 408,
   "console_log": 261,
   "ts_ignore": 2,
   "eslint_disable": 1,

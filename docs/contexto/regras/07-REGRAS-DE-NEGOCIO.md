@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dcf7797b85` · branch `main` · 2027-01-02 02:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `66a7c12134` · branch `main` · 2027-01-02 10:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1623,7 +1623,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `incluido` | compara, escreve | `src/components/cobranca/NegativacoesProtestosPanel.tsx` |
 | `status` | `indeferido` | compara | `src/hooks/usePerDcomp.ts` |
 | `status` | `investigando` | compara, escreve | `src/components/admin/AnomaliaDrillDownDrawer.tsx`<br>`src/components/admin/AnomaliasList.tsx`<br>`src/components/admin/anomalias-review-queue/useReviewQueue.ts`<br>`src/components/insights-ia/anomalia/AnomaliaHeader.tsx`<br>`src/hooks/useAnomaliasDetectadas.ts`<br>… +1 |
-| `status` | `justificado` | escreve | `src/hooks/useConciliacaoTributaria.ts` |
+| `status` | `justificado` | compara, escreve | `src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx`<br>`src/hooks/useConciliacaoTributaria.ts` |
 | `status` | `lido` | escreve | `src/hooks/useBulkActions.ts` |
 | `status` | `loading` | compara | `src/components/ui/status-badge.tsx`<br>`src/pages/configuracoes/filtros-salvos/Badges.tsx` |
 | `status` | `matched` | compara, escreve | `src/components/admin/sso/sandbox/ClaimFocusCard.tsx`<br>`src/components/admin/sso/sandbox/RulesAppliedCard.tsx`<br>`src/components/admin/sso/sandbox/SandboxRunDetailSheet.tsx`<br>`src/components/admin/sso/sandbox/outcome.ts`<br>`src/components/admin/sso/sandbox/types.ts`<br>… +2 |
@@ -1663,7 +1663,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `rejeitada` | compara | `src/components/nfe/contingencia/ContingenciaPendingList.tsx`<br>`src/pages/CentroPrivacidadeLGPD.tsx` |
 | `status` | `rejeitado` | compara, escreve | `src/components/aprovacoes/HistoricoAprovacoes.tsx`<br>`src/components/aprovacoes/PasswordResetApprovals.tsx`<br>`src/components/contabilidade/SpedEcfHistorico.tsx`<br>`src/components/contabilidade/ValidacoesPreSpedDialog.tsx`<br>`src/components/contabilidade/elisao/ValidarNotasDialog.tsx`<br>… +8 |
 | `status` | `reprovado` | compara | `src/components/clientes/AnaliseCreditoPanel.tsx`<br>`supabase/functions/credito-analise/index.ts` |
-| `status` | `resolvido` | compara, escreve | `src/hooks/useAuditoriaCompliance.ts` |
+| `status` | `resolvido` | compara, escreve | `src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx`<br>`src/hooks/useAuditoriaCompliance.ts` |
 | `status` | `retificada` | compara | `src/lib/tributario/obrigacoes/conformidade.ts`<br>`supabase/functions/_shared/obrigacoes/conformidade.ts` |
 | `status` | `retificado` | compara | `src/components/reforma-tributaria/ApuracaoMensal.tsx` |
 | `status` | `retrying` | compara | `src/components/integracoes/WebhookReplayPanel.tsx`<br>`supabase/functions/monitor-health/index.ts` |
@@ -6303,7 +6303,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | Falha ao atualizar a transação e ao reverter os vínculos parciais | `src/components/conciliacao/ConciliacaoSplitDialog.tsx` |
 | Erro ao salvar configurações | `src/components/conciliacao/ConfiguracaoConciliacaoPanel.tsx` |
 | Não foi possível salvar o layout | `src/components/conciliacao/ExtratoLayoutCsvEditor.tsx` |
-| … +1046 linhas — lista completa em `context.json` | |
+| … +1051 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6391,7 +6391,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `financeiro` | `supabase/migrations/20261228160300_vincula_criador_da_empresa.sql` |
 | `admin` | `supabase/migrations/20261229170100_fornecedor_cadastrado_para_pagar.sql` |
 
-## K. Testes como especificação (8308 testes em 884 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8323 testes em 888 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6695,7 +6695,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `src/lib/__tests__/transaction-matcher-multi.test.ts` | 9 | encontrarTodosMatches - alocação gulosa · não reutiliza lançamento já matcheado com score alto · ordena transações por valor absoluto decrescente · mantém sugestão sem consumir lançamento quando score < 80 … |
 | `src/lib/offline/__tests__/fiscal-cache.test.ts` | 9 | fiscal-cache · gera chave determinística e independente da ordem das propriedades · degrada com segurança quando IndexedDB não está disponível (jsdom) · vigencia do dado (etapa 85) … |
 | `src/lib/offline/__tests__/useOfflineSync.test.ts` | 9 | fila offline (UX-04) · executarOperacaoOffline · executa insert na tabela permitida · propaga erro do Supabase para o item voltar para a fila … |
-| … +584 linhas — lista completa em `context.json` | | |
+| … +588 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

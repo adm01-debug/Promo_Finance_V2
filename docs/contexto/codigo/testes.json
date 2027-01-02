@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1169,
+ "total": 1173,
  "por_tipo": {
   "contrato": 17,
   "e2e": 39,
   "pytest": 31,
-  "unit": 1021
+  "unit": 1025
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 768
+   "arquivos": 772
   },
   {
    "padrao": "outro",
@@ -2658,6 +2658,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/offline/__tests__/OfflineBanner.test.tsx",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/components/offline/OfflineBanner.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/onboarding/__tests__/OnboardingTour.retomada.test.tsx",
    "tipo": "unit",
    "linhas": 108,
@@ -2764,6 +2773,15 @@
    "casos": 19
   },
   {
+   "arquivo": "src/components/reforma-tributaria/__tests__/ExportacaoSPED.sem-sucesso.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/components/reforma-tributaria/ExportacaoSPED.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/reforma-tributaria/__tests__/formCalculoIRPJCSLL.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -2808,6 +2826,16 @@
     "src/hooks/useImportacaoXMLNFe.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/reforma-tributaria/__tests__/marcacoes-tributarias.test.tsx",
+   "tipo": "unit",
+   "linhas": 157,
+   "testa": [
+    "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx",
+    "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/reforma-tributaria/__tests__/NavigationTributaria.test.tsx",
@@ -7915,9 +7943,8 @@
   {
    "arquivo": "src/pages/__tests__/Integracoes.kpis-fonte.test.tsx",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 66,
    "testa": [
-    "src/components/api/endpoints-api.ts",
     "src/pages/Integracoes.tsx"
    ],
    "casos": 3
@@ -7969,6 +7996,15 @@
    "linhas": 47,
    "testa": [
     "src/pages/PixHub.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/PortalClientePublico.link.test.tsx",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/pages/PortalClientePublico.tsx"
    ],
    "casos": 2
   },
@@ -10530,7 +10566,6 @@
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/admin/telemetry/ValidacoesIpGeoPanel.tsx": 1,
   "src/components/admin/telemetry/performance-alerts-deeplink.ts": 1,
-  "src/components/api/endpoints-api.ts": 1,
   "src/components/aprovacoes/AprovacoesPendentes.tsx": 1,
   "src/components/aprovacoes/AuditoriaResetSenha.tsx": 1,
   "src/components/aprovacoes/AusenciasDaAlcadaCard.tsx": 1,
@@ -10704,6 +10739,7 @@
   "src/components/nfe/sefaz-analytics/SefazAnalyticsKPIs.tsx": 1,
   "src/components/nfe/sefaz-monitor/SefazMetricsCards.tsx": 1,
   "src/components/nfe/sefaz-monitor/SefazStatusBanner.tsx": 1,
+  "src/components/offline/OfflineBanner.tsx": 1,
   "src/components/onboarding/OnboardingTour.tsx": 2,
   "src/components/pagamentos-recorrentes/pagamento-recorrente-model.ts": 1,
   "src/components/pix-hub/PixTemplates.tsx": 1,
@@ -10712,10 +10748,13 @@
   "src/components/reforma-tributaria/AlertasTributarios.tsx": 1,
   "src/components/reforma-tributaria/AnimatedCounter.tsx": 1,
   "src/components/reforma-tributaria/ApuracaoMensal.tsx": 1,
+  "src/components/reforma-tributaria/AuditoriaCompliancePanel.tsx": 1,
   "src/components/reforma-tributaria/CalculadoraTributos.tsx": 1,
   "src/components/reforma-tributaria/CalculoIvaPanel.tsx": 1,
+  "src/components/reforma-tributaria/ConciliacaoTributariaPanel.tsx": 1,
   "src/components/reforma-tributaria/CreditoManualDialog.tsx": 1,
   "src/components/reforma-tributaria/EmptyStateTributario.tsx": 1,
+  "src/components/reforma-tributaria/ExportacaoSPED.tsx": 1,
   "src/components/reforma-tributaria/GestorCreditosTributarios.tsx": 1,
   "src/components/reforma-tributaria/GlossarioTooltip.tsx": 1,
   "src/components/reforma-tributaria/HeroKPIs.tsx": 1,
@@ -11242,6 +11281,7 @@
   "src/pages/NotasFiscaisAbas.tsx": 1,
   "src/pages/OrcamentoEvento.tsx": 2,
   "src/pages/PixHub.tsx": 2,
+  "src/pages/PortalClientePublico.tsx": 1,
   "src/pages/ResetPassword.tsx": 2,
   "src/pages/Seguranca.tsx": 1,
   "src/pages/StatusPage.tsx": 4,
@@ -11489,7 +11529,6 @@
    "src/pages/NotasFiscais.tsx",
    "src/pages/Orcamentos.tsx",
    "src/pages/PagamentosRecorrentes.tsx",
-   "src/pages/PortalClientePublico.tsx",
    "src/pages/ReformaTributaria.tsx",
    "src/pages/RegistroOperacional.tsx",
    "src/pages/Relatorios.tsx",

@@ -6,7 +6,7 @@
    "src/pages (135)"
   ],
   "componentes": [
-   "src/components (885)",
+   "src/components (886)",
    "src/pages (225)",
    "src/contexts (2)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (6)"
   ],
   "servicos_logica": [
-   "src/lib (354)",
+   "src/lib (355)",
    "scripts/graphify (7)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (768)",
+   "co-localizado (__tests__) (772)",
    "outro (170)",
    "co-localizado (*.test) (132)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 48,
  "extensao_componentes": [
-  ".tsx (1117)"
+  ".tsx (1118)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e155): telas deixam de prometer o que não fazem (SPED, offline, API, auditoria, portal) [DDL] (#1591)",
    "fix(deps): devolve o deno.lock que o teste local reescreveu na #1587 (#1590)",
    "feat(e272): cria champions e contabilidade desligados no barramento (#1589)",
    "fix: contexto do pagamento entrega 'valor' e a R-01 passa a criar a tarefa (#1588)",
-   "fix(e722): cobrança avulsa e assinatura desligam os avisos do Asaas no cliente (#1587)",
-   "fix: análise preditiva volta a gravar alertas e recomendações (#1567)"
+   "fix(e722): cobrança avulsa e assinatura desligam os avisos do Asaas no cliente (#1587)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

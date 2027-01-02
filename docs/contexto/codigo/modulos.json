@@ -5442,8 +5442,8 @@
   {
    "modulo": "components/offline",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 220,
+   "testes": 1,
+   "linhas": 224,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6576,13 +6576,13 @@
   },
   {
    "modulo": "components/reforma-tributaria",
-   "arquivos": 72,
-   "testes": 17,
-   "linhas": 12603,
+   "arquivos": 73,
+   "testes": 19,
+   "linhas": 12674,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 59,
+   "componentes": 60,
    "hooks_locais": [
     "useAlertasTributarios",
     "useAllEmpresas",
@@ -6670,6 +6670,7 @@
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
     "log_audit",
+    "marcacoes_tributarias",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos"
@@ -8155,7 +8156,7 @@
    "modulo": "hooks",
    "arquivos": 312,
    "testes": 12,
-   "linhas": 46187,
+   "linhas": 46244,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9727,6 +9728,7 @@
     "liberados_pela_dupla",
     "log_audit",
     "log_sso_onboarding_event",
+    "marcacoes_tributarias",
     "marcar_ausencia_alcada",
     "pagamentos_da_conta",
     "pagar_darf_retencoes",
@@ -10209,6 +10211,7 @@
     "lib",
     "lib/cadastro",
     "lib/tarefas",
+    "lib/tributario",
     "pages",
     "pages/ContasPagar",
     "pages/admin",
@@ -12406,14 +12409,16 @@
   },
   {
    "modulo": "lib/tributario",
-   "arquivos": 138,
+   "arquivos": 139,
    "testes": 109,
-   "linhas": 20978,
+   "linhas": 21007,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
@@ -12432,7 +12437,9 @@
     "protocolos_st_ufs",
     "ufs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "marcacoes_tributarias"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -12470,7 +12477,9 @@
      "protocolos_st_ufs",
      "ufs"
     ],
-    "rpcs": []
+    "rpcs": [
+     "marcacoes_tributarias"
+    ]
    },
    "importado_por_outros_modulos": [
     "components/admin",
@@ -12491,6 +12500,7 @@
     "pages/tributario"
    ],
    "depende_de_modulos": [
+    "hooks",
     "integrations/supabase",
     "lib",
     "lib/offline",
@@ -12536,7 +12546,7 @@
    "modulo": "pages",
    "arquivos": 113,
    "testes": 1,
-   "linhas": 21784,
+   "linhas": 21801,
    "itens_menu": [
     "Action Matrix Audit",
     "Alertas",
@@ -13438,6 +13448,7 @@
     "liberados_pela_dupla",
     "log_audit",
     "log_sso_onboarding_event",
+    "marcacoes_tributarias",
     "marcar_ausencia_alcada",
     "pagamentos_da_conta",
     "pagar_darf_retencoes",
@@ -13657,7 +13668,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 29,
+   "testes": 30,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -15201,6 +15212,7 @@
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
     "log_audit",
+    "marcacoes_tributarias",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos",
@@ -16344,6 +16356,7 @@
     "has_role",
     "liberados_pela_dupla",
     "log_audit",
+    "marcacoes_tributarias",
     "marcar_ausencia_alcada",
     "pagamentos_da_conta",
     "pagar_darf_retencoes",

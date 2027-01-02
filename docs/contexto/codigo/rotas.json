@@ -8704,6 +8704,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useRef",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
     "useRegistrarEntregaObrigacao",
@@ -8797,6 +8798,7 @@
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
     "log_audit",
+    "marcacoes_tributarias",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos"
@@ -8817,7 +8819,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 206
+   "arquivos_puxados": 208
   },
   {
    "protegida": true,
@@ -8871,6 +8873,7 @@
     "useQuery",
     "useQueryClient",
     "useReativarEmpresa",
+    "useRef",
     "useReformaTributaria",
     "useRegimesEspeciaisEmpresa",
     "useRegistrarEntregaObrigacao",
@@ -8964,6 +8967,7 @@
     "gerar_darf_retencoes",
     "get_retencoes_pendentes_count",
     "log_audit",
+    "marcacoes_tributarias",
     "pagar_darf_retencoes",
     "registrar_auditoria_config",
     "registrar_nfe_com_creditos"
@@ -8984,7 +8988,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 206
+   "arquivos_puxados": 208
   },
   {
    "protegida": true,
@@ -9943,6 +9947,7 @@
     "useNavigate",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSmartBack",
     "useSpring",
     "useState",
@@ -9970,6 +9975,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "marcacoes_tributarias",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -9980,7 +9986,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -10627,6 +10633,7 @@
     "user_empresas"
    ],
    "rpcs": [
+    "marcacoes_tributarias",
     "registrar_auditoria_config"
    ],
    "edges": [],
@@ -10638,7 +10645,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 73
   },
   {
    "protegida": true,

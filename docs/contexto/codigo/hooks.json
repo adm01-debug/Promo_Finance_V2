@@ -2260,18 +2260,21 @@
    "hooks_exportados": [
     "useAuditoriaCompliance"
    ],
-   "linhas": 258,
+   "linhas": 295,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
     "creditos_tributarios",
     "notas_fiscais"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_auditoria_config"
+   ],
    "edges": [],
    "hooks_internos": [
     "useMemo",
     "useQuery",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [],
@@ -2381,7 +2384,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 180,
+   "usado_por": 183,
    "usado_por_arquivos": [
     "src/components/admin/AnomaliaToastHistorico.tsx",
     "src/components/admin/AvisoAlertasSemSair.tsx",
@@ -3539,7 +3542,7 @@
    "hooks_exportados": [
     "useConciliacaoTributaria"
    ],
-   "linhas": 284,
+   "linhas": 301,
    "dominio": "hooks",
    "tabelas": [
     "apuracoes_tributarias",
@@ -4782,7 +4785,7 @@
    "hooks_exportados": [
     "useExportarSped"
    ],
-   "linhas": 61,
+   "linhas": 64,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
