@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d0a3105b56579fe33a597e0b4c9f155e43b19c6a",
+  "sha": "106d8c115a3b65e16fdc511fd52d2ab39af90373",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-02 01:38 UTC",
-  "files_total": 5753,
-  "code_files": 5184,
-  "code_lines": 765471
+  "generated_at": "2027-01-02 01:40 UTC",
+  "files_total": 5758,
+  "code_files": 5189,
+  "code_lines": 765811
  },
  "version": "1.3.2",
- "facts_hash": "23485478b620892f",
+ "facts_hash": "26a755ca21288979",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -386,7 +386,7 @@
   "languages": {
    ".ts": 1958,
    ".tsx": 1562,
-   ".sql": 1509,
+   ".sql": 1514,
    ".mjs": 91,
    ".py": 47,
    ".js": 16,
@@ -55186,7 +55186,7 @@
     "args": "p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    "src": "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_dados jsonb := COALESCE(p_dados, '{}'::jsonb) || COALESCE(p_ids, '{}'::jsonb); v_psp public.pagamento_solicitado_parcelas%ROWTYPE; v_forn text; v_venc date; v_valor numeric; v_oc numeric; v_dia numeric; BEGIN IF lower(COALESCE(v_dados ->> 'conta_pagar_id', '')) ~ c_uuid THEN SELECT * INTO v_psp FROM public.pagamento_solicitado_parcelas p WHERE p.conta_pagar_id = (v_dados ->> 'conta_pagar_id')::uuid; END IF; IF v_psp.id IS NULL AND lower(COALESCE(v_dados ->> 'supply_pedido_compra_id', '')) ~ c_uuid AND COALESCE(v_dados ->> 'parcela', '') ~ '^[0-9]{1,2}$' THEN SELECT * INTO v_psp FROM public.pag …",
@@ -70373,6 +70373,8 @@
    "supabase/migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql",
    "supabase/migrations/20270101185500_kit_0234_barramento_e_tarefas.sql",
    "supabase/migrations/20270101190000_e708_alcada_nao_se_forja.sql",
+   "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql",
+   "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -70401,6 +70403,7 @@
    "supabase/tests/sql/desfazer_pagamento.test.sql",
    "supabase/tests/sql/devolucao_sinal.test.sql",
    "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+   "supabase/tests/sql/e272_destinos_desligados.test.sql",
    "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
    "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
    "supabase/tests/sql/escopo_do_administrador.test.sql",
@@ -70470,6 +70473,8 @@
    "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
    "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql",
    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
+   "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
+   "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -87865,6 +87870,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.tarefas_contexto_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -89997,6 +90010,14 @@
     "objkind": "table",
     "roles": "authenticated, service_role",
     "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.tarefas_contexto_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql"
    }
   ],
   "raises": [
@@ -106225,8 +106246,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1334,
-   "lines": 142710,
+   "files": 1336,
+   "lines": 142840,
    "tables": [
     "vw_webhooks_recentes"
    ],
@@ -106381,8 +106402,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 62,
-   "lines": 11664,
+   "files": 63,
+   "lines": 11776,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106418,6 +106439,7 @@
     "supabase/tests/sql/desfazer_pagamento.test.sql",
     "supabase/tests/sql/devolucao_sinal.test.sql",
     "supabase/tests/sql/e266_bloqueio_vale_pela_chave.test.sql",
+    "supabase/tests/sql/e272_destinos_desligados.test.sql",
     "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
     "supabase/tests/sql/escopo_de_empresa_nas_regras.test.sql",
     "supabase/tests/sql/escopo_do_administrador.test.sql",
@@ -106460,8 +106482,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 31,
-   "lines": 6405,
+   "files": 33,
+   "lines": 6503,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106498,7 +106520,9 @@
     "supabase/volta/20270101140100_e273_efetuado_confere_alcada.volta.sql",
     "supabase/volta/20270101150000_e725_sinal_cancelado_vira_credito.volta.sql",
     "supabase/volta/20270101185500_kit_0234_barramento_e_tarefas.volta.sql",
-    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+    "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql",
+    "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
+    "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql"
    ]
   }
  ],
@@ -224886,7 +224910,7 @@
     "args": "p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226231000_tarefa_pagar_fornecedor.sql",
+    "src": "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_dados jsonb := COALESCE(p_dados, '{}'::jsonb) || COALESCE(p_ids, '{}'::jsonb); v_psp public.pagamento_solicitado_parcelas%ROWTYPE; v_forn text; v_venc date; v_valor numeric; v_oc numeric; v_dia numeric; BEGIN IF lower(COALESCE(v_dados ->> 'conta_pagar_id', '')) ~ c_uuid THEN SELECT * INTO v_psp FROM public.pagamento_solicitado_parcelas p WHERE p.conta_pagar_id = (v_dados ->> 'conta_pagar_id')::uuid; END IF; IF v_psp.id IS NULL AND lower(COALESCE(v_dados ->> 'supply_pedido_compra_id', '')) ~ c_uuid AND COALESCE(v_dados ->> 'parcela', '') ~ '^[0-9]{1,2}$' THEN SELECT * INTO v_psp FROM public.pag …",
@@ -260782,6 +260806,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.tarefas_contexto_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -262914,6 +262946,14 @@
     "objkind": "table",
     "roles": "authenticated, service_role",
     "src": "supabase/volta/20270101190000_e708_alcada_nao_se_forja.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "private.tarefas_contexto_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql"
    }
   ],
   "guards": [
@@ -369996,6 +370036,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql": {
+   "path": "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql",
+   "lines": 96
+  },
+  "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql": {
+   "path": "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
+   "lines": 34
+  },
   "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql": {
    "path": "supabase/migrations-superseded/20261201160000_log_sso_onboarding_event_guarda_email.sql",
    "lines": 81,
@@ -370322,6 +370370,11 @@
     "user_pediu, now() - interval '30 days', 'video/_t', user_pediu, now() - interval '29 days', NULL"
    ]
   },
+  "supabase/tests/sql/e272_destinos_desligados.test.sql": {
+   "path": "supabase/tests/sql/e272_destinos_desligados.test.sql",
+   "lines": 103,
+   "is_test": true
+  },
   "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql": {
    "path": "supabase/tests/sql/e272_nf_autorizada_chega_ao_kit.test.sql",
    "lines": 61,
@@ -370617,7 +370670,7 @@
   },
   "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql": {
    "path": "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
-   "lines": 319,
+   "lines": 328,
    "is_test": true,
    "temporal": [
     "now() + interval '7 days', CURRENT_DATE) ->> 'emitido')::boolean FROM _fx),"
@@ -370815,13 +370868,43 @@
     "asaas"
    ],
    "uses_service_role": true
+  },
+  "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql": {
+   "path": "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
+   "lines": 88
+  },
+  "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql": {
+   "path": "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
+   "lines": 10
   }
  },
  "git": {
-  "sha": "d0a3105b56579fe33a597e0b4c9f155e43b19c6a",
+  "sha": "106d8c115a3b65e16fdc511fd52d2ab39af90373",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "106d8c1",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e272): cria champions e contabilidade desligados no barramento (#1589)",
+    "files": [
+     "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
+     "supabase/tests/sql/e272_destinos_desligados.test.sql",
+     "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql"
+    ]
+   },
+   {
+    "sha": "1348706",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: contexto do pagamento entrega 'valor' e a R-01 passa a criar a tarefa (#1588)",
+    "files": [
+     "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql",
+     "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+     "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql"
+    ]
+   },
    {
     "sha": "d0a3105",
     "date": "2027-01-01",
@@ -371195,39 +371278,32 @@
      "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
      "src/components/nfe/nfe-types.ts"
     ]
-   },
-   {
-    "sha": "05cfe99",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: parcela de acordo paga entra no caixa (#1549)",
-    "files": [
-     "src/hooks/__tests__/useAcordosParcelamento.harness.tsx",
-     "src/hooks/__tests__/useAcordosParcelamento.pagamento-rateio.test.tsx",
-     "src/hooks/__tests__/useAcordosParcelamento.pagamento.test.tsx",
-     "src/hooks/useAcordosParcelamento.caixa.ts",
-     "src/hooks/useAcordosParcelamento.ts"
-    ]
-   },
-   {
-    "sha": "ed56c8a",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: split, retenção e crédito usam a alíquota oficial do ano (#1548)",
-    "files": [
-     "src/components/reforma-tributaria/RetencoesFonte.tsx",
-     "src/hooks/__tests__/aliquotaUnica.test.tsx",
-     "src/hooks/useCreditosTributarios.ts",
-     "src/hooks/useRetencoesFonte.ts",
-     "src/hooks/useSplitPayment.ts",
-     "src/lib/reforma-tributaria/cronograma-oficial.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/hooks/useAcordosParcelamento.ts",
-    2
+    "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/e272_destinos_desligados.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101220000_e272_destinos_champions_e_contabilidade_desligados.volta.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/tarefa_pagar_fornecedor.test.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
+    1
    ],
    [
     "deno.lock",
@@ -371283,26 +371359,6 @@
    ],
    [
     "supabase/functions/_shared/alerta-sistema.ts",
-    1
-   ],
-   [
-    "supabase/functions/enviar-alerta-email/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/enviar-sms-cobranca/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-fila-cobrancas/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/relatorio-diario-anomalias/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/contabilizar-evento/index.ts",
     1
    ]
   ]

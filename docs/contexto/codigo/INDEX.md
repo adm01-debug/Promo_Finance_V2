@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0a3105b56579fe33a597e0b4c9f155e43b19c6a` (2027-01-01T22:37:07-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `106d8c115a3b65e16fdc511fd52d2ab39af90373` (2027-01-01T22:37:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ 
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3521), SQL (1509), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
+- linguagens: TypeScript (3521), SQL (1514), Markdown (284), JSON (118), JavaScript (109), Python (47), YAML (32), Shell (30)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5720 |
+| arquivos_total | 5725 |
 | arquivos_codigo | 3674 |
 | linhas_codigo | 613535 |
 | rotas | 138 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 368 |
 | edge_functions | 127 |
 | tabelas | 399 |
-| migrations | 1334 |
+| migrations | 1336 |
 | cron_jobs | 42 |
-| testes | 1168 |
+| testes | 1169 |
 | workflows | 25 |
 | scripts | 140 |
 | docs_md | 284 |
@@ -342,7 +342,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `enviar-relatorios-tributarios-agendados` (verify_jwt=false) — tabelas: empresas, relatorios_tributarios_agendados; chamada por 0 arquivo(s) do front, por SQL/cron
 - `enviar-sms-cobranca` (verify_jwt=false) — tabelas: clientes, contas_receber, execucoes_cobranca; chamada por 1 arquivo(s) do front
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
-- `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
+- `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
 - `executar-analise-preditiva` (verify_jwt=false) — tabelas: alertas_preditivos, clientes, contas_bancarias, contas_pagar, contas_receber, empresas, historico_analises_preditivas, historico_score_saude, metas_financeiras, recomendacoes_metas_ia, transacoes_bancarias, user_empresas; chamada por 0 arquivo(s) do front
 - `executar-fechamento-tributario` — tabelas: apuracoes_tributarias, contas_bancarias, darfs, empresas, fechamentos_tributarios, regime_decision_cache, sped_contabil_arquivos, transacoes_bancarias, user_roles, verificacoes_conformidade; chamada por 1 arquivo(s) do front
 - `executar-regua-cobranca` (verify_jwt=false) — tabelas: contas_receber, execucoes_regua_cobranca, regua_cobranca, templates_cobranca; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -704,6 +704,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `106d8c1` feat(e272): cria champions e contabilidade desligados no barramento (#1589)
+- 2027-01-01 `1348706` fix: contexto do pagamento entrega 'valor' e a R-01 passa a criar a tarefa (#1588)
 - 2027-01-01 `d0a3105` fix(e722): cobrança avulsa e assinatura desligam os avisos do Asaas no cliente (#1587)
 - 2027-01-01 `2e1e5a4` fix: análise preditiva volta a gravar alertas e recomendações (#1567)
 - 2027-01-01 `849b39c` fix: conformidade, evidências, ações recomendadas e trilhas voltam a gravar (#1566)
@@ -717,8 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `59ecb2e` fix: acordo cancelado devolve o título para a cobrança (#1550)
 - 2027-01-01 `82b79f0` fix: usuário novo nasce com perfil [DDL] (#1543)
 - 2027-01-01 `1f9690e` fix(e273): alçada limita leitura a quem está na alçada e alerta vai ao admin; migrations renomeadas (#1572)
-- 2027-01-01 `75de878` feat(e204): uma só máscara para todo envio de erro das funções (#1571)
-- 2027-01-01 `e57c97b` fix: apuração mensal deixa de somar nota excluída (#1570)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

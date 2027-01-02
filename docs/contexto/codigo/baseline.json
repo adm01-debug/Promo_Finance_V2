@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0a3105b56579fe33a597e0b4c9f155e43b19c6a",
+  "commit": "106d8c115a3b65e16fdc511fd52d2ab39af90373",
   "branch": "main",
-  "data_commit": "2027-01-01T22:37:07-03:00",
+  "data_commit": "2027-01-01T22:37:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "106d8c1",
+    "data": "2027-01-01",
+    "assunto": "feat(e272): cria champions e contabilidade desligados no barramento (#1589)"
+   },
+   {
+    "sha": "1348706",
+    "data": "2027-01-01",
+    "assunto": "fix: contexto do pagamento entrega 'valor' e a R-01 passa a criar a tarefa (#1588)"
+   },
    {
     "sha": "d0a3105",
     "data": "2027-01-01",
@@ -121,19 +131,9 @@
     "sha": "2402fba",
     "data": "2026-12-31",
     "assunto": "feat: boleto novo guarda rascunho até a emissão dar certo (#1555)"
-   },
-   {
-    "sha": "6c22b4c",
-    "data": "2026-12-31",
-    "assunto": "feat: cadastro novo de cliente e fornecedor guarda rascunho (#1554)"
-   },
-   {
-    "sha": "a58dcb6",
-    "data": "2026-12-31",
-    "assunto": "feat: mudar a etapa de cobrança direto na conta vencida (#1553)"
    }
   ],
-  "arquivos_mudados_7d": 1488,
+  "arquivos_mudados_7d": 1493,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "src/components/contas-receber",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5720,
+  "arquivos_total": 5725,
   "arquivos_codigo": 3674,
   "linhas_codigo": 613535,
   "rotas": 138,
@@ -322,9 +322,9 @@
   "hooks": 368,
   "edge_functions": 127,
   "tabelas": 399,
-  "migrations": 1334,
+  "migrations": 1336,
   "cron_jobs": 42,
-  "testes": 1168,
+  "testes": 1169,
   "workflows": 25,
   "scripts": 140,
   "docs_md": 284
