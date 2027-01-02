@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 02:18 UTC
+
+- **functions** alterado (1): `public.eventos_destino_ativar(p_nome text, p_ativo boolean)`
+
 ## 2027-01-02 00:32 UTC
 
 - **colunas** adicionado (58): `public.acesso_login_config.automatico`, `public.acesso_login_config.cadastro_fechado_visto_por`, `public.acesso_login_config.dominios`, `public.acesso_login_config.mudou_em`, `public.acesso_login_config.mudou_por`, `public.acesso_login_config.unica`, `public.acesso_login_pedidos.atendido_em`, `public.acesso_login_pedidos.atendido_por`, `public.acesso_login_pedidos.conta`, `public.acesso_login_pedidos.pedido_em`, `public.acesso_login_pedidos.recado`, `public.acesso_papeis.fato_em`, `public.acesso_usuario.nome`, `public.contratos_produzidos.ativo`, `public.contratos_produzidos.ativo_mudou_em`, `public.contratos_produzidos.ativo_mudou_por`, `public.creditos_sinal.cliente_id`, `public.creditos_sinal.cliente_nome`, `public.creditos_sinal.conta_receber_id`, `public.creditos_sinal.criado_em`, `public.creditos_sinal.criado_por`, `public.creditos_sinal.empresa_id`, `public.creditos_sinal.id`, `public.creditos_sinal.motivo`, `public.creditos_sinal.pedido_numero`, `public.creditos_sinal.status`, `public.creditos_sinal.valor`, `public.creditos_sinal.valor_usado`, `public.creditos_sinal_uso.chave_idempotencia`, `public.creditos_sinal_uso.credito_id`, `public.creditos_sinal_uso.criado_em`, `public.creditos_sinal_uso.criado_por`, `public.creditos_sinal_uso.id`, `public.creditos_sinal_uso.pedido_numero`, `public.creditos_sinal_uso.saldo_depois`, `public.creditos_sinal_uso.valor_pedido`, `public.creditos_sinal_uso.valor_usado`, `public.evento_destinos.aceita_historico`, `public.evento_destinos.ligado_em`, `public.evento_inbox.historico` … (+18)

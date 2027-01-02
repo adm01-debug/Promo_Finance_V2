@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `106d8c115a3b65e16fdc511fd52d2ab39af90373` (2027-01-01T22:37:33-03:00).
+Publicado pelo workflow .github/workflows/contexto.yml em docs/contexto/codigo/ da branch gerada `contexto`. Índice único em docs/contexto/00-INDEX.md. Ler: git fetch origin contexto && git show origin/contexto:docs/contexto/00-INDEX.md Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcf7797b85be43c933969bd938045f5f977bfb0b` (2027-01-01T22:52:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -522,7 +522,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/integrity/baseline/expected-policies.json (7)
 - src/hooks/useConciliacaoTributaria.ts (7)
 - src/pages/admin/AlcadaPagamentoAdmin.tsx (7)
-- docs/RUNBOOK.md (6)
+- deno.lock (6)
 
 ## Workflows
 - `actionlint.yml` — Workflow Linter (actionlint + zizmor) (pull_request, push, workflow_dispatch)
@@ -704,6 +704,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2027-01-01 `dcf7797` fix(deps): devolve o deno.lock que o teste local reescreveu na #1587 (#1590)
 - 2027-01-01 `106d8c1` feat(e272): cria champions e contabilidade desligados no barramento (#1589)
 - 2027-01-01 `1348706` fix: contexto do pagamento entrega 'valor' e a R-01 passa a criar a tarefa (#1588)
 - 2027-01-01 `d0a3105` fix(e722): cobrança avulsa e assinatura desligam os avisos do Asaas no cliente (#1587)
@@ -718,7 +719,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2027-01-01 `1666237` feat(e725): sinal de pedido cancelado depois da compra vira crédito do cliente [DDL] (#1573)
 - 2027-01-01 `59ecb2e` fix: acordo cancelado devolve o título para a cobrança (#1550)
 - 2027-01-01 `82b79f0` fix: usuário novo nasce com perfil [DDL] (#1543)
-- 2027-01-01 `1f9690e` fix(e273): alçada limita leitura a quem está na alçada e alerta vai ao admin; migrations renomeadas (#1572)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "106d8c115a3b65e16fdc511fd52d2ab39af90373",
+  "commit": "dcf7797b85be43c933969bd938045f5f977bfb0b",
   "branch": "main",
-  "data_commit": "2027-01-01T22:37:33-03:00",
+  "data_commit": "2027-01-01T22:52:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "ultimos_commits": [
+   {
+    "sha": "dcf7797",
+    "data": "2027-01-01",
+    "assunto": "fix(deps): devolve o deno.lock que o teste local reescreveu na #1587 (#1590)"
+   },
    {
     "sha": "106d8c1",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "da2ecea",
     "data": "2027-01-01",
     "assunto": "fix: registrar divergência, detectar anomalias e encerrar sessões voltam a funcionar (#1556)"
-   },
-   {
-    "sha": "2402fba",
-    "data": "2026-12-31",
-    "assunto": "feat: boleto novo guarda rascunho até a emissão dar certo (#1555)"
    }
   ],
-  "arquivos_mudados_7d": 1493,
+  "arquivos_mudados_7d": 1492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/RUNBOOK.md",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/functions/_shared/contract-coverage_test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/asaas-proxy/index.ts",
     "mudancas": 6
    }
   ],

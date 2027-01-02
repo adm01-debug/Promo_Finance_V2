@@ -98247,9 +98247,13 @@
             {
               "file": "supabase/migrations/20261228170000_kit_0230_barramento_e_tarefas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.eventos_painel_destino_ativar"

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "106d8c115a3b65e16fdc511fd52d2ab39af90373",
+  "sha": "dcf7797b85be43c933969bd938045f5f977bfb0b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
-  "generated_at": "2027-01-02 01:40 UTC",
+  "generated_at": "2027-01-02 02:17 UTC",
   "files_total": 5758,
   "code_files": 5189,
   "code_lines": 765811
@@ -370879,10 +370879,19 @@
   }
  },
  "git": {
-  "sha": "106d8c115a3b65e16fdc511fd52d2ab39af90373",
+  "sha": "dcf7797b85be43c933969bd938045f5f977bfb0b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Finance_V2",
   "commits": [
+   {
+    "sha": "dcf7797",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): devolve o deno.lock que o teste local reescreveu na #1587 (#1590)",
+    "files": [
+     "deno.lock"
+    ]
+   },
    {
     "sha": "106d8c1",
     "date": "2027-01-01",
@@ -371267,20 +371276,13 @@
      "supabase/tests/sql/tentativa_de_entrada.test.sql",
      "supabase/volta/20261229192000_espera_apos_senha_errada.volta.sql"
     ]
-   },
-   {
-    "sha": "ac39ef7",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix: base do IBS/CBS da nota considera frete, desconto e ICMS (#1551)",
-    "files": [
-     "src/components/nfe/NovaNFeForm.tsx",
-     "src/components/nfe/__tests__/nova-nfe-form-troca-de-sku.test.tsx",
-     "src/components/nfe/nfe-types.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "deno.lock",
+    2
+   ],
    [
     "supabase/migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql",
     1
@@ -371303,10 +371305,6 @@
    ],
    [
     "supabase/volta/20270101210000_e458_valor_da_parcela_no_contexto.volta.sql",
-    1
-   ],
-   [
-    "deno.lock",
     1
    ],
    [
