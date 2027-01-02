@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 11:13 UTC
+
+- **functions** adicionado (1): `public.marcacoes_tributarias(_empresa_ids uuid[])`
+- **functions** alterado (3): `private.tarefas_contexto_pagamento(p_ids jsonb, p_dados jsonb)`, `public.empresa_acessivel(_empresa_id uuid)`, `public.registrar_auditoria_config(_tipo_acao text, _empresa_id uuid, _detalhes jsonb)`
+- **migrations** adicionado (3): `20270101210000_e458_valor_da_parcela_no_contexto`, `20270101220000_e272_destinos_champions_e_contabilidade_desligados`, `20270101250000_e155_marcacoes_tributarias_legiveis`
+
 ## 2027-01-02 02:18 UTC
 
 - **functions** alterado (1): `public.eventos_destino_ativar(p_nome text, p_ativo boolean)`

@@ -1338,3 +1338,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270101150000 | [e725_sinal_cancelado_vira_credito](migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql) | 33 |
 | 20270101185500 | [kit_0234_barramento_e_tarefas](migrations/20270101185500_kit_0234_barramento_e_tarefas.sql) | 710 |
 | 20270101190000 | [e708_alcada_nao_se_forja](migrations/20270101190000_e708_alcada_nao_se_forja.sql) | 13 |
+| 20270101210000 | [e458_valor_da_parcela_no_contexto](migrations/20270101210000_e458_valor_da_parcela_no_contexto.sql) | 2 |
+| 20270101220000 | [e272_destinos_champions_e_contabilidade_desligados](migrations/20270101220000_e272_destinos_champions_e_contabilidade_desligados.sql) | 1 |
+| 20270101250000 | [e155_marcacoes_tributarias_legiveis](migrations/20270101250000_e155_marcacoes_tributarias_legiveis.sql) | 3 |

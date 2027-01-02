@@ -92608,7 +92608,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6438993192e0df18",
+        "definition_sha": "7de613956ed94506",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -97482,7 +97482,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 140,
+          "code_total_files": 141,
           "cron": [],
           "db": [
             "private.descreve_conta_pagar",
@@ -97511,6 +97511,7 @@
             "public.get_asaas_payment_stats",
             "public.get_retencoes_pendentes_count",
             "public.liberados_pela_dupla",
+            "public.marcacoes_tributarias",
             "public.nfe_create_conta_pagar_from_nfe",
             "public.nfe_link_conta_pagar",
             "public.nfe_suggest_contas_pagar",
@@ -104080,6 +104081,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_empresa_ids uuid[]",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/tributario/marcacoes.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "0d4ab61c7df067b1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "marcacoes_tributarias",
+        "owner": "postgres",
+        "returns": "TABLE(empresa_id uuid, tipo text, dados jsonb, marcado_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_inicio date, p_fim date, p_motivo text, p_user_id uuid",
         "callers": {
           "code": [
@@ -105836,6 +105872,10 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useAuditoriaCompliance.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useConciliacaoTributaria.ts",
               "hits": 1
             },
@@ -105852,7 +105892,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -142700,6 +142740,24 @@
         "statements": 13,
         "statements_sha": "ab3dd5b7cba29b46",
         "version": "20270101190000"
+      },
+      {
+        "name": "e458_valor_da_parcela_no_contexto",
+        "statements": 2,
+        "statements_sha": "20009622443a670a",
+        "version": "20270101210000"
+      },
+      {
+        "name": "e272_destinos_champions_e_contabilidade_desligados",
+        "statements": 1,
+        "statements_sha": "d3aec3ca15c5545d",
+        "version": "20270101220000"
+      },
+      {
+        "name": "e155_marcacoes_tributarias_legiveis",
+        "statements": 3,
+        "statements_sha": "afd35426d2345145",
+        "version": "20270101250000"
       }
     ],
     "policies": [
