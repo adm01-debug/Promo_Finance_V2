@@ -94,6 +94,7 @@
 |---|---|---|---|
 | public.asaas_reconciliation_suggestions | asaas_reconciliation_suggestions_contas_receber_id_fkey | contas_receber_id | NO ACTION |
 | public.boletos | fk_boletos_conta_receber | conta_receber_id | NO ACTION |
+| public.creditos_sinal | creditos_sinal_conta_receber_id_fkey | conta_receber_id | RESTRICT |
 | public.devolucoes_sinal_titulos | devolucoes_sinal_titulos_conta_receber_id_fkey | conta_receber_id | RESTRICT |
 | public.execucoes_regua_cobranca | execucoes_regua_cobranca_conta_receber_id_fkey | conta_receber_id | CASCADE |
 | public.fila_cobrancas | fila_cobrancas_conta_receber_id_fkey | conta_receber_id | NO ACTION |
@@ -172,7 +173,9 @@
 | set_updated_at_f4f31d38308fe5dff30a | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_audit_contas_receber | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_auditoria_contas_receber | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 | trg_cobranca_tenta_de_novo_no_caixa | AFTER | UPDATE | ROW | enabled | private.tenta_de_novo_no_caixa |
+| trg_contas_receber_cancelado_vira_credito | BEFORE | UPDATE | ROW | enabled | private.contas_receber_cancelado_vira_credito |
 | trg_contas_receber_transicao_status | BEFORE | UPDATE | ROW | enabled | private.contas_receber_transicao_status |
 
 

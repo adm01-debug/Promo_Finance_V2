@@ -149,6 +149,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
+| trg_auditoria_movimentacoes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 | trg_contabilizar_movimentacao | AFTER | INSERT | ROW | enabled | public.contabilizar_movimentacao |
 | trg_lancamento_de_pix_protegido | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.lancamento_de_pix_protegido |
 | trg_lancamento_encontra_extrato | AFTER | INSERT | ROW | enabled | private.extrato_encontra_lancamento |

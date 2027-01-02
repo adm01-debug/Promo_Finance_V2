@@ -21,10 +21,6 @@ begin
   if p_horas <= 0 then
     return p_inicio;
   end if;
-  if not exists (select 1 from public.tarefa_feriados f where f.removido_em is null) then
-    return p_inicio + (p_horas * interval '1 hour');
-  end if;
-
   v_local := p_inicio at time zone c_fuso;
   v_resta := p_horas;
 

@@ -73,10 +73,13 @@ BEGIN
     v_quorum := GREATEST(v_quorum, 2);
   END IF;
 
-  INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
-  VALUES (p_solicitacao_id, v_uid)
-  ON CONFLICT (solicitacao_id, user_id) DO NOTHING;
-
+  -- A chave fica ligada só enquanto a função grava a assinatura e o nome do aprovador; depois volta a fechar.
+  PERFORM set_config('app.aprovacao_rpc', 'on', true);
+  IF NOT EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = p_solicitacao_id AND a.user_id = v_uid) THEN
+    INSERT INTO public.aprovacao_assinaturas (solicitacao_id, user_id)
+    VALUES (p_solicitacao_id, v_uid)
+    ON CONFLICT (solicitacao_id, user_id) DO NOTHING;
+  END IF;
   -- Quem aprova só lê a própria assinatura; a contagem é do banco.
   v_assinaturas := private.conta_assinaturas(p_solicitacao_id, v_substituto);
 
@@ -89,18 +92,19 @@ BEGIN
     );
   END IF;
 
-  PERFORM set_config('app.aprovacao_rpc', 'on', true);
-
   UPDATE public.contas_pagar
      SET aprovado_por = v_uid,
          updated_at = now()
    WHERE id = v_conta_pagar_id
   RETURNING fornecedor_nome INTO v_fornecedor;
-
   GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
   IF v_linhas <> 1 THEN
     RAISE EXCEPTION 'conta_pagar_inacessivel' USING ERRCODE = '42501';
   END IF;
+
+  -- O pedido só vira "aprovado" pela função de aprovar, que confere a alçada e conta as assinaturas.
+  PERFORM set_config('app.aprovacao_rpc', 'on', true);
 
   UPDATE public.solicitacoes_aprovacao
      SET status = 'aprovado',

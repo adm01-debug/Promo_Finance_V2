@@ -65,18 +65,12 @@ BEGIN
   FOR f IN SELECT DISTINCT c.fornecedor_id AS id, c.empresa_id
              FROM public.fornecedor_chaves_pix c
             WHERE c.status <> 'revogada'
-              AND EXISTS (SELECT 1 FROM private.singu_chaves_pix b
-                           WHERE b.bloqueada_em IS NOT NULL
-                             AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave)
-                                 = private.chave_pix_comparavel(c.chave_pix, c.tipo_chave)) LOOP
+              AND private.chave_bloqueada_no_singu(c.chave_pix, c.tipo_chave) IS NOT NULL LOOP
     UPDATE public.fornecedor_chaves_pix c
        SET status = 'revogada', revogada_em = now(),
            motivo_revogacao = private.chave_bloqueada_no_singu(c.chave_pix, c.tipo_chave)
      WHERE c.fornecedor_id = f.id AND c.status <> 'revogada'
-       AND EXISTS (SELECT 1 FROM private.singu_chaves_pix b
-                    WHERE b.bloqueada_em IS NOT NULL
-                      AND private.chave_pix_comparavel(b.chave_pix, b.tipo_chave)
-                          = private.chave_pix_comparavel(c.chave_pix, c.tipo_chave));
+       AND private.chave_bloqueada_no_singu(c.chave_pix, c.tipo_chave) IS NOT NULL;
   END LOOP;
   RETURN n;
 END

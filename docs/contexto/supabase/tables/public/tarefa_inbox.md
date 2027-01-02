@@ -33,6 +33,13 @@
 | tarefa_inbox_pkey | PRIMARY KEY | `PRIMARY KEY (evento_id)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.tarefa_inbox_erros | tarefa_inbox_erros_evento_id_fkey | evento_id | CASCADE |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

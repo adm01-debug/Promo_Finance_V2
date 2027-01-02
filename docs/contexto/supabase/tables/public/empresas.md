@@ -93,6 +93,7 @@
 | public.contas_receber | contas_receber_empresa_id_fkey | empresa_id | CASCADE |
 | public.contratos | contratos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.convites_contador | convites_contador_empresa_id_fkey | empresa_id | CASCADE |
+| public.creditos_sinal | creditos_sinal_empresa_id_fkey | empresa_id | RESTRICT |
 | public.creditos_tributarios | creditos_tributarios_empresa_id_fkey | empresa_id | CASCADE |
 | public.custom_field_definitions | custom_field_definitions_empresa_id_fkey | empresa_id | CASCADE |
 | public.darfs | darfs_empresa_id_fkey | empresa_id | SET NULL |

@@ -71,6 +71,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.tarefa_fechamentos_adiantados | tarefa_fechamentos_adiantados_regra_id_fkey | regra_id | CASCADE |
 | public.tarefa_robos | tarefa_robos_regra_id_fkey | regra_id | NO ACTION |
 | public.tarefas | tarefas_regra_id_fkey | regra_id | NO ACTION |
 

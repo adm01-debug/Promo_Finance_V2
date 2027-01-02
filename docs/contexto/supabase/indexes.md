@@ -17,6 +17,8 @@ Uso e tamanho em `stats.md`.
 | public.acesso_auditoria | acesso_auditoria_pkey | btree | id | sim | sim |  |
 | public.acesso_delegacao | acesso_delegacao_para_idx | btree | para_colaborador, inicio, fim | não | sim | `(revogada_em IS NULL)` |
 | public.acesso_delegacao | acesso_delegacao_pkey | btree | id | sim | sim |  |
+| public.acesso_login_config | acesso_login_config_pkey | btree | unica | sim | sim |  |
+| public.acesso_login_pedidos | acesso_login_pedidos_pkey | btree | conta | sim | sim |  |
 | public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
 | public.acesso_papeis | acesso_papeis_colaborador_idx | btree | colaborador_id | não | sim | `ativo` |
 | public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
@@ -147,6 +149,7 @@ Uso e tamanho em `stats.md`.
 | public.audit_logs_arquivo | uq_audit_logs_arquivo_id | btree | id | sim | sim |  |
 | public.auditoria_financeira | auditoria_financeira_pkey | btree | id | sim | sim |  |
 | public.auditoria_financeira | idx_auditoria_financeira_empresa_id | btree | empresa_id | não | sim |  |
+| public.auditoria_financeira | idx_auditoria_financeira_registro | btree | tabela, registro_id, created_at | não | sim |  |
 | public.auditoria_tributaria | auditoria_tributaria_pkey | btree | id | sim | sim |  |
 | public.auditoria_tributaria | idx_auditoria_trib_criado | btree | criado_em | não | sim |  |
 | public.auditoria_tributaria | idx_auditoria_tributaria_empresa_id | btree | empresa_id | não | sim |  |
@@ -323,6 +326,15 @@ Uso e tamanho em `stats.md`.
 | public.convites_contador | convites_contador_token_key | btree | token | sim | sim |  |
 | public.convites_contador | idx_convites_contador_empresa | btree | empresa_id, created_at | não | sim |  |
 | public.convites_contador | uq_convite_contador_ativo | btree | empresa_id | sim | sim | `((revoked_at IS NULL) AND (accepted_at IS NULL))` |
+| public.creditos_sinal | creditos_sinal_conta_receber_id_key | btree | conta_receber_id | sim | sim |  |
+| public.creditos_sinal | creditos_sinal_pkey | btree | id | sim | sim |  |
+| public.creditos_sinal | idx_creditos_sinal_cliente | btree | empresa_id, cliente_id, status | não | sim |  |
+| public.creditos_sinal | idx_creditos_sinal_cliente_id_fk | btree | cliente_id | não | sim |  |
+| public.creditos_sinal | idx_creditos_sinal_pedido | btree | pedido_numero | não | sim |  |
+| public.creditos_sinal_uso | creditos_sinal_uso_pkey | btree | id | sim | sim |  |
+| public.creditos_sinal_uso | idx_creditos_sinal_uso_credito | btree | credito_id | não | sim |  |
+| public.creditos_sinal_uso | uq_creditos_sinal_uso_chave | btree | chave_idempotencia | sim | sim |  |
+| public.creditos_sinal_uso | uq_creditos_sinal_uso_pedido | btree | credito_id, pedido_numero | sim | sim |  |
 | public.creditos_tributarios | creditos_tributarios_pkey | btree | id | sim | sim |  |
 | public.creditos_tributarios | idx_creditos_tributarios_apuracao_id | btree | apuracao_id | não | sim |  |
 | public.creditos_tributarios | idx_creditos_tributarios_empresa_id | btree | empresa_id | não | sim |  |
@@ -930,6 +942,7 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_config | tarefa_config_pkey | btree | chave | sim | sim |  |
 | public.tarefa_eventos | tarefa_eventos_pkey | btree | seq | sim | sim |  |
 | public.tarefa_eventos | tarefa_eventos_tarefa_idx | btree | tarefa_id, seq | não | sim |  |
+| public.tarefa_fechamentos_adiantados | tarefa_fechamentos_adiantados_pkey | btree | regra_id, chave | sim | sim |  |
 | public.tarefa_feriados | tarefa_feriados_data_ativos_idx | btree | data | não | sim | `(removido_em IS NULL)` |
 | public.tarefa_feriados | tarefa_feriados_dp_feriado_id_uk | btree | dp_feriado_id | sim | sim | `(dp_feriado_id IS NOT NULL)` |
 | public.tarefa_feriados | tarefa_feriados_pkey | btree | id | sim | sim |  |
@@ -937,6 +950,8 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_ferias | tarefa_ferias_colaborador_idx | btree | colaborador_id, inicio, fim | não | sim | `(situacao = 'marcada'::text)` |
 | public.tarefa_ferias | tarefa_ferias_pkey | btree | dp_ferias_id | sim | sim |  |
 | public.tarefa_inbox | tarefa_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.tarefa_inbox_erros | tarefa_inbox_erros_abertos_idx | btree | proxima_em | não | sim | `(resolvido_em IS NULL)` |
+| public.tarefa_inbox_erros | tarefa_inbox_erros_pkey | btree | evento_id, efeito | sim | sim |  |
 | public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_idx | btree | quadro_id | não | sim |  |

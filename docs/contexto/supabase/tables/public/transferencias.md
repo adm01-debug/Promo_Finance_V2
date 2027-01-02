@@ -118,6 +118,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_auditoria_transferencias | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 | trg_transferencia_movimentacao | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_transferencia_movimentacao |
 | trg_transferencia_protegida | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.transferencia_protegida |
 

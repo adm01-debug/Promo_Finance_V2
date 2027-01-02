@@ -111,6 +111,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_audit_lancamentos_contabeis | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_auditoria_lancamentos_contabeis | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 | trg_lancamento_contabil_before_insert | BEFORE | INSERT | ROW | enabled | public.lancamento_contabil_before_insert |
 | trg_lancamento_contabil_before_update | BEFORE | UPDATE | ROW | enabled | public.lancamento_contabil_before_update |
 | trg_lancamento_estorno_marker | BEFORE | UPDATE | ROW | enabled | public.fn_lancamento_estorno_marker |

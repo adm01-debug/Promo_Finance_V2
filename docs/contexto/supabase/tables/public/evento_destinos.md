@@ -25,6 +25,8 @@
 | 6 | `max_tentativas` | `integer` | não | `7` |  |  |
 | 7 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 8 | `nome_chave` | `text` | não | `'ativa'::text` |  |  |
+| 9 | `ligado_em` | `timestamp with time zone` | sim |  |  |  |
+| 10 | `aceita_historico` | `boolean` | não | `false` |  |  |
 
 
 ## Constraints
@@ -59,7 +61,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_evento_destino_ligou | BEFORE | INSERT OR UPDATE | ROW | enabled | public.evento_destino_ligou |
 
 
 ## Grants

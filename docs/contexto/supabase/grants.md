@@ -10,6 +10,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.acesso_auditoria | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acesso_delegacao | authenticated | SELECT |
 | public.acesso_delegacao | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.acesso_login_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.acesso_login_pedidos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acesso_papeis | authenticated | SELECT |
 | public.acesso_papeis | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.acesso_usuario | authenticated | SELECT |
@@ -56,8 +58,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.anomalias_detectadas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.api_keys | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_keys | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.aprovacao_assinaturas | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.aprovacao_assinaturas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.aprovacao_assinaturas | authenticated | INSERT, SELECT |
+| public.aprovacao_assinaturas | service_role | INSERT, REFERENCES, SELECT, TRIGGER |
 | public.aprovacao_comentarios | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.aprovacao_comentarios | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.apuracoes_irpj_csll | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -86,8 +88,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.audit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs_arquivo | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.audit_logs_arquivo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.auditoria_financeira | authenticated | DELETE, INSERT, SELECT, UPDATE |
-| public.auditoria_financeira | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.auditoria_financeira | authenticated | SELECT |
+| public.auditoria_financeira | service_role | INSERT, REFERENCES, SELECT, TRIGGER |
 | public.auditoria_tributaria | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auditoria_tributaria | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ausencias_alcada | authenticated | SELECT |
@@ -185,6 +187,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.convites | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.convites_contador | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.convites_contador | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.creditos_sinal | authenticated | SELECT |
+| public.creditos_sinal | service_role | SELECT |
+| public.creditos_sinal_uso | authenticated | SELECT |
+| public.creditos_sinal_uso | service_role | SELECT |
 | public.creditos_tributarios | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.creditos_tributarios | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cron_job_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -595,10 +601,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.tarefa_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_eventos | authenticated | SELECT |
 | public.tarefa_eventos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_fechamentos_adiantados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_feriados | authenticated | SELECT |
 | public.tarefa_feriados | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_ferias | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_inbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_inbox_erros | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_inbox_sem_tratador | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tarefa_modelos_aviso | authenticated | SELECT |
 | public.tarefa_modelos_aviso | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -747,7 +755,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
-| public.acesso_usuario.email | authenticated | UPDATE |
 | public.empresas_certificados.ambiente | authenticated | SELECT |
 | public.empresas_certificados.ativo | authenticated | SELECT |
 | public.empresas_certificados.cnpj | authenticated | SELECT |

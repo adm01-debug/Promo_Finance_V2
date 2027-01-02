@@ -25,6 +25,7 @@
 | 6 | `ids` | `jsonb` | não | `'{}'::jsonb` |  |  |
 | 7 | `dados` | `jsonb` | não | `'{}'::jsonb` |  |  |
 | 8 | `chave_unica` | `text` | não |  |  |  |
+| 9 | `historico` | `boolean` | não | `false` |  |  |
 
 
 ## Constraints

@@ -9,7 +9,7 @@ declare
   v_col    uuid := coalesce(nullif(p_dados->>'dp_colaborador_id', ''), nullif(p_dados->>'colaborador_id', ''))::uuid;
   v_inicio date := nullif(p_dados->>'data_inicio', '')::date;
   v_fim    date := nullif(p_dados->>'data_fim', '')::date;
-  v_em     timestamptz := coalesce(nullif(p_dados->>'ocorrido_em', '')::timestamptz, now());
+  v_em     timestamptz := coalesce(nullif(p_dados->>'ocorrido_em', '')::timestamptz, public.tarefas_hora_do_fato(p_dados), now());
   v_status text := coalesce(p_dados->>'status', '');
   v_sit    text;
   v_n      int;

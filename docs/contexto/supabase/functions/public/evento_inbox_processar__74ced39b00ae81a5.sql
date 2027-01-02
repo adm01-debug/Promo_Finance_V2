@@ -28,13 +28,20 @@ begin
     return null;
   end if;
   begin
+    -- Quem assinou vai junto, para qualquer tratador: o motor só dá papel de acesso a alguém
+    -- se foi o Departamento Pessoal (0.23.3). Falhou, a configuração volta com o resto.
+    perform set_config('promo_tarefas.remetente', coalesce(i.remetente, ''), true);
     if v_fn = 'public.tarefas_processar_evento' then
       -- Os ids universais entram nas regras como campos de `dados` (mesma
-      -- mescla que a edge tarefas-inbox faz em inbox.ts); os de `dados` vencem.
-      v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jsonb));
+      -- mescla que a edge tarefas-inbox faz em inbox.ts); os de `dados` vencem. A hora
+      -- do fato vai em `_ocorrido_em` (0.23.3), para o motor saber o que veio antes.
+      v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jsonb)
+                 - '_historico' || jsonb_strip_nulls(jsonb_build_object('_ocorrido_em', i.ocorrido_em,
+                                                       '_historico', case when i.historico then true end)));
     else
       execute format('select to_jsonb(%s($1))', v_fn) into v_ret using p_evento_id;
     end if;
+    perform set_config('promo_tarefas.remetente', '', true);
   exception when others then
     insert into public.evento_inbox_erros (evento_id, tipo, erro)
     values (i.evento_id, i.tipo, left(SQLERRM, 2000))
@@ -47,6 +54,22 @@ begin
     update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
     return null;
   end;
+  -- Falha em parte (0.23.3): o tratador do sistema fez o que deu e devolveu
+  -- {"falhas": [{"efeito": "venda", "erro": "..."}]}. O que deu certo fica; o evento segue aberto e
+  -- volta inteiro ao tratador, que por isso tem de aguentar repetir o que ja fez. As falhas do kit
+  -- de tarefas nao vem por aqui: ele guarda e refaz as dele (tarefa_inbox_erros).
+  if jsonb_typeof(v_ret) = 'object' and jsonb_typeof(v_ret->'falhas') = 'array' and jsonb_array_length(v_ret->'falhas') > 0 then
+    insert into public.evento_inbox_erros (evento_id, tipo, erro)
+    select i.evento_id, i.tipo, left(string_agg(coalesce(f->>'efeito', '?') || ': ' || coalesce(f->>'erro', '?'), ' | '), 2000)
+      from jsonb_array_elements(v_ret->'falhas') f
+    on conflict (evento_id) do update
+      set erro = excluded.erro,
+          tentativas = public.evento_inbox_erros.tentativas + 1,
+          ultimo_em = now(),
+          resolvido_em = null;
+    update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
+    return v_ret;
+  end if;
   update public.evento_inbox_erros set resolvido_em = now()
    where evento_id = p_evento_id and resolvido_em is null;
   if jsonb_typeof(v_ret) = 'object' and v_ret->>'sem_tratador' = 'true' then

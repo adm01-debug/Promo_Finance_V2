@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -30,6 +30,7 @@
 | 12 | `user_id` | `uuid` | sim |  |  |  |
 | 13 | `dp_colaborador_id` | `uuid` | sim |  |  |  |
 | 14 | `time_id` | `text` | sim |  |  |  |
+| 15 | `nome` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -58,16 +59,6 @@
 
 
 ## Policies (RLS)
-
-### `acesso_usuario_atualizar_proprio`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |
-| WITH CHECK | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |
 
 ### `acesso_usuario_ler_proprio`
 
@@ -101,10 +92,3 @@ _nenhum_
 |---|---|
 | authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-
-
-Grants por coluna:
-
-| coluna | role | privilégios |
-|---|---|---|
-| email | authenticated | UPDATE |

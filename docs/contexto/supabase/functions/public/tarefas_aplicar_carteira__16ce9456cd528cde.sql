@@ -7,7 +7,7 @@ AS $function$
 declare
   v_empresa text := coalesce(nullif(p_dados->>'singu_empresa_id', ''), nullif(p_dados->>'empresa_id', ''));
   v_vend    uuid := nullif(p_dados->>'vendedor_colaborador_id', '')::uuid;
-  v_em      timestamptz := coalesce(nullif(p_dados->>'transferida_em', '')::timestamptz, now());
+  v_em      timestamptz := coalesce(nullif(p_dados->>'transferida_em', '')::timestamptz, public.tarefas_hora_do_fato(p_dados), now());
   v_n       int;
 begin
   if v_empresa is null then

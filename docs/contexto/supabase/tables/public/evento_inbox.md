@@ -26,6 +26,8 @@
 | 7 | `recebido_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 8 | `processado_em` | `timestamp with time zone` | sim |  |  |  |
 | 9 | `motivo` | `text` | sim |  |  |  |
+| 10 | `remetente` | `text` | sim |  |  |  |
+| 11 | `historico` | `boolean` | não | `false` |  |  |
 
 
 ## Constraints

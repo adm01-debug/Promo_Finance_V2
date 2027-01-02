@@ -16,6 +16,9 @@ AS $function$
   delegado as (
     select p.sistema, p.papel, 'delegado'::text as origem
       from public.acesso_delegacao d
+      join public.acesso_usuario dono on dono.colaborador_id = d.de_colaborador
+                                     and dono.ativo
+                                     and (dono.valido_ate is null or dono.valido_ate > now())
       join public.acesso_papeis p on p.colaborador_id = d.de_colaborador
       , eu
      where d.para_colaborador = eu.id

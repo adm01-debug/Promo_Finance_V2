@@ -6,6 +6,7 @@ CREATE OR REPLACE FUNCTION public.acesso_auditar(p_entidade text, p_entidade_id 
 AS $function$
 declare
   v_id bigint;
+  v_logado boolean := auth.uid() is not null;
 begin
   if nullif(btrim(coalesce(p_entidade, '')), '') is null
      or nullif(btrim(coalesce(p_acao, '')), '') is null then
@@ -15,8 +16,8 @@ begin
     (tenant_id, entidade, entidade_id, acao, colaborador_id, ator_user_id, antes, depois, origem)
   values
     (p_tenant_id, btrim(p_entidade), p_entidade_id, btrim(p_acao),
-     coalesce(p_colaborador_id, public.acesso_meu_colaborador_id()), auth.uid(),
-     p_antes, p_depois, coalesce(p_origem, 'app'))
+     case when v_logado then public.acesso_meu_colaborador_id() else p_colaborador_id end, auth.uid(),
+     p_antes, p_depois, case when v_logado then 'app' else coalesce(p_origem, 'app') end)
   returning id into v_id;
   return v_id;
 end;

@@ -2,6 +2,7 @@
 
 | tabela | trigger | timing | eventos | status | função | definição |
 |---|---|---|---|---|---|---|
+| auth.users | perfil_do_usuario_novo | AFTER | INSERT | enabled | private.perfil_do_usuario_novo | `CREATE TRIGGER perfil_do_usuario_novo AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION private.perfil_do_usuario_novo()` |
 | storage.buckets | enforce_bucket_name_length_trigger | BEFORE | INSERT OR UPDATE | enabled | storage.enforce_bucket_name_length | `CREATE TRIGGER enforce_bucket_name_length_trigger BEFORE INSERT OR UPDATE OF name ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.enforce_bucket_name_length()` |
 | storage.buckets | enforce_versioning_status_transition | BEFORE | UPDATE | enabled | storage.enforce_versioning_status_transition | `CREATE TRIGGER enforce_versioning_status_transition BEFORE UPDATE OF versioning_status ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.enforce_versioning_status_transition()` |
 | storage.buckets | protect_active_lifecycle_states | BEFORE | DELETE | enabled | storage.protect_active_lifecycle_states | `CREATE TRIGGER protect_active_lifecycle_states BEFORE DELETE ON storage.buckets FOR EACH ROW EXECUTE FUNCTION storage.protect_active_lifecycle_states()` |

@@ -162,6 +162,7 @@
 | set_updated_at_891eba3b06036ba9ea7e | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_anexos_sync_empresa | AFTER | UPDATE | ROW | enabled | private.sincroniza_empresa_dos_anexos |
 | trg_audit_contas_pagar | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_auditoria_contas_pagar | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 | trg_conta_paga_resolve_nao_realizado | AFTER | UPDATE | ROW | enabled | private.conta_paga_resolve_nao_realizado |
 | trg_contas_pagar_alcada_aprovacao | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_alcada_aprovacao |
 | trg_contas_pagar_campos_do_banco | BEFORE | UPDATE | ROW | enabled | private.contas_pagar_campos_do_banco |

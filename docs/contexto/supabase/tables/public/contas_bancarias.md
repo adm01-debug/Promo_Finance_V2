@@ -103,6 +103,7 @@
 |---|---|---|---|---|---|
 | set_updated_at_e4fd639d8315ad49b4d1 | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_audit_contas_bancarias | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_trigger_generic |
+| trg_auditoria_contas_bancarias | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 
 
 ## Grants

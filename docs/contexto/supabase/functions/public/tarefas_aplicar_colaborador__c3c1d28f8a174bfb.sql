@@ -13,6 +13,8 @@ declare
   v_dep    text;
   v_cargo  text;
   v_chefe  uuid;
+  -- 0.23.3: ficha de desligado editada depois continua desligada. Só volta com a situação nova dita.
+  v_desligado boolean := p_tipo = 'colaborador.desligado' or lower(btrim(coalesce(p_dados->>'status', ''))) = 'desligado';
   -- Só o cargo.alterado traz o anterior; nos outros não há como saber se mudou.
   v_mudou_dep boolean := p_tipo = 'colaborador.cargo.alterado'
     and (nullif(p_dados->>'departamento_id', '') is distinct from nullif(p_dados->>'departamento_id_anterior', '')
@@ -44,25 +46,30 @@ begin
     v_chefe := u.chefe_id;
   end if;
 
-  insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, email, ativo, departamento_id, time_id, chefe_id,
+  insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, nome, email, ativo, departamento_id, time_id, chefe_id,
                                      cargo_id, situacao, dp_atualizado_em, atualizado_em)
   values (v_id, v_id,
+          case when p_dados ? 'nome_social'
+               then coalesce(nullif(btrim(p_dados->>'nome_social'), ''), nullif(btrim(p_dados->>'nome'), ''), u.nome)
+               else coalesce(u.nome, nullif(btrim(p_dados->>'nome'), '')) end,
           coalesce(nullif(p_dados->>'email_corporativo', ''), u.email, ''),
-          case when p_tipo = 'colaborador.desligado' then false
+          case when v_desligado or (u.situacao = 'desligado' and nullif(btrim(p_dados->>'status'), '') is null) then false
                else coalesce((p_dados->>'ativo')::boolean, u.ativo, true) end,
           v_dep, coalesce(v_time, case when not v_mudou_dep then u.time_id end), v_chefe, v_cargo,
-          case when p_tipo = 'colaborador.desligado' then 'desligado'
+          case when v_desligado then 'desligado'
                else coalesce(nullif(p_dados->>'status', ''), u.situacao) end,
           coalesce(v_em, u.dp_atualizado_em), now())
   on conflict (colaborador_id) do update set
     -- Espelho, nao sobrescrita: linha da TI pode ter so `auth_user_id` (login) ou so
     -- `colaborador_id`; o evento do DP nao pode apagar o que o outro lado gravou.
     dp_colaborador_id = coalesce(excluded.dp_colaborador_id, acesso_usuario.dp_colaborador_id),
+    nome = excluded.nome,
     email = excluded.email, ativo = excluded.ativo, departamento_id = excluded.departamento_id,
     time_id = excluded.time_id,
     chefe_id = excluded.chefe_id, cargo_id = excluded.cargo_id, situacao = excluded.situacao,
     dp_atualizado_em = excluded.dp_atualizado_em, atualizado_em = now();
   return jsonb_strip_nulls(jsonb_build_object('colaborador_id', v_id, 'aplicado', true,
+    'login', (select l from public.acesso_ligar_login(v_id) l where l = 'ligado'),   -- o que falta não vai a quem mandou
     'aviso', case when v_time is null and coalesce(p_dados->>'departamento_id', p_dados->>'departamento') is not null
                   then 'departamento_sem_de_para' end));
 end;

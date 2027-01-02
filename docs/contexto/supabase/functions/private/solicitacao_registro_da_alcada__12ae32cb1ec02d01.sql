@@ -26,9 +26,10 @@ BEGIN
 
   IF NEW.user_id IS DISTINCT FROM OLD.user_id
      OR NEW.solicitado_por IS DISTINCT FROM OLD.solicitado_por
-     OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id
-     OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em THEN
-    RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501';
+     OR NEW.solicitado_em IS DISTINCT FROM OLD.solicitado_em
+     OR NEW.conta_pagar_id IS DISTINCT FROM OLD.conta_pagar_id THEN
+    RAISE EXCEPTION 'Quem pediu, quando pediu e a conta do pedido não mudam' USING ERRCODE = '42501',
+      HINT = 'O pedido guarda quem pediu e desde quando. Trocar a conta do pedido é recusado.';
   END IF;
   -- "Aprovado" só sai da função de aprovar, que confere a alçada e conta as assinaturas; e pedido
   -- encerrado não volta a ficar em aberto. Recusar e cancelar o pedido continuam livres.
@@ -38,6 +39,12 @@ BEGIN
   END IF;
   IF NEW.aprovado_em IS DISTINCT FROM OLD.aprovado_em AND NEW.aprovado_em IS NOT NULL THEN
     NEW.aprovado_em := now();
+  END IF;
+  -- Ninguém troca quem aprovou pela mão: quem aprovou é quem assinou.
+  IF NEW.aprovado_por IS DISTINCT FROM OLD.aprovado_por
+     AND current_setting('app.aprovacao_rpc', true) IS DISTINCT FROM 'on'
+     AND v_uid IS NOT NULL THEN
+    RAISE EXCEPTION 'O pagamento é aprovado pela tela de aprovações' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
 END

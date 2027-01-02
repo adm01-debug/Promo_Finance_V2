@@ -96,6 +96,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | set_updated_at_0d5cf71cba5e923b906a | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_auditoria_centros_custo | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_auditoria_financeira |
 
 
 ## Grants

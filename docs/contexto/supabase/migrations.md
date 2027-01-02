@@ -1328,3 +1328,13 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231221000 | [duplicidade_nao_estoura_por_tipo_da_coluna](migrations/20261231221000_duplicidade_nao_estoura_por_tipo_da_coluna.sql) | 4 |
 | 20261231222000 | [e272_nf_autorizada_chega_ao_kit](migrations/20261231222000_e272_nf_autorizada_chega_ao_kit.sql) | 1 |
 | 20261231223000 | [e266_bloqueio_vale_pela_chave](migrations/20261231223000_e266_bloqueio_vale_pela_chave.sql) | 6 |
+| 20261231224000 | [perfil_do_usuario_novo](migrations/20261231224000_perfil_do_usuario_novo.sql) | 5 |
+| 20270101080000 | [espera_apos_senha_errada](migrations/20270101080000_espera_apos_senha_errada.sql) | 6 |
+| 20270101110000 | [acordo_cancelado_volta_a_cobrar](migrations/20270101110000_acordo_cancelado_volta_a_cobrar.sql) | 2 |
+| 20270101120000 | [chave_pix_revalidada_volta_a_valer](migrations/20270101120000_chave_pix_revalidada_volta_a_valer.sql) | 3 |
+| 20270101130000 | [historico_financeiro_volta_a_gravar](migrations/20270101130000_historico_financeiro_volta_a_gravar.sql) | 6 |
+| 20270101140000 | [e016_tela_da_alcada_mostra_os_nomes](migrations/20270101140000_e016_tela_da_alcada_mostra_os_nomes.sql) | 6 |
+| 20270101140100 | [e273_efetuado_confere_alcada](migrations/20270101140100_e273_efetuado_confere_alcada.sql) | 1 |
+| 20270101150000 | [e725_sinal_cancelado_vira_credito](migrations/20270101150000_e725_sinal_cancelado_vira_credito.sql) | 33 |
+| 20270101185500 | [kit_0234_barramento_e_tarefas](migrations/20270101185500_kit_0234_barramento_e_tarefas.sql) | 710 |
+| 20270101190000 | [e708_alcada_nao_se_forja](migrations/20270101190000_e708_alcada_nao_se_forja.sql) | 13 |

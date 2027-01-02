@@ -11,6 +11,7 @@ DECLARE
   v_evento   uuid;
   v_existente uuid;
   v_data     date;
+  v_data_prev date;
 BEGIN
   -- Autorização: só o servidor (edge com service_role). EXECUTE já é revogado de
   -- anon/authenticated abaixo; esta checagem cobre uma concessão futura por engano.
@@ -63,6 +64,34 @@ BEGIN
     RETURN jsonb_build_object('emitido', false, 'motivo', 'sem_pedido_supply');
   END IF;
 
+  v_data_prev := COALESCE(p_data_pagamento, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+
+  -- A aprovação vale na hora da volta, não a de quando o PIX foi reservado:
+  -- conta aumentada depois de aprovada não paga pelo valor novo sem nova alçada.
+  IF NOT private.pagamento_na_alcada(v_t.conta_pagar_id, GREATEST(COALESCE(v_t.valor, 0), v_psp.valor_solicitado), v_data_prev) THEN
+    -- O dinheiro já saiu e o Supply não vai saber. O retorno sozinho não acorda ninguém: o aviso vai para
+    -- o admin e para quem aprova nesta conta. Uma vez por transferência (reprocessar não repete o alerta).
+    IF NOT EXISTS (
+         SELECT 1 FROM public.alertas a
+          WHERE a.tipo = 'alcada' AND a.entidade_tipo = 'conta_pagar'
+            AND a.entidade_id = v_t.conta_pagar_id
+            AND a.mensagem LIKE '%' || v_t.id::text || '%'
+       ) THEN
+      PERFORM private.avisa_alcada(
+        ARRAY(SELECT u.user_id FROM public.user_roles u
+               WHERE u.role = 'admin'
+                 AND COALESCE(u.is_active, true) = true
+                 AND (u.expires_at IS NULL OR u.expires_at > now()))
+        || ARRAY(SELECT q FROM private.quem_aprova(v_t.conta_pagar_id) q)
+        || ARRAY(SELECT p.user_id FROM public.papeis_alcada_pagamento p WHERE p.ativo),
+        'PIX pago fora da alçada',
+        format('Transferência %s de %s foi confirmada pelo banco e o dinheiro já saiu, mas a aprovação vigente não cobre o valor. O Supply não foi avisado. Conta a pagar %s.',
+               v_t.id, to_char(COALESCE(v_t.valor, v_psp.valor_solicitado), 'L9G999G990D00'), v_t.conta_pagar_id),
+        v_t.conta_pagar_id);
+    END IF;
+    RETURN jsonb_build_object('emitido', false, 'motivo', 'sem_aprovacao_na_alcada');
+  END IF;
+
   v_chave := 'pagamento.efetuado:' || v_psp.parcela_chave;
   SELECT o.evento_id INTO v_existente FROM public.outbox o WHERE o.chave_unica = v_chave;
   IF v_existente IS NOT NULL THEN
@@ -71,7 +100,7 @@ BEGIN
     RETURN jsonb_build_object('emitido', false, 'motivo', 'parcela_ja_anunciada', 'evento_id', v_existente);
   END IF;
 
-  v_data := COALESCE(p_data_pagamento, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
+  v_data := v_data_prev;
 
   v_evento := private.finance_fato_publicar(
     'pagamento.efetuado', 'finance',
@@ -79,7 +108,6 @@ BEGIN
       -- Exigidos pelo contrato v1.
       'parcela_numero', v_psp.parcela,
       'pagamento_id', v_t.id::text,
-      -- valor_solicitado é NOT NULL: `valor` nunca sai do payload por ser nulo.
       'valor', COALESCE(v_t.valor, v_psp.valor_solicitado),
       'comprovante', p_url_assinada,
       'pago_em', (v_data::timestamp AT TIME ZONE 'America/Sao_Paulo'),

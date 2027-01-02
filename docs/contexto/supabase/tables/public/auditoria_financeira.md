@@ -43,6 +43,7 @@
 |---|---|---|---|---|---|---|
 | auditoria_financeira_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auditoria_financeira_pkey ON public.auditoria_financeira USING btree (id)` |
 | idx_auditoria_financeira_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_auditoria_financeira_empresa_id ON public.auditoria_financeira USING btree (empresa_id)` |
+| idx_auditoria_financeira_registro | btree | tabela, registro_id, created_at | não | sim |  | `CREATE INDEX idx_auditoria_financeira_registro ON public.auditoria_financeira USING btree (tabela, registro_id, created_at DESC)` |
 
 
 ## Policies (RLS)
@@ -77,5 +78,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
-| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | SELECT |
+| service_role | INSERT, REFERENCES, SELECT, TRIGGER |

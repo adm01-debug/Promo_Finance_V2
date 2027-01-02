@@ -25,6 +25,7 @@
 | 7 | `valido_ate` | `timestamp with time zone` | sim |  |  |  |
 | 8 | `origem_evento_id` | `uuid` | sim |  |  |  |
 | 9 | `atualizado_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 10 | `fato_em` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
@@ -61,7 +62,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| acesso_papeis_administrador | AFTER | INSERT OR UPDATE | ROW | enabled | public.acesso_login_virou_administrador |
 
 
 ## Grants

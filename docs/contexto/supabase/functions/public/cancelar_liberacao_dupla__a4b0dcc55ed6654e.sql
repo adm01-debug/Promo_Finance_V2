@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   v_uid uuid := auth.uid();
   v_solicitacao uuid;
+  v_linhas integer;
 BEGIN
   IF v_uid IS NULL OR NOT EXISTS (SELECT 1 FROM public.papeis_alcada_pagamento p
        WHERE p.user_id = v_uid AND p.ativo AND p.papel IN ('diretora_financeira', 'socio'))
@@ -26,11 +27,14 @@ BEGIN
   END IF;
   SELECT s.id INTO v_solicitacao FROM public.solicitacoes_aprovacao s WHERE s.conta_pagar_id = p_conta_pagar_id
    ORDER BY s.solicitado_em DESC, s.created_at DESC, s.id DESC LIMIT 1;
+  PERFORM set_config('app.aprovacao_rpc', 'on', true);
   UPDATE public.solicitacoes_aprovacao s
      SET status = 'rejeitado', aprovado_por = v_uid, aprovado_em = now(), motivo_rejeicao = 'Liberação cancelada: ' || btrim(p_motivo)
    WHERE s.id = v_solicitacao AND s.status = 'aprovado'
      AND EXISTS (SELECT 1 FROM public.aprovacao_assinaturas a WHERE a.solicitacao_id = s.id AND a.como = 'substituto');
-  IF NOT FOUND THEN
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  PERFORM set_config('app.aprovacao_rpc', 'off', true);
+  IF v_linhas = 0 THEN
     RAISE EXCEPTION 'Este pagamento não foi liberado por dois substitutos' USING ERRCODE = '22023';
   END IF;
 END

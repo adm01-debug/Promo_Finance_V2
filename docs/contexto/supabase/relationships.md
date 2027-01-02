@@ -100,6 +100,10 @@
 | public.contratos | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.convites | organizacao_id | public.organizacoes | id | RESTRICT | NO ACTION |
 | public.convites_contador | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.creditos_sinal | cliente_id | public.clientes | id | RESTRICT | NO ACTION |
+| public.creditos_sinal | conta_receber_id | public.contas_receber | id | RESTRICT | NO ACTION |
+| public.creditos_sinal | empresa_id | public.empresas | id | RESTRICT | NO ACTION |
+| public.creditos_sinal_uso | credito_id | public.creditos_sinal | id | RESTRICT | NO ACTION |
 | public.creditos_tributarios | apuracao_id | public.apuracoes_tributarias | id | SET NULL | NO ACTION |
 | public.creditos_tributarios | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.creditos_tributarios | fornecedor_id | public.fornecedores | id | SET NULL | NO ACTION |
@@ -329,6 +333,8 @@
 | public.tarefa_colunas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
 | public.tarefa_comentarios | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
 | public.tarefa_eventos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
+| public.tarefa_fechamentos_adiantados | regra_id | public.regras_tarefa | id | CASCADE | NO ACTION |
+| public.tarefa_inbox_erros | evento_id | public.tarefa_inbox | evento_id | CASCADE | NO ACTION |
 | public.tarefa_motivos_cancelamento | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
 | public.tarefa_papeis_vagos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
 | public.tarefa_robo_execucoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |

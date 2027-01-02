@@ -22,10 +22,6 @@ begin
   if v_fim::date - v_ini::date > 4000 then
     raise exception 'horas_uteis_entre_longe_demais: % a %', p_inicio, p_fim using errcode = '22023';
   end if;
-  if not exists (select 1 from public.tarefa_feriados f where f.removido_em is null) then
-    return extract(epoch from (p_fim - p_inicio)) / 3600;
-  end if;
-
   return coalesce((
     select sum(greatest(0, extract(epoch from (least(v_fim, g.dia + c_fecha) - greatest(v_ini, g.dia + c_abre))) / 3600))
       from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g

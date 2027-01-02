@@ -88,6 +88,7 @@
 |---|---|---|---|---|---|
 | trg_assinatura_devolucao_na_alcada | BEFORE | INSERT | ROW | enabled | private.assinatura_devolucao_na_alcada |
 | trg_assinatura_grava_valor_visto | BEFORE | INSERT | ROW | enabled | private.assinatura_grava_valor_visto |
+| trg_assinatura_so_pela_aprovacao | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | private.assinatura_so_pela_aprovacao |
 | trg_dupla_avisa | AFTER | INSERT | ROW | enabled | private.dupla_avisa |
 
 
@@ -95,5 +96,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
-| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, SELECT |
+| service_role | INSERT, REFERENCES, SELECT, TRIGGER |

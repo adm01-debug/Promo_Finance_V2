@@ -11,6 +11,9 @@ begin
   if v_eu is null or p_time_id is null then
     return false;                                   -- sem login, inativo, vencido ou sem time
   end if;
+  if public.tarefas_sou_admin() then
+    return true;
+  end if;
   -- Coordenador do time: chefia ao menos uma pessoa lotada nesse departamento.
   if exists (
        select 1

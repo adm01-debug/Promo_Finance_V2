@@ -28,6 +28,9 @@ begin
   if p_escopo = 'D' then
     return exists (
       select 1 from public.acesso_delegacao d
+        join public.acesso_usuario dono on dono.colaborador_id = d.de_colaborador
+                                       and dono.ativo
+                                       and (dono.valido_ate is null or dono.valido_ate > now())
        where d.para_colaborador = v_eu
          and d.de_colaborador = p_alvo
          and d.revogada_em is null

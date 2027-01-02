@@ -35,6 +35,13 @@ begin
     end if;
     v_id := null;
   end loop;
-  return v_conta || jsonb_build_object('executadas', v_n, 'prazos_enfileirados', v_prazos);
+  v_conta := v_conta || jsonb_build_object('executadas', v_n, 'prazos_enfileirados', v_prazos);
+  -- O que falhou no recebimento volta aqui (0.23.3): os efeitos do kit e, se houver, a caixa de eventos.
+  v_n := public.tarefas_reprocessar_erros(p_limite, p_agora);
+  perform public.acesso_ligar_logins();                -- login que nasceu depois da pessoa (0.23.4)
+  if to_regprocedure('public.eventos_reprocessar_erros(integer)') is not null then
+    v_n := v_n + public.eventos_reprocessar_erros(p_limite);
+  end if;
+  return v_conta || case when v_n > 0 then jsonb_build_object('avisos_refeitos', v_n) else '{}'::jsonb end;
 end;
 $function$

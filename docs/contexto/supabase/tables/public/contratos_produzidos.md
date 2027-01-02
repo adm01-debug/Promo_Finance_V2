@@ -21,6 +21,9 @@
 | 3 | `dono` | `text` | não |  |  |  |
 | 4 | `chave_negocio` | `text` | sim |  |  |  |
 | 5 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 6 | `ativo` | `boolean` | não | `true` |  |  |
+| 7 | `ativo_mudou_em` | `timestamp with time zone` | sim |  |  |  |
+| 8 | `ativo_mudou_por` | `text` | sim |  |  |  |
 
 
 ## Constraints

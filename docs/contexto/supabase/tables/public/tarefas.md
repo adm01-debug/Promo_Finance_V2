@@ -66,6 +66,7 @@
 | 48 | `tempo_gasto_minutos` | `integer` | não | `0` |  |  |
 | 49 | `cronometro_iniciado_em` | `timestamp with time zone` | sim |  |  |  |
 | 50 | `responsavel_origem` | `text` | sim |  |  |  |
+| 51 | `origem_ocorrido_em` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints

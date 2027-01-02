@@ -28,6 +28,8 @@
 | 9 | `dados` | `jsonb` | sim |  |  |  |
 | 10 | `ids` | `jsonb` | sim |  |  |  |
 | 11 | `republicado_em` | `timestamp with time zone` | sim |  |  |  |
+| 12 | `repeticoes` | `integer` | não | `0` |  |  |
+| 13 | `ultima_em` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
