@@ -201,6 +201,41 @@ const SEM_AVISO: [string, Record<string, unknown>, Record<string, unknown>][] = 
   ],
 ];
 
+// Cobrança avulsa e assinatura não confiam só no cadastro: o cliente pode ter nascido fora daqui.
+// Toda cobrança nova desliga os avisos do Asaas no cliente existente ANTES de criar a cobrança.
+for (const [action, data] of [
+  [
+    'criar_cobranca',
+    {
+      asaas_customer_id: 'cus_A',
+      tipo: 'pix',
+      valor: 10,
+      data_vencimento: '2099-01-01',
+      desativar_notificacoes: true,
+    },
+  ],
+  ['criar_assinatura', { asaas_customer_id: 'cus_A', valor: 10, ciclo: 'mensal' }],
+] as [string, Record<string, unknown>][]) {
+  Deno.test({
+    name: `avisos do Asaas: ${action} desliga o aviso no cliente existente antes de cobrar`,
+    ...opcoes,
+    async fn() {
+      const r = await chamar(action, { ...data, empresa_id: A });
+      assertEquals(r.status, 200);
+      const caminhos = r.asaas.map((a) => a.caminho);
+      const posSilenciar = caminhos.indexOf('/v3/customers/cus_A');
+      assert(posSilenciar >= 0, `não desligou os avisos: ${caminhos.join(', ')}`);
+      assert(
+        posSilenciar < caminhos.findIndex((c) => c === '/v3/payments' || c === '/v3/subscriptions'),
+        'a cobrança nasceu antes de desligar os avisos'
+      );
+      assertEquals(r.enviados[posSilenciar], { notificationDisabled: true });
+      const posCobranca = caminhos.indexOf('/v3/payments');
+      if (posCobranca >= 0) assertEquals(r.enviados[posCobranca].postalService, false);
+    },
+  });
+}
+
 for (const [action, data, esperado] of SEM_AVISO) {
   Deno.test({
     name: `avisos do Asaas: ${action} deixa o cliente sem aviso automático`,
